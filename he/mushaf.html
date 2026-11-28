@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/he.js?v=2bdae45d"></script>
+<script src="../i18n/he.js?v=e475acf1"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -62,6 +62,7 @@ svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .ttl small{display:block;font-size:11.5px;color:var(--mut)}
 .ic{display:flex;gap:6px;align-items:center}
 .ib{width:36px;height:36px;justify-content:center}
+#bDock[aria-pressed="false"]{opacity:.5}
 .ib.txt{width:auto;padding:0 10px;font-size:12.5px;white-space:nowrap}
 .wide-only{display:none}
 @media (max-width:430px){.bar{gap:6px}.ic{gap:4px}.ib{width:32px;height:32px}.ib svg{width:17px;height:17px}.back{padding:5px 7px;font-size:12px;gap:3px}.ttl b{font-size:18px}}
@@ -222,7 +223,7 @@ body.lb .dkE{font-size:12.5px;padding:4px}body.lb .dkE svg{display:none}
 html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]) .sheet .hd b,html:not([lang="ar"]) .drawer .dh b{font-family:var(--body);font-size:17px}
 </style>
 </head>
-<body data-view="radio" data-side="r">
+<body data-view="radio" data-side="l">
 <div class="trov" id="trAll" hidden></div>
 <header class="bar">
   <a class="back" id="back" href="./"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span data-i="back">חזרה לרדיו</span></a>
@@ -230,6 +231,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   <div class="ic">
     <button class="ib" id="bFs" type="button" hidden><svg viewBox="0 0 24 24"><path id="fsI" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="ib txt wide-only" id="bView" type="button"></button>
+    <button class="ib wide-only" id="bDock" type="button" aria-pressed="true" data-i-aria="tafsirS" aria-label="תפסיר"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M5.8 8.5h1.6M5.8 11.5h1.6"/></svg></button>
     <button class="ib wide-only" id="bSwap" type="button" data-i-aria="swap" aria-label="החלפת צדדים" title="تبديل الجانبين" hidden><svg viewBox="0 0 24 24"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>
     <button class="ib" id="bIdx" type="button" data-i-aria="index" aria-label="מפתח"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="bSrch" type="button" data-i-aria="search" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
@@ -334,7 +336,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const pWide = () => { try { return window.parent.matchMedia(wideMQ.media).matches; } catch (e) { return true; } }; // الجوال: المصحف يملأ الشاشة فوق المشغّل نفسه
   let INW = IN && pWide(); root.classList.toggle('in', INW);
   const toParent = m => { try { window.parent.postMessage(m, location.origin); } catch (e) {} };
-  let view = store.get('mushaf:view') === 'two' ? 'two' : 'radio', side = store.get('mushaf:side') === 'l' ? 'l' : 'r'; // two = المصحف فقط، radio = مع الإذاعة (الافتراضي)
+  let view = store.get('mushaf:view') === 'two' ? 'two' : 'radio', side = store.get('mushaf:side') === 'r' ? 'r' : 'l', dockOn = store.get('mushaf:dock') !== '0'; // two = المصحف فقط، radio = مع الإذاعة (الافتراضي)
   let cur = 1, sel = null, tag = null, tagK = 'start', canSave = false, shown = [];
   let LAY = '', TWO = false, RH = IN ? 340 : 350;
   const two = () => TWO, docked = () => LAY === 'la' || LAY === 'lb' || LAY === 'lp';
@@ -348,15 +350,15 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     let L = '', pw = W - 24;
     if (wide) {
       if (radio) { const a = W - PAD - cw - DW - GAP * 2;
-        if (a >= 860) { L = 'la'; pw = a; } else { pw = W - PAD - cw - GAP; L = H - RH - 170 >= 120 ? 'lb' : 'lr'; } }
-      else { const a = W - PAD - DW - GAP; if (a >= 900) { L = 'lp'; pw = a; } else pw = W - PAD; }
+        if (dockOn && a >= 860) { L = 'la'; pw = a; } else { pw = W - PAD - cw - GAP; L = dockOn && H - RH - 170 >= 120 ? 'lb' : 'lr'; } }
+      else { const a = W - PAD - DW - GAP; if (dockOn && a >= 900) { L = 'lp'; pw = a; } else pw = W - PAD; }
     }
     const t = wide && pw >= 700, ch = L !== LAY || t !== TWO; LAY = L; TWO = t;
     const B = document.body; ['la', 'lb', 'lr', 'lp'].forEach(c => B.classList.toggle(c, c === L));
     B.classList.toggle('two', TWO); B.classList.toggle('one', !TWO); B.classList.toggle('hasradio', radio);
     B.dataset.view = view; B.dataset.side = side;
     $('stage').style.setProperty('--cw', cw + 'px'); $('stage').style.setProperty('--rh', RH + 'px');
-    $('bView').textContent = T(view === 'two' ? 'viewRadio' : 'viewTwo'); $('bSwap').hidden = !radio;
+    $('bView').textContent = T(view === 'two' ? 'viewRadio' : 'viewTwo'); $('bSwap').hidden = !radio; $('bDock').setAttribute('aria-pressed', dockOn);
     // لوحة التفسير والأدوات: في العمود الجانبي حين يتسع العرض، وإلا لوحة سفلية كما في الجوال
     const dk = docked(), sh = $('sheet'), nw = $('now');
     if (dk && sh.parentNode !== $('dock')) $('dock').insertBefore(sh, $('dkH'));
@@ -369,13 +371,14 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     // المشغّل: داخل صفحة الموقع يطفو مشغّلها نفسه فوق مكان العمود، وفي الصفحة المستقلة مشغّل مضمَّن
     const fr = $('radio');
     if (IN) { fr.removeAttribute('src'); const r = $('rsp').getBoundingClientRect();
-      toParent({ k: 'mlay', radio, full: L === 'la', x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(L === 'lb' ? Math.max(200, H - r.top - 150) : H - r.top - 8) }); }
+      toParent({ k: 'mlay', radio, full: L === 'la' || (L === 'lr' && !dockOn), x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(L === 'lb' ? Math.max(200, H - r.top - 150) : H - r.top - 8) }); }
     else if (radio) { if (!fr.getAttribute('src')) fr.src = 'index.html?embed=1' + (L === 'la' ? '' : '&c=1'); } // c=1: المشغّل المصغّر
     else if (fr.getAttribute('src')) fr.removeAttribute('src'); // يوقف صوت المشغّل المضمَّن عند إخفائه
     return ch;
   }
   const relay = () => { if (layout()) show(cur); else fit(); };
   $('bView').onclick = () => { view = view === 'two' ? 'radio' : 'two'; store.set('mushaf:view', view); relay(); };
+  $('bDock').onclick = () => { dockOn = !dockOn; store.set('mushaf:dock', dockOn ? null : '0'); relay(); };   // لوحة التفسير والأدوات الجانبية: تُخفى لمن شاشته صغيرة، وتبقى الأدوات لوحةً سفلية عند الضغط على آية
   $('bSwap').onclick = () => { side = side === 'r' ? 'l' : 'r'; store.set('mushaf:side', side); layout(); };
   wideMQ.addEventListener('change', relay);
   let lyT; addEventListener('resize', () => { if (IN) { const w = pWide(); if (w !== INW) { INW = w; root.classList.toggle('in', INW); } }

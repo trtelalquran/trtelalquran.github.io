@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/uz.js?v=ee49d6ce"></script>
+<script src="../i18n/uz.js?v=31867aaa"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -646,6 +646,41 @@ html.cstrip #nextBtn{grid-area:nx;width:34px;height:34px}
 html.cstrip .big{font-size:clamp(14px,22vh,19px)!important}
 html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
 @media (max-width:210px){html.cstrip #nextBtn{display:none}}
+/* القنوات في القائمة الجانبية: قائمتان منسدلتان (صوتية ومرئية) بالشعار والاسم، وتبقيان كما تركهما الزائر */
+.chg summary{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);list-style:none}
+.chg summary::-webkit-details-marker{display:none}
+.chg summary:hover{background:var(--soft)}
+.chg summary::after{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg);margin-inline-start:auto;margin-inline-end:4px;transition:transform .15s}
+.chg[open] summary::after{transform:rotate(-135deg)}
+.chg a{display:flex;align-items:center;gap:10px;padding:5px 14px;border-radius:12px;text-decoration:none;font-size:13px;color:var(--ink)}
+.chg a:hover{background:var(--soft)}
+.chg a i{flex:none;width:30px;height:30px;border-radius:9px;background:#fff;color:#22303f;display:grid;place-items:center;box-shadow:0 1px 4px #0002}
+.chg a svg{width:18px;height:18px;fill:currentColor}
+.chg a span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chg>div{padding-bottom:6px}
+/* إعلان «قريبًا في المتجر» بعدّ تنازلي بألوان الثيم */
+.soon{margin-top:16px;padding:14px 16px 16px;border:1px solid var(--gold);border-radius:14px;background:var(--panel);text-align:center}
+:root[data-theme="dark"] .soon{border-color:var(--line)}
+:root[data-skin="blue"] .soon{border:0;border-radius:28px;background:var(--card)}
+.snl{display:flex;justify-content:center;gap:10px}
+.snl i{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--rec);display:grid;place-items:center}
+:root[data-theme="dark"] .snl i{color:var(--gold)}
+.snl svg{width:19px;height:19px;fill:currentColor}
+.soon p{margin:9px auto 11px;max-width:34ch;font:700 16.5px/1.6 var(--display);color:var(--ink);text-wrap:balance}
+:root[data-skin="blue"] .soon p,:root[data-theme="dark"] .soon p,html:not([lang="ar"]) .soon p{font:600 14.5px/1.6 var(--body)}
+.cd{display:flex;justify-content:center;gap:8px}
+.cd span{flex:0 1 66px;min-width:0;padding:7px 2px 5px;border-radius:12px;background:var(--on);color:var(--on-ink)}
+:root[data-theme="dark"] .cd span{background:none;border:1px solid var(--gold);color:var(--gold)}
+.cd b{display:block;font:700 21px/1.2 var(--body);font-variant-numeric:tabular-nums}
+.cd small{display:block;font-size:11px;line-height:1.5;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
+.pcol{min-width:0}
+/* المصحف في العرض الواسع: القائمة الجانبية تنكمش إلى أيقونات ليتسع المكان للمصحف والإذاعة والأدوات */
+@media (min-width:920px) and (orientation:landscape) and (min-height:431px){
+  html.mread .nav{width:68px;padding-inline:8px}
+  html.mread .nvlogo,html.mread .nb span,html.mread .nvsub h3,html.mread .chd{display:none}
+  html.mread .nb{justify-content:center;padding:11px 0}html.mread .nvsub .nb{padding:9px 0}
+}
 </style>
 </head>
 <body>
@@ -664,7 +699,7 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
     <button class="nb" type="button" data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span data-i18n="nvSet">Sozlamalar</span></button>
     <button class="nb" type="button" data-v="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i18n="nvAbout">Tartil haqida</span></button>
     <h3 data-i18n="linksH">Kanallar</h3>
-    <div class="folds" data-folds></div>
+    <div class="chd" data-chl></div>
   </div>
 </nav>
 <div class="wrap">
@@ -681,6 +716,7 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
 
   <div class="views">
   <div class="grid" data-view="listen">
+    <div class="pcol">
     <section class="player" data-i18n-aria="playerL" aria-label="Pleyer">
       <img class="logo lt" src="../logo-light.png?v=2" width="600" height="470" alt="ترتيل" data-mus>
       <img class="logo dk" src="../logo-dark.png?v=2" width="600" height="470" alt="ترتيل" data-mus>
@@ -711,6 +747,12 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
         <button class="btn" id="nextBtn" type="button"><span class="l1"><span data-i18n="nextBtn">Keyingi sura</span><svg viewBox="0 0 24 24"><path d="M18 5v14h-2V5zM4 5l10 7-10 7z"/></svg></span><span class="l2" id="nxt">…</span></button>
       </div>
     </section>
+    <aside class="soon" id="soon" hidden>
+      <div class="snl"><i><svg viewBox="0 0 24 24"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 0c-.6 0-1.11.32-1.39.8L.48 18.4a1.6 1.6 0 0 0 1.39 2.4h2l7.7-13.58.43-.77 8.13 14.35h2a1.6 1.6 0 0 0 1.39-2.4L13.39.8A1.6 1.6 0 0 0 12 0zm0 7.47l-9.07 16 .54.53L12 20.8l8.53 3.2.54-.53z"/></svg></i></div>
+      <p data-i18n="soonT">Tartil tez orada, Alloh xohlasa, Google Play va Android Auto’da</p>
+      <div class="cd" id="cd" role="timer"></div>
+    </aside>
+    </div>
 
     <section class="lists" id="lists">
       <h2 class="sec" data-i18n="plsH">Pleylistlar</h2>
@@ -882,6 +924,7 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
     if (t === 'blue') root.setAttribute('data-skin', 'blue'); else root.removeAttribute('data-skin');
     document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
     $('themeColor').content = TC[t];
+    document.querySelectorAll('iframe.vf').forEach(themeFrame);
     if (save) store.set('theme', t);
     render();
   }
@@ -904,7 +947,15 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
   function fitDate() { const de = $('date'); de.style.fontSize = ''; const w = de.clientWidth, sw = de.scrollWidth; if (!w || sw <= w) return;
     de.style.fontSize = Math.max(7, Math.floor(parseFloat(getComputedStyle(de).fontSize) * w / sw * 10) / 10) + 'px'; }
   addEventListener('resize', () => fitDate());
-  setInterval(tick, 1000);
+  /* «قريبًا في المتجر»: عدّ تنازلي حتى الموعد، ثم يبقى الإعلان بلا عدّاد. لا يظهر داخل تطبيق أندرويد نفسه */
+  const SOON = Date.parse('2026-12-18T15:00:00Z'), CDU = ['day', 'hour', 'minute', 'second'], CDA = ['يوم', 'ساعة', 'دقيقة', 'ثانية'];
+  function tickSoon() { const el = $('soon'); if (window.TrtelApp || window.TrtelNative) return; el.hidden = false;
+    let x = Math.floor((SOON - Date.now()) / 1000); const cd = $('cd'); if (x <= 0) { cd.hidden = true; return; }
+    const v = [Math.floor(x / 86400), Math.floor(x % 86400 / 3600), Math.floor(x % 3600 / 60), x % 60];
+    cd.innerHTML = v.map((n, i) => { let u = CDA[i];
+      if (TRL) { u = CDU[i]; try { const p = new Intl.NumberFormat(TRL.loc, { style: 'unit', unit: CDU[i], unitDisplay: 'long' }).formatToParts(n).find(p => p.type === 'unit'); if (p) u = p.value; } catch (e) {} }
+      return '<span><b>' + (i ? String(n).padStart(2, '0') : n) + '</b><small>' + esc(u) + '</small></span>'; }).join(''); }
+  setInterval(() => { tick(); tickSoon(); }, 1000);
 
   /* ---------- قائمة اختيار مخصصة ---------- */
   const drops = [];
@@ -1306,6 +1357,8 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
       html: g[1].map(l => `<a href="../${esc(l.url)}" target="_blank" rel="noopener"><i>${svg(l)}</i><span>${esc(nm(l))}</span></a>`).join('') }));
     document.querySelectorAll('[data-folds]').forEach(box => { box.innerHTML = FOLD.map((g, i) => g.n ? `<button type="button" class="fold" data-f="${i}" aria-haspopup="dialog"><span class="fi">${g.mini}</span><span>${esc(g.t)}</span></button>` : '').join('');
       box.onclick = e => { const b = e.target.closest('.fold'); if (b) openFold(FOLD[+b.dataset.f], b); }; });
+    document.querySelectorAll('[data-chl]').forEach(box => { box.innerHTML = FOLD.map((g, i) => g.n ? `<details class="chg" data-g="${i}"${store.get('chg' + i) === '1' ? ' open' : ''}><summary>${esc(g.t)}</summary><div>${g.html}</div></details>` : '').join('');
+      box.querySelectorAll('details').forEach(d => d.ontoggle = () => store.set('chg' + d.dataset.g, d.open ? '1' : null)); });
   }
   function openFold(g, from) {
     const sh = document.createElement('div'); sh.className = 'fshade';
@@ -1359,8 +1412,8 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
     document.querySelectorAll('[data-i18n-html]').forEach(e => e.innerHTML = T(e.dataset.i18nHtml));
     document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', T(e.dataset.i18nAria)));
     document.querySelectorAll('.sw').forEach(b => b.title = b.getAttribute('aria-label'));
-    $('glbBtn').title = T('langs');
-    renderLinks(); renderLists(); renderPls(); renderRss(); renderDev(); fillPick(); tick(); setPlaying(!audio.paused); render(); upHead();
+    $('glbBtn').title = T('langs'); document.querySelectorAll('.nb[data-v]').forEach(b => b.title = b.textContent);
+    renderLinks(); renderLists(); renderPls(); renderRss(); renderDev(); fillPick(); tick(); tickSoon(); setPlaying(!audio.paused); render(); upHead();
   }
   /* ---------- اللغات: زر مختصر (EN، وفي غير العربية «عربي») وزر الكرة الأرضية لباقي اللغات. الاختيار يُحفظ ويبقى ---------- */
   (function () {
@@ -1430,6 +1483,12 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
   $('bk').onclick = () => { if (frDeep()) { try { $('libF').contentWindow.history.back(); } catch (e) {} return; } nav(UP[view] && !wide.matches ? UP[view] : 'listen'); };
   // الصفحات داخل الإطار: بلا ترويستها وتذييلها، ومشغّل واحد يعمل، وروابط الرئيسية والمصحف تفتح تبويبيهما
   const home = location.pathname.replace(/index\.html$/, '');
+  // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
+  const FBLUE = "@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
+  function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head) return; const t = theme(), r = d.documentElement;
+    r.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    let s = d.getElementById('trTh'); if (!s) { s = d.createElement('style'); s.id = 'trTh'; d.head.appendChild(s); }
+    s.textContent = t === 'blue' ? FBLUE : ''; } catch (e) {} }
   const quietFrames = () => document.querySelectorAll('iframe.vf').forEach(f => { try { f.contentDocument.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} });
   Object.keys(FR).forEach(k => { const f = $(FR[k][0]); f.addEventListener('load', () => {
     let w, d; try { w = f.contentWindow; d = f.contentDocument; if (!d || !d.body || w.location.href === 'about:blank') return; } catch (e) { return; }
@@ -1438,6 +1497,7 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
     if (p === home || p === home.replace(/[^/]+\/$/, '')) { try { w.location.replace(FR[k][1] || 'about:blank'); } catch (e) {} nav('listen'); return; }
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
+    themeFrame(f);
     d.addEventListener('play', () => { wantPlay = false; audio.pause(); }, true);
     upHead();
   }); });
