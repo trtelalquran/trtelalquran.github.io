@@ -674,7 +674,7 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
 .snl svg{width:19px;height:19px;fill:currentColor}
 .soon p{margin:9px auto 11px;max-width:34ch;font:700 16.5px/1.6 var(--display);color:var(--ink);text-wrap:balance}
 :root[data-skin="blue"] .soon p,:root[data-theme="dark"] .soon p,html:not([lang="ar"]) .soon p{font:600 14.5px/1.6 var(--body)}
-.cd{display:flex;justify-content:center;gap:8px}
+.cd{display:flex;direction:ltr;justify-content:center;gap:8px}
 .cd span{flex:0 1 66px;min-width:0;padding:7px 2px 5px;border-radius:12px;background:var(--on);color:var(--on-ink)}
 :root[data-theme="dark"] .cd span{background:none;border:1px solid var(--gold);color:var(--gold)}
 .cd b{display:block;font:700 21px/1.2 var(--body);font-variant-numeric:tabular-nums}
@@ -954,7 +954,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     de.style.fontSize = Math.max(7, Math.floor(parseFloat(getComputedStyle(de).fontSize) * w / sw * 10) / 10) + 'px'; }
   addEventListener('resize', () => fitDate());
   /* «قريبًا في المتجر»: عدّ تنازلي حتى الموعد، ثم يبقى الإعلان بلا عدّاد. لا يظهر داخل تطبيق أندرويد نفسه */
-  const SOON = Date.parse('2026-12-18T15:00:00Z'), CDU = ['day', 'hour', 'minute', 'second'], CDA = ['يوم', 'ساعة', 'دقيقة', 'ثانية'];
+  const SOON = Date.parse('2026-12-23T15:00:00Z'), CDU = ['day', 'hour', 'minute', 'second'], CDA = ['يوم', 'ساعة', 'دقيقة', 'ثانية'];
   function tickSoon() { const el = $('soon'); if (window.TrtelApp || window.TrtelNative) return; el.hidden = false;
     let x = Math.floor((SOON - Date.now()) / 1000); const cd = $('cd'); if (x <= 0) { cd.hidden = true; return; }
     const v = [Math.floor(x / 86400), Math.floor(x % 86400 / 3600), Math.floor(x % 3600 / 60), x % 60];
@@ -1452,7 +1452,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   const FR = { lib: ['libF', abs('reciters.html')], my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''] };
   const viewsEl = document.querySelector('.views');
   let view = 'listen', pageT = '', fnav = 0;
-  const frDeep = () => { if (view !== 'lib') return false; try { return !/\/reciters\.html$/.test($('libF').contentWindow.location.pathname); } catch (e) { return false; } };
+  const frDeep = () => { if (view !== 'lib') return false; try { return !/\/reciters\.html$/.test($('libF').contentWindow.location.pathname); } catch (e) { return true; } };   // صفحة خارجية داخل الإطار: زر الرجوع يعيدها
   function upHead() {
     const W = wide.matches, up = !W && UP[view];
     $('vt').textContent = view === 'page' ? pageT : VT[view] ? T(VT[view]) : (TRL && TRL.brand) || 'ترتيل';
@@ -1495,7 +1495,18 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     r.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     let s = d.getElementById('trTh'); if (!s) { s = d.createElement('style'); s.id = 'trTh'; d.head.appendChild(s); }
     s.textContent = t === 'blue' ? FBLUE : ''; } catch (e) {} }
-  const quietFrames = () => document.querySelectorAll('iframe.vf').forEach(f => { try { f.contentDocument.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} });
+  const quietFrames = () => !APPN && document.querySelectorAll('iframe.vf').forEach(f => { try { f.contentDocument.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} });
+  /* داخل تطبيق أندرويد: المشغّل واحد للتطبيق كله وحالته تصل الصفحة الأم فقط، فنمرّرها للإطارات،
+     ومن لا يملك التلاوة الجارية (الأم أو إطار) يتوقف عنصره دون إيقاف المشغّل نفسه (بعد مهلة قصيرة من بدء تشغيله) */
+  const APPN = !!(window.TrtelApp && window.__trtelN); let shellPl = 0;
+  if (APPN) { const eachF = fn => document.querySelectorAll('iframe.vf').forEach(f => { try { if (f.contentDocument && f.contentWindow) fn(f.contentWindow, f.contentDocument); } catch (e) {} });
+    const oN = window.__trtelN, oD = window.__trtelD, K = TrtelApp.keyOf, old = t => Date.now() - (t || 0) > 4000;
+    audio.addEventListener('play', () => { shellPl = Date.now(); });
+    window.__trtelN = n => { oN(n); eachF(w => { if (w.__trtelN) w.__trtelN(Object.assign({}, n)); });
+      if (!n || !n.pw || !n.k) return;
+      if (!audio.paused && old(shellPl) && K(audio.src) !== n.k) { wantPlay = false; audio.pause(); }
+      eachF((w, d) => { if (old(d.__pl)) d.querySelectorAll('audio').forEach(a => { if (!a.paused && w.TrtelApp && w.TrtelApp.keyOf(a.src) !== n.k) a.pause(); }); }); };
+    if (oD) window.__trtelD = x => { oD(x); eachF(w => { if (w.__trtelD) w.__trtelD(x); }); }; }
   Object.keys(FR).forEach(k => { const f = $(FR[k][0]); f.addEventListener('load', () => {
     let w, d; try { w = f.contentWindow; d = f.contentDocument; if (!d || !d.body || w.location.href === 'about:blank') return; } catch (e) { return; }
     const p = w.location.pathname.replace(/index\.html$/, '');
@@ -1504,7 +1515,9 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
     themeFrame(f);
-    d.addEventListener('play', () => { wantPlay = false; audio.pause(); }, true);
+    d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } }, true);
+    // الروابط الخارجية (الأرشيف، ملفات التحميل) تفتح خارج الإطار فلا يعلق الزائر داخله
+    d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.origin && a.origin !== location.origin && /^https?:$/.test(a.protocol)) a.target = '_blank'; }, true);
     upHead();
   }); });
   /* قوائم التشغيل: ▶ يشغّل القائمة كاملة في المشغّل، والاسم يفتح صفحتها داخل التبويب مع زر رجوع */
