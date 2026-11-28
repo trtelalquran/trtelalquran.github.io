@@ -58,6 +58,12 @@
       "v": true
     },
     {
+      "name": "مهارة أليكسا",
+      "en": "Alexa Skill",
+      "url": "https://www.amazon.com/dp/B0HRYB4786",
+      "icon": "alexa"
+    },
+    {
       "name": "الأرشيف",
       "en": "Internet Archive",
       "url": "https://archive.org/details/@trtel_alquran",
@@ -74,12 +80,6 @@
       "en": "TuneIn radio",
       "url": "https://tunein.com/radio/s364448/",
       "icon": "tunein"
-    },
-    {
-      "name": "مهارة أليكسا",
-      "en": "Alexa Skill",
-      "url": "https://www.amazon.com/dp/B0HRYB4786",
-      "icon": "alexa"
     },
     {
       "url": "https://www.facebook.com/profile.php?id=61596505418252",
