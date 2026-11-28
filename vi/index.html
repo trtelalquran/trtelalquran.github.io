@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/vi.js?v=f4b22d1e"></script>
+<script src="../i18n/vi.js?v=fef36b58"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -691,7 +691,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     <button class="nb" type="button" data-v="listen"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span data-i18n="nvListen">Nghe</span></button>
     <button class="nb" type="button" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Thư viện</span></button>
     <button class="nb b" type="button" data-v="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span data-i18n="mus">Mushaf</span></button>
-    <button class="nb" type="button" data-v="my"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span data-i18n="nvMy">Tải xuống của tôi</span></button>
+    <button class="nb" type="button" data-v="my"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span data-i18n="nvMy">Đã tải xuống</span></button>
     <button class="nb dsk" type="button" data-v="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Các cách nghe</span></button>
     <button class="nb mob" type="button" data-v="more"><svg viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="1.8"/><circle class="f" cx="12" cy="12" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/></svg><span data-i18n="nvMore">Thêm</span></button>
   </div>
@@ -749,7 +749,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     </section>
     <aside class="soon" id="soon" hidden>
       <div class="snl"><i><svg viewBox="0 0 24 24"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 0c-.6 0-1.11.32-1.39.8L.48 18.4a1.6 1.6 0 0 0 1.39 2.4h2l7.7-13.58.43-.77 8.13 14.35h2a1.6 1.6 0 0 0 1.39-2.4L13.39.8A1.6 1.6 0 0 0 12 0zm0 7.47l-9.07 16 .54.53L12 20.8l8.53 3.2.54-.53z"/></svg></i></div>
-      <p data-i18n="soonT">Tartil sắp ra mắt, nếu Thượng Đế muốn, trên Google Play và Android Auto</p>
+      <p data-i18n="soonT">Tartil sắp ra mắt, insha Allah, trên Google Play và Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
     </div>
@@ -761,7 +761,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   </div>
 
   <iframe class="vf" id="libF" data-view="lib" title="المكتبة" data-i18n-aria="nvLib" aria-label="Thư viện"></iframe>
-  <iframe class="vf" id="myF" data-view="my" title="تحميلاتي" data-i18n-aria="nvMy" aria-label="Tải xuống của tôi"></iframe>
+  <iframe class="vf" id="myF" data-view="my" title="تحميلاتي" data-i18n-aria="nvMy" aria-label="Đã tải xuống"></iframe>
   <iframe class="vf" id="pgF" data-view="page" title="قوائم التشغيل" data-i18n-aria="plsH" aria-label="Danh sách phát"></iframe>
 
   <section class="pg" data-view="ways">
