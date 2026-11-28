@@ -586,8 +586,8 @@
    "name": "د. سعود بن إبراهيم الشريم",
    "m3u": "https://trtel.vip/lists/reciter-saud-al-shuraim.m3u",
    "urls": "https://trtel.vip/lists/reciter-saud-al-shuraim-urls.txt",
-   "n": 259,
-   "hours": 87.1,
+   "n": 258,
+   "hours": 87.0,
    "page": "https://archive.org/details/trtel-alquran-saud-al-shuraim",
    "zip": "https://archive.org/compress/trtel-alquran-saud-al-shuraim",
    "mb": 6265
@@ -771,7 +771,7 @@
   }
  ],
  "all": {
-  "n": 6504,
+  "n": 6503,
   "gb": 46
  }
 }
