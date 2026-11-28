@@ -53,7 +53,21 @@
   "offPlay": "Nema internet veze. Sačuvana učenja se puštaju iz „Moja preuzimanja“.",
   "myH": "Moja preuzimanja (offline)",
   "shareTr": "Podijeli",
-  "shareTrL": "Podijeli ovo učenje"
+  "shareTrL": "Podijeli ovo učenje",
+  "nvListen": "Slušaj",
+  "nvLib": "Biblioteka",
+  "nvWays": "Načini slušanja",
+  "nvMore": "Više",
+  "nvSet": "Postavke",
+  "nvAbout": "O Tartilu",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Uživo",
+  "plsH": "Liste za reprodukciju",
+  "back": "Nazad",
+  "prevL": "Prethodna",
+  "navL": "Meni",
+  "nvMy": "Moja preuzimanja"
  },
  "m": {
   "trMore": "Drugi jezici…",

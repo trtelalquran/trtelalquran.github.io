@@ -52,7 +52,21 @@
   "offPlay": "İnternet bağlantısı yok. Kaydedilen tilavetler «İndirdiklerim» bölümünden çalınır.",
   "myH": "İndirdiklerim (çevrimdışı)",
   "shareTr": "Paylaş",
-  "shareTrL": "Bu tilaveti paylaş"
+  "shareTrL": "Bu tilaveti paylaş",
+  "nvListen": "Dinle",
+  "nvLib": "Kitaplık",
+  "nvWays": "Dinleme yolları",
+  "nvMore": "Daha fazla",
+  "nvSet": "Ayarlar",
+  "nvAbout": "Tartil hakkında",
+  "chAud": "Sesli",
+  "chVid": "Görüntülü",
+  "live": "Canlı",
+  "plsH": "Çalma listeleri",
+  "back": "Geri",
+  "prevL": "Önceki",
+  "navL": "Menü",
+  "nvMy": "İndirdiklerim"
  },
  "m": {
   "trMore": "Diğer diller…",

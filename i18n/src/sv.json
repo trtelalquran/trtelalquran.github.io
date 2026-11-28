@@ -132,7 +132,21 @@
   "offPlay": "Ingen internetanslutning. Sparade recitationer spelas upp från ”Mina nedladdningar”.",
   "myH": "Mina nedladdningar (offline)",
   "shareTr": "Dela",
-  "shareTrL": "Dela denna recitation"
+  "shareTrL": "Dela denna recitation",
+  "nvListen": "Lyssna",
+  "nvLib": "Bibliotek",
+  "nvWays": "Sätt att lyssna",
+  "nvMore": "Mer",
+  "nvSet": "Inställningar",
+  "nvAbout": "Om Tartil",
+  "chAud": "Ljud",
+  "chVid": "Video",
+  "live": "Direkt",
+  "plsH": "Spellistor",
+  "back": "Tillbaka",
+  "prevL": "Föregående",
+  "navL": "Meny",
+  "nvMy": "Mina nedladdningar"
  },
  "m": {
   "trMore": "Andra språk…",

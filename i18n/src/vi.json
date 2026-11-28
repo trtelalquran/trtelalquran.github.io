@@ -52,7 +52,21 @@
   "offPlay": "Không có kết nối internet. Các bài xướng đọc đã lưu được phát từ «Tải xuống của tôi».",
   "myH": "Tải xuống của tôi (ngoại tuyến)",
   "shareTr": "Chia sẻ",
-  "shareTrL": "Chia sẻ bài xướng đọc này"
+  "shareTrL": "Chia sẻ bài xướng đọc này",
+  "nvListen": "Nghe",
+  "nvLib": "Thư viện",
+  "nvWays": "Các cách nghe",
+  "nvMore": "Thêm",
+  "nvSet": "Cài đặt",
+  "nvAbout": "Giới thiệu Tartil",
+  "chAud": "Âm thanh",
+  "chVid": "Video",
+  "live": "Trực tiếp",
+  "plsH": "Danh sách phát",
+  "back": "Quay lại",
+  "prevL": "Trước",
+  "navL": "Menu",
+  "nvMy": "Tải xuống của tôi"
  },
  "m": {
   "trMore": "Ngôn ngữ khác…",

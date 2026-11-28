@@ -52,7 +52,21 @@
   "offPlay": "Nu există conexiune la internet. Recitările salvate se redau din „Descărcările mele”.",
   "myH": "Descărcările mele (offline)",
   "shareTr": "Distribuie",
-  "shareTrL": "Distribuie această recitare"
+  "shareTrL": "Distribuie această recitare",
+  "nvListen": "Ascultă",
+  "nvLib": "Bibliotecă",
+  "nvWays": "Moduri de ascultare",
+  "nvMore": "Mai mult",
+  "nvSet": "Setări",
+  "nvAbout": "Despre Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "În direct",
+  "plsH": "Liste de redare",
+  "back": "Înapoi",
+  "prevL": "Precedenta",
+  "navL": "Meniu",
+  "nvMy": "Descărcările mele"
  },
  "m": {
   "trMore": "Alte limbi…",

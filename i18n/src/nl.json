@@ -132,7 +132,21 @@
   "offPlay": "Geen internetverbinding. Opgeslagen recitaties spelen af vanuit ‘Mijn downloads’.",
   "myH": "Mijn downloads (offline)",
   "shareTr": "Delen",
-  "shareTrL": "Deze recitatie delen"
+  "shareTrL": "Deze recitatie delen",
+  "nvListen": "Luisteren",
+  "nvLib": "Bibliotheek",
+  "nvWays": "Manieren om te luisteren",
+  "nvMore": "Meer",
+  "nvSet": "Instellingen",
+  "nvAbout": "Over Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Live",
+  "plsH": "Afspeellijsten",
+  "back": "Terug",
+  "prevL": "Vorige",
+  "navL": "Menu",
+  "nvMy": "Mijn downloads"
  },
  "m": {
   "trMore": "Andere talen…",

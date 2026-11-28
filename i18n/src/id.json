@@ -52,7 +52,21 @@
   "offPlay": "Tidak ada koneksi internet. Tilawah yang disimpan diputar dari «Unduhan saya».",
   "myH": "Unduhan saya (offline)",
   "shareTr": "Bagikan",
-  "shareTrL": "Bagikan tilawah ini"
+  "shareTrL": "Bagikan tilawah ini",
+  "nvListen": "Dengarkan",
+  "nvLib": "Pustaka",
+  "nvWays": "Cara mendengarkan",
+  "nvMore": "Lainnya",
+  "nvSet": "Pengaturan",
+  "nvAbout": "Tentang Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Langsung",
+  "plsH": "Daftar putar",
+  "back": "Kembali",
+  "prevL": "Sebelumnya",
+  "navL": "Menu",
+  "nvMy": "Unduhan saya"
  },
  "m": {
   "trMore": "Bahasa lain…",

@@ -132,7 +132,21 @@
   "offPlay": "没有网络连接。已保存的诵读可在“我的下载”中播放。",
   "myH": "我的下载（离线）",
   "shareTr": "分享",
-  "shareTrL": "分享此诵读"
+  "shareTrL": "分享此诵读",
+   "nvListen": "收听",
+   "nvLib": "资料库",
+   "nvWays": "收听方式",
+   "nvMore": "更多",
+   "nvSet": "设置",
+   "nvAbout": "关于 Tartil",
+   "chAud": "音频",
+   "chVid": "视频",
+   "live": "直播",
+   "plsH": "播放列表",
+   "back": "返回",
+   "prevL": "上一个",
+   "navL": "菜单",
+   "nvMy": "我的下载"
   },
   "m": {
     "trMore": "其他语言…",

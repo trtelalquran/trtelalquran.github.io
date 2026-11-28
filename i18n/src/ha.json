@@ -53,7 +53,21 @@
   "offPlay": "Babu haɗin intanet. Karatuttukan da aka adana suna kunnawa daga «Abubuwan da na sauke».",
   "myH": "Abubuwan da na sauke (ba intanet)",
   "shareTr": "Raba",
-  "shareTrL": "Raba wannan karatun"
+  "shareTrL": "Raba wannan karatun",
+  "nvListen": "Saurara",
+  "nvLib": "Laburare",
+  "nvWays": "Hanyoyin sauraro",
+  "nvMore": "Ƙari",
+  "nvSet": "Saituna",
+  "nvAbout": "Game da Tartil",
+  "chAud": "Sauti",
+  "chVid": "Bidiyo",
+  "live": "Kai tsaye",
+  "plsH": "Jerin karatu",
+  "back": "Koma baya",
+  "prevL": "Na baya",
+  "navL": "Menu",
+  "nvMy": "Abubuwan da na sauke"
  },
  "m": {
   "trMore": "Wasu harsuna…",

@@ -52,7 +52,21 @@
   "offPlay": "Tiada sambungan internet. Bacaan yang disimpan dimainkan dari «Muat turun saya».",
   "myH": "Muat turun saya (luar talian)",
   "shareTr": "Kongsi",
-  "shareTrL": "Kongsi tilawah ini"
+  "shareTrL": "Kongsi tilawah ini",
+  "nvListen": "Dengar",
+  "nvLib": "Pustaka",
+  "nvWays": "Cara mendengar",
+  "nvMore": "Lagi",
+  "nvSet": "Tetapan",
+  "nvAbout": "Perihal Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Langsung",
+  "plsH": "Senarai main",
+  "back": "Kembali",
+  "prevL": "Sebelumnya",
+  "navL": "Menu",
+  "nvMy": "Muat turun saya"
  },
  "m": {
   "trMore": "Bahasa lain…",

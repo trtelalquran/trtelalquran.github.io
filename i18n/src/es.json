@@ -131,7 +131,21 @@
   "offPlay": "Sin conexión a internet. Las recitaciones guardadas se reproducen desde «Mis descargas».",
   "myH": "Mis descargas (sin conexión)",
   "shareTr": "Compartir",
-  "shareTrL": "Compartir esta recitación"
+  "shareTrL": "Compartir esta recitación",
+   "nvListen": "Escuchar",
+   "nvLib": "Biblioteca",
+   "nvWays": "Formas de escuchar",
+   "nvMore": "Más",
+   "nvSet": "Ajustes",
+   "nvAbout": "Acerca de Tartil",
+   "chAud": "Audio",
+   "chVid": "Vídeo",
+   "live": "En directo",
+   "plsH": "Listas de reproducción",
+   "back": "Atrás",
+   "prevL": "Anterior",
+   "navL": "Menú",
+   "nvMy": "Mis descargas"
   },
   "m": {
     "trMore": "Otros idiomas…",

@@ -53,7 +53,21 @@
   "offPlay": "İnternet bağlantısı yoxdur. Saxlanılmış tilavətlər «Yükləmələrim» bölməsindən oxunur.",
   "myH": "Yükləmələrim (oflayn)",
   "shareTr": "Paylaş",
-  "shareTrL": "Bu tilavəti paylaş"
+  "shareTrL": "Bu tilavəti paylaş",
+  "nvListen": "Dinlə",
+  "nvLib": "Kitabxana",
+  "nvWays": "Dinləmə yolları",
+  "nvMore": "Daha çox",
+  "nvSet": "Ayarlar",
+  "nvAbout": "Tartil haqqında",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Canlı",
+  "plsH": "Pleylistlər",
+  "back": "Geri",
+  "prevL": "Əvvəlki",
+  "navL": "Menyu",
+  "nvMy": "Yükləmələrim"
  },
  "m": {
   "trMore": "Digər dillər…",
