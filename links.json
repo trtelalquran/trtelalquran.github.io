@@ -1,5 +1,5 @@
 {
-  "_note": "main:true = القنوات الظاهرة، والباقي تحت «أخرى» بنفس الترتيب. أي رابط فارغ لا يظهر.",
+  "_note": "الترتيب = ترتيب الأهمية. v:true = قناة مرئية (مجلد «مرئية»)، وغيرها في مجلد «صوتية». أي رابط فارغ لا يظهر. (main لم يعد مستعملًا في الموقع)",
   "links": [
     {
       "name": "تليجرام الصوتية",
@@ -33,25 +33,29 @@
       "name": "تليجرام المرئية",
       "en": "Telegram (video)",
       "url": "https://t.me/trtelalquran",
-      "icon": "telegram"
+      "icon": "telegram",
+      "v": true
     },
     {
       "name": "يوتيوب",
       "en": "YouTube",
       "url": "https://youtube.com/@trtelalquran",
-      "icon": "youtube"
+      "icon": "youtube",
+      "v": true
     },
     {
       "name": "واتساب",
       "en": "WhatsApp",
       "url": "https://whatsapp.com/channel/0029Va8nWpA6LwHgMLopMe1x",
-      "icon": "whatsapp"
+      "icon": "whatsapp",
+      "v": true
     },
     {
       "url": "https://www.instagram.com/trtel.alquran",
       "name": "انستجرام",
       "en": "Instagram",
-      "icon": "instagram"
+      "icon": "instagram",
+      "v": true
     },
     {
       "name": "الأرشيف",
@@ -81,13 +85,15 @@
       "url": "https://www.facebook.com/profile.php?id=61596505418252",
       "name": "فيسبوك",
       "en": "Facebook",
-      "icon": "facebook"
+      "icon": "facebook",
+      "v": true
     },
     {
       "url": "https://www.threads.com/@trtel.alquran",
       "name": "ثريدز",
       "en": "Threads",
-      "icon": "threads"
+      "icon": "threads",
+      "v": true
     },
     {
       "name": "Deezer",

@@ -53,7 +53,22 @@
   "offPlay": "Internet aloqasi yoʻq. Saqlangan tilovatlar «Yuklanmalarim» boʻlimidan ijro etiladi.",
   "myH": "Yuklanmalarim (oflayn)",
   "shareTr": "Ulashish",
-  "shareTrL": "Bu tilovatni ulashish"
+  "shareTrL": "Bu tilovatni ulashish",
+  "nvListen": "Tinglash",
+  "nvLib": "Kutubxona",
+  "nvWays": "Tinglash usullari",
+  "nvMore": "Yana",
+  "nvSet": "Sozlamalar",
+  "nvAbout": "Tartil haqida",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Jonli",
+  "plsH": "Pleylistlar",
+  "back": "Orqaga",
+  "prevL": "Oldingi",
+  "navL": "Menyu",
+  "nvMy": "Yuklanmalarim",
+  "soonT": "Tartil tez orada, Alloh xohlasa, Google Play va Android Auto’da"
  },
  "m": {
   "trMore": "Boshqa tillar…",

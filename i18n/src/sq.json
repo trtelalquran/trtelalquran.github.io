@@ -53,7 +53,22 @@
   "offPlay": "Nuk ka lidhje interneti. Recitimet e ruajtura luhen nga «Shkarkimet e mia».",
   "myH": "Shkarkimet e mia (jashtë linje)",
   "shareTr": "Ndaj",
-  "shareTrL": "Ndaje këtë recitim"
+  "shareTrL": "Ndaje këtë recitim",
+  "nvListen": "Dëgjo",
+  "nvLib": "Biblioteka",
+  "nvWays": "Mënyrat e dëgjimit",
+  "nvMore": "Më shumë",
+  "nvSet": "Cilësimet",
+  "nvAbout": "Rreth Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Drejtpërdrejt",
+  "plsH": "Listat e luajtjes",
+  "back": "Kthehu",
+  "prevL": "E mëparshmja",
+  "navL": "Menyja",
+  "nvMy": "Shkarkimet",
+  "soonT": "Tartil së shpejti, në dashtë Zoti, në Google Play dhe Android Auto"
  },
  "m": {
   "trMore": "Gjuhë të tjera…",

@@ -52,7 +52,22 @@
   "offPlay": "Walang koneksyon sa internet. Ang mga naka-save na pagbigkas ay mapapakinggan sa «Aking mga download».",
   "myH": "Aking mga download (offline)",
   "shareTr": "Ibahagi",
-  "shareTrL": "Ibahagi ang pagbigkas na ito"
+  "shareTrL": "Ibahagi ang pagbigkas na ito",
+  "nvListen": "Makinig",
+  "nvLib": "Library",
+  "nvWays": "Paano makinig",
+  "nvMore": "Higit pa",
+  "nvSet": "Mga setting",
+  "nvAbout": "Tungkol sa Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Live",
+  "plsH": "Mga playlist",
+  "back": "Bumalik",
+  "prevL": "Nakaraan",
+  "navL": "Menu",
+  "nvMy": "Mga download",
+  "soonT": "Tartil, malapit na, in sha Allah, sa Google Play at Android Auto"
  },
  "m": {
   "trMore": "Iba pang wika…",

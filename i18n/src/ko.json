@@ -52,7 +52,22 @@
   "offPlay": "인터넷에 연결되어 있지 않습니다. 저장한 낭송은 「내 다운로드」에서 재생됩니다.",
   "myH": "내 다운로드 (오프라인)",
   "shareTr": "공유",
-  "shareTrL": "이 낭송 공유"
+  "shareTrL": "이 낭송 공유",
+  "nvListen": "듣기",
+  "nvLib": "라이브러리",
+  "nvWays": "듣는 방법",
+  "nvMore": "더보기",
+  "nvSet": "설정",
+  "nvAbout": "타르틸 소개",
+  "chAud": "오디오",
+  "chVid": "동영상",
+  "live": "생방송",
+  "plsH": "재생목록",
+  "back": "뒤로",
+  "prevL": "이전",
+  "navL": "메뉴",
+  "nvMy": "내 다운로드",
+  "soonT": "타르틸, 인샤알라 곧 Google Play와 Android Auto에서 만나요"
  },
  "m": {
   "trMore": "다른 언어…",

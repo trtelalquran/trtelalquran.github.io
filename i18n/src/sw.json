@@ -53,7 +53,22 @@
   "offPlay": "Hakuna muunganisho wa intaneti. Visomo vilivyohifadhiwa vinachezwa kutoka «Vipakuliwa vyangu».",
   "myH": "Vipakuliwa vyangu (bila intaneti)",
   "shareTr": "Shiriki",
-  "shareTrL": "Shiriki kisomo hiki"
+  "shareTrL": "Shiriki kisomo hiki",
+  "nvListen": "Sikiliza",
+  "nvLib": "Maktaba",
+  "nvWays": "Njia za kusikiliza",
+  "nvMore": "Zaidi",
+  "nvSet": "Mipangilio",
+  "nvAbout": "Kuhusu Tartil",
+  "chAud": "Sauti",
+  "chVid": "Video",
+  "live": "Moja kwa moja",
+  "plsH": "Orodha za kucheza",
+  "back": "Rudi",
+  "prevL": "Iliyotangulia",
+  "navL": "Menyu",
+  "nvMy": "Vipakuliwa",
+  "soonT": "Tartil inakuja hivi karibuni, Inshallah, kwenye Google Play na Android Auto"
  },
  "m": {
   "trMore": "Lugha nyingine…",

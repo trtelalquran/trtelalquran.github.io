@@ -130,7 +130,22 @@
   "offPlay": "Keine Internetverbindung. Gespeicherte Rezitationen laufen unter „Meine Downloads“.",
   "myH": "Meine Downloads (offline)",
   "shareTr": "Teilen",
-  "shareTrL": "Diese Rezitation teilen"
+  "shareTrL": "Diese Rezitation teilen",
+   "nvListen": "Hören",
+   "nvLib": "Bibliothek",
+   "nvWays": "Wege zum Hören",
+   "nvMore": "Mehr",
+   "nvSet": "Einstellungen",
+   "nvAbout": "Über Tartil",
+   "chAud": "Audio",
+   "chVid": "Video",
+   "live": "Live",
+   "plsH": "Wiedergabelisten",
+   "back": "Zurück",
+   "prevL": "Vorherige",
+   "navL": "Menü",
+   "nvMy": "Downloads",
+   "soonT": "Tartil bald, so Allah will, bei Google Play und Android Auto"
   },
   "m": {
     "trMore": "Weitere Sprachen…",

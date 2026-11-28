@@ -135,7 +135,22 @@
   "offPlay": "No internet connection. Saved recitations play from My downloads.",
   "myH": "My downloads (offline)",
   "shareTr": "Share",
-  "shareTrL": "Share this recitation"
+  "shareTrL": "Share this recitation",
+  "nvListen": "Listen",
+  "nvLib": "Library",
+  "nvWays": "Ways to listen",
+  "nvMore": "More",
+  "nvSet": "Settings",
+  "nvAbout": "About Tartil",
+  "chAud": "Audio",
+  "chVid": "Video",
+  "live": "Live",
+  "plsH": "Playlists",
+  "back": "Back",
+  "prevL": "Previous",
+  "navL": "Menu",
+  "nvMy": "My downloads",
+  "soonT": "Tartil is coming soon, in sha Allah, to Google Play and Android Auto"
  },
  "m": {
   "trMore": "Other languages…",
