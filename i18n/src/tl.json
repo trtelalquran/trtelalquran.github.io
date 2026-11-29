@@ -1,8 +1,8 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
-    "hdT": "Hadith",
-    "kzT": "Sunnah",
+    "hdT": "Patnubay ng Propeta ﷺ",
+    "kzT": "Mga Sunnah at dhikr ng Propeta ﷺ",
     "hdShL": "Ibahagi ang hadith",
     "hdSrc": "Pinagmulan: Ensiklopedya ng Isinaling mga Hadith ng Propeta",
     "hdMore": "Paliwanag",

@@ -1,8 +1,8 @@
 {
  "name": "Tiếng Việt", "dir": "ltr", "loc": "vi-VN", "script": "latin",
  "t": {
-    "hdT": "Hadith",
-    "kzT": "Sunnah",
+    "hdT": "Sự chỉ dẫn của Nabi ﷺ",
+    "kzT": "Sunnah và lời tụng niệm của Nabi ﷺ",
     "hdShL": "Chia sẻ hadith",
     "hdSrc": "Nguồn: Bách khoa toàn thư Hadith của Nabi được dịch",
     "hdMore": "Giải thích",

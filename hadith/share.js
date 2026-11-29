@@ -39,10 +39,17 @@ window.trShareCard = async function (o) {
   hr(yFoot);
   /* التذييل (أيوب 2026-11-30): نصفان كل منهما موسّط؛ جهة البداية ترتيل وتحتها وصفها ثم الموقع، وجهة النهاية «المصدر» وتحتها اسمه وبجانبهما باركود صغير مفرّغ */
   const y0 = yFoot + 30, half = (W - 2 * P) / 2, cs1 = rtl ? W - P - half / 2 : P + half / 2, ce = rtl ? P + half / 2 : W - P - half / 2;
+  /* باركود صغير مفرّغ بلون النص (بلا خلفية) */
+  const qr = (url, X, Y) => { const q = qrcode(0, 'M'); q.addData(url); q.make(); const c = q.getModuleCount(), s = QS / c;
+    x.fillStyle = C.ink; for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) if (q.isDark(r, k)) x.fillRect(X + k * s, Y + r * s, s + .4, s + .4); };
+  /* ترتيل: النصوص موسّطة وباركود الموقع بجانبها في الطرف الخارجي */
+  x.font = '500 22px ' + BODY; const tw1 = Math.max(x.measureText(o.tagline || '').width, 200), gw1 = tw1 + 20 + QS;
+  const g1 = cs1 - gw1 / 2, q1 = rtl ? g1 + tw1 + 20 : g1, tc1 = rtl ? g1 + tw1 / 2 : g1 + QS + 20 + tw1 / 2;
   x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'center';
-  x.fillStyle = C.ink; x.font = '700 30px ' + BODY; x.fillText(o.siteName, cs1, y0 + 30);
-  x.fillStyle = C.mut; x.font = '500 22px ' + BODY; x.fillText(o.tagline || '', cs1, y0 + 66);
-  x.direction = 'ltr'; x.fillStyle = acc; x.font = '700 24px ' + BODY; x.fillText(o.siteLabel, cs1, y0 + 104);
+  x.fillStyle = C.ink; x.font = '700 30px ' + BODY; x.fillText(o.siteName, tc1, y0 + 30);
+  x.fillStyle = C.mut; x.font = '500 22px ' + BODY; x.fillText(o.tagline || '', tc1, y0 + 66);
+  x.direction = 'ltr'; x.fillStyle = acc; x.font = '700 24px ' + BODY; x.fillText(o.siteLabel, tc1, y0 + 104);
+  qr(o.siteUrl || 'https://trtel.vip', q1, y0 + 4);
   /* «المصدر: الاسم» يُقسم سطرين عند النقطتين بلا تغيير في الكلمات */
   const sl = String(o.srcLine || o.srcName || ''), m = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = m ? m[1].trim() : '', l2 = m ? m[2] : sl;
   x.direction = rtl ? 'rtl' : 'ltr';
@@ -52,7 +59,6 @@ window.trShareCard = async function (o) {
   const gx = ce - gw / 2, qx = rtl ? gx : gx + tw + 20, tc = rtl ? gx + QS + 20 + tw / 2 : gx + tw / 2;
   x.fillStyle = C.mut; x.font = f1; if (l1) x.fillText(l1, tc, y0 + 44);
   x.fillStyle = C.ink; x.font = f2; x.fillText(l2, tc, y0 + (l1 ? 84 : 64));
-  const q = qrcode(0, 'M'); q.addData(o.srcUrl); q.make(); const c = q.getModuleCount(), s = QS / c;
-  x.fillStyle = C.ink; for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) if (q.isDark(r, k)) x.fillRect(qx + k * s, y0 + 4 + r * s, s + .4, s + .4);
+  qr(o.srcUrl, qx, y0 + 4);
   return new Promise(r => cv.toBlob(r, 'image/png'));
 };

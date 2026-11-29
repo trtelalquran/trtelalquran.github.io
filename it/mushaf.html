@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/it.js?v=fbabc92f"></script>
+<script src="../i18n/it.js?v=ec1b2004"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -61,14 +61,14 @@ svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .ttl b{font:700 21px var(--display);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl small{display:block;font-size:11.5px;color:var(--mut)}
 /* الصلاة القادمة والباقي عليها مع شريط تقدّم، لمن فعّل أوقات الصلاة (أيوب 2026-11-30) */
-.pnx{flex:none;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:center;font-size:11.5px;line-height:1.2;color:var(--mut);white-space:nowrap}
+.pnx{flex:none;min-width:124px;display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:center;font-size:12.5px;line-height:1.2;color:var(--mut);white-space:nowrap}
 .pnx b{color:var(--ink);font-weight:700}
 .pnx span span{font-variant-numeric:tabular-nums}
-.pnx i{display:block;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.pnx i{display:block;height:4px;border-radius:3px;background:var(--line);overflow:hidden}
 .pnx u{display:block;height:100%;background:var(--rec);border-radius:3px}
 :root[data-theme="dark"] .pnx u{background:var(--gold)}
 /* الجوال: الاسم فوق والباقي تحته، وزر الرجوع أيقونة فقط ليبقى اسم السورة كاملًا */
-@media (max-width:520px){.pnx{font-size:10.5px}.pnx>span>b{display:block}.bar.haspn .back span{display:none}}
+@media (max-width:520px){.pnx{font-size:11.5px;min-width:0}.pnx>span>b{display:block}.bar.haspn .back span{display:none}}
 .ic{display:flex;gap:6px;align-items:center}
 .ib{width:36px;height:36px;justify-content:center}
 #bDock[aria-pressed="false"]{opacity:.5}
@@ -775,13 +775,13 @@ addEventListener('DOMContentLoaded', () => {
     let on = true; try { on = (JSON.parse(localStorage.getItem('prayer') || '{}').on) !== false; } catch (e) {}
     let n = null; try { n = on && window.TrtelPrayer && window.TrtelPrayer.next(); } catch (e) {}
     if (!n || !n.at) { el.hidden = true; el.parentNode.classList.remove('haspn'); return; }
-    const now = Date.now(), m = Math.max(0, Math.ceil((n.at - now) / 6e4)), tm = Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+    const now = Date.now(), x = Math.max(0, Math.ceil((n.at - now) / 1e3)), p2 = v => String(v).padStart(2, '0'), tm = Math.floor(x / 3600) + ':' + p2(Math.floor(x / 60) % 60) + ':' + p2(x % 60);
     document.getElementById('pnN').textContent = L ? ((L.t && L.t['pr_' + (n.k === 'asr' ? 'asrN' : n.k)]) || EN[n.k]) : AR[n.k];
     document.getElementById('pnL').textContent = L ? ((L.t && L.t.pr_left) || '{t} left').replace('{t}', tm) : 'بعد ' + tm;
     document.getElementById('pnB').style.width = (n.prev && n.at > n.prev ? Math.min(100, Math.max(0, (now - n.prev) / (n.at - n.prev) * 100)) : 0).toFixed(1) + '%';
     el.hidden = false; el.parentNode.classList.add('haspn');
   };
-  tick(); setInterval(tick, 15000); addEventListener('storage', tick);
+  tick(); setInterval(tick, 1000); addEventListener('storage', tick);
 });
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>

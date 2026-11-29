@@ -1,8 +1,8 @@
 {
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
-    "hdT": "Hadis",
-    "kzT": "Sünnet",
+    "hdT": "Peygamber'in ﷺ rehberliği",
+    "kzT": "Peygamber'in ﷺ sünnetleri ve zikirleri",
     "hdShL": "Hadisi paylaş",
     "hdSrc": "Kaynak: Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi",
     "hdMore": "Açıklama",

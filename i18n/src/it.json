@@ -1,8 +1,8 @@
 {
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
-    "hdT": "Hadith",
-    "kzT": "Sunna",
+    "hdT": "La guida del Profeta ﷺ",
+    "kzT": "Sunna e dhikr del Profeta ﷺ",
     "hdShL": "Condividi lo hadith",
     "hdSrc": "Fonte: Enciclopedia degli hadith profetici tradotti",
     "hdMore": "Spiegazione",

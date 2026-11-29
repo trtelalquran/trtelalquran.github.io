@@ -1,8 +1,8 @@
 {
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
-    "hdT": "Hadis",
-    "kzT": "Sunnat",
+    "hdT": "Payg'ambar ﷺ yo'llari",
+    "kzT": "Payg'ambar ﷺ sunnatlari va zikrlari",
     "hdShL": "Hadisni ulashish",
     "hdSrc": "Manba: Nabaviy hadislar ensiklopediyasi",
     "hdMore": "Sharh",

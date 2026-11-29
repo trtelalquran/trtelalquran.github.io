@@ -1,8 +1,8 @@
 {
  "name": "Shqip", "dir": "ltr", "loc": "sq-AL", "script": "latin",
  "t": {
-    "hdT": "Hadith",
-    "kzT": "Sunet",
+    "hdT": "Udhëzimi i Profetit ﷺ",
+    "kzT": "Sunetet dhe dhikri i Profetit ﷺ",
     "hdShL": "Ndaje hadithin",
     "hdSrc": "Burimi: Enciklopedia e haditheve profetike të përkthyera",
     "hdMore": "Shpjegimi",
