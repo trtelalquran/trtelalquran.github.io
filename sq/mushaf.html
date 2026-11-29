@@ -60,6 +60,15 @@ svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .ttl{text-align:center;line-height:1.25;min-width:0;flex:1}
 .ttl b{font:700 21px var(--display);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl small{display:block;font-size:11.5px;color:var(--mut)}
+/* الصلاة القادمة والباقي عليها مع شريط تقدّم، لمن فعّل أوقات الصلاة (أيوب 2026-11-30) */
+.pnx{flex:none;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:center;font-size:11.5px;line-height:1.2;color:var(--mut);white-space:nowrap}
+.pnx b{color:var(--ink);font-weight:700}
+.pnx span span{font-variant-numeric:tabular-nums}
+.pnx i{display:block;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.pnx u{display:block;height:100%;background:var(--rec);border-radius:3px}
+:root[data-theme="dark"] .pnx u{background:var(--gold)}
+/* الجوال: الاسم فوق والباقي تحته، وزر الرجوع أيقونة فقط ليبقى اسم السورة كاملًا */
+@media (max-width:520px){.pnx{font-size:10.5px}.pnx>span>b{display:block}.bar.haspn .back span{display:none}}
 .ic{display:flex;gap:6px;align-items:center}
 .ib{width:36px;height:36px;justify-content:center}
 #bDock[aria-pressed="false"]{opacity:.5}
@@ -251,6 +260,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 <div class="trov" id="trAll" hidden></div>
 <header class="bar">
   <a class="back" id="back" href="./"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span data-i="back">Kthehu te radioja</span></a>
+  <div class="pnx" id="pnx" hidden><span><b id="pnN"></b> <span id="pnL"></span></span><i><u id="pnB"></u></i></div>
   <div class="ttl"><b id="tS">المصحف</b><small id="tP">&nbsp;</small></div>
   <div class="ic">
     <button class="ib" id="bFs" type="button" hidden><svg viewBox="0 0 24 24"><path id="fsI" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -753,6 +763,26 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   getJ('mushaf/meta.json').then(m => { META = m; fromHash(true); })
     .catch(() => { $('pgA').innerHTML = '<div class="err">' + T('errLoad') + '<br><button class="more" type="button" onclick="location.reload()">' + T('retry') + '</button></div>'; });
 })();
+</script>
+<script src="../prayer/core.js?v=1" defer></script>
+<script src="../prayer/prayer.js?v=1" defer></script>
+<script>
+/* رأس المصحف: «الظهر بعد 2:15» بشريط تقدّم، من نفس حساب أوقات الصلاة وإعداداتها، ويختفي إن أُطفئت */
+addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('pnx'), L = window.TRL || null; if (!el) return;
+  const AR = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, EN = { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
+  const tick = () => {
+    let on = true; try { on = (JSON.parse(localStorage.getItem('prayer') || '{}').on) !== false; } catch (e) {}
+    let n = null; try { n = on && window.TrtelPrayer && window.TrtelPrayer.next(); } catch (e) {}
+    if (!n || !n.at) { el.hidden = true; el.parentNode.classList.remove('haspn'); return; }
+    const now = Date.now(), m = Math.max(0, Math.ceil((n.at - now) / 6e4)), tm = Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+    document.getElementById('pnN').textContent = L ? ((L.t && L.t['pr_' + (n.k === 'asr' ? 'asrN' : n.k)]) || EN[n.k]) : AR[n.k];
+    document.getElementById('pnL').textContent = L ? ((L.t && L.t.pr_left) || '{t} left').replace('{t}', tm) : 'بعد ' + tm;
+    document.getElementById('pnB').style.width = (n.prev && n.at > n.prev ? Math.min(100, Math.max(0, (now - n.prev) / (n.at - n.prev) * 100)) : 0).toFixed(1) + '%';
+    el.hidden = false; el.parentNode.classList.add('haspn');
+  };
+  tick(); setInterval(tick, 15000); addEventListener('storage', tick);
+});
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
 </body>

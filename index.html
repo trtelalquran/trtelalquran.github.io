@@ -693,7 +693,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
 /* حديث اليوم: من HadeethEnc.com حرفيًا (الصحيح والحسن فقط، hadith/<lang>.json) */
 /* صف التبويبات اليومية: البطاقات جنب بعض، والمضغوط يظهر تحتها (طلب أيوب 2026-11-29) */
 .dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.dtabs button{flex:1 1 0;min-width:0;padding:9px 10px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--rec);font:700 14.5px/1.4 var(--body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtabs button{flex:1 1 auto;min-width:0;padding:9px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--rec);font:700 14.5px/1.4 var(--body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :root[data-theme="dark"] .dtabs button{border-color:var(--line);color:var(--gold)}
 :root[data-skin="blue"] .dtabs button{border:0;border-radius:999px;background:var(--card)}
 .dtabs button[aria-selected="true"],:root[data-skin="blue"] .dtabs button[aria-selected="true"],:root[data-theme="dark"] .dtabs button[aria-selected="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
@@ -820,7 +820,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">ترتيل قريبًا بمشيئة الله في متجر أندرويد وأندرويد أوتو</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>آية وتفسير</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>حديث نبوي</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>كنز نبوي</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>آية وتفسير</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>من هدي النبي ﷺ</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>سنّة وذكر</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">آية وتفسير</h2><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="شارك الآية"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -834,13 +834,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p class="hds" id="ays"></p>
     </aside>
     <aside class="hdy" id="hdy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="hdT">حديث نبوي</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="شارك الحديث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="hdT">من هدي النبي ﷺ</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="شارك الحديث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">المصدر: موسوعة الأحاديث النبوية</span> · <span data-i18n="hdMore">الشرح</span></a>
     </aside>
     <aside class="hdy" id="kzy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="kzT">كنز نبوي</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="شارك الحديث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="kzT">سنّة وذكر</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="شارك الحديث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">المصدر: موسوعة الأحاديث النبوية</span> · <span data-i18n="hdMore">الشرح</span></a>
