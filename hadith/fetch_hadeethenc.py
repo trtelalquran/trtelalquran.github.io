@@ -81,7 +81,13 @@ def deck(CATS, OUT, titles, skip=()):
     row = lambda h: [h['id'], h.get('hadeeth'), h.get('attribution'), h.get('grade')]
 
     def save(lang, rows):
-        with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8') as f:
+        fn = os.path.join(OUT, lang + '.json')
+        try: old = json.load(open(fn, encoding='utf-8')).get('h', [])
+        except Exception: old = []
+        if rows == old: return                     # لا تغيير: لا نعيد الكتابة (التحديث الشهري لا يصنع commit فارغًا)
+        if len(rows) < len(old) * 0.8:             # نقص كبير غالبًا عطل مؤقت في الموسوعة: نبقي الملف القديم
+            print('KEEP OLD', fn, len(old), '->', len(rows)); return
+        with open(fn, 'w', encoding='utf-8') as f:
             json.dump({'src': 'HadeethEnc.com', 'fetched': stamp, 'h': rows}, f, ensure_ascii=False, separators=(',', ':'))
 
     save('ar', [row(h) for h in kept])
