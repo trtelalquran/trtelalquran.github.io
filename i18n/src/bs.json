@@ -2,6 +2,7 @@
  "name": "Bosanski", "dir": "ltr", "loc": "bs-BA", "script": "latin",
  "t": {
     "hdT": "Hadis dana",
+    "kzT": "Sunnet dana",
     "hdShL": "Podijeli hadis",
     "hdSrc": "Izvor: Enciklopedija prevedenih vjerovjesničkih hadisa",
     "hdMore": "Pojašnjenje",

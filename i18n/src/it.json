@@ -2,6 +2,7 @@
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
     "hdT": "Hadith del giorno",
+    "kzT": "Sunna del giorno",
     "hdShL": "Condividi lo hadith",
     "hdSrc": "Fonte: Enciclopedia degli hadith profetici tradotti",
     "hdMore": "Spiegazione",

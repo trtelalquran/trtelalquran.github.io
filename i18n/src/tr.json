@@ -2,6 +2,7 @@
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
     "hdT": "Günün hadisi",
+    "kzT": "Günün sünneti",
     "hdShL": "Hadisi paylaş",
     "hdSrc": "Kaynak: Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi",
     "hdMore": "Açıklama",

@@ -21,6 +21,11 @@ CATS = {'12': 'فضائل القرآن', '272': 'فضائل القرآن الك�
         '31': 'آداب قراءة القرآن وحملته', '285': 'آداب تلاوة القرآن الكريم', '13': 'معنى القرآن وأوصافه'}
 # أحاديث صحيحة صنّفتها الموسوعة هنا لكن موضوعها ليس القرآن (اختيار للعرض فقط، لا تعديل لنص)
 SKIP = {'65804', '66318'}
+# «كنز اليوم»: السنن والأذكار وفضائلها (طلب أيوب 2026-11-29) → hadith/kanz/<lang>.json بالشروط نفسها
+KANZ = {'278': 'فضائل الذكر', '300': 'فوائد ذكر الله عز وجل', '301': 'أذكار الصباح والمساء', '302': 'الأذكار المطلقة',
+        '303': 'أذكار الدخول والخروج من المنزل', '305': 'أذكار الدخول والخروج من الخلاء', '306': 'أذكار الدخول والخروج من المسجد',
+        '308': 'الأذكار للأمور العارضة', '290': 'آداب الأكل والشرب', '293': 'آداب النوم والاستيقاظ', '296': 'آداب العطاس والتثاؤب',
+        '441': 'فضل الوضوء', '483': 'السنن الرواتب', '489': 'صلاة الضحى'}
 
 
 def get(path, **q):
@@ -46,10 +51,8 @@ def site_langs():
     return [x[0] for x in json.loads(re.search(r'/\*LANGS\*/(.*?)/\*/LANGS\*/', s, re.S).group(1))]
 
 
-def main():
-    cats = get('categories/list/', language='ar')
-    for c in cats: print('CAT', c['id'], c.get('parent_id'), c.get('hadeeths_count'), c['title'])
-    titles = {c['id']: c['title'] for c in cats}
+def deck(CATS, OUT, titles, skip=()):
+    os.makedirs(OUT, exist_ok=True)
     for k, v in CATS.items():
         if titles.get(k) != v: sys.exit(f'category {k} changed: {titles.get(k)!r}')
     ids = []
@@ -58,7 +61,7 @@ def main():
         while True:
             r = get('hadeeths/list/', language='ar', category_id=cid, page=page, per_page=100)
             for h in r.get('data', []):
-                if h['id'] not in ids and h['id'] not in SKIP: ids.append(h['id'])
+                if h['id'] not in ids and h['id'] not in SKIP and h['id'] not in skip: ids.append(h['id'])
             m = r.get('meta', {})
             if int(m.get('current_page', page)) >= int(m.get('last_page', page)): break
             page += 1
@@ -68,12 +71,13 @@ def main():
     kept = [h for h in ar if ok_grade(h.get('grade'))]
     for h in ar:
         if h not in kept: print('DROP', h['id'], h.get('grade'), h.get('title'))
-    print('kept', len(kept), 'of', len(ar))
+    print(OUT, 'kept', len(kept), 'of', len(ar))
+    for h in kept: print('KEEP', h['id'], h.get('grade'), '|', (h.get('title') or '')[:90])
     stamp = time.strftime('%Y-%m-%d')
     row = lambda h: [h['id'], h.get('hadeeth'), h.get('attribution'), h.get('grade')]
 
     def save(lang, rows):
-        with open(os.path.join(HERE, lang + '.json'), 'w', encoding='utf-8') as f:
+        with open(os.path.join(OUT, lang + '.json'), 'w', encoding='utf-8') as f:
             json.dump({'src': 'HadeethEnc.com', 'fetched': stamp, 'h': rows}, f, ensure_ascii=False, separators=(',', ':'))
 
     save('ar', [row(h) for h in kept])
@@ -94,6 +98,13 @@ def main():
         if l in got:
             save(l, [row(got[l][h['id']]) for h in kept if h['id'] in got[l]])
             print(l, len(got[l]))
+    return kept
+
+
+def main():
+    titles = {c['id']: c['title'] for c in get('categories/list/', language='ar')}
+    kept = deck(CATS, HERE, titles)
+    deck(KANZ, os.path.join(HERE, 'kanz'), titles, skip={h['id'] for h in kept})
     # رابط الشرح في الموسوعة
     try:
         req = urllib.request.Request(f'https://hadeethenc.com/ar/browse/hadith/{kept[0]["id"]}', headers={'User-Agent': 'Mozilla/5.0'})

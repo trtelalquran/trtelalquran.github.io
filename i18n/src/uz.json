@@ -2,6 +2,7 @@
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
     "hdT": "Kun hadisi",
+    "kzT": "Kun sunnati",
     "hdShL": "Hadisni ulashish",
     "hdSrc": "Manba: Nabaviy hadislar ensiklopediyasi",
     "hdMore": "Sharh",

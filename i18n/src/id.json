@@ -2,6 +2,7 @@
  "name": "Bahasa Indonesia", "dir": "ltr", "loc": "id-ID", "script": "latin",
  "t": {
     "hdT": "Hadis hari ini",
+    "kzT": "Sunnah hari ini",
     "hdShL": "Bagikan hadis",
     "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",
     "hdMore": "Penjelasan",

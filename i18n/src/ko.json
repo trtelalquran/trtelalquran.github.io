@@ -2,6 +2,7 @@
  "name": "한국어", "dir": "ltr", "loc": "ko-KR", "script": "other",
  "t": {
     "hdT": "오늘의 하디스",
+    "kzT": "오늘의 순나",
     "hdShL": "하디스 공유",
     "hdSrc": "출처: 번역된 예언자 하디스 백과사전",
     "hdMore": "해설",

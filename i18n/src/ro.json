@@ -2,6 +2,7 @@
  "name": "Română", "dir": "ltr", "loc": "ro-RO", "script": "latin",
  "t": {
     "hdT": "Hadithul zilei",
+    "kzT": "Sunna zilei",
     "hdShL": "Distribuie hadithul",
     "hdSrc": "Sursa: Enciclopedia hadithurilor profetice traduse",
     "hdMore": "Explicație",

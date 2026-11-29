@@ -2,6 +2,7 @@
  "name": "Shqip", "dir": "ltr", "loc": "sq-AL", "script": "latin",
  "t": {
     "hdT": "Hadithi i ditës",
+    "kzT": "Suneti i ditës",
     "hdShL": "Ndaje hadithin",
     "hdSrc": "Burimi: Enciklopedia e haditheve profetike të përkthyera",
     "hdMore": "Shpjegimi",
