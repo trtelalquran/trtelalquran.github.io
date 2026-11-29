@@ -21,6 +21,8 @@ jobs:
         with: { python-version: '3.12' }
       - name: Fetch
         run: python hadith/fetch_hadeethenc.py
+        env:
+          DISCOVER: ${{ github.event_name == 'push' && '1' || '' }}   # على فروع العمل فقط: يطبع المرشحات للمراجعة
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

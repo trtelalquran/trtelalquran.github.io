@@ -111,10 +111,43 @@ def deck(CATS, OUT, titles, skip=()):
     return kept
 
 
+def discover(known):
+    """استكشاف (عند الدفع على فرع عمل فقط): يطبع كل صحيح/حسن في الموسوعة يذكر القرآن وليس في القوائم، ليُراجع يدويًا قبل إضافته."""
+    cats = get('categories/list/', language='ar')
+    ids, where = [], {}
+    for c in cats:
+        page = 1
+        while True:
+            try: r = get('hadeeths/list/', language='ar', category_id=c['id'], page=page, per_page=100)
+            except Exception as e: print('DISC FAIL cat', c['id'], e); break
+            for h in r.get('data', []):
+                where.setdefault(h['id'], []).append(c['id'] + ':' + c['title'])
+                if h['id'] not in ids: ids.append(h['id'])
+            m = r.get('meta', {})
+            if int(m.get('current_page', page)) >= int(m.get('last_page', page)): break
+            page += 1
+    print('DISC total hadiths', len(ids), 'categories', len(cats))
+    def one(i):
+        try: return get('hadeeths/one/', language='ar', id=i)
+        except Exception as e: print('DISC FAIL', i, e); return None
+    with ThreadPoolExecutor(6) as ex: allh = [h for h in ex.map(one, ids) if h]
+    kw = re.compile(r'القرآن|قرآن|سورة|السور|المصحف|آية|آيات|الآي|تلاو|يتلو|قرأ|يقرأ|اقرأ|اقرؤوا|قراءة|الفاتحة|أم الكتاب|البقرة|الكهف|الإخلاص|المعوذ|كتاب الله')
+    strip = lambda t: re.sub(r'[\u064b-\u0652\u0670\u0640]', '', t or '')
+    n = 0
+    for h in sorted(allh, key=lambda h: int(h['id'])):
+        if h['id'] in known or not ok_grade(h.get('grade')): continue
+        t = strip(h.get('hadeeth'))
+        if not kw.search(t): continue
+        n += 1
+        print('DISC', h['id'], '|', h.get('grade'), '|', ' ; '.join(where.get(h['id'], [])), '|', len(t), '|', t[:420].replace('\n', ' '))
+    print('DISC matched', n)
+
+
 def main():
     titles = {c['id']: c['title'] for c in get('categories/list/', language='ar')}
     kept = deck(CATS, HERE, titles)
-    deck(KANZ, os.path.join(HERE, 'kanz'), titles, skip={h['id'] for h in kept} | KANZ_SKIP)
+    kz = deck(KANZ, os.path.join(HERE, 'kanz'), titles, skip={h['id'] for h in kept} | KANZ_SKIP)
+    if os.environ.get('DISCOVER'): discover({h['id'] for h in kept})
     # رابط الشرح في الموسوعة
     try:
         req = urllib.request.Request(f'https://hadeethenc.com/ar/browse/hadith/{kept[0]["id"]}', headers={'User-Agent': 'Mozilla/5.0'})
