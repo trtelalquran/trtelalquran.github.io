@@ -1,8 +1,8 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
-    "hdT": "Hadisin yau",
-    "kzT": "Sunnar yau",
+    "hdT": "Hadisi",
+    "kzT": "Sunna",
     "hdShL": "Raba hadisin",
     "hdSrc": "Tushe: Kundin Hadisan Annabi",
     "hdMore": "Bayani",

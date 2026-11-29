@@ -1,8 +1,8 @@
 {
  "name": "Azərbaycanca", "dir": "ltr", "loc": "az-AZ", "script": "latin",
  "t": {
-    "hdT": "Günün hədisi",
-    "kzT": "Günün sünnəsi",
+    "hdT": "Hədis",
+    "kzT": "Sünnə",
     "hdShL": "Hədisi paylaş",
     "hdSrc": "Mənbə: Tərcümə olunmuş Nəbəvi hədislər ensiklopediyası",
     "hdMore": "İzah",

@@ -1,8 +1,8 @@
 {
  "name": "Bahasa Melayu", "dir": "ltr", "loc": "ms-MY", "script": "latin",
  "t": {
-    "hdT": "Hadis hari ini",
-    "kzT": "Sunnah hari ini",
+    "hdT": "Hadis",
+    "kzT": "Sunnah",
     "hdShL": "Kongsi hadis",
     "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",
     "hdMore": "Penjelasan",

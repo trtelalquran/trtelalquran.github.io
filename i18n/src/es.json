@@ -5,8 +5,8 @@
   "script": "latin",
   "latinSurahs": true,
   "t": {
-    "hdT": "Hadiz del día",
-    "kzT": "Sunna del día",
+    "hdT": "Hadiz",
+    "kzT": "Sunna",
     "hdShL": "Compartir el hadiz",
     "hdSrc": "Fuente: Enciclopedia de hadices proféticos traducidos",
     "hdMore": "Explicación",

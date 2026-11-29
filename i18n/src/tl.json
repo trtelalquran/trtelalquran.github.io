@@ -1,8 +1,8 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
-    "hdT": "Hadith ng araw",
-    "kzT": "Sunnah ng araw",
+    "hdT": "Hadith",
+    "kzT": "Sunnah",
     "hdShL": "Ibahagi ang hadith",
     "hdSrc": "Pinagmulan: Ensiklopedya ng Isinaling mga Hadith ng Propeta",
     "hdMore": "Paliwanag",

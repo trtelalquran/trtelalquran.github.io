@@ -1,8 +1,8 @@
 {
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
-    "hdT": "Hadithi ya leo",
-    "kzT": "Sunna ya leo",
+    "hdT": "Hadithi",
+    "kzT": "Sunna",
     "hdShL": "Shiriki hadithi",
     "hdSrc": "Chanzo: Ensaiklopidia ya Hadithi za Mtume",
     "hdMore": "Maelezo",
