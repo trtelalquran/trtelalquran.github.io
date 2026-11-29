@@ -13,7 +13,7 @@
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
     m_kuwait: 'الكويت', m_qatar: 'قطر', m_singapore: 'سنغافورة وماليزيا وإندونيسيا', m_turkey: 'رئاسة الشؤون الدينية التركية', m_isna: 'أمريكا الشمالية',
-    m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_oman: 'عُمان', m_france: 'فرنسا'
+    m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_france: 'فرنسا'
   };
   const S_EN = {
     h: 'Prayer times', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
@@ -23,7 +23,7 @@
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
     m_kuwait: 'Kuwait', m_qatar: 'Qatar', m_singapore: 'Singapore, Malaysia and Indonesia', m_turkey: 'Diyanet (Türkiye)', m_isna: 'North America (ISNA)',
-    m_algeria: 'Algeria', m_morocco: 'Morocco', m_tunisia: 'Tunisia', m_jordan: 'Jordan', m_oman: 'Oman', m_france: 'France'
+    m_algeria: 'Algeria', m_morocco: 'Morocco', m_tunisia: 'Tunisia', m_jordan: 'Jordan', m_france: 'France'
   };
   /* النصوص: العربية في الصفحة العربية، وفي صفحات اللغات من نصوص اللغة (مفاتيح pr_*) إن وُجدت وإلا الإنجليزية */
   const t = k => AR ? S_AR[k] : ((TRL.t && TRL.t['pr_' + k]) || S_EN[k]);

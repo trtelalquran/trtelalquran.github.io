@@ -75,7 +75,6 @@
     morocco: { f: 19, i: 17, adj: { maghrib: 3 } },
     tunisia: { f: 18, i: 18, adj: { maghrib: 3 } },
     jordan: { f: 18, i: 18, adj: { maghrib: 6 } },
-    oman: { f: 17.7, i: 18, adj: { maghrib: 6 } },
     france: { f: 12, i: 12 }
   };
   const KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -113,7 +112,7 @@
   /* الطريقة المعتمدة في كل بلد (تلقائيًا)، والمذهب الحنفي افتراضي حيث يغلب */
   const BY_CC = {
     SA: 'umm', YE: 'umm', EG: 'egypt', SD: 'egypt', LY: 'egypt', SY: 'egypt', LB: 'egypt', IQ: 'mwl', PS: 'egypt',
-    AE: 'dubai', KW: 'kuwait', QA: 'qatar', BH: 'umm', OM: 'oman', JO: 'jordan', DZ: 'algeria', MA: 'morocco', TN: 'tunisia', FR: 'france',
+    AE: 'dubai', KW: 'kuwait', QA: 'qatar', BH: 'umm', JO: 'jordan', DZ: 'algeria', MA: 'morocco', TN: 'tunisia', FR: 'france',
     TR: 'turkey', PK: 'karachi', IN: 'karachi', BD: 'karachi', AF: 'karachi',
     SG: 'singapore', MY: 'singapore', ID: 'singapore', BN: 'singapore', US: 'isna', CA: 'isna'
   };
