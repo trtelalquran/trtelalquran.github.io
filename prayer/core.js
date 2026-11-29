@@ -71,7 +71,6 @@
     singapore: { f: 20, i: 18, adj: { dhuhr: 1 }, up: true },
     turkey: { f: 18, i: 17, adj: { sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7 } },
     isna: { f: 15, i: 15, adj: { dhuhr: 1 } },
-    tehran: { f: 17.7, i: 14, mg: 4.5 },
     algeria: { f: 18, i: 17, adj: { maghrib: 3 } },
     morocco: { f: 19, i: 17, adj: { maghrib: 3 } },
     tunisia: { f: 18, i: 18, adj: { maghrib: 3 } },
@@ -115,7 +114,7 @@
   const BY_CC = {
     SA: 'umm', YE: 'umm', EG: 'egypt', SD: 'egypt', LY: 'egypt', SY: 'egypt', LB: 'egypt', IQ: 'mwl', PS: 'egypt',
     AE: 'dubai', KW: 'kuwait', QA: 'qatar', BH: 'umm', OM: 'oman', JO: 'jordan', DZ: 'algeria', MA: 'morocco', TN: 'tunisia', FR: 'france',
-    TR: 'turkey', IR: 'tehran', PK: 'karachi', IN: 'karachi', BD: 'karachi', AF: 'karachi',
+    TR: 'turkey', PK: 'karachi', IN: 'karachi', BD: 'karachi', AF: 'karachi',
     SG: 'singapore', MY: 'singapore', ID: 'singapore', BN: 'singapore', US: 'isna', CA: 'isna'
   };
   const HANAFI_CC = { PK: 1, IN: 1, BD: 1, AF: 1, TR: 1 };
