@@ -6,7 +6,7 @@
   const C = window.TrtelPrayerCore; if (!C) return;
   const TRL = window.TRL || null, AR = !TRL, B = TRL ? '../' : '';
   const S_AR = {
-    h: 'أوقات الصلاة', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
+    h: 'أوقات الصلاة', hIn: 'مواقيت الصلاة في {c}', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
     fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', fmtL: 'صيغة الوقت', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
     ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت',
@@ -16,7 +16,7 @@
     m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_france: 'فرنسا'
   };
   const S_EN = {
-    h: 'Prayer times', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
+    h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
     fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', fmtL: 'Time format', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
     ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent',
@@ -141,9 +141,8 @@ html.cmp .prs,html.cmp .prl{display:none!important}
   :root[data-skin="blue"] .prcol>.prl{background:var(--card);border:0;border-radius:28px;padding:20px 24px;margin:14px 0 0}
   :root[data-skin="blue"] .prcol>.lists{padding:20px 24px!important;margin-top:14px}
 }
-.prl .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
-.prl .ph h2{margin:0}
-.prl .ph button{all:unset;cursor:pointer;font-size:13.5px;color:var(--mut);border-bottom:1px dashed var(--mut);white-space:nowrap}
+.prl .ph{font:700 24px/1.4 var(--display,var(--body));color:var(--ink);text-align:center;margin:0 0 12px;text-wrap:balance}
+.prl .ph button{all:unset;cursor:pointer;border-bottom:1px dashed var(--mut)}
 .prl .bg{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--rec);color:#fff;border-radius:16px;padding:12px 16px}
 .prl .bg>b{font:700 40px/1.2 var(--display,var(--body));min-width:0}
 .prl .bg>span{display:flex;flex-direction:column;align-items:flex-end;flex:none}
@@ -219,7 +218,7 @@ html.cmp .prs,html.cmp .prl{display:none!important}
     const T2 = day(now + 86400000), i0 = FIVE.indexOf(n.k);
     const rest = [1, 2, 3, 4].map(j => { const k = FIVE[(i0 + j) % 5], wrap = n.tomorrow || i0 + j >= 5; return [k, wrap ? T2[k] : T[k]]; });
     cardAt = n.at;
-    card.innerHTML = '<div class="ph"><h2 class="sec">' + esc(t('h')) + '</h2><button type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(cname(c)) + '</button></div>' +
+    card.innerHTML = '<h2 class="ph">' + esc(t('hIn')).replace('{c}', '<button type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(cname(c)) + '</button>') + '</h2>' +
       '<div class="bg"><b>' + esc(t(NAMES[n.k])) + '</b><span><span class="lf">' + esc(t('left')).replace('{t}', '<em>' + leftS(n.at - now) + '</em>') + '</span><small>' + esc(fmt(n.at, true)) + '</small></span></div>' +
       '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
       '<ul>' + rest.map(r => '<li><span>' + esc(t(NAMES[r[0]])) + '</span><b>' + esc(fmt(r[1], true)) + '</b></li>').join('') + '</ul>';
