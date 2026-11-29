@@ -148,7 +148,13 @@
   "prevL": "前へ",
   "navL": "メニュー",
   "nvMy": "マイダウンロード",
-  "soonT": "タルティールは、インシャーアッラー、まもなく Google Play と Android Auto に登場します"
+  "soonT": "タルティールは、インシャーアッラー、まもなく Google Play と Android Auto に登場します",
+  "pr_h": "礼拝時刻", "pr_show": "礼拝時刻を表示", "pr_city": "都市", "pr_here": "現在地", "pr_search": "都市を検索", "pr_none": "該当なし",
+  "pr_asr": "アスルの時刻", "pr_asrStd": "標準（シャーフィイー、マーリキー、ハンバリー）", "pr_asrHan": "ハナフィー", "pr_method": "計算方法", "pr_auto": "国に応じて自動", "pr_fajr": "ファジュル",
+  "pr_sunrise": "日の出", "pr_dhuhr": "ズフル", "pr_asrN": "アスル", "pr_maghrib": "マグリブ", "pr_isha": "イシャー", "pr_left": "あと {t}",
+  "pr_locFail": "現在地を取得できませんでした", "pr_note": "時刻は端末上で計算され、お近くのモスクの時刻表と1〜2分異なる場合があります。", "pr_ntf": "礼拝時刻のお知らせ", "pr_ntfOn": "礼拝時刻に通知", "pr_snd": "アラート", "pr_sndSound": "音とバイブレーション",
+  "pr_sndVib": "バイブレーションのみ", "pr_sndSil": "サイレント", "pr_pre": "礼拝前のライブ通知", "pr_off": "オフ", "pr_min": "{n} 分", "pr_dis": "通知が消えるまでの時間",
+  "pr_fmtL": "時刻の表示形式", "pr_h12": "12時間制", "pr_h24": "24時間制"
  },
  "m": {
   "trMore": "その他の言語…",
