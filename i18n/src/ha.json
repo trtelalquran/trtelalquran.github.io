@@ -5,9 +5,8 @@
     "ayShL": "Raba ayar",
     "ayMore": "Karanta cikakken tafsiri",
     "ayMu": "Karanta ta a Mushafi",
-    "ayHr": "Tana canzawa kowace sa'a, bisa jerin Mushafi",
-    "hdT": "Hadisin yau",
-    "kzT": "Sunnar yau",
+    "hdT": "Hadisi",
+    "kzT": "Sunna",
     "hdShL": "Raba hadisin",
     "hdSrc": "Tushe: Kundin Hadisan Annabi",
     "hdMore": "Bayani",
@@ -79,7 +78,13 @@
   "prevL": "Na baya",
   "navL": "Menu",
   "nvMy": "Abubuwan da na sauke",
-  "soonT": "Tartil na zuwa nan ba da daɗewa ba, in Allah ya yarda, a Google Play da Android Auto"
+  "soonT": "Tartil na zuwa nan ba da daɗewa ba, in Allah ya yarda, a Google Play da Android Auto",
+  "pr_h": "Lokutan sallah", "pr_show": "Nuna lokutan sallah", "pr_city": "Gari", "pr_here": "Inda nake yanzu", "pr_search": "Nemo garinku", "pr_none": "Babu sakamako",
+  "pr_asr": "Lokacin La’asar", "pr_asrStd": "Na gama-gari (Shafi’i, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Hanyar lissafi", "pr_auto": "Kai tsaye bisa ƙasa", "pr_fajr": "Asuba",
+  "pr_sunrise": "Fitowar rana", "pr_dhuhr": "Azahar", "pr_asrN": "La’asar", "pr_maghrib": "Magariba", "pr_isha": "Isha", "pr_left": "saura {t}",
+  "pr_locFail": "An kasa gano inda kuke", "pr_note": "Ana lissafin lokutan a na’urarku, kuma suna iya bambanta da minti ɗaya ko biyu daga jadawalin masallacinku.", "pr_ntf": "Faɗakarwar lokacin sallah", "pr_ntfOn": "Sanar da ni a lokacin sallah", "pr_snd": "Faɗakarwa", "pr_sndSound": "Sauti da girgiza",
+  "pr_sndVib": "Girgiza kawai", "pr_sndSil": "Shiru", "pr_pre": "Sanarwa kai tsaye kafin sallah", "pr_off": "A kashe", "pr_min": "Minti {n}", "pr_dis": "Sanarwar za ta ɓace bayan",
+  "pr_fmtL": "Tsarin lokaci", "pr_h12": "Awa 12", "pr_h24": "Awa 24", "pr_fmtAuto": "Kai tsaye (bisa na’ura)"
  },
  "m": {
   "trMore": "Wasu harsuna…",

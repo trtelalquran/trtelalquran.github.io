@@ -8,9 +8,8 @@
     "ayShL": "Deel het vers",
     "ayMore": "Lees de volledige uitleg",
     "ayMu": "Lees het in de Mushaf",
-    "ayHr": "Wisselt elk uur, in de volgorde van de Mushaf",
-    "hdT": "Hadith van de dag",
-    "kzT": "Soenna van de dag",
+    "hdT": "Hadith",
+    "kzT": "Soenna",
     "hdShL": "Deel de hadith",
     "hdSrc": "Bron: Encyclopedie van vertaalde profetische hadiths",
     "hdMore": "Uitleg",
@@ -158,7 +157,13 @@
   "prevL": "Vorige",
   "navL": "Menu",
   "nvMy": "Downloads",
-  "soonT": "Tartil binnenkort, als Allah het wil, op Google Play en Android Auto"
+  "soonT": "Tartil binnenkort, als Allah het wil, op Google Play en Android Auto",
+  "pr_h": "Gebedstijden", "pr_show": "Gebedstijden tonen", "pr_city": "Stad", "pr_here": "Mijn huidige locatie", "pr_search": "Zoek je stad", "pr_none": "Geen resultaten",
+  "pr_asr": "Asr-tijd", "pr_asrStd": "Standaard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Berekeningsmethode", "pr_auto": "Automatisch per land", "pr_fajr": "Fajr",
+  "pr_sunrise": "Zonsopkomst", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "nog {t}",
+  "pr_locFail": "Je locatie kon niet worden bepaald", "pr_note": "De tijden worden op je apparaat berekend en kunnen een of twee minuten afwijken van het rooster van je moskee.", "pr_ntf": "Melding gebedstijd", "pr_ntfOn": "Melden op gebedstijd", "pr_snd": "Melding", "pr_sndSound": "Geluid en trillen",
+  "pr_sndVib": "Alleen trillen", "pr_sndSil": "Stil", "pr_pre": "Live melding vóór het gebed", "pr_off": "Uit", "pr_min": "{n} min", "pr_dis": "Melding verdwijnt na",
+  "pr_fmtL": "Tijdnotatie", "pr_h12": "12-uurs", "pr_h24": "24-uurs", "pr_fmtAuto": "Automatisch (zoals apparaat)"
  },
  "m": {
   "trMore": "Andere talen…",

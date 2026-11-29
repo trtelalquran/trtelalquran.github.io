@@ -5,9 +5,8 @@
     "ayShL": "Podijeli ajet",
     "ayMore": "Pročitaj cijelo tumačenje",
     "ayMu": "Pročitaj u Mushafu",
-    "ayHr": "Mijenja se svaki sat, redoslijedom Mushafa",
-    "hdT": "Hadis dana",
-    "kzT": "Sunnet dana",
+    "hdT": "Hadis",
+    "kzT": "Sunnet",
     "hdShL": "Podijeli hadis",
     "hdSrc": "Izvor: Enciklopedija prevedenih vjerovjesničkih hadisa",
     "hdMore": "Pojašnjenje",
@@ -79,7 +78,13 @@
   "prevL": "Prethodna",
   "navL": "Meni",
   "nvMy": "Preuzimanja",
-  "soonT": "Tartil uskoro, ako Bog da, na Google Playu i Android Autu"
+  "soonT": "Tartil uskoro, ako Bog da, na Google Playu i Android Autu",
+  "pr_h": "Namaska vremena", "pr_show": "Prikaži namaska vremena", "pr_city": "Grad", "pr_here": "Moja trenutna lokacija", "pr_search": "Potražite svoj grad", "pr_none": "Nema rezultata",
+  "pr_asr": "Vrijeme ikindije", "pr_asrStd": "Standardno (šafijski, malikijski, hanbelijski)", "pr_asrHan": "Hanefijski", "pr_method": "Metoda računanja", "pr_auto": "Automatski prema državi", "pr_fajr": "Sabah",
+  "pr_sunrise": "Izlazak sunca", "pr_dhuhr": "Podne", "pr_asrN": "Ikindija", "pr_maghrib": "Akšam", "pr_isha": "Jacija", "pr_left": "još {t}",
+  "pr_locFail": "Lokaciju nije moguće odrediti", "pr_note": "Vremena se računaju na vašem uređaju i mogu se razlikovati minutu ili dvije od takvima vaše džamije.", "pr_ntf": "Obavijest o namaskom vremenu", "pr_ntfOn": "Obavijesti kad nastupi namaz", "pr_snd": "Upozorenje", "pr_sndSound": "Zvuk i vibracija",
+  "pr_sndVib": "Samo vibracija", "pr_sndSil": "Nečujno", "pr_pre": "Obavijest uživo prije namaza", "pr_off": "Isključeno", "pr_min": "{n} min", "pr_dis": "Obavijest nestaje nakon",
+  "pr_fmtL": "Format vremena", "pr_h12": "12-satni", "pr_h24": "24-satni", "pr_fmtAuto": "Automatski (prema uređaju)"
  },
  "m": {
   "trMore": "Drugi jezici…",

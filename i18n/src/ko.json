@@ -5,9 +5,8 @@
     "ayShL": "구절 공유",
     "ayMore": "해설 전체 읽기",
     "ayMu": "무스하프에서 읽기",
-    "ayHr": "무스하프 순서대로 매시간 바뀝니다",
-    "hdT": "오늘의 하디스",
-    "kzT": "오늘의 순나",
+    "hdT": "하디스",
+    "kzT": "순나",
     "hdShL": "하디스 공유",
     "hdSrc": "출처: 번역된 예언자 하디스 백과사전",
     "hdMore": "해설",
@@ -78,7 +77,13 @@
   "prevL": "이전",
   "navL": "메뉴",
   "nvMy": "내 다운로드",
-  "soonT": "타르틸, 인샤알라 곧 Google Play와 Android Auto에서 만나요"
+  "soonT": "타르틸, 인샤알라 곧 Google Play와 Android Auto에서 만나요",
+  "pr_h": "예배 시간", "pr_show": "예배 시간 표시", "pr_city": "도시", "pr_here": "현재 위치", "pr_search": "도시 검색", "pr_none": "결과 없음",
+  "pr_asr": "아스르 시간", "pr_asrStd": "표준 (샤피이, 말리키, 한발리)", "pr_asrHan": "하나피", "pr_method": "계산 방식", "pr_auto": "국가에 따라 자동", "pr_fajr": "파즈르",
+  "pr_sunrise": "일출", "pr_dhuhr": "주흐르", "pr_asrN": "아스르", "pr_maghrib": "마그립", "pr_isha": "이샤", "pr_left": "{t} 남음",
+  "pr_locFail": "위치를 확인할 수 없습니다", "pr_note": "시간은 기기에서 계산되며 다니시는 모스크의 시간표와 1~2분 차이가 날 수 있습니다.", "pr_ntf": "예배 시간 알림", "pr_ntfOn": "예배 시간에 알림", "pr_snd": "알림 방식", "pr_sndSound": "소리와 진동",
+  "pr_sndVib": "진동만", "pr_sndSil": "무음", "pr_pre": "예배 전 실시간 알림", "pr_off": "끔", "pr_min": "{n}분", "pr_dis": "알림이 사라지는 시간",
+  "pr_fmtL": "시간 형식", "pr_h12": "12시간제", "pr_h24": "24시간제", "pr_fmtAuto": "자동 (기기 설정)"
  },
  "m": {
   "trMore": "다른 언어…",

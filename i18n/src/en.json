@@ -8,9 +8,8 @@
     "ayShL": "Share the verse",
     "ayMore": "Read the full explanation",
     "ayMu": "Read it in the Mushaf",
-    "ayHr": "Changes every hour, in Mushaf order",
-    "hdT": "Hadith of the day",
-    "kzT": "Sunnah of the day",
+    "hdT": "Hadith",
+    "kzT": "Sunnah",
     "hdShL": "Share the hadith",
     "hdSrc": "Source: Encyclopedia of Translated Prophetic Hadiths",
     "hdMore": "Explanation",
@@ -161,7 +160,13 @@
   "prevL": "Previous",
   "navL": "Menu",
   "nvMy": "My downloads",
-  "soonT": "Tartil is coming soon, in sha Allah, to Google Play and Android Auto"
+  "soonT": "Tartil is coming soon, in sha Allah, to Google Play and Android Auto",
+  "pr_h": "Prayer times", "pr_show": "Show prayer times", "pr_city": "City", "pr_here": "My current location", "pr_search": "Search for your city", "pr_none": "No results",
+  "pr_asr": "Asr time", "pr_asrStd": "Standard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Calculation method", "pr_auto": "Automatic by country", "pr_fajr": "Fajr",
+  "pr_sunrise": "Sunrise", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} left",
+  "pr_locFail": "Could not get your location", "pr_note": "Times are calculated on your device and may differ by a minute or two from your mosque timetable.", "pr_ntf": "Prayer time alert", "pr_ntfOn": "Notify at prayer time", "pr_snd": "Alert", "pr_sndSound": "Sound and vibration",
+  "pr_sndVib": "Vibration only", "pr_sndSil": "Silent", "pr_pre": "Live notification before prayer", "pr_off": "Off", "pr_min": "{n} min", "pr_dis": "Notification disappears after",
+  "pr_fmtL": "Time format", "pr_h12": "12-hour (AM/PM)", "pr_h24": "24-hour", "pr_fmtAuto": "Automatic (device)"
  },
  "m": {
   "trMore": "Other languages…",

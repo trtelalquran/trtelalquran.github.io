@@ -8,9 +8,8 @@
     "ayShL": "Partager le verset",
     "ayMore": "Lire l'explication complète",
     "ayMu": "Lire dans le Mushaf",
-    "ayHr": "Change chaque heure, dans l'ordre du Mushaf",
-    "hdT": "Hadith du jour",
-    "kzT": "Sunna du jour",
+    "hdT": "Hadith",
+    "kzT": "Sunna",
     "hdShL": "Partager le hadith",
     "hdSrc": "Source : Encyclopédie des hadiths prophétiques traduits",
     "hdMore": "Explication",
@@ -158,7 +157,13 @@
    "prevL": "Précédente",
    "navL": "Menu",
    "nvMy": "Téléchargés",
-   "soonT": "Tartil bientôt, in cha Allah, sur Google Play et Android Auto"
+   "soonT": "Tartil bientôt, in cha Allah, sur Google Play et Android Auto",
+    "pr_h": "Heures de prière", "pr_show": "Afficher les heures de prière", "pr_city": "Ville", "pr_here": "Ma position actuelle", "pr_search": "Recherchez votre ville", "pr_none": "Aucun résultat",
+    "pr_asr": "Heure de l’Asr", "pr_asrStd": "Standard (chafiite, malikite, hanbalite)", "pr_asrHan": "Hanafite", "pr_method": "Méthode de calcul", "pr_auto": "Automatique selon le pays", "pr_fajr": "Fajr",
+    "pr_sunrise": "Lever du soleil", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "dans {t}",
+    "pr_locFail": "Impossible d’obtenir votre position", "pr_note": "Les heures sont calculées sur votre appareil et peuvent différer d’une ou deux minutes du calendrier de votre mosquée.", "pr_ntf": "Alerte de l’heure de prière", "pr_ntfOn": "Notifier à l’heure de la prière", "pr_snd": "Alerte", "pr_sndSound": "Son et vibration",
+    "pr_sndVib": "Vibration seule", "pr_sndSil": "Silencieux", "pr_pre": "Notification en direct avant la prière", "pr_off": "Désactivée", "pr_min": "{n} min", "pr_dis": "La notification disparaît après",
+    "pr_fmtL": "Format de l’heure", "pr_h12": "12 heures", "pr_h24": "24 heures", "pr_fmtAuto": "Automatique (selon l’appareil)"
   },
   "m": {
     "trMore": "Autres langues…",

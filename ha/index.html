@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/ha.js?v=368291e0"></script>
+<script src="../i18n/ha.js?v=2160db01"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -691,7 +691,14 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
 :root[data-theme="dark"] .dtabs button{border-color:var(--line);color:var(--gold)}
 :root[data-skin="blue"] .dtabs button{border:0;border-radius:999px;background:var(--card)}
 .dtabs button[aria-selected="true"],:root[data-skin="blue"] .dtabs button[aria-selected="true"],:root[data-theme="dark"] .dtabs button[aria-selected="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
-html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs{display:none!important}
+/* مؤقت واحد لكل البطاقات: تتجدد مع كل صلاة (طلب أيوب 2026-11-29) */
+.dnext{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 6px;font:600 12.5px/1.6 var(--body);color:var(--mut)}
+.dnext svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dnext b{font:700 13.5px/1.6 var(--body);font-variant-numeric:tabular-nums;color:var(--rec)}
+:root[data-theme="dark"] .dnext b{color:var(--gold)}
+.dnext i{flex:1;height:4px;border-radius:99px;background:var(--soft);overflow:hidden}
+.dnext u{display:block;height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s linear}
+html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs,html.mread .dnext,html.embed .dnext,html.cmp .dnext{display:none!important}
 .hdy{margin-top:10px;padding:14px 18px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--panel)}
 :root[data-theme="dark"] .hdy{border-color:var(--line)}
 :root[data-skin="blue"] .hdy{border:0;border-radius:28px;background:var(--card)}
@@ -708,7 +715,7 @@ html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs{display:none!important}
 .hds{display:inline-block;line-height:1.6;font-size:12px;color:var(--mut);text-decoration:none}
 .hds:hover{text-decoration:underline}
 html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
-/* آية وتفسيرها كل ساعة: نص المصحف (مجمع الملك فهد) والمختصر في التفسير (مركز تفسير) وترجمات QuranEnc، حرفيًا، بترتيب المصحف */
+/* آية وتفسير (مع كل صلاة): نص المصحف (مجمع الملك فهد) والمختصر في التفسير (مركز تفسير) وترجمات QuranEnc، حرفيًا، بترتيب المصحف */
 @font-face{font-family:Hafs;src:url(../mushaf/uthmanic_hafs_v22.ttf) format('truetype');font-display:swap}
 .ayq{margin:10px 0 4px;font:400 23px/2.05 Hafs,var(--display);color:var(--ink);text-align:justify;text-align-last:center}
 .ayr{margin:6px 0 2px;font:400 15px/1.7 var(--body);color:var(--ink)}
@@ -724,7 +731,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 .aym{border:0;background:none;padding:2px 0;color:var(--rec);font:600 13px var(--body);cursor:pointer}
 .ayf{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 0 4px;font-size:13px;color:var(--mut)}
 .ayf a{color:inherit}
-html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
 .pcol{min-width:0}
 /* المصحف في العرض الواسع: القائمة الجانبية تنكمش إلى أيقونات ليتسع المكان للمصحف والإذاعة والأدوات */
 @media (min-width:920px) and (orientation:landscape) and (min-height:431px){
@@ -805,7 +811,8 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
       <p data-i18n="soonT">Tartil na zuwa nan ba da daɗewa ba, in Allah ya yarda, a Google Play da Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayT" hidden>Aya da tafsirinta</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Hadisin yau</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>Sunnar yau</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayT" hidden>Aya da tafsirinta</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Hadisi</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>Sunna</button></div>
+    <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Aya da tafsirinta</h2><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Raba ayar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="ayq" id="ayq" dir="rtl" lang="ar"></p>
@@ -813,17 +820,17 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
       <p class="ayr" id="ayr" hidden></p>
       <div class="ayc" id="ayc"><span class="ayl" id="ayl"></span><p class="ayt" id="ayt"></p><p class="ayt ayfn" id="ayfn" hidden></p></div>
       <button class="aym" id="aym" type="button" data-i18n="ayMore" hidden>Karanta cikakken tafsiri</button>
-      <p class="ayf"><a id="ayu" href="mushaf.html" data-i18n="ayMu">Karanta ta a Mushafi</a><span data-i18n="ayHr">Tana canzawa kowace sa&#x27;a, bisa jerin Mushafi</span></p>
+      <p class="ayf"><a id="ayu" href="mushaf.html" data-i18n="ayMu">Karanta ta a Mushafi</a></p>
       <p class="hds" id="ays"></p>
     </aside>
     <aside class="hdy" id="hdy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="hdT">Hadisin yau</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="hdT">Hadisi</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">Tushe: Kundin Hadisan Annabi</span> · <span data-i18n="hdMore">Bayani</span></a>
     </aside>
     <aside class="hdy" id="kzy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="kzT">Sunnar yau</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="kzT">Sunna</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">Tushe: Kundin Hadisan Annabi</span> · <span data-i18n="hdMore">Bayani</span></a>
@@ -1354,95 +1361,119 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
     const d = { title: T('title'), text: T('shareMsg'), url };
     if (navigator.share) navigator.share(d).catch(() => {}); else copy(T('shareMsg') + '\n' + url);
   };
-  /* ---------- حديث اليوم وكنز اليوم (HadeethEnc.com، النص والتخريج والدرجة كما هي) ----------
-     تبويبات جنب بعض، والمضغوط تظهر بطاقته تحتها (يُحفظ آخر اختيار). المشاركة صورة بالثيم: شعار ترتيل وباركود الموقع، والمصدر وباركود الحديث. */
+  /* ---------- حديث نبوي وكنز نبوي (HadeethEnc.com، النص والتخريج والدرجة كما هي) ----------
+     تبويبات جنب بعض، والمضغوط تظهر بطاقته تحتها (يُحفظ آخر اختيار). تتجدد كلها مع كل صلاة بمؤقت واحد (أوقات الصلاة من prayer/ إن وُجدت،
+     وإلا خمس فترات ثابتة). المشاركة صورة بالثيم (hadith/share.js). أي بطاقة جديدة تسجّل نفسها بـ window.TrDaily.add(id, render). */
   (() => {
     const tabs = $('dtabs'); if (!tabs) return;
     const KEY = 'trtel:dly'; let open = null; try { open = localStorage.getItem(KEY); } catch (e) {}
     const show = id => { tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.d === id && !b.hidden; b.setAttribute('aria-selected', on); $(b.dataset.d).hidden = !on; }); };
     tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; open = open === b.dataset.d ? '' : b.dataset.d; try { localStorage.setItem(KEY, open); } catch (e) {} show(open); };
     const js = src => new Promise((ok, no) => { if (document.querySelector('script[data-s="' + src + '"]')) return ok(); const s = document.createElement('script'); s.src = B + src; s.dataset.s = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-    // الافتراضي: أول تبويب جاهز بالترتيب (آية وتفسيرها، ثم حديث اليوم، ثم كنز اليوم) ما لم يختر الزائر غيره
-    const pickTab = () => show(open !== null ? open : (['ayh', 'hdy', 'kzy'].find(id => !tabs.querySelector('[data-d="' + id + '"]').hidden) || ''));
-    /* ---------- آية وتفسيرها كل ساعة (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
-     وفي اللغات الأخرى ترجمة المعاني والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
-     الترتيب: آيات المصحف بالتتابع، ساعة لكل آية (أو لمجموعة آيات يفسّرها المختصر معًا)، فتكتمل الختمة في نحو 259 يومًا. ---------- */
+    /* الفترة الحالية: رقم يزيد واحدًا مع كل صلاة، ووقت بدايتها ونهايتها واسم الصلاة القادمة */
+    const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], PAR = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, PEN = { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
+    const dayN = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 6e4) / 864e5);
+    const slot = () => {
+      const now = Date.now();
+      try { const n = window.TrtelPrayer && window.TrtelPrayer.next(); if (n && n.at > now && n.prev <= now) { const i = FIVE.indexOf(n.k), pi = (i + 4) % 5; return { n: dayN(n.prev) * 5 + pi, from: n.prev, to: n.at, k: n.k }; } } catch (e) {}
+      const d = new Date(now), m0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), H = [5, 12, 15.5, 18, 19.5], at = j => m0 + H[j] * 36e5;
+      let pi = -1; H.forEach((h, j) => { if (now >= at(j)) pi = j; });
+      return pi < 0 ? { n: (dayN(now) - 1) * 5 + 4, from: at(4) - 864e5, to: at(0) } : { n: dayN(now) * 5 + pi, from: at(pi), to: pi < 4 ? at(pi + 1) : at(0) + 864e5 };
+    };
+    const cards = {}; let cur = slot();
+    const tick = () => {
+      const s = slot(), now = Date.now(), left = Math.max(0, Math.floor((s.to - now) / 1e3)), p2 = v => String(v).padStart(2, '0');
+      if (s.n !== cur.n) { cur = s; Object.values(cards).forEach(r => { try { r(cur.n); } catch (e) {} }); }
+      const nm = s.k ? (lang === 'ar' ? PAR[s.k] : ((window.TRL && TRL.t && TRL.t['pr_' + (s.k === 'asr' ? 'asrN' : s.k)]) || PEN[s.k])) : '';
+      $('dnN').textContent = nm; $('dnN').hidden = !nm;
+      $('dnC').textContent = Math.floor(left / 3600) + ':' + p2(Math.floor(left % 3600 / 60)) + ':' + p2(left % 60);
+      $('dnB').style.width = Math.min(100, Math.max(0, (now - s.from) / (s.to - s.from) * 100)).toFixed(2) + '%';
+    };
+    window.trSlot = () => cur.n;   // رقم الفترة الحالية (يزيد واحدًا مع كل صلاة) لأي بطاقة أخرى
+    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['ayh', 'hdy', 'kzy'].find(k => cards[k]) || id); } };
+    tick(); setInterval(tick, 1000);
+    /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
+       وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
+       الترتيب: آيات المصحف بالتتابع، آية (أو مجموعة آيات يفسّرها المختصر معًا) مع كل صلاة، بدءًا بالفاتحة من فجر 30 نوفمبر 2026. ---------- */
     (() => {
       const box = $('ayh'); if (!box) return;
       const N = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
       // آيات يفسّرها المختصر تفسيرًا واحدًا [سورة، من، إلى] (مستخرجة من mushaf/t)
       const G = [[2,3,4],[3,3,4],[4,66,68],[4,98,99],[11,54,55],[14,49,50],[20,92,93],[23,55,56],[26,92,93],[36,26,27],[37,22,23],[37,151,152],[37,165,166],[37,167,170],[37,171,173],[40,73,74],[42,1,2],[42,49,50],[56,51,52],[56,90,91],[59,22,23],[79,40,41],[96,9,10],[100,9,10],[107,4,5]];
       const U = []; for (let s = 1; s <= 114; s++) for (let a = 1; a <= N[s - 1]; a++) { const g = G.find(x => x[0] === s && x[1] === a); U.push([s, a, g ? g[2] : a]); if (g) a = g[2]; }
-      const H0 = Date.UTC(2026, 10, 29, 21) / 36e5;   // منتصف ليل 30 نوفمبر 2026 بتوقيت الرياض = الفاتحة 1
-      const hr = Math.floor(Date.now() / 36e5), [s, a, b] = U[(((hr - H0) % U.length) + U.length) % U.length];
+      const N0 = Math.floor(Date.UTC(2026, 10, 30) / 864e5) * 5;   // فترة فجر 30 نوفمبر 2026 = الفاتحة 1
       const ind = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-      const J = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+      const CACHE = {}, J = u => CACHE[u] || (CACHE[u] = fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(e => { delete CACHE[u]; throw e; }));
       const ar = lang === 'ar', TRK = TRL && TRL.tr, TFK = TRL && TRL.tf, QB = '/quran-tr/';
-      const sn = ar ? 'سورة ' + SURAH_AR[s - 1] : (SURAH_EN[s - 1] || SURAH_AR[s - 1]);
-      const rng = a === b ? '' + a : a + '-' + b, ids = []; for (let i = a; i <= b; i++) ids.push(i);
       const pick = (d, i) => { let x = d[i - 1]; if (typeof x === 'number') x = d[x - 1]; return x; };
       const uniq = l => l.filter((x, i) => x && l.indexOf(x) === i);
-      Promise.all([J(B + 'mushaf/q/' + s + '.json'), ar ? J(B + 'mushaf/t/' + s + '.json') : null,
-        TRK ? J(QB + TRK + '/' + s + '.json').catch(() => null) : null, TFK ? J(QB + TFK + '/' + s + '.json').catch(() => null) : null,
-        ar ? null : J(QB + 'index.json').catch(() => ({}))]).then(([q, t, tr, tf, idx]) => {
-        const qt = ids.map(i => q[i - 1] + ' ' + ind(i)).join(' ');
-        if (!q[a - 1]) return;
-        $('ayq').textContent = qt;
-        $('ayn').textContent = sn + ' · ' + (ar ? (a === b ? 'الآية ' : 'الآيات ') : '') + rng;
-        $('ayu').href = 'mushaf.html#s=' + s + '&a=' + a;
-        let tfx = '', trx = '', src = '', srcU = '', srcN = '', srcL = '';
-        if (ar) {
-          const x = t && t[a - 1]; tfx = Array.isArray(x) ? x[2] : (x || '');
-          $('ayl').textContent = 'المختصر في التفسير';
-          $('ayt').innerHTML = esc(tfx).replace(/_([^_\n]+)_/g, '<span class="qw">$1</span>').replace(/_/g, '');
-          tfx = tfx.replace(/_/g, '');
-          src = 'المصدر: نص المصحف من مجمع الملك فهد لطباعة المصحف الشريف، والتفسير من «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net).';
-          $('ays').textContent = src; srcU = 'https://tafsir.net'; srcN = 'مركز تفسير'; srcL = 'tafsir.net';
-        } else {
-          if (!tr && !tf) return;
-          const m = k => (idx && idx[k]) || {}, dir = k => m(k).direction || (TRL && TRL.dir) || 'ltr';
-          let fn = '';
-          if (tr) { trx = ids.map(i => { const x = pick(tr, i); return (Array.isArray(x) ? x[0] : x || '') + ' (' + i + ')'; }).join(' ');
-            fn = uniq(ids.map(i => { const x = pick(tr, i); return Array.isArray(x) ? x[1] : ''; })).join('\n');   // حواشي المترجم كما هي
-            const R = $('ayr'); R.textContent = trx; R.hidden = false; R.dir = dir(TRK); R.lang = m(TRK).language_iso_code || lang;
-            if (fn) { const F = $('ayfn'); F.textContent = fn; F.hidden = false; F.dir = R.dir; F.lang = R.lang; } }
-          if (tf) { tfx = uniq(ids.map(i => { const x = pick(tf, i); return Array.isArray(x) ? x[0] : x; })).join('\n');
-            $('ayl').textContent = m(TFK).title || ''; const P = $('ayt'); P.textContent = tfx; P.dir = dir(TFK); P.lang = m(TFK).language_iso_code || lang; }
-          const qe = (TRL && TRL.qe) || 'en', srcs = [TRK, TFK].filter(Boolean);
-          $('ays').innerHTML = srcs.map(k => esc(m(k).title || k)).join(' · ') + ' · <a href="https://quranenc.com/' + qe + '/browse/' + (TFK || TRK) + '/' + s + '#' + a + '" target="_blank" rel="noopener">QuranEnc.com</a>';
-          src = srcs.map(k => m(k).title || k).join(' · ') + ' (QuranEnc.com)';
-          srcU = 'https://quranenc.com/' + qe + '/browse/' + (TFK || TRK) + '/' + s + '#' + a; srcN = 'QuranEnc'; srcL = 'QuranEnc.com';
-          $('ays').dir = dir(TRK || TFK);
-        }
-        tabs.querySelector('[data-d="ayh"]').hidden = false; tabs.hidden = false; pickTab();
-        const C = $('ayc'); const clamp = () => { if (box.hidden || C.classList.contains('open') || !$('aym').hidden) return; if (C.scrollHeight > C.clientHeight + 4) { $('aym').hidden = false; $('aym').onclick = () => { C.classList.add('open'); $('aym').hidden = true; }; } else C.classList.add('open'); }; requestAnimationFrame(clamp); tabs.addEventListener('click', () => requestAnimationFrame(clamp));
-        const u = 'https://trtel.vip/' + (ar ? '' : lang + '/') + 'mushaf.html#s=' + s + '&a=' + a;
-        const plain = () => { const txt = '﴿' + ids.map(i => q[i - 1]).join(' ') + '﴾ [' + sn.replace(/^سورة /, '') + ': ' + rng + ']' + (trx ? '\n\n' + trx : '') + (tfx ? '\n\n' + tfx : '') + '\n\n' + src + '\n' + u;
-          if (navigator.share) navigator.share({ title: T('ayT'), text: txt }).catch(() => {}); else copy(txt); };
-        $('ayShr').onclick = () => {   // صورة بالثيم: الآية بالرسم العثماني، ثم ترجمة المعاني والتفسير كما هي، وشعار ترتيل وباركود الآية في المصحف، والمصدر وباركوده
-          const dk = document.documentElement.getAttribute('data-theme') === 'dark', uiDir = document.documentElement.dir || 'rtl';
-          const body = [trx, tfx].filter(Boolean).join('\n\n'), tdir = ar ? 'rtl' : ($('ayt').dir || $('ayr').dir || 'ltr');
-          Promise.all([js('hadith/qr.js'), js('hadith/share.js')]).then(() => window.trShareCard({
-            title: T('ayT'), ayah: '﴿' + ids.map(i => q[i - 1]).join(' ') + '﴾', text: body, att: sn.replace(/^سورة /, ar ? 'سورة ' : '') + (ar ? ': ' : ' · ') + rng, grade: '',
-            dir: tdir, lang: ar ? 'ar' : ($('ayt').lang || $('ayr').lang || lang), uiDir,
-            logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteUrl: u, siteName: 'ترتيل', siteLabel: 'www.Trtel.Vip',
-            srcUrl: srcU, srcName: srcN, srcLabel: srcL })).then(blob => {
-            if (!blob) return plain();
-            const f = new File([blob], 'trtel-ayah-' + s + '-' + a + '.png', { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: T('ayT'), text: 'www.Trtel.Vip' }).catch(() => {});
-            const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4e3);
-          }).catch(plain);
-        };
-      }).catch(() => {});
+      const C = $('ayc'), clamp = () => { if (box.hidden || C.classList.contains('open') || !$('aym').hidden) return; if (C.scrollHeight > C.clientHeight + 4) { $('aym').hidden = false; $('aym').onclick = () => { C.classList.add('open'); $('aym').hidden = true; }; } else C.classList.add('open'); };
+      tabs.addEventListener('click', () => requestAnimationFrame(clamp));
+      let seq = 0;
+      const draw = n => { const my = ++seq, [s, a, b] = U[(((n - N0) % U.length) + U.length) % U.length];
+        const sn = ar ? 'سورة ' + SURAH_AR[s - 1] : (SURAH_EN[s - 1] || SURAH_AR[s - 1]);
+        const rng = a === b ? '' + a : a + '-' + b, ids = []; for (let i = a; i <= b; i++) ids.push(i);
+        return Promise.all([J(B + 'mushaf/q/' + s + '.json'), ar ? J(B + 'mushaf/t/' + s + '.json') : null,
+          TRK ? J(QB + TRK + '/' + s + '.json').catch(() => null) : null, TFK ? J(QB + TFK + '/' + s + '.json').catch(() => null) : null,
+          ar ? null : J(QB + 'index.json').catch(() => ({}))]).then(([q, t, tr, tf, idx]) => {
+          if (my !== seq || !q[a - 1]) return;
+          if (!ar && !tr && !tf) throw 0;
+          C.classList.remove('open'); $('aym').hidden = true; $('ayfn').hidden = true; $('ayr').hidden = true;
+          $('ayq').textContent = ids.map(i => q[i - 1] + ' ' + ind(i)).join(' ');
+          $('ayn').textContent = sn + ' · ' + (ar ? (a === b ? 'الآية ' : 'الآيات ') : '') + rng;
+          $('ayu').href = 'mushaf.html#s=' + s + '&a=' + a;
+          let tfx = '', trx = '', src = '', srcLine = '';
+          if (ar) {
+            const x = t && t[a - 1]; tfx = Array.isArray(x) ? x[2] : (x || '');
+            $('ayl').textContent = 'المختصر في التفسير';
+            $('ayt').innerHTML = esc(tfx).replace(/_([^_\n]+)_/g, '<span class="qw">$1</span>').replace(/_/g, '');
+            tfx = tfx.replace(/_/g, '');
+            src = 'المصدر: نص المصحف من مجمع الملك فهد لطباعة المصحف الشريف، والتفسير من «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net).';
+            srcLine = 'المصدر: المختصر في التفسير';
+            $('ays').textContent = src;
+          } else {
+            const m = k => (idx && idx[k]) || {}, dir = k => m(k).direction || (TRL && TRL.dir) || 'ltr';
+            if (tr) { trx = ids.map(i => { const x = pick(tr, i); return (Array.isArray(x) ? x[0] : x || '') + ' (' + i + ')'; }).join(' ');
+              const fn = uniq(ids.map(i => { const x = pick(tr, i); return Array.isArray(x) ? x[1] : ''; })).join('\n');   // حواشي المترجم كما هي
+              const R = $('ayr'); R.textContent = trx; R.hidden = false; R.dir = dir(TRK); R.lang = m(TRK).language_iso_code || lang;
+              if (fn) { const F = $('ayfn'); F.textContent = fn; F.hidden = false; F.dir = R.dir; F.lang = R.lang; } }
+            $('ayl').textContent = ''; $('ayt').textContent = '';
+            if (tf) { tfx = uniq(ids.map(i => { const x = pick(tf, i); return Array.isArray(x) ? x[0] : x; })).join('\n');
+              $('ayl').textContent = m(TFK).title || ''; const P = $('ayt'); P.textContent = tfx; P.dir = dir(TFK); P.lang = m(TFK).language_iso_code || lang; }
+            const qe = (TRL && TRL.qe) || 'en', srcs = [TRK, TFK].filter(Boolean);
+            $('ays').innerHTML = srcs.map(k => esc(m(k).title || k)).join(' · ') + ' · <a href="https://quranenc.com/' + qe + '/browse/' + (TFK || TRK) + '/' + s + '#' + a + '" target="_blank" rel="noopener">QuranEnc.com</a>';
+            src = srcs.map(k => m(k).title || k).join(' · ') + ' (QuranEnc.com)'; srcLine = 'QuranEnc.com';
+            $('ays').dir = dir(TRK || TFK);
+          }
+          requestAnimationFrame(clamp);
+          const u = 'https://trtel.vip/' + (ar ? '' : lang + '/') + 'mushaf.html#s=' + s + '&a=' + a, ayah = '﴿' + ids.map(i => q[i - 1]).join(' ') + '﴾';
+          const plain = () => { const txt = ayah + ' [' + sn.replace(/^سورة /, '') + ': ' + rng + ']' + (trx ? '\n\n' + trx : '') + (tfx ? '\n\n' + tfx : '') + '\n\n' + src + '\n' + u;
+            if (navigator.share) navigator.share({ title: T('ayT'), text: txt }).catch(() => {}); else copy(txt); };
+          $('ayShr').onclick = () => {   // صورة بالثيم (hadith/share.js): الآية بالرسم العثماني ثم الترجمة والتفسير كما هي، وباركود الآية في مصحف ترتيل
+            const dk = document.documentElement.getAttribute('data-theme') === 'dark';
+            const tdir = ar ? 'rtl' : ($('ayt').dir || $('ayr').dir || 'ltr'), tl = ar ? 'ar' : ($('ayt').lang || $('ayr').lang || lang);
+            Promise.all([js('hadith/qr.js'), js('hadith/share.js')]).then(() => window.trShareCard({
+              title: T('ayT'), ayah, text: [trx, tfx].filter(Boolean).join('\n\n'), att: ar ? sn + ': ' + rng : sn + ' · ' + rng, grade: '',
+              dir: tdir, lang: tl, uiDir: document.documentElement.dir || 'rtl',
+              logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: ar ? 'ترتيل' : 'Trtel', tagline: ar ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip',
+              srcUrl: u, srcLine, more: T('ayMu') })).then(blob => {
+              if (!blob) return plain();
+              const f = new File([blob], 'trtel-ayah-' + s + '-' + a + '.png', { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: T('ayT'), text: 'www.Trtel.Vip' }).catch(() => {});
+              const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4e3);
+            }).catch(plain);
+          };
+        });
+      };
+      draw(window.TrDaily.slot()).then(() => window.TrDaily.add('ayh', n => { draw(n).catch(() => {}); })).catch(() => {});
     })();
     [['hdy', 'hadith/', 'hdT'], ['kzy', 'hadith/kanz/', 'kzT']].forEach(([bid, dir0, tk]) => {
       const box = $(bid), q = k => box.querySelector('[data-h="' + k + '"]');
       const LG = (window.TRLANGS || []).find(x => x[0] === lang), chain = [...new Set([lang, LG && LG[3], lang === 'ar' ? null : 'en', 'ar'].filter(Boolean))];
-      const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
       const load = i => i >= chain.length ? Promise.reject() : fetch(B + dir0 + chain[i] + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => d.h && d.h.length ? [chain[i], d] : Promise.reject()).catch(() => load(i + 1));
-      load(0).then(([hl, d]) => {
-        const [id, txt, att, gr] = d.h[day % d.h.length];
+      load(0).then(([hl, d]) => window.TrDaily.add(bid, n => {
+        const [id, txt, att, gr] = d.h[((n % d.h.length) + d.h.length) % d.h.length];
         q('x').textContent = txt; q('a').textContent = att || ''; q('g').textContent = gr || ''; q('g').hidden = !gr;
         const dir = hl === 'ar' || (window.TRLANGS || []).some(x => x[0] === hl && x[2] === 'rtl') ? 'rtl' : 'ltr';
         [q('x'), q('a').parentNode].forEach(e => { e.lang = hl; e.dir = dir; });
@@ -1454,17 +1485,15 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
           const dk = document.documentElement.getAttribute('data-theme') === 'dark';
           Promise.all([js('hadith/qr.js'), js('hadith/share.js')]).then(() => window.trShareCard({
             title: T(tk), text: txt, att, grade: gr, dir, lang: hl, uiDir: document.documentElement.dir || 'rtl',
-            logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteUrl: 'https://trtel.vip', siteName: 'ترتيل', siteLabel: 'www.Trtel.Vip',
-            srcUrl: src, srcName: T('hdSrc').replace(/^[^:：]*[:：]\s*/, ''), srcLabel: 'HadeethEnc.com' })).then(blob => {
+            logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: lang === 'ar' ? 'ترتيل' : 'Trtel', tagline: lang === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip',
+            srcUrl: src, srcLine: T('hdSrc'), more: T('hdMore') })).then(blob => {
             if (!blob) return plain();
             const f = new File([blob], 'trtel-' + bid + '-' + id + '.png', { type: 'image/png' });
             if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: T(tk), text: 'www.Trtel.Vip' }).catch(() => {});
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4e3);
           }).catch(plain);
         };
-        tabs.querySelector('[data-d="' + bid + '"]').hidden = false; tabs.hidden = false;
-        pickTab();
-      }).catch(() => {});
+      })).catch(() => {});
     });
   })();
   // «شارك الإذاعة» و«أضف للشاشة/ثبّت»: في «عن ترتيل»، وفي القائمة الجانبية (سطح المكتب)، وتحت المشغّل (الجوال)
@@ -1759,5 +1788,7 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
 })();
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
+<script src="../prayer/core.js?v=1" defer></script>
+<script src="../prayer/prayer.js?v=1" defer></script>
 </body>
 </html>

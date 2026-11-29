@@ -9,9 +9,8 @@
     "ayShL": "Compartir la aleya",
     "ayMore": "Leer la explicación completa",
     "ayMu": "Leer en el Mushaf",
-    "ayHr": "Cambia cada hora, en el orden del Mushaf",
-    "hdT": "Hadiz del día",
-    "kzT": "Sunna del día",
+    "hdT": "Hadiz",
+    "kzT": "Sunna",
     "hdShL": "Compartir el hadiz",
     "hdSrc": "Fuente: Enciclopedia de hadices proféticos traducidos",
     "hdMore": "Explicación",
@@ -157,7 +156,13 @@
    "prevL": "Anterior",
    "navL": "Menú",
    "nvMy": "Descargas",
-   "soonT": "Tartil próximamente, si Allah quiere, en Google Play y Android Auto"
+   "soonT": "Tartil próximamente, si Allah quiere, en Google Play y Android Auto",
+    "pr_h": "Horarios de oración", "pr_show": "Mostrar los horarios de oración", "pr_city": "Ciudad", "pr_here": "Mi ubicación actual", "pr_search": "Busca tu ciudad", "pr_none": "Sin resultados",
+    "pr_asr": "Hora del Asr", "pr_asrStd": "Estándar (shafií, malikí, hanbalí)", "pr_asrHan": "Hanafí", "pr_method": "Método de cálculo", "pr_auto": "Automático según el país", "pr_fajr": "Fayr",
+    "pr_sunrise": "Amanecer", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Magrib", "pr_isha": "Isha", "pr_left": "faltan {t}",
+    "pr_locFail": "No se pudo obtener tu ubicación", "pr_note": "Los horarios se calculan en tu dispositivo y pueden variar uno o dos minutos respecto al calendario de tu mezquita.", "pr_ntf": "Aviso de la hora de oración", "pr_ntfOn": "Avisar a la hora de la oración", "pr_snd": "Aviso", "pr_sndSound": "Sonido y vibración",
+    "pr_sndVib": "Solo vibración", "pr_sndSil": "Silencio", "pr_pre": "Notificación en vivo antes de la oración", "pr_off": "Desactivada", "pr_min": "{n} min", "pr_dis": "La notificación desaparece tras",
+    "pr_fmtL": "Formato de hora", "pr_h12": "12 horas", "pr_h24": "24 horas", "pr_fmtAuto": "Automático (según el dispositivo)"
   },
   "m": {
     "trMore": "Otros idiomas…",

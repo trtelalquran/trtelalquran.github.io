@@ -5,9 +5,8 @@
     "ayShL": "Kongsi ayat",
     "ayMore": "Baca tafsiran sepenuhnya",
     "ayMu": "Baca dalam Mushaf",
-    "ayHr": "Bertukar setiap jam, mengikut susunan Mushaf",
-    "hdT": "Hadis hari ini",
-    "kzT": "Sunnah hari ini",
+    "hdT": "Hadis",
+    "kzT": "Sunnah",
     "hdShL": "Kongsi hadis",
     "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",
     "hdMore": "Penjelasan",
@@ -78,7 +77,13 @@
   "prevL": "Sebelumnya",
   "navL": "Menu",
   "nvMy": "Muat turun",
-  "soonT": "Tartil akan datang tidak lama lagi, insya-Allah, di Google Play dan Android Auto"
+  "soonT": "Tartil akan datang tidak lama lagi, insya-Allah, di Google Play dan Android Auto",
+  "pr_h": "Waktu solat", "pr_show": "Papar waktu solat", "pr_city": "Bandar", "pr_here": "Lokasi semasa saya", "pr_search": "Cari bandar anda", "pr_none": "Tiada hasil",
+  "pr_asr": "Waktu Asar", "pr_asrStd": "Biasa (Syafii, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Kaedah pengiraan", "pr_auto": "Automatik mengikut negara", "pr_fajr": "Subuh",
+  "pr_sunrise": "Syuruk", "pr_dhuhr": "Zohor", "pr_asrN": "Asar", "pr_maghrib": "Maghrib", "pr_isha": "Isyak", "pr_left": "{t} lagi",
+  "pr_locFail": "Lokasi anda tidak dapat dikesan", "pr_note": "Waktu dikira pada peranti anda dan mungkin berbeza satu atau dua minit daripada jadual masjid anda.", "pr_ntf": "Peringatan waktu solat", "pr_ntfOn": "Maklumkan apabila masuk waktu solat", "pr_snd": "Peringatan", "pr_sndSound": "Bunyi dan getaran",
+  "pr_sndVib": "Getaran sahaja", "pr_sndSil": "Senyap", "pr_pre": "Pemberitahuan langsung sebelum solat", "pr_off": "Mati", "pr_min": "{n} minit", "pr_dis": "Pemberitahuan hilang selepas",
+  "pr_fmtL": "Format masa", "pr_h12": "12 jam", "pr_h24": "24 jam", "pr_fmtAuto": "Automatik (ikut peranti)"
  },
  "m": {
   "trMore": "Bahasa lain…",
