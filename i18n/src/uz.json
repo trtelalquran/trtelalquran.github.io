@@ -75,7 +75,7 @@
   "pr_sunrise": "Quyosh", "pr_dhuhr": "Peshin", "pr_asrN": "Asr", "pr_maghrib": "Shom", "pr_isha": "Xufton", "pr_left": "{t} qoldi",
   "pr_locFail": "Joylashuvingiz aniqlanmadi", "pr_note": "Vaqtlar qurilmangizda hisoblanadi va masjidingiz taqvimidan bir-ikki daqiqaga farq qilishi mumkin.", "pr_ntf": "Namoz vaqti eslatmasi", "pr_ntfOn": "Namoz vaqti kirganda xabar berish", "pr_snd": "Eslatma", "pr_sndSound": "Ovoz va tebranish",
   "pr_sndVib": "Faqat tebranish", "pr_sndSil": "Ovozsiz", "pr_pre": "Namozdan oldin jonli bildirishnoma", "pr_off": "O‘chiq", "pr_min": "{n} daq", "pr_dis": "Bildirishnoma shu vaqtdan keyin yo‘qoladi",
-  "pr_fmtL": "Vaqt formati", "pr_h12": "12 soatlik", "pr_h24": "24 soatlik"
+  "pr_fmtL": "Vaqt formati", "pr_h12": "12 soatlik", "pr_h24": "24 soatlik", "pr_fmtAuto": "Avtomatik (qurilmaga ko‘ra)"
  },
  "m": {
   "trMore": "Boshqa tillar…",

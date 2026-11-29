@@ -8,7 +8,7 @@
   const S_AR = {
     h: 'أوقات الصلاة', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
-    fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', fmtL: 'صيغة الوقت', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
+    fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', fmtL: 'صيغة الوقت', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
     ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت',
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
@@ -18,7 +18,7 @@
   const S_EN = {
     h: 'Prayer times', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
-    fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', fmtL: 'Time format', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
+    fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', fmtL: 'Time format', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
     ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
@@ -32,7 +32,7 @@
   const NATIVE = window.TrtelNative && typeof window.TrtelNative.prayer === 'function' ? window.TrtelNative : null;
 
   /* ---------- الإعدادات ---------- */
-  const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', pre: 15, dismiss: 30, h24: false };
+  const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', pre: 15, dismiss: 30, h24: 'auto' };
   let P = Object.assign({}, DEF);
   try { Object.assign(P, JSON.parse(localStorage.getItem('prayer') || '{}')); } catch (e) {}
   const devTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } };
@@ -90,10 +90,16 @@
   }
   const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   /* وقت الصلاة: 24 ساعة أو 12 حسب الإعداد؛ ap=true يُبقي ص/م (في البطاقة)، وبدونه تُحذف (الشريط الضيق) */
+  /* تلقائي: داخل التطبيق من إعداد ساعة الجهاز، وفي المتصفح مما يعطيه المتصفح (لغة النظام أو المتصفح) */
+  function is24() {
+    if (P.h24 !== 'auto' && P.h24 != null) return !!+P.h24;
+    try { if (window.TrtelNative && TrtelNative.is24h) return !!TrtelNative.is24h(); } catch (e) {}
+    try { return /^h2/.test(new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle || ''); } catch (e) { return false; }
+  }
   function fmt(ms, ap) {
-    const c = city(), loc = AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn';
+    const c = city(), loc = AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', H = is24();
     try {
-      const p = new Intl.DateTimeFormat(loc, { timeZone: c.tz, hour: P.h24 ? '2-digit' : 'numeric', minute: '2-digit', hour12: !P.h24 }).formatToParts(new Date(ms));
+      const p = new Intl.DateTimeFormat(loc, { timeZone: c.tz, hour: H ? '2-digit' : 'numeric', minute: '2-digit', hour12: !H }).formatToParts(new Date(ms));
       return (ap ? p : p.filter(x => x.type !== 'dayPeriod')).map(x => x.value).join('').trim();
     } catch (e) { return new Date(ms).toLocaleTimeString(); }
   }
@@ -126,7 +132,14 @@ html.cmp .prs,html.cmp .prl{display:none!important}
 .prl{display:none}
 @media (min-width:920px) and (orientation:landscape) and (min-height:431px){
   .prs{display:none!important}
-  .prl{display:block;margin:0 0 26px}.prl[hidden]{display:none}
+  .prl{display:block}.prl[hidden]{display:none}
+  .prcol{min-width:0;padding-block:20px 0;padding-inline-start:40px;border-inline-start:1px solid var(--gold);min-height:420px}
+  :root[data-theme="dark"] .prcol{border-inline-start-color:var(--line)}
+  .prcol>.lists{padding:0!important;border:0!important;min-height:0!important;margin-top:0}
+  .prcol>.prl{padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+  :root[data-skin="blue"] .prcol{border:0;padding:0;min-height:0}
+  :root[data-skin="blue"] .prcol>.prl{background:var(--card);border:0;border-radius:28px;padding:20px 24px;margin:14px 0 0}
+  :root[data-skin="blue"] .prcol>.lists{padding:20px 24px!important;margin-top:14px}
 }
 .prl .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
 .prl .ph h2{margin:0}
@@ -192,7 +205,9 @@ html.cmp .prs,html.cmp .prl{display:none!important}
   function drawCard(force) {
     const sec = $('lists'); if (!sec) return;
     if (!card) {
-      card = document.createElement('div'); card.className = 'prl'; sec.insertBefore(card, sec.firstChild);
+      card = document.createElement('div'); card.className = 'prl';
+      /* عمود يضم البطاقة ثم قوائم التشغيل، لتكون كلٌّ منهما منفصلة عن الأخرى */
+      const col = document.createElement('div'); col.className = 'prcol'; sec.parentNode.insertBefore(col, sec); col.appendChild(card); col.appendChild(sec);
       card.onclick = e => { if (e.target.closest('button')) openCity(); };
     }
     card.hidden = !P.on; if (!P.on) return;
@@ -230,7 +245,6 @@ html.cmp .prs,html.cmp .prl{display:none!important}
       setBox.addEventListener('change', e => {
         const k = e.target.dataset.k; if (!k) return;
         P[k] = e.target.type === 'checkbox' ? e.target.checked : (/^\d+$/.test(e.target.value) ? +e.target.value : e.target.value);
-        if (k === 'h24') P.h24 = !!P.h24;
         if (k === 'notify' && P.notify && NATIVE && NATIVE.prayerAsk) { try { NATIVE.prayerAsk(); } catch (x) {} }
         save();
       });
@@ -242,7 +256,8 @@ html.cmp .prs,html.cmp .prl{display:none!important}
     h += '<label class="row"><span>' + esc(t('asr')) + '</span><select data-k="asr">' + opt('std', t('asrStd'), hanafi(c) ? 'hanafi' : 'std') + opt('hanafi', t('asrHan'), hanafi(c) ? 'hanafi' : 'std') + '</select></label>';
     h += '<label class="row"><span>' + esc(t('method')) + (P.method === 'auto' ? '<small>' + esc(t('m_' + m)) + '</small>' : '') + '</span><select data-k="method">' + opt('auto', t('auto'), P.method) +
       Object.keys(C.METHODS).map(k => opt(k, t('m_' + k), P.method)).join('') + '</select></label>';
-    h += '<label class="row"><span>' + esc(t('fmtL')) + '</span><select data-k="h24">' + opt('0', t('h12'), P.h24 ? '1' : '0') + opt('1', t('h24'), P.h24 ? '1' : '0') + '</select></label>';
+    const HV = P.h24 === 'auto' || P.h24 == null ? 'auto' : (+P.h24 ? '1' : '0');
+    h += '<label class="row"><span>' + esc(t('fmtL')) + '</span><select data-k="h24">' + opt('auto', t('fmtAuto'), HV) + opt('0', t('h12'), HV) + opt('1', t('h24'), HV) + '</select></label>';
     if (NATIVE) {
       const mins = (list, sel, zero) => list.map(n => opt(n, n ? t('min').replace('{n}', n) : zero, sel)).join('');
       h += '<h3>' + esc(t('ntf')) + '</h3>';
