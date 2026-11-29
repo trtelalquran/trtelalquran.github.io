@@ -47,7 +47,9 @@ def site_langs():
 
 
 def main():
-    titles = {c['id']: c['title'] for c in get('categories/list/', language='ar')}
+    cats = get('categories/list/', language='ar')
+    for c in cats: print('CAT', c['id'], c.get('parent_id'), c.get('hadeeths_count'), c['title'])
+    titles = {c['id']: c['title'] for c in cats}
     for k, v in CATS.items():
         if titles.get(k) != v: sys.exit(f'category {k} changed: {titles.get(k)!r}')
     ids = []
