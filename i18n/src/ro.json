@@ -1,6 +1,9 @@
 {
  "name": "Română", "dir": "ltr", "loc": "ro-RO", "script": "latin",
  "t": {
+    "ayPrev": "Versetul anterior",
+    "ayNext": "Versetul următor",
+    "ayTab": "Verset",
     "ayT": "Versetul și explicația lui",
     "ayShL": "Distribuie versetul",
     "ayMore": "Citește explicația completă",

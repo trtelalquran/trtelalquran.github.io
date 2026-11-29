@@ -1,6 +1,9 @@
 {
  "name": "Azərbaycanca", "dir": "ltr", "loc": "az-AZ", "script": "latin",
  "t": {
+    "ayPrev": "Əvvəlki ayə",
+    "ayNext": "Növbəti ayə",
+    "ayTab": "Ayə",
     "ayT": "Ayə və təfsiri",
     "ayShL": "Ayəni paylaş",
     "ayMore": "Təfsirin tamamını oxu",

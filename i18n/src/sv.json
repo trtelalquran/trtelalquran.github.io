@@ -4,6 +4,9 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "ayPrev": "Föregående vers",
+    "ayNext": "Nästa vers",
+    "ayTab": "Vers",
     "ayT": "Vers och dess förklaring",
     "ayShL": "Dela versen",
     "ayMore": "Läs hela förklaringen",

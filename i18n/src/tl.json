@@ -1,6 +1,9 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
+    "ayPrev": "Nakaraang talata",
+    "ayNext": "Susunod na talata",
+    "ayTab": "Talata",
     "ayT": "Talata at ang paliwanag nito",
     "ayShL": "Ibahagi ang talata",
     "ayMore": "Basahin ang buong paliwanag",

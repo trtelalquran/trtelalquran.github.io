@@ -1,6 +1,9 @@
 {
  "name": "አማርኛ", "dir": "ltr", "loc": "am-ET", "script": "other",
  "t": {
+    "ayPrev": "ያለፈው አንቀጽ",
+    "ayNext": "የሚቀጥለው አንቀጽ",
+    "ayTab": "አንቀጽ",
     "ayT": "አንቀጽና ትርጓሜው",
     "ayShL": "አንቀጹን አጋራ",
     "ayMore": "ሙሉ ትርጓሜውን አንብብ",

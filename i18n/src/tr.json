@@ -1,6 +1,9 @@
 {
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
+    "ayPrev": "Önceki ayet",
+    "ayNext": "Sonraki ayet",
+    "ayTab": "Ayet",
     "ayT": "Ayet ve tefsiri",
     "ayShL": "Ayeti paylaş",
     "ayMore": "Tefsirin tamamını oku",

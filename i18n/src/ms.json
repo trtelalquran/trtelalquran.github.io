@@ -1,6 +1,9 @@
 {
  "name": "Bahasa Melayu", "dir": "ltr", "loc": "ms-MY", "script": "latin",
  "t": {
+    "ayPrev": "Ayat sebelumnya",
+    "ayNext": "Ayat seterusnya",
+    "ayTab": "Ayat",
     "ayT": "Ayat dan tafsirannya",
     "ayShL": "Kongsi ayat",
     "ayMore": "Baca tafsiran sepenuhnya",

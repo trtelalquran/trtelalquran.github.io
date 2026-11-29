@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/nl.js?v=035b29e2"></script>
+<script src="../i18n/nl.js?v=8fc9aede"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -729,6 +729,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 .ayc:not(.open)::after{content:"";position:absolute;inset:auto 0 0;height:2.4em;background:linear-gradient(transparent,var(--panel))}
 :root[data-skin="blue"] .ayc:not(.open)::after{background:linear-gradient(transparent,var(--card))}
 .aym{border:0;background:none;padding:2px 0;color:var(--rec);font:600 13px var(--body);cursor:pointer}
+.ayv{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 4px;font:600 13px var(--body);color:var(--mut)}
+.ayv .hdb:disabled{opacity:.35;cursor:default}
+:root[dir="ltr"] .ayv svg,html[dir="ltr"] .ayv svg{transform:scaleX(-1)}
 .ayf{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:8px 0 4px;font-size:13px;color:var(--mut)}
 .ayf a{color:inherit}
 .pcol{min-width:0}
@@ -811,12 +814,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">Tartil binnenkort, als Allah het wil, op Google Play en Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayT" hidden>Vers en de uitleg ervan</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Hadith</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>Soenna</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Vers</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Hadith</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>Soenna</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Vers en de uitleg ervan</h2><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Deel het vers"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="ayq" id="ayq" dir="rtl" lang="ar"></p>
-      <p class="hdm"><b id="ayn"></b></p>
+      <p class="hdm"><b id="ayn"></b><span id="ayG"></span></p>
+      <div class="ayv"><button class="hdb" id="ayP" type="button" data-i18n-aria="ayPrev" aria-label="Vorig vers"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><span id="ayI" dir="ltr"></span><button class="hdb" id="ayX" type="button" data-i18n-aria="ayNext" aria-label="Volgend vers"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div>
       <p class="ayr" id="ayr" hidden></p>
       <div class="ayc" id="ayc"><span class="ayl" id="ayl"></span><p class="ayt" id="ayt"></p><p class="ayt ayfn" id="ayfn" hidden></p></div>
       <button class="aym" id="aym" type="button" data-i18n="ayMore" hidden>Lees de volledige uitleg</button>
@@ -1394,14 +1398,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     tick(); setInterval(tick, 1000);
     /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
        وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
-       الترتيب: آيات المصحف بالتتابع، آية (أو مجموعة آيات يفسّرها المختصر معًا) مع كل صلاة، بدءًا بالفاتحة من فجر 30 نوفمبر 2026. ---------- */
+       الترتيب (أيوب 2026-11-29): صفحة من المصحف مع كل صلاة بالتتابع (ختمة كل نحو 121 يومًا)، يتنقل الزائر بين آياتها بالأسهم،
+       والآيات التي يفسّرها المختصر معًا تظهر معًا. البداية الصفحة 1 من فجر 30 نوفمبر 2026. ---------- */
     (() => {
       const box = $('ayh'); if (!box) return;
-      const N = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
       // آيات يفسّرها المختصر تفسيرًا واحدًا [سورة، من، إلى] (مستخرجة من mushaf/t)
       const G = [[2,3,4],[3,3,4],[4,66,68],[4,98,99],[11,54,55],[14,49,50],[20,92,93],[23,55,56],[26,92,93],[36,26,27],[37,22,23],[37,151,152],[37,165,166],[37,167,170],[37,171,173],[40,73,74],[42,1,2],[42,49,50],[56,51,52],[56,90,91],[59,22,23],[79,40,41],[96,9,10],[100,9,10],[107,4,5]];
-      const U = []; for (let s = 1; s <= 114; s++) for (let a = 1; a <= N[s - 1]; a++) { const g = G.find(x => x[0] === s && x[1] === a); U.push([s, a, g ? g[2] : a]); if (g) a = g[2]; }
-      const N0 = Math.floor(Date.UTC(2026, 10, 30) / 864e5) * 5;   // فترة فجر 30 نوفمبر 2026 = الفاتحة 1
+      const N0 = Math.floor(Date.UTC(2026, 10, 30) / 864e5) * 5;   // فترة فجر 30 نوفمبر 2026 = الصفحة 1
       const ind = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const CACHE = {}, J = u => CACHE[u] || (CACHE[u] = fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(e => { delete CACHE[u]; throw e; }));
@@ -1411,7 +1414,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const C = $('ayc'), clamp = () => { if (box.hidden || C.classList.contains('open') || !$('aym').hidden) return; if (C.scrollHeight > C.clientHeight + 4) { $('aym').hidden = false; $('aym').onclick = () => { C.classList.add('open'); $('aym').hidden = true; }; } else C.classList.add('open'); };
       tabs.addEventListener('click', () => requestAnimationFrame(clamp));
       let seq = 0;
-      const draw = n => { const my = ++seq, [s, a, b] = U[(((n - N0) % U.length) + U.length) % U.length];
+      const drawStep = ([s, a, b]) => { const my = ++seq;
         const sn = ar ? 'سورة ' + SURAH_AR[s - 1] : (SURAH_EN[s - 1] || SURAH_AR[s - 1]);
         const rng = a === b ? '' + a : a + '-' + b, ids = []; for (let i = a; i <= b; i++) ids.push(i);
         return Promise.all([J(B + 'mushaf/q/' + s + '.json'), ar ? J(B + 'mushaf/t/' + s + '.json') : null,
@@ -1466,6 +1469,17 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
           };
         });
       };
+      // الصفحة الحالية وخطواتها: كل خطوة آية، أو مجموعة آيات يفسّرها المختصر معًا [سورة، من، إلى]
+      let steps = [], at = 0, pseq = 0;
+      const go = i => { if (!steps.length) return Promise.resolve(); at = Math.max(0, Math.min(steps.length - 1, i));
+        $('ayP').disabled = at === 0; $('ayX').disabled = at === steps.length - 1; $('ayI').textContent = (at + 1) + ' / ' + steps.length;
+        return drawStep(steps[at]); };
+      $('ayP').onclick = () => go(at - 1); $('ayX').onclick = () => go(at + 1);
+      const draw = n => { const my = ++pseq, pg = (((n - N0) % 604) + 604) % 604 + 1;
+        return J(B + 'mushaf/p/' + pg + '.json').then(rows => { if (my !== pseq) return;
+          const st = []; for (let i = 0; i < rows.length; i++) { const [rs, ra] = rows[i], g = G.find(x => x[0] === rs && x[1] <= ra && ra <= x[2]);
+            if (g) { const e = Math.min(g[2], ...rows.filter(r => r[0] === rs).map(r => r[1]).filter(x => x >= ra).slice(-1)); st.push([rs, ra, e]); i += e - ra; } else st.push([rs, ra, ra]); }
+          steps = st; $('ayG').textContent = (ar ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg; return go(0); }); };
       draw(window.TrDaily.slot()).then(() => window.TrDaily.add('ayh', n => { draw(n).catch(() => {}); })).catch(() => {});
     })();
     [['hdy', 'hadith/', 'hdT'], ['kzy', 'hadith/kanz/', 'kzT']].forEach(([bid, dir0, tk]) => {

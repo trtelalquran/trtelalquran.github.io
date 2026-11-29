@@ -1,6 +1,9 @@
 {
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
+    "ayPrev": "Aayaddii hore",
+    "ayNext": "Aayadda xigta",
+    "ayTab": "Aayad",
     "ayT": "Aayad iyo tafsiirkeeda",
     "ayShL": "La wadaag aayadda",
     "ayMore": "Akhri tafsiirka oo dhan",

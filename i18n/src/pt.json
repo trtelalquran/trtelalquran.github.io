@@ -4,6 +4,9 @@
   "loc": "pt-BR",
   "script": "latin",
   "t": {
+    "ayPrev": "Versículo anterior",
+    "ayNext": "Próximo versículo",
+    "ayTab": "Versículo",
     "ayT": "Versículo e sua explicação",
     "ayShL": "Partilhar o versículo",
     "ayMore": "Ler a explicação completa",

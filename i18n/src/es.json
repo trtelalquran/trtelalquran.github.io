@@ -5,6 +5,9 @@
   "script": "latin",
   "latinSurahs": true,
   "t": {
+    "ayPrev": "Aleya anterior",
+    "ayNext": "Aleya siguiente",
+    "ayTab": "Aleya",
     "ayT": "Aleya y su explicación",
     "ayShL": "Compartir la aleya",
     "ayMore": "Leer la explicación completa",

@@ -4,6 +4,9 @@
   "loc": "de-DE",
   "script": "latin",
   "t": {
+    "ayPrev": "Vorheriger Vers",
+    "ayNext": "Nächster Vers",
+    "ayTab": "Vers",
     "ayT": "Vers und seine Erläuterung",
     "ayShL": "Vers teilen",
     "ayMore": "Ganze Erläuterung lesen",

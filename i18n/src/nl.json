@@ -4,6 +4,9 @@
  "loc": "nl-NL",
  "script": "latin",
  "t": {
+    "ayPrev": "Vorig vers",
+    "ayNext": "Volgend vers",
+    "ayTab": "Vers",
     "ayT": "Vers en de uitleg ervan",
     "ayShL": "Deel het vers",
     "ayMore": "Lees de volledige uitleg",

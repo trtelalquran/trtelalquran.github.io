@@ -1,6 +1,9 @@
 {
  "name": "Bahasa Indonesia", "dir": "ltr", "loc": "id-ID", "script": "latin",
  "t": {
+    "ayPrev": "Ayat sebelumnya",
+    "ayNext": "Ayat berikutnya",
+    "ayTab": "Ayat",
     "ayT": "Ayat dan tafsirnya",
     "ayShL": "Bagikan ayat",
     "ayMore": "Baca tafsir selengkapnya",

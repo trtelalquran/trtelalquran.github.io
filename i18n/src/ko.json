@@ -1,6 +1,9 @@
 {
  "name": "한국어", "dir": "ltr", "loc": "ko-KR", "script": "other",
  "t": {
+    "ayPrev": "이전 구절",
+    "ayNext": "다음 구절",
+    "ayTab": "구절",
     "ayT": "구절과 그 해설",
     "ayShL": "구절 공유",
     "ayMore": "해설 전체 읽기",

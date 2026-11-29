@@ -1,6 +1,9 @@
 {
  "name": "Bosanski", "dir": "ltr", "loc": "bs-BA", "script": "latin",
  "t": {
+    "ayPrev": "Prethodni ajet",
+    "ayNext": "Sljedeći ajet",
+    "ayTab": "Ajet",
     "ayT": "Ajet i njegovo tumačenje",
     "ayShL": "Podijeli ajet",
     "ayMore": "Pročitaj cijelo tumačenje",

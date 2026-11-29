@@ -1,6 +1,9 @@
 {
  "name": "Shqip", "dir": "ltr", "loc": "sq-AL", "script": "latin",
  "t": {
+    "ayPrev": "Ajeti i mëparshëm",
+    "ayNext": "Ajeti tjetër",
+    "ayTab": "Ajeti",
     "ayT": "Ajeti dhe shpjegimi i tij",
     "ayShL": "Shpërndaje ajetin",
     "ayMore": "Lexo shpjegimin e plotë",

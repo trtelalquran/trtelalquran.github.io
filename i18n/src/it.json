@@ -1,6 +1,9 @@
 {
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
+    "ayPrev": "Versetto precedente",
+    "ayNext": "Versetto successivo",
+    "ayTab": "Versetto",
     "ayT": "Versetto e la sua spiegazione",
     "ayShL": "Condividi il versetto",
     "ayMore": "Leggi la spiegazione completa",
