@@ -37,19 +37,22 @@ window.trShareCard = async function (o) {
   lines.forEach((l, i) => x.fillText(l, W / 2, yText + (i + 1) * lh - Math.round(lh * .3)));
   x.fillStyle = acc; x.font = mFont; meta.forEach((l, i) => x.fillText(l, W / 2, yMeta + (i + 1) * 44 - 10));
   hr(yFoot);
-  /* التذييل: جهة البداية ترتيل، وجهة النهاية المصدر ثم باركود الشرح */
-  const y0 = yFoot + 34, xs = rtl ? W - P : P, xe = rtl ? P : W - P, sg = rtl ? -1 : 1;
-  x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'start';
-  x.fillStyle = C.ink; x.font = '700 30px ' + BODY; x.fillText(o.siteName, xs, y0 + 34);
-  const nw = x.measureText(o.siteName).width;
-  x.fillStyle = C.mut; x.font = '500 23px ' + BODY; x.fillText(o.tagline || '', xs + sg * (nw + 14), y0 + 32);
-  x.direction = 'ltr'; x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = acc; x.font = '700 26px ' + BODY; x.fillText(o.siteLabel, xs, y0 + 80);
-  /* باركود مفرّغ: مربعاته بلون النص فوق لون البطاقة، بلا خلفية بيضاء */
-  const q = qrcode(0, 'M'); q.addData(o.srcUrl); q.make(); const c = q.getModuleCount(), s = QS / c, qx = rtl ? xe : xe - QS;
+  /* التذييل (أيوب 2026-11-30): نصفان كل منهما موسّط؛ جهة البداية ترتيل وتحتها وصفها ثم الموقع، وجهة النهاية «المصدر» وتحتها اسمه وبجانبهما باركود صغير مفرّغ */
+  const y0 = yFoot + 30, half = (W - 2 * P) / 2, cs1 = rtl ? W - P - half / 2 : P + half / 2, ce = rtl ? P + half / 2 : W - P - half / 2;
+  x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'center';
+  x.fillStyle = C.ink; x.font = '700 30px ' + BODY; x.fillText(o.siteName, cs1, y0 + 30);
+  x.fillStyle = C.mut; x.font = '500 22px ' + BODY; x.fillText(o.tagline || '', cs1, y0 + 66);
+  x.direction = 'ltr'; x.fillStyle = acc; x.font = '700 24px ' + BODY; x.fillText(o.siteLabel, cs1, y0 + 104);
+  /* «المصدر: الاسم» يُقسم سطرين عند النقطتين بلا تغيير في الكلمات */
+  const sl = String(o.srcLine || o.srcName || ''), m = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = m ? m[1].trim() : '', l2 = m ? m[2] : sl;
+  x.direction = rtl ? 'rtl' : 'ltr';
+  const f1 = '600 22px ' + BODY; let f2s = 25; x.font = '700 ' + f2s + 'px ' + BODY; while (f2s > 17 && x.measureText(l2).width > half - QS - 30) { f2s--; x.font = '700 ' + f2s + 'px ' + BODY; }
+  const f2 = '700 ' + f2s + 'px ' + BODY, w2 = x.measureText(l2).width; x.font = f1; const tw = Math.max(w2, x.measureText(l1).width), gw = tw + 20 + QS;
+  /* المجموعة (نص + باركود) موسّطة في نصفها، والباركود في الطرف الخارجي */
+  const gx = ce - gw / 2, qx = rtl ? gx : gx + tw + 20, tc = rtl ? gx + QS + 20 + tw / 2 : gx + tw / 2;
+  x.fillStyle = C.mut; x.font = f1; if (l1) x.fillText(l1, tc, y0 + 44);
+  x.fillStyle = C.ink; x.font = f2; x.fillText(l2, tc, y0 + (l1 ? 84 : 64));
+  const q = qrcode(0, 'M'); q.addData(o.srcUrl); q.make(); const c = q.getModuleCount(), s = QS / c;
   x.fillStyle = C.ink; for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) if (q.isDark(r, k)) x.fillRect(qx + k * s, y0 + 4 + r * s, s + .4, s + .4);
-  const tx = rtl ? xe + QS + 18 : xe - QS - 18;
-  x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'end';
-  x.fillStyle = C.mut; x.font = '600 23px ' + BODY; x.fillText(o.srcLine || o.srcName || '', tx, y0 + 34);
-  x.fillStyle = acc; x.font = '700 24px ' + BODY; x.fillText((o.more || o.srcLabel || '') + (o.more ? (rtl ? ' ←' : ' →') : ''), tx, y0 + 78);
   return new Promise(r => cv.toBlob(r, 'image/png'));
 };
