@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/ha.js?v=5711a72a"></script>
+<script src="../i18n/ha.js?v=368291e0"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -810,10 +810,16 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
       <p class="hds" id="ays"></p>
     </aside>
     <aside class="hdy" id="hdy" hidden>
-      <div class="hdh"><h2 data-i18n="hdT">Hadisin yau</h2><button class="hdb" id="hdShr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
-      <p class="hdx" id="hdx"></p>
-      <p class="hdm"><span id="hda"></span><b id="hdg"></b></p>
-      <a class="hds" id="hds" target="_blank" rel="noopener"><span data-i18n="hdSrc">Tushe: Kundin Hadisan Annabi</span> · <span data-i18n="hdMore">Bayani</span></a>
+      <div class="hdh"><h2 data-i18n="hdT">Hadisin yau</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <p class="hdx" data-h="x"></p>
+      <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
+      <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">Tushe: Kundin Hadisan Annabi</span> · <span data-i18n="hdMore">Bayani</span></a>
+    </aside>
+    <aside class="hdy" id="kzy" hidden>
+      <div class="hdh"><h2 data-i18n="kzT">Sunnar yau</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Raba hadisin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <p class="hdx" data-h="x"></p>
+      <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
+      <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">Tushe: Kundin Hadisan Annabi</span> · <span data-i18n="hdMore">Bayani</span></a>
     </aside>
     <div class="frow lact"><button class="btn fshare" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="shareH">Raba rediyon</span></button><button class="btn fshare inst" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Ƙara zuwa allon gida</span></button></div>
     </div>
@@ -1400,26 +1406,27 @@ html.mread .ayh,html.embed .ayh,html.cmp .ayh{display:none!important}
       };
     }).catch(() => {});
   })();
-  /* ---------- حديث اليوم (HadeethEnc.com، النص والتخريج والدرجة كما هي) ---------- */
-  (() => {
-    const box = $('hdy'); if (!box) return;
+  /* ---------- حديث اليوم وكنز اليوم (HadeethEnc.com، النص والتخريج والدرجة كما هي) ---------- */
+  [['hdy', 'hadith/', 'hdT'], ['kzy', 'hadith/kanz/', 'kzT']].forEach(([bid, dir0, tk]) => {
+    const box = $(bid); if (!box) return;
+    const q = k => box.querySelector('[data-h="' + k + '"]');
     const LG = (window.TRLANGS || []).find(x => x[0] === lang), chain = [...new Set([lang, LG && LG[3], lang === 'ar' ? null : 'en', 'ar'].filter(Boolean))];
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-    const load = i => i >= chain.length ? Promise.reject() : fetch(B + 'hadith/' + chain[i] + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => d.h && d.h.length ? [chain[i], d] : Promise.reject()).catch(() => load(i + 1));
+    const load = i => i >= chain.length ? Promise.reject() : fetch(B + dir0 + chain[i] + '.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => d.h && d.h.length ? [chain[i], d] : Promise.reject()).catch(() => load(i + 1));
     load(0).then(([hl, d]) => {
       const [id, txt, att, gr] = d.h[day % d.h.length];
-      $('hdx').textContent = txt; $('hda').textContent = att || ''; $('hdg').textContent = gr || ''; $('hdg').hidden = !gr;
+      q('x').textContent = txt; q('a').textContent = att || ''; q('g').textContent = gr || ''; q('g').hidden = !gr;
       const dir = hl === 'ar' || (window.TRLANGS || []).some(x => x[0] === hl && x[2] === 'rtl') ? 'rtl' : 'ltr';
-      [$('hdx'), $('hda').parentNode].forEach(e => { e.lang = hl; e.dir = dir; });
+      [q('x'), q('a').parentNode].forEach(e => { e.lang = hl; e.dir = dir; });
       const src = 'https://hadeethenc.com/' + hl + '/browse/hadith/' + id;
-      $('hds').href = src;
-      $('hdShr').onclick = () => {
+      q('s').href = src;
+      q('Shr').onclick = () => {
         const t = txt + '\n' + [att, gr].filter(Boolean).join(' · ') + '\n' + T('hdSrc') + ' (HadeethEnc.com)\n' + src;
-        if (navigator.share) navigator.share({ title: T('hdT'), text: t }).catch(() => {}); else copy(t);
+        if (navigator.share) navigator.share({ title: T(tk), text: t }).catch(() => {}); else copy(t);
       };
       box.hidden = false;
     }).catch(() => {});
-  })();
+  });
   // «شارك الإذاعة» و«أضف للشاشة/ثبّت»: في «عن ترتيل»، وفي القائمة الجانبية (سطح المكتب)، وتحت المشغّل (الجوال)
   document.querySelectorAll('[data-share]').forEach(b => b.onclick = shareRadio);
   document.querySelectorAll('.nvlogo').forEach(l => { l.style.cursor = 'pointer'; l.onclick = shareRadio; });
