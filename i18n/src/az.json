@@ -1,6 +1,11 @@
 {
  "name": "Azərbaycanca", "dir": "ltr", "loc": "az-AZ", "script": "latin",
  "t": {
+    "hdT": "Peyğəmbərin ﷺ yolu",
+    "kzT": "Peyğəmbərin ﷺ sünnələri və zikrləri",
+    "hdShL": "Hədisi paylaş",
+    "hdSrc": "Mənbə: Tərcümə olunmuş Nəbəvi hədislər ensiklopediyası",
+    "hdMore": "İzah",
   "title": "Qurani-Kərim tilavətləri", "themeGroup": "Tema", "thPaper": "Kağız teması", "thBlue": "Mavi tema", "thDark": "Tünd tema", "playerL": "Pleyer",
   "tabNab": "Tilavətlər<small>Məscidi-Nəbəvi</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Təravih<small>Məscidi-Nəbəvi</small>",
   "stNab": "Məscidi-Nəbəvi tilavətləri", "stTrt": "Tartil radiosu", "stTar": "Məscidi-Nəbəvi təravihləri",

@@ -1,6 +1,11 @@
 {
  "name": "Tiếng Việt", "dir": "ltr", "loc": "vi-VN", "script": "latin",
  "t": {
+    "hdT": "Sự chỉ dẫn của Nabi ﷺ",
+    "kzT": "Sunnah và lời tụng niệm của Nabi ﷺ",
+    "hdShL": "Chia sẻ hadith",
+    "hdSrc": "Nguồn: Bách khoa toàn thư Hadith của Nabi được dịch",
+    "hdMore": "Giải thích",
   "title": "Xướng đọc Thiên Kinh Qur'an", "themeGroup": "Giao diện", "thPaper": "Giao diện giấy", "thBlue": "Giao diện xanh", "thDark": "Giao diện tối", "playerL": "Trình phát",
   "tabNab": "Xướng đọc<small>Thánh đường Nabawi</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Thánh đường Nabawi</small>",
   "stNab": "Xướng đọc từ Thánh đường Nabawi", "stTrt": "Radio Tartil", "stTar": "Tarawih tại Thánh đường Nabawi",

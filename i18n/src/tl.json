@@ -1,6 +1,11 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
+    "hdT": "Patnubay ng Propeta ﷺ",
+    "kzT": "Mga Sunnah at dhikr ng Propeta ﷺ",
+    "hdShL": "Ibahagi ang hadith",
+    "hdSrc": "Pinagmulan: Ensiklopedya ng Isinaling mga Hadith ng Propeta",
+    "hdMore": "Paliwanag",
   "title": "Mga Pagbigkas ng Banal na Qur'an", "themeGroup": "Tema", "thPaper": "Temang papel", "thBlue": "Temang asul", "thDark": "Madilim na tema", "playerL": "Player",
   "tabNab": "Mga Pagbigkas<small>Masjid an-Nabawi</small>", "tabTrt": "Radyo<small>Tartil</small>", "tabTar": "Tarawih<small>Masjid an-Nabawi</small>",
   "stNab": "Mga Pagbigkas mula sa Masjid an-Nabawi", "stTrt": "Radyo Tartil", "stTar": "Tarawih sa Masjid an-Nabawi",

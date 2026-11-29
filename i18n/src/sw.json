@@ -1,6 +1,11 @@
 {
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
+    "hdT": "Mwongozo wa Mtume ﷺ",
+    "kzT": "Sunna na adhkari za Mtume ﷺ",
+    "hdShL": "Shiriki hadithi",
+    "hdSrc": "Chanzo: Ensaiklopidia ya Hadithi za Mtume",
+    "hdMore": "Maelezo",
   "title": "Visomo vya Qur'ani Tukufu", "themeGroup": "Mandhari", "thPaper": "Mandhari ya karatasi", "thBlue": "Mandhari ya buluu", "thDark": "Mandhari meusi", "playerL": "Kicheza sauti",
   "tabNab": "Visomo<small>Msikiti wa Mtume</small>", "tabTrt": "Redio<small>Tartil</small>", "tabTar": "Tarawehe<small>Msikiti wa Mtume</small>",
   "stNab": "Visomo vya Msikiti wa Mtume", "stTrt": "Redio Tartil", "stTar": "Tarawehe za Msikiti wa Mtume",

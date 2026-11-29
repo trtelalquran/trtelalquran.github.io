@@ -1,6 +1,11 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
+    "hdT": "Shiriyar Annabi ﷺ",
+    "kzT": "Sunnoni da zikiran Annabi ﷺ",
+    "hdShL": "Raba hadisin",
+    "hdSrc": "Tushe: Kundin Hadisan Annabi",
+    "hdMore": "Bayani",
   "title": "Karatun Alƙur'ani Mai Girma", "themeGroup": "Jigo", "thPaper": "Jigon takarda", "thBlue": "Jigo shuɗi", "thDark": "Jigo mai duhu", "playerL": "Mai kunnawa",
   "tabNab": "Karatu<small>Masallacin Annabi</small>", "tabTrt": "Rediyo<small>Tartil</small>", "tabTar": "Tarawihi<small>Masallacin Annabi</small>",
   "stNab": "Karatun Masallacin Annabi", "stTrt": "Rediyon Tartil", "stTar": "Tarawihin Masallacin Annabi",

@@ -1,0 +1,29 @@
+name: HadeethEnc sync
+# يجلب أحاديث فضائل القرآن وتدبره من HadeethEnc.com حرفيًا (الصحيح والحسن فقط) إلى hadith/. قرار أيوب 2026-11-29.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['hadith/fetch_hadeethenc.py']
+permissions:
+  contents: write
+concurrency: { group: hadeethenc, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Fetch
+        run: python hadith/fetch_hadeethenc.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A hadith
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "أحاديث فضائل القرآن من HadeethEnc ($(date +%Y-%m-%d))"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"

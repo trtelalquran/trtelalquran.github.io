@@ -1,6 +1,11 @@
 {
  "name": "Bahasa Melayu", "dir": "ltr", "loc": "ms-MY", "script": "latin",
  "t": {
+    "hdT": "Petunjuk Nabi ﷺ",
+    "kzT": "Sunah dan zikir Nabi ﷺ",
+    "hdShL": "Kongsi hadis",
+    "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",
+    "hdMore": "Penjelasan",
   "title": "Tilawah Al-Quran Al-Karim", "themeGroup": "Tema", "thPaper": "Tema kertas", "thBlue": "Tema biru", "thDark": "Tema gelap", "playerL": "Pemain",
   "tabNab": "Tilawah<small>Masjid Nabawi</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Masjid Nabawi</small>",
   "stNab": "Tilawah Masjid Nabawi", "stTrt": "Radio Tartil", "stTar": "Tarawih Masjid Nabawi",

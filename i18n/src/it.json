@@ -1,6 +1,11 @@
 {
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
+    "hdT": "La guida del Profeta ﷺ",
+    "kzT": "Sunna e dhikr del Profeta ﷺ",
+    "hdShL": "Condividi lo hadith",
+    "hdSrc": "Fonte: Enciclopedia degli hadith profetici tradotti",
+    "hdMore": "Spiegazione",
   "title": "Recitazioni del Sacro Corano", "themeGroup": "Tema", "thPaper": "Tema carta", "thBlue": "Tema blu", "thDark": "Tema scuro", "playerL": "Lettore",
   "tabNab": "Recitazioni<small>Moschea del Profeta</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Moschea del Profeta</small>",
   "stNab": "Recitazioni della Moschea del Profeta", "stTrt": "Radio Tartil", "stTar": "Tarawih della Moschea del Profeta",

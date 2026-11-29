@@ -1,6 +1,11 @@
 {
  "name": "한국어", "dir": "ltr", "loc": "ko-KR", "script": "other",
  "t": {
+    "hdT": "예언자 ﷺ의 인도",
+    "kzT": "예언자 ﷺ의 순나와 디크르",
+    "hdShL": "하디스 공유",
+    "hdSrc": "출처: 번역된 예언자 하디스 백과사전",
+    "hdMore": "해설",
   "title": "성 꾸란 낭송", "themeGroup": "테마", "thPaper": "종이 테마", "thBlue": "파란색 테마", "thDark": "어두운 테마", "playerL": "플레이어",
   "tabNab": "낭송<small>예언자 성원</small>", "tabTrt": "라디오<small>타르틸</small>", "tabTar": "타라위<small>예언자 성원</small>",
   "stNab": "예언자 성원의 꾸란 낭송", "stTrt": "타르틸 라디오", "stTar": "예언자 성원의 타라위",
