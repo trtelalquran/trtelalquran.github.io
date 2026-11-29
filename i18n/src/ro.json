@@ -74,7 +74,7 @@
   "pr_sunrise": "Răsărit", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "încă {t}",
   "pr_locFail": "Locația nu a putut fi determinată", "pr_note": "Timpii sunt calculați pe dispozitivul dvs. și pot diferi cu un minut sau două față de programul moscheii dvs.", "pr_ntf": "Alertă pentru timpul de rugăciune", "pr_ntfOn": "Notifică la timpul rugăciunii", "pr_snd": "Alertă", "pr_sndSound": "Sunet și vibrație",
   "pr_sndVib": "Doar vibrație", "pr_sndSil": "Silențios", "pr_pre": "Notificare live înainte de rugăciune", "pr_off": "Dezactivată", "pr_min": "{n} min", "pr_dis": "Notificarea dispare după",
-  "pr_fmtL": "Formatul orei", "pr_h12": "12 ore", "pr_h24": "24 de ore", "pr_fmtAuto": "Automat (după dispozitiv)"
+  "pr_fmtL": "Formatul orei", "pr_h12": "12 ore", "pr_h24": "24 de ore", "pr_fmtAuto": "Automat (după dispozitiv)", "pr_hIn": "Timpii de rugăciune în {c}"
  },
  "m": {
   "trMore": "Alte limbi…",

@@ -75,7 +75,7 @@
   "pr_sunrise": "Qorrax-soo-bax", "pr_dhuhr": "Duhur", "pr_asrN": "Casar", "pr_maghrib": "Maqrib", "pr_isha": "Cisho", "pr_left": "{t} ayaa ka hadhay",
   "pr_locFail": "Goobtaada lama heli karin", "pr_note": "Waqtiyada waxaa lagu xisaabiyaa qalabkaaga, waxayna hal ama laba daqiiqo kaga duwanaan karaan jadwalka masjidkaaga.", "pr_ntf": "Digniinta waqtiga salaadda", "pr_ntfOn": "Ii sheeg marka waqtiga salaaddu galo", "pr_snd": "Digniin", "pr_sndSound": "Cod iyo gariir",
   "pr_sndVib": "Gariir keliya", "pr_sndSil": "Aamusan", "pr_pre": "Ogeysiis toos ah ka hor salaadda", "pr_off": "Dansan", "pr_min": "{n} daqiiqo", "pr_dis": "Ogeysiisku wuxuu baaba'ayaa ka dib",
-  "pr_fmtL": "Qaabka waqtiga", "pr_h12": "12 saac", "pr_h24": "24 saac", "pr_fmtAuto": "Si toos ah (sida qalabka)"
+  "pr_fmtL": "Qaabka waqtiga", "pr_h12": "12 saac", "pr_h24": "24 saac", "pr_fmtAuto": "Si toos ah (sida qalabka)", "pr_hIn": "Waqtiyada salaadda ee {c}"
  },
  "m": {
   "trMore": "Luqado kale…",

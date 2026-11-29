@@ -153,7 +153,7 @@
     "pr_sunrise": "Amanecer", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Magrib", "pr_isha": "Isha", "pr_left": "faltan {t}",
     "pr_locFail": "No se pudo obtener tu ubicación", "pr_note": "Los horarios se calculan en tu dispositivo y pueden variar uno o dos minutos respecto al calendario de tu mezquita.", "pr_ntf": "Aviso de la hora de oración", "pr_ntfOn": "Avisar a la hora de la oración", "pr_snd": "Aviso", "pr_sndSound": "Sonido y vibración",
     "pr_sndVib": "Solo vibración", "pr_sndSil": "Silencio", "pr_pre": "Notificación en vivo antes de la oración", "pr_off": "Desactivada", "pr_min": "{n} min", "pr_dis": "La notificación desaparece tras",
-    "pr_fmtL": "Formato de hora", "pr_h12": "12 horas", "pr_h24": "24 horas", "pr_fmtAuto": "Automático (según el dispositivo)"
+    "pr_fmtL": "Formato de hora", "pr_h12": "12 horas", "pr_h24": "24 horas", "pr_fmtAuto": "Automático (según el dispositivo)", "pr_hIn": "Horarios de oración en {c}"
   },
   "m": {
     "trMore": "Otros idiomas…",
