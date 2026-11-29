@@ -86,7 +86,7 @@
   "pr_sunrise": "Güneş", "pr_dhuhr": "Öğle", "pr_asrN": "İkindi", "pr_maghrib": "Akşam", "pr_isha": "Yatsı", "pr_left": "{t} kaldı",
   "pr_locFail": "Konumunuz alınamadı", "pr_note": "Vakitler cihazınızda hesaplanır ve caminizin takviminden bir iki dakika farklı olabilir.", "pr_ntf": "Namaz vakti uyarısı", "pr_ntfOn": "Namaz vaktinde bildir", "pr_snd": "Uyarı", "pr_sndSound": "Ses ve titreşim",
   "pr_sndVib": "Yalnızca titreşim", "pr_sndSil": "Sessiz", "pr_pre": "Namazdan önce canlı bildirim", "pr_off": "Kapalı", "pr_min": "{n} dk", "pr_dis": "Bildirim şu süre sonra kaybolur",
-  "pr_fmtL": "Saat biçimi", "pr_h12": "12 saat", "pr_h24": "24 saat", "pr_fmtAuto": "Otomatik (cihaza göre)"
+  "pr_fmtL": "Saat biçimi", "pr_h12": "12 saat", "pr_h24": "24 saat", "pr_fmtAuto": "Otomatik (cihaza göre)", "pr_hIn": "{c} namaz vakitleri"
  },
  "m": {
   "trMore": "Diğer diller…",

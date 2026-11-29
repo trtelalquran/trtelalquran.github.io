@@ -87,7 +87,7 @@
   "pr_sunrise": "Macheo", "pr_dhuhr": "Adhuhuri", "pr_asrN": "Alasiri", "pr_maghrib": "Magharibi", "pr_isha": "Isha", "pr_left": "imebaki {t}",
   "pr_locFail": "Imeshindikana kupata mahali ulipo", "pr_note": "Nyakati hukokotolewa kwenye kifaa chako na zinaweza kutofautiana kwa dakika moja au mbili na ratiba ya msikiti wako.", "pr_ntf": "Kikumbusho cha wakati wa swala", "pr_ntfOn": "Niarifu wakati wa swala unapoingia", "pr_snd": "Kikumbusho", "pr_sndSound": "Sauti na mtetemo",
   "pr_sndVib": "Mtetemo pekee", "pr_sndSil": "Kimya", "pr_pre": "Arifa ya moja kwa moja kabla ya swala", "pr_off": "Imezimwa", "pr_min": "Dakika {n}", "pr_dis": "Arifa hutoweka baada ya",
-  "pr_fmtL": "Mfumo wa saa", "pr_h12": "Saa 12", "pr_h24": "Saa 24", "pr_fmtAuto": "Kiotomatiki (kulingana na kifaa)"
+  "pr_fmtL": "Mfumo wa saa", "pr_h12": "Saa 12 (AM/PM)", "pr_h24": "Saa 24", "pr_fmtAuto": "Kiotomatiki (kulingana na kifaa)", "pr_hIn": "Nyakati za swala {c}"
  },
  "m": {
   "trMore": "Lugha nyingine…",

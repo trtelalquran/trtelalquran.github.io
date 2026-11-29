@@ -86,7 +86,7 @@
   "pr_sunrise": "Alba", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "mancano {t}",
   "pr_locFail": "Impossibile rilevare la tua posizione", "pr_note": "Gli orari sono calcolati sul tuo dispositivo e possono differire di uno o due minuti dal calendario della tua moschea.", "pr_ntf": "Avviso dell’ora di preghiera", "pr_ntfOn": "Avvisa all’ora della preghiera", "pr_snd": "Avviso", "pr_sndSound": "Suono e vibrazione",
   "pr_sndVib": "Solo vibrazione", "pr_sndSil": "Silenzioso", "pr_pre": "Notifica in tempo reale prima della preghiera", "pr_off": "Disattivata", "pr_min": "{n} min", "pr_dis": "La notifica scompare dopo",
-  "pr_fmtL": "Formato dell’ora", "pr_h12": "12 ore", "pr_h24": "24 ore", "pr_fmtAuto": "Automatico (come il dispositivo)"
+  "pr_fmtL": "Formato dell’ora", "pr_h12": "12 ore", "pr_h24": "24 ore", "pr_fmtAuto": "Automatico (come il dispositivo)", "pr_hIn": "Orari di preghiera a {c}"
  },
  "m": {
   "trMore": "Altre lingue…",
