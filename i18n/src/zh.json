@@ -153,7 +153,13 @@
    "prevL": "上一个",
    "navL": "菜单",
    "nvMy": "我的下载",
-   "soonT": "若真主意欲，Tartil 即将登陆 Google Play 和 Android Auto"
+   "soonT": "若真主意欲，Tartil 即将登陆 Google Play 和 Android Auto",
+    "pr_h": "礼拜时间", "pr_show": "显示礼拜时间", "pr_city": "城市", "pr_here": "我的当前位置", "pr_search": "搜索您的城市", "pr_none": "没有结果",
+    "pr_asr": "晡礼时间", "pr_asrStd": "通用（沙斐仪、马立克、罕百里）", "pr_asrHan": "哈乃斐", "pr_method": "计算方法", "pr_auto": "按国家自动选择", "pr_fajr": "晨礼",
+    "pr_sunrise": "日出", "pr_dhuhr": "晌礼", "pr_asrN": "晡礼", "pr_maghrib": "昏礼", "pr_isha": "宵礼", "pr_left": "还有 {t}",
+    "pr_locFail": "无法获取您的位置", "pr_note": "时间在您的设备上计算，可能与您所在清真寺的时间表相差一两分钟。", "pr_ntf": "礼拜时间提醒", "pr_ntfOn": "到礼拜时间时通知", "pr_snd": "提醒方式", "pr_sndSound": "声音和振动",
+    "pr_sndVib": "仅振动", "pr_sndSil": "静音", "pr_pre": "礼拜前的实时通知", "pr_off": "关闭", "pr_min": "{n} 分钟", "pr_dis": "通知消失时间",
+    "pr_fmtL": "时间格式", "pr_h12": "12小时制", "pr_h24": "24小时制", "pr_fmtAuto": "自动（跟随设备）"
   },
   "m": {
     "trMore": "其他语言…",
