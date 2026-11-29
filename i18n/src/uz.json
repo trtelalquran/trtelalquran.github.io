@@ -69,7 +69,13 @@
   "prevL": "Oldingi",
   "navL": "Menyu",
   "nvMy": "Yuklanmalarim",
-  "soonT": "Tartil tez orada, Alloh xohlasa, Google Play va Android Auto’da"
+  "soonT": "Tartil tez orada, Alloh xohlasa, Google Play va Android Auto’da",
+  "pr_h": "Namoz vaqtlari", "pr_show": "Namoz vaqtlarini ko‘rsatish", "pr_city": "Shahar", "pr_here": "Hozirgi joylashuvim", "pr_search": "Shahringizni qidiring", "pr_none": "Natija yo‘q",
+  "pr_asr": "Asr vaqti", "pr_asrStd": "Odatiy (Shofeiy, Molikiy, Hanbaliy)", "pr_asrHan": "Hanafiy", "pr_method": "Hisoblash usuli", "pr_auto": "Mamlakatga qarab avtomatik", "pr_fajr": "Bomdod",
+  "pr_sunrise": "Quyosh", "pr_dhuhr": "Peshin", "pr_asrN": "Asr", "pr_maghrib": "Shom", "pr_isha": "Xufton", "pr_left": "{t} qoldi",
+  "pr_locFail": "Joylashuvingiz aniqlanmadi", "pr_note": "Vaqtlar qurilmangizda hisoblanadi va masjidingiz taqvimidan bir-ikki daqiqaga farq qilishi mumkin.", "pr_ntf": "Namoz vaqti eslatmasi", "pr_ntfOn": "Namoz vaqti kirganda xabar berish", "pr_snd": "Eslatma", "pr_sndSound": "Ovoz va tebranish",
+  "pr_sndVib": "Faqat tebranish", "pr_sndSil": "Ovozsiz", "pr_pre": "Namozdan oldin jonli bildirishnoma", "pr_off": "O‘chiq", "pr_min": "{n} daq", "pr_dis": "Bildirishnoma shu vaqtdan keyin yo‘qoladi",
+  "pr_fmtL": "Vaqt formati", "pr_h12": "12 soatlik", "pr_h24": "24 soatlik", "pr_fmtAuto": "Avtomatik (qurilmaga ko‘ra)"
  },
  "m": {
   "trMore": "Boshqa tillar…",
