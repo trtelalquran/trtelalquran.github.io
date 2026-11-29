@@ -1,6 +1,11 @@
 {
  "name": "Azərbaycanca", "dir": "ltr", "loc": "az-AZ", "script": "latin",
  "t": {
+    "ayT": "Ayə və təfsiri",
+    "ayShL": "Ayəni paylaş",
+    "ayMore": "Təfsirin tamamını oxu",
+    "ayMu": "Mushafda oxu",
+    "ayHr": "Hər saat Mushaf sırası ilə yenilənir",
     "hdT": "Günün hədisi",
     "hdShL": "Hədisi paylaş",
     "hdSrc": "Mənbə: Tərcümə olunmuş Nəbəvi hədislər ensiklopediyası",

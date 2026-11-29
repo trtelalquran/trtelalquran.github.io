@@ -5,6 +5,11 @@
   "script": "latin",
   "latinSurahs": true,
   "t": {
+    "ayT": "Aleya y su explicación",
+    "ayShL": "Compartir la aleya",
+    "ayMore": "Leer la explicación completa",
+    "ayMu": "Leer en el Mushaf",
+    "ayHr": "Cambia cada hora, en el orden del Mushaf",
     "hdT": "Hadiz del día",
     "hdShL": "Compartir el hadiz",
     "hdSrc": "Fuente: Enciclopedia de hadices proféticos traducidos",

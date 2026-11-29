@@ -1,6 +1,11 @@
 {
  "name": "Tiếng Việt", "dir": "ltr", "loc": "vi-VN", "script": "latin",
  "t": {
+    "ayT": "Câu kinh và lời giải thích",
+    "ayShL": "Chia sẻ câu kinh",
+    "ayMore": "Đọc toàn bộ lời giải thích",
+    "ayMu": "Đọc trong Mushaf",
+    "ayHr": "Đổi mỗi giờ, theo thứ tự Mushaf",
     "hdT": "Hadith hôm nay",
     "hdShL": "Chia sẻ hadith",
     "hdSrc": "Nguồn: Bách khoa toàn thư Hadith của Nabi được dịch",

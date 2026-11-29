@@ -4,6 +4,11 @@
  "loc": "nl-NL",
  "script": "latin",
  "t": {
+    "ayT": "Vers en de uitleg ervan",
+    "ayShL": "Deel het vers",
+    "ayMore": "Lees de volledige uitleg",
+    "ayMu": "Lees het in de Mushaf",
+    "ayHr": "Wisselt elk uur, in de volgorde van de Mushaf",
     "hdT": "Hadith van de dag",
     "hdShL": "Deel de hadith",
     "hdSrc": "Bron: Encyclopedie van vertaalde profetische hadiths",

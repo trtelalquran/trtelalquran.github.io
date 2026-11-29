@@ -1,6 +1,11 @@
 {
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
+    "ayT": "Aya na tafsiri yake",
+    "ayShL": "Shiriki aya",
+    "ayMore": "Soma tafsiri yote",
+    "ayMu": "Isome katika Msahafu",
+    "ayHr": "Hubadilika kila saa, kwa mpangilio wa Msahafu",
     "hdT": "Hadithi ya leo",
     "hdShL": "Shiriki hadithi",
     "hdSrc": "Chanzo: Ensaiklopidia ya Hadithi za Mtume",

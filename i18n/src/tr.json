@@ -1,6 +1,11 @@
 {
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
+    "ayT": "Ayet ve tefsiri",
+    "ayShL": "Ayeti paylaş",
+    "ayMore": "Tefsirin tamamını oku",
+    "ayMu": "Mushafta oku",
+    "ayHr": "Her saat Mushaf sırasıyla yenilenir",
     "hdT": "Günün hadisi",
     "hdShL": "Hadisi paylaş",
     "hdSrc": "Kaynak: Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi",

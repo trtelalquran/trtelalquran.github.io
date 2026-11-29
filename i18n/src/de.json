@@ -4,6 +4,11 @@
   "loc": "de-DE",
   "script": "latin",
   "t": {
+    "ayT": "Vers und seine Erläuterung",
+    "ayShL": "Vers teilen",
+    "ayMore": "Ganze Erläuterung lesen",
+    "ayMu": "Im Mushaf lesen",
+    "ayHr": "Wechselt stündlich, in der Reihenfolge des Mushaf",
     "hdT": "Hadith des Tages",
     "hdShL": "Hadith teilen",
     "hdSrc": "Quelle: Enzyklopädie übersetzter prophetischer Hadithe",

@@ -1,6 +1,11 @@
 {
  "name": "Bahasa Melayu", "dir": "ltr", "loc": "ms-MY", "script": "latin",
  "t": {
+    "ayT": "Ayat dan tafsirannya",
+    "ayShL": "Kongsi ayat",
+    "ayMore": "Baca tafsiran sepenuhnya",
+    "ayMu": "Baca dalam Mushaf",
+    "ayHr": "Bertukar setiap jam, mengikut susunan Mushaf",
     "hdT": "Hadis hari ini",
     "hdShL": "Kongsi hadis",
     "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",

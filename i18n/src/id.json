@@ -1,6 +1,11 @@
 {
  "name": "Bahasa Indonesia", "dir": "ltr", "loc": "id-ID", "script": "latin",
  "t": {
+    "ayT": "Ayat dan tafsirnya",
+    "ayShL": "Bagikan ayat",
+    "ayMore": "Baca tafsir selengkapnya",
+    "ayMu": "Baca di Mushaf",
+    "ayHr": "Berganti setiap jam, sesuai urutan Mushaf",
     "hdT": "Hadis hari ini",
     "hdShL": "Bagikan hadis",
     "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",

@@ -4,6 +4,11 @@
   "loc": "pt-BR",
   "script": "latin",
   "t": {
+    "ayT": "Versículo e sua explicação",
+    "ayShL": "Partilhar o versículo",
+    "ayMore": "Ler a explicação completa",
+    "ayMu": "Ler no Mushaf",
+    "ayHr": "Muda a cada hora, na ordem do Mushaf",
     "hdT": "Hadith do dia",
     "hdShL": "Partilhar o hadith",
     "hdSrc": "Fonte: Enciclopédia de hadiths proféticos traduzidos",

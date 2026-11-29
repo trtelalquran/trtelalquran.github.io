@@ -1,6 +1,11 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
+    "ayT": "Talata at ang paliwanag nito",
+    "ayShL": "Ibahagi ang talata",
+    "ayMore": "Basahin ang buong paliwanag",
+    "ayMu": "Basahin sa Mushaf",
+    "ayHr": "Nagbabago bawat oras, ayon sa pagkakasunod ng Mushaf",
     "hdT": "Hadith ng araw",
     "hdShL": "Ibahagi ang hadith",
     "hdSrc": "Pinagmulan: Ensiklopedya ng Isinaling mga Hadith ng Propeta",

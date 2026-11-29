@@ -4,6 +4,11 @@
  "loc": "en-GB",
  "script": "latin",
  "t": {
+    "ayT": "Verse and its explanation",
+    "ayShL": "Share the verse",
+    "ayMore": "Read the full explanation",
+    "ayMu": "Read it in the Mushaf",
+    "ayHr": "Changes every hour, in Mushaf order",
     "hdT": "Hadith of the day",
     "hdShL": "Share the hadith",
     "hdSrc": "Source: Encyclopedia of Translated Prophetic Hadiths",

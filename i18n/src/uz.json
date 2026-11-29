@@ -1,6 +1,11 @@
 {
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
+    "ayT": "Oyat va uning tafsiri",
+    "ayShL": "Oyatni ulashish",
+    "ayMore": "Tafsirni toʻliq oʻqish",
+    "ayMu": "Mushafda oʻqish",
+    "ayHr": "Har soatda Mushaf tartibida yangilanadi",
     "hdT": "Kun hadisi",
     "hdShL": "Hadisni ulashish",
     "hdSrc": "Manba: Nabaviy hadislar ensiklopediyasi",

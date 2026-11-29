@@ -1,6 +1,11 @@
 {
  "name": "Bosanski", "dir": "ltr", "loc": "bs-BA", "script": "latin",
  "t": {
+    "ayT": "Ajet i njegovo tumačenje",
+    "ayShL": "Podijeli ajet",
+    "ayMore": "Pročitaj cijelo tumačenje",
+    "ayMu": "Pročitaj u Mushafu",
+    "ayHr": "Mijenja se svaki sat, redoslijedom Mushafa",
     "hdT": "Hadis dana",
     "hdShL": "Podijeli hadis",
     "hdSrc": "Izvor: Enciklopedija prevedenih vjerovjesničkih hadisa",

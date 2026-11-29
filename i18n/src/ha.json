@@ -1,6 +1,11 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
+    "ayT": "Aya da tafsirinta",
+    "ayShL": "Raba ayar",
+    "ayMore": "Karanta cikakken tafsiri",
+    "ayMu": "Karanta ta a Mushafi",
+    "ayHr": "Tana canzawa kowace sa'a, bisa jerin Mushafi",
     "hdT": "Hadisin yau",
     "hdShL": "Raba hadisin",
     "hdSrc": "Tushe: Kundin Hadisan Annabi",

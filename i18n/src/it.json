@@ -1,6 +1,11 @@
 {
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
+    "ayT": "Versetto e la sua spiegazione",
+    "ayShL": "Condividi il versetto",
+    "ayMore": "Leggi la spiegazione completa",
+    "ayMu": "Leggilo nel Mushaf",
+    "ayHr": "Cambia ogni ora, nell'ordine del Mushaf",
     "hdT": "Hadith del giorno",
     "hdShL": "Condividi lo hadith",
     "hdSrc": "Fonte: Enciclopedia degli hadith profetici tradotti",

@@ -1,6 +1,11 @@
 {
  "name": "Shqip", "dir": "ltr", "loc": "sq-AL", "script": "latin",
  "t": {
+    "ayT": "Ajeti dhe shpjegimi i tij",
+    "ayShL": "Shpërndaje ajetin",
+    "ayMore": "Lexo shpjegimin e plotë",
+    "ayMu": "Lexoje në Mushaf",
+    "ayHr": "Ndryshon çdo orë, sipas renditjes së Mushafit",
     "hdT": "Hadithi i ditës",
     "hdShL": "Ndaje hadithin",
     "hdSrc": "Burimi: Enciklopedia e haditheve profetike të përkthyera",

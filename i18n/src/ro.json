@@ -1,6 +1,11 @@
 {
  "name": "Română", "dir": "ltr", "loc": "ro-RO", "script": "latin",
  "t": {
+    "ayT": "Versetul și explicația lui",
+    "ayShL": "Distribuie versetul",
+    "ayMore": "Citește explicația completă",
+    "ayMu": "Citește-l în Mushaf",
+    "ayHr": "Se schimbă în fiecare oră, în ordinea Mushafului",
     "hdT": "Hadithul zilei",
     "hdShL": "Distribuie hadithul",
     "hdSrc": "Sursa: Enciclopedia hadithurilor profetice traduse",

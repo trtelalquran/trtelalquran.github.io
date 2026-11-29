@@ -4,6 +4,11 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "ayT": "Vers och dess förklaring",
+    "ayShL": "Dela versen",
+    "ayMore": "Läs hela förklaringen",
+    "ayMu": "Läs den i Mushaf",
+    "ayHr": "Byts varje timme, i Mushafs ordning",
     "hdT": "Dagens hadith",
     "hdShL": "Dela hadithen",
     "hdSrc": "Källa: Encyklopedi över översatta profetiska hadither",

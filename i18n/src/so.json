@@ -1,6 +1,11 @@
 {
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
+    "ayT": "Aayad iyo tafsiirkeeda",
+    "ayShL": "La wadaag aayadda",
+    "ayMore": "Akhri tafsiirka oo dhan",
+    "ayMu": "Ku akhri Mushafka",
+    "ayHr": "Saacad kasta way is beddeshaa, sida uu u kala horreeyo Mushafku",
     "hdT": "Xadiiska maanta",
     "hdShL": "La wadaag xadiiska",
     "hdSrc": "Isha: Insaykalobiidiyada Axaadiista Nabiga",
