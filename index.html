@@ -853,6 +853,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     </div>
     <p class="lead" data-i18n="waqf">هذه الإذاعة وقف لله تعالى، ساهم في نشرها، فالدال على الخير كفاعله.</p>
     <p><span data-i18n="mailL">للملاحظات والاقتراحات، ومن له حق في مادة نحذفها فور طلبه:</span> <a class="mail" href="mailto:info@trtel.vip">info@trtel.vip</a></p>
+    <p class="alt"><span data-i18n="altL">إن لم يفتح الموقع في شبكتك:</span> <a href="https://trtel.pages.dev/" dir="ltr">trtel.pages.dev</a> · <a href="https://trtelalquran.netlify.app/" dir="ltr">trtelalquran.netlify.app</a></p>
     <p class="idx"><a href="surahs.html" data-i18n="idxS">السور</a> · <a href="reciters.html" data-i18n="idxR">القرّاء والمصاحف والتراويح</a></p>
   </footer>
   </section>
@@ -1397,7 +1398,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   const pl = dropdown($('plBox'), i => { plSel = i; renderLists(); });
   function renderLists() {
     const opts = [{ label: T('plRadio') }, { label: T('plStMus') }, { label: T('plStTar') }]; // الإذاعات الثلاث أولًا، وقائمتا المحطتين من build_stations_m3u.py
-    plMap = [null, { m3u: 'https://trtel.vip/lists/radio-mushaf.m3u', st: 1 }, { m3u: 'https://trtel.vip/lists/radio-tarawih.m3u', st: 1 }];
+    plMap = [null, { m3u: new URL('lists/radio-mushaf.m3u', location.href).href, st: 1 }, { m3u: new URL('lists/radio-tarawih.m3u', location.href).href, st: 1 }]; // من نفس النطاق (يعمل في الروابط البديلة)
     if (LISTS) {
       const nm = x => x.name.replace(/^(.+?) - (.+)$/, (m, a, b) => trTitle(a) + ' - ' + trRec(b));
       opts.push({ grp: T('plMus') }); plMap.push(null); LISTS.mushaf.forEach(x => { opts.push({ label: nm(x) }); plMap.push(x); });
