@@ -63,11 +63,31 @@ T2 = {
 'tl': "Format ng oras|12 oras|24 oras|Awtomatiko (ayon sa device)|Mga oras ng salah sa {c}", 'tr': "Saat biçimi|12 saat|24 saat|Otomatik (cihaza göre)|{c} namaz vakitleri", 'uk': "Формат часу|12-годинний|24-годинний|Автоматично (як на пристрої)|Час намазу: {c}", 'ur': "وقت کا انداز|12 گھنٹے|24 گھنٹے|خودکار (ڈیوائس کے مطابق)|{c} میں نماز کے اوقات",
 'uz': "Vaqt formati|12 soatlik|24 soatlik|Avtomatik (qurilmaga ko‘ra)|{c} namoz vaqtlari", 'vi': "Định dạng giờ|12 giờ|24 giờ|Tự động (theo thiết bị)|Giờ lễ nguyện tại {c}", 'zh': "时间格式|12小时制|24小时制|自动（跟随设备）|{c}礼拜时间",
 }
+# تصحيحات التدقيق الثاني المستقل (2026-11-30): تُطبَّق فوق الجداول أعلاه
+FIX = {
+'am': {'asr': 'የዐስር ጊዜ', 'asrN': 'ዐስር', 'dis': 'ማሳወቂያው የሚጠፋበት ጊዜ', 'hIn': 'የሶላት ጊዜያት – {c}'},
+'az': {'asrStd': 'Standart (Şafei, Maliki, Hənbəli)'},
+'bn': {'dis': 'নোটিফিকেশন যত সময় পর মুছে যাবে'},
+'ha': {'auto': 'Ta atomatik bisa ƙasa', 'fmtAuto': 'Ta atomatik (bisa na’ura)'},
+'he': {'search': 'חיפוש העיר שלך'},
+'hr': {'asr': 'Vrijeme ikindije', 'fajr': 'Sabah', 'dhuhr': 'Podne', 'asrN': 'Ikindija', 'maghrib': 'Akšam', 'isha': 'Jacija'},
+'mk': {'asr': 'Време за икиндија', 'snd': 'Сигнал'},
+'ps': {'pre': 'له لمانځه مخکې ژوندۍ خبرتیا'},
+'so': {'off': 'Maya'},
+'sr': {'h': 'Намаска времена', 'show': 'Прикажи намаска времена', 'ntf': 'Обавештење о намаском времену', 'ntfOn': 'Обавести кад наступи намаз', 'pre': 'Обавештење уживо пре намаза', 'hIn': 'Намаска времена: {c}'},
+'sw': {'h12': 'Saa 12 (AM/PM)'},
+'te': {'hIn': '{c} – నమాజు సమయాలు'},
+'th': {'hIn': 'เวลาละหมาดใน {c}'},
+'ur': {'note': 'اوقات آپ کے ڈیوائس پر ہی حساب کیے جاتے ہیں اور آپ کی مسجد کے نظام الاوقات سے ایک دو منٹ مختلف ہو سکتے ہیں۔', 'fmtL': 'وقت کا فارمیٹ'},
+'uz': {'asrStd': 'Odatiy (Shofe’iy, Molikiy, Hanbaliy)'},
+'zh': {'hIn': '{c} 礼拜时间'},
+}
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')
 END = re.compile(r'\n([ \t]*)\},(\r?\n[ \t]*)"m": \{')
 for code, row in T.items():
     v = row.split('|') + T2[code].split('|'); KK = K + K2; assert len(v) == len(KK), (code, len(v))
+    for fk, fv in FIX.get(code, {}).items(): v[KK.index(fk)] = fv
     assert '{c}' in v[-1] and '{t}' in v[K.index('left')] and '{n}' in v[K.index('min')], code
     p = os.path.join(D, code + '.json'); s = open(p, encoding='utf-8').read()
     s = re.sub(r',\s*"pr_\w+": "(?:[^"\\]|\\.)*"', '', s)          # إعادة التشغيل تستبدل ولا تكرر
