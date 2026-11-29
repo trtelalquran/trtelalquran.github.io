@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/fa.js?v=ef61bef1"></script>
+<script src="../i18n/fa.js?v=a3df6b13"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -687,7 +687,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
 /* حديث اليوم: من HadeethEnc.com حرفيًا (الصحيح والحسن فقط، hadith/<lang>.json) */
 /* صف التبويبات اليومية: البطاقات جنب بعض، والمضغوط يظهر تحتها (طلب أيوب 2026-11-29) */
 .dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.dtabs button{flex:1 1 auto;min-width:0;padding:9px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--rec);font:700 14.5px/1.4 var(--body);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtabs button{flex:1 1 auto;min-width:0;padding:9px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--rec);font:700 14.5px/1.3 var(--body);cursor:pointer;white-space:normal;text-wrap:balance}
 :root[data-theme="dark"] .dtabs button{border-color:var(--line);color:var(--gold)}
 :root[data-skin="blue"] .dtabs button{border:0;border-radius:999px;background:var(--card)}
 .dtabs button[aria-selected="true"],:root[data-skin="blue"] .dtabs button[aria-selected="true"],:root[data-theme="dark"] .dtabs button[aria-selected="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
@@ -708,11 +708,11 @@ html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs,html.mread .dnext,html.embed
 .hdb{flex:none;width:34px;height:34px;border:0;border-radius:10px;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .hdb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 .hdb svg circle{fill:currentColor;stroke:none}
-.hdx{margin:8px 0 6px;font:400 19px/1.85 var(--display);color:var(--ink);white-space:pre-line}
+.hdx{margin:8px 0 6px;font:400 19px/1.85 var(--display);color:var(--ink);white-space:pre-line;text-align:center}
 .hdx:not(:lang(ar)){font:400 15.5px/1.7 var(--body)}
-.hdm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:0 0 6px;font-size:13px;color:var(--mut)}
+.hdm{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;align-items:center;margin:0 0 6px;font-size:13px;color:var(--mut)}
 .hdm b{padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
-.hds{display:inline-block;line-height:1.6;font-size:12px;color:var(--mut);text-decoration:none}
+.hds{display:block;width:fit-content;margin-inline-start:auto;line-height:1.6;font-size:12px;color:var(--mut);text-decoration:none}
 .hds:hover{text-decoration:underline}
 html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 /* آية وتفسير (مع كل صلاة): نص المصحف (مجمع الملك فهد) والمختصر في التفسير (مركز تفسير) وترجمات QuranEnc، حرفيًا، بترتيب المصحف */
@@ -816,7 +816,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">ترتیل به‌زودی، به خواست خدا، در Google Play و Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>آیه و تفسیر</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>حدیث</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>سنت</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>آیه و تفسیر</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>از رهنمود پیامبر ﷺ</button><button type="button" role="tab" data-d="kzy" data-i18n="kzT" hidden>از سنت‌ها و اذکار پیامبر ﷺ</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">آیه و تفسیر آن</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">خواندن در مصحف</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="اشتراک آیه"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -829,13 +829,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p class="hds" id="ays"></p>
     </aside>
     <aside class="hdy" id="hdy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="hdT">حدیث</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="اشتراک‌گذاری حدیث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="hdT">از رهنمود پیامبر ﷺ</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="اشتراک‌گذاری حدیث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">منبع: دانشنامهٔ احادیث نبوی</span> · <span data-i18n="hdMore">شرح</span></a>
     </aside>
     <aside class="hdy" id="kzy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="kzT">سنت</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="اشتراک‌گذاری حدیث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="kzT">از سنت‌ها و اذکار پیامبر ﷺ</h2><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="اشتراک‌گذاری حدیث"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">منبع: دانشنامهٔ احادیث نبوی</span> · <span data-i18n="hdMore">شرح</span></a>
