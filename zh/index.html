@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/zh.js?v=9b677b37"></script>
+<script src="../i18n/zh.js?v=895515fa"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -428,6 +428,9 @@ html:not([lang="ar"]) .tabs button{font-size:14.5px;font-weight:600}
 /* زر «أضف للشاشة الرئيسية» بجانب المشاركة، وشريط يظهر مرة لزائر الجوال (2026-11-24) */
 .frow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .frow .btn.fshare{margin:0}
+.lact{margin:16px 0 0}
+.lact .btn.fshare svg,.nvsub .nact svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lact .btn.fshare svg{width:15px;height:15px}
+html.mread .lact,html.embed .lact,html.cmp .lact{display:none!important}
 .btn.fshare.inst{text-decoration:none;color:inherit}
 .btn.fshare.inst svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;width:15px;height:15px}
 .ibar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;padding:10px 12px;box-shadow:0 10px 30px #0003;max-width:436px;margin:auto}
@@ -600,8 +603,15 @@ html.embed .views{padding-inline:0}
   :root[data-skin="blue"] .nb[aria-current="page"]{background:var(--on);color:var(--on-ink)}
   .nb.mob{display:none}.nb.dsk{display:flex}
   .nvsub{display:flex;flex-direction:column;gap:1px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
-  .nvsub .nb{font-size:13px;padding:7px 14px;gap:10px}.nvsub .nb svg{width:18px;height:18px}
-  .nvsub h3{font:600 13px var(--body);color:var(--mut);margin:14px 14px 10px}
+  /* الإعدادات وعن ترتيل بحجم ما فوقها، ثم المشاركة والتثبيت، ثم «القنوات» بأيقونة ولون الثيم (2026-11-28) */
+  .nvsub .nact svg{color:var(--rec)}:root[data-theme="dark"] .nvsub .nact svg{color:var(--gold)}
+  .nvsub .nact[hidden]{display:none}
+  .nvsub h3.chh{display:flex;align-items:center;gap:12px;font:600 15.5px var(--body);color:var(--rec);margin:12px 0 2px;padding:10px 14px 6px;border-top:1px solid var(--line)}
+  :root[data-theme="dark"] .nvsub h3.chh{color:var(--gold)}
+  .nvsub h3.chh svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .nvsub .chg summary{color:var(--mut);font-size:13.5px;padding-inline-start:20px}
+  .lact{display:none}
+  html.mread .nvsub h3.chh{display:none}
   .nvsub .folds{gap:18px}.nvsub .fi{width:66px;height:66px;border-radius:21px;padding:9px;gap:5px}.nvsub .fold{font-size:12px}
   .player .logo{display:none!important}
   .hd{padding:14px 30px 6px}.top .clk{font-size:19px}.dline{font-size:14px}
@@ -698,7 +708,9 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   <div class="nvsub">
     <button class="nb" type="button" data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span data-i18n="nvSet">设置</span></button>
     <button class="nb" type="button" data-v="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i18n="nvAbout">关于 Tartil</span></button>
-    <h3 data-i18n="linksH">频道</h3>
+    <button class="nb nact" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="shareH">分享电台</span></button>
+    <button class="nb nact" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">添加到主屏幕</span></button>
+    <h3 class="chh"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span data-i18n="linksH">频道</span></h3>
     <div class="chd" data-chl></div>
   </div>
 </nav>
@@ -752,6 +764,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
       <p data-i18n="soonT">若真主意欲，Tartil 即将登陆 Google Play 和 Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
+    <div class="frow lact"><button class="btn fshare" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="shareH">分享电台</span></button><button class="btn fshare inst" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">添加到主屏幕</span></button></div>
     </div>
 
     <section class="lists" id="lists">
@@ -829,11 +842,12 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   <section class="pg" data-view="about">
   <footer>
     <div class="frow">
-    <button class="btn fshare" id="shareBtn" type="button"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 4a3 3 0 1 0 0 4.6l7 4A3 3 0 1 0 18 16z"/></svg><span data-i18n="shareH">分享电台</span></button>
-    <button class="btn fshare inst" id="instBtn" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">添加到主屏幕</span></button>
+    <button class="btn fshare" id="shareBtn" type="button" data-share><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 4a3 3 0 1 0 0 4.6l7 4A3 3 0 1 0 18 16z"/></svg><span data-i18n="shareH">分享电台</span></button>
+    <button class="btn fshare inst" id="instBtn" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">添加到主屏幕</span></button>
     </div>
     <p class="lead" data-i18n="waqf">本电台是为安拉而设的瓦格夫（宗教捐献）。请帮助传播它，因为引人行善者，如同亲自行善者。</p>
     <p><span data-i18n="mailL">如有意见和建议，或您对某项内容拥有权利，我们将在您提出要求后立即删除：</span> <a class="mail" href="mailto:info@trtel.vip">info@trtel.vip</a></p>
+    <p class="alt"><span data-i18n="altL">备用链接：</span> <a href="https://trtel.pages.dev/" dir="ltr">trtel.pages.dev</a> · <a href="https://trtelalquran.netlify.app/" dir="ltr">trtelalquran.netlify.app</a></p>
     <p class="idx"><a href="surahs.html" data-i18n="idxS">章节</a> · <a href="reciters.html" data-i18n="idxR">诵读者、通读本与台拉威哈</a></p>
   </footer>
   </section>
@@ -1110,7 +1124,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
       else if (m.k === 'cmd' && m.to === tabId && m.c === 'toggle') $('playBtn').click(); // زر التشغيل في شريط «يُتلى الآن» داخل المصحف
       else if (m.k === 'playing' && m.id !== tabId && !audio.paused) { wantPlay = false; audio.pause(); } }; // مشغّل واحد فقط يعمل بين التبويبات
   } catch (e) {}
-  document.querySelectorAll('.logo[data-mus]').forEach(l => { l.title = T('mus'); l.onclick = () => $('musBtn').click(); }); // شعار ترتيل يفتح المصحف أيضًا
+  document.querySelectorAll('.logo[data-mus]').forEach(l => { l.title = T('shareH'); l.onclick = () => shareRadio(); }); // شعار ترتيل = «شارك الإذاعة» (طلب أيوب 2026-11-28)
   $('musBtn').onclick = e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
@@ -1272,10 +1286,13 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     else fallback();
   };
   document.querySelectorAll('button.cp[data-copy]').forEach(b => b.onclick = () => copy(b.dataset.copy, b));
-  $('shareBtn').onclick = () => {
+  const shareRadio = () => {
     const d = { title: T('title'), text: T('shareMsg'), url };
     if (navigator.share) navigator.share(d).catch(() => {}); else copy(T('shareMsg') + '\n' + url);
   };
+  // «شارك الإذاعة» و«أضف للشاشة/ثبّت»: في «عن ترتيل»، وفي القائمة الجانبية (سطح المكتب)، وتحت المشغّل (الجوال)
+  document.querySelectorAll('[data-share]').forEach(b => b.onclick = shareRadio);
+  document.querySelectorAll('.nvlogo').forEach(l => { l.style.cursor = 'pointer'; l.onclick = shareRadio; });
 
   /* ---------- أضف للشاشة الرئيسية: تثبيت مباشر حيث يدعمه المتصفح، وإلا شرح بالخطوات ---------- */
   const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -1285,9 +1302,9 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   const mobile = isIOS || isAndroid || matchMedia('(pointer:coarse) and (max-width:919px)').matches;
   let deferredPrompt = null;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(B + 'sw.js').catch(() => {});
-  const hideInstall = () => { $('instBtn').hidden = true; $('ibar').hidden = true; };
+  const hideInstall = () => { document.querySelectorAll('[data-inst]').forEach(b => b.hidden = true); $('ibar').hidden = true; };
   if (standalone()) hideInstall();
-  else if (!mobile) { const sp = $('instBtn').querySelector('span'); sp.dataset.i18n = 'instPcH'; sp.textContent = T('instPcH'); }   // الكمبيوتر: تثبيت تطبيق بنافذة مستقلة
+  else if (!mobile) document.querySelectorAll('[data-inst] span').forEach(sp => { sp.dataset.i18n = 'instPcH'; sp.textContent = T('instPcH'); });   // الكمبيوتر: تثبيت تطبيق بنافذة مستقلة
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
   addEventListener('appinstalled', () => { deferredPrompt = null; hideInstall(); store.set('installed', '1'); toast(T('instDone')); });
   const K = t => '<span class="k">' + t + '</span>';
@@ -1317,7 +1334,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     if (deferredPrompt) { const p = deferredPrompt; deferredPrompt = null; p.prompt(); p.userChoice && p.userChoice.catch(() => {}); }
     else installSheet();
   }
-  $('instBtn').onclick = doInstall;
+  document.querySelectorAll('[data-inst]').forEach(b => b.onclick = doInstall);
   $('ibarGo').onclick = () => { store.set('instBar', Date.now()); doInstall(); };
   $('ibarX').onclick = () => { $('ibar').hidden = true; store.set('instBar', Date.now()); };
   /* الشريط: للجوال فقط، بعد دقيقة استماع، ومرة كل 30 يومًا */
@@ -1357,8 +1374,8 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
       html: g[1].map(l => `<a href="../${esc(l.url)}" target="_blank" rel="noopener"><i>${svg(l)}</i><span>${esc(nm(l))}</span></a>`).join('') }));
     document.querySelectorAll('[data-folds]').forEach(box => { box.innerHTML = FOLD.map((g, i) => g.n ? `<button type="button" class="fold" data-f="${i}" aria-haspopup="dialog"><span class="fi">${g.mini}</span><span>${esc(g.t)}</span></button>` : '').join('');
       box.onclick = e => { const b = e.target.closest('.fold'); if (b) openFold(FOLD[+b.dataset.f], b); }; });
-    document.querySelectorAll('[data-chl]').forEach(box => { box.innerHTML = FOLD.map((g, i) => g.n ? `<details class="chg" data-g="${i}"${store.get('chg' + i) === '1' ? ' open' : ''}><summary>${esc(g.t)}</summary><div>${g.html}</div></details>` : '').join('');
-      box.querySelectorAll('details').forEach(d => d.ontoggle = () => store.set('chg' + d.dataset.g, d.open ? '1' : null)); });
+    document.querySelectorAll('[data-chl]').forEach(box => { box.innerHTML = FOLD.map((g, i) => g.n ? `<details class="chg" data-g="${i}"><summary>${esc(g.t)}</summary><div>${g.html}</div></details>` : '').join('');
+    });
   }
   function openFold(g, from) {
     const sh = document.createElement('div'); sh.className = 'fshade';
@@ -1375,7 +1392,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
   const pl = dropdown($('plBox'), i => { plSel = i; renderLists(); });
   function renderLists() {
     const opts = [{ label: T('plRadio') }, { label: T('plStMus') }, { label: T('plStTar') }]; // الإذاعات الثلاث أولًا، وقائمتا المحطتين من build_stations_m3u.py
-    plMap = [null, { m3u: 'https://trtel.vip/lists/radio-mushaf.m3u', st: 1 }, { m3u: 'https://trtel.vip/lists/radio-tarawih.m3u', st: 1 }];
+    plMap = [null, { m3u: new URL('lists/radio-mushaf.m3u', location.href).href, st: 1 }, { m3u: new URL('lists/radio-tarawih.m3u', location.href).href, st: 1 }]; // من نفس النطاق (يعمل في الروابط البديلة)
     if (LISTS) {
       const nm = x => x.name.replace(/^(.+?) - (.+)$/, (m, a, b) => trTitle(a) + ' - ' + trRec(b));
       opts.push({ grp: T('plMus') }); plMap.push(null); LISTS.mushaf.forEach(x => { opts.push({ label: nm(x) }); plMap.push(x); });
@@ -1458,11 +1475,18 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     const r = $('nav').getBoundingClientRect(), W = wide.matches, vis = r.width > 0 && r.height > 0;
     root.style.setProperty('--nb', vis && !W ? r.height + 'px' : '0px'); root.style.setProperty('--ns', vis && W ? r.width + 'px' : '0px');
     root.style.setProperty('--fx', vis && W && root.dir === 'ltr' ? r.width + 'px' : '0px'); }
+  // القوائم مطوية دائمًا: لا شيء مفتوح افتراضيًا، والخروج من التبويب يطوي ما فُتح فيه (طلب أيوب 2026-11-28)
+  function foldAll(v) {
+    document.querySelectorAll('.lists details[open]').forEach(d => d.open = false);
+    document.querySelectorAll('#pListen .it.open').forEach(x => x.classList.remove('open'));
+    const f = FR[v]; if (f) try { $(f[0]).contentDocument.querySelectorAll('details[open]').forEach(d => d.open = false); } catch (e) {}
+  }
   function show(v) {
     if (EMBED) return;
     if (v === 'more' && wide.matches) v = 'listen';
     if (v === 'page' && !$('pgF').getAttribute('src')) v = 'listen';
     const was = view; view = v; root.dataset.v = v;
+    if (was !== v) foldAll(was);
     if (was === 'mushaf' && v !== 'mushaf') closeReader();
     if (v === 'mushaf' && !$('musFrame')) { navVars(); openReader(); }
     const f = FR[v]; if (f && f[1] && !$(f[0]).getAttribute('src')) $(f[0]).src = f[1];
@@ -1521,7 +1545,7 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
     const nm = x => x.name.replace(/^(.+?) - (.+)$/, (m, a, b) => trTitle(a) + ' - ' + trRec(b));
     const G = [['plMus', LISTS.mushaf, nm], ['plTar', LISTS.tarawih, x => trTitle(x.name)], ['plRec', LISTS.reciters || [], x => TRL ? trAny(x.name) : x.name], ['plPart', LISTS.partial || [], nm]];
     PLS = [];
-    box.innerHTML = G.filter(g => g[1].length).map((g, gi) => `<details${gi ? '' : ' open'}><summary><span>${esc(T(g[0]))}</span><small>${g[1].length}</small></summary><div>` + g[1].map(x => { const t = g[2](x), i = PLS.push({ x, t }) - 1;
+    box.innerHTML = G.filter(g => g[1].length).map((g, gi) => `<details><summary><span>${esc(T(g[0]))}</span><small>${g[1].length}</small></summary><div>` + g[1].map(x => { const t = g[2](x), i = PLS.push({ x, t }) - 1;
       return `<div class="plr"><button type="button" class="plp" data-p="${i}" aria-label="${esc(T('play') + ' ' + t)}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><a class="pln" data-p="${i}" href="../reciter/${slug(x)}.html"><span><b>${esc(t)}</b><small>${x.n} ${esc(T('recit'))} · ${x.hours} ${esc(T('hrs'))}</small></span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a></div>`; }).join('') + '</div></details>').join('');
   }
   function openPage(p) { pageT = p.t; const u = abs('reciter/' + slug(p.x) + '.html'), f = $('pgF'); FR.page[1] = u; delete f.dataset.n;

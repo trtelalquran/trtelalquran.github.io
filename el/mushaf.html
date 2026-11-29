@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/el.js?v=e7e4b36e"></script>
+<script src="../i18n/el.js?v=051a85d0"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -130,12 +130,36 @@ html.in .radio{display:none}
   body.lr .stage{grid-template-columns:minmax(0,1180px) var(--cw);grid-template-areas:"pages rsp"}
   body.lr[data-side="l"] .stage{grid-template-columns:var(--cw) minmax(0,1180px);grid-template-areas:"rsp pages"}
   body.lp .stage{grid-template-columns:340px minmax(0,1180px);grid-template-areas:"dock pages"}
+  /* المصحف بلا إذاعة: لوحة التفسير والأدوات يسارًا افتراضيًا، وزر «تبديل الجانبين» ينقلها يمينًا (2026-11-28) */
+  html:not([dir="ltr"]) body.lp[data-dside="l"] .stage,html[dir="ltr"] body.lp[data-dside="r"] .stage{grid-template-columns:minmax(0,1180px) 340px;grid-template-areas:"pages dock"}
 }
 .dock{flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 14px;overflow:hidden}
 .dock .now{margin:0 0 10px;width:auto;max-width:none;align-self:stretch}
 .dock .sheet{position:static;max-width:none;border:0;border-radius:0;box-shadow:none;padding:0;max-height:none;flex:1;min-height:0;background:none;z-index:auto}
 .dock .sheet .x{display:none}
 .dock .tf{flex:1}
+/* الفهرس والبحث والعلامات داخل لوحة التفسير والأدوات بدل ملء الشاشة (2026-11-28) */
+.dock .drawer{position:static;inset:auto;z-index:auto;background:none;flex:1;min-height:0}
+.dock.dd>:not(.drawer):not(.now){display:none!important}
+.dock .drawer .dh{padding:0 0 6px;gap:6px}
+.dock .drawer .dh b{font-size:17px;text-align:start}
+.dock .drawer .back{padding:0;width:30px;height:30px;justify-content:center;border-radius:50%;order:3}
+.dock .drawer .back span{display:none}
+.dock .drawer .back svg{display:none}
+.dock .drawer .back::before{content:"";width:12px;height:12px;background:linear-gradient(45deg,transparent 44%,currentColor 44%,currentColor 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44%,currentColor 56%,transparent 56%)}
+.dock .drawer .goto input{width:56px}
+.dock .drawer .tabs{margin:0}
+.dock .drawer .tabs button{font-size:12.5px}
+.dock .drawer .dbody{padding:0 2px 6px;scrollbar-width:thin}
+.dock .drawer .row{gap:8px;padding:7px 2px}
+.dock .drawer .row .n{width:26px;height:26px;font-size:11px}
+.dock .drawer .row .nm{font-size:16px}
+.dock .drawer .row .mt{font-size:11px}
+.dock .drawer .r .t{font-size:17px}
+.ib.on{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+/* تقليب الصفحات: نسخة من الصفحة السابقة تدور حول كعب المصحف ثم تُزال */
+.pages{position:relative}
+.flip{position:absolute!important;margin:0!important;z-index:5;pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden!important}
 .dkE{margin:auto 0;text-align:center;color:var(--mut);font-size:13.5px;line-height:1.9;padding:10px 6px}
 .dkE svg{width:30px;height:30px;display:block;margin:0 auto 8px;opacity:.7}
 .dkH{flex:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--mut);text-align:center}
@@ -336,7 +360,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const pWide = () => { try { return window.parent.matchMedia(wideMQ.media).matches; } catch (e) { return true; } }; // الجوال: المصحف يملأ الشاشة فوق المشغّل نفسه
   let INW = IN && pWide(); root.classList.toggle('in', INW);
   const toParent = m => { try { window.parent.postMessage(m, location.origin); } catch (e) {} };
-  let view = store.get('mushaf:view') === 'two' ? 'two' : 'radio', side = store.get('mushaf:side') === 'r' ? 'r' : 'l', dockOn = store.get('mushaf:dock') !== '0'; // two = المصحف فقط، radio = مع الإذاعة (الافتراضي)
+  let view = store.get('mushaf:view') === 'two' ? 'two' : 'radio', side = store.get('mushaf:side') === 'r' ? 'r' : 'l', dside = store.get('mushaf:dside') === 'r' ? 'r' : 'l', dockOn = store.get('mushaf:dock') !== '0'; // two = المصحف فقط، radio = مع الإذاعة (الافتراضي)
   let cur = 1, sel = null, tag = null, tagK = 'start', canSave = false, shown = [];
   let LAY = '', TWO = false, RH = IN ? 340 : 350;
   const two = () => TWO, docked = () => LAY === 'la' || LAY === 'lb' || LAY === 'lp';
@@ -356,13 +380,18 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const t = wide && pw >= 700, ch = L !== LAY || t !== TWO; LAY = L; TWO = t;
     const B = document.body; ['la', 'lb', 'lr', 'lp'].forEach(c => B.classList.toggle(c, c === L));
     B.classList.toggle('two', TWO); B.classList.toggle('one', !TWO); B.classList.toggle('hasradio', radio);
-    B.dataset.view = view; B.dataset.side = side;
+    B.dataset.view = view; B.dataset.side = side; B.dataset.dside = dside;
     $('stage').style.setProperty('--cw', cw + 'px'); $('stage').style.setProperty('--rh', RH + 'px');
-    $('bView').textContent = T(view === 'two' ? 'viewRadio' : 'viewTwo'); $('bSwap').hidden = !radio; $('bDock').setAttribute('aria-pressed', dockOn);
+    $('bView').textContent = T(view === 'two' ? 'viewRadio' : 'viewTwo'); $('bSwap').hidden = !radio && L !== 'lp'; $('bDock').setAttribute('aria-pressed', dockOn);
     // لوحة التفسير والأدوات: في العمود الجانبي حين يتسع العرض، وإلا لوحة سفلية كما في الجوال
     const dk = docked(), sh = $('sheet'), nw = $('now');
     if (dk && sh.parentNode !== $('dock')) $('dock').insertBefore(sh, $('dkH'));
     if (!dk && sh.parentNode === $('dock')) document.body.insertBefore(sh, $('drawer'));
+    // الفهرس والبحث والعلامات: داخل اللوحة نفسها حين تكون ظاهرة، وإلا صفحة كاملة كما في الجوال
+    const dr = $('drawer');
+    if (dk && dr.parentNode !== $('dock')) { $('dock').appendChild(dr); dr.setAttribute('aria-modal', 'false'); }
+    if (!dk && dr.parentNode === $('dock')) { document.body.insertBefore(dr, $('tip').nextSibling); dr.setAttribute('aria-modal', 'true'); }
+    dState();
     const nd = L === 'la' || L === 'lp'; // شريط «يُتلى الآن» داخل اللوحة حين تكون عمودًا كاملًا، وفوق الصفحات في غير ذلك
     if (nd && nw.parentNode !== $('dock')) $('dock').insertBefore(nw, $('dock').firstChild);
     if (!nd && nw.parentNode === $('dock')) $('stage').before(nw);
@@ -379,7 +408,8 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const relay = () => { if (layout()) show(cur); else fit(); };
   $('bView').onclick = () => { view = view === 'two' ? 'radio' : 'two'; store.set('mushaf:view', view); relay(); };
   $('bDock').onclick = () => { dockOn = !dockOn; store.set('mushaf:dock', dockOn ? null : '0'); relay(); };   // لوحة التفسير والأدوات الجانبية: تُخفى لمن شاشته صغيرة، وتبقى الأدوات لوحةً سفلية عند الضغط على آية
-  $('bSwap').onclick = () => { side = side === 'r' ? 'l' : 'r'; store.set('mushaf:side', side); layout(); };
+  $('bSwap').onclick = () => { if (document.body.classList.contains('hasradio')) { side = side === 'r' ? 'l' : 'r'; store.set('mushaf:side', side); }
+    else { dside = dside === 'r' ? 'l' : 'r'; store.set('mushaf:dside', dside); } layout(); };
   wideMQ.addEventListener('change', relay);
   let lyT; addEventListener('resize', () => { if (IN) { const w = pWide(); if (w !== INW) { INW = w; root.classList.toggle('in', INW); } }
     clearTimeout(lyT); lyT = setTimeout(relay, 100); });
@@ -414,9 +444,36 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     if (open) h += '</div>';
     return h + '</div><div class="pn">' + n + '</div>';
   }
+  /* ---------- تقليب الصفحات (2026-11-28): الصفحة القديمة تدور حول كعب المصحف وتظهر الجديدة، في نحو ثلث ثانية ---------- */
+  let flipDir = 0, flipEls = [];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function snap() { const P = $('pages').getBoundingClientRect(), fs = getComputedStyle(root).getPropertyValue('--fs');
+    return [$('pgA'), $('pgB')].filter(e => e.offsetParent && e.firstChild).map(e => { const r = e.getBoundingClientRect(), c = e.cloneNode(true);
+      c.removeAttribute('id'); c.removeAttribute('aria-live'); c.classList.add('flip'); c.setAttribute('aria-hidden', 'true'); c.style.setProperty('--fs', fs);
+      Object.assign(c.style, { left: r.left - P.left + 'px', top: r.top - P.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(e).borderRadius });
+      return { c, x: r.left - P.left, w: r.width }; }).sort((a, b) => b.x - a.x); } // [يمين، يسار]
+  function flipEnd() { flipEls.forEach(a => { try { a.cancel(); } catch (e) {} }); flipEls = []; document.querySelectorAll('.flip').forEach(e => e.remove()); }
+  function flip(old, dir) {
+    flipEnd(); const nw = snap(); if (!old.length || !nw.length) return;
+    const host = $('pages'), D = 170, P = 'perspective(1800px) ';
+    const turn = (c, org, a, b, delay, ease, z) => { c.style.transformOrigin = org; c.style.zIndex = z; c.style.transform = P + 'rotateY(' + a + 'deg)'; host.appendChild(c);
+      const sh = x => 'brightness(' + (1 - Math.abs(x) / 450) + ')'; // ظل خفيف كلما مالت الصفحة
+      const an = c.animate([{ transform: P + 'rotateY(' + a + 'deg)', filter: sh(a) }, { transform: P + 'rotateY(' + b + 'deg)', filter: sh(b) }], { duration: D, delay, easing: ease, fill: 'both' });
+      flipEls.push(an); return an; };
+    const still = (c, z) => { c.style.zIndex = z; host.appendChild(c); };
+    let last;
+    if (old.length === 2 && nw.length === 2) { // صفحتان: التالية تقلب الصفحة اليسرى نحو اليمين، والسابقة تقلب اليمنى نحو اليسار
+      if (dir > 0) { still(old[0].c, 5); turn(old[1].c, 'right center', 0, 90, 0, 'ease-in', 7); last = turn(nw[0].c, 'left center', -90, 0, D, 'ease-out', 6); }
+      else { still(old[1].c, 5); turn(old[0].c, 'left center', 0, -90, 0, 'ease-in', 7); last = turn(nw[1].c, 'right center', 90, 0, D, 'ease-out', 6); }
+    } else if (dir > 0) last = turn(old[0].c, 'right center', 0, 90, 0, 'ease-in', 6);
+    else { still(old[0].c, 5); last = turn(nw[0].c, 'right center', 90, 0, 0, 'ease-out', 6); }
+    last.onfinish = flipEnd;
+  }
+
   let seq = 0;
   async function show(p, focus) {
     p = Math.min(604, Math.max(1, p | 0 || 1)); cur = p;
+    const fd = flipDir; flipDir = 0; const old = fd && !calm.matches && !focus ? (flipEnd(), snap()) : null;
     const my = ++seq, T2 = two(), a = T2 ? p - 1 + (p & 1) : p, list = T2 ? [a, a + 1] : [a];
     shown = list;
     try {
@@ -428,7 +485,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
       $('tS').textContent = (en ? '' : T('surah') + ' ') + sName(f[0]);
       $('tP').textContent = T('juz') + ' ' + juzOf(p) + ' · ' + (T2 ? T('pagesOf').replace('{a}', list[0]).replace('{b}', list[1]) : T('page') + ' ' + p);
       document.title = (en ? '' : T('surah') + ' ') + sName(f[0]) + ' — ' + T('mushaf');
-      fit();
+      fit(); if (old) flip(old, fd);
+      if (docked() && !$('drawer').hidden && (tab === 'surahs' || tab === 'juz')) { const k = tab === 'surahs' ? f0[0] : juzOf(p);   // الفهرس المفتوح في اللوحة يتبع الصفحة
+        [...$('dBody').querySelectorAll('.row')].forEach((r, i) => r.classList.toggle('cur', i + 1 === k)); }
       if (focus) { const e = document.querySelector('.a[data-s="' + focus[0] + '"][data-a="' + focus[1] + '"]');
         if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('flash'); } }
       if (canSave) store.set('mushaf:last', JSON.stringify({ p, s: f[0], a: f[1] }));
@@ -456,13 +515,21 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 30));
 
-  function nav(p) { canSave = true; hideResume(); closeSheet(); show(p); }
+  function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0; show(p); }
   function goAyah(s, a, mark) { s = Math.min(114, Math.max(1, s | 0 || 1)); a = Math.min(META.surahs[s - 1][2], Math.max(1, a | 0 || 1));
     if (mark) tag = mark === 2 ? null : [s, a]; /* التتبّع: ومضة فقط بلا وسم */ show(pageOf(s, a), [s, a]); }
 
-  addEventListener('keydown', e => { if (!$('drawer').hidden || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  addEventListener('keydown', e => { if ((!$('drawer').hidden && !docked()) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.key === 'ArrowLeft') $('next').click(); else if (e.key === 'ArrowRight') $('prev').click(); else if (e.key === 'Escape') closeSheet();
     else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('a')) { e.preventDefault(); e.target.click(); } });
+  // عجلة الماوس ولوحة اللمس: للأسفل = الصفحة التالية، وللأعلى = السابقة. إن كانت الصفحة أطول من الشاشة فتُمرَّر أولًا حتى نهايتها
+  let wAcc = 0, wLast = 0, wT;
+  $('pages').addEventListener('wheel', e => { if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    const pg = e.target.closest('.pg'), dy = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1);
+    if (pg && pg.scrollHeight > pg.clientHeight + 2 && (dy > 0 ? pg.scrollTop + pg.clientHeight < pg.scrollHeight - 2 : pg.scrollTop > 2)) return;
+    e.preventDefault(); clearTimeout(wT); wT = setTimeout(() => { wAcc = 0; }, 220);
+    wAcc += dy; const now = Date.now(); if (Math.abs(wAcc) < 40 || now - wLast < 420) return;
+    wLast = now; const b = wAcc > 0 ? $('next') : $('prev'); wAcc = 0; if (!b.disabled) b.click(); }, { passive: false });
   // السحب: كتقليب صفحات المصحف (السحب لليمين = الصفحة التالية)
   let tx = null, ty = 0;
   $('pages').addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
@@ -476,6 +543,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     sel = [s, a, text]; canSave = true; paintSel();
     $('shT').textContent = sName(s) + ' · ' + T('ayah') + ' ' + a; $('shP').textContent = T('page') + ' ' + pageOf(s, a);
     const m = isMarked(s, a); $('aMark').setAttribute('aria-pressed', m); $('aMarkT').textContent = T(m ? 'unmark' : 'mark');
+    if (docked()) closeDrawer(); // الضغط على آية والفهرس مفتوح في اللوحة: يرجع التفسير مكانه
     $('aTf').setAttribute('aria-pressed', false); $('tf').hidden = true; $('sheet').hidden = false; $('dkE').hidden = true;
     if (docked()) showTf(true); // في اللوحة الجانبية يظهر التفسير مباشرة
     store.set('mushaf:last', JSON.stringify({ p: pageOf(s, a), s, a }));
@@ -576,13 +644,17 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   /* ---------- الفهرس والعلامات والبحث ---------- */
   let tab = 'surahs', SRCH = null, sq = '', sShown = 60;
   const norm = t => t.replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
-  function openDrawer(t) { tab = t || tab; closeSheet(); $('drawer').hidden = false; drawTab(); }
-  function closeDrawer() { $('drawer').hidden = true; }
-  $('bIdx').onclick = () => openDrawer('surahs'); $('bSrch').onclick = () => openDrawer('search'); $('bMarks').onclick = () => openDrawer('marks');
+  function openDrawer(t) { tab = t || tab; closeSheet(); $('drawer').hidden = false; drawTab(); dState(); }
+  function closeDrawer() { if ($('drawer').hidden) return; $('drawer').hidden = true; dState(); }
+  // داخل اللوحة: الزر نفسه يفتح الفهرس ويغلقه، ويبقى مضغوطًا ما دام مفتوحًا
+  function dState() { const o = !$('drawer').hidden, dk = docked(); $('dock').classList.toggle('dd', o && dk);
+    [['bIdx', ['surahs', 'juz']], ['bSrch', ['search']], ['bMarks', ['marks']]].forEach(([id, ts]) => { const on = o && dk && ts.includes(tab); $(id).classList.toggle('on', on); $(id).setAttribute('aria-pressed', on); }); }
+  const tog = t => { if (docked() && !$('drawer').hidden && (tab === t || (t === 'surahs' && tab === 'juz'))) closeDrawer(); else openDrawer(t); };
+  $('bIdx').onclick = () => tog('surahs'); $('bSrch').onclick = () => tog('search'); $('bMarks').onclick = () => tog('marks');
   $('pnb').onclick = () => { openDrawer('surahs'); $('gotoP').focus(); };
   $('dX').onclick = closeDrawer;
-  $('dTabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.tab; drawTab(); } };
-  $('gotoP').onkeydown = e => { if (e.key === 'Enter') { const n = +e.target.value; if (n >= 1 && n <= 604) { closeDrawer(); e.target.value = ''; tag = null; nav(n); } } };
+  $('dTabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.tab; drawTab(); dState(); } };
+  $('gotoP').onkeydown = e => { if (e.key === 'Enter') { const n = +e.target.value; if (n >= 1 && n <= 604) { if (!docked()) closeDrawer(); e.target.value = ''; tag = null; nav(n); } } };
   addEventListener('keydown', e => { if (e.key === 'Escape' && !$('drawer').hidden) closeDrawer(); });
   function drawTab() {
     [...$('dTabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
@@ -605,7 +677,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     if (d) { const [s, a] = d.dataset.del.split(':').map(Number); store.set('mushaf:marks', JSON.stringify(marks().filter(x => !(x[0] === s && x[1] === a)))); drawTab(); paintSel(); return; }
     if (e.target.closest('#sMore')) { sShown += 100; search(); return; }
     const b = e.target.closest('[data-s]'); if (!b) return;
-    closeDrawer(); canSave = true; hideResume(); tag = null; goAyah(+b.dataset.s, +b.dataset.a);
+    if (!docked()) closeDrawer(); canSave = true; hideResume(); tag = null; goAyah(+b.dataset.s, +b.dataset.a);
   });
   async function search() {
     const R = $('sRes'); if (!R) return; const qn = norm(sq);
@@ -651,7 +723,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   function track(force) { const m = NOW; if (!m || !META) return; const e = estAyah(m);
     if (!e) { if (force) goAyah(m.s, m.a, true); if (m.d > 0) loadLen().then(() => { if (LEN && NOW && fol) track(force); }); return; }
     if (e === EST && !force) return;
-    if (!force && ((!docked() && !$('sheet').hidden) || !$('drawer').hidden)) return; // لا يُقاطَع من فتح آية أو الفهرس
+    if (!force && ((!docked() && !$('sheet').hidden) || (!docked() && !$('drawer').hidden))) return; // لا يُقاطَع من فتح آية أو الفهرس
     EST = e; goAyah(m.s, e, e === m.a && !(m.t > 15) ? true : 2); }
   function onNow(m) { const ch = !NOW || NOW.s !== m.s || NOW.a !== m.a || NOW.label !== m.label; NOW = m;
     $('nowTx').textContent = T('now') + ': ' + m.label; $('nowDot').classList.toggle('off', !m.playing);
