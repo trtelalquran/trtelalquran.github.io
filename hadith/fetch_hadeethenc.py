@@ -19,6 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CATS = {'12': 'فضائل القرآن', '272': 'فضائل القرآن الكريم', '39': 'فضل العناية بالقرآن',
         '31': 'آداب قراءة القرآن وحملته', '285': 'آداب تلاوة القرآن الكريم', '13': 'معنى القرآن وأوصافه'}
+# أحاديث عن القرآن وقراءته وتعلمه من تصنيفات أخرى في الموسوعة (القراءات والتجويد، نزول القرآن، أحكام المصاحف...)، اختيرت
+# بعد مراجعة كل صحيح/حسن تحت «القرآن الكريم وعلومه» (أيوب 2026-11-30: أي حديث عن القرآن وفضله وتعلمه). الدرجة تُفحص كغيرها.
+EXTRA = '10847 10854 65233 65237 65245 65267 65244 65247 8401 10836 65232 10840 10838 65250 65986'.split()
 # أحاديث صحيحة صنّفتها الموسوعة هنا لكن موضوعها ليس القرآن (اختيار للعرض فقط، لا تعديل لنص)
 SKIP = {'65804', '66318'}
 # «كنز اليوم»: السنن والأذكار وفضائلها (طلب أيوب 2026-11-29) → hadith/kanz/<lang>.json بالشروط نفسها
@@ -55,7 +58,7 @@ def site_langs():
     return [x[0] for x in json.loads(re.search(r'/\*LANGS\*/(.*?)/\*/LANGS\*/', s, re.S).group(1))]
 
 
-def deck(CATS, OUT, titles, skip=()):
+def deck(CATS, OUT, titles, skip=(), extra=()):
     os.makedirs(OUT, exist_ok=True)
     for k, v in CATS.items():
         if titles.get(k) != v: sys.exit(f'category {k} changed: {titles.get(k)!r}')
@@ -69,6 +72,7 @@ def deck(CATS, OUT, titles, skip=()):
             m = r.get('meta', {})
             if int(m.get('current_page', page)) >= int(m.get('last_page', page)): break
             page += 1
+    ids += [i for i in extra if i not in ids and i not in SKIP and i not in skip]
     ids.sort(key=int)
     with ThreadPoolExecutor(4) as ex:
         ar = list(ex.map(lambda i: get('hadeeths/one/', language='ar', id=i), ids))
@@ -158,7 +162,7 @@ def discover(known):
 
 def main():
     titles = {c['id']: c['title'] for c in get('categories/list/', language='ar')}
-    kept = deck(CATS, HERE, titles)
+    kept = deck(CATS, HERE, titles, extra=EXTRA)
     kz = deck(KANZ, os.path.join(HERE, 'kanz'), titles, skip={h['id'] for h in kept} | KANZ_SKIP)
     if os.environ.get('DISCOVER'): discover({h['id'] for h in kept})
     # رابط الشرح في الموسوعة
