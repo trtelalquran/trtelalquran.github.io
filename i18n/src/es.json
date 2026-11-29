@@ -5,6 +5,10 @@
   "script": "latin",
   "latinSurahs": true,
   "t": {
+    "hdT": "Hadiz del día",
+    "hdShL": "Compartir el hadiz",
+    "hdSrc": "Fuente: Enciclopedia de hadices proféticos traducidos",
+    "hdMore": "Explicación",
     "title": "Recitaciones del Sagrado Corán",
     "themeGroup": "Tema",
     "thPaper": "Tema papel",

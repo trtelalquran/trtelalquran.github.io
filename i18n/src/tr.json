@@ -1,6 +1,10 @@
 {
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
+    "hdT": "Günün hadisi",
+    "hdShL": "Hadisi paylaş",
+    "hdSrc": "Kaynak: Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi",
+    "hdMore": "Açıklama",
   "title": "Kur’an-ı Kerim’den Tilavetler", "themeGroup": "Tema", "thPaper": "Kâğıt tema", "thBlue": "Mavi tema", "thDark": "Koyu tema", "playerL": "Oynatıcı",
   "tabNab": "Tilavetler<small>Mescid-i Nebevî</small>", "tabTrt": "Radyo<small>Tartil</small>", "tabTar": "Teravih<small>Mescid-i Nebevî</small>",
   "stNab": "Mescid-i Nebevî Tilavetleri", "stTrt": "Tartil Radyo", "stTar": "Mescid-i Nebevî Teravihleri",

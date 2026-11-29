@@ -4,6 +4,10 @@
   "loc": "pt-BR",
   "script": "latin",
   "t": {
+    "hdT": "Hadith do dia",
+    "hdShL": "Partilhar o hadith",
+    "hdSrc": "Fonte: Enciclopédia de hadiths proféticos traduzidos",
+    "hdMore": "Explicação",
     "title": "Recitações do Alcorão Sagrado",
     "themeGroup": "Tema",
     "thPaper": "Tema papel",

@@ -4,6 +4,10 @@
  "loc": "en-GB",
  "script": "latin",
  "t": {
+    "hdT": "Hadith of the day",
+    "hdShL": "Share the hadith",
+    "hdSrc": "Source: Encyclopedia of Translated Prophetic Hadiths",
+    "hdMore": "Explanation",
   "title": "Recitations of the Holy Quran",
   "themeGroup": "Theme",
   "thPaper": "Paper theme",

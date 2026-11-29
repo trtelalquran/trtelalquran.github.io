@@ -1,6 +1,10 @@
 {
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
+    "hdT": "Xadiiska maanta",
+    "hdShL": "La wadaag xadiiska",
+    "hdSrc": "Isha: Insaykalobiidiyada Axaadiista Nabiga",
+    "hdMore": "Sharaxaad",
   "title": "Tilaawadaha Qur'aanka Kariimka", "themeGroup": "Muuqaalka", "thPaper": "Muuqaal warqad", "thBlue": "Muuqaal buluug", "thDark": "Muuqaal mugdi", "playerL": "Ciyaariyaha",
   "tabNab": "Tilaawado<small>Masjidka Nabiga</small>", "tabTrt": "Raadiyaha<small>Tartil</small>", "tabTar": "Taraawiix<small>Masjidka Nabiga</small>",
   "stNab": "Tilaawadaha Masjidka Nabiga", "stTrt": "Raadiyaha Tartil", "stTar": "Taraawiixda Masjidka Nabiga",

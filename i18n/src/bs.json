@@ -1,6 +1,10 @@
 {
  "name": "Bosanski", "dir": "ltr", "loc": "bs-BA", "script": "latin",
  "t": {
+    "hdT": "Hadis dana",
+    "hdShL": "Podijeli hadis",
+    "hdSrc": "Izvor: Enciklopedija prevedenih vjerovjesničkih hadisa",
+    "hdMore": "Pojašnjenje",
   "title": "Učenje Časnog Kur'ana", "themeGroup": "Tema", "thPaper": "Tema papira", "thBlue": "Plava tema", "thDark": "Tamna tema", "playerL": "Plejer",
   "tabNab": "Učenja<small>Poslanikova džamija</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Teravije<small>Poslanikova džamija</small>",
   "stNab": "Učenja iz Poslanikove džamije", "stTrt": "Radio Tartil", "stTar": "Teravije u Poslanikovoj džamiji",

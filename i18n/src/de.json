@@ -4,6 +4,10 @@
   "loc": "de-DE",
   "script": "latin",
   "t": {
+    "hdT": "Hadith des Tages",
+    "hdShL": "Hadith teilen",
+    "hdSrc": "Quelle: Enzyklopädie übersetzter prophetischer Hadithe",
+    "hdMore": "Erläuterung",
     "title": "Rezitationen des Heiligen Koran",
     "themeGroup": "Design",
     "thPaper": "Papier-Design",

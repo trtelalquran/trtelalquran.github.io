@@ -4,6 +4,10 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "hdT": "Dagens hadith",
+    "hdShL": "Dela hadithen",
+    "hdSrc": "Källa: Encyklopedi över översatta profetiska hadither",
+    "hdMore": "Förklaring",
   "title": "Recitationer ur den heliga Koranen",
   "themeGroup": "Tema",
   "thPaper": "Papperstema",

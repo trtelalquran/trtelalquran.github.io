@@ -1,6 +1,10 @@
 {
  "name": "Bahasa Indonesia", "dir": "ltr", "loc": "id-ID", "script": "latin",
  "t": {
+    "hdT": "Hadis hari ini",
+    "hdShL": "Bagikan hadis",
+    "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",
+    "hdMore": "Penjelasan",
   "title": "Tilawah Al-Qur’an Al-Karim", "themeGroup": "Tema", "thPaper": "Tema kertas", "thBlue": "Tema biru", "thDark": "Tema gelap", "playerL": "Pemutar",
   "tabNab": "Tilawah<small>Masjid Nabawi</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Masjid Nabawi</small>",
   "stNab": "Tilawah Masjid Nabawi", "stTrt": "Radio Tartil", "stTar": "Tarawih Masjid Nabawi",

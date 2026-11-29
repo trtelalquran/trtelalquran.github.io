@@ -1,6 +1,10 @@
 {
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
+    "hdT": "Kun hadisi",
+    "hdShL": "Hadisni ulashish",
+    "hdSrc": "Manba: Nabaviy hadislar ensiklopediyasi",
+    "hdMore": "Sharh",
   "title": "Qurʼoni karim tilovatlari", "themeGroup": "Mavzu", "thPaper": "Qogʻoz mavzusi", "thBlue": "Koʻk mavzu", "thDark": "Qorongʻi mavzu", "playerL": "Pleyer",
   "tabNab": "Tilovatlar<small>Masjidi Nabaviy</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Taroveh<small>Masjidi Nabaviy</small>",
   "stNab": "Masjidi Nabaviy tilovatlari", "stTrt": "Tartil radiosi", "stTar": "Masjidi Nabaviy tarovehlari",

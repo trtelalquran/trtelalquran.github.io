@@ -4,6 +4,10 @@
   "loc": "fr-FR",
   "script": "latin",
   "t": {
+    "hdT": "Hadith du jour",
+    "hdShL": "Partager le hadith",
+    "hdSrc": "Source : Encyclopédie des hadiths prophétiques traduits",
+    "hdMore": "Explication",
     "title": "Récitations du Saint Coran",
     "themeGroup": "Thème",
     "thPaper": "Thème papier",

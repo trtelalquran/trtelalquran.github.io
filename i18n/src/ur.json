@@ -1,6 +1,10 @@
 {
  "name": "اردو", "dir": "rtl", "loc": "ur-PK", "script": "arabic",
  "t": {
+    "hdT": "آج کی حدیث",
+    "hdShL": "حدیث شیئر کریں",
+    "hdSrc": "ماخذ: انسائیکلوپیڈیا احادیث نبویہ",
+    "hdMore": "شرح",
   "title": "قرآنِ کریم کی تلاوتیں", "themeGroup": "تھیم", "thPaper": "کاغذی تھیم", "thBlue": "نیلی تھیم", "thDark": "گہری تھیم", "playerL": "پلیئر",
   "tabNab": "تلاوتیں<small>مسجدِ نبوی</small>", "tabTrt": "ریڈیو<small>ترتیل</small>", "tabTar": "تراویح<small>مسجدِ نبوی</small>",
   "stNab": "مسجدِ نبوی کی تلاوتیں", "stTrt": "ترتیل ریڈیو", "stTar": "مسجدِ نبوی کی تراویح",

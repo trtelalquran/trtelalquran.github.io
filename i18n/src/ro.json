@@ -1,6 +1,10 @@
 {
  "name": "Română", "dir": "ltr", "loc": "ro-RO", "script": "latin",
  "t": {
+    "hdT": "Hadithul zilei",
+    "hdShL": "Distribuie hadithul",
+    "hdSrc": "Sursa: Enciclopedia hadithurilor profetice traduse",
+    "hdMore": "Explicație",
   "title": "Recitări din Sfântul Coran", "themeGroup": "Temă", "thPaper": "Tema hârtie", "thBlue": "Tema albastră", "thDark": "Tema întunecată", "playerL": "Player",
   "tabNab": "Recitări<small>Moscheea Profetului</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Moscheea Profetului</small>",
   "stNab": "Recitări din Moscheea Profetului", "stTrt": "Radio Tartil", "stTar": "Tarawih în Moscheea Profetului",

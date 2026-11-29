@@ -1,6 +1,10 @@
 {
  "name": "አማርኛ", "dir": "ltr", "loc": "am-ET", "script": "other",
  "t": {
+    "hdT": "የዕለቱ ሐዲስ",
+    "hdShL": "ሐዲሱን አጋራ",
+    "hdSrc": "ምንጭ፦ የነብዩ ሐዲሶች ኢንሳይክሎፒዲያ",
+    "hdMore": "ማብራሪያ",
   "title": "የቅዱስ ቁርኣን ቲላዋዎች", "themeGroup": "ገጽታ", "thPaper": "የወረቀት ገጽታ", "thBlue": "ሰማያዊ ገጽታ", "thDark": "ጨለማ ገጽታ", "playerL": "ማጫወቻ",
   "tabNab": "ቲላዋዎች<small>የነቢዩ መስጂድ</small>", "tabTrt": "ሬዲዮ<small>ተርቲል</small>", "tabTar": "ተራዊሕ<small>የነቢዩ መስጂድ</small>",
   "stNab": "የነቢዩ መስጂድ ቲላዋዎች", "stTrt": "ተርቲል ሬዲዮ", "stTar": "የነቢዩ መስጂድ ተራዊሕ",
