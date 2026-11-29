@@ -131,15 +131,28 @@ def discover(known):
         try: return get('hadeeths/one/', language='ar', id=i)
         except Exception as e: print('DISC FAIL', i, e); return None
     with ThreadPoolExecutor(6) as ex: allh = [h for h in ex.map(one, ids) if h]
-    kw = re.compile(r'القرآن|قرآن|سورة|السور|المصحف|آية|آيات|الآي|تلاو|يتلو|قرأ|يقرأ|اقرأ|اقرؤوا|قراءة|الفاتحة|أم الكتاب|البقرة|الكهف|الإخلاص|المعوذ|كتاب الله')
+    # شجرة تصنيفات القرآن (الجذر 1) بعدد أحاديثها، ثم كل صحيح/حسن فيها خارج أسباب النزول والتفسير والنسخ
+    par = {c['id']: str(c.get('parent_id') or '') for c in cats}
+    def under1(cid):
+        seen = 0
+        while cid and seen < 9:
+            if cid == '1': return True
+            cid = par.get(cid, ''); seen += 1
+        return False
+    cnt = {}
+    for i, w in where.items():
+        for x in w: cnt[x.split(':')[0]] = cnt.get(x.split(':')[0], 0) + 1
+    for c in cats:
+        if under1(c['id']): print('DCAT', c['id'], '<', par.get(c['id']), '|', c['title'], '|', cnt.get(c['id'], 0))
     strip = lambda t: re.sub(r'[\u064b-\u0652\u0670\u0640]', '', t or '')
     n = 0
     for h in sorted(allh, key=lambda h: int(h['id'])):
         if h['id'] in known or not ok_grade(h.get('grade')): continue
+        cs = [x.split(':')[0] for x in where.get(h['id'], [])]
+        if not any(under1(c) for c in cs) or any(c in ('14', '16', '738', '10') for c in cs): continue
         t = strip(h.get('hadeeth'))
-        if not kw.search(t): continue
         n += 1
-        print('DISC', h['id'], '|', h.get('grade'), '|', ' ; '.join(where.get(h['id'], [])), '|', len(t), '|', t[:420].replace('\n', ' '))
+        print('DISC', h['id'], '|', h.get('grade'), '|', ','.join(c for c in cs if under1(c) and c != '1'), '|', len(t), '|', t[:170].replace('\n', ' '))
     print('DISC matched', n)
 
 
