@@ -1,6 +1,13 @@
 {
  "name": "Tiếng Việt", "dir": "ltr", "loc": "vi-VN", "script": "latin",
  "t": {
+    "ayPrev": "Câu trước",
+    "ayNext": "Câu tiếp theo",
+    "ayTab": "Câu kinh",
+    "ayT": "Câu kinh và lời giải thích",
+    "ayShL": "Chia sẻ câu kinh",
+    "ayMore": "Đọc toàn bộ lời giải thích",
+    "ayMu": "Đọc trong Mushaf",
     "hdT": "Sự chỉ dẫn của Nabi ﷺ",
     "kzT": "Sunnah và lời tụng niệm của Nabi ﷺ",
     "hdShL": "Chia sẻ hadith",

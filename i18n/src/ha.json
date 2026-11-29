@@ -1,6 +1,13 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
+    "ayPrev": "Ayar da ta gabata",
+    "ayNext": "Aya ta gaba",
+    "ayTab": "Aya",
+    "ayT": "Aya da tafsirinta",
+    "ayShL": "Raba ayar",
+    "ayMore": "Karanta cikakken tafsiri",
+    "ayMu": "Karanta ta a Mushafi",
     "hdT": "Shiriyar Annabi ﷺ",
     "kzT": "Sunnoni da zikiran Annabi ﷺ",
     "hdShL": "Raba hadisin",

@@ -4,6 +4,13 @@
  "loc": "en-GB",
  "script": "latin",
  "t": {
+    "ayPrev": "Previous verse",
+    "ayNext": "Next verse",
+    "ayTab": "Verse",
+    "ayT": "Verse and its explanation",
+    "ayShL": "Share the verse",
+    "ayMore": "Read the full explanation",
+    "ayMu": "Read it in the Mushaf",
     "hdT": "The Prophet's guidance ﷺ",
     "kzT": "Sunnahs & adhkar ﷺ",
     "hdShL": "Share the hadith",

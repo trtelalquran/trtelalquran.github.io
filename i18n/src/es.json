@@ -5,6 +5,13 @@
   "script": "latin",
   "latinSurahs": true,
   "t": {
+    "ayPrev": "Aleya anterior",
+    "ayNext": "Aleya siguiente",
+    "ayTab": "Aleya",
+    "ayT": "Aleya y su explicación",
+    "ayShL": "Compartir la aleya",
+    "ayMore": "Leer la explicación completa",
+    "ayMu": "Leer en el Mushaf",
     "hdT": "La guía del Profeta ﷺ",
     "kzT": "Sunnas y dikr del Profeta ﷺ",
     "hdShL": "Compartir el hadiz",

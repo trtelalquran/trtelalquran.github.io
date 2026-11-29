@@ -4,6 +4,13 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "ayPrev": "Föregående vers",
+    "ayNext": "Nästa vers",
+    "ayTab": "Vers",
+    "ayT": "Vers och dess förklaring",
+    "ayShL": "Dela versen",
+    "ayMore": "Läs hela förklaringen",
+    "ayMu": "Läs den i Mushaf",
     "hdT": "Profetens ﷺ vägledning",
     "kzT": "Profetens ﷺ sunna och dhikr",
     "hdShL": "Dela hadithen",

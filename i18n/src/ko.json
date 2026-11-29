@@ -1,6 +1,13 @@
 {
  "name": "한국어", "dir": "ltr", "loc": "ko-KR", "script": "other",
  "t": {
+    "ayPrev": "이전 구절",
+    "ayNext": "다음 구절",
+    "ayTab": "구절",
+    "ayT": "구절과 그 해설",
+    "ayShL": "구절 공유",
+    "ayMore": "해설 전체 읽기",
+    "ayMu": "무스하프에서 읽기",
     "hdT": "예언자 ﷺ의 인도",
     "kzT": "예언자 ﷺ의 순나와 디크르",
     "hdShL": "하디스 공유",

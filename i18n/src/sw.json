@@ -1,6 +1,13 @@
 {
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
+    "ayPrev": "Aya iliyotangulia",
+    "ayNext": "Aya inayofuata",
+    "ayTab": "Aya",
+    "ayT": "Aya na tafsiri yake",
+    "ayShL": "Shiriki aya",
+    "ayMore": "Soma tafsiri yote",
+    "ayMu": "Isome katika Msahafu",
     "hdT": "Mwongozo wa Mtume ﷺ",
     "kzT": "Sunna na adhkari za Mtume ﷺ",
     "hdShL": "Shiriki hadithi",

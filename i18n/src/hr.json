@@ -1,6 +1,13 @@
 {
  "name": "Hrvatski", "dir": "ltr", "loc": "hr-HR", "script": "latin",
  "t": {
+    "ayPrev": "Prethodni ajet",
+    "ayNext": "Sljedeći ajet",
+    "ayTab": "Ajet",
+    "ayT": "Ajet i njegovo tumačenje",
+    "ayShL": "Podijeli ajet",
+    "ayMore": "Pročitaj cijelo tumačenje",
+    "ayMu": "Pročitaj u Mushafu",
     "hdT": "Uputa Poslanika ﷺ",
     "kzT": "Sunneti i zikrovi Poslanika ﷺ",
     "hdShL": "Podijeli hadis",

@@ -1,6 +1,13 @@
 {
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
+    "ayPrev": "Versetto precedente",
+    "ayNext": "Versetto successivo",
+    "ayTab": "Versetto",
+    "ayT": "Versetto e la sua spiegazione",
+    "ayShL": "Condividi il versetto",
+    "ayMore": "Leggi la spiegazione completa",
+    "ayMu": "Leggilo nel Mushaf",
     "hdT": "La guida del Profeta ﷺ",
     "kzT": "Sunna e dhikr del Profeta ﷺ",
     "hdShL": "Condividi lo hadith",

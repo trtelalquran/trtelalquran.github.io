@@ -4,6 +4,13 @@
   "loc": "de-DE",
   "script": "latin",
   "t": {
+    "ayPrev": "Vorheriger Vers",
+    "ayNext": "Nächster Vers",
+    "ayTab": "Vers",
+    "ayT": "Vers und seine Erläuterung",
+    "ayShL": "Vers teilen",
+    "ayMore": "Ganze Erläuterung lesen",
+    "ayMu": "Im Mushaf lesen",
     "hdT": "Die Rechtleitung des Propheten ﷺ",
     "kzT": "Sunna und Dhikr des Propheten ﷺ",
     "hdShL": "Hadith teilen",

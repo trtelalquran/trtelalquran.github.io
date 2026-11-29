@@ -1,6 +1,13 @@
 {
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
+    "ayPrev": "Oldingi oyat",
+    "ayNext": "Keyingi oyat",
+    "ayTab": "Oyat",
+    "ayT": "Oyat va uning tafsiri",
+    "ayShL": "Oyatni ulashish",
+    "ayMore": "Tafsirni toʻliq oʻqish",
+    "ayMu": "Mushafda oʻqish",
     "hdT": "Payg'ambar ﷺ yo'llari",
     "kzT": "Payg'ambar ﷺ sunnatlari va zikrlari",
     "hdShL": "Hadisni ulashish",

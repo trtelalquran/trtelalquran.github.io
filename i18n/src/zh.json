@@ -4,6 +4,13 @@
   "loc": "zh-CN",
   "script": "other",
   "t": {
+    "ayPrev": "上一节",
+    "ayNext": "下一节",
+    "ayTab": "经文",
+    "ayT": "经文及其注释",
+    "ayShL": "分享经文",
+    "ayMore": "阅读完整注释",
+    "ayMu": "在古兰经中阅读",
     "hdT": "先知 ﷺ 的指引",
     "kzT": "先知 ﷺ 的圣行与记念",
     "hdShL": "分享圣训",

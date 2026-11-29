@@ -4,6 +4,13 @@
  "loc": "nl-NL",
  "script": "latin",
  "t": {
+    "ayPrev": "Vorig vers",
+    "ayNext": "Volgend vers",
+    "ayTab": "Vers",
+    "ayT": "Vers en de uitleg ervan",
+    "ayShL": "Deel het vers",
+    "ayMore": "Lees de volledige uitleg",
+    "ayMu": "Lees het in de Mushaf",
     "hdT": "De leiding van de Profeet ﷺ",
     "kzT": "Soenna's en dhikr van de Profeet ﷺ",
     "hdShL": "Deel de hadith",
