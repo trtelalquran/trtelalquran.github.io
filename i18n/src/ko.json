@@ -8,12 +8,12 @@
     "ayShL": "구절 공유",
     "ayMore": "해설 전체 읽기",
     "ayMu": "무스하프에서 읽기",
-    "hdT": "예언자 무함마드 ﷺ의 하디스",
+    "hdT": "우리 예언자 무함마드 ﷺ 의 순나에서 한 줄기 빛",
     "kzT": "예언자 ﷺ의 순나와 디크르", "fqT": "꾸란의 덕목",
     "hdShL": "하디스 공유",
     "hdSrc": "출처: 번역된 예언자 하디스 백과사전",
     "hdMore": "해설",
-  "title": "성 꾸란 낭송", "themeGroup": "테마", "thPaper": "종이 테마", "thBlue": "파란색 테마", "thDark": "어두운 테마", "playerL": "플레이어",
+  "title": "성 꾸란 낭송", "themeGroup": "테마", "thPaper": "종이 테마", "thBlue": "파란색 테마", "thDark": "어두운 테마", "thBlack": "흑백 테마", "wlH": "환영합니다", "wlCity": "예배 시간 기준 도시", "wlGo": "시작", "playerL": "플레이어",
   "tabNab": "낭송<small>예언자 성원</small>", "tabTrt": "라디오<small>타르틸</small>", "tabTar": "타라위<small>예언자 성원</small>",
   "stNab": "예언자 성원의 꾸란 낭송", "stTrt": "타르틸 라디오", "stTar": "예언자 성원의 타라위",
   "nextBtn": "다음 수라", "mus": "무스하프", "musL": "이 수라를 무스하프에서 열기", "backLive": "실시간 방송으로 돌아가기", "surahW": "수라",
@@ -86,7 +86,8 @@
   "pr_sunrise": "일출", "pr_dhuhr": "주흐르", "pr_asrN": "아스르", "pr_maghrib": "마그립", "pr_isha": "이샤", "pr_left": "{t} 남음",
   "pr_locFail": "위치를 확인할 수 없습니다", "pr_note": "시간은 기기에서 계산되며 다니시는 모스크의 시간표와 1~2분 차이가 날 수 있습니다.", "pr_ntf": "예배 시간 알림", "pr_ntfOn": "예배 시간에 알림", "pr_snd": "알림 방식", "pr_sndSound": "소리와 진동",
   "pr_sndVib": "진동만", "pr_sndSil": "무음", "pr_pre": "예배 전 실시간 알림", "pr_off": "끔", "pr_min": "{n}분", "pr_dis": "알림이 사라지는 시간",
-  "pr_fmtL": "시간 형식", "pr_h12": "12시간제", "pr_h24": "24시간제", "pr_fmtAuto": "자동 (기기 설정)", "pr_hIn": "{c} 예배 시간", "pr_hjL": "히즈라력 날짜 조정(일)"
+  "pr_fmtL": "시간 형식", "pr_h12": "12시간제", "pr_h24": "24시간제", "pr_fmtAuto": "자동 (기기 설정)", "pr_hIn": "{c} 예배 시간", "pr_hjL": "히즈라력 날짜 조정(일)",
+  "pr_ago": "{t} 지남"
  },
  "m": {
   "trMore": "다른 언어…",

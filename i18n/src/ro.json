@@ -8,12 +8,12 @@
     "ayShL": "Distribuie versetul",
     "ayMore": "Citește explicația completă",
     "ayMu": "Citește-l în Mushaf",
-    "hdT": "Hadith al Profetului Muhammad ﷺ",
+    "hdT": "O privire asupra Sunnei Profetului nostru Muhammad ﷺ",
     "kzT": "Sunne și dhikr ale Profetului ﷺ", "fqT": "Virtuțile Coranului",
     "hdShL": "Distribuie hadithul",
     "hdSrc": "Sursa: Enciclopedia hadithurilor profetice traduse",
     "hdMore": "Explicație",
-  "title": "Recitări din Sfântul Coran", "themeGroup": "Temă", "thPaper": "Tema hârtie", "thBlue": "Tema albastră", "thDark": "Tema întunecată", "playerL": "Player",
+  "title": "Recitări din Sfântul Coran", "themeGroup": "Temă", "thPaper": "Tema hârtie", "thBlue": "Tema albastră", "thDark": "Tema întunecată", "thBlack": "Temă alb-negru", "wlH": "Bun venit", "wlCity": "Oraș pentru orele de rugăciune", "wlGo": "Începe", "playerL": "Player",
   "tabNab": "Recitări<small>Moscheea Profetului</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Moscheea Profetului</small>",
   "stNab": "Recitări din Moscheea Profetului", "stTrt": "Radio Tartil", "stTar": "Tarawih în Moscheea Profetului",
   "nextBtn": "Sura următoare", "mus": "Mushaf", "musL": "Deschide Mushaful la această sură", "backLive": "Înapoi la transmisia live", "surahW": "Sura",
@@ -86,7 +86,8 @@
   "pr_sunrise": "Răsărit", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "încă {t}",
   "pr_locFail": "Locația nu a putut fi determinată", "pr_note": "Timpii sunt calculați pe dispozitivul dvs. și pot diferi cu un minut sau două față de programul moscheii dvs.", "pr_ntf": "Alertă pentru timpul de rugăciune", "pr_ntfOn": "Notifică la timpul rugăciunii", "pr_snd": "Alertă", "pr_sndSound": "Sunet și vibrație",
   "pr_sndVib": "Doar vibrație", "pr_sndSil": "Silențios", "pr_pre": "Notificare live înainte de rugăciune", "pr_off": "Dezactivată", "pr_min": "{n} min", "pr_dis": "Notificarea dispare după",
-  "pr_fmtL": "Formatul orei", "pr_h12": "12 ore", "pr_h24": "24 de ore", "pr_fmtAuto": "Automat (după dispozitiv)", "pr_hIn": "Timpii de rugăciune în {c}", "pr_hjL": "Ajustarea datei hijri (zile)"
+  "pr_fmtL": "Formatul orei", "pr_h12": "12 ore", "pr_h24": "24 de ore", "pr_fmtAuto": "Automat (după dispozitiv)", "pr_hIn": "Timpii de rugăciune în {c}", "pr_hjL": "Ajustarea datei hijri (zile)",
+  "pr_ago": "acum {t}"
  },
  "m": {
   "trMore": "Alte limbi…",

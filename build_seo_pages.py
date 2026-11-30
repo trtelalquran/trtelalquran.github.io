@@ -267,6 +267,7 @@ QCSS = ("@font-face{font-family:Hafs;src:url(FONT) format('truetype');font-displ
 CSS = """:root{--bg:#f5efe2;--bg2:#fbf6ea;--ink:#22303f;--mut:#7d6f52;--gold:#a8873a;--line:#dccfae;--on:#22303f;--on-ink:#f5efe2;
 --display:'Amiri','Traditional Arabic',serif;--body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}
 :root[data-theme="dark"]{--bg:#0f1a26;--bg2:#17283b;--ink:#e9e2d0;--mut:#8fa3b8;--gold:#c9a35a;--line:#23344a;--on:#c9a35a;--on-ink:#0f1a26;color-scheme:dark}
+:root[data-skin="black"]{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--on:#e2e2e2;--on-ink:#000}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body)}
 a{color:inherit}.wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}
@@ -302,7 +303,7 @@ CSS += """
 html:not([lang="ar"]) h1,html:not([lang="ar"]) h2,html:not([lang="ar"]) header.top .brand{font-family:var(--body),system-ui,sans-serif}
 html:not([lang="ar"]) h1{font-size:26px}html:not([lang="ar"]) h2{font-size:19px}"""
 
-HEAD_JS = "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='gold')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();"
+HEAD_JS = "(function(){try{var t=localStorage.getItem('theme'),d=document.documentElement;if(t==='dark'||t==='gold'||t==='black')d.setAttribute('data-theme','dark');if(t==='black')d.setAttribute('data-skin','black');}catch(e){}})();"
 PLAY_JS = """(function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null,srv=true;
 function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;au.dataset.f='';au.src=(srv&&u.indexOf(A)===0)?S+u.slice(A.length):u;au.play().catch(function(){});}

@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/sw.js?v=be6339fd"></script>
+<script src="../i18n/sw.js?v=8782a0e2"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
-(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
-d.setAttribute('data-theme',t==='dark'?'dark':'light');if(t==='blue')d.setAttribute('data-skin','blue');
+(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
+d.setAttribute('data-theme',t==='dark'||t==='black'?'dark':'light');if(t==='blue'||t==='black')d.setAttribute('data-skin',t);
 }catch(e){}})();
 window.TRLANGS=/*LANGS*/[["en","English","ltr"],["id","Bahasa Indonesia","ltr"],["ur","اردو","rtl"],["bn","বাংলা","ltr"],["hi","हिन्दी","ltr"],["tr","Türkçe","ltr"],["ha","Hausa","ltr"],["ms","Bahasa Melayu","ltr"],["uz","Oʻzbekcha","ltr"],["ps","پښتو","rtl"],["sw","Kiswahili","ltr"],["so","Soomaali","ltr"],["am","አማርኛ","ltr"],["az","Azərbaycanca","ltr"],["kk","Қазақ тілі","ltr"],["ku","کوردی","rtl","ar","kurdish_bamoki","kurdish_mokhtasar"],["fr","Français","ltr"],["ru","Русский","ltr"],["ff","Fulfulde","ltr","fr","fulani_rwwad","fulani_mokhtasar"],["yo","Yorùbá","ltr","en","yoruba_mikail",""],["tg","Тоҷикӣ","ltr","ru","tajik_arifi",""],["ky","Кыргызча","ltr","ru","kyrgyz_hakimov","kyrgyz_mokhtasar"],["ug","ئۇيغۇرچە","rtl","zh","uyghur_saleh","uyghur_mokhtasar"],["prs","دری","rtl","fa","dari_badkhashani",""],["ta","தமிழ்","ltr"],["ml","മലയാളം","ltr"],["te","తెలుగు","ltr"],["zh","中文","ltr"],["sq","Shqip","ltr"],["bs","Bosanski","ltr"],["tl","Filipino","ltr"],["th","ไทย","ltr"],["aa","Qafaraf","ltr","fr","afar_hamza",""],["ak","Akan","ltr","en","asante_harun",""],["as","অসমীয়া","ltr","hi","assamese_rafeeq","assamese_mokhtasar"],["be","Беларуская","ltr","ru","belarusian_krivtsov",""],["bg","Български","ltr"],["ca","Català","ltr","es","catalan_garcia",""],["ceb","Binisaya","ltr","tl","bisayan_rwwad",""],["dag","Dagbanli","ltr","en","dagbani_ghatubo",""],["de","Deutsch","ltr"],["el","Ελληνικά","ltr"],["es","Español","ltr"],["gu","ગુજરાતી","ltr","hi","gujarati_omari",""],["he","עברית","rtl"],["hr","Hrvatski","ltr"],["ilp","Iranun","ltr","tl","iranun_sarro",""],["it","Italiano","ltr"],["ja","日本語","ltr"],["ka","ქართული","ltr","en","georgian_rwwad",""],["kbd","Адыгэбзэ","ltr","ru","circassian_rwwad",""],["km","ខ្មែរ","ltr","en","khmer_rwwad","khmer_mokhtasar"],["kmr","Kurmancî","ltr","tr","kurmanji_ismail",""],["kn","ಕನ್ನಡ","ltr","en","kannada_hamza",""],["ko","한국어","ltr"],["lg","Luganda","ltr","en","luganda_foundation",""],["ln","Lingála","ltr","fr","lingala_zakaria",""],["lt","Lietuvių","ltr","en","lithuanian_rwwad",""],["luy","Luluhya","ltr","sw","luhya_center",""],["mdh","Maguindanaon","ltr","tl","maguindanao_rwwad",""],["mg","Malagasy","ltr","fr","malagasy_rwwad",""],["mk","Македонски","ltr"],["mos","Mooré","ltr","fr","moore_rwwad",""],["mr","मराठी","ltr","hi","marathi_ansari",""],["ne","नेपाली","ltr","en","nepali_central",""],["nl","Nederlands","ltr"],["nqo","ߒߞߏ","rtl","fr","ankobambara_dayyan",""],["ny","Chichewa","ltr","en","chichewa_betala",""],["om","Afaan Oromoo","ltr","am","oromo_rwwad",""],["pa","ਪੰਜਾਬੀ","ltr","hi","punjabi_arif",""],["pt","Português","ltr"],["rn","Ikirundi","ltr","fr","ikirundi_gehiti",""],["ro","Română","ltr"],["rw","Ikinyarwanda","ltr","en","kinyarwanda_assoc",""],["si","සිංහල","ltr","en","sinhalese_mahir","sinhalese_mokhtasar"],["sn","chiShona","ltr","en","shona_institute",""],["sr","Српски","ltr"],["sv","Svenska","ltr"],["uk","Українська","ltr"],["vi","Tiếng Việt","ltr"],["yao","Chiyao","ltr","en","yaw_silika",""],["zu","isiZulu","ltr","en","zulu_adel",""],["fa","فارسی","rtl"]]/*/LANGS*/;
 (function(){try{if(window.TRL)return;var A=window.TRLANGS,L=[],F={},S=localStorage,l=S.getItem('lang'),p=location.pathname;
@@ -45,6 +45,10 @@ if(l&&l!=='ar'&&L.indexOf(l)>=0&&location.protocol!=='file:'){var g=p.split('/')
   --on:#c9a35a;--on-ink:#0f1a26;--hl:rgba(201,163,90,.2);--page:#13212f;--shadow:#00000066;color-scheme:dark}
 :root[data-skin="blue"]{--bg:#e4edf6;--bg2:#f3f7fb;--ink:#13243a;--mut:#56677c;--gold:#4a86b8;--line:#c5d6e8;--rec:#2f5f8f;--panel:#ffffff;
   --on:#2f5f8f;--on-ink:#fff;--hl:rgba(47,95,143,.13);--page:#ffffff;--shadow:#142d5022;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif}
+/* الأسود والأبيض (2026-11-30): أسود حقيقي لشاشات OLED، وأبيض مخفّف */
+:root[data-skin="black"]{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--rec:#d8d8d8;--panel:#070707;
+  --on:#e2e2e2;--on-ink:#000;--hl:rgba(255,255,255,.12);--page:#000;--shadow:#000}
+:root[data-skin="black"] body{background:#000}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{background:radial-gradient(900px 520px at 50% 0,var(--bg2),var(--bg) 65%) var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
@@ -105,7 +109,7 @@ html.in body.hasradio .now .pp{display:none}
 .q .a.flash{animation:fl 2.4s ease-out}
 @keyframes fl{0%,35%{background:var(--hl)}100%{background:transparent}}
 .st{display:inline-block;font:600 10.5px/1.7 var(--body);background:var(--rec);color:#fff;border-radius:6px;padding:0 6px;vertical-align:super;margin-inline-end:3px;text-align-last:auto}
-:root[data-theme="dark"] .st{color:#0f1a26}
+:root[data-theme="dark"] .st{color:var(--on-ink)}
 .err{margin:auto;text-align:center;color:var(--mut);font-size:14px}
 
 .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));font-size:13px;color:var(--mut);flex:none}
@@ -120,7 +124,7 @@ html.in .radio{display:none}
 
 /* العرض العريض الأفقي (2026-11-24): الكمبيوتر والتابلت بالعرض وأجهزة الفولد المفتوحة. التوزيع يحدده layout() بحسب العرض الفعلي:
    la = إذاعة + صفحتان + لوحة التفسير في عمود ثالث، lb = الإذاعة مصغّرة واللوحة تحتها، lr = إذاعة بلا لوحة (شاشة قصيرة)، lp = الصفحتان واللوحة بلا إذاعة */
-@media (min-width:1000px) and (orientation:landscape){
+@media (min-width:900px) and (orientation:landscape){
   .wide-only{display:inline-flex}
   .bar{padding-inline:22px}.ft{padding-inline:22px;justify-content:center;gap:18px}.now{margin-inline:22px;max-width:560px;align-self:center;width:100%}
   .stage{display:grid;gap:12px 18px;padding-inline:22px;grid-template-columns:minmax(0,1180px);grid-template-rows:minmax(0,1fr);grid-template-areas:"pages"}
@@ -346,9 +350,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   let tipT; const tip = t => { const e = $('tip'); e.textContent = t; e.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => e.hidden = true, 2000); };
 
   /* ---------- الثيم يتبع الموقع (ويتحدث إن تغيّر في تبويب آخر) ---------- */
-  const TC = { blue: '#2f5f8f', paper: '#f5efe2', dark: '#0f1a26' };
-  function applyTheme() { let t = store.get('theme'); t = t === 'blue' ? 'blue' : (t === 'dark' || t === 'gold') ? 'dark' : 'paper';
-    root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); if (t === 'blue') root.setAttribute('data-skin', 'blue'); else root.removeAttribute('data-skin');
+  const TC = { blue: '#2f5f8f', paper: '#f5efe2', dark: '#0f1a26', black: '#000000' };
+  function applyTheme() { let t = store.get('theme'); t = t === 'blue' || t === 'black' ? t : (t === 'dark' || t === 'gold') ? 'dark' : 'paper';
+    root.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light'); if (t === 'blue' || t === 'black') root.setAttribute('data-skin', t); else root.removeAttribute('data-skin');
     $('themeColor').content = TC[t]; }
   applyTheme();
   addEventListener('storage', e => { if (e.key === 'theme') applyTheme(); if (e.key === 'lang') location.reload(); });
@@ -365,7 +369,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   function juzOf(p) { let j = 1; META.juz.forEach((x, i) => { if (x[2] <= p) j = i + 1; }); return j; }
 
   /* ---------- الحالة ---------- */
-  const wideMQ = matchMedia('(min-width:1000px) and (orientation:landscape)');
+  const wideMQ = matchMedia('(min-width:900px) and (orientation:landscape)');
   const IN = /[?&]in=1\b/.test(location.search) && window.parent !== window; // داخل صفحة الموقع بجانب المشغّل نفسه
   const pWide = () => { try { return window.parent.matchMedia(wideMQ.media).matches; } catch (e) { return true; } }; // الجوال: المصحف يملأ الشاشة فوق المشغّل نفسه
   let INW = IN && pWide(); root.classList.toggle('in', INW);
@@ -387,7 +391,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
         if (dockOn && a >= 860) { L = 'la'; pw = a; } else { pw = W - PAD - cw - GAP; L = dockOn && H - RH - 170 >= 120 ? 'lb' : 'lr'; } }
       else { const a = W - PAD - DW - GAP; if (dockOn && a >= 900) { L = 'lp'; pw = a; } else pw = W - PAD; }
     }
-    const t = wide && pw >= 700, ch = L !== LAY || t !== TWO; LAY = L; TWO = t;
+    const t = wide && pw >= 640, ch = L !== LAY || t !== TWO; LAY = L; TWO = t;
     const B = document.body; ['la', 'lb', 'lr', 'lp'].forEach(c => B.classList.toggle(c, c === L));
     B.classList.toggle('two', TWO); B.classList.toggle('one', !TWO); B.classList.toggle('hasradio', radio);
     B.dataset.view = view; B.dataset.side = side; B.dataset.dside = dside;
@@ -765,7 +769,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 })();
 </script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=1" defer></script>
+<script src="../prayer/prayer.js?v=3" defer></script>
 <script>
 /* رأس المصحف: «الظهر بعد 2:15» بشريط تقدّم، من نفس حساب أوقات الصلاة وإعداداتها، ويختفي إن أُطفئت */
 addEventListener('DOMContentLoaded', () => {

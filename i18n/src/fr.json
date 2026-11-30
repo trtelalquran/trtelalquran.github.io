@@ -11,7 +11,7 @@
     "ayShL": "Partager le verset",
     "ayMore": "Lire l'explication complète",
     "ayMu": "Lire dans le Mushaf",
-    "hdT": "Hadith du Prophète Muhammad ﷺ",
+    "hdT": "Un aperçu de la Sunna de notre Prophète Muhammad ﷺ",
     "kzT": "Sunnas et invocations du Prophète ﷺ", "fqT": "Mérites du Coran",
     "hdShL": "Partager le hadith",
     "hdSrc": "Source : Encyclopédie des hadiths prophétiques traduits",
@@ -20,7 +20,7 @@
     "themeGroup": "Thème",
     "thPaper": "Thème papier",
     "thBlue": "Thème bleu",
-    "thDark": "Thème sombre",
+    "thDark": "Thème sombre", "thBlack": "Thème noir et blanc", "wlH": "Bienvenue", "wlCity": "Ville pour les heures de prière", "wlGo": "Commencer",
     "playerL": "Lecteur",
     "tabNab": "Récitations<small>Mosquée du Prophète</small>",
     "tabTrt": "Radio<small>Tartil</small>",
@@ -166,7 +166,8 @@
     "pr_sunrise": "Lever du soleil", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "dans {t}",
     "pr_locFail": "Impossible d’obtenir votre position", "pr_note": "Les heures sont calculées sur votre appareil et peuvent différer d’une ou deux minutes du calendrier de votre mosquée.", "pr_ntf": "Alerte de l’heure de prière", "pr_ntfOn": "Notifier à l’heure de la prière", "pr_snd": "Alerte", "pr_sndSound": "Son et vibration",
     "pr_sndVib": "Vibration seule", "pr_sndSil": "Silencieux", "pr_pre": "Notification en direct avant la prière", "pr_off": "Désactivée", "pr_min": "{n} min", "pr_dis": "La notification disparaît après",
-    "pr_fmtL": "Format de l’heure", "pr_h12": "12 heures", "pr_h24": "24 heures", "pr_fmtAuto": "Automatique (selon l’appareil)", "pr_hIn": "Heures de prière à {c}", "pr_hjL": "Ajustement de la date hégirienne (jours)"
+    "pr_fmtL": "Format de l’heure", "pr_h12": "12 heures", "pr_h24": "24 heures", "pr_fmtAuto": "Automatique (selon l’appareil)", "pr_hIn": "Heures de prière à {c}", "pr_hjL": "Ajustement de la date hégirienne (jours)",
+    "pr_ago": "il y a {t}"
   },
   "m": {
     "trMore": "Autres langues…",

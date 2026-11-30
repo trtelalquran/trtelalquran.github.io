@@ -8,12 +8,12 @@
     "ayShL": "Oyatni ulashish",
     "ayMore": "Tafsirni toʻliq oʻqish",
     "ayMu": "Mushafda oʻqish",
-    "hdT": "Muhammad payg'ambar ﷺ hadisi",
+    "hdT": "Paygʻambarimiz Muhammad ﷺ sunnatlaridan bir lavha",
     "kzT": "Payg'ambar ﷺ sunnatlari va zikrlari", "fqT": "Qur'on fazilatlari",
     "hdShL": "Hadisni ulashish",
     "hdSrc": "Manba: Nabaviy hadislar ensiklopediyasi",
     "hdMore": "Sharh",
-  "title": "Qurʼoni karim tilovatlari", "themeGroup": "Mavzu", "thPaper": "Qogʻoz mavzusi", "thBlue": "Koʻk mavzu", "thDark": "Qorongʻi mavzu", "playerL": "Pleyer",
+  "title": "Qurʼoni karim tilovatlari", "themeGroup": "Mavzu", "thPaper": "Qogʻoz mavzusi", "thBlue": "Koʻk mavzu", "thDark": "Qorongʻi mavzu", "thBlack": "Oq-qora mavzu", "wlH": "Xush kelibsiz", "wlCity": "Namoz vaqtlari uchun shahar", "wlGo": "Boshlash", "playerL": "Pleyer",
   "tabNab": "Tilovatlar<small>Masjidi Nabaviy</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Taroveh<small>Masjidi Nabaviy</small>",
   "stNab": "Masjidi Nabaviy tilovatlari", "stTrt": "Tartil radiosi", "stTar": "Masjidi Nabaviy tarovehlari",
   "nextBtn": "Keyingi sura", "mus": "Musʼhaf", "musL": "Musʼhafni shu surada ochish", "backLive": "Jonli efirga qaytish", "surahW": "{s} surasi",
@@ -87,7 +87,8 @@
   "pr_sunrise": "Quyosh", "pr_dhuhr": "Peshin", "pr_asrN": "Asr", "pr_maghrib": "Shom", "pr_isha": "Xufton", "pr_left": "{t} qoldi",
   "pr_locFail": "Joylashuvingiz aniqlanmadi", "pr_note": "Vaqtlar qurilmangizda hisoblanadi va masjidingiz taqvimidan bir-ikki daqiqaga farq qilishi mumkin.", "pr_ntf": "Namoz vaqti eslatmasi", "pr_ntfOn": "Namoz vaqti kirganda xabar berish", "pr_snd": "Eslatma", "pr_sndSound": "Ovoz va tebranish",
   "pr_sndVib": "Faqat tebranish", "pr_sndSil": "Ovozsiz", "pr_pre": "Namozdan oldin jonli bildirishnoma", "pr_off": "O‘chiq", "pr_min": "{n} daq", "pr_dis": "Bildirishnoma shu vaqtdan keyin yo‘qoladi",
-  "pr_fmtL": "Vaqt formati", "pr_h12": "12 soatlik", "pr_h24": "24 soatlik", "pr_fmtAuto": "Avtomatik (qurilmaga ko‘ra)", "pr_hIn": "{c} namoz vaqtlari", "pr_hjL": "Hijriy sanani tuzatish (kun)"
+  "pr_fmtL": "Vaqt formati", "pr_h12": "12 soatlik", "pr_h24": "24 soatlik", "pr_fmtAuto": "Avtomatik (qurilmaga ko‘ra)", "pr_hIn": "{c} namoz vaqtlari", "pr_hjL": "Hijriy sanani tuzatish (kun)",
+  "pr_ago": "{t} o‘tdi"
  },
  "m": {
   "trMore": "Boshqa tillar…",

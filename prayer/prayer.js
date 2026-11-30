@@ -8,7 +8,7 @@
   const S_AR = {
     h: 'أوقات الصلاة', hIn: 'مواقيت الصلاة في {c}', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
-    fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
+    fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', ago: 'مضى {t}', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
     ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت',
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
@@ -18,7 +18,7 @@
   const S_EN = {
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
-    fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
+    fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', ago: '{t} ago', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
     ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
@@ -111,10 +111,16 @@
     const x = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(x / 3600), p = n => String(n).padStart(2, '0');
     return h + ':' + p(Math.floor(x / 60) % 60) + ':' + p(x % 60);
   }
-  function left(ms) {
-    const m = Math.max(0, Math.ceil(ms / 60000)), h = Math.floor(m / 60);
-    return t('left').replace('{t}', h + ':' + String(m % 60).padStart(2, '0'));
+  function left(ms) { return t('left').replace('{t}', leftS(ms)); }
+  /* بعد الأذان «مضى» محسوبًا من الأذان بالثواني (أيوب 2026-11-30، كالساعة): يظهر مدة الإقامة + 30 دقيقة، ثم يعود «باقي» للقادمة.
+     الإقامة الافتراضية كتطبيق الساعة: أم القرى الفجر 25 والمغرب 10 والبقية 20، وغيرها 20/10/15 */
+  function iqama(k) { const um = method(city()) === 'umm'; return k === 'fajr' ? (um ? 25 : 20) : k === 'maghrib' ? 10 : (um ? 20 : 15); }
+  function phase(now) {
+    const n = next(now), pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
+    if (!isNaN(n.prev) && now >= n.prev && now - n.prev < (iqama(pk) + 30) * 60000) return { ago: true, k: pk, ms: now - n.prev, n };
+    return { ago: false, k: n.k, ms: n.at - now, n };
   }
+  const since = ms => t('ago').replace('{t}', leftS(ms));
 
   /* ---------- الشريط تحت التاريخ ---------- */
   const css = document.createElement('style');
@@ -124,13 +130,16 @@
 .prs[hidden]{display:none}
 .prs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 6px;border-inline-end:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.35;white-space:nowrap}
 .prs button b{font-size:12.5px;color:var(--ink);max-width:92px;overflow:hidden;text-overflow:ellipsis}
+.prs button .lf{font-variant-numeric:tabular-nums}
 .prs div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--mut);line-height:1.4;border-radius:10px;padding:2px 0}
 .prs div b{font-size:13.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .prs div.nx{background:var(--rec);color:#fff}.prs div.nx b{color:#fff}
-:root[data-theme="dark"] .prs div.nx{background:var(--gold);color:#0f1a26}:root[data-theme="dark"] .prs div.nx b{color:#0f1a26}
+:root[data-theme="dark"] .prs div.nx{background:var(--gold);color:var(--on-ink)}:root[data-theme="dark"] .prs div.nx b{color:var(--on-ink)}
 .prs div.ps{opacity:.55}
 @media (max-width:380px){.prs button b{max-width:60px}.prs div{font-size:10.5px}.prs div b{font-size:12px}}
 html.cmp .prs,html.cmp .prl{display:none!important}
+/* المصحف بجانب المشغّل العائم: البطاقة لا تظهر فوق لوحة التفسير */
+html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!important}
 /* العرض الأفقي الواسع: قائمة فوق «قوائم التشغيل» بدل الشريط، والعدّاد شريط يشبه مؤشّر كل ثيم */
 .prl{display:none}
 @media (min-width:920px) and (orientation:landscape) and (min-height:431px){
@@ -152,7 +161,7 @@ html.cmp .prs,html.cmp .prl{display:none!important}
 .prl .bg .lf{font-size:13px;display:flex;align-items:baseline;gap:6px}
 .prl .bg em{font-style:normal;font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;direction:ltr}
 .prl .bg small{font-size:15px;opacity:.9;font-variant-numeric:tabular-nums}
-:root[data-theme="dark"] .prl .bg{background:var(--gold);color:#0f1a26}
+:root[data-theme="dark"] .prl .bg{background:var(--gold);color:var(--on-ink)}
 .prl .pb{position:relative;height:4px;border-radius:2px;background:var(--line);margin:10px 0 8px;overflow:hidden}
 .prl .pb i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--gold);border-radius:2px}
 :root[data-skin="blue"] .prl .pb i{background:var(--rec)}
@@ -195,11 +204,12 @@ html.cmp .prs,html.cmp .prl{display:none!important}
     const el = ensure(); if (!el) return;
     el.hidden = !P.on; if (!P.on) return;
     const now = Date.now(), n = next(now), c = city();
-    const key = [n.k, n.at, Math.ceil((n.at - now) / 60000), cname(c)].join('|');
+    const key = [n.k, n.at, phase(now).ago, cname(c)].join('|');
     if (!force && key === lastKey) return; lastKey = key;
     const T = n.T;
-    el.innerHTML = '<button type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '"><b>' + esc(cname(c)) + '</b><span>' + esc(left(n.at - now)) + '</span></button>' +
-      FIVE.map(k => '<div class="' + (k === n.k && !n.tomorrow ? 'nx' : (T[k] <= now && !n.tomorrow) || (n.tomorrow) ? 'ps' : '') + (n.tomorrow && k === 'fajr' ? ' nx' : '') + '">' + esc(t(NAMES[k])) + '<b>' + esc(fmt(n.tomorrow && k === 'fajr' ? n.at : T[k])) + '</b></div>').join('');
+    const ph = phase(now); cardAt = n.at; cardAgo = ph.ago;
+    el.innerHTML = '<button type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '"><b>' + esc(cname(c)) + '</b><span class="lf" dir="auto">' + esc(ph.ago ? since(ph.ms) : left(ph.ms)) + '</span></button>' +
+      FIVE.map(k => '<div class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : (k === n.k && !n.tomorrow ? 'nx' : (T[k] <= now && !n.tomorrow) || (n.tomorrow) ? 'ps' : '') + (n.tomorrow && k === 'fajr' ? ' nx' : '')) + '">' + esc(t(NAMES[k])) + '<b>' + esc(fmt(n.tomorrow && k === 'fajr' ? n.at : T[k])) + '</b></div>').join('');
     el.querySelectorAll('.nx.ps').forEach(x => x.classList.remove('ps'));
   }
   /* القائمة فوق «قوائم التشغيل» في العرض الأفقي الواسع */
@@ -215,23 +225,26 @@ html.cmp .prs,html.cmp .prl{display:none!important}
     card.hidden = !P.on; if (!P.on) return;
     const now = Date.now(), n = next(now), c = city(), T = n.T;
     const pct = isNaN(n.prev) || n.at <= n.prev ? 0 : Math.min(100, Math.max(0, (now - n.prev) / (n.at - n.prev) * 100));
-    const key = [n.k, n.at, Math.ceil((n.at - now) / 60000), cname(c)].join('|');
+    const ph = phase(now), key = [n.k, n.at, ph.ago, cname(c)].join('|');
     if (!force && key === lastCard) return; lastCard = key;
     /* القادمة في بطاقة: الباقي بالثواني كبير ووقتها تحته، ثم البقية صفًّا بترتيب قدومها (الفجر آخرها بعد دخول الظهر) */
-    const T2 = day(now + 86400000), i0 = FIVE.indexOf(n.k);
-    const rest = [1, 2, 3, 4].map(j => { const k = FIVE[(i0 + j) % 5], wrap = n.tomorrow || i0 + j >= 5; return [k, wrap ? T2[k] : T[k]]; });
-    cardAt = n.at;
+    /* في «مضى» البطاقة للصلاة التي مضت، والبقية بعدها (القادمة أولها) */
+    const T2 = day(now + 86400000), i0 = FIVE.indexOf(ph.k), yIsha = ph.ago && n.k === 'fajr' && !n.tomorrow;
+    const rest = [1, 2, 3, 4].map(j => { const k = FIVE[(i0 + j) % 5], wrap = !yIsha && (n.tomorrow || i0 + j >= 5); return [k, wrap ? T2[k] : T[k]]; });
+    cardAt = n.at; cardAgo = ph.ago;
     card.innerHTML = '<h2 class="ph">' + esc(t('hIn')).replace('{c}', '<button type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(cname(c)) + '</button>') + '</h2>' +
-      '<div class="bg"><b>' + esc(t(NAMES[n.k])) + '</b><span><span class="lf">' + esc(t('left')).replace('{t}', '<em>' + leftS(n.at - now) + '</em>') + '</span><small>' + esc(fmt(n.at, true)) + '</small></span></div>' +
+      '<div class="bg"><b>' + esc(t(NAMES[ph.k])) + '</b><span><span class="lf">' + esc(t(ph.ago ? 'ago' : 'left')).replace('{t}', '<em>' + leftS(ph.ms) + '</em>') + '</span><small>' + esc(fmt(ph.ago ? n.prev : n.at, true)) + '</small></span></div>' +
       '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
       '<ul>' + rest.map(r => '<li><span>' + esc(t(NAMES[r[0]])) + '</span><b>' + esc(fmt(r[1], true)) + '</b></li>').join('') + '</ul>';
   }
-  let cardAt = 0;
-  /* كل ثانية: رقم الباقي فقط، وعند دخول الوقت تُعاد البطاقة لتصعد الصلاة التالية */
+  let cardAt = 0, cardAgo = false;
+  /* كل ثانية: رقم الباقي (أو المضى) فقط في الشريط والبطاقة، وعند دخول الوقت أو انتهاء «مضى» يُعاد الرسم */
   function tickCard() {
-    if (!card || card.hidden || !card.offsetParent) return;
-    const now = Date.now(); if (now >= cardAt) { draw(true); drawCard(true); return; }
-    const em = card.querySelector('.bg em'); if (em) em.textContent = leftS(cardAt - now);
+    if (!P.on) return;
+    const now = Date.now(), ph = phase(now);
+    if (now >= cardAt || ph.ago !== cardAgo) { draw(true); drawCard(true); return; }
+    const sp = strip && strip.querySelector('button .lf'); if (sp && strip.offsetParent) sp.textContent = ph.ago ? since(ph.ms) : left(ph.ms);
+    const em = card && card.offsetParent && card.querySelector('.bg em'); if (em) em.textContent = leftS(ph.ms);
   }
 
   /* ---------- قسم الإعدادات ---------- */

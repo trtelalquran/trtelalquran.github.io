@@ -87,11 +87,13 @@ FIX = {
 'ru': {'hjL': 'Поправка даты по хиджре (дни)'},
 'uk': {'hjL': 'Поправка дати за хіджрою (дні)'},
 }
+# «مضى» بعد الأذان بالثواني (أُضيفت 2026-11-30)
+T3 = {"am": "{t} አልፏል", "az": "{t} keçib", "bg": "минаха {t}", "bn": "{t} পেরিয়েছে", "bs": "prošlo {t}", "de": "vor {t}", "el": "πριν από {t}", "en": "{t} ago", "es": "hace {t}", "fa": "{t} گذشته", "fr": "il y a {t}", "ha": "{t} ya wuce", "he": "לפני {t}", "hi": "{t} बीते", "hr": "prošlo {t}", "id": "{t} yang lalu", "it": "{t} fa", "ja": "{t} 経過", "kk": "{t} өтті", "ko": "{t} 지남", "mk": "поминаа {t}", "ml": "{t} കഴിഞ്ഞു", "ms": "{t} lalu", "nl": "{t} geleden", "ps": "{t} تېر شوي", "pt": "há {t}", "ro": "acum {t}", "ru": "прошло {t}", "so": "{t} ayaa ka soo wareegtay", "sq": "kanë kaluar {t}", "sr": "прошло {t}", "sv": "för {t} sedan", "sw": "zimepita {t}", "ta": "{t} கடந்தது", "te": "{t} గడిచింది", "th": "ผ่านไป {t}", "tl": "{t} na ang lumipas", "tr": "{t} geçti", "uk": "минуло {t}", "ur": "{t} گزر گئے", "uz": "{t} o‘tdi", "vi": "đã qua {t}", "zh": "已过 {t}"}
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')
 END = re.compile(r'\n([ \t]*)\},(\r?\n[ \t]*)"m": \{')
 for code, row in T.items():
-    v = row.split('|') + T2[code].split('|'); KK = K + K2; assert len(v) == len(KK), (code, len(v))
+    v = row.split('|') + T2[code].split('|') + [T3[code]]; KK = K + K2 + ['ago']; assert len(v) == len(KK), (code, len(v))
     for fk, fv in FIX.get(code, {}).items(): v[KK.index(fk)] = fv
     assert '{c}' in v[(K + K2).index('hIn')] and '{t}' in v[K.index('left')] and '{n}' in v[K.index('min')], code
     p = os.path.join(D, code + '.json'); s = open(p, encoding='utf-8').read()

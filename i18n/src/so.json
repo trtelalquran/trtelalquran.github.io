@@ -8,12 +8,12 @@
     "ayShL": "La wadaag aayadda",
     "ayMore": "Akhri tafsiirka oo dhan",
     "ayMu": "Ku akhri Mushafka",
-    "hdT": "Xadiiska Nabi Muxammad ﷺ",
+    "hdT": "Iftiin ka mid ah Sunnada Nabigeenna Muxammad ﷺ",
     "kzT": "Sunnooyinka iyo adkaarta Nabiga ﷺ", "fqT": "Fadliga Qur'aanka",
     "hdShL": "La wadaag xadiiska",
     "hdSrc": "Isha: Insaykalobiidiyada Axaadiista Nabiga",
     "hdMore": "Sharaxaad",
-  "title": "Tilaawadaha Qur'aanka Kariimka", "themeGroup": "Muuqaalka", "thPaper": "Muuqaal warqad", "thBlue": "Muuqaal buluug", "thDark": "Muuqaal mugdi", "playerL": "Ciyaariyaha",
+  "title": "Tilaawadaha Qur'aanka Kariimka", "themeGroup": "Muuqaalka", "thPaper": "Muuqaal warqad", "thBlue": "Muuqaal buluug", "thDark": "Muuqaal mugdi", "thBlack": "Muuqaal madow iyo cad", "wlH": "Soo dhawoow", "wlCity": "Magaalada waqtiyada salaadda", "wlGo": "Bilow", "playerL": "Ciyaariyaha",
   "tabNab": "Tilaawado<small>Masjidka Nabiga</small>", "tabTrt": "Raadiyaha<small>Tartil</small>", "tabTar": "Taraawiix<small>Masjidka Nabiga</small>",
   "stNab": "Tilaawadaha Masjidka Nabiga", "stTrt": "Raadiyaha Tartil", "stTar": "Taraawiixda Masjidka Nabiga",
   "nextBtn": "Suuradda xigta", "mus": "Masxafka", "musL": "Masxafka ka fur suuraddan", "backLive": "Ku noqo baahinta tooska ah", "surahW": "Suuradda",
@@ -87,7 +87,8 @@
   "pr_sunrise": "Qorrax-soo-bax", "pr_dhuhr": "Duhur", "pr_asrN": "Casar", "pr_maghrib": "Maqrib", "pr_isha": "Cisho", "pr_left": "{t} ayaa ka hadhay",
   "pr_locFail": "Goobtaada lama heli karin", "pr_note": "Waqtiyada waxaa lagu xisaabiyaa qalabkaaga, waxayna hal ama laba daqiiqo kaga duwanaan karaan jadwalka masjidkaaga.", "pr_ntf": "Digniinta waqtiga salaadda", "pr_ntfOn": "Ii sheeg marka waqtiga salaaddu galo", "pr_snd": "Digniin", "pr_sndSound": "Cod iyo gariir",
   "pr_sndVib": "Gariir keliya", "pr_sndSil": "Aamusan", "pr_pre": "Ogeysiis toos ah ka hor salaadda", "pr_off": "Maya", "pr_min": "{n} daqiiqo", "pr_dis": "Ogeysiisku wuxuu baaba'ayaa ka dib",
-  "pr_fmtL": "Qaabka waqtiga", "pr_h12": "12 saac", "pr_h24": "24 saac", "pr_fmtAuto": "Si toos ah (sida qalabka)", "pr_hIn": "Waqtiyada salaadda ee {c}", "pr_hjL": "Hagaajinta taariikhda Hijriga (maalmo)"
+  "pr_fmtL": "Qaabka waqtiga", "pr_h12": "12 saac", "pr_h24": "24 saac", "pr_fmtAuto": "Si toos ah (sida qalabka)", "pr_hIn": "Waqtiyada salaadda ee {c}", "pr_hjL": "Hagaajinta taariikhda Hijriga (maalmo)",
+  "pr_ago": "{t} ayaa ka soo wareegtay"
  },
  "m": {
   "trMore": "Luqado kale…",
