@@ -1,0 +1,79 @@
+# -*- coding: utf-8 -*-
+"""يبني بيانات إشعارات تطبيق ترتيل في app/notif/ من مصادرها المعتمدة، بلا أي نص يُكتب هنا.
+
+التشغيل:  python build_app_notif.py [مسار مستودع quran-tr]   (الافتراضي ../quran-tr)
+
+المصادر (اعتماد أيوب 2026-11-30):
+- آيات الجمعة: القائمة QV في index.html (قائمة «فضائل القرآن» الموحدة)، ونصها من mushaf/q (مجمع الملك فهد).
+- ترجمة معاني الآيات: مستودع quran-tr (QuranEnc.com) بالترجمة المعتمدة لكل لغة في i18n/<lang>.js (tr)، بنصها مع حذف أرقام الحواشي [n] فقط.
+- الأحاديث: hadith/notif/<lang>.json (HadeethEnc.com، يجلبها hadith/fetch_hadeethenc.py)، كما هي.
+- نصوص الإعلان والدعاء والتهنئة والأزرار: i18n/notif.json (نص أيوب بالعربية، وترجمته لـ43 لغة بمراجعة ثانية مستقلة).
+
+الناتج:
+- app/notif/index.json = {"v", "qv": [[سورة, من, إلى, نص الآيات]...], "fajr": نص الفجر 1-2}
+- app/notif/<lang>.json = {"dir", "t": {النصوص}, "h": {"shaban"|"ashr"|"arafah": [النص, التخريج]}, "q": [ترجمة كل موضع], "qsrc", "fajr"}
+التطبيق يضمّنها في assets/notif/، وويدجت «فضائل القرآن» يقرأ القائمة نفسها.
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+QTR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 'quran-tr')
+OUT = os.path.join(ROOT, 'app', 'notif')
+J = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
+# أرقام الأحاديث في الموسوعة: إكمال شعبان (العربية بلفظ أبي هريرة، وغيرها حديث ابن عمر المترجم)، العشر الأواخر، يوم عرفة
+H = {'shaban': {'ar': '65492', '*': '4549'}, 'ashr': {'*': '4944'}, 'arafah': {'*': '8288'}}
+
+
+def dump(name, obj):
+    with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def pick(d, i):
+    """آية من ملف ترجمة: العنصر الرقمي يحيل إلى آية أخرى (ترجمة مشتركة)، والقائمة [النص، الحاشية]."""
+    x = d[i - 1]
+    if isinstance(x, int): x = d[x - 1]
+    return re.sub(r'\s*\[\d+\]', '', (x[0] if isinstance(x, list) else x) or '').strip()
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    qv = json.loads(re.search(r'const QV = (\[\[.*?\]\]);', html).group(1))
+    mus = {}
+    q = lambda s: mus.setdefault(s, J(ROOT, 'mushaf', 'q', f'{s}.json'))
+    ar_text = lambda s, a, b: ' '.join(q(s)[i - 1] for i in range(a, b + 1))
+    dump('index.json', {'v': 1, 'qv': [[s, a, b, ar_text(s, a, b)] for s, a, b in qv], 'fajr': ar_text(89, 1, 2)})
+
+    texts = J(ROOT, 'i18n', 'notif.json')
+    keys = list(texts['ar'])
+    idx = J(QTR, 'index.json')
+    for lang in sorted(texts):
+        t = texts[lang]
+        assert list(t) == keys, lang
+        try: rows = {r[0]: r for r in J(ROOT, 'hadith', 'notif', f'{lang}.json')['h']}
+        except Exception: rows = {}
+        h = {}
+        for k, ids in H.items():
+            r = rows.get(ids.get(lang, ids['*']))
+            if r and r[1]: h[k] = [r[1], r[2] or '']
+        o = {'dir': 'rtl', 't': t, 'h': h}
+        if lang != 'ar':
+            trl = json.loads(re.search(r'window\.TRL=(\{.*\});?\s*$', open(os.path.join(ROOT, 'i18n', f'{lang}.js'), encoding='utf-8').read(), re.S).group(1))
+            o['dir'] = trl.get('dir') or 'ltr'
+            key = trl.get('tr')
+            if key and os.path.isdir(os.path.join(QTR, key)):
+                tr = {}
+                tq = lambda s: tr.setdefault(s, J(QTR, key, f'{s}.json'))
+                join = lambda s, a, b: ' '.join(x for x in dict.fromkeys(pick(tq(s), i) for i in range(a, b + 1)) if x)
+                o['q'] = [join(s, a, b) for s, a, b in qv]
+                o['fajr'] = join(89, 1, 2)
+                m = idx.get(key) or {}
+                o['qsrc'] = (m.get('title') or key) + ' · QuranEnc.com'
+                o['qdir'] = m.get('direction') or o['dir']
+        dump(f'{lang}.json', o)
+        print(lang, 'hadith', sorted(h), 'verses', len(o.get('q', [])) or ('ar' if lang == 'ar' else 0))
+
+
+if __name__ == '__main__':
+    main()
