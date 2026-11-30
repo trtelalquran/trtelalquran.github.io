@@ -36,6 +36,11 @@ KANZ_SKIP = set('''2952 2954 3021 3079 3102 3440 4219 4294 4298 4927 4948 5349 5
 66349 66350 66526 66541 66116 5337 58122 3007 8272'''.split())
 
 
+# أحاديث إشعارات التطبيق المعتمدة (أيوب 2026-11-30) → hadith/notif/<lang>.json بالشروط نفسها (صحيح/حسن، بلا تعديل):
+# 65492 «صوموا لرؤيته» (العربية) و4549 حديث ابن عمر (بقية اللغات) لإشعار إكمال شعبان، 4944 العشر الأواخر، 8288 فضل يوم عرفة.
+NOTIF = '65492 4549 4944 8288'.split()
+
+
 def get(path, **q):
     url = API + path + ('?' + urllib.parse.urlencode(q) if q else '')
     for i in range(6):
@@ -150,11 +155,6 @@ def discover(known):
     for c in cats:
         if under1(c['id']): print('DCAT', c['id'], '<', par.get(c['id']), '|', c['title'], '|', cnt.get(c['id'], 0))
     strip = lambda t: re.sub(r'[\u064b-\u0652\u0670\u0640]', '', t or '')
-    # بحث بالنص عن أحاديث مطلوبة بعينها (نصوص إشعارات التطبيق، أيوب 2026-11-30): يطبع النص كاملًا بدرجته أيًّا كان تصنيفه
-    for h in sorted(allh, key=lambda h: int(h['id'])):
-        t = strip(h.get('hadeeth'))
-        if any(k in t for k in ('عرفة', 'عرفات')):
-            print('FIND', h['id'], '|', h.get('grade'), '|', h.get('attribution'), '|', ','.join(h.get('translations') or []), '|', (h.get('hadeeth') or '').replace('\n', ' '))
     n = 0
     for h in sorted(allh, key=lambda h: int(h['id'])):
         if h['id'] in known or not ok_grade(h.get('grade')): continue
@@ -170,6 +170,7 @@ def main():
     titles = {c['id']: c['title'] for c in get('categories/list/', language='ar')}
     kept = deck(CATS, HERE, titles, extra=EXTRA)
     kz = deck(KANZ, os.path.join(HERE, 'kanz'), titles, skip={h['id'] for h in kept} | KANZ_SKIP)
+    deck({}, os.path.join(HERE, 'notif'), titles, extra=NOTIF)
     if os.environ.get('DISCOVER'): discover({h['id'] for h in kept})
     # رابط الشرح في الموسوعة
     try:
