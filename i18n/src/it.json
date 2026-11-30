@@ -8,12 +8,12 @@
     "ayShL": "Condividi il versetto",
     "ayMore": "Leggi la spiegazione completa",
     "ayMu": "Leggilo nel Mushaf",
-    "hdT": "Hadith del Profeta Muhammad ﷺ",
+    "hdT": "Uno sguardo alla Sunnah del nostro Profeta Muhammad ﷺ",
     "kzT": "Sunna e dhikr del Profeta ﷺ", "fqT": "Meriti del Corano",
     "hdShL": "Condividi lo hadith",
     "hdSrc": "Fonte: Enciclopedia degli hadith profetici tradotti",
     "hdMore": "Spiegazione",
-  "title": "Recitazioni del Sacro Corano", "themeGroup": "Tema", "thPaper": "Tema carta", "thBlue": "Tema blu", "thDark": "Tema scuro", "playerL": "Lettore",
+  "title": "Recitazioni del Sacro Corano", "themeGroup": "Tema", "thPaper": "Tema carta", "thBlue": "Tema blu", "thDark": "Tema scuro", "thBlack": "Tema bianco e nero", "wlH": "Benvenuto", "wlCity": "Città per gli orari di preghiera", "wlGo": "Inizia", "playerL": "Lettore",
   "tabNab": "Recitazioni<small>Moschea del Profeta</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Moschea del Profeta</small>",
   "stNab": "Recitazioni della Moschea del Profeta", "stTrt": "Radio Tartil", "stTar": "Tarawih della Moschea del Profeta",
   "nextBtn": "Sura successiva", "mus": "Mushaf", "musL": "Apri il Mushaf a questa sura", "backLive": "Torna alla diretta", "surahW": "Sura",
@@ -86,7 +86,8 @@
   "pr_sunrise": "Alba", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "mancano {t}",
   "pr_locFail": "Impossibile rilevare la tua posizione", "pr_note": "Gli orari sono calcolati sul tuo dispositivo e possono differire di uno o due minuti dal calendario della tua moschea.", "pr_ntf": "Avviso dell’ora di preghiera", "pr_ntfOn": "Avvisa all’ora della preghiera", "pr_snd": "Avviso", "pr_sndSound": "Suono e vibrazione",
   "pr_sndVib": "Solo vibrazione", "pr_sndSil": "Silenzioso", "pr_pre": "Notifica in tempo reale prima della preghiera", "pr_off": "Disattivata", "pr_min": "{n} min", "pr_dis": "La notifica scompare dopo",
-  "pr_fmtL": "Formato dell’ora", "pr_h12": "12 ore", "pr_h24": "24 ore", "pr_fmtAuto": "Automatico (come il dispositivo)", "pr_hIn": "Orari di preghiera a {c}", "pr_hjL": "Correzione della data dell'Egira (giorni)"
+  "pr_fmtL": "Formato dell’ora", "pr_h12": "12 ore", "pr_h24": "24 ore", "pr_fmtAuto": "Automatico (come il dispositivo)", "pr_hIn": "Orari di preghiera a {c}", "pr_hjL": "Correzione della data dell'Egira (giorni)",
+  "pr_ago": "{t} fa", "pr_hjNote": "Oggi è il {d} secondo Umm al-Qura, e la tua correzione della data dell'Egira è {n}.", "pr_hjKeep": "Mantieni", "pr_hjReset": "Riporta a 0"
  },
  "m": {
   "trMore": "Altre lingue…",

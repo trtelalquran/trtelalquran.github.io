@@ -8,12 +8,12 @@
     "ayShL": "Bagikan ayat",
     "ayMore": "Baca tafsir selengkapnya",
     "ayMu": "Baca di Mushaf",
-    "hdT": "Hadis Nabi Muhammad ﷺ",
+    "hdT": "Sekilas dari Sunnah Nabi kita Muhammad ﷺ",
     "kzT": "Sunah dan zikir Nabi ﷺ", "fqT": "Keutamaan Al-Qur'an",
     "hdShL": "Bagikan hadis",
     "hdSrc": "Sumber: Ensiklopedia Hadis Nabi",
     "hdMore": "Penjelasan",
-  "title": "Tilawah Al-Qur’an Al-Karim", "themeGroup": "Tema", "thPaper": "Tema kertas", "thBlue": "Tema biru", "thDark": "Tema gelap", "playerL": "Pemutar",
+  "title": "Tilawah Al-Qur’an Al-Karim", "themeGroup": "Tema", "thPaper": "Tema kertas", "thBlue": "Tema biru", "thDark": "Tema gelap", "thBlack": "Tema hitam putih", "wlH": "Selamat datang", "wlCity": "Kota untuk jadwal salat", "wlGo": "Mulai", "playerL": "Pemutar",
   "tabNab": "Tilawah<small>Masjid Nabawi</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Tarawih<small>Masjid Nabawi</small>",
   "stNab": "Tilawah Masjid Nabawi", "stTrt": "Radio Tartil", "stTar": "Tarawih Masjid Nabawi",
   "nextBtn": "Surah berikutnya", "mus": "Mushaf", "musL": "Buka Mushaf pada surah ini", "backLive": "Kembali ke siaran langsung", "surahW": "Surah",
@@ -86,7 +86,8 @@
   "pr_sunrise": "Terbit", "pr_dhuhr": "Zuhur", "pr_asrN": "Asar", "pr_maghrib": "Magrib", "pr_isha": "Isya", "pr_left": "{t} lagi",
   "pr_locFail": "Lokasi Anda tidak dapat ditemukan", "pr_note": "Waktu dihitung di perangkat Anda dan dapat berbeda satu atau dua menit dari jadwal masjid Anda.", "pr_ntf": "Pengingat waktu salat", "pr_ntfOn": "Beri tahu saat waktu salat", "pr_snd": "Pengingat", "pr_sndSound": "Suara dan getar",
   "pr_sndVib": "Getar saja", "pr_sndSil": "Senyap", "pr_pre": "Notifikasi langsung sebelum salat", "pr_off": "Mati", "pr_min": "{n} menit", "pr_dis": "Notifikasi hilang setelah",
-  "pr_fmtL": "Format waktu", "pr_h12": "12 jam", "pr_h24": "24 jam", "pr_fmtAuto": "Otomatis (ikuti perangkat)", "pr_hIn": "Waktu salat di {c}", "pr_hjL": "Penyesuaian tanggal Hijriah (hari)"
+  "pr_fmtL": "Format waktu", "pr_h12": "12 jam", "pr_h24": "24 jam", "pr_fmtAuto": "Otomatis (ikuti perangkat)", "pr_hIn": "Waktu salat di {c}", "pr_hjL": "Penyesuaian tanggal Hijriah (hari)",
+  "pr_ago": "{t} yang lalu", "pr_hjNote": "Hari ini {d} menurut Umm al-Qura, dan penyesuaian tanggal Hijriah Anda {n}.", "pr_hjKeep": "Pertahankan", "pr_hjReset": "Kembalikan ke 0"
  },
  "m": {
   "trMore": "Bahasa lain…",

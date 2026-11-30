@@ -1,6 +1,7 @@
 :root{--bg:#f5efe2;--bg2:#fbf6ea;--ink:#22303f;--mut:#7d6f52;--gold:#a8873a;--line:#dccfae;--on:#22303f;--on-ink:#f5efe2;
 --display:'Amiri','Traditional Arabic',serif;--body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}
 :root[data-theme="dark"]{--bg:#0f1a26;--bg2:#17283b;--ink:#e9e2d0;--mut:#8fa3b8;--gold:#c9a35a;--line:#23344a;--on:#c9a35a;--on-ink:#0f1a26;color-scheme:dark}
+:root[data-skin="black"]{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--on:#e2e2e2;--on-ink:#000}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--body)}
 a{color:inherit}.wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}

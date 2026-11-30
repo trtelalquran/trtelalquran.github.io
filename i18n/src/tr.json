@@ -8,12 +8,12 @@
     "ayShL": "Ayeti paylaş",
     "ayMore": "Tefsirin tamamını oku",
     "ayMu": "Mushafta oku",
-    "hdT": "Peygamber Muhammed'in ﷺ hadisi",
+    "hdT": "Peygamberimiz Muhammed'in ﷺ sünnetinden bir pırıltı",
     "kzT": "Peygamber'in ﷺ sünnetleri ve zikirleri", "fqT": "Kur'an'ın faziletleri",
     "hdShL": "Hadisi paylaş",
     "hdSrc": "Kaynak: Tercüme Edilmiş Nebevî Hadisler Ansiklopedisi",
     "hdMore": "Açıklama",
-  "title": "Kur’an-ı Kerim’den Tilavetler", "themeGroup": "Tema", "thPaper": "Kâğıt tema", "thBlue": "Mavi tema", "thDark": "Koyu tema", "playerL": "Oynatıcı",
+  "title": "Kur’an-ı Kerim’den Tilavetler", "themeGroup": "Tema", "thPaper": "Kâğıt tema", "thBlue": "Mavi tema", "thDark": "Koyu tema", "thBlack": "Siyah beyaz tema", "wlH": "Hoş geldiniz", "wlCity": "Namaz vakitleri için şehir", "wlGo": "Başla", "playerL": "Oynatıcı",
   "tabNab": "Tilavetler<small>Mescid-i Nebevî</small>", "tabTrt": "Radyo<small>Tartil</small>", "tabTar": "Teravih<small>Mescid-i Nebevî</small>",
   "stNab": "Mescid-i Nebevî Tilavetleri", "stTrt": "Tartil Radyo", "stTar": "Mescid-i Nebevî Teravihleri",
   "nextBtn": "Sonraki sure", "mus": "Mushaf", "musL": "Mushafı bu surede aç", "backLive": "Canlı yayına dön", "surahW": "Sure",
@@ -86,7 +86,8 @@
   "pr_sunrise": "Güneş", "pr_dhuhr": "Öğle", "pr_asrN": "İkindi", "pr_maghrib": "Akşam", "pr_isha": "Yatsı", "pr_left": "{t} kaldı",
   "pr_locFail": "Konumunuz alınamadı", "pr_note": "Vakitler cihazınızda hesaplanır ve caminizin takviminden bir iki dakika farklı olabilir.", "pr_ntf": "Namaz vakti uyarısı", "pr_ntfOn": "Namaz vaktinde bildir", "pr_snd": "Uyarı", "pr_sndSound": "Ses ve titreşim",
   "pr_sndVib": "Yalnızca titreşim", "pr_sndSil": "Sessiz", "pr_pre": "Namazdan önce canlı bildirim", "pr_off": "Kapalı", "pr_min": "{n} dk", "pr_dis": "Bildirim şu süre sonra kaybolur",
-  "pr_fmtL": "Saat biçimi", "pr_h12": "12 saat", "pr_h24": "24 saat", "pr_fmtAuto": "Otomatik (cihaza göre)", "pr_hIn": "{c} namaz vakitleri", "pr_hjL": "Hicrî tarih düzeltmesi (gün)"
+  "pr_fmtL": "Saat biçimi", "pr_h12": "12 saat", "pr_h24": "24 saat", "pr_fmtAuto": "Otomatik (cihaza göre)", "pr_hIn": "{c} namaz vakitleri", "pr_hjL": "Hicrî tarih düzeltmesi (gün)",
+  "pr_ago": "{t} geçti", "pr_hjNote": "Bugün Ümmü’l-Kurâ’ya göre {d}, Hicri tarih düzeltmeniz ise {n}.", "pr_hjKeep": "Koru", "pr_hjReset": "0’a döndür"
  },
  "m": {
   "trMore": "Diğer diller…",

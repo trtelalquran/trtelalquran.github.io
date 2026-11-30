@@ -28,11 +28,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/sq.js?v=17ace2df"></script>
+<script src="../i18n/sq.js?v=c5f6d2ea"></script>
 <script>
-/* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
-(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
-d.setAttribute('data-theme',t==='dark'?'dark':'light');if(t==='blue')d.setAttribute('data-skin','blue');
+/* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
+(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
+d.setAttribute('data-theme',t==='dark'||t==='black'?'dark':'light');if(t==='blue'||t==='black')d.setAttribute('data-skin',t);
 }catch(e){}})();
 /* اللغات: لكل لغة مجلد (/en/ و/tr/ …) تبنيه build_i18n.py. من اختار لغة تبقى له حتى يغيّرها، وأول زيارة تتبع لغة الجهاز (لا تُحوَّل محركات البحث). */
 window.TRLANGS=/*LANGS*/[["en","English","ltr"],["id","Bahasa Indonesia","ltr"],["ur","اردو","rtl"],["bn","বাংলা","ltr"],["hi","हिन्दी","ltr"],["tr","Türkçe","ltr"],["ha","Hausa","ltr"],["ms","Bahasa Melayu","ltr"],["uz","Oʻzbekcha","ltr"],["ps","پښتو","rtl"],["sw","Kiswahili","ltr"],["so","Soomaali","ltr"],["am","አማርኛ","ltr"],["az","Azərbaycanca","ltr"],["kk","Қазақ тілі","ltr"],["ku","کوردی","rtl","ar","kurdish_bamoki","kurdish_mokhtasar"],["fr","Français","ltr"],["ru","Русский","ltr"],["ff","Fulfulde","ltr","fr","fulani_rwwad","fulani_mokhtasar"],["yo","Yorùbá","ltr","en","yoruba_mikail",""],["tg","Тоҷикӣ","ltr","ru","tajik_arifi",""],["ky","Кыргызча","ltr","ru","kyrgyz_hakimov","kyrgyz_mokhtasar"],["ug","ئۇيغۇرچە","rtl","zh","uyghur_saleh","uyghur_mokhtasar"],["prs","دری","rtl","fa","dari_badkhashani",""],["ta","தமிழ்","ltr"],["ml","മലയാളം","ltr"],["te","తెలుగు","ltr"],["zh","中文","ltr"],["sq","Shqip","ltr"],["bs","Bosanski","ltr"],["tl","Filipino","ltr"],["th","ไทย","ltr"],["aa","Qafaraf","ltr","fr","afar_hamza",""],["ak","Akan","ltr","en","asante_harun",""],["as","অসমীয়া","ltr","hi","assamese_rafeeq","assamese_mokhtasar"],["be","Беларуская","ltr","ru","belarusian_krivtsov",""],["bg","Български","ltr"],["ca","Català","ltr","es","catalan_garcia",""],["ceb","Binisaya","ltr","tl","bisayan_rwwad",""],["dag","Dagbanli","ltr","en","dagbani_ghatubo",""],["de","Deutsch","ltr"],["el","Ελληνικά","ltr"],["es","Español","ltr"],["gu","ગુજરાતી","ltr","hi","gujarati_omari",""],["he","עברית","rtl"],["hr","Hrvatski","ltr"],["ilp","Iranun","ltr","tl","iranun_sarro",""],["it","Italiano","ltr"],["ja","日本語","ltr"],["ka","ქართული","ltr","en","georgian_rwwad",""],["kbd","Адыгэбзэ","ltr","ru","circassian_rwwad",""],["km","ខ្មែរ","ltr","en","khmer_rwwad","khmer_mokhtasar"],["kmr","Kurmancî","ltr","tr","kurmanji_ismail",""],["kn","ಕನ್ನಡ","ltr","en","kannada_hamza",""],["ko","한국어","ltr"],["lg","Luganda","ltr","en","luganda_foundation",""],["ln","Lingála","ltr","fr","lingala_zakaria",""],["lt","Lietuvių","ltr","en","lithuanian_rwwad",""],["luy","Luluhya","ltr","sw","luhya_center",""],["mdh","Maguindanaon","ltr","tl","maguindanao_rwwad",""],["mg","Malagasy","ltr","fr","malagasy_rwwad",""],["mk","Македонски","ltr"],["mos","Mooré","ltr","fr","moore_rwwad",""],["mr","मराठी","ltr","hi","marathi_ansari",""],["ne","नेपाली","ltr","en","nepali_central",""],["nl","Nederlands","ltr"],["nqo","ߒߞߏ","rtl","fr","ankobambara_dayyan",""],["ny","Chichewa","ltr","en","chichewa_betala",""],["om","Afaan Oromoo","ltr","am","oromo_rwwad",""],["pa","ਪੰਜਾਬੀ","ltr","hi","punjabi_arif",""],["pt","Português","ltr"],["rn","Ikirundi","ltr","fr","ikirundi_gehiti",""],["ro","Română","ltr"],["rw","Ikinyarwanda","ltr","en","kinyarwanda_assoc",""],["si","සිංහල","ltr","en","sinhalese_mahir","sinhalese_mokhtasar"],["sn","chiShona","ltr","en","shona_institute",""],["sr","Српски","ltr"],["sv","Svenska","ltr"],["uk","Українська","ltr"],["vi","Tiếng Việt","ltr"],["yao","Chiyao","ltr","en","yaw_silika",""],["zu","isiZulu","ltr","en","zulu_adel",""],["fa","فارسی","rtl"]]/*/LANGS*/;
@@ -57,7 +57,7 @@ if(l&&l!=='ar'&&L.indexOf(l)>=0&&location.protocol!=='file:'){var g=p.split('/')
   --display:'Amiri','Traditional Arabic','Times New Roman',serif;
   --body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
   --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--edge:rgba(255,255,255,.9);--soft:rgba(47,95,143,.11);--bgA:#d6e4f2;--bgB:#eef3f8;
-  --sw-paper:#f5efe2;--sw-blue:#d6e4f2;--sw-dark:#0f1a26;--sw-ring:#8a94a3;
+  --sw-paper:#f5efe2;--sw-blue:#d6e4f2;--sw-dark:#0f1a26;--sw-black:#000;--sw-ring:#8a94a3;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -67,6 +67,15 @@ if(l&&l!=='ar'&&L.indexOf(l)>=0&&location.protocol!=='file:'){var g=p.split('/')
 :root[data-skin="blue"]{
   --bg:#e4edf6; --bg2:#f3f7fb; --ink:#13243a; --mut:#56677c; --gold:#4a86b8; --line:#c5d6e8;
   --tick:#b3c8de; --tick2:#56677c; --rec:#2f5f8f; --panel:#f4f8fc; --on:#2f5f8f; --on-ink:#ffffff; --shadow:#142d5022}
+/* الأسود والأبيض (أيوب 2026-11-30): أسود حقيقي لشاشات OLED/QHD (البكسل الأسود مطفأ)، والأبيض مخفّف (#e2e2e2 لا #fff) حتى لا يُتعب العين.
+   يبني على الداكن (data-theme=dark) فيأخذ أشكاله، ويغيّر الألوان فقط، بلا توهج ولا تدرّجات. */
+:root[data-skin="black"]{
+  --bg:#000; --bg2:#0c0c0c; --ink:#e2e2e2; --mut:#8f8f8f; --gold:#cfcfcf; --line:#262626;
+  --tick:#383838; --tick2:#787878; --rec:#d8d8d8; --panel:#070707; --on:#e2e2e2; --on-ink:#000;
+  --glow:transparent; --shadow:#000000; --soft:rgba(255,255,255,.08); --card:#0c0c0c; --tone:#141414}
+:root[data-skin="black"] body{background:#000}
+:root[data-skin="black"] .logo.dk,:root[data-skin="black"] .nvlogo.dk{filter:grayscale(1)}
+:root[data-skin="black"] .big,:root[data-skin="black"] .play,:root[data-skin="black"] .needle{text-shadow:none;box-shadow:none}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -95,7 +104,7 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--re
 :root[data-skin="blue"] .lmenu{background:#fff;border:0}
 .sws{display:flex;gap:6px;align-items:center}
 .sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--sw-ring);padding:0}
-.sw[data-t="paper"]{background:var(--sw-paper)}.sw[data-t="blue"]{background:var(--sw-blue)}.sw[data-t="dark"]{background:var(--sw-dark)}
+.sw[data-t="paper"]{background:var(--sw-paper)}.sw[data-t="blue"]{background:var(--sw-blue)}.sw[data-t="dark"]{background:var(--sw-dark)}.sw[data-t="black"]{background:var(--sw-black);border-color:#777}
 .sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--rec)}
 .tool{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--mut);white-space:nowrap}
 .logo{display:block;width:118px;height:auto;margin:14px auto 0}
@@ -541,7 +550,23 @@ html[dir="ltr"] .mlist button::after{transform:rotate(-135deg)}
 :root[data-skin="blue"] .sws.lg .sw{background:var(--tone);border-color:transparent}
 .sws.lg .sw::before{content:"";width:34px;height:34px;border-radius:50%;border:1px solid var(--sw-ring)}
 .sws.lg .sw[data-t="paper"]::before{background:var(--sw-paper)}.sws.lg .sw[data-t="blue"]::before{background:var(--sw-blue)}.sws.lg .sw[data-t="dark"]::before{background:var(--sw-dark)}
+.sws.lg .sw[data-t="black"]::before{background:var(--sw-black);border-color:#777}
 .sws.lg .sw::after{content:attr(aria-label)}
+/* نافذة المظهر من الزر أعلى الصفحة (2026-11-30): أقرب طريق للثيم بدل الإعدادات */
+.lmenu.thm{display:block;width:min(340px,calc(100vw - 28px));padding:12px}.lmenu.thm[hidden]{display:none}.lmenu.thm .sws.lg{margin:0;gap:8px}
+.lmenu.thm .sws.lg,.wl .sws.lg{align-items:stretch}.lmenu.thm .sw,.wl .sw{min-width:0;padding:10px 2px 8px;line-height:1.3;text-align:center}
+/* شاشة الترحيب عند أول فتح (2026-11-30): المظهر واللغة ومدينة الصلاة، وزر واحد */
+.wl{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));overflow:auto}
+.wl[hidden]{display:none}
+.wlb{width:min(420px,100%);display:flex;flex-direction:column;gap:18px;text-align:center}
+.wlb img{width:96px;height:auto;margin:0 auto}
+.wlb h2{margin:0;font:700 26px/1.3 var(--display);color:var(--ink)}
+.wlr{display:flex;flex-direction:column;gap:8px;text-align:start}
+.wlr>span{font-size:13px;color:var(--mut)}
+.wl .sws.lg{margin:0;gap:8px}
+.wl select,.wl .wlc{font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px;width:100%;text-align:start;cursor:pointer}
+.wlgo{font:600 16px var(--body);background:var(--on);color:var(--on-ink);border:0;border-radius:999px;padding:13px;margin-top:6px;cursor:pointer}
+:root[data-skin="blue"] .wl{background:linear-gradient(var(--bgB,#eef3f8),var(--bgA,#d6e4f2))}
 .sws.lg .sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--rec);border-color:transparent}
 .lmenu.lst{position:static;width:auto;max-height:none;overflow:visible;box-shadow:none;border:0;background:none!important;padding:0;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
 .lmenu.lst a{border:1px solid var(--line)}
@@ -746,6 +771,14 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </style>
 </head>
 <body>
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlH" hidden><div class="wlb">
+  <img class="logo lt" src="../logo-light.png?v=2" width="600" height="470" alt=""><img class="logo dk" src="../logo-dark.png?v=2" width="600" height="470" alt="">
+  <h2 id="wlH" data-i18n="wlH">Mirë se vini</h2>
+  <div class="wlr"><span data-x="themeGroup">المظهر</span><span class="sws lg" role="group"><button class="sw" type="button" data-t="paper" data-x="thPaper" aria-label="الورق"></button><button class="sw" type="button" data-t="blue" data-x="thBlue" aria-label="الأزرق"></button><button class="sw" type="button" data-t="dark" data-x="thDark" aria-label="الداكن"></button><button class="sw" type="button" data-t="black" data-x="thBlack" aria-label="أسود وأبيض"></button></span></div>
+  <div class="wlr"><span data-x="langs">اللغات</span><select id="wlLang" data-x-aria="langs"></select></div>
+  <div class="wlr" id="wlPr" hidden><span data-i18n="wlCity">Qyteti për kohët e namazit</span><button class="wlc" id="wlCity" type="button"></button></div>
+  <button class="wlgo" id="wlGo" type="button" data-i18n="wlGo">Fillo</button>
+</div></div>
 <nav class="nav" id="nav" data-i18n-aria="navL" aria-label="Menyja">
   <img class="nvlogo lt" src="../logo-light.png?v=2" width="600" height="470" alt="ترتيل">
   <img class="nvlogo dk" src="../logo-dark.png?v=2" width="600" height="470" alt="ترتيل">
@@ -772,6 +805,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <span class="vt"><button class="bk" id="bk" type="button" data-i18n-aria="back" aria-label="Kthehu" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><b id="vt">ترتيل</b></span>
       <span class="clk" id="clk">--:--</span>
       <span class="tools">
+      <button class="tool glb" id="thBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria="themeGroup" aria-label="Tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><div class="lmenu thm" id="thMenu" hidden><span class="sws lg" role="group"><button class="sw" type="button" data-t="paper" data-x="thPaper" aria-label="الورق"></button><button class="sw" type="button" data-t="blue" data-x="thBlue" aria-label="الأزرق"></button><button class="sw" type="button" data-t="dark" data-x="thDark" aria-label="الداكن"></button><button class="sw" type="button" data-t="black" data-x="thBlack" aria-label="أسود وأبيض"></button></span></div>
       <a class="tool" id="langBtn" href="../en/" lang="en" hreflang="en">EN</a><button class="tool glb" id="glbBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria="langs" aria-label="Gjuhët"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg></button><div class="lmenu" id="lMenu" hidden></div>
       </span>
     </div>
@@ -816,7 +850,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">Tartil së shpejti, në dashtë Zoti, në Google Play dhe Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Ajeti</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Hadith i Profetit Muhamed ﷺ</button><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Vlerat e Kuranit</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Vlerat e Kuranit</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Ajeti</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Një vështrim nga Suneti i Profetit tonë Muhamed ﷺ</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Ajeti dhe shpjegimi i tij</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">Lexoje në Mushaf</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Shpërndaje ajetin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -829,7 +863,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p class="hds" id="ays"></p>
     </aside>
     <aside class="hdy" id="hdy" role="tabpanel" hidden>
-      <div class="hdh"><h2 data-i18n="hdT">Hadith i Profetit Muhamed ﷺ</h2><a class="aymu" data-h="mu" href="mushaf.html" data-i18n="ayMu" hidden>Lexoje në Mushaf</a><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Ndaje hadithin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <div class="hdh"><h2 data-i18n="hdT">Një vështrim nga Suneti i Profetit tonë Muhamed ﷺ</h2><a class="aymu" data-h="mu" href="mushaf.html" data-i18n="ayMu" hidden>Lexoje në Mushaf</a><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Ndaje hadithin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="ayq" data-h="q" dir="rtl" lang="ar" hidden></p>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
@@ -914,7 +948,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 
   <section class="pg" data-view="set">
     <h2 class="sec" data-i18n="themeGroup">Tema</h2>
-    <span class="sws lg" role="group" data-i18n-aria="themeGroup" aria-label="Tema"><button class="sw" type="button" data-t="paper" data-i18n-aria="thPaper" aria-label="Tema e letrës"></button><button class="sw" type="button" data-t="blue" data-i18n-aria="thBlue" aria-label="Tema blu"></button><button class="sw" type="button" data-t="dark" data-i18n-aria="thDark" aria-label="Tema e errët"></button></span>
+    <span class="sws lg" role="group" data-i18n-aria="themeGroup" aria-label="Tema"><button class="sw" type="button" data-t="paper" data-i18n-aria="thPaper" aria-label="Tema e letrës"></button><button class="sw" type="button" data-t="blue" data-i18n-aria="thBlue" aria-label="Tema blu"></button><button class="sw" type="button" data-t="dark" data-i18n-aria="thDark" aria-label="Tema e errët"></button><button class="sw" type="button" data-t="black" data-i18n-aria="thBlack" aria-label="Tema bardh e zi"></button></span>
     <h2 class="sec" data-i18n="langs">Gjuhët</h2>
     <div class="lmenu lst" id="lMenu2"></div>
   </section>
@@ -952,6 +986,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 (() => {
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
+  /* ترجمات المعاني (مستودع quran-tr): من /quran-tr/ في trtel.vip، وإن لم تكن (النسخ البديلة trtel.pages.dev ونتلايفي، أو تعطّل الدومين) فمن GitHub مباشرة */
+  const QTR = u => fetch('/quran-tr/' + u).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .catch(() => fetch('https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + u).then(r => r.ok ? r.json() : Promise.reject(r.status)));
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
                   set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
 
@@ -1011,11 +1048,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let tm; const toast = t => { const e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(tm); tm = setTimeout(() => e.hidden = true, 2200); };
 
   /* ---------- الثيم: يُحفظ في جهاز الزائر ---------- */
-  const TC = { blue: '#2f5f8f', paper: '#f5efe2', dark: '#0f1a26' };
-  const theme = () => root.dataset.theme === 'dark' ? 'dark' : root.dataset.skin === 'blue' ? 'blue' : 'paper';
+  const TC = { blue: '#2f5f8f', paper: '#f5efe2', dark: '#0f1a26', black: '#000000' };
+  const theme = () => root.dataset.skin === 'black' ? 'black' : root.dataset.theme === 'dark' ? 'dark' : root.dataset.skin === 'blue' ? 'blue' : 'paper';
   function setTheme(t, save) {
-    root.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
-    if (t === 'blue') root.setAttribute('data-skin', 'blue'); else root.removeAttribute('data-skin');
+    root.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light');
+    if (t === 'blue' || t === 'black') root.setAttribute('data-skin', t); else root.removeAttribute('data-skin');
     document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
     $('themeColor').content = TC[t];
     document.querySelectorAll('iframe.vf').forEach(themeFrame);
@@ -1033,7 +1070,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const d = new Date(), en = !!TRL, loc = en ? TRL.loc : '';
     let time, date, greg = '';
     try {
-      time = d.toLocaleTimeString(en ? loc + '-u-nu-latn' : 'ar-u-nu-latn', wide.matches ? { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true } : { hour: 'numeric', minute: '2-digit', hour12: true });
+      time = d.toLocaleTimeString(en ? loc + '-u-nu-latn' : 'ar-u-nu-latn', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
       const hl = en ? loc + '-u-ca-islamic-umalqura-nu-latn' : 'ar-SA-u-ca-islamic-umalqura-nu-latn', hf = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, adj = hjAdj();
       /* تعديل الهجري (من إعدادات الصلاة): يتغيّر اليوم والشهر والسنة الهجرية فقط، واسم اليوم الأسبوعي يبقى الحقيقي */
       date = adj ? new Intl.DateTimeFormat(hl, hf).formatToParts(new Date(d.getTime() + adj * 864e5)).map(x => x.type === 'weekday' ? d.toLocaleDateString(hl, { weekday: 'long' }) : x.value).join('') : d.toLocaleDateString(hl, hf);
@@ -1405,7 +1442,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       $('dnB').style.width = Math.min(100, Math.max(0, (now - s.from) / (s.to - s.from) * 100)).toFixed(2) + '%';
     };
     window.trSlot = () => cur.n;   // رقم الفترة الحالية (يزيد واحدًا مع كل صلاة) لأي بطاقة أخرى
-    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['ayh', 'hdy', 'fdq'].find(k => cards[k]) || id); } };
+    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['fdq', 'ayh', 'hdy'].find(k => cards[k]) || id); } };
     tick(); setInterval(tick, 1000);
     /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
        وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
@@ -1429,8 +1466,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
         const sn = ar ? 'سورة ' + SURAH_AR[s - 1] : (SURAH_EN[s - 1] || SURAH_AR[s - 1]);
         const rng = a === b ? '' + a : a + '-' + b, ids = []; for (let i = a; i <= b; i++) ids.push(i);
         return Promise.all([J(B + 'mushaf/q/' + s + '.json'), ar ? J(B + 'mushaf/t/' + s + '.json') : null,
-          TRK ? J(QB + TRK + '/' + s + '.json').catch(() => null) : null, TFK ? J(QB + TFK + '/' + s + '.json').catch(() => null) : null,
-          ar ? null : J(QB + 'index.json').catch(() => ({}))]).then(([q, t, tr, tf, idx]) => {
+          TRK ? QTR(TRK + '/' + s + '.json').catch(() => null) : null, TFK ? QTR(TFK + '/' + s + '.json').catch(() => null) : null,
+          ar ? null : QTR('index.json').catch(() => ({}))]).then(([q, t, tr, tf, idx]) => {
           if (my !== seq || !q[a - 1]) return;
           if (!ar && !tr && !tf) throw 0;
           C.classList.remove('open'); $('aym').hidden = true; $('ayfn').hidden = true; $('ayr').hidden = true;
@@ -1527,8 +1564,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const verse = (bid, tk, [s, a, b]) => { const my = ++vseq, q = Q(bid), ar = lang === 'ar', TRK = TRL && TRL.tr, TFK = TRL && TRL.tf, QB = '/quran-tr/';
         const ids = []; for (let i = a; i <= b; i++) ids.push(i);
         const sn = ar ? 'سورة ' + SURAH_AR[s - 1] : (SURAH_EN[s - 1] || SURAH_AR[s - 1]), rng = a === b ? '' + a : a + '-' + b;
-        return Promise.all([J(B + 'mushaf/q/' + s + '.json'), ar ? J(B + 'mushaf/t/' + s + '.json') : null, !ar && TRK ? J(QB + TRK + '/' + s + '.json').catch(() => null) : null,
-          !ar && !TRK && TFK ? J(QB + TFK + '/' + s + '.json').catch(() => null) : null, ar ? null : J(QB + 'index.json').catch(() => ({}))]).then(([qq, t, tr, tf, idx]) => {
+        return Promise.all([J(B + 'mushaf/q/' + s + '.json'), ar ? J(B + 'mushaf/t/' + s + '.json') : null, !ar && TRK ? QTR(TRK + '/' + s + '.json').catch(() => null) : null,
+          !ar && !TRK && TFK ? QTR(TFK + '/' + s + '.json').catch(() => null) : null, ar ? null : QTR('index.json').catch(() => ({}))]).then(([qq, t, tr, tf, idx]) => {
           if (my !== vseq || !qq[a - 1]) return;
           let txt = '', srcLine = '', tdir = 'rtl', tl = 'ar';
           if (ar) { txt = uniq(ids.map(i => { const x = t && t[i - 1]; return (Array.isArray(x) ? x[2] : (x || '')).replace(/_/g, ''); })).join('\n'); srcLine = 'المصدر: المختصر في التفسير'; }
@@ -1718,6 +1755,40 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   })();
 
+  /* ---------- زر المظهر أعلى الصفحة وشاشة الترحيب (أيوب 2026-11-30) ----------
+     الثيم صار بضغطة من الشريط العلوي (نافذة صغيرة بالثيمات الأربعة)، ويبقى في الإعدادات أيضًا.
+     الترحيب: أول فتح فقط (لمن ليس له أي اختيار محفوظ)، شاشة واحدة: المظهر واللغة ومدينة الصلاة وزر «ابدأ». كل اختيار يُطبَّق فورًا. */
+  (function () {
+    document.querySelectorAll('[data-x]').forEach(e => e.textContent = T(e.dataset.x));
+    document.querySelectorAll('.sw[data-x]').forEach(e => { e.textContent = ''; e.setAttribute('aria-label', T(e.dataset.x)); });
+    document.querySelectorAll('[data-x-aria]').forEach(e => e.setAttribute('aria-label', T(e.dataset.xAria)));
+    const sync = () => { const t = theme(); document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); };
+    document.querySelectorAll('.sw').forEach(b => b.onclick = () => { setTheme(b.dataset.t, true); sync(); });
+    sync();
+    const m = $('thMenu'), g = $('thBtn'), shut = () => { m.hidden = true; g.setAttribute('aria-expanded', false); };
+    g.onclick = e => { e.stopPropagation(); $('lMenu').hidden = true; m.hidden = !m.hidden; g.setAttribute('aria-expanded', !m.hidden); };
+    $('glbBtn').addEventListener('click', shut);
+    document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target) && e.target !== g) shut(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+
+    const wl = $('wl'), H = document.documentElement;
+    /* من له ثيم أو إعداد صلاة محفوظ زائر قديم فلا تظهر له. واختيار اللغة من الترحيب يعيد فتح الصفحة بلغتها فتظهر مرة أخرى بها (wl=p) */
+    const w0 = store.get('trtel:wl'), seen = w0 === '1' || (w0 !== 'p' && ['theme', 'prayer'].some(k => store.get(k) != null));
+    if (seen || H.classList.contains('embed') || H.classList.contains('cmp') || /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent)) return;
+    const sel = $('wlLang'), links = [...$('lMenu').querySelectorAll('a')];
+    if (links.length) { sel.innerHTML = links.map(a => '<option value="' + a.dataset.i + '"' + (a.hasAttribute('aria-current') ? ' selected' : '') + '>' + a.textContent + '</option>').join('');
+      sel.onchange = () => { const a = links.find(x => x.dataset.i === sel.value); if (a) { store.set('trtel:wl', 'p'); a.click(); } }; }
+    else sel.parentNode.hidden = true;
+    /* مدينة الصلاة: prayer.js يُحمَّل بعد هذا، فننتظره */
+    const cityBtn = $('wlCity'); let iv = 0;
+    const cityTxt = () => { const P = window.TrtelPrayer; if (!P || !P.city) return; try { const c = P.city(); cityBtn.textContent = (!TRL && c.ar) || c.en || c.ar || ''; $('wlPr').hidden = false; } catch (e) {} };
+    cityBtn.onclick = () => { if (window.TrtelPrayer) TrtelPrayer.open(); };
+    cityTxt(); iv = setInterval(cityTxt, 1000);
+    const done = () => { store.set('trtel:wl', '1'); if (!store.get('theme')) store.set('theme', theme()); wl.hidden = true; clearInterval(iv); };
+    $('wlGo').onclick = done;
+    wl.hidden = false;
+  })();
+
   /* ---------- التبويبات (2026-11-28) ----------
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
@@ -1773,10 +1844,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const home = location.pathname.replace(/index\.html$/, '');
   // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
   const FBLUE = "@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
+  const FBLACK = ":root{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--on:#e2e2e2;--on-ink:#000;--rec:#d8d8d8;--panel:#070707;--page:#000;--hl:rgba(255,255,255,.12)}body{background:#000!important}";
   function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head) return; const t = theme(), r = d.documentElement;
-    r.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+    r.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light');
     let s = d.getElementById('trTh'); if (!s) { s = d.createElement('style'); s.id = 'trTh'; d.head.appendChild(s); }
-    s.textContent = t === 'blue' ? FBLUE : ''; } catch (e) {} }
+    s.textContent = t === 'blue' ? FBLUE : t === 'black' ? FBLACK : ''; } catch (e) {} }
   const quietFrames = () => !APPN && document.querySelectorAll('iframe.vf').forEach(f => { try { f.contentDocument.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} });
   /* داخل تطبيق أندرويد: المشغّل واحد للتطبيق كله وحالته تصل الصفحة الأم فقط، فنمرّرها للإطارات،
      ومن لا يملك التلاوة الجارية (الأم أو إطار) يتوقف عنصره دون إيقاف المشغّل نفسه (بعد مهلة قصيرة من بدء تشغيله) */
@@ -1847,6 +1919,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=2" defer></script>
+<script src="../prayer/prayer.js?v=3" defer></script>
 </body>
 </html>

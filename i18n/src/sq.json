@@ -8,12 +8,12 @@
     "ayShL": "Shpërndaje ajetin",
     "ayMore": "Lexo shpjegimin e plotë",
     "ayMu": "Lexoje në Mushaf",
-    "hdT": "Hadith i Profetit Muhamed ﷺ",
+    "hdT": "Një vështrim nga Suneti i Profetit tonë Muhamed ﷺ",
     "kzT": "Sunetet dhe dhikri i Profetit ﷺ", "fqT": "Vlerat e Kuranit",
     "hdShL": "Ndaje hadithin",
     "hdSrc": "Burimi: Enciklopedia e haditheve profetike të përkthyera",
     "hdMore": "Shpjegimi",
-  "title": "Recitime nga Kur'ani Fisnik", "themeGroup": "Tema", "thPaper": "Tema e letrës", "thBlue": "Tema blu", "thDark": "Tema e errët", "playerL": "Luajtësi",
+  "title": "Recitime nga Kur'ani Fisnik", "themeGroup": "Tema", "thPaper": "Tema e letrës", "thBlue": "Tema blu", "thDark": "Tema e errët", "thBlack": "Tema bardh e zi", "wlH": "Mirë se vini", "wlCity": "Qyteti për kohët e namazit", "wlGo": "Fillo", "playerL": "Luajtësi",
   "tabNab": "Recitime<small>Xhamia e Pejgamberit</small>", "tabTrt": "Radio<small>Tartil</small>", "tabTar": "Teravi<small>Xhamia e Pejgamberit</small>",
   "stNab": "Recitime nga Xhamia e Pejgamberit", "stTrt": "Radio Tartil", "stTar": "Teravitë e Xhamisë së Pejgamberit",
   "nextBtn": "Sureja tjetër", "mus": "Mus'hafi", "musL": "Hape Mus'hafin te kjo sure", "backLive": "Kthehu te transmetimi i drejtpërdrejtë", "surahW": "Sureja",
@@ -87,7 +87,8 @@
   "pr_sunrise": "Lindja e diellit", "pr_dhuhr": "Dreka", "pr_asrN": "Ikindia", "pr_maghrib": "Akshami", "pr_isha": "Jacia", "pr_left": "edhe {t}",
   "pr_locFail": "Vendndodhja nuk u gjet", "pr_note": "Kohët llogariten në pajisjen tuaj dhe mund të ndryshojnë një ose dy minuta nga takvimi i xhamisë suaj.", "pr_ntf": "Njoftim për kohën e namazit", "pr_ntfOn": "Njofto në kohën e namazit", "pr_snd": "Sinjalizimi", "pr_sndSound": "Tingull dhe dridhje",
   "pr_sndVib": "Vetëm dridhje", "pr_sndSil": "Pa zë", "pr_pre": "Njoftim i drejtpërdrejtë para namazit", "pr_off": "Joaktiv", "pr_min": "{n} min", "pr_dis": "Njoftimi zhduket pas",
-  "pr_fmtL": "Formati i orës", "pr_h12": "12-orësh", "pr_h24": "24-orësh", "pr_fmtAuto": "Automatik (sipas pajisjes)", "pr_hIn": "Kohët e namazit në {c}", "pr_hjL": "Rregullimi i datës hixhri (ditë)"
+  "pr_fmtL": "Formati i orës", "pr_h12": "12-orësh", "pr_h24": "24-orësh", "pr_fmtAuto": "Automatik (sipas pajisjes)", "pr_hIn": "Kohët e namazit në {c}", "pr_hjL": "Rregullimi i datës hixhri (ditë)",
+  "pr_ago": "kanë kaluar {t}", "pr_hjNote": "Sot është {d} sipas Umm al-Kura, dhe rregullimi juaj i datës hixhri është {n}.", "pr_hjKeep": "Mbaje", "pr_hjReset": "Ktheje në 0"
  },
  "m": {
   "trMore": "Gjuhë të tjera…",

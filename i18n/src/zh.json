@@ -11,7 +11,7 @@
     "ayShL": "分享经文",
     "ayMore": "阅读完整注释",
     "ayMu": "在古兰经中阅读",
-    "hdT": "先知穆罕默德 ﷺ 的圣训",
+    "hdT": "我们的先知穆罕默德 ﷺ 圣行撷英",
     "kzT": "先知 ﷺ 的圣行与记念", "fqT": "《古兰经》的尊贵",
     "hdShL": "分享圣训",
     "hdSrc": "来源：圣训译解百科",
@@ -20,7 +20,7 @@
     "themeGroup": "主题",
     "thPaper": "纸张主题",
     "thBlue": "蓝色主题",
-    "thDark": "深色主题",
+    "thDark": "深色主题", "thBlack": "黑白主题", "wlH": "欢迎", "wlCity": "礼拜时间所在城市", "wlGo": "开始",
     "playerL": "播放器",
     "tabNab": "诵读<small>先知寺</small>",
     "tabTrt": "电台<small>Tartil</small>",
@@ -166,7 +166,8 @@
     "pr_sunrise": "日出", "pr_dhuhr": "晌礼", "pr_asrN": "晡礼", "pr_maghrib": "昏礼", "pr_isha": "宵礼", "pr_left": "还有 {t}",
     "pr_locFail": "无法获取您的位置", "pr_note": "时间在您的设备上计算，可能与您所在清真寺的时间表相差一两分钟。", "pr_ntf": "礼拜时间提醒", "pr_ntfOn": "到礼拜时间时通知", "pr_snd": "提醒方式", "pr_sndSound": "声音和振动",
     "pr_sndVib": "仅振动", "pr_sndSil": "静音", "pr_pre": "礼拜前的实时通知", "pr_off": "关闭", "pr_min": "{n} 分钟", "pr_dis": "通知消失时间",
-    "pr_fmtL": "时间格式", "pr_h12": "12小时制", "pr_h24": "24小时制", "pr_fmtAuto": "自动（跟随设备）", "pr_hIn": "{c} 礼拜时间", "pr_hjL": "伊斯兰历日期调整（天）"
+    "pr_fmtL": "时间格式", "pr_h12": "12小时制", "pr_h24": "24小时制", "pr_fmtAuto": "自动（跟随设备）", "pr_hIn": "{c} 礼拜时间", "pr_hjL": "伊斯兰历日期调整（天）",
+    "pr_ago": "已过 {t}", "pr_hjNote": "今天按乌姆古拉历是{d}，您的希吉来历日期调整为 {n}。", "pr_hjKeep": "保留", "pr_hjReset": "恢复为 0"
   },
   "m": {
     "trMore": "其他语言…",

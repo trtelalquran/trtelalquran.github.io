@@ -11,7 +11,7 @@
     "ayShL": "Dela versen",
     "ayMore": "Läs hela förklaringen",
     "ayMu": "Läs den i Mushaf",
-    "hdT": "Hadith från profeten Muhammed ﷺ",
+    "hdT": "En glimt av vår Profet Muhammeds ﷺ sunna",
     "kzT": "Profetens ﷺ sunna och dhikr", "fqT": "Koranens förtjänster",
     "hdShL": "Dela hadithen",
     "hdSrc": "Källa: Encyklopedi över översatta profetiska hadither",
@@ -20,7 +20,7 @@
   "themeGroup": "Tema",
   "thPaper": "Papperstema",
   "thBlue": "Blått tema",
-  "thDark": "Mörkt tema",
+  "thDark": "Mörkt tema", "thBlack": "Svartvitt tema", "wlH": "Välkommen", "wlCity": "Stad för bönetiderna", "wlGo": "Börja",
   "playerL": "Spelare",
   "tabNab": "Recitationer<small>Profetens moské</small>",
   "tabTrt": "Radio<small>Tartil</small>",
@@ -166,7 +166,8 @@
   "pr_sunrise": "Soluppgång", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} kvar",
   "pr_locFail": "Det gick inte att hitta din plats", "pr_note": "Tiderna beräknas på din enhet och kan skilja sig en eller två minuter från din moskés schema.", "pr_ntf": "Avisering om bönetid", "pr_ntfOn": "Avisera vid bönetid", "pr_snd": "Avisering", "pr_sndSound": "Ljud och vibration",
   "pr_sndVib": "Endast vibration", "pr_sndSil": "Tyst", "pr_pre": "Liveavisering före bönen", "pr_off": "Av", "pr_min": "{n} min", "pr_dis": "Aviseringen försvinner efter",
-  "pr_fmtL": "Tidsformat", "pr_h12": "12 timmar", "pr_h24": "24 timmar", "pr_fmtAuto": "Automatiskt (enligt enheten)", "pr_hIn": "Bönetider i {c}", "pr_hjL": "Justera hijri-datum (dagar)"
+  "pr_fmtL": "Tidsformat", "pr_h12": "12 timmar", "pr_h24": "24 timmar", "pr_fmtAuto": "Automatiskt (enligt enheten)", "pr_hIn": "Bönetider i {c}", "pr_hjL": "Justera hijri-datum (dagar)",
+  "pr_ago": "för {t} sedan", "pr_hjNote": "I dag är det {d} enligt Umm al-Qura, och din hijri-justering är {n}.", "pr_hjKeep": "Behåll", "pr_hjReset": "Återställ till 0"
  },
  "m": {
   "trMore": "Andra språk…",
