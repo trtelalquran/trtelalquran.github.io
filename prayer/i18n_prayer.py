@@ -65,7 +65,7 @@ T2 = {
 }
 # تصحيحات التدقيق الثاني المستقل (2026-11-30): تُطبَّق فوق الجداول أعلاه
 FIX = {
-'am': {'asr': 'የዐስር ጊዜ', 'asrN': 'ዐስር', 'dis': 'ማሳወቂያው የሚጠፋበት ጊዜ', 'hIn': 'የሶላት ጊዜያት – {c}'},
+'am': {'hjL': 'የሂጅራ ቀን ማስተካከያ (ቀናት)', 'asr': 'የዐስር ጊዜ', 'asrN': 'ዐስር', 'dis': 'ማሳወቂያው የሚጠፋበት ጊዜ', 'hIn': 'የሶላት ጊዜያት – {c}'},
 'az': {'asrStd': 'Standart (Şafei, Maliki, Hənbəli)'},
 'bn': {'dis': 'নোটিফিকেশন যত সময় পর মুছে যাবে'},
 'ha': {'auto': 'Ta atomatik bisa ƙasa', 'fmtAuto': 'Ta atomatik (bisa na’ura)'},
@@ -81,6 +81,11 @@ FIX = {
 'ur': {'note': 'اوقات آپ کے ڈیوائس پر ہی حساب کیے جاتے ہیں اور آپ کی مسجد کے نظام الاوقات سے ایک دو منٹ مختلف ہو سکتے ہیں۔', 'fmtL': 'وقت کا فارمیٹ'},
 'uz': {'asrStd': 'Odatiy (Shofe’iy, Molikiy, Hanbaliy)'},
 'zh': {'hIn': '{c} 礼拜时间'},
+'es': {'hjL': 'Ajuste de la fecha hiyri (días)'},
+'it': {'hjL': "Correzione della data dell'Egira (giorni)"},
+'ro': {'hjL': 'Ajustarea datei hijri (zile)'},
+'ru': {'hjL': 'Поправка даты по хиджре (дни)'},
+'uk': {'hjL': 'Поправка дати за хіджрою (дні)'},
 }
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')

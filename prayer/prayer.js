@@ -261,7 +261,7 @@ html.cmp .prs,html.cmp .prl{display:none!important}
       Object.keys(C.METHODS).map(k => opt(k, t('m_' + k), P.method)).join('') + '</select></label>';
     const HV = P.h24 === 'auto' || P.h24 == null ? 'auto' : (+P.h24 ? '1' : '0');
     h += '<label class="row"><span>' + esc(t('fmtL')) + '</span><select data-k="h24">' + opt('auto', t('fmtAuto'), HV) + opt('0', t('h12'), HV) + opt('1', t('h24'), HV) + '</select></label>';
-    h += '<label class="row"><span>' + esc(t('hjL')) + '</span><select data-k="hijri">' + [-2, -1, 0, 1, 2].map(n => opt(n, n ? (n > 0 ? '+' : '−') + Math.abs(n) : t('off'), hj())).join('') + '</select></label>';
+    h += '<label class="row"><span>' + esc(t('hjL')) + '</span><select data-k="hijri">' + [-2, -1, 0, 1, 2].map(n => opt(n, n ? (n > 0 ? '+' : '−') + Math.abs(n) : '0', hj())).join('') + '</select></label>';
     if (NATIVE) {
       const mins = (list, sel, zero) => list.map(n => opt(n, n ? t('min').replace('{n}', n) : zero, sel)).join('');
       h += '<h3>' + esc(t('ntf')) + '</h3>';
