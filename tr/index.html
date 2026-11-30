@@ -1092,7 +1092,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     cd.innerHTML = v.map((n, i) => { let u = CDA[i];
       if (TRL) { u = CDU[i]; try { const p = new Intl.NumberFormat(TRL.loc, { style: 'unit', unit: CDU[i], unitDisplay: 'long' }).formatToParts(n).find(p => p.type === 'unit'); if (p) u = p.value; } catch (e) {} }
       return '<span><b>' + (i ? String(n).padStart(2, '0') : n) + '</b><small>' + esc(u) + '</small></span>'; }).join(''); }
-  setInterval(() => { tick(); tickSoon(); }, 1000);
+  // مؤقتات الثانية تتوقف والصفحة مخفية (شاشة مطفأة، تبويب آخر، التطبيق في الخلفية) وتلحق فورًا عند الرجوع (مراجعة الخفة 2026-11-30)
+  const onSec = f => { setInterval(() => { if (!document.hidden) f(); }, 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) f(); }); };
+  onSec(() => { tick(); tickSoon(); });
 
   /* ---------- قائمة اختيار مخصصة ---------- */
   const drops = [];
@@ -1443,7 +1445,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     };
     window.trSlot = () => cur.n;   // رقم الفترة الحالية (يزيد واحدًا مع كل صلاة) لأي بطاقة أخرى
     window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['fdq', 'ayh', 'hdy'].find(k => cards[k]) || id); } };
-    tick(); setInterval(tick, 1000);
+    tick(); onSec(tick);
     /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
        وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
        الترتيب (أيوب 2026-11-29): صفحة من المصحف مع كل صلاة بالتتابع (ختمة كل نحو 121 يومًا)، يتنقل الزائر بين آياتها بالأسهم،
@@ -1906,7 +1908,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   wide.addEventListener && wide.addEventListener('change', () => { if (wide.matches && view === 'more') show('listen'); upHead(); navVars(); tick(); });
 
   /* ---------- البيانات ---------- */
-  const getJ = f => fetch(B + f, { cache: 'no-store' }).then(r => r.json());
+  const getJ = f => fetch(B + f, { cache: 'no-cache' }).then(r => r.json());
   getJ('links.json').then(j => { LINKS = j.links; renderLinks(); }).catch(() => {});
   getJ('lists.json').then(j => { LISTS = j; renderLists(); renderPls(); }).catch(() => {});
   getJ('stations.json').then(j => { STN = j; if (st.station !== 'trtel') use(); }).catch(() => {});
@@ -1919,6 +1921,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=3" defer></script>
+<script src="../prayer/prayer.js?v=4" defer></script>
 </body>
 </html>
