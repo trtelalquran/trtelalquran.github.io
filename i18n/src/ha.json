@@ -88,7 +88,7 @@
   "pr_locFail": "An kasa gano inda kuke", "pr_note": "Ana lissafin lokutan a na’urarku, kuma suna iya bambanta da minti ɗaya ko biyu daga jadawalin masallacinku.", "pr_ntf": "Faɗakarwar lokacin sallah", "pr_ntfOn": "Sanar da ni a lokacin sallah", "pr_snd": "Faɗakarwa", "pr_sndSound": "Sauti da girgiza",
   "pr_sndVib": "Girgiza kawai", "pr_sndSil": "Shiru", "pr_pre": "Sanarwa kai tsaye kafin sallah", "pr_off": "A kashe", "pr_min": "Minti {n}", "pr_dis": "Sanarwar za ta ɓace bayan",
   "pr_fmtL": "Tsarin lokaci", "pr_h12": "Awa 12", "pr_h24": "Awa 24", "pr_fmtAuto": "Ta atomatik (bisa na’ura)", "pr_hIn": "Lokutan sallah a {c}", "pr_hjL": "Gyaran kwanan watan Hijira (kwanaki)",
-  "pr_ago": "{t} ya wuce"
+  "pr_ago": "{t} ya wuce", "pr_hjNote": "Yau {d} ne bisa Ummul Qura, kuma gyaran kwanan watan Hijira naka {n} ne.", "pr_hjKeep": "Bar shi", "pr_hjReset": "Mayar zuwa 0"
  },
  "m": {
   "trMore": "Wasu harsuna…",

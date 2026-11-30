@@ -167,7 +167,7 @@
   "pr_locFail": "Je locatie kon niet worden bepaald", "pr_note": "De tijden worden op je apparaat berekend en kunnen een of twee minuten afwijken van het rooster van je moskee.", "pr_ntf": "Melding gebedstijd", "pr_ntfOn": "Melden op gebedstijd", "pr_snd": "Melding", "pr_sndSound": "Geluid en trillen",
   "pr_sndVib": "Alleen trillen", "pr_sndSil": "Stil", "pr_pre": "Live melding vóór het gebed", "pr_off": "Uit", "pr_min": "{n} min", "pr_dis": "Melding verdwijnt na",
   "pr_fmtL": "Tijdnotatie", "pr_h12": "12-uurs", "pr_h24": "24-uurs", "pr_fmtAuto": "Automatisch (zoals apparaat)", "pr_hIn": "Gebedstijden in {c}", "pr_hjL": "Hidjri-datum aanpassen (dagen)",
-  "pr_ago": "{t} geleden"
+  "pr_ago": "{t} geleden", "pr_hjNote": "Vandaag is het {d} volgens Umm al-Qura, en je Hijri-aanpassing is {n}.", "pr_hjKeep": "Behouden", "pr_hjReset": "Terug naar 0"
  },
  "m": {
   "trMore": "Andere talen…",

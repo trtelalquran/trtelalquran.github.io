@@ -8,7 +8,7 @@
   const S_AR = {
     h: 'أوقات الصلاة', hIn: 'مواقيت الصلاة في {c}', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
-    fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', ago: 'مضى {t}', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
+    fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', ago: 'مضى {t}', hjNote: 'اليوم {d} بتقويم أم القرى، وتعديلك للتاريخ الهجري {n}', hjKeep: 'إبقاء', hjReset: 'إرجاع للصفر', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
     ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت',
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
@@ -18,7 +18,7 @@
   const S_EN = {
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
-    fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', ago: '{t} ago', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
+    fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', ago: '{t} ago', hjNote: 'Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.', hjKeep: 'Keep', hjReset: 'Reset to 0', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
     ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
@@ -57,7 +57,7 @@
   const hanafi = c => P.asr === 'hanafi' || (P.asr === 'auto' && !!C.HANAFI_CC[c.cc]);
   function save() {
     try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (e) {}
-    window.TrHijri = hj(); push(); draw(true); drawCard(true); drawSet();
+    window.TrHijri = hj(); push(); draw(true); drawCard(true); drawSet(); hjNote();
   }
   /* للتطبيق: كل ما يلزمه ليحسب بنفسه (المدينة والطريقة والعصر) مع خيارات الإشعار وأسماء الصلوات بلغة الواجهة */
   function push() {
@@ -128,6 +128,11 @@
 .prs{display:flex;align-items:stretch;justify-content:center;gap:4px;margin:6px auto 2px;max-width:560px;padding:6px 6px;border:1px solid var(--line);border-radius:16px;background:var(--panel,transparent)}
 :root[data-skin="blue"] .prs{background:var(--tone,rgba(255,255,255,.12));border-color:transparent}
 .prs[hidden]{display:none}
+.hjn{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:6px auto 2px;max-width:560px;padding:7px 12px;border:1px dashed var(--line);border-radius:14px;font-size:12.5px;color:var(--mut);text-align:center}
+.hjn[hidden]{display:none}.hjn span{flex:1 1 100%}
+.hjn button{all:unset;cursor:pointer;padding:3px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-size:12.5px}
+.hjn button.r{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+html.cmp .hjn,html.embed .hjn,html.mread .hjn{display:none!important}
 .prs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 6px;border-inline-end:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.35;white-space:nowrap}
 .prs button b{font-size:12.5px;color:var(--ink);max-width:92px;overflow:hidden;text-overflow:ellipsis}
 .prs button .lf{font-variant-numeric:tabular-nums}
@@ -347,7 +352,25 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
     if (NATIVE) return locate(true);
     try { navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'granted') locate(true); }).catch(() => {}); } catch (e) {}
   }
-  function start() { draw(true); drawCard(true); drawSet(); push(); setInterval(() => { draw(false); drawCard(false); }, 5000); setInterval(tickCard, 1000); relocate(); }
+  /* بداية الشهر الهجري (أيوب 2026-11-30): التعديل يبقى حتى يغيّره المستخدم، لكن في أول يومين من شهر أم القرى
+     يظهر سطر صغير تحت التاريخ إن كان التعديل غير الصفر: «إبقاء» أو «إرجاع للصفر»، ولا يظهر ثانية في الشهر نفسه */
+  let hjBox;
+  function hjNote() {
+    const n = hj(), d0 = $('date'); if (!d0) return;
+    let day = 0, mk = '', dt = '';
+    try { const c = city(), p = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: c.tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      const g = k => (p.find(x => x.type === k) || {}).value; day = +g('day'); mk = g('year') + '-' + g('month');
+      dt = new Intl.DateTimeFormat((AR ? 'ar-SA' : TRL.loc) + '-u-ca-islamic-umalqura-nu-latn', { timeZone: c.tz, day: 'numeric', month: 'long' }).format(new Date()); } catch (e) { return; }
+    const show = n !== 0 && day >= 1 && day <= 2 && P.hjSeen !== mk;
+    if (!show) { if (hjBox) hjBox.hidden = true; return; }
+    if (!hjBox) { hjBox = document.createElement('div'); hjBox.className = 'hjn'; hjBox.setAttribute('role', 'status');
+      (strip || d0).insertAdjacentElement('afterend', hjBox);
+      hjBox.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.classList.contains('r')) P.hijri = 0; P.hjSeen = hjBox.dataset.mk; hjBox.hidden = true; save(); }; }
+    hjBox.dataset.mk = mk;
+    hjBox.innerHTML = '<span>' + esc(t('hjNote').replace('{d}', dt)).replace('{n}', '<bdi dir="ltr">' + (n > 0 ? '+' : '−') + Math.abs(n) + '</bdi>') + '</span><button type="button">' + esc(t('hjKeep')) + '</button><button type="button" class="r">' + esc(t('hjReset')) + '</button>';
+    hjBox.hidden = false;
+  }
+  function start() { draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawSet(); push(); setInterval(() => { draw(false); drawCard(false); }, 5000); setInterval(tickCard, 1000); relocate(); }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
   window.TrtelPrayer = { next: () => next(Date.now()), city, open: openCity };
 })();

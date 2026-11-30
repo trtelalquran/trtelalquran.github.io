@@ -87,7 +87,7 @@
   "pr_locFail": "Lokasi anda tidak dapat dikesan", "pr_note": "Waktu dikira pada peranti anda dan mungkin berbeza satu atau dua minit daripada jadual masjid anda.", "pr_ntf": "Peringatan waktu solat", "pr_ntfOn": "Maklumkan apabila masuk waktu solat", "pr_snd": "Peringatan", "pr_sndSound": "Bunyi dan getaran",
   "pr_sndVib": "Getaran sahaja", "pr_sndSil": "Senyap", "pr_pre": "Pemberitahuan langsung sebelum solat", "pr_off": "Mati", "pr_min": "{n} minit", "pr_dis": "Pemberitahuan hilang selepas",
   "pr_fmtL": "Format masa", "pr_h12": "12 jam", "pr_h24": "24 jam", "pr_fmtAuto": "Automatik (ikut peranti)", "pr_hIn": "Waktu solat di {c}", "pr_hjL": "Pelarasan tarikh Hijrah (hari)",
-  "pr_ago": "{t} lalu"
+  "pr_ago": "{t} lalu", "pr_hjNote": "Hari ini {d} mengikut Umm al-Qura, dan pelarasan tarikh Hijrah anda {n}.", "pr_hjKeep": "Kekalkan", "pr_hjReset": "Set semula ke 0"
  },
  "m": {
   "trMore": "Bahasa lain…",
