@@ -169,7 +169,7 @@
   "pr_sunrise": "Sunrise", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} left",
   "pr_locFail": "Could not get your location", "pr_note": "Times are calculated on your device and may differ by a minute or two from your mosque timetable.", "pr_ntf": "Prayer time alert", "pr_ntfOn": "Notify at prayer time", "pr_snd": "Alert", "pr_sndSound": "Sound and vibration",
   "pr_sndVib": "Vibration only", "pr_sndSil": "Silent", "pr_pre": "Live notification before prayer", "pr_off": "Off", "pr_min": "{n} min", "pr_dis": "Notification disappears after",
-  "pr_fmtL": "Time format", "pr_h12": "12-hour (AM/PM)", "pr_h24": "24-hour", "pr_fmtAuto": "Automatic (device)", "pr_hIn": "Prayer times in {c}"
+  "pr_fmtL": "Time format", "pr_h12": "12-hour (AM/PM)", "pr_h24": "24-hour", "pr_fmtAuto": "Automatic (device)", "pr_hIn": "Prayer times in {c}", "pr_hjL": "Hijri date adjustment (days)"
  },
  "m": {
   "trMore": "Other languages…",
