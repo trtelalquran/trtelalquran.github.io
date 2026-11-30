@@ -150,6 +150,11 @@ def discover(known):
     for c in cats:
         if under1(c['id']): print('DCAT', c['id'], '<', par.get(c['id']), '|', c['title'], '|', cnt.get(c['id'], 0))
     strip = lambda t: re.sub(r'[\u064b-\u0652\u0670\u0640]', '', t or '')
+    # بحث بالنص عن أحاديث مطلوبة بعينها (نصوص إشعارات التطبيق، أيوب 2026-11-30): يطبع النص كاملًا بدرجته أيًّا كان تصنيفه
+    for h in sorted(allh, key=lambda h: int(h['id'])):
+        t = strip(h.get('hadeeth'))
+        if any(k in t for k in ('لرؤيته', 'مئزره', 'المئزر', 'تحب العفو')):
+            print('FIND', h['id'], '|', h.get('grade'), '|', h.get('attribution'), '|', ','.join(h.get('translations') or []), '|', (h.get('hadeeth') or '').replace('\n', ' '))
     n = 0
     for h in sorted(allh, key=lambda h: int(h['id'])):
         if h['id'] in known or not ok_grade(h.get('grade')): continue
