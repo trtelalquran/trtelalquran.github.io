@@ -153,7 +153,7 @@ def discover(known):
     # بحث بالنص عن أحاديث مطلوبة بعينها (نصوص إشعارات التطبيق، أيوب 2026-11-30): يطبع النص كاملًا بدرجته أيًّا كان تصنيفه
     for h in sorted(allh, key=lambda h: int(h['id'])):
         t = strip(h.get('hadeeth'))
-        if any(k in t for k in ('لرؤيته', 'مئزره', 'المئزر', 'تحب العفو')):
+        if any(k in t for k in ('لرؤيته', 'رأيتموه', 'رأيتم الهلال', 'المئزر', 'عفو', 'ليلة القدر')):
             print('FIND', h['id'], '|', h.get('grade'), '|', h.get('attribution'), '|', ','.join(h.get('translations') or []), '|', (h.get('hadeeth') or '').replace('\n', ' '))
     n = 0
     for h in sorted(allh, key=lambda h: int(h['id'])):
