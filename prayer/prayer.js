@@ -370,7 +370,8 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
     hjBox.innerHTML = '<span>' + esc(t('hjNote').replace('{d}', dt)).replace('{n}', '<bdi dir="ltr">' + (n > 0 ? '+' : '−') + Math.abs(n) + '</bdi>') + '</span><button type="button">' + esc(t('hjKeep')) + '</button><button type="button" class="r">' + esc(t('hjReset')) + '</button>';
     hjBox.hidden = false;
   }
-  function start() { draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawSet(); push(); setInterval(() => { draw(false); drawCard(false); }, 5000); setInterval(tickCard, 1000); relocate(); }
+  function start() { draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawSet(); push(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); tickCard(); } }); relocate(); }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
   window.TrtelPrayer = { next: () => next(Date.now()), city, open: openCity };
 })();

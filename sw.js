@@ -4,11 +4,11 @@
    - التلاوات: لا يُخزَّن منها شيء تلقائيًا. ما يحفظه المستخدم (offline.js) يُشغَّل من الجهاز، مع دعم التقديم والتأخير (Range).
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
-const V = 'v8';
+const V = 'v9';
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
 const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
-const CORE = ['./', 'index.html', 'offline.html', 'mushaf.html', 'surahs.html', 'reciters.html', 'manifest.webmanifest', 'offline.js', 'prayer/core.js?v=1', 'prayer/prayer.js?v=3', 'prayer/cities.json',
+const CORE = ['./', 'index.html', 'offline.html', 'mushaf.html', 'surahs.html', 'reciters.html', 'manifest.webmanifest', 'offline.js', 'prayer/core.js?v=1', 'prayer/prayer.js?v=4', 'prayer/cities.json',
   'icon-192.png', 'icon-512.png', 'logo512.jpg?v=2', 'playlist.json', 'stations.json', 'lists.json', 'links.json',
   'mushaf/len.json', 'mushaf/meta.json', 'mushaf/uthmanic_hafs_v22.ttf'];
 
@@ -51,10 +51,10 @@ async function serveAudio(req, key) {
 }
 
 // سقف للمحفوظ التلقائي (الصفحات والملفات الثابتة): عند تجاوزه يُحذف الأقدم. المحفوظ بطلب المستخدم (AUDIO وKEEP) لا يُمس.
-const MAXRUN = 1500; let puts = 0;
+const MAXRUN = 400; let puts = 0;
 async function trim(force) {
   if (!force && ++puts % 40) return;
-  try { const c = await caches.open(RUN), ks = await c.keys(); if (ks.length > MAXRUN) await Promise.all(ks.slice(0, ks.length - MAXRUN + 300).map(k => c.delete(k))); } catch (e) {}
+  try { const c = await caches.open(RUN), ks = await c.keys(); if (ks.length > MAXRUN) await Promise.all(ks.slice(0, ks.length - MAXRUN + 80).map(k => c.delete(k))); } catch (e) {}
 }
 const put = (name, key, r) => caches.open(name).then(c => c.put(key, r)).then(() => name === RUN && trim()).catch(() => {});
 // رد جاء بعد تحويل (301) لا يقبله المتصفح جوابًا لطلب تنقل من المحفوظ: نعيد بناءه بلا علامة التحويل
