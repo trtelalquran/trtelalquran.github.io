@@ -166,7 +166,7 @@
     "pr_sunrise": "日出", "pr_dhuhr": "晌礼", "pr_asrN": "晡礼", "pr_maghrib": "昏礼", "pr_isha": "宵礼", "pr_left": "还有 {t}",
     "pr_locFail": "无法获取您的位置", "pr_note": "时间在您的设备上计算，可能与您所在清真寺的时间表相差一两分钟。", "pr_ntf": "礼拜时间提醒", "pr_ntfOn": "到礼拜时间时通知", "pr_snd": "提醒方式", "pr_sndSound": "声音和振动",
     "pr_sndVib": "仅振动", "pr_sndSil": "静音", "pr_pre": "礼拜前的实时通知", "pr_off": "关闭", "pr_min": "{n} 分钟", "pr_dis": "通知消失时间",
-    "pr_fmtL": "时间格式", "pr_h12": "12小时制", "pr_h24": "24小时制", "pr_fmtAuto": "自动（跟随设备）", "pr_hIn": "{c} 礼拜时间"
+    "pr_fmtL": "时间格式", "pr_h12": "12小时制", "pr_h24": "24小时制", "pr_fmtAuto": "自动（跟随设备）", "pr_hIn": "{c} 礼拜时间", "pr_hjL": "伊斯兰历日期调整（天）"
   },
   "m": {
     "trMore": "其他语言…",

@@ -49,23 +49,23 @@ T = {
 'zh': "礼拜时间|显示礼拜时间|城市|我的当前位置|搜索您的城市|没有结果|晡礼时间|通用（沙斐仪、马立克、罕百里）|哈乃斐|计算方法|按国家自动选择|晨礼|日出|晌礼|晡礼|昏礼|宵礼|还有 {t}|无法获取您的位置|时间在您的设备上计算，可能与您所在清真寺的时间表相差一两分钟。|礼拜时间提醒|到礼拜时间时通知|提醒方式|声音和振动|仅振动|静音|礼拜前的实时通知|关闭|{n} 分钟|通知消失时间",
 }
 # صيغة الوقت (أُضيفت 2026-11-30): عنوان الخيار | 12 ساعة | 24 ساعة
-K2 = ['fmtL', 'h12', 'h24', 'fmtAuto', 'hIn']
+K2 = ['fmtL', 'h12', 'h24', 'fmtAuto', 'hIn', 'hjL']
 T2 = {
-'en': "Time format|12-hour (AM/PM)|24-hour|Automatic (device)|Prayer times in {c}", 'am': "የሰዓት አቀራረብ|12 ሰዓት|24 ሰዓት|በራስ-ሰር (እንደ መሣሪያው)|የሶላት ጊዜያት በ{c}", 'az': "Vaxt formatı|12 saatlıq|24 saatlıq|Avtomatik (cihaza görə)|{c} üzrə namaz vaxtları", 'bg': "Формат на часа|12-часов|24-часов|Автоматично (според устройството)|Времена за молитва: {c}",
-'bn': "সময়ের ধরন|১২ ঘণ্টা|২৪ ঘণ্টা|স্বয়ংক্রিয় (ডিভাইস অনুযায়ী)|{c}-এ নামাজের সময়", 'bs': "Format vremena|12-satni|24-satni|Automatski (prema uređaju)|Namaska vremena: {c}", 'de': "Zeitformat|12 Stunden|24 Stunden|Automatisch (wie Gerät)|Gebetszeiten in {c}", 'el': "Μορφή ώρας|12ωρη|24ωρη|Αυτόματα (όπως η συσκευή)|Ώρες προσευχής: {c}",
-'es': "Formato de hora|12 horas|24 horas|Automático (según el dispositivo)|Horarios de oración en {c}", 'fa': "قالب ساعت|۱۲ ساعته|۲۴ ساعته|خودکار (مطابق دستگاه)|اوقات نماز در {c}", 'fr': "Format de l’heure|12 heures|24 heures|Automatique (selon l’appareil)|Heures de prière à {c}", 'ha': "Tsarin lokaci|Awa 12|Awa 24|Kai tsaye (bisa na’ura)|Lokutan sallah a {c}",
-'he': "תבנית שעה|12 שעות|24 שעות|אוטומטי (לפי המכשיר)|זמני התפילה ב-{c}", 'hi': "समय का प्रारूप|12 घंटे|24 घंटे|स्वचालित (डिवाइस के अनुसार)|{c} में नमाज़ के समय", 'hr': "Format vremena|12-satni|24-satni|Automatski (prema uređaju)|Vremena molitve: {c}", 'id': "Format waktu|12 jam|24 jam|Otomatis (ikuti perangkat)|Waktu salat di {c}",
-'it': "Formato dell’ora|12 ore|24 ore|Automatico (come il dispositivo)|Orari di preghiera a {c}", 'ja': "時刻の表示形式|12時間制|24時間制|自動（端末の設定）|{c}の礼拝時刻", 'kk': "Уақыт пішімі|12 сағаттық|24 сағаттық|Автоматты (құрылғыға сай)|Намаз уақыттары: {c}", 'ko': "시간 형식|12시간제|24시간제|자동 (기기 설정)|{c} 예배 시간",
-'mk': "Формат на време|12-часовен|24-часовен|Автоматски (според уредот)|Времиња за молитва: {c}", 'ml': "സമയ രീതി|12 മണിക്കൂർ|24 മണിക്കൂർ|സ്വയമേവ (ഉപകരണം അനുസരിച്ച്)|{c} – നമസ്കാര സമയങ്ങൾ", 'ms': "Format masa|12 jam|24 jam|Automatik (ikut peranti)|Waktu solat di {c}", 'nl': "Tijdnotatie|12-uurs|24-uurs|Automatisch (zoals apparaat)|Gebedstijden in {c}",
-'ps': "د وخت بڼه|۱۲ ساعته|۲۴ ساعته|پخپله (د وسیلې له مخې)|په {c} کې د لمانځه وختونه", 'pt': "Formato da hora|12 horas|24 horas|Automático (conforme o dispositivo)|Horários de oração em {c}", 'ro': "Formatul orei|12 ore|24 de ore|Automat (după dispozitiv)|Timpii de rugăciune în {c}", 'ru': "Формат времени|12-часовой|24-часовой|Автоматически (как на устройстве)|Время намаза: {c}",
-'so': "Qaabka waqtiga|12 saac|24 saac|Si toos ah (sida qalabka)|Waqtiyada salaadda ee {c}", 'sq': "Formati i orës|12-orësh|24-orësh|Automatik (sipas pajisjes)|Kohët e namazit në {c}", 'sr': "Формат времена|12-часовни|24-часовни|Аутоматски (према уређају)|Времена молитве: {c}", 'sv': "Tidsformat|12 timmar|24 timmar|Automatiskt (enligt enheten)|Bönetider i {c}",
-'sw': "Mfumo wa saa|Saa 12|Saa 24|Kiotomatiki (kulingana na kifaa)|Nyakati za swala {c}", 'ta': "நேர வடிவம்|12 மணிநேரம்|24 மணிநேரம்|தானியங்கி (சாதனத்தின்படி)|{c} – தொழுகை நேரங்கள்", 'te': "సమయ ఆకృతి|12 గంటలు|24 గంటలు|స్వయంచాలకం (పరికరం ప్రకారం)|{c} – నమాజ్ సమయాలు", 'th': "รูปแบบเวลา|12 ชั่วโมง|24 ชั่วโมง|อัตโนมัติ (ตามอุปกรณ์)|เวลาละหมาดใน{c}",
-'tl': "Format ng oras|12 oras|24 oras|Awtomatiko (ayon sa device)|Mga oras ng salah sa {c}", 'tr': "Saat biçimi|12 saat|24 saat|Otomatik (cihaza göre)|{c} namaz vakitleri", 'uk': "Формат часу|12-годинний|24-годинний|Автоматично (як на пристрої)|Час намазу: {c}", 'ur': "وقت کا انداز|12 گھنٹے|24 گھنٹے|خودکار (ڈیوائس کے مطابق)|{c} میں نماز کے اوقات",
-'uz': "Vaqt formati|12 soatlik|24 soatlik|Avtomatik (qurilmaga ko‘ra)|{c} namoz vaqtlari", 'vi': "Định dạng giờ|12 giờ|24 giờ|Tự động (theo thiết bị)|Giờ lễ nguyện tại {c}", 'zh': "时间格式|12小时制|24小时制|自动（跟随设备）|{c}礼拜时间",
+'en': "Time format|12-hour (AM/PM)|24-hour|Automatic (device)|Prayer times in {c}|Hijri date adjustment (days)", 'am': "የሰዓት አቀራረብ|12 ሰዓት|24 ሰዓት|በራስ-ሰር (እንደ መሣሪያው)|የሶላት ጊዜያት በ{c}|የሂጅራ ቀን ማስተካከያ (በቀን)", 'az': "Vaxt formatı|12 saatlıq|24 saatlıq|Avtomatik (cihaza görə)|{c} üzrə namaz vaxtları|Hicri tarix düzəlişi (gün)", 'bg': "Формат на часа|12-часов|24-часов|Автоматично (според устройството)|Времена за молитва: {c}|Корекция на хиджри датата (дни)",
+'bn': "সময়ের ধরন|১২ ঘণ্টা|২৪ ঘণ্টা|স্বয়ংক্রিয় (ডিভাইস অনুযায়ী)|{c}-এ নামাজের সময়|হিজরি তারিখ সমন্বয় (দিন)", 'bs': "Format vremena|12-satni|24-satni|Automatski (prema uređaju)|Namaska vremena: {c}|Korekcija hidžretskog datuma (dani)", 'de': "Zeitformat|12 Stunden|24 Stunden|Automatisch (wie Gerät)|Gebetszeiten in {c}|Hidschri-Datum anpassen (Tage)", 'el': "Μορφή ώρας|12ωρη|24ωρη|Αυτόματα (όπως η συσκευή)|Ώρες προσευχής: {c}|Διόρθωση ημερομηνίας Χιτζρί (ημέρες)",
+'es': "Formato de hora|12 horas|24 horas|Automático (según el dispositivo)|Horarios de oración en {c}|Ajuste de la fecha hégira (días)", 'fa': "قالب ساعت|۱۲ ساعته|۲۴ ساعته|خودکار (مطابق دستگاه)|اوقات نماز در {c}|تنظیم تاریخ هجری قمری (روز)", 'fr': "Format de l’heure|12 heures|24 heures|Automatique (selon l’appareil)|Heures de prière à {c}|Ajustement de la date hégirienne (jours)", 'ha': "Tsarin lokaci|Awa 12|Awa 24|Kai tsaye (bisa na’ura)|Lokutan sallah a {c}|Gyaran kwanan watan Hijira (kwanaki)",
+'he': "תבנית שעה|12 שעות|24 שעות|אוטומטי (לפי המכשיר)|זמני התפילה ב-{c}|התאמת התאריך ההיג׳רי (ימים)", 'hi': "समय का प्रारूप|12 घंटे|24 घंटे|स्वचालित (डिवाइस के अनुसार)|{c} में नमाज़ के समय|हिजरी तारीख़ का समायोजन (दिन)", 'hr': "Format vremena|12-satni|24-satni|Automatski (prema uređaju)|Vremena molitve: {c}|Korekcija hidžretskog datuma (dani)", 'id': "Format waktu|12 jam|24 jam|Otomatis (ikuti perangkat)|Waktu salat di {c}|Penyesuaian tanggal Hijriah (hari)",
+'it': "Formato dell’ora|12 ore|24 ore|Automatico (come il dispositivo)|Orari di preghiera a {c}|Correzione della data egira (giorni)", 'ja': "時刻の表示形式|12時間制|24時間制|自動（端末の設定）|{c}の礼拝時刻|ヒジュラ暦の日付の調整（日）", 'kk': "Уақыт пішімі|12 сағаттық|24 сағаттық|Автоматты (құрылғыға сай)|Намаз уақыттары: {c}|Һижра күнін түзету (күн)", 'ko': "시간 형식|12시간제|24시간제|자동 (기기 설정)|{c} 예배 시간|히즈라력 날짜 조정(일)",
+'mk': "Формат на време|12-часовен|24-часовен|Автоматски (според уредот)|Времиња за молитва: {c}|Корекција на хиџретскиот датум (денови)", 'ml': "സമയ രീതി|12 മണിക്കൂർ|24 മണിക്കൂർ|സ്വയമേവ (ഉപകരണം അനുസരിച്ച്)|{c} – നമസ്കാര സമയങ്ങൾ|ഹിജ്റ തീയതി ക്രമീകരണം (ദിവസം)", 'ms': "Format masa|12 jam|24 jam|Automatik (ikut peranti)|Waktu solat di {c}|Pelarasan tarikh Hijrah (hari)", 'nl': "Tijdnotatie|12-uurs|24-uurs|Automatisch (zoals apparaat)|Gebedstijden in {c}|Hidjri-datum aanpassen (dagen)",
+'ps': "د وخت بڼه|۱۲ ساعته|۲۴ ساعته|پخپله (د وسیلې له مخې)|په {c} کې د لمانځه وختونه|د هجري نیټې سمون (ورځې)", 'pt': "Formato da hora|12 horas|24 horas|Automático (conforme o dispositivo)|Horários de oração em {c}|Ajuste da data do calendário hegírico (dias)", 'ro': "Formatul orei|12 ore|24 de ore|Automat (după dispozitiv)|Timpii de rugăciune în {c}|Ajustarea datei hegirei (zile)", 'ru': "Формат времени|12-часовой|24-часовой|Автоматически (как на устройстве)|Время намаза: {c}|Поправка даты хиджры (дни)",
+'so': "Qaabka waqtiga|12 saac|24 saac|Si toos ah (sida qalabka)|Waqtiyada salaadda ee {c}|Hagaajinta taariikhda Hijriga (maalmo)", 'sq': "Formati i orës|12-orësh|24-orësh|Automatik (sipas pajisjes)|Kohët e namazit në {c}|Rregullimi i datës hixhri (ditë)", 'sr': "Формат времена|12-часовни|24-часовни|Аутоматски (према уређају)|Времена молитве: {c}|Корекција хиџретског датума (дани)", 'sv': "Tidsformat|12 timmar|24 timmar|Automatiskt (enligt enheten)|Bönetider i {c}|Justera hijri-datum (dagar)",
+'sw': "Mfumo wa saa|Saa 12|Saa 24|Kiotomatiki (kulingana na kifaa)|Nyakati za swala {c}|Marekebisho ya tarehe ya Hijria (siku)", 'ta': "நேர வடிவம்|12 மணிநேரம்|24 மணிநேரம்|தானியங்கி (சாதனத்தின்படி)|{c} – தொழுகை நேரங்கள்|ஹிஜ்ரி தேதி சரிசெய்தல் (நாட்கள்)", 'te': "సమయ ఆకృతి|12 గంటలు|24 గంటలు|స్వయంచాలకం (పరికరం ప్రకారం)|{c} – నమాజ్ సమయాలు|హిజ్రీ తేదీ సర్దుబాటు (రోజులు)", 'th': "รูปแบบเวลา|12 ชั่วโมง|24 ชั่วโมง|อัตโนมัติ (ตามอุปกรณ์)|เวลาละหมาดใน{c}|ปรับวันที่ฮิจเราะห์ (วัน)",
+'tl': "Format ng oras|12 oras|24 oras|Awtomatiko (ayon sa device)|Mga oras ng salah sa {c}|Pag-aayos ng petsang Hijri (araw)", 'tr': "Saat biçimi|12 saat|24 saat|Otomatik (cihaza göre)|{c} namaz vakitleri|Hicrî tarih düzeltmesi (gün)", 'uk': "Формат часу|12-годинний|24-годинний|Автоматично (як на пристрої)|Час намазу: {c}|Поправка дати хіджри (дні)", 'ur': "وقت کا انداز|12 گھنٹے|24 گھنٹے|خودکار (ڈیوائس کے مطابق)|{c} میں نماز کے اوقات|ہجری تاریخ کی تصحیح (دن)",
+'uz': "Vaqt formati|12 soatlik|24 soatlik|Avtomatik (qurilmaga ko‘ra)|{c} namoz vaqtlari|Hijriy sanani tuzatish (kun)", 'vi': "Định dạng giờ|12 giờ|24 giờ|Tự động (theo thiết bị)|Giờ lễ nguyện tại {c}|Điều chỉnh ngày Hijri (ngày)", 'zh': "时间格式|12小时制|24小时制|自动（跟随设备）|{c}礼拜时间|伊斯兰历日期调整（天）",
 }
 # تصحيحات التدقيق الثاني المستقل (2026-11-30): تُطبَّق فوق الجداول أعلاه
 FIX = {
-'am': {'asr': 'የዐስር ጊዜ', 'asrN': 'ዐስር', 'dis': 'ማሳወቂያው የሚጠፋበት ጊዜ', 'hIn': 'የሶላት ጊዜያት – {c}'},
+'am': {'hjL': 'የሂጅራ ቀን ማስተካከያ (ቀናት)', 'asr': 'የዐስር ጊዜ', 'asrN': 'ዐስር', 'dis': 'ማሳወቂያው የሚጠፋበት ጊዜ', 'hIn': 'የሶላት ጊዜያት – {c}'},
 'az': {'asrStd': 'Standart (Şafei, Maliki, Hənbəli)'},
 'bn': {'dis': 'নোটিফিকেশন যত সময় পর মুছে যাবে'},
 'ha': {'auto': 'Ta atomatik bisa ƙasa', 'fmtAuto': 'Ta atomatik (bisa na’ura)'},
@@ -81,6 +81,11 @@ FIX = {
 'ur': {'note': 'اوقات آپ کے ڈیوائس پر ہی حساب کیے جاتے ہیں اور آپ کی مسجد کے نظام الاوقات سے ایک دو منٹ مختلف ہو سکتے ہیں۔', 'fmtL': 'وقت کا فارمیٹ'},
 'uz': {'asrStd': 'Odatiy (Shofe’iy, Molikiy, Hanbaliy)'},
 'zh': {'hIn': '{c} 礼拜时间'},
+'es': {'hjL': 'Ajuste de la fecha hiyri (días)'},
+'it': {'hjL': "Correzione della data dell'Egira (giorni)"},
+'ro': {'hjL': 'Ajustarea datei hijri (zile)'},
+'ru': {'hjL': 'Поправка даты по хиджре (дни)'},
+'uk': {'hjL': 'Поправка дати за хіджрою (дні)'},
 }
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')
@@ -88,7 +93,7 @@ END = re.compile(r'\n([ \t]*)\},(\r?\n[ \t]*)"m": \{')
 for code, row in T.items():
     v = row.split('|') + T2[code].split('|'); KK = K + K2; assert len(v) == len(KK), (code, len(v))
     for fk, fv in FIX.get(code, {}).items(): v[KK.index(fk)] = fv
-    assert '{c}' in v[-1] and '{t}' in v[K.index('left')] and '{n}' in v[K.index('min')], code
+    assert '{c}' in v[(K + K2).index('hIn')] and '{t}' in v[K.index('left')] and '{n}' in v[K.index('min')], code
     p = os.path.join(D, code + '.json'); s = open(p, encoding='utf-8').read()
     s = re.sub(r',\s*"pr_\w+": "(?:[^"\\]|\\.)*"', '', s)          # إعادة التشغيل تستبدل ولا تكرر
     m = END.search(s); assert m and len(END.findall(s)) == 1, code

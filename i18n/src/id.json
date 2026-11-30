@@ -86,7 +86,7 @@
   "pr_sunrise": "Terbit", "pr_dhuhr": "Zuhur", "pr_asrN": "Asar", "pr_maghrib": "Magrib", "pr_isha": "Isya", "pr_left": "{t} lagi",
   "pr_locFail": "Lokasi Anda tidak dapat ditemukan", "pr_note": "Waktu dihitung di perangkat Anda dan dapat berbeda satu atau dua menit dari jadwal masjid Anda.", "pr_ntf": "Pengingat waktu salat", "pr_ntfOn": "Beri tahu saat waktu salat", "pr_snd": "Pengingat", "pr_sndSound": "Suara dan getar",
   "pr_sndVib": "Getar saja", "pr_sndSil": "Senyap", "pr_pre": "Notifikasi langsung sebelum salat", "pr_off": "Mati", "pr_min": "{n} menit", "pr_dis": "Notifikasi hilang setelah",
-  "pr_fmtL": "Format waktu", "pr_h12": "12 jam", "pr_h24": "24 jam", "pr_fmtAuto": "Otomatis (ikuti perangkat)", "pr_hIn": "Waktu salat di {c}"
+  "pr_fmtL": "Format waktu", "pr_h12": "12 jam", "pr_h24": "24 jam", "pr_fmtAuto": "Otomatis (ikuti perangkat)", "pr_hIn": "Waktu salat di {c}", "pr_hjL": "Penyesuaian tanggal Hijriah (hari)"
  },
  "m": {
   "trMore": "Bahasa lain…",

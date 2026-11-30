@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/ms.js?v=c1d8a976"></script>
+<script src="../i18n/ms.js?v=f1996935"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'?'blue':(t==='dark'||t==='gold')?'dark':'paper';
@@ -1025,12 +1025,18 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   document.querySelectorAll('.sw').forEach(b => b.onclick = () => setTheme(b.dataset.t, true));
 
   /* ---------- الساعة والتاريخ الهجري بأرقام 0-9 ---------- */
+  function hjAdj() {
+    if (window.TrHijri == null) { try { window.TrHijri = Math.max(-2, Math.min(2, Math.round(+JSON.parse(localStorage.getItem('prayer') || '{}').hijri || 0))); } catch (e) { window.TrHijri = 0; } }
+    return window.TrHijri;
+  }
   function tick() {
     const d = new Date(), en = !!TRL, loc = en ? TRL.loc : '';
     let time, date, greg = '';
     try {
       time = d.toLocaleTimeString(en ? loc + '-u-nu-latn' : 'ar-u-nu-latn', wide.matches ? { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true } : { hour: 'numeric', minute: '2-digit', hour12: true });
-      date = d.toLocaleDateString(en ? loc + '-u-ca-islamic-umalqura-nu-latn' : 'ar-SA-u-ca-islamic-umalqura-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const hl = en ? loc + '-u-ca-islamic-umalqura-nu-latn' : 'ar-SA-u-ca-islamic-umalqura-nu-latn', hf = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, adj = hjAdj();
+      /* تعديل الهجري (من إعدادات الصلاة): يتغيّر اليوم والشهر والسنة الهجرية فقط، واسم اليوم الأسبوعي يبقى الحقيقي */
+      date = adj ? new Intl.DateTimeFormat(hl, hf).formatToParts(new Date(d.getTime() + adj * 864e5)).map(x => x.type === 'weekday' ? d.toLocaleDateString(hl, { weekday: 'long' }) : x.value).join('') : d.toLocaleDateString(hl, hf);
       date = en ? date : date.replace('،', '').replace(/\s*هـ/, 'هـ');
       const g = d.toLocaleDateString(en ? loc + '-u-ca-gregory-nu-latn' : 'ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
       greg = en ? T('corr').replace('{d}', g) : 'الموافق ' + g.replace(/\s*م$/, '') + 'م';
@@ -1841,6 +1847,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=1" defer></script>
+<script src="../prayer/prayer.js?v=2" defer></script>
 </body>
 </html>
