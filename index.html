@@ -1837,6 +1837,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const f = FR[v]; if (f && f[1] && !$(f[0]).getAttribute('src')) $(f[0]).src = f[1];
     upHead(); fitDate(); viewsEl.scrollTop = 0;
     if (v === 'prayer' && window.TrtelPrayer && TrtelPrayer.tab) TrtelPrayer.tab();
+    try { localStorage.setItem('trtel:tab', v === 'prayer' ? 'prayer' : ''); } catch (e) {}   // من أغلق التطبيق على تبويب الصلاة يفتح عليه (prayer.js)
   }
   function nav(v) {
     if (v === view) { const f = FR[v]; if (f && f[1]) try { $(f[0]).contentWindow.location.replace(f[1]); } catch (e) {} else viewsEl.scrollTop = 0; return; }
