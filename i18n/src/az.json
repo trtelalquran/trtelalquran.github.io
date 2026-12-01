@@ -88,7 +88,7 @@
   "pr_locFail": "Yeriniz müəyyən edilə bilmədi", "pr_note": "Vaxtlar cihazınızda hesablanır və məscidinizin təqvimindən bir-iki dəqiqə fərqlənə bilər.", "pr_ntf": "Namaz vaxtı xəbərdarlığı", "pr_ntfOn": "Namaz vaxtında bildir", "pr_snd": "Xəbərdarlıq", "pr_sndSound": "Səs və titrəmə",
   "pr_sndVib": "Yalnız titrəmə", "pr_sndSil": "Səssiz", "pr_pre": "Namazdan əvvəl canlı bildiriş", "pr_off": "Sönülü", "pr_min": "{n} dəq", "pr_dis": "Bildiriş bu müddətdən sonra itir",
   "pr_fmtL": "Vaxt formatı", "pr_h12": "12 saatlıq", "pr_h24": "24 saatlıq", "pr_fmtAuto": "Avtomatik (cihaza görə)", "pr_hIn": "{c} üzrə namaz vaxtları", "pr_hjL": "Hicri tarix düzəlişi (gün)",
-  "pr_ago": "{t} keçib", "pr_hjNote": "Bu gün Ümmül-Qura təqviminə görə {d}, hicri tarix düzəlişiniz isə {n}.", "pr_hjKeep": "Saxla", "pr_hjReset": "0-a qaytar"
+  "pr_ago": "{t} keçib", "pr_hjNote": "Bu gün Ümmül-Qura təqviminə görə {d}, hicri tarix düzəlişiniz isə {n}.", "pr_hjKeep": "Saxla", "pr_hjReset": "0-a qaytar", "pr_nh": "Quranın, Ramazanın və bayramların fəzilətləri haqqında xəbərdarlıqlar"
  },
  "m": {
   "trMore": "Digər dillər…",

@@ -87,7 +87,7 @@
   "pr_locFail": "Không xác định được vị trí của bạn", "pr_note": "Giờ được tính ngay trên thiết bị của bạn và có thể lệch một hai phút so với lịch của thánh đường nơi bạn ở.", "pr_ntf": "Nhắc giờ lễ nguyện", "pr_ntfOn": "Thông báo khi đến giờ lễ nguyện", "pr_snd": "Cảnh báo", "pr_sndSound": "Âm thanh và rung",
   "pr_sndVib": "Chỉ rung", "pr_sndSil": "Im lặng", "pr_pre": "Thông báo trực tiếp trước giờ lễ nguyện", "pr_off": "Tắt", "pr_min": "{n} phút", "pr_dis": "Thông báo biến mất sau",
   "pr_fmtL": "Định dạng giờ", "pr_h12": "12 giờ", "pr_h24": "24 giờ", "pr_fmtAuto": "Tự động (theo thiết bị)", "pr_hIn": "Giờ lễ nguyện tại {c}", "pr_hjL": "Điều chỉnh ngày Hijri (ngày)",
-  "pr_ago": "đã qua {t}", "pr_hjNote": "Hôm nay là {d} theo Umm al-Qura, và mức điều chỉnh ngày Hijri của bạn là {n}.", "pr_hjKeep": "Giữ nguyên", "pr_hjReset": "Đặt lại 0"
+  "pr_ago": "đã qua {t}", "pr_hjNote": "Hôm nay là {d} theo Umm al-Qura, và mức điều chỉnh ngày Hijri của bạn là {n}.", "pr_hjKeep": "Giữ nguyên", "pr_hjReset": "Đặt lại 0", "pr_nh": "Thông báo về ân phúc của Qur'an, Ramadan và hai lễ Eid"
  },
  "m": {
   "trMore": "Ngôn ngữ khác…",
