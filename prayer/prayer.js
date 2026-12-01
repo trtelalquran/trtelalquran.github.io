@@ -57,7 +57,7 @@
   const hanafi = c => P.asr === 'hanafi' || (P.asr === 'auto' && !!C.HANAFI_CC[c.cc]);
   function save() {
     try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (e) {}
-    window.TrHijri = hj(); push(); draw(true); drawCard(true); drawSet(); hjNote();
+    window.TrHijri = hj(); push(); draw(true); drawCard(true); drawTab(true); drawSet(); hjNote();
   }
   /* للتطبيق: كل ما يلزمه ليحسب بنفسه (المدينة والطريقة والعصر) مع خيارات الإشعار وأسماء الصلوات بلغة الواجهة */
   function push() {
@@ -193,7 +193,47 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
 .prdlg .here svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
 .prdlg ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:120px}
 .prdlg li{padding:11px 6px;border-top:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.prdlg li small{color:var(--mut);font-size:12.5px}`;
+.prdlg li small{color:var(--mut);font-size:12.5px}
+/* ---------- تبويب أوقات الصلاة (أيوب 2026-12-01): يملأ الشاشة ويكبر ويصغر بحجمها ---------- */
+html[data-v="prayer"] .prs,html[data-v="prayer"] .hjn{display:none!important}
+html[data-v="prayer"] .top{grid-template-columns:minmax(0,1fr) auto}
+html[data-v="prayer"] .top .clk{grid-column:1/-1;grid-row:2;font-size:clamp(30px,10vmin,64px);font-weight:700;line-height:1.15}
+html[data-v="prayer"] .dline{font-size:clamp(12px,3.8vw,19px)}
+html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
+.views>.prv{max-width:none;width:100%;height:100%;margin:0;container-type:size}
+.prv .in{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.25fr) minmax(0,1fr);gap:1.6vmin;gap:2cqmin;max-width:1500px;margin:0 auto;text-align:center}
+.prv .cy{all:unset;cursor:pointer;justify-self:center;color:var(--mut);font-size:clamp(13px,3.6vmin,22px);font-size:clamp(13px,3.6cqmin,24px);border-bottom:1px dashed var(--mut);line-height:1.5;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prv .pvc{min-height:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.prv .nm{font:700 clamp(22px,8vmin,64px)/1.25 var(--display,var(--body));font-size:clamp(22px,8cqmin,84px);color:var(--ink)}
+.prv .lf{color:var(--mut);font-size:clamp(13px,3.8vmin,24px);font-size:clamp(13px,3.8cqmin,30px);line-height:1.4}
+.prv .lf em{display:block;font-style:normal;font-weight:700;color:var(--rec);font-size:clamp(46px,19vmin,150px);font-size:clamp(46px,min(21cqw,30cqh),260px);line-height:1.08;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:.01em}
+:root[data-theme="dark"] .prv .lf em{color:var(--gold)}:root[data-skin="blue"] .prv .lf em{color:var(--ink)}
+.prv .pb{position:relative;height:clamp(5px,1.1vmin,10px);border-radius:99px;background:var(--line);margin:1.2vmin 2% .6vmin;overflow:hidden}
+.prv .pb i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--gold);border-radius:99px;transition:width 1s linear}
+:root[data-skin="blue"] .prv .pb i{background:var(--rec)}
+.prv .pve{display:flex;justify-content:space-between;gap:10px;margin:0 2%;color:var(--mut);font-size:clamp(12px,3.4vmin,20px);font-size:clamp(12px,3.4cqmin,24px);font-variant-numeric:tabular-nums}
+.prv .pve b{color:var(--ink);font-weight:600}
+.prv ul{list-style:none;margin:0;padding:0;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:1.4vmin;gap:1.6cqmin}
+.prv li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;min-width:0;min-height:0;border:1px solid var(--line);border-radius:clamp(12px,3vmin,24px);color:var(--mut);font-size:clamp(13px,3.9vmin,24px);font-size:clamp(13px,min(4.4cqw,5.2cqh),34px);line-height:1.25;background:var(--panel,transparent)}
+:root[data-skin="blue"] .prv li:not(.nx){background:var(--card);border-color:transparent}
+.prv li b{font-size:1.3em;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prv li.nx{background:var(--rec);border-color:var(--rec);color:#fff}.prv li.nx b{color:#fff}
+:root[data-theme="dark"] .prv li.nx{background:var(--gold);border-color:var(--gold);color:var(--on-ink)}:root[data-theme="dark"] .prv li.nx b{color:var(--on-ink)}
+.prv li.ps{opacity:.55}
+/* الشاشة العريضة (السيارة، التابلت الأفقي، الكمبيوتر): العدّاد جهة والأوقات عمودان بجانبه */
+@container (min-aspect-ratio:13/10){
+  .prv .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:4cqw}
+  .prv .cy{grid-column:1/-1}
+  .prv ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prv .lf em{font-size:clamp(46px,min(12.5cqw,34cqh),260px)}
+  .prv .nm{font-size:clamp(22px,min(5cqw,11cqh),84px)}
+  .prv li{font-size:clamp(13px,min(2.3cqw,5.4cqh),34px)}
+}
+/* شاشة عريضة قصيرة جدًا: الأوقات صف واحد */
+@container (min-aspect-ratio:3/1){.prv ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* المشغّل المصغّر في تبويب الصلاة أوضح قليلًا: اسم السورة والقارئ وزر التشغيل */
+html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .mx small{font-size:13px}
+.prs div{cursor:pointer}`;
   document.head.appendChild(css);
 
   let strip, lastKey = '';
@@ -202,7 +242,7 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
     const d = $('date'); if (!d) return null;
     strip = document.createElement('div'); strip.className = 'prs'; strip.id = 'prs'; strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', t('h'));
     d.insertAdjacentElement('afterend', strip);
-    strip.onclick = e => { if (e.target.closest('button')) openCity(); };
+    strip.onclick = e => { if (e.target.closest('button')) openCity(); else if (window.TrNav) TrNav('prayer'); };
     return strip;
   }
   function draw(force) {
@@ -242,12 +282,36 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
       '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
       '<ul>' + rest.map(r => '<li><span>' + esc(t(NAMES[r[0]])) + '</span><b>' + esc(fmt(r[1], true)) + '</b></li>').join('') + '</ul>';
   }
+
+  /* ---------- تبويب أوقات الصلاة: الصلاة القادمة والباقي بعدّاد كبير، والشريط بين الصلاتين، والأوقات الستة ---------- */
+  let tabEl, lastTab = '';
+  const SIX = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  const pctOf = (n, now) => isNaN(n.prev) || n.at <= n.prev ? 0 : Math.min(100, Math.max(0, (now - n.prev) / (n.at - n.prev) * 100));
+  function drawTab(force) {
+    const nb = $('nbPr'); if (nb) nb.hidden = !P.on;
+    tabEl = tabEl || $('prv'); if (!tabEl) return;
+    if (!P.on) { if (document.documentElement.dataset.v === 'prayer' && window.TrNav) TrNav('listen'); return; }
+    if (!tabEl.offsetParent && !force) return;
+    const now = Date.now(), n = next(now), c = city(), T = n.T, ph = phase(now), key = [n.k, n.at, ph.ago, cname(c), is24()].join('|');
+    if (!force && key === lastTab) return; lastTab = key;
+    if (!tabEl.firstChild) tabEl.onclick = e => { if (e.target.closest('.cy')) openCity(); };
+    const pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
+    /* بعد العشاء تُعرض أوقات الغد (الفجر القادم أولها)؛ والقادمة ملوّنة، وما مضى من اليوم باهت */
+    const TT = n.tomorrow ? day(now + 86400000) : T;
+    tabEl.innerHTML = '<div class="in"><button class="cy" type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(t('hIn').replace('{c}', cname(c))) + '</button>' +
+      '<div class="pvc"><div class="nm">' + esc(t(NAMES[ph.k])) + '</div>' +
+      '<div class="lf">' + esc(t(ph.ago ? 'ago' : 'left')).replace('{t}', '<em>' + leftS(ph.ms) + '</em>') + '</div>' +
+      '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pctOf(n, now).toFixed(2) + '%"></i></div>' +
+      '<div class="pve"><span>' + esc(t(NAMES[pk])) + ' <b>' + esc(isNaN(n.prev) ? '' : fmt(n.prev)) + '</b></span><span>' + esc(t(NAMES[n.k])) + ' <b>' + esc(fmt(n.at)) + '</b></span></div></div>' +
+      '<ul>' + SIX.map(k => '<li class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : k === n.k ? 'nx' : '') + (!n.tomorrow && TT[k] <= now && !(ph.ago && k === ph.k) ? ' ps' : '') + '"><span>' + esc(t(NAMES[k])) + '</span><b>' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k], true)) + '</b></li>').join('') + '</ul></div>';
+  }
   let cardAt = 0, cardAgo = false;
   /* كل ثانية: رقم الباقي (أو المضى) فقط في الشريط والبطاقة، وعند دخول الوقت أو انتهاء «مضى» يُعاد الرسم */
   function tickCard() {
     if (!P.on) return;
     const now = Date.now(), ph = phase(now);
-    if (now >= cardAt || ph.ago !== cardAgo) { draw(true); drawCard(true); return; }
+    if (now >= cardAt || ph.ago !== cardAgo) { draw(true); drawCard(true); drawTab(true); return; }
+    if (tabEl && tabEl.offsetParent) { const e2 = tabEl.querySelector('.lf em'), b2 = tabEl.querySelector('.pb i'); if (e2) e2.textContent = leftS(ph.ms); if (b2) b2.style.width = pctOf(ph.n, now).toFixed(2) + '%'; }
     const sp = strip && strip.querySelector('button .lf'); if (sp && strip.offsetParent) sp.textContent = ph.ago ? since(ph.ms) : left(ph.ms);
     const em = card && card.offsetParent && card.querySelector('.bg em'); if (em) em.textContent = leftS(ph.ms);
   }
@@ -374,8 +438,8 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
     hjBox.innerHTML = '<span>' + esc(t('hjNote').replace('{d}', dt)).replace('{n}', '<bdi dir="ltr">' + (n > 0 ? '+' : '−') + Math.abs(n) + '</bdi>') + '</span><button type="button">' + esc(t('hjKeep')) + '</button><button type="button" class="r">' + esc(t('hjReset')) + '</button>';
     hjBox.hidden = false;
   }
-  function start() { draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawSet(); push(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); tickCard(); } }); relocate(); }
+  function start() { draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); tickCard(); } }); relocate(); }
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
-  window.TrtelPrayer = { next: () => next(Date.now()), city, open: openCity };
+  window.TrtelPrayer = { next: () => next(Date.now()), city, open: openCity, tab: () => drawTab(true) };
 })();
