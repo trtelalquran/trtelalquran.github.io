@@ -223,7 +223,6 @@ html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
 /* الشاشة العريضة (السيارة، التابلت الأفقي، الكمبيوتر): العدّاد جهة والأوقات عمودان بجانبه */
 @container (min-aspect-ratio:13/10){
   .prv .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:4cqw}
-  .prv .cy{grid-column:1/-1}
   .prv ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prv .lf em{font-size:clamp(46px,min(12.5cqw,34cqh),260px)}
   .prv .nm{font-size:clamp(22px,min(5cqw,11cqh),84px)}
@@ -234,29 +233,58 @@ html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
 /* المشغّل المصغّر في تبويب الصلاة أوضح قليلًا: اسم السورة والقارئ وزر التشغيل */
 html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .mx small{font-size:13px}
 .prv li b.sh{display:none}
-/* خيارات عرض الأوقات (معاينة): a صف واحد بلا مربعات، b قائمة سطور، c خط زمني بنقاط */
-.prv[data-s="a"] .in,.prv[data-s="c"] .in{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important}
-.prv[data-s="a"] ul,.prv[data-s="c"] ul{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0;padding:2.4cqmin 0 1.5cqmin;border-top:1px solid var(--line)}
-.prv[data-s="a"] li,.prv[data-s="c"] li{border:0!important;background:none!important;border-radius:0;font-size:clamp(12px,min(3.4cqw,5cqh),30px)!important;padding:.2em 0}
-.prv[data-s="a"] li+li{border-inline-start:1px solid var(--line)!important}
-.prv[data-s="a"] li b.fl,.prv[data-s="c"] li b.fl{display:none}.prv[data-s="a"] li b.sh,.prv[data-s="c"] li b.sh{display:block}
-.prv[data-s="a"] li.nx,.prv[data-s="c"] li.nx{color:var(--rec)}.prv[data-s="a"] li.nx b,.prv[data-s="c"] li.nx b{color:var(--rec)}
-:root[data-theme="dark"] .prv[data-s="a"] li.nx,:root[data-theme="dark"] .prv[data-s="a"] li.nx b,:root[data-theme="dark"] .prv[data-s="c"] li.nx,:root[data-theme="dark"] .prv[data-s="c"] li.nx b{color:var(--gold)}
-.prv[data-s="a"] .lf em,.prv[data-s="c"] .lf em{font-size:clamp(46px,min(22cqw,34cqh),300px)!important}
-.prv[data-s="a"] .nm,.prv[data-s="c"] .nm{font-size:clamp(22px,min(9cqw,12cqh),96px)!important}
-.prv[data-s="c"] ul{border-top:0;position:relative}
+.prv .pb{flex:none}
+.prv .pvh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.prv .pvh .cy{grid-column:2}
+@container (max-width:480px){.prv .pvh{display:flex;justify-content:space-between}.prv .pvh .cy{min-width:0;flex:0 1 auto}.prv .pvs{flex:none}}
+/* شكل عرض الأوقات باختيار المستخدم (أيوب 2026-12-01): b قائمة سطور (الافتراضي)، g مربعات، c خط زمني. أزرار بأيقونات بلا نص */
+.prv .pvs{grid-column:3;justify-self:end;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
+.prv .pvs button{all:unset;cursor:pointer;width:30px;height:26px;border-radius:999px;display:grid;place-items:center;color:var(--mut)}
+.prv .pvs button[aria-pressed="true"]{background:var(--soft,var(--line));color:var(--ink)}
+.prv .pvs svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+/* ب: قائمة سطور. الفراغات بين الأقسام تتوزع بالتساوي فتتسع في الشاشة الطويلة وتضيق في القصيرة */
+.prv[data-s="b"] .in{grid-template-rows:auto auto auto;align-content:space-evenly}
+.prv[data-s="b"] .lf em{font-size:clamp(44px,min(21cqw,15cqh),240px)}
+.prv[data-s="b"] .nm{font-size:clamp(20px,min(8cqw,5.6cqh),84px)}
+.prv[data-s="b"] ul{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:0}
+.prv[data-s="b"] li{flex-direction:row;justify-content:space-between;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:0 4%;min-height:clamp(28px,7.6cqh,84px);font-size:clamp(14px,min(4.6cqw,3.2cqh),34px)}
+:root[data-skin="blue"] .prv[data-s="b"] li:not(.nx){background:none;border-color:var(--line)}
+.prv[data-s="b"] li:last-child{border-bottom:0}
+.prv[data-s="b"] li.nx{background:var(--rec);border-radius:clamp(10px,2.4vmin,18px);border-bottom-color:transparent}
+:root[data-theme="dark"] .prv[data-s="b"] li.nx{background:var(--gold)}
+/* ج: خط زمني بنقاط في صف واحد، والعدّاد يأخذ بقية الشاشة */
+.prv[data-s="c"] .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.prv[data-s="c"] .lf em{font-size:clamp(44px,min(21cqw,26cqh),280px)}
+.prv[data-s="c"] .nm{font-size:clamp(20px,min(8cqw,9cqh),90px)}
+.prv[data-s="c"] ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:1.5cqmin 0;position:relative}
 .prv[data-s="c"] ul::before{content:"";position:absolute;inset-inline:8.33%;top:50%;height:2px;background:var(--line)}
-.prv[data-s="c"] li{gap:1.5em;position:relative}
+.prv[data-s="c"] li,:root[data-skin="blue"] .prv[data-s="c"] li{border:0;background:none;border-radius:0;gap:1.5em;position:relative;padding:.2em 0;font-size:clamp(12px,min(3.4cqw,4.6cqh),30px)}
+.prv[data-s="c"] li b.fl{display:none}.prv[data-s="c"] li b.sh{display:block}
 .prv[data-s="c"] li::before{content:"";position:absolute;top:50%;left:50%;width:.7em;height:.7em;margin:-.35em 0 0 -.35em;border-radius:50%;background:var(--bg,#fff);border:2px solid var(--mut);box-sizing:border-box}
 .prv[data-s="c"] li.ps::before{background:var(--mut)}
+.prv[data-s="c"] li.nx,.prv[data-s="c"] li.nx b{background:none;color:var(--rec)}
 .prv[data-s="c"] li.nx::before{width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;background:var(--rec);border-color:var(--rec)}
+:root[data-theme="dark"] .prv[data-s="c"] li.nx,:root[data-theme="dark"] .prv[data-s="c"] li.nx b{background:none;color:var(--gold)}
 :root[data-theme="dark"] .prv[data-s="c"] li.nx::before{background:var(--gold);border-color:var(--gold)}
-.prv[data-s="b"] ul{grid-template-columns:minmax(0,1fr)!important;gap:0}
-.prv[data-s="b"] li{flex-direction:row;justify-content:space-between;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0;background:none!important;padding:0 4%;font-size:clamp(14px,min(4.6cqw,3.4cqh),34px)!important}
-.prv[data-s="b"] li:last-child{border-bottom:0!important}
-.prv[data-s="b"] li.nx{background:var(--rec)!important;border-radius:clamp(10px,2.4vmin,18px);border-bottom-color:transparent!important}
-:root[data-theme="dark"] .prv[data-s="b"] li.nx{background:var(--gold)!important}
-@container (min-aspect-ratio:13/10){.prv[data-s="b"] li{font-size:clamp(14px,min(2.6cqw,4.6cqh),34px)!important}}
+@container (min-aspect-ratio:13/10){
+  .prv[data-s="b"] .in{grid-template-rows:auto minmax(0,1fr);align-content:stretch}
+  .prv[data-s="b"] ul{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);align-self:center;height:min(100%,560px)}
+  .prv[data-s="b"] li{min-height:0;font-size:clamp(14px,min(2.6cqw,4.6cqh),34px)}
+  .prv[data-s="b"] .lf em{font-size:clamp(46px,min(12.5cqw,34cqh),260px)}
+  .prv[data-s="b"] .nm{font-size:clamp(22px,min(5cqw,11cqh),84px)}
+  .prv[data-s="c"] .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+  .prv[data-s="c"] ul{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .prv[data-s="c"] .lf em{font-size:clamp(44px,min(21cqw,30cqh),280px)}
+  .prv[data-s="c"] .nm{font-size:clamp(20px,min(8cqw,9cqh),90px)}
+  .prv[data-s="c"] li{font-size:clamp(12px,min(2.4cqw,5cqh),30px)}
+  .prv .pvh{grid-column:1/-1}
+}
+/* العمودي: الساعة تنزل قليلًا في الشاشة الطويلة، وتعود للأعلى في القصيرة */
+@media (orientation:portrait){
+  html[data-v="prayer"] .hd{padding-top:max(10px,calc((100vh - 680px)*.1))}
+  html[data-v="prayer"] .top .clk{margin-top:max(0px,calc((100vh - 680px)*.14))}
+}
+html[data-v="prayer"] .views{overflow-y:auto}
 .prs div{cursor:pointer}`;
   document.head.appendChild(css);
 
@@ -309,6 +337,7 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 
   /* ---------- تبويب أوقات الصلاة: الصلاة القادمة والباقي بعدّاد كبير، والشريط بين الصلاتين، والأوقات الستة ---------- */
   let tabEl, lastTab = '';
+  const TV = ['b', 'g', 'c'], TVI = { b: 'M4 6h16M4 12h16M4 18h16', g: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', c: 'M3 12h18M6 10v4M12 10v4M18 10v4' };
   const SIX = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const pctOf = (n, now) => isNaN(n.prev) || n.at <= n.prev ? 0 : Math.min(100, Math.max(0, (now - n.prev) / (n.at - n.prev) * 100));
   function drawTab(force) {
@@ -318,17 +347,19 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
     if (!tabEl.offsetParent && !force) return;
     const now = Date.now(), n = next(now), c = city(), T = n.T, ph = phase(now), key = [n.k, n.at, ph.ago, cname(c), is24()].join('|');
     if (!force && key === lastTab) return; lastTab = key;
-    if (!tabEl.firstChild) tabEl.onclick = e => { if (e.target.closest('.cy')) openCity(); };
+    if (!tabEl.firstChild) tabEl.onclick = e => { const b = e.target.closest('[data-tv]'); if (b) { P.tv = b.dataset.tv; try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (x) {} drawTab(true); } else if (e.target.closest('.cy')) openCity(); };
     const pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
     /* بعد العشاء تُعرض أوقات الغد (الفجر القادم أولها)؛ والقادمة ملوّنة، وما مضى من اليوم باهت */
     const TT = n.tomorrow ? day(now + 86400000) : T;
-    tabEl.innerHTML = '<div class="in"><button class="cy" type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(t('hIn').replace('{c}', cname(c))) + '</button>' +
+    const tv = TV.includes(P.tv) ? P.tv : 'b'; tabEl.dataset.s = tv;
+    tabEl.innerHTML = '<div class="in"><div class="pvh"><button class="cy" type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(t('hIn').replace('{c}', cname(c))) + '</button>' +
+      '<span class="pvs" role="group">' + TV.map(k => '<button type="button" data-tv="' + k + '" aria-pressed="' + (k === tv) + '" aria-label="' + (TV.indexOf(k) + 1) + '"><svg viewBox="0 0 24 24"><path d="' + TVI[k] + '"/></svg></button>').join('') + '</span></div>' +
       '<div class="pvc"><div class="nm">' + esc(t(NAMES[ph.k])) + '</div>' +
       '<div class="lf">' + esc(t(ph.ago ? 'ago' : 'left')).replace('{t}', '<em>' + leftS(ph.ms) + '</em>') + '</div>' +
       '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pctOf(n, now).toFixed(2) + '%"></i></div>' +
       '<div class="pve"><span>' + esc(t(NAMES[pk])) + ' <b>' + esc(isNaN(n.prev) ? '' : fmt(n.prev)) + '</b></span><span>' + esc(t(NAMES[n.k])) + ' <b>' + esc(fmt(n.at)) + '</b></span></div></div>' +
       '<ul>' + SIX.map(k => '<li class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : k === n.k ? 'nx' : '') + (!n.tomorrow && TT[k] <= now && !(ph.ago && k === ph.k) ? ' ps' : '') + '"><span>' + esc(t(NAMES[k])) + '</span><b class="fl">' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k], true)) + '</b><b class="sh">' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k])) + '</b></li>').join('') + '</ul></div>';
-    try { const o = new URLSearchParams(location.search).get('prs'); if (o) tabEl.dataset.s = o; } catch (e) {}
+
   }
   let cardAt = 0, cardAgo = false;
   /* كل ثانية: رقم الباقي (أو المضى) فقط في الشريط والبطاقة، وعند دخول الوقت أو انتهاء «مضى» يُعاد الرسم */
