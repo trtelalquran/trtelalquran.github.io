@@ -87,7 +87,7 @@
   "pr_locFail": "Hindi makuha ang iyong lokasyon", "pr_note": "Kinakalkula ang mga oras sa iyong device at maaaring mag-iba nang isa o dalawang minuto sa iskedyul ng iyong masjid.", "pr_ntf": "Paalala sa oras ng salah", "pr_ntfOn": "Abisuhan sa oras ng salah", "pr_snd": "Alerto", "pr_sndSound": "Tunog at vibration",
   "pr_sndVib": "Vibration lang", "pr_sndSil": "Tahimik", "pr_pre": "Live na abiso bago ang salah", "pr_off": "Naka-off", "pr_min": "{n} min", "pr_dis": "Mawawala ang abiso pagkatapos ng",
   "pr_fmtL": "Format ng oras", "pr_h12": "12 oras", "pr_h24": "24 oras", "pr_fmtAuto": "Awtomatiko (ayon sa device)", "pr_hIn": "Mga oras ng salah sa {c}", "pr_hjL": "Pag-aayos ng petsang Hijri (araw)",
-  "pr_ago": "{t} na ang lumipas", "pr_hjNote": "Ngayon ay {d} ayon sa Umm al-Qura, at ang pag-aayos mo ng petsang Hijri ay {n}.", "pr_hjKeep": "Panatilihin", "pr_hjReset": "Ibalik sa 0"
+  "pr_ago": "{t} na ang lumipas", "pr_hjNote": "Ngayon ay {d} ayon sa Umm al-Qura, at ang pag-aayos mo ng petsang Hijri ay {n}.", "pr_hjKeep": "Panatilihin", "pr_hjReset": "Ibalik sa 0", "pr_nh": "Mga paalala sa kainaman ng Qur'an, Ramadan at dalawang Eid"
  },
  "m": {
   "trMore": "Iba pang wika…",

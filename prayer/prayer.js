@@ -1,6 +1,6 @@
 /* أوقات الصلاة في الموقع والتطبيق (2026-11-29): شريط تحت التاريخ، وقسم في الإعدادات (إظهار/إخفاء، المدينة، العصر، طريقة الحساب).
    الحساب في prayer/core.js على الجهاز بلا إنترنت. الإعدادات في localStorage.prayer.
-   داخل تطبيق أندرويد تُرسل الإعدادات لـTrtelNative.prayer ليحسب الأوقات نفسها للإشعار والويدجت، وتظهر خيارات الإشعار. */
+   داخل تطبيق أندرويد تُرسل الإعدادات لـTrtelNative.prayer ليحسب الأوقات نفسها للإشعار والويدجت، وتظهر خيارات الإشعار، ومعها تنبيه إشعارات فضائل القرآن والمناسبات (nsound). */
 (function () {
   'use strict';
   const C = window.TrtelPrayerCore; if (!C) return;
@@ -9,7 +9,7 @@
     h: 'أوقات الصلاة', hIn: 'مواقيت الصلاة في {c}', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
     fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', ago: 'مضى {t}', hjNote: 'اليوم {d} بتقويم أم القرى، وتعديلك للتاريخ الهجري {n}', hjKeep: 'إبقاء', hjReset: 'إرجاع للصفر', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
-    ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت',
+    ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت', nh: 'إشعارات فضائل القرآن ورمضان والعيدين',
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
     m_kuwait: 'الكويت', m_qatar: 'قطر', m_singapore: 'سنغافورة وماليزيا وإندونيسيا', m_turkey: 'رئاسة الشؤون الدينية التركية', m_isna: 'أمريكا الشمالية',
@@ -19,7 +19,7 @@
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
     fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', ago: '{t} ago', hjNote: 'Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.', hjKeep: 'Keep', hjReset: 'Reset to 0', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
-    ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent',
+    ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent', nh: 'Virtues of the Quran, Ramadan and Eid notifications',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
     m_kuwait: 'Kuwait', m_qatar: 'Qatar', m_singapore: 'Singapore, Malaysia and Indonesia', m_turkey: 'Diyanet (Türkiye)', m_isna: 'North America (ISNA)',
@@ -32,7 +32,7 @@
   const NATIVE = window.TrtelNative && typeof window.TrtelNative.prayer === 'function' ? window.TrtelNative : null;
 
   /* ---------- الإعدادات ---------- */
-  const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', pre: 15, dismiss: 30, h24: 'auto', hijri: 0 };
+  const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', nsound: 'sound', pre: 15, dismiss: 30, h24: 'auto', hijri: 0 };
   let P = Object.assign({}, DEF);
   try { Object.assign(P, JSON.parse(localStorage.getItem('prayer') || '{}')); } catch (e) {}
   /* تعديل التاريخ الهجري −2…+2 يوم: يطبَّق على التاريخ المعروض في أعلى الصفحة (يقرؤه index.html من window.TrHijri) ويُرسل للتطبيق */
@@ -66,7 +66,7 @@
     try {
       NATIVE.prayer(JSON.stringify({
         on: !!P.on, lat: c.lat, lng: c.lng, tz: c.tz, city: cname(c), method: method(c), hanafi: hanafi(c),
-        notify: !!P.notify, sound: P.sound, pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj()
+        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj()
       }));
     } catch (e) {}
   }
@@ -289,6 +289,10 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
         h += '<label class="row"><span>' + esc(t('pre')) + '</span><select data-k="pre">' + mins([0, 5, 10, 15, 20, 30], P.pre, t('off')) + '</select></label>';
         h += '<label class="row"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + mins([5, 10, 15, 20, 30, 45, 60], P.dismiss, '') + '</select></label>';
       }
+      /* إشعارات آية الجمعة ورمضان والعيدين في التطبيق (Notif.kt): نوع التنبيه */
+      const NS = P.nsound || 'sound';
+      h += '<h3>' + esc(t('nh')) + '</h3>';
+      h += '<label class="row"><span>' + esc(t('snd')) + '</span><select data-k="nsound">' + opt('sound', t('sndSound'), NS) + opt('vibrate', t('sndVib'), NS) + opt('silent', t('sndSil'), NS) + '</select></label>';
     }
     h += '<p class="nt">' + esc(t('note')) + '</p>';
     setBox.innerHTML = h;

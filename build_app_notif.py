@@ -11,7 +11,7 @@
 
 الناتج:
 - app/notif/index.json = {"v", "qv": [[سورة, من, إلى, نص الآيات]...], "fajr": نص الفجر 1-2}
-- app/notif/<lang>.json = {"dir", "t": {النصوص}, "h": {"shaban"|"ashr"|"arafah": [النص, التخريج]}, "q": [ترجمة كل موضع], "qsrc", "fajr"}
+- app/notif/<lang>.json = {"dir", "t": {النصوص}, "h": {"shaban"|"fitr"|"ashr"|"arafah": [النص, التخريج] أو [النص, التخريج, اللغة, الاتجاه] إن عُرض بأقرب لغة أو بالعربية}, "q": [ترجمة كل موضع], "qsrc", "fajr"}
 التطبيق يضمّنها في assets/notif/، وويدجت «فضائل القرآن» يقرأ القائمة نفسها.
 """
 import json, os, re, sys
@@ -21,7 +21,11 @@ QTR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 
 OUT = os.path.join(ROOT, 'app', 'notif')
 J = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
 # أرقام الأحاديث في الموسوعة: إكمال شعبان (العربية بلفظ أبي هريرة، وغيرها حديث ابن عمر المترجم)، العشر الأواخر، يوم عرفة
-H = {'shaban': {'ar': '65492', '*': '4549'}, 'ashr': {'*': '4944'}, 'arafah': {'*': '8288'}}
+H = {'shaban': {'ar': '65492', '*': '4549'}, 'fitr': {'*': '4549'}, 'ashr': {'*': '4944'}, 'arafah': {'*': '8288'}}
+# لغة ليس فيها ترجمة للحديث في الموسوعة: يُعرض بأقرب لغة لها إن وُجدت فيها، وإلا بالعربية (قرار أيوب 2026-12-01)
+NEAR = {'az': ['tr'], 'kk': ['ru'], 'uz': ['ru', 'tr'], 'uk': ['ru'], 'bg': ['bs', 'ru'], 'mk': ['bs'], 'hr': ['bs'], 'sr': ['bs'],
+        'ms': ['id'], 'ps': ['fa'], 'de': ['en'], 'nl': ['en'], 'sv': ['en'], 'fr': ['en'], 'it': ['es', 'en'], 'ro': ['es', 'en'], 'el': ['en']}
+RTL = {'ar', 'fa', 'ur', 'ps', 'he'}
 
 
 def dump(name, obj):
@@ -48,15 +52,23 @@ def main():
     texts = J(ROOT, 'i18n', 'notif.json')
     keys = list(texts['ar'])
     idx = J(QTR, 'index.json')
+    hcache = {}
+    def hrows(l):
+        if l not in hcache:
+            try: hcache[l] = {r[0]: r for r in J(ROOT, 'hadith', 'notif', f'{l}.json')['h']}
+            except Exception: hcache[l] = {}
+        return hcache[l]
     for lang in sorted(texts):
         t = texts[lang]
         assert list(t) == keys, lang
-        try: rows = {r[0]: r for r in J(ROOT, 'hadith', 'notif', f'{lang}.json')['h']}
-        except Exception: rows = {}
         h = {}
         for k, ids in H.items():
-            r = rows.get(ids.get(lang, ids['*']))
-            if r and r[1]: h[k] = [r[1], r[2] or '']
+            for src in [lang] + NEAR.get(lang, []) + ['ar']:
+                r = hrows(src).get(ids.get(src, ids['*']))
+                if r and r[1]:
+                    # [النص، التخريج] بلغة الواجهة، أو [النص، التخريج، اللغة، الاتجاه] إن عُرض بلغة أخرى
+                    h[k] = [r[1], r[2] or ''] + ([src, 'rtl' if src in RTL else 'ltr'] if src != lang else [])
+                    break
         o = {'dir': 'rtl', 't': t, 'h': h}
         if lang != 'ar':
             trl = json.loads(re.search(r'window\.TRL=(\{.*\});?\s*$', open(os.path.join(ROOT, 'i18n', f'{lang}.js'), encoding='utf-8').read(), re.S).group(1))
@@ -72,7 +84,7 @@ def main():
                 o['qsrc'] = (m.get('title') or key) + ' · QuranEnc.com'
                 o['qdir'] = m.get('direction') or o['dir']
         dump(f'{lang}.json', o)
-        print(lang, 'hadith', sorted(h), 'verses', len(o.get('q', [])) or ('ar' if lang == 'ar' else 0))
+        print(lang, 'hadith', {k: (v[2] if len(v) > 2 else lang) for k, v in h.items()}, 'verses', len(o.get('q', [])) or ('ar' if lang == 'ar' else 0))
 
 
 if __name__ == '__main__':

@@ -88,7 +88,7 @@
   "pr_locFail": "Lokaciju nije moguće odrediti", "pr_note": "Vremena se računaju na vašem uređaju i mogu se razlikovati minutu ili dvije od rasporeda vaše džamije.", "pr_ntf": "Obavijest o vremenu molitve", "pr_ntfOn": "Obavijesti u vrijeme molitve", "pr_snd": "Upozorenje", "pr_sndSound": "Zvuk i vibracija",
   "pr_sndVib": "Samo vibracija", "pr_sndSil": "Bešumno", "pr_pre": "Obavijest uživo prije molitve", "pr_off": "Isključeno", "pr_min": "{n} min", "pr_dis": "Obavijest nestaje nakon",
   "pr_fmtL": "Format vremena", "pr_h12": "12-satni", "pr_h24": "24-satni", "pr_fmtAuto": "Automatski (prema uređaju)", "pr_hIn": "Vremena molitve: {c}", "pr_hjL": "Korekcija hidžretskog datuma (dani)",
-  "pr_ago": "prošlo {t}", "pr_hjNote": "Danas je {d} prema Umm al-Kura, a vaša korekcija hidžretskog datuma je {n}.", "pr_hjKeep": "Zadrži", "pr_hjReset": "Vrati na 0"
+  "pr_ago": "prošlo {t}", "pr_hjNote": "Danas je {d} prema Umm al-Kura, a vaša korekcija hidžretskog datuma je {n}.", "pr_hjKeep": "Zadrži", "pr_hjReset": "Vrati na 0", "pr_nh": "Obavijesti o vrijednostima Kur'ana, ramazana i bajrama"
  },
  "m": {
   "trMore": "Drugi jezici…",
