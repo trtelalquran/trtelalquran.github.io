@@ -1608,8 +1608,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let deferredPrompt = null;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(B + 'sw.js').catch(() => {});
   const hideInstall = () => { document.querySelectorAll('[data-inst]').forEach(b => b.hidden = true); $('ibar').hidden = true; };
-  if (standalone()) hideInstall();
+  /* داخل تطبيق أندرويد لا معنى لـ«أضف للشاشة الرئيسية»: لا الشريط ولا الأزرار (ملاحظة أيوب 2026-12-01). الجسر قد يُحقن بعد هذا السطر فنعيد الفحص عند اكتمال التحميل */
+  const inApp = () => !!(window.TrtelApp || window.TrtelNative);
+  if (standalone() || inApp()) hideInstall();
   else if (!mobile) document.querySelectorAll('[data-inst] span').forEach(sp => { sp.dataset.i18n = 'instPcH'; sp.textContent = T('instPcH'); });   // الكمبيوتر: تثبيت تطبيق بنافذة مستقلة
+  addEventListener('load', () => { if (inApp()) hideInstall(); });
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
   addEventListener('appinstalled', () => { deferredPrompt = null; hideInstall(); store.set('installed', '1'); toast(T('instDone')); });
   const K = t => '<span class="k">' + t + '</span>';
@@ -1643,7 +1646,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   $('ibarGo').onclick = () => { store.set('instBar', Date.now()); doInstall(); };
   $('ibarX').onclick = () => { $('ibar').hidden = true; store.set('instBar', Date.now()); };
   /* الشريط: للجوال فقط، بعد دقيقة استماع، ومرة كل 30 يومًا */
-  const barOk = () => mobile && !standalone() && !store.get('installed') && !(Date.now() - (+store.get('instBar') || 0) < 30 * 864e5);
+  const barOk = () => mobile && !standalone() && !inApp() && !store.get('installed') && !(Date.now() - (+store.get('instBar') || 0) < 30 * 864e5);
   let barT = 0;
   audio.addEventListener('play', () => { if (barOk() && !barT) barT = setTimeout(() => { if (!audio.paused && barOk()) $('ibar').hidden = false; }, 60000); });
   audio.addEventListener('pause', () => { clearTimeout(barT); barT = 0; });
