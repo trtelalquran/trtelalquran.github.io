@@ -87,7 +87,7 @@
   "pr_locFail": "Locația nu a putut fi determinată", "pr_note": "Timpii sunt calculați pe dispozitivul dvs. și pot diferi cu un minut sau două față de programul moscheii dvs.", "pr_ntf": "Alertă pentru timpul de rugăciune", "pr_ntfOn": "Notifică la timpul rugăciunii", "pr_snd": "Alertă", "pr_sndSound": "Sunet și vibrație",
   "pr_sndVib": "Doar vibrație", "pr_sndSil": "Silențios", "pr_pre": "Notificare live înainte de rugăciune", "pr_off": "Dezactivată", "pr_min": "{n} min", "pr_dis": "Notificarea dispare după",
   "pr_fmtL": "Formatul orei", "pr_h12": "12 ore", "pr_h24": "24 de ore", "pr_fmtAuto": "Automat (după dispozitiv)", "pr_hIn": "Timpii de rugăciune în {c}", "pr_hjL": "Ajustarea datei hijri (zile)",
-  "pr_ago": "acum {t}", "pr_hjNote": "Astăzi este {d} după Umm al-Qura, iar ajustarea datei hijri este {n}.", "pr_hjKeep": "Păstrează", "pr_hjReset": "Resetează la 0", "pr_nh": "Alerte despre virtuțile Coranului, ale Ramadanului și ale celor două sărbători de Eid"
+  "pr_ago": "acum {t}", "pr_hjNote": "Astăzi este {d} după Umm al-Qura, iar ajustarea datei hijri este {n}.", "pr_hjKeep": "Păstrează", "pr_hjReset": "Resetează la 0", "pr_nh": "Alerte despre virtuțile Coranului, ale Ramadanului și ale celor două sărbători de Eid", "pr_dim": "Ecran estompat"
  },
  "m": {
   "trMore": "Alte limbi…",

@@ -167,7 +167,7 @@
     "pr_locFail": "Impossible d’obtenir votre position", "pr_note": "Les heures sont calculées sur votre appareil et peuvent différer d’une ou deux minutes du calendrier de votre mosquée.", "pr_ntf": "Alerte de l’heure de prière", "pr_ntfOn": "Notifier à l’heure de la prière", "pr_snd": "Alerte", "pr_sndSound": "Son et vibration",
     "pr_sndVib": "Vibration seule", "pr_sndSil": "Silencieux", "pr_pre": "Notification en direct avant la prière", "pr_off": "Désactivée", "pr_min": "{n} min", "pr_dis": "La notification disparaît après",
     "pr_fmtL": "Format de l’heure", "pr_h12": "12 heures", "pr_h24": "24 heures", "pr_fmtAuto": "Automatique (selon l’appareil)", "pr_hIn": "Heures de prière à {c}", "pr_hjL": "Ajustement de la date hégirienne (jours)",
-    "pr_ago": "il y a {t}", "pr_hjNote": "Aujourd’hui : {d} selon Umm al-Qura, et votre ajustement hégirien est de {n}.", "pr_hjKeep": "Garder", "pr_hjReset": "Remettre à 0", "pr_nh": "Alertes sur les mérites du Coran, du Ramadan et des deux Aïds"
+    "pr_ago": "il y a {t}", "pr_hjNote": "Aujourd’hui : {d} selon Umm al-Qura, et votre ajustement hégirien est de {n}.", "pr_hjKeep": "Garder", "pr_hjReset": "Remettre à 0", "pr_nh": "Alertes sur les mérites du Coran, du Ramadan et des deux Aïds", "pr_dim": "Écran tamisé"
   },
   "m": {
     "trMore": "Autres langues…",

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/he.js?v=6bd49602"></script>
+<script src="../i18n/he.js?v=f74481f1"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -1917,9 +1917,15 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (b.classList.contains('plp')) playList(p); else if (!(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); openPage(p); } };
   /* الوضع المصغّر: نافذة قصيرة أو ضيقة (ويدجات واجهات السيارات والنوافذ العائمة) تعرض المشغّل وحده، وشريطًا واحدًا إن صغرت أكثر */
   const mqC = matchMedia('(max-height:430px),(max-width:300px)'), mqS = matchMedia('(max-height:140px)'), mqN = matchMedia('(max-width:300px)');
+  /* الجوال بالعرض (أيوب 2026-12-02): أوقات الصلاة بجانب المشغّل إن كان المستخدم مظهرها (prayer.js يرسمها في #prv) */
+  const mqP = matchMedia('(orientation:landscape) and (min-width:560px) and (min-height:250px)');
   function upCmp() { const on = !EMBED && mqC.matches && !root.classList.contains('mread');
-    root.classList.toggle('cmp', on); root.classList.toggle('cstrip', on && mqS.matches); root.classList.toggle('cnar', on && mqN.matches && !mqS.matches); navVars(); }
-  [mqC, mqS, mqN].forEach(m => m.addEventListener && m.addEventListener('change', upCmp));
+    const pr = on && mqP.matches && !!(window.TrtelPrayer && TrtelPrayer.on && TrtelPrayer.on());
+    root.classList.toggle('cmp', on); root.classList.toggle('cstrip', on && mqS.matches); root.classList.toggle('cnar', on && mqN.matches && !mqS.matches);
+    if (pr !== root.classList.contains('cpr')) { root.classList.toggle('cpr', pr); if (pr) TrtelPrayer.tab(); }
+    navVars(); }
+  window.TrCmp = upCmp;
+  [mqC, mqS, mqN, mqP].forEach(m => m.addEventListener && m.addEventListener('change', upCmp));
   addEventListener('resize', navVars);
   wide.addEventListener && wide.addEventListener('change', () => { if (wide.matches && view === 'more') show('listen'); upHead(); navVars(); tick(); });
 
@@ -1937,6 +1943,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=5" defer></script>
+<script src="../prayer/prayer.js?v=7" defer></script>
 </body>
 </html>

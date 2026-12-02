@@ -13,7 +13,7 @@
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
     m_kuwait: 'الكويت', m_qatar: 'قطر', m_singapore: 'سنغافورة وماليزيا وإندونيسيا', m_turkey: 'رئاسة الشؤون الدينية التركية', m_isna: 'أمريكا الشمالية',
-    m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_france: 'فرنسا'
+    m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_france: 'فرنسا', dim: 'شاشة خافتة'
   };
   const S_EN = {
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
@@ -23,7 +23,7 @@
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
     m_kuwait: 'Kuwait', m_qatar: 'Qatar', m_singapore: 'Singapore, Malaysia and Indonesia', m_turkey: 'Diyanet (Türkiye)', m_isna: 'North America (ISNA)',
-    m_algeria: 'Algeria', m_morocco: 'Morocco', m_tunisia: 'Tunisia', m_jordan: 'Jordan', m_france: 'France'
+    m_algeria: 'Algeria', m_morocco: 'Morocco', m_tunisia: 'Tunisia', m_jordan: 'Jordan', m_france: 'France', dim: 'Dim screen'
   };
   /* النصوص: العربية في الصفحة العربية، وفي صفحات اللغات من نصوص اللغة (مفاتيح pr_*) إن وُجدت وإلا الإنجليزية */
   const t = k => AR ? S_AR[k] : ((TRL.t && TRL.t['pr_' + k]) || S_EN[k]);
@@ -57,7 +57,7 @@
   const hanafi = c => P.asr === 'hanafi' || (P.asr === 'auto' && !!C.HANAFI_CC[c.cc]);
   function save() {
     try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (e) {}
-    window.TrHijri = hj(); push(); draw(true); drawCard(true); drawTab(true); drawSet(); hjNote();
+    window.TrHijri = hj(); push(); if (window.TrCmp) TrCmp(); draw(true); drawCard(true); drawTab(true); drawSet(); hjNote();
   }
   /* للتطبيق: كل ما يلزمه ليحسب بنفسه (المدينة والطريقة والعصر) مع خيارات الإشعار وأسماء الصلوات بلغة الواجهة */
   function push() {
@@ -285,7 +285,37 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
   html[data-v="prayer"] .top .clk{margin-top:max(0px,calc((100vh - 680px)*.14))}
 }
 html[data-v="prayer"] .views{overflow-y:auto}
-.prs div{cursor:pointer}`;
+.prs div{cursor:pointer}
+/* الجوال بالعرض (html.cpr من index.html، أيوب 2026-12-02): مربعان فقط، الباقي على الصلاة والإذاعة، بلا قائمة الأوقات ولا أزرار الشكل */
+html.cmp.cpr .views{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:stretch;padding:12px max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))!important}
+html.cmp.cpr .views>[data-view="prayer"]{display:block!important;height:100%;min-height:0;order:0;position:relative;border-radius:28px;background:var(--card,var(--panel,transparent));border:1px solid var(--line)}
+html.cpr .player{background:var(--card,var(--panel,transparent))!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html.cpr[data-skin="blue"] .prv,html.cpr[data-skin="blue"] .player{border-color:transparent!important}
+html.cmp.cpr .views>.grid{order:1;display:flex!important;min-width:0;min-height:0}
+html.cpr .grid>.pcol{flex:1;min-width:0;display:flex;flex-direction:column}html.cpr .grid>.prcol{display:none}
+html.cpr .player{flex:1;grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "ttl" "rc" "ctl";align-content:center;padding:12px 14px!important;border-radius:28px}
+html.cpr .big,html.cpr .rc{text-align:center}
+html.cpr .ctl{justify-content:center;margin-top:12px}
+html.cpr .prv .pvh,html.cpr .prv ul{display:none}
+html.cpr .prv .in{display:flex!important;flex-direction:column;justify-content:center;padding:0 6%}
+html.cpr .prv .nm{font-size:clamp(20px,min(9cqw,14cqh),60px)!important}
+html.cpr .prv .lf{font-size:clamp(12px,min(4.4cqw,6cqh),22px)!important}
+html.cpr .prv .lf em{font-size:clamp(40px,min(19cqw,30cqh),150px)!important}
+html.cpr .prv .pve{font-size:clamp(11px,min(3.8cqw,5.4cqh),18px)!important}
+/* زر الشاشة الخافتة في زاوية مربع الصلاة بالعرض فقط (وفي غيره من نافذة المظهر) */
+.prv .dmx{display:none}
+html.cpr .prv .dmx{all:unset;cursor:pointer;position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut);border:1px solid var(--line)}
+html.cpr .prv .dmx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+/* خيار «شاشة خافتة» مع الثيمات في نافذة المظهر والإعدادات */
+.sws.lg .sw.dm::before{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 14.2A6 6 0 0 1 9.8 7a6 6 0 1 0 7.2 7.2z' fill='%23999'/%3E%3C/svg%3E") center/70% no-repeat;border-color:#777}
+/* الشاشة الخافتة (مثل AOD): أسود حقيقي ونص رمادي خافت يتحرك كل دقيقة لحماية الشاشة، وتتحدّث مرة في الدقيقة فقط */
+.prdim{position:fixed;inset:0;z-index:9999;background:#000;color:#7d7d7d;display:grid;place-items:center;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.prdim .dc{display:flex;flex-direction:column;align-items:center;gap:.5em;text-align:center;transition:transform 1.2s ease;font-variant-numeric:tabular-nums}
+.prdim .ck{font:300 clamp(56px,min(22vw,34vh),190px)/1 var(--body);color:#8c8c8c;direction:ltr;letter-spacing:.02em}
+.prdim .dt{font-size:clamp(13px,min(3.6vw,4.6vh),22px);color:#5e5e5e}
+.prdim .np{font-size:clamp(15px,min(4.4vw,5.6vh),28px);color:#767676}
+.prdim .np b{font-weight:600;color:#8c8c8c}
+html.dimmed body>*:not(.prdim){visibility:hidden}`;
   document.head.appendChild(css);
 
   let strip, lastKey = '';
@@ -347,13 +377,14 @@ html[data-v="prayer"] .views{overflow-y:auto}
     if (!tabEl.offsetParent && !force) return;
     const now = Date.now(), n = next(now), c = city(), T = n.T, ph = phase(now), key = [n.k, n.at, ph.ago, cname(c), is24()].join('|');
     if (!force && key === lastTab) return; lastTab = key;
-    if (!tabEl.firstChild) tabEl.onclick = e => { const b = e.target.closest('[data-tv]'); if (b) { P.tv = b.dataset.tv; try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (x) {} drawTab(true); } else if (e.target.closest('.cy')) openCity(); };
+    if (!tabEl.firstChild) tabEl.onclick = e => { if (e.target.closest('[data-dim]')) return dimOn(); const b = e.target.closest('[data-tv]'); if (b) { P.tv = b.dataset.tv; try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (x) {} drawTab(true); } else if (e.target.closest('.cy')) openCity(); };
     const pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
     /* بعد العشاء تُعرض أوقات الغد (الفجر القادم أولها)؛ والقادمة ملوّنة، وما مضى من اليوم باهت */
     const TT = n.tomorrow ? day(now + 86400000) : T;
     const tv = TV.includes(P.tv) ? P.tv : 'b'; tabEl.dataset.s = tv;
     tabEl.innerHTML = '<div class="in"><div class="pvh"><button class="cy" type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '">' + esc(t('hIn').replace('{c}', cname(c))) + '</button>' +
-      '<span class="pvs" role="group">' + TV.map(k => '<button type="button" data-tv="' + k + '" aria-pressed="' + (k === tv) + '" aria-label="' + (TV.indexOf(k) + 1) + '"><svg viewBox="0 0 24 24"><path d="' + TVI[k] + '"/></svg></button>').join('') + '</span></div>' +
+      '<span class="pvs" role="group">' + TV.map(k => '<button type="button" data-tv="' + k + '" aria-pressed="' + (k === tv) + '" aria-label="' + (TV.indexOf(k) + 1) + '"><svg viewBox="0 0 24 24"><path d="' + TVI[k] + '"/></svg></button>').join('')  + '</span></div>' +
+      '<button type="button" class="dmx" data-dim="1" aria-label="' + esc(t('dim')) + '" title="' + esc(t('dim')) + '"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>' +
       '<div class="pvc"><div class="nm">' + esc(t(NAMES[ph.k])) + '</div>' +
       '<div class="lf">' + esc(t(ph.ago ? 'ago' : 'left')).replace('{t}', '<em>' + leftS(ph.ms) + '</em>') + '</div>' +
       '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pctOf(n, now).toFixed(2) + '%"></i></div>' +
@@ -371,6 +402,39 @@ html[data-v="prayer"] .views{overflow-y:auto}
     const sp = strip && strip.querySelector('button .lf'); if (sp && strip.offsetParent) sp.textContent = ph.ago ? since(ph.ms) : left(ph.ms);
     const em = card && card.offsetParent && card.querySelector('.bg em'); if (em) em.textContent = leftS(ph.ms);
   }
+
+  /* ---------- الشاشة الخافتة (أيوب 2026-12-02): للنوم أو لإبقائها شغالة دون ضرر ----------
+     أسود حقيقي (شاشات OLED لا تضيء الأسود)، ونص رمادي خافت، والكتلة تنتقل قليلًا كل دقيقة فلا يثبت شيء في مكانه (حماية من الاحتراق).
+     تتحدّث مرة في الدقيقة فقط وتتوقف والصفحة مخفية. داخل التطبيق: TrtelNative.dim يبقي الشاشة مضاءة ويخفض سطوع التطبيق وحده ويخفي الأشرطة،
+     ويترك الشاشة تنطفئ كالعادة إن نزلت البطارية عن 15% وهو غير موصول بالشاحن. في المتصفح: Wake Lock إن توفر. اللمس في أي مكان يخرج. */
+  let dimEl = null, dimT = 0, wl = null;
+  const hm = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+  function wake(on) {
+    try { if (window.TrtelNative && TrtelNative.dim) { TrtelNative.dim(!!on); return; } } catch (e) {}
+    try { if (on && navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(x => { wl = x; x.addEventListener('release', () => { wl = null; }); }).catch(() => {});
+      else if (!on && wl) { wl.release(); wl = null; } } catch (e) {}
+  }
+  function dimDraw() {
+    clearTimeout(dimT); if (!dimEl || document.hidden) return;
+    const now = Date.now(), ph = phase(now), d = $('date');
+    dimEl.innerHTML = '<div class="dc"><b class="ck">' + esc(fmt(now)) + '</b>' + (d && d.textContent.trim() ? '<span class="dt">' + esc(d.textContent.trim()) + '</span>' : '') +
+      (P.on ? '<span class="np"><b>' + esc(t(NAMES[ph.k])) + '</b> · ' + esc(t(ph.ago ? 'ago' : 'left').replace('{t}', ph.ago ? hm(ph.ms - 59999) : hm(ph.ms))) + '</span>' : '') + '</div>';
+    const r = () => (Math.random() * 2 - 1).toFixed(2);
+    dimEl.firstChild.style.transform = 'translate(' + r() * 7 + 'vw,' + r() * 9 + 'vh)';
+    dimT = setTimeout(dimDraw, 60000 - now % 60000 + 200);
+  }
+  function dimOn() {
+    if (dimEl) return;
+    dimEl = document.createElement('div'); dimEl.className = 'prdim'; dimEl.setAttribute('role', 'button'); dimEl.setAttribute('aria-label', t('dim'));
+    dimEl.onclick = dimOff; document.body.appendChild(dimEl); document.documentElement.classList.add('dimmed');
+    wake(true); dimDraw();
+  }
+  function dimOff() {
+    if (!dimEl) return; clearTimeout(dimT); wake(false);
+    dimEl.remove(); dimEl = null; document.documentElement.classList.remove('dimmed');
+  }
+  document.addEventListener('visibilitychange', () => { if (!dimEl) return; if (document.hidden) clearTimeout(dimT); else { if (!window.TrtelNative) wake(true); dimDraw(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') dimOff(); });
 
   /* ---------- قسم الإعدادات ---------- */
   let setBox;
@@ -494,10 +558,15 @@ html[data-v="prayer"] .views{overflow-y:auto}
     hjBox.innerHTML = '<span>' + esc(t('hjNote').replace('{d}', dt)).replace('{n}', '<bdi dir="ltr">' + (n > 0 ? '+' : '−') + Math.abs(n) + '</bdi>') + '</span><button type="button">' + esc(t('hjKeep')) + '</button><button type="button" class="r">' + esc(t('hjReset')) + '</button>';
     hjBox.hidden = false;
   }
-  function start() { draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
+  function dimSw() {
+    document.querySelectorAll('#thMenu .sws, [data-view="set"] .sws').forEach(g => { if (g.querySelector('.dm')) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sw dm'; b.setAttribute('aria-label', t('dim')); b.title = t('dim');
+      b.onclick = () => { const m = $('thMenu'); if (m) m.hidden = true; dimOn(); }; g.appendChild(b); });
+  }
+  function start() { dimSw(); if (window.TrCmp) TrCmp(); draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); tickCard(); } }); relocate();
     /* من أغلق التطبيق أو الموقع وهو على تبويب الصلاة يفتح عليه (أيوب 2026-12-01)، إلا إن فُتح برابط لشيء بعينه */
     try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {} }
+  window.TrtelPrayer = { next: () => next(Date.now()), city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
-  window.TrtelPrayer = { next: () => next(Date.now()), city, open: openCity, tab: () => drawTab(true) };
 })();

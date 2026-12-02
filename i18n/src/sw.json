@@ -88,7 +88,7 @@
   "pr_locFail": "Imeshindikana kupata mahali ulipo", "pr_note": "Nyakati hukokotolewa kwenye kifaa chako na zinaweza kutofautiana kwa dakika moja au mbili na ratiba ya msikiti wako.", "pr_ntf": "Kikumbusho cha wakati wa swala", "pr_ntfOn": "Niarifu wakati wa swala unapoingia", "pr_snd": "Kikumbusho", "pr_sndSound": "Sauti na mtetemo",
   "pr_sndVib": "Mtetemo pekee", "pr_sndSil": "Kimya", "pr_pre": "Arifa ya moja kwa moja kabla ya swala", "pr_off": "Imezimwa", "pr_min": "Dakika {n}", "pr_dis": "Arifa hutoweka baada ya",
   "pr_fmtL": "Mfumo wa saa", "pr_h12": "Saa 12 (AM/PM)", "pr_h24": "Saa 24", "pr_fmtAuto": "Kiotomatiki (kulingana na kifaa)", "pr_hIn": "Nyakati za swala {c}", "pr_hjL": "Marekebisho ya tarehe ya Hijria (siku)",
-  "pr_ago": "zimepita {t}", "pr_hjNote": "Leo ni {d} kwa Umm al-Qura, na marekebisho yako ya tarehe ya Hijria ni {n}.", "pr_hjKeep": "Baki nayo", "pr_hjReset": "Rudisha 0", "pr_nh": "Vikumbusho vya fadhila za Qur'ani, Ramadhani na Idi mbili"
+  "pr_ago": "zimepita {t}", "pr_hjNote": "Leo ni {d} kwa Umm al-Qura, na marekebisho yako ya tarehe ya Hijria ni {n}.", "pr_hjKeep": "Baki nayo", "pr_hjReset": "Rudisha 0", "pr_nh": "Vikumbusho vya fadhila za Qur'ani, Ramadhani na Idi mbili", "pr_dim": "Skrini hafifu"
  },
  "m": {
   "trMore": "Lugha nyingine…",
