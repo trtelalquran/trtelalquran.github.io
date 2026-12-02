@@ -506,7 +506,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
         if (e) { e.scrollIntoView({ block: 'center' }); e.classList.add('flash'); } }
       if (canSave) store.set('mushaf:last', JSON.stringify({ p, s: f[0], a: f[1] }));
       history.replaceState(null, '', '#p=' + p);
-      [list[0] - 1, list[list.length - 1] + 1, list[list.length - 1] + 2].forEach(n => { if (n >= 1 && n <= 604) page(n).catch(() => {}); });
+      [list[0] - 2, list[0] - 1, list[list.length - 1] + 1, list[list.length - 1] + 2].forEach(n => { if (n >= 1 && n <= 604) page(n).catch(() => {}); });
     } catch (e) {
       if (my !== seq) return;
       $('pgA').innerHTML = '<div class="err">' + T('errLoad') + '<br><button class="more" type="button" id="retry">' + T('retry') + '</button></div>'; $('pgB').innerHTML = '';
@@ -529,7 +529,14 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 30));
 
-  function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0; show(p); }
+  function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0;
+    if (flipDir && !drag && !calm.matches && slide(flipDir, p)) return; show(p); }
+  /* الأزرار والعجلة ولوحة المفاتيح (أيوب 2026-12-02): نفس انزلاق السحب، الصفحة تخرج والمجاورة تدخل بجانبها */
+  function slide(dir, p) {
+    const sl = sideList(dir); if (!sl || sl.p !== p) return false;
+    flipEnd(); const r = PG.getBoundingClientRect(), side = sidePane(dir, r); if (!side) return false;
+    drag = { r, w: r.width, side }; PG.style.willChange = 'transform'; dragSet(0); void PG.offsetWidth;
+    dragDone(true, 280); return true; }
   function goAyah(s, a, mark) { s = Math.min(114, Math.max(1, s | 0 || 1)); a = Math.min(META.surahs[s - 1][2], Math.max(1, a | 0 || 1));
     if (mark) tag = mark === 2 ? null : [s, a]; /* التتبّع: ومضة فقط بلا وسم */ show(pageOf(s, a), [s, a]); }
 
@@ -544,10 +551,54 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     e.preventDefault(); clearTimeout(wT); wT = setTimeout(() => { wAcc = 0; }, 220);
     wAcc += dy; const now = Date.now(); if (Math.abs(wAcc) < 40 || now - wLast < 420) return;
     wLast = now; const b = wAcc > 0 ? $('next') : $('prev'); wAcc = 0; if (!b.disabled) b.click(); }, { passive: false });
-  // السحب: كتقليب صفحات المصحف (السحب لليمين = الصفحة التالية)
-  let tx = null, ty = 0;
-  $('pages').addEventListener('touchstart', e => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
-  $('pages').addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  /* السحب (أيوب 2026-12-02): الصفحة تتبع الإصبع والتالية تدخل بجانبها، ثم تكمل أو ترجع حسب المسافة والسرعة (السحب لليمين = الصفحة التالية).
+     الصفحة المجاورة من الذاكرة المحمّلة مسبقًا (PAGES_SYNC) فلا تحميل أثناء السحب، ولا شيء يعمل إلا والإصبع على الشاشة.
+     إن لم تكن المجاورة جاهزة، أو مع «تقليل الحركة»، يبقى التقليب القديم عند رفع الإصبع. */
+  let tx = null, ty = 0, drag = null;
+  const GAP = 14, PG = $('pages');
+  function sideList(dir) { // صفحات الجهة المطلوبة: 1 التالية، -1 السابقة
+    if (!shown.length) return null; const T2 = two(), lo = shown[0], hi = shown[shown.length - 1];
+    const p = dir > 0 ? hi + 1 : lo - (T2 ? 2 : 1); if (p < 1 || p > 604) return null;
+    const a = T2 ? p - 1 + (p & 1) : p, l = T2 ? [a, a + 1] : [a];
+    return l.every(n => n > 604 || PAGES_SYNC[n]) ? { p, l } : null; }
+  function sidePane(dir, r) { // r: مكان الصفحة قبل أي إزاحة (يُحفظ عند بدء السحب، فلا تتداخل الصفحتان إن عكس الإصبع اتجاهه)
+    const sl = sideList(dir); if (!sl) return null;
+    const n = PG.cloneNode(false); n.removeAttribute('id'); n.removeAttribute('style'); n.setAttribute('aria-hidden', 'true');
+    Object.assign(n.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', maxWidth: 'none', margin: '0', zIndex: 4, pointerEvents: 'none', willChange: 'transform' });
+    [$('pgA'), $('pgB')].forEach((e, i) => { if (!e.offsetParent) return; const c = e.cloneNode(false), cs = getComputedStyle(e), k = sl.l[i];
+      c.removeAttribute('id'); c.removeAttribute('aria-live'); c.style.display = cs.display; c.style.borderRadius = cs.borderRadius; c.style.overflow = 'hidden';
+      c.innerHTML = k && k <= 604 ? html(PAGES_SYNC[k], k) : ''; n.appendChild(c); });
+    document.body.appendChild(n);
+    /* خط الصفحة المجاورة يُضبط مثل fit() حتى لا يقفز حجمه عند اكتمال التقليب */
+    const kids = [...n.children].filter(c => c.firstChild), wide = wideMQ.matches || INW, ok = () => kids.every(c => c.scrollHeight <= c.clientHeight + 1);
+    let lo = wide ? 14 : 18, hi = wide ? 34 : Math.max(26, Math.min(40, innerWidth / 21)); n.style.setProperty('--fs', hi + 'px');
+    if (!ok()) { while (hi - lo > 0.5) { const m = (lo + hi) / 2; n.style.setProperty('--fs', m + 'px'); if (ok()) lo = m; else hi = m; } n.style.setProperty('--fs', lo + 'px'); }
+    return { n, p: sl.p, dir }; }
+  function dragSet(dx) { PG.style.transform = 'translateX(' + dx + 'px)';
+    if (drag.side) drag.side.n.style.transform = 'translateX(' + (dx - drag.side.dir * (drag.w + GAP)) + 'px)'; }
+  function dragDone(go, ms) {
+    const d = drag; drag = null; if (!d) return; ms = ms || 230;
+    const end = () => { PG.style.transition = PG.style.transform = PG.style.willChange = ''; if (d.side) d.side.n.remove(); };
+    const ease = 'cubic-bezier(.2,.7,.3,1)';
+    PG.style.transition = 'transform ' + ms + 'ms ' + ease; if (d.side) d.side.n.style.transition = PG.style.transition;
+    if (go && d.side) { PG.style.transform = 'translateX(' + d.side.dir * (d.w + GAP) + 'px)'; d.side.n.style.transform = 'translateX(0)';
+      setTimeout(() => { canSave = true; hideResume(); closeSheet(); flipDir = 0; PG.style.visibility = 'hidden'; PG.style.transition = 'none'; PG.style.transform = '';
+        show(d.side.p).finally(() => { PG.style.visibility = ''; end(); }); }, ms);
+    } else { PG.style.transform = 'translateX(0)'; if (d.side) d.side.n.style.transform = 'translateX(' + (-d.side.dir * (d.w + GAP)) + 'px)'; setTimeout(end, ms); }
+  }
+  PG.addEventListener('touchstart', e => { if (drag) return; if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+  PG.addEventListener('touchmove', e => { if (tx == null || e.touches.length !== 1) return;
+    const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty, now = performance.now();
+    if (!drag) { if (calm.matches || Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      flipEnd(); const r = PG.getBoundingClientRect(); drag = { r, w: r.width, side: null, v: 0, lx: t.clientX, lt: now }; PG.style.willChange = 'transform'; }
+    e.preventDefault();
+    const dir = dx > 0 ? 1 : -1;
+    if (!drag.side || drag.side.dir !== dir) { if (drag.side) drag.side.n.remove(); drag.side = sidePane(dir, drag.r); }
+    const dt = now - drag.lt; if (dt > 0) drag.v = drag.v * .5 + (t.clientX - drag.lx) / dt * .5; drag.lx = t.clientX; drag.lt = now;
+    dragSet(drag.side ? dx : dx * .25); }, { passive: false });
+  PG.addEventListener('touchcancel', () => { tx = null; dragDone(false); }, { passive: true });
+  PG.addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (drag) { const d = drag, fast = Math.abs(d.v) > .45 && Math.sign(d.v) === Math.sign(dx); dragDone(!!d.side && (Math.abs(dx) > d.w * .28 || fast)); return; }
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) (dx > 0 ? $('next') : $('prev')).click(); }, { passive: true });
 
   /* ---------- تحديد آية: نسخ، علامة توقف، التفسير ---------- */
