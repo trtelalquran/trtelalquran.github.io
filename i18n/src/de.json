@@ -165,7 +165,7 @@
     "pr_locFail": "Standort konnte nicht ermittelt werden", "pr_note": "Die Zeiten werden auf Ihrem Gerät berechnet und können um ein bis zwei Minuten vom Kalender Ihrer Moschee abweichen.", "pr_ntf": "Gebetszeit-Hinweis", "pr_ntfOn": "Zur Gebetszeit benachrichtigen", "pr_snd": "Hinweis", "pr_sndSound": "Ton und Vibration",
     "pr_sndVib": "Nur Vibration", "pr_sndSil": "Lautlos", "pr_pre": "Live-Benachrichtigung vor dem Gebet", "pr_off": "Aus", "pr_min": "{n} Min.", "pr_dis": "Benachrichtigung verschwindet nach",
     "pr_fmtL": "Zeitformat", "pr_h12": "12 Stunden", "pr_h24": "24 Stunden", "pr_fmtAuto": "Automatisch (wie Gerät)", "pr_hIn": "Gebetszeiten in {c}", "pr_hjL": "Hidschri-Datum anpassen (Tage)",
-    "pr_ago": "vor {t}", "pr_hjNote": "Heute ist laut Umm al-Qura der {d}, und deine Hidschri-Anpassung ist {n}.", "pr_hjKeep": "Beibehalten", "pr_hjReset": "Auf 0 zurücksetzen", "pr_nh": "Hinweise zu den Vorzügen von Koran, Ramadan und den beiden Eid-Festen"
+    "pr_ago": "vor {t}", "pr_hjNote": "Heute ist laut Umm al-Qura der {d}, und deine Hidschri-Anpassung ist {n}.", "pr_hjKeep": "Beibehalten", "pr_hjReset": "Auf 0 zurücksetzen", "pr_nh": "Hinweise zu den Vorzügen von Koran, Ramadan und den beiden Eid-Festen", "pr_dim": "Gedimmter Bildschirm"
   },
   "m": {
     "trMore": "Weitere Sprachen…",
