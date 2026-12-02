@@ -1289,10 +1289,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function paint(t) { if (!cur) return; const it = cur.items[cur.idx]; $('tm').textContent = fmt(Math.min(t, it.d)) + ' / ' + fmt(it.d); }
   const isLoaded = () => !!loaded && cur && loaded.key === cur.key && loaded.idx === cur.idx;
 
-  // التشغيل من سيرفر ترتيل أولًا؛ عند أول فشل منه ننتقل إلى الأرشيف ونبقى عليه بقية الجلسة
+  // التشغيل من سيرفر ترتيل أولًا؛ إن تعثّر ننتقل إلى الأرشيف عشر دقائق ثم نرجع لسيرفر ترتيل
   const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
-  let useSrv = true, lastOff = 0;
-  const srvUrl = u => (useSrv && u.indexOf(ARCH) === 0) ? SRV + u.slice(ARCH.length) : u;
+  let srvOffUntil = 0, lastOff = 0, retry = null;
+  const srvUrl = u => (Date.now() >= srvOffUntil && u.indexOf(ARCH) === 0) ? SRV + u.slice(ARCH.length) : u;
   function load(i, offset) {
     cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
@@ -1349,11 +1349,19 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     else load((cur.idx + 1) % n, 0);
   };
   audio.onerror = () => { if (!audio.src || !cur || (audio.error && audio.error.code === 1)) return;
-    if (useSrv && audio.src.indexOf(SRV) === 0) { useSrv = false; if (cur.radio && cur.live) goLive(); else load(cur.idx, audio.currentTime || lastOff); return; }
     switching = false;
-    if (!navigator.onLine) { wantPlay = false; audio.pause(); toast(T('offPlay')); return; }   // بدون إنترنت: لا نتنقل بين المقاطع بلا فائدة (التلاوات المحفوظة تعمل من «تحميلاتي»)
+    if (!navigator.onLine) { wantPlay = false; audio.pause(); toast(T('offPlay')); return; }
+    // تعثّر التحميل (انقطاع لحظي أو خادم بطيء): نكمل نفس التلاوة من نفس الثانية من المصدر الآخر بدل تخطيها،
+    // والإذاعة المباشرة ترجع لموضع البث الآن فتبقى على وقته
+    const k = cur.key, i = cur.idx, at = audio.currentTime || lastOff;
+    if (!retry || retry.k !== k || retry.i !== i) retry = { k, i, n: 0 };
+    if (retry.n < 4) {
+      srvOffUntil = audio.src.indexOf(SRV) === 0 ? Date.now() + 600000 : 0;
+      setTimeout(() => { if (cur && cur.key === k && cur.idx === i && wantPlay) { if (cur.radio && cur.live) goLive(); else load(i, at); } }, retry.n++ ? 2000 : 0);
+      return;
+    }   // بدون إنترنت: لا نتنقل بين المقاطع بلا فائدة (التلاوات المحفوظة تعمل من «تحميلاتي»)
     toast(T('loadErr'));
-    const k = cur.key, i = cur.idx; setTimeout(() => { if (cur && cur.key === k && cur.idx === i && wantPlay) { if (cur.radio) cur.live = false; load((i + 1) % cur.items.length, 0); } }, 3000); };
+    setTimeout(() => { if (cur && cur.key === k && cur.idx === i && wantPlay) { if (cur.radio) cur.live = false; load((i + 1) % cur.items.length, 0); } }, 3000); };
 
   let ptN = 0;
   setInterval(() => {
