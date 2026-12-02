@@ -528,7 +528,14 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 30));
 
-  function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0; show(p); }
+  function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0;
+    if (flipDir && !drag && !calm.matches && slide(flipDir, p)) return; show(p); }
+  /* الأزرار والعجلة ولوحة المفاتيح (أيوب 2026-12-02): نفس انزلاق السحب، الصفحة تخرج والمجاورة تدخل بجانبها */
+  function slide(dir, p) {
+    const sl = sideList(dir); if (!sl || sl.p !== p) return false;
+    flipEnd(); const r = PG.getBoundingClientRect(), side = sidePane(dir, r); if (!side) return false;
+    drag = { r, w: r.width, side }; PG.style.willChange = 'transform'; dragSet(0); void PG.offsetWidth;
+    dragDone(true, 280); return true; }
   function goAyah(s, a, mark) { s = Math.min(114, Math.max(1, s | 0 || 1)); a = Math.min(META.surahs[s - 1][2], Math.max(1, a | 0 || 1));
     if (mark) tag = mark === 2 ? null : [s, a]; /* التتبّع: ومضة فقط بلا وسم */ show(pageOf(s, a), [s, a]); }
 
@@ -553,9 +560,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const p = dir > 0 ? hi + 1 : lo - (T2 ? 2 : 1); if (p < 1 || p > 604) return null;
     const a = T2 ? p - 1 + (p & 1) : p, l = T2 ? [a, a + 1] : [a];
     return l.every(n => n > 604 || PAGES_SYNC[n]) ? { p, l } : null; }
-  function sidePane(dir) {
+  function sidePane(dir, r) { // r: مكان الصفحة قبل أي إزاحة (يُحفظ عند بدء السحب، فلا تتداخل الصفحتان إن عكس الإصبع اتجاهه)
     const sl = sideList(dir); if (!sl) return null;
-    const r = PG.getBoundingClientRect(), n = PG.cloneNode(false); n.removeAttribute('id'); n.setAttribute('aria-hidden', 'true');
+    const n = PG.cloneNode(false); n.removeAttribute('id'); n.removeAttribute('style'); n.setAttribute('aria-hidden', 'true');
     Object.assign(n.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', maxWidth: 'none', margin: '0', zIndex: 4, pointerEvents: 'none', willChange: 'transform' });
     [$('pgA'), $('pgB')].forEach((e, i) => { if (!e.offsetParent) return; const c = e.cloneNode(false), cs = getComputedStyle(e), k = sl.l[i];
       c.removeAttribute('id'); c.removeAttribute('aria-live'); c.style.display = cs.display; c.style.borderRadius = cs.borderRadius; c.style.overflow = 'hidden';
@@ -568,10 +575,10 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     return { n, p: sl.p, dir }; }
   function dragSet(dx) { PG.style.transform = 'translateX(' + dx + 'px)';
     if (drag.side) drag.side.n.style.transform = 'translateX(' + (dx - drag.side.dir * (drag.w + GAP)) + 'px)'; }
-  function dragDone(go) {
-    const d = drag; drag = null; if (!d) return;
+  function dragDone(go, ms) {
+    const d = drag; drag = null; if (!d) return; ms = ms || 230;
     const end = () => { PG.style.transition = PG.style.transform = PG.style.willChange = ''; if (d.side) d.side.n.remove(); };
-    const ms = 230, ease = 'cubic-bezier(.2,.7,.3,1)';
+    const ease = 'cubic-bezier(.2,.7,.3,1)';
     PG.style.transition = 'transform ' + ms + 'ms ' + ease; if (d.side) d.side.n.style.transition = PG.style.transition;
     if (go && d.side) { PG.style.transform = 'translateX(' + d.side.dir * (d.w + GAP) + 'px)'; d.side.n.style.transform = 'translateX(0)';
       setTimeout(() => { canSave = true; hideResume(); closeSheet(); flipDir = 0; PG.style.visibility = 'hidden'; PG.style.transition = 'none'; PG.style.transform = '';
@@ -582,10 +589,10 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   PG.addEventListener('touchmove', e => { if (tx == null || e.touches.length !== 1) return;
     const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty, now = performance.now();
     if (!drag) { if (calm.matches || Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      flipEnd(); drag = { w: PG.getBoundingClientRect().width, side: null, v: 0, lx: t.clientX, lt: now }; PG.style.willChange = 'transform'; }
+      flipEnd(); const r = PG.getBoundingClientRect(); drag = { r, w: r.width, side: null, v: 0, lx: t.clientX, lt: now }; PG.style.willChange = 'transform'; }
     e.preventDefault();
     const dir = dx > 0 ? 1 : -1;
-    if (!drag.side || drag.side.dir !== dir) { if (drag.side) drag.side.n.remove(); drag.side = sidePane(dir); }
+    if (!drag.side || drag.side.dir !== dir) { if (drag.side) drag.side.n.remove(); drag.side = sidePane(dir, drag.r); }
     const dt = now - drag.lt; if (dt > 0) drag.v = drag.v * .5 + (t.clientX - drag.lx) / dt * .5; drag.lx = t.clientX; drag.lt = now;
     dragSet(drag.side ? dx : dx * .25); }, { passive: false });
   PG.addEventListener('touchcancel', () => { tx = null; dragDone(false); }, { passive: true });
