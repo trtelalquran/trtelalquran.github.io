@@ -19,7 +19,7 @@
   "nextBtn": "Sura următoare", "mus": "Mushaf", "musL": "Deschide Mushaful la această sură", "backLive": "Înapoi la transmisia live", "surahW": "Sura",
   "lblMus": "Mushaf", "lblYear": "Anul", "lblList": "Lista",
   "allImams": "Radioul tuturor imamilor", "allImamsSub": "Fiecare sură recitată de alt imam",
-  "allTar": "Radio Tarawih", "allTarSub": "Fiecare sură din alt an", "hintTar": "Fiecare sură din alt an, când mai vechi, când mai recent",
+  "allTar": "Radio Tarawih", "allTarSub": "Fiecare sură din alt an", "hintTar": "Fiecare sură din alt an",
   "hintDragDial": "Trage indicatorul pentru a alege sura", "hintDragBar": "Trage bara pentru a alege sura",
   "dragOff": "Indicatorul se mișcă odată cu tine când alegi un Mushaf sau un an", "dragOffBar": "Bara poate fi trasă când alegi un Mushaf sau un an",
   "ofN": "Sura {n} din 114", "ayat": "Versete", "ayah": "Versetul", "tarY": "Tarawih {y} H",

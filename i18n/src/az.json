@@ -19,7 +19,7 @@
   "nextBtn": "Növbəti surə", "mus": "Müshəf", "musL": "Müshəfi bu surədə aç", "backLive": "Canlı yayıma qayıt", "surahW": "{s} surəsi",
   "lblMus": "Müshəf", "lblYear": "İl", "lblList": "Siyahı",
   "allImams": "Bütün imamların radiosu", "allImamsSub": "Hər surə fərqli imamın qiraətində",
-  "allTar": "Təravih radiosu", "allTarSub": "Hər surə fərqli ildən", "hintTar": "Hər surə fərqli ildən: gah köhnə, gah yeni",
+  "allTar": "Təravih radiosu", "allTarSub": "Hər surə fərqli ildən", "hintTar": "Hər surə fərqli ildən",
   "hintDragDial": "Surə seçmək üçün göstəricini sürüşdürün", "hintDragBar": "Surə seçmək üçün zolağı sürüşdürün",
   "dragOff": "Müshəf və ya il seçdikdə göstərici hərəkət edir", "dragOffBar": "Müshəf və ya il seçdikdə zolağı sürüşdürmək olar",
   "ofN": "Surə {n} / 114", "ayat": "Ayələr", "ayah": "Ayə", "tarY": "Təravih {y} h.q.",

@@ -41,7 +41,7 @@
     "allImamsSub": "Cada sura recitada por un imam distinto",
     "allTar": "Radio de Tarawih",
     "allTarSub": "Cada sura de un año distinto",
-    "hintTar": "Cada sura procede de un año distinto, unas veces antiguo y otras reciente",
+    "hintTar": "Cada sura de un año distinto",
     "hintDragDial": "Arrastra el indicador para elegir una sura",
     "hintDragBar": "Arrastra la barra para elegir una sura",
     "dragOff": "Puedes mover el indicador cuando eliges un Mushaf o un año",

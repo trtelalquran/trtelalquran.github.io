@@ -19,7 +19,7 @@
   "nextBtn": "Keyingi sura", "mus": "Musʼhaf", "musL": "Musʼhafni shu surada ochish", "backLive": "Jonli efirga qaytish", "surahW": "{s} surasi",
   "lblMus": "Musʼhaf", "lblYear": "Yil", "lblList": "Roʻyxat",
   "allImams": "Barcha imomlar radiosi", "allImamsSub": "Har bir sura boshqa imom qiroatida",
-  "allTar": "Taroveh radiosi", "allTarSub": "Har bir sura boshqa yildan", "hintTar": "Har bir sura boshqa yildan: goh eski, goh yangi",
+  "allTar": "Taroveh radiosi", "allTarSub": "Har bir sura boshqa yildan", "hintTar": "Har bir sura boshqa yildan",
   "hintDragDial": "Sura tanlash uchun koʻrsatkichni suring", "hintDragBar": "Sura tanlash uchun chiziqni suring",
   "dragOff": "Musʼhaf yoki yil tanlaganingizda koʻrsatkich harakatlanadi", "dragOffBar": "Musʼhaf yoki yil tanlaganingizda chiziqni surish mumkin",
   "ofN": "114 suradan {n}-sura", "ayat": "Oyatlar", "ayah": "Oyat", "tarY": "Taroveh {y} h.",

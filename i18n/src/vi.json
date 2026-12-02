@@ -19,7 +19,7 @@
   "nextBtn": "Surah tiếp theo", "mus": "Mushaf", "musL": "Mở Mushaf tại surah này", "backLive": "Quay lại phát trực tiếp", "surahW": "Surah",
   "lblMus": "Mushaf", "lblYear": "Năm", "lblList": "Danh sách",
   "allImams": "Radio của tất cả các imam", "allImamsSub": "Mỗi surah do một imam khác nhau xướng đọc",
-  "allTar": "Radio Tarawih", "allTarSub": "Mỗi surah từ một năm khác nhau", "hintTar": "Mỗi surah từ một năm khác nhau, xen kẽ năm cũ và năm gần đây",
+  "allTar": "Radio Tarawih", "allTarSub": "Mỗi surah từ một năm khác nhau", "hintTar": "Mỗi surah từ một năm khác nhau",
   "hintDragDial": "Kéo vòng xoay để chọn surah", "hintDragBar": "Kéo thanh trượt để chọn surah",
   "dragOff": "Vòng xoay di chuyển theo bạn khi chọn một Mushaf hoặc một năm", "dragOffBar": "Có thể kéo thanh trượt khi chọn một Mushaf hoặc một năm",
   "ofN": "Surah {n} trên 114", "ayat": "Các câu", "ayah": "Câu", "tarY": "Tarawih năm {y} H",

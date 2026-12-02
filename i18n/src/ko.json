@@ -19,7 +19,7 @@
   "nextBtn": "다음 수라", "mus": "무스하프", "musL": "이 수라를 무스하프에서 열기", "backLive": "실시간 방송으로 돌아가기", "surahW": "수라",
   "lblMus": "무스하프", "lblYear": "연도", "lblList": "목록",
   "allImams": "모든 이맘 라디오", "allImamsSub": "수라마다 다른 이맘의 낭송", "allTar": "타라위 라디오", "allTarSub": "수라마다 다른 해의 낭송",
-  "hintTar": "수라마다 다른 해의 낭송을, 옛 해와 최근 해를 번갈아 가며",
+  "hintTar": "수라마다 다른 해의 낭송",
   "hintDragDial": "다이얼을 끌어 수라를 선택하세요", "hintDragBar": "막대를 끌어 수라를 선택하세요",
   "dragOff": "무스하프나 연도를 선택하면 다이얼을 움직일 수 있습니다", "dragOffBar": "무스하프나 연도를 선택하면 막대를 끌 수 있습니다",
   "ofN": "114개 중 {n}번째 수라", "ayat": "아야", "ayah": "아야", "tarY": "히즈라력 {y}년 타라위",

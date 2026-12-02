@@ -19,7 +19,7 @@
   "nextBtn": "Sureja tjetër", "mus": "Mus'hafi", "musL": "Hape Mus'hafin te kjo sure", "backLive": "Kthehu te transmetimi i drejtpërdrejtë", "surahW": "Sureja",
   "lblMus": "Mus'hafi", "lblYear": "Viti", "lblList": "Lista",
   "allImams": "Radioja e të gjithë imamëve", "allImamsSub": "Çdo sure nga një imam tjetër",
-  "allTar": "Radioja e teravive", "allTarSub": "Çdo sure nga një vit tjetër", "hintTar": "Çdo sure nga një vit tjetër, herë e vjetër, herë e re",
+  "allTar": "Radioja e teravive", "allTarSub": "Çdo sure nga një vit tjetër", "hintTar": "Çdo sure nga një vit tjetër",
   "hintDragDial": "Tërhiqni treguesin për të zgjedhur suren", "hintDragBar": "Tërhiqni shiritin për të zgjedhur suren",
   "dragOff": "Treguesi lëviz kur zgjidhni një Mus'haf ose një vit", "dragOffBar": "Shiriti mund të tërhiqet kur zgjidhni një Mus'haf ose një vit",
   "ofN": "Sureja {n} nga 114", "ayat": "Ajetet", "ayah": "Ajeti", "tarY": "Teravitë {y} h.",

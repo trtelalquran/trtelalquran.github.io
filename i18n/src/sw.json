@@ -19,7 +19,7 @@
   "nextBtn": "Sura inayofuata", "mus": "Msahafu", "musL": "Fungua Msahafu kwenye sura hii", "backLive": "Rudi kwenye matangazo mubashara", "surahW": "Sura",
   "lblMus": "Msahafu", "lblYear": "Mwaka", "lblList": "Orodha",
   "allImams": "Redio ya maimamu wote", "allImamsSub": "Kila sura kwa sauti ya imamu tofauti",
-  "allTar": "Redio ya Tarawehe", "allTarSub": "Kila sura kutoka mwaka tofauti", "hintTar": "Kila sura kutoka mwaka tofauti, mara ya zamani, mara ya karibuni",
+  "allTar": "Redio ya Tarawehe", "allTarSub": "Kila sura kutoka mwaka tofauti", "hintTar": "Kila sura kutoka mwaka tofauti",
   "hintDragDial": "Buruta kiashiria ili uchague sura", "hintDragBar": "Buruta upau ili uchague sura",
   "dragOff": "Kiashiria kinasogea unapochagua Msahafu au mwaka", "dragOffBar": "Upau unaweza kuburutwa unapochagua Msahafu au mwaka",
   "ofN": "Sura ya {n} kati ya 114", "ayat": "Aya", "ayah": "Aya", "tarY": "Tarawehe {y} H",
