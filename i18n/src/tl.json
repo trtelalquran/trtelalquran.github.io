@@ -19,7 +19,7 @@
   "nextBtn": "Susunod na surah", "mus": "Mushaf", "musL": "Buksan ang Mushaf sa surah na ito", "backLive": "Bumalik sa live", "surahW": "Surah",
   "lblMus": "Mushaf", "lblYear": "Taon", "lblList": "Listahan",
   "allImams": "Radyo ng lahat ng imam", "allImamsSub": "Bawat surah ay binibigkas ng ibang imam",
-  "allTar": "Radyo ng Tarawih", "allTarSub": "Bawat surah ay mula sa ibang taon", "hintTar": "Bawat surah ay mula sa ibang taon, salitan ang luma at ang bago",
+  "allTar": "Radyo ng Tarawih", "allTarSub": "Bawat surah ay mula sa ibang taon", "hintTar": "Bawat surah ay mula sa ibang taon",
   "hintDragDial": "I-drag ang dial para pumili ng surah", "hintDragBar": "I-drag ang bar para pumili ng surah",
   "dragOff": "Gumagalaw ang dial kasabay mo kapag pumili ka ng Mushaf o taon", "dragOffBar": "Maaaring i-drag ang bar kapag pumili ka ng Mushaf o taon",
   "ofN": "Surah {n} sa 114", "ayat": "Mga ayah", "ayah": "Ayah", "tarY": "Tarawih {y} H",

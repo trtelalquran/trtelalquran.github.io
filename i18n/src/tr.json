@@ -19,7 +19,7 @@
   "nextBtn": "Sonraki sure", "mus": "Mushaf", "musL": "Mushafı bu surede aç", "backLive": "Canlı yayına dön", "surahW": "Sure",
   "lblMus": "Mushaf", "lblYear": "Yıl", "lblList": "Liste",
   "allImams": "Tüm imamların radyosu", "allImamsSub": "Her sure farklı bir imamın sesinden",
-  "allTar": "Teravih radyosu", "allTarSub": "Her sure farklı bir yıldan", "hintTar": "Her sure farklı bir yıldan; bir eski, bir yeni",
+  "allTar": "Teravih radyosu", "allTarSub": "Her sure farklı bir yıldan", "hintTar": "Her sure farklı bir yıldan",
   "hintDragDial": "Sure seçmek için göstergeyi sürükleyin", "hintDragBar": "Sure seçmek için çubuğu sürükleyin",
   "dragOff": "Bir mushaf veya yıl seçtiğinizde gösterge sizinle birlikte hareket eder", "dragOffBar": "Bir mushaf veya yıl seçtiğinizde çubuk sürüklenebilir",
   "ofN": "114 sureden {n}. sure", "ayat": "Ayetler", "ayah": "Ayet", "tarY": "Teravih {y} H",

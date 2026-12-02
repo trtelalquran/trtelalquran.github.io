@@ -19,7 +19,7 @@
   "nextBtn": "Sura ta gaba", "mus": "Mushafi", "musL": "Buɗe Mushafi a wannan surar", "backLive": "Koma zuwa watsawa kai tsaye", "surahW": "Sura",
   "lblMus": "Mushafi", "lblYear": "Shekara", "lblList": "Jeri",
   "allImams": "Rediyon dukkan limamai", "allImamsSub": "Kowace sura da muryar liman daban",
-  "allTar": "Rediyon Tarawihi", "allTarSub": "Kowace sura daga shekara daban", "hintTar": "Kowace sura daga shekara daban, wani lokaci tsohuwa, wani lokaci sabuwa",
+  "allTar": "Rediyon Tarawihi", "allTarSub": "Kowace sura daga shekara daban", "hintTar": "Kowace sura daga shekara daban",
   "hintDragDial": "Ja alamar don zaɓar sura", "hintDragBar": "Ja sandar don zaɓar sura",
   "dragOff": "Alamar tana motsawa idan ka zaɓi Mushafi ko shekara", "dragOffBar": "Ana iya jan sandar idan ka zaɓi Mushafi ko shekara",
   "ofN": "Sura ta {n} cikin 114", "ayat": "Ayoyi", "ayah": "Aya", "tarY": "Tarawihi {y} H",

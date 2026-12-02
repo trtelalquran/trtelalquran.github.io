@@ -19,7 +19,7 @@
   "nextBtn": "Surah berikutnya", "mus": "Mushaf", "musL": "Buka Mushaf pada surah ini", "backLive": "Kembali ke siaran langsung", "surahW": "Surah",
   "lblMus": "Mushaf", "lblYear": "Tahun", "lblList": "Daftar",
   "allImams": "Radio semua imam", "allImamsSub": "Setiap surah dibacakan imam yang berbeda",
-  "allTar": "Radio Tarawih", "allTarSub": "Setiap surah dari tahun yang berbeda", "hintTar": "Setiap surah dari tahun yang berbeda, bergantian lama dan baru",
+  "allTar": "Radio Tarawih", "allTarSub": "Setiap surah dari tahun yang berbeda", "hintTar": "Setiap surah dari tahun yang berbeda",
   "hintDragDial": "Geser penunjuk untuk memilih surah", "hintDragBar": "Geser bilah untuk memilih surah",
   "dragOff": "Penunjuk ikut bergerak saat Anda memilih mushaf atau tahun", "dragOffBar": "Bilah dapat digeser saat Anda memilih mushaf atau tahun",
   "ofN": "Surah ke-{n} dari 114", "ayat": "Ayat", "ayah": "Ayat", "tarY": "Tarawih {y} H",

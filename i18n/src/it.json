@@ -19,7 +19,7 @@
   "nextBtn": "Sura successiva", "mus": "Mushaf", "musL": "Apri il Mushaf a questa sura", "backLive": "Torna alla diretta", "surahW": "Sura",
   "lblMus": "Mushaf", "lblYear": "Anno", "lblList": "Elenco",
   "allImams": "Radio di tutti gli imam", "allImamsSub": "Ogni sura recitata da un imam diverso",
-  "allTar": "Radio delle Tarawih", "allTarSub": "Ogni sura da un anno diverso", "hintTar": "Ogni sura da un anno diverso, a volte meno recente, a volte più recente",
+  "allTar": "Radio delle Tarawih", "allTarSub": "Ogni sura da un anno diverso", "hintTar": "Ogni sura da un anno diverso",
   "hintDragDial": "Trascina l’indicatore per scegliere una sura", "hintDragBar": "Trascina la barra per scegliere una sura",
   "dragOff": "L’indicatore si sposta con te quando scegli un Mushaf o un anno", "dragOffBar": "La barra si può trascinare quando scegli un Mushaf o un anno",
   "ofN": "Sura {n} di 114", "ayat": "Versetti", "ayah": "Versetto", "tarY": "Tarawih {y} H",
