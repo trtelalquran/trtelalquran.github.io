@@ -1293,6 +1293,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
   let srvOffUntil = 0, lastOff = 0, retry = null;
   const srvUrl = u => (Date.now() >= srvOffUntil && u.indexOf(ARCH) === 0) ? SRV + u.slice(ARCH.length) : u;
+  // مستوى الصوت لكل مقطع من gain.json (المفتاح: «معرّف الأرشيف/اسم الملف»، القيمة ديسيبل سالبة). تخفيض فقط، ولا تُلمس الملفات. iOS يتجاهل volume
+  let GAIN = {}; const gKey = u => { try { return decodeURIComponent(u).split('?')[0].split('/').slice(-2).join('/'); } catch (e) { return ''; } };
+  const applyGain = a => { const g = GAIN[gKey(a.currentSrc || a.src)]; if (g < 0) { a.volume = Math.pow(10, g / 20); a.__g = 1; } else if (a.__g) { a.volume = 1; a.__g = 0; } };
+  audio.addEventListener('play', () => applyGain(audio));
   function load(i, offset) {
     cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
@@ -1893,7 +1897,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
     themeFrame(f);
-    d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } }, true);
+    d.addEventListener('play', e => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } if (e.target && e.target.tagName === 'AUDIO') applyGain(e.target); }, true);
     // الروابط الخارجية (الأرشيف، ملفات التحميل) تفتح خارج الإطار فلا يعلق الزائر داخله
     d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.origin && a.origin !== location.origin && /^https?:$/.test(a.protocol)) a.target = '_blank'; }, true);
     upHead();
@@ -1940,6 +1944,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   getJ('links.json').then(j => { LINKS = j.links; renderLinks(); }).catch(() => {});
   getJ('lists.json').then(j => { LISTS = j; renderLists(); renderPls(); }).catch(() => {});
   getJ('stations.json').then(j => { STN = j; if (st.station !== 'trtel') use(); }).catch(() => {});
+  getJ('gain.json').then(j => { GAIN = j || {}; }).catch(() => {});
   getJ('playlist.json').then(j => { PLAY = j; if (st.station === 'trtel') use(); }).catch(() => { toast(T('plErr')); });
 
   setTheme(theme(), false);
