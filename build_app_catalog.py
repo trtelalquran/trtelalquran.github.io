@@ -150,6 +150,11 @@ def build_i18n():
             "tarawih": re.sub(r"<small>.*", "", t.get("tabTar", "")).strip(),
             "reciters": P.get("navRec", ""),
             "various": P.get("whoVarious", ""),
+            # الإذاعتان المتزامنتان في أندرويد أوتو (stations.json)
+            "allImams": t.get("allImams", ""),
+            "allImamsSub": t.get("allImamsSub", ""),
+            "allTar": t.get("allTar", ""),
+            "allTarSub": t.get("allTarSub", ""),
         }
         out[L["code"]] = {"s": L["s"], "rec": L["rec"], "x": L["x"], "ui": ui}
     # لغات بلا واجهة مترجمة: تفتح بلغة بلدها الرسمية (base) كما في الموقع
