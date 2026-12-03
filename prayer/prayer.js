@@ -9,7 +9,7 @@
     h: 'أوقات الصلاة', hIn: 'مواقيت الصلاة في {c}', show: 'إظهار أوقات الصلاة', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
     fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', ago: 'مضى {t}', hjNote: 'اليوم {d} بتقويم أم القرى، وتعديلك للتاريخ الهجري {n}', hjKeep: 'إبقاء', hjReset: 'إرجاع للصفر', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
-    ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت', nh: 'إشعارات فضائل القرآن ورمضان والعيدين',
+    ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', nt: 'الإشعارات', ntPr: 'مواقيت الصلوات', ntLive: 'الإشعار الحي قبل الصلاة', preW: 'يبدأ قبل الأذان بـ', ntEv: 'المناسبات', ntEvD: 'تذكير بدخول رمضان، والعشر الأواخر منه، وعيد الفطر، وعشر ذي الحجة، ويوم عرفة، وعيد الأضحى، حسب رؤية الهلال أو تقويم أم القرى، مع تعديل التاريخ الهجري في إعداداتك.', ntGen: 'الإشعارات العامة', ntGenD: 'آية من فضائل القرآن كل جمعة قبل الصلاة بساعة، وليلة الجمعة بعد العشاء تذكير بالصلاة على النبي ﷺ.', ntOnN: '{n} من 4 مفعّلة', prs: 'إعداد مواقيت الصلوات', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت', nh: 'إشعارات فضائل القرآن ورمضان والعيدين',
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
     m_kuwait: 'الكويت', m_qatar: 'قطر', m_singapore: 'سنغافورة وماليزيا وإندونيسيا', m_turkey: 'رئاسة الشؤون الدينية التركية', m_isna: 'أمريكا الشمالية',
@@ -19,7 +19,7 @@
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
     fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', ago: '{t} ago', hjNote: 'Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.', hjKeep: 'Keep', hjReset: 'Reset to 0', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
-    ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent', nh: 'Virtues of the Quran, Ramadan and Eid notifications',
+    ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', nt: 'Notifications', ntPr: 'Prayer times', ntLive: 'Live notification before prayer', preW: 'Starts before the adhan by', ntEv: 'Occasions', ntEvD: 'Reminders for the start of Ramadan and its last ten nights, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha, by moon sighting or the Umm al-Qura calendar, with the Hijri date adjustment in your settings.', ntGen: 'General notifications', ntGenD: 'A verse on the virtues of the Quran every Friday, an hour before the prayer, and on Thursday night after Isha a reminder to send blessings upon the Prophet ﷺ.', ntOnN: '{n} of 4 on', prs: 'Prayer time settings', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent', nh: 'Virtues of the Quran, Ramadan and Eid notifications',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
     m_kuwait: 'Kuwait', m_qatar: 'Qatar', m_singapore: 'Singapore, Malaysia and Indonesia', m_turkey: 'Diyanet (Türkiye)', m_isna: 'North America (ISNA)',
@@ -32,9 +32,11 @@
   const NATIVE = window.TrtelNative && typeof window.TrtelNative.prayer === 'function' ? window.TrtelNative : null;
 
   /* ---------- الإعدادات ---------- */
-  const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', nsound: 'sound', pre: 15, dismiss: 30, h24: 'auto', hijri: 0 };
+  const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', nsound: 'sound', gen: true, ev: true, pre: 15, dismiss: 30, h24: 'auto', hijri: 0 };
   let P = Object.assign({}, DEF);
   try { Object.assign(P, JSON.parse(localStorage.getItem('prayer') || '{}')); } catch (e) {}
+  /* الإشعار الحي صار بندًا مستقلًا عن تنبيه الأذان (2026-12-03): من لم يفعّل التنبيه لا يبدأ عنده الإشعار الحي فجأة */
+  if (!P.nv) { if (!P.notify) P.pre = 0; P.nv = 1; try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (e) {} }
   /* تعديل التاريخ الهجري −2…+2 يوم: يطبَّق على التاريخ المعروض في أعلى الصفحة (يقرؤه index.html من window.TrHijri) ويُرسل للتطبيق */
   const hj = () => Math.max(-2, Math.min(2, Math.round(+P.hijri || 0)));
   window.TrHijri = hj();
@@ -66,7 +68,7 @@
     try {
       NATIVE.prayer(JSON.stringify({
         on: !!P.on, lat: c.lat, lng: c.lng, tz: c.tz, city: cname(c), method: method(c), hanafi: hanafi(c),
-        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj(),
+        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', esound: P.esound || P.nsound || 'sound', gen: P.gen !== false, ev: P.ev !== false, pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj(),
         /* مدينة مبدئية لم يخترها المستخدم: التطبيق يقدّر إشعاري الجمعة بساعة الجوال إن كانت منطقته غير منطقة المدينة */ guess: !!c.guess
       }));
     } catch (e) {}
@@ -184,6 +186,9 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
 :root[data-theme="dark"] .prset .tg:checked{background:var(--gold)}
 .prset .nt{color:var(--mut);font-size:12.5px;padding:10px 4px 0;line-height:1.7}
 .prset h3{font:700 14px var(--body);color:var(--mut);margin:18px 4px 2px}
+.prset .mlist{margin-top:2px}.prset .mlist small{color:var(--mut);font-size:12.5px;font-weight:400}.prset.gen{margin-bottom:18px}
+.ntp .row.it{font-weight:600}.ntp .row.it small{font-weight:400;line-height:1.6}
+.ntp .row.sub{padding-inline-start:18px;font-size:14px}
 .prdlg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .prdlg[hidden]{display:none}
 .prdlg .bx{width:min(520px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border-radius:22px 22px 0 0;padding:14px 14px max(14px,env(safe-area-inset-bottom,0px))}
@@ -438,48 +443,69 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   addEventListener('keydown', e => { if (e.key === 'Escape') dimOff(); });
 
   /* ---------- قسم الإعدادات ---------- */
-  let setBox;
+  let setBox, ntBox, genBox, prsBox;
   const opt = (v, label, sel) => '<option value="' + esc(v) + '"' + (String(sel) === String(v) ? ' selected' : '') + '>' + esc(label) + '</option>';
   function drawSet() {
     const pg = document.querySelector('[data-view="set"]'); if (!pg) return;
     if (!setBox) {
       const h = document.createElement('h2'); h.className = 'sec'; h.textContent = t('h');
       setBox = document.createElement('div'); setBox.className = 'prset';
-      const first = pg.querySelector('h2.sec:nth-of-type(2)') || null;   // قبل «اللغات»
+      const first = pg.querySelector('.sgo') || pg.querySelector('h2.sec:nth-of-type(2)') || null;   // قبل زرّي «الإشعارات» و«اللغات»
       pg.insertBefore(setBox, first); pg.insertBefore(h, setBox);
-      setBox.addEventListener('change', e => {
+      /* صيغة الوقت وتعديل التاريخ الهجري قبل «أوقات الصلاة» (2026-12-03) */
+      genBox = document.createElement('div'); genBox.className = 'prset gen'; pg.insertBefore(genBox, h);
+      ntBox = document.getElementById('ntBox');   // صفحة «الإشعارات» (تبويب فرعي في الإعدادات بزر رجوع)
+      prsBox = document.getElementById('prsBox');   // صفحة «إعداد مواقيت الصلوات»: المدينة ووقت العصر وطريقة الحساب
+      const onChg = e => {
         const k = e.target.dataset.k; if (!k) return;
         P[k] = e.target.type === 'checkbox' ? e.target.checked : (/^\d+$/.test(e.target.value) ? +e.target.value : e.target.value);
+        if (k === 'live') { P.pre = e.target.checked ? (+P.preLast || 15) : 0; delete P.live; }
+        if (k === 'pre' && P.pre) P.preLast = P.pre;
         if (k === 'hijri') P.hijri = Math.max(-2, Math.min(2, Math.round(+e.target.value || 0)));
-        if (k === 'notify' && P.notify && NATIVE && NATIVE.prayerAsk) { try { NATIVE.prayerAsk(); } catch (x) {} }
+        if (['notify', 'live', 'ev', 'gen'].includes(k) && e.target.checked && NATIVE && NATIVE.prayerAsk) { try { NATIVE.prayerAsk(); } catch (x) {} }
         save();
-      });
-      setBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); });
+      };
+      [setBox, genBox, ntBox, prsBox].forEach(b => b && b.addEventListener('change', onChg));
+      if (prsBox) prsBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); });
+      setBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); if (e.target.closest('.gop') && window.TrNav) TrNav('prs'); });
     }
     const c = city(), m = method(c);
     let h = '<label class="row"><span>' + esc(t('show')) + '</span><input class="tg" type="checkbox" data-k="on"' + (P.on ? ' checked' : '') + '></label>';
-    h += '<div class="row"><span>' + esc(t('city')) + '</span><button type="button" class="cbtn">' + esc(cname(c)) + '</button></div>';
-    h += '<label class="row"><span>' + esc(t('asr')) + '</span><select data-k="asr">' + opt('std', t('asrStd'), hanafi(c) ? 'hanafi' : 'std') + opt('hanafi', t('asrHan'), hanafi(c) ? 'hanafi' : 'std') + '</select></label>';
-    h += '<label class="row"><span>' + esc(t('method')) + (P.method === 'auto' ? '<small>' + esc(t('m_' + m)) + '</small>' : '') + '</span><select data-k="method">' + opt('auto', t('auto'), P.method) +
+    if (prsBox) h += '<div class="mlist"><button type="button" class="gop"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>' + esc(t('prs')) + '</span><small>' + esc(cname(c)) + '</small></button></div>';
+    let q = '<div class="row"><span>' + esc(t('city')) + '</span><button type="button" class="cbtn">' + esc(cname(c)) + '</button></div>';
+    q += '<label class="row"><span>' + esc(t('asr')) + '</span><select data-k="asr">' + opt('std', t('asrStd'), hanafi(c) ? 'hanafi' : 'std') + opt('hanafi', t('asrHan'), hanafi(c) ? 'hanafi' : 'std') + '</select></label>';
+    q += '<label class="row"><span>' + esc(t('method')) + (P.method === 'auto' ? '<small>' + esc(t('m_' + m)) + '</small>' : '') + '</span><select data-k="method">' + opt('auto', t('auto'), P.method) +
       Object.keys(C.METHODS).map(k => opt(k, t('m_' + k), P.method)).join('') + '</select></label>';
     const HV = P.h24 === 'auto' || P.h24 == null ? 'auto' : (+P.h24 ? '1' : '0');
-    h += '<label class="row"><span>' + esc(t('fmtL')) + '</span><select data-k="h24">' + opt('auto', t('fmtAuto'), HV) + opt('0', t('h12'), HV) + opt('1', t('h24'), HV) + '</select></label>';
-    h += '<label class="row"><span>' + esc(t('hjL')) + '</span><select data-k="hijri">' + [-2, -1, 0, 1, 2].map(n => opt(n, n ? (n > 0 ? '+' : '−') + Math.abs(n) : '0', hj())).join('') + '</select></label>';
+    let gn = '<label class="row"><span>' + esc(t('fmtL')) + '</span><select data-k="h24">' + opt('auto', t('fmtAuto'), HV) + opt('0', t('h12'), HV) + opt('1', t('h24'), HV) + '</select></label>';
+    gn += '<label class="row"><span>' + esc(t('hjL')) + '</span><select data-k="hijri">' + [-2, -1, 0, 1, 2].map(n => opt(n, n ? (n > 0 ? '+' : '−') + Math.abs(n) : '0', hj())).join('') + '</select></label>';
     if (NATIVE) {
+      /* الإشعارات الأربعة في صفحة «الإشعارات» الفرعية (2026-12-03): لكل بند تشغيل وإيقاف، وخياراته تظهر إذا كان مفعّلًا */
       const mins = (list, sel, zero) => list.map(n => opt(n, n ? t('min').replace('{n}', n) : zero, sel)).join('');
-      h += '<h3>' + esc(t('ntf')) + '</h3>';
-      h += '<label class="row"><span>' + esc(t('ntfOn')) + '</span><input class="tg" type="checkbox" data-k="notify"' + (P.notify ? ' checked' : '') + '></label>';
+      const snd = (k, v) => '<label class="row sub"><span>' + esc(t('snd')) + '</span><select data-k="' + k + '">' + opt('sound', t('sndSound'), v) + opt('vibrate', t('sndVib'), v) + opt('silent', t('sndSil'), v) + '</select></label>';
+      const item = (k, on, name, desc) => '<label class="row it"><span>' + esc(name) + (desc ? '<small>' + esc(desc) + '</small>' : '') + '</span><input class="tg" type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + '></label>';
+      const live = +P.pre > 0, gen = P.gen !== false, ev = P.ev !== false, NS = P.nsound || 'sound', ES = P.esound || NS;
+      const n = [P.notify, live, ev, gen].filter(Boolean).length;
+      let g = '';
+      g += item('notify', P.notify, t('ntPr'), t('ntfOn'));
       if (P.notify) {
-        h += '<label class="row"><span>' + esc(t('snd')) + '</span><select data-k="sound">' + opt('sound', t('sndSound'), P.sound) + opt('vibrate', t('sndVib'), P.sound) + opt('silent', t('sndSil'), P.sound) + '</select></label>';
-        h += '<label class="row"><span>' + esc(t('pre')) + '</span><select data-k="pre">' + mins([0, 5, 10, 15, 20, 30], P.pre, t('off')) + '</select></label>';
-        h += '<label class="row"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + mins([5, 10, 15, 20, 30, 45, 60], P.dismiss, '') + '</select></label>';
+        g += snd('sound', P.sound);
+        g += '<label class="row sub"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + mins([5, 10, 15, 20, 30, 45, 60], P.dismiss, '') + '</select></label>';
       }
-      /* إشعارات آية الجمعة ورمضان والعيدين في التطبيق (Notif.kt): نوع التنبيه */
-      const NS = P.nsound || 'sound';
-      h += '<h3>' + esc(t('nh')) + '</h3>';
-      h += '<label class="row"><span>' + esc(t('snd')) + '</span><select data-k="nsound">' + opt('sound', t('sndSound'), NS) + opt('vibrate', t('sndVib'), NS) + opt('silent', t('sndSil'), NS) + '</select></label>';
+      g += item('live', live, t('ntLive'), '');
+      if (live) g += '<label class="row sub"><span>' + esc(t('preW')) + '</span><select data-k="pre">' + mins([5, 10, 15, 20, 30], P.pre, '') + '</select></label>';
+      g += item('ev', ev, t('ntEv'), t('ntEvD'));
+      if (ev) g += snd('esound', ES);
+      g += item('gen', gen, t('ntGen'), t('ntGenD'));
+      if (gen) g += snd('nsound', NS);
+      if (ntBox) ntBox.innerHTML = g;
+      const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
+      if (go) go.hidden = false;
+      if (cnt) cnt.textContent = t('ntOnN').replace('{n}', n);
     }
-    h += '<p class="nt">' + esc(t('note')) + '</p>';
+    q += '<p class="nt">' + esc(t('note')) + '</p>';
+    if (prsBox) prsBox.innerHTML = q; else h += q;
+    genBox.innerHTML = gn;
     setBox.innerHTML = h;
   }
 

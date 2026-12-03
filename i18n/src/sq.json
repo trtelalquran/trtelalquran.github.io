@@ -88,7 +88,9 @@
   "pr_locFail": "Vendndodhja nuk u gjet", "pr_note": "Kohët llogariten në pajisjen tuaj dhe mund të ndryshojnë një ose dy minuta nga takvimi i xhamisë suaj.", "pr_ntf": "Njoftim për kohën e namazit", "pr_ntfOn": "Njofto në kohën e namazit", "pr_snd": "Sinjalizimi", "pr_sndSound": "Tingull dhe dridhje",
   "pr_sndVib": "Vetëm dridhje", "pr_sndSil": "Pa zë", "pr_pre": "Njoftim i drejtpërdrejtë para namazit", "pr_off": "Joaktiv", "pr_min": "{n} min", "pr_dis": "Njoftimi zhduket pas",
   "pr_fmtL": "Formati i orës", "pr_h12": "12-orësh", "pr_h24": "24-orësh", "pr_fmtAuto": "Automatik (sipas pajisjes)", "pr_hIn": "Kohët e namazit në {c}", "pr_hjL": "Rregullimi i datës hixhri (ditë)",
-  "pr_ago": "kanë kaluar {t}", "pr_hjNote": "Sot është {d} sipas Umm al-Kura, dhe rregullimi juaj i datës hixhri është {n}.", "pr_hjKeep": "Mbaje", "pr_hjReset": "Ktheje në 0", "pr_nh": "Njoftime për vlerat e Kuranit, Ramazanit dhe dy Bajrameve", "pr_dim": "Ekran i zbehur"
+  "pr_ago": "kanë kaluar {t}", "pr_hjNote": "Sot është {d} sipas Umm al-Kura, dhe rregullimi juaj i datës hixhri është {n}.", "pr_hjKeep": "Mbaje", "pr_hjReset": "Ktheje në 0", "pr_nh": "Njoftime për vlerat e Kuranit, Ramazanit dhe dy Bajrameve", "pr_dim": "Ekran i zbehur",
+  "pr_nt": "Njoftimet", "pr_ntPr": "Kohët e namazit", "pr_ntLive": "Njoftim i drejtpërdrejtë para namazit", "pr_preW": "Fillon para ezanit", "pr_ntEv": "Ditët e shënuara", "pr_ntEvD": "Kujtesa për hyrjen e Ramazanit dhe dhjetë netët e fundit të tij, Fitër Bajramin, dhjetë ditët e para të Dhul-Hixhes, Ditën e Arafatit dhe Kurban Bajramin, sipas shikimit të hënës së re ose kalendarit Umm el-Kura, me rregullimin e datës hixhri në cilësimet tuaja.",
+  "pr_ntGen": "Njoftimet e përgjithshme", "pr_ntGenD": "Një ajet për vlerat e Kuranit çdo të xhuma, një orë para namazit, dhe natën e xhumasë (të enjten mbrëma) pas jacisë, një kujtesë për të dërguar salavate mbi Pejgamberin ﷺ.", "pr_ntOnN": "{n} nga 4 aktive", "pr_prs": "Cilësimet e kohëve të namazit"
  },
  "m": {
   "trMore": "Gjuhë të tjera…",
