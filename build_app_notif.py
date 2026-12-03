@@ -10,8 +10,8 @@
 - نصوص الإعلان والدعاء والتهنئة والأزرار: i18n/notif.json (نص أيوب بالعربية، وترجمته لـ43 لغة بمراجعة ثانية مستقلة).
 
 الناتج:
-- app/notif/index.json = {"v", "qv": [[سورة, من, إلى, نص الآيات]...], "fajr": نص الفجر 1-2}
-- app/notif/<lang>.json = {"dir", "t": {النصوص}, "h": {"shaban"|"fitr"|"ashr"|"arafah": [النص, التخريج] أو [النص, التخريج, اللغة, الاتجاه] إن عُرض بأقرب لغة أو بالعربية}, "q": [ترجمة كل موضع], "qsrc", "fajr"}
+- app/notif/index.json = {"v", "qv": [[سورة, من, إلى, نص الآيات]...], "fajr": نص الفجر 1-2, "salah": الأحزاب 56 (إشعار ليلة الجمعة بعد العشاء)}
+- app/notif/<lang>.json = {"dir", "t": {النصوص}, "h": {"shaban"|"fitr"|"ashr"|"arafah": [النص, التخريج] أو [النص, التخريج, اللغة, الاتجاه] إن عُرض بأقرب لغة أو بالعربية}, "q": [ترجمة كل موضع], "qsrc", "fajr", "salah"}
 التطبيق يضمّنها في assets/notif/، وويدجت «فضائل القرآن» يقرأ القائمة نفسها.
 """
 import json, os, re, sys
@@ -47,7 +47,7 @@ def main():
     mus = {}
     q = lambda s: mus.setdefault(s, J(ROOT, 'mushaf', 'q', f'{s}.json'))
     ar_text = lambda s, a, b: ' '.join(q(s)[i - 1] for i in range(a, b + 1))
-    dump('index.json', {'v': 1, 'qv': [[s, a, b, ar_text(s, a, b)] for s, a, b in qv], 'fajr': ar_text(89, 1, 2)})
+    dump('index.json', {'v': 1, 'qv': [[s, a, b, ar_text(s, a, b)] for s, a, b in qv], 'fajr': ar_text(89, 1, 2), 'salah': ar_text(33, 56, 56)})
 
     texts = J(ROOT, 'i18n', 'notif.json')
     keys = list(texts['ar'])
@@ -80,6 +80,7 @@ def main():
                 join = lambda s, a, b: ' '.join(x for x in dict.fromkeys(pick(tq(s), i) for i in range(a, b + 1)) if x)
                 o['q'] = [join(s, a, b) for s, a, b in qv]
                 o['fajr'] = join(89, 1, 2)
+                o['salah'] = join(33, 56, 56)
                 m = idx.get(key) or {}
                 o['qsrc'] = (m.get('title') or key) + ' · QuranEnc.com'
                 o['qdir'] = m.get('direction') or o['dir']
