@@ -66,7 +66,8 @@
     try {
       NATIVE.prayer(JSON.stringify({
         on: !!P.on, lat: c.lat, lng: c.lng, tz: c.tz, city: cname(c), method: method(c), hanafi: hanafi(c),
-        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj()
+        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj(),
+        /* مدينة مبدئية لم يخترها المستخدم: التطبيق يقدّر إشعاري الجمعة بساعة الجوال إن كانت منطقته غير منطقة المدينة */ guess: !!c.guess
       }));
     } catch (e) {}
   }
