@@ -15,7 +15,7 @@
   "ntBlk": "ለዚህ ድረ-ገጽ ማሳወቂያዎች ታግደዋል። በአሳሽህ ቅንብሮች ውስጥ ልትፈቅዳቸው ትችላለህ።",
   "wp": "ድረ-ገጹ ዝግ ቢሆንም እንኳ",
   "wpD": "ድረ-ገጹንና አሳሹን ብትዘጋም የአዛን ማሳወቂያ ይደርስሃል። ማሳወቂያውን ለመላክ የአሳሽህ የማሳወቂያ አድራሻና ከተማህ በተርቲል አገልጋይ ላይ ይቀመጣሉ፤ ይህን ስታጠፋ ይሰረዛሉ።",
-  "wpIos": "በአይፎን፦ የማጋሪያ ቁልፉን ንካ፣ ከዚያ «ወደ መነሻ ማያ ገጽ አክል» የሚለውን ምረጥ፤ ተርቲልን ከአዶው ከፍተህ ይህን አማራጭ አብራ።",
+  "wpIos": "በአይፎን መጀመሪያ ተርቲልን ወደ መነሻ ማያ ገጽህ ማከል አለብህ፦\n1. ከሳፋሪ ግርጌ ያለውን የማጋሪያ ቁልፍ ⬆️ ንካ\n2. «ወደ መነሻ ማያ ገጽ አክል» የሚለውን ምረጥ\n3. ተርቲልን ከአዲሱ አዶው ከፍተህ ማሳወቂያውን አብራ",
   "wpFail": "ማብራት አልተቻለም። እባክህ እንደገና ሞክር።"
  },
  "az": {
@@ -34,7 +34,7 @@
   "ntBlk": "Bu sayt üçün bildirişlər bloklanıb. Onlara brauzer ayarlarından icazə verə bilərsiniz.",
   "wp": "Sayt bağlı olsa belə",
   "wpD": "Saytı və brauzeri bağlasanız belə azan bildirişi sizə çatacaq. Bildirişi göndərmək üçün brauzerinizin bildiriş ünvanı və şəhəriniz Tartil serverində saxlanılır, bu seçimi söndürdükdə isə silinir.",
-  "wpIos": "iPhone-da: «Paylaş» düyməsinə, sonra «Əsas ekrana əlavə et» seçiminə toxunun, Tartili ikonundan açın və bu seçimi aktiv edin.",
+  "wpIos": "iPhone-da əvvəlcə Tartili əsas ekranınıza əlavə edin:\n1. Safari-nin aşağısındakı «Paylaş» düyməsinə ⬆️ toxunun\n2. «Əsas ekrana əlavə et» bəndini seçin\n3. Tartili yeni ikonundan açın və bildirişi aktiv edin",
   "wpFail": "Aktiv etmək mümkün olmadı. Yenidən cəhd edin."
  },
  "bg": {
@@ -53,7 +53,7 @@
   "ntBlk": "Известията за този сайт са блокирани. Можете да ги разрешите от настройките на браузъра.",
   "wp": "Дори когато сайтът е затворен",
   "wpD": "Ще получавате известие при езана дори след като затворите сайта и браузъра. За изпращането му адресът за известия на браузъра Ви и градът Ви се съхраняват на сървъра на „Тартил“ и се изтриват, когато изключите тази опция.",
-  "wpIos": "На iPhone: докоснете бутона „Споделяне“, после „Добави към Начален екран“, отворете „Тартил“ от иконата му и включете тази опция.",
+  "wpIos": "На iPhone първо добавете „Тартил“ към началния си екран:\n1. Докоснете бутона „Споделяне“ ⬆️ в долната част на Safari\n2. Изберете „Добави към Начален екран“\n3. Отворете „Тартил“ от новата му икона и включете известието",
   "wpFail": "Включването не бе успешно. Опитайте отново."
  },
  "bn": {
@@ -72,7 +72,7 @@
   "ntBlk": "এই সাইটের নোটিফিকেশন ব্লক করা আছে। ব্রাউজারের সেটিংস থেকে এগুলোর অনুমতি দিতে পারেন।",
   "wp": "সাইট বন্ধ থাকলেও",
   "wpD": "সাইট ও ব্রাউজার বন্ধ করে দিলেও আজানের নোটিফিকেশন পাবেন। নোটিফিকেশন পাঠাতে আপনার ব্রাউজারের নোটিফিকেশন ঠিকানা ও আপনার শহর তারতীলের সার্ভারে রাখা হয়, আর এই অপশনটি বন্ধ করলে সেগুলো মুছে ফেলা হয়।",
-  "wpIos": "আইফোনে: শেয়ার বোতামে ট্যাপ করুন, তারপর “হোম স্ক্রিনে যোগ করুন”; এরপর আইকন থেকে তারতীল খুলে এটি চালু করুন।",
+  "wpIos": "আইফোনে প্রথমে তারতীলকে আপনার হোম স্ক্রিনে যোগ করুন:\n1. সাফারির নিচে শেয়ার বোতামে ⬆️ ট্যাপ করুন\n2. “হোম স্ক্রিনে যোগ করুন” বেছে নিন\n3. নতুন আইকন থেকে তারতীল খুলে নোটিফিকেশন চালু করুন",
   "wpFail": "চালু করা যায়নি। আবার চেষ্টা করুন।"
  },
  "bs": {
@@ -91,7 +91,7 @@
   "ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dozvoliti u postavkama preglednika.",
   "wp": "Čak i kada je stranica zatvorena",
   "wpD": "Obavijest pri ezanu stiže Vam čak i nakon što zatvorite stranicu i preglednik. Adresa za obavijesti Vašeg preglednika i Vaš grad čuvaju se na Tartil serveru radi slanja obavijesti i brišu se kada ovo isključite.",
-  "wpIos": "Na iPhoneu: dodirnite dugme „Dijeli”, zatim „Dodaj na početni zaslon”, otvorite Tartil preko njegove ikone i uključite ovu opciju.",
+  "wpIos": "Na iPhoneu prvo dodajte Tartil na početni zaslon:\n1. Dodirnite dugme „Dijeli” ⬆️ na dnu Safarija\n2. Odaberite „Dodaj na početni zaslon”\n3. Otvorite Tartil preko njegove nove ikone i uključite obavijest",
   "wpFail": "Uključivanje nije uspjelo. Pokušajte ponovo."
  },
  "de": {
@@ -110,7 +110,7 @@
   "ntBlk": "Benachrichtigungen sind für diese Seite blockiert. Sie können sie in den Browsereinstellungen erlauben.",
   "wp": "Auch wenn die Seite geschlossen ist",
   "wpD": "Sie erhalten die Benachrichtigung zum Adhan auch dann, wenn Seite und Browser geschlossen sind. Dafür werden die Benachrichtigungsadresse Ihres Browsers und Ihre Stadt auf dem Tartil-Server gespeichert und beim Ausschalten wieder gelöscht.",
-  "wpIos": "Auf dem iPhone: Tippen Sie auf „Teilen“ und dann auf „Zum Home-Bildschirm“, öffnen Sie Tartil über das Symbol und schalten Sie diese Option ein.",
+  "wpIos": "Auf dem iPhone müssen Sie Tartil zuerst zum Home-Bildschirm hinzufügen:\n1. Tippen Sie unten in Safari auf „Teilen“ ⬆️\n2. Wählen Sie „Zum Home-Bildschirm“\n3. Öffnen Sie Tartil über das neue Symbol und schalten Sie die Benachrichtigung ein",
   "wpFail": "Aktivierung fehlgeschlagen. Bitte versuchen Sie es erneut."
  },
  "el": {
@@ -129,7 +129,7 @@
   "ntBlk": "Οι ειδοποιήσεις έχουν αποκλειστεί για αυτόν τον ιστότοπο. Μπορείτε να τις επιτρέψετε από τις ρυθμίσεις του προγράμματος περιήγησης.",
   "wp": "Ακόμη και όταν ο ιστότοπος είναι κλειστός",
   "wpD": "Λαμβάνετε την ειδοποίηση του αζάν ακόμη κι αν κλείσετε τον ιστότοπο και το πρόγραμμα περιήγησης. Για την αποστολή της, η διεύθυνση ειδοποιήσεων του προγράμματος περιήγησής σας και η πόλη σας αποθηκεύονται στον διακομιστή του Ταρτίλ και διαγράφονται όταν το απενεργοποιήσετε.",
-  "wpIos": "Στο iPhone: πατήστε το κουμπί «Κοινοποίηση», έπειτα «Προσθήκη στην οθόνη Αφετηρίας», ανοίξτε το Ταρτίλ από το εικονίδιό του και ενεργοποιήστε την επιλογή.",
+  "wpIos": "Στο iPhone πρέπει πρώτα να προσθέσετε το Ταρτίλ στην οθόνη Αφετηρίας:\n1. Πατήστε το κουμπί «Κοινοποίηση» ⬆️ στο κάτω μέρος του Safari\n2. Επιλέξτε «Προσθήκη στην οθόνη Αφετηρίας»\n3. Ανοίξτε το Ταρτίλ από το νέο του εικονίδιο και ενεργοποιήστε την ειδοποίηση",
   "wpFail": "Η ενεργοποίηση δεν ήταν δυνατή. Δοκιμάστε ξανά."
  },
  "es": {
@@ -148,7 +148,7 @@
   "ntBlk": "Las notificaciones están bloqueadas para este sitio. Puedes permitirlas en la configuración del navegador.",
   "wp": "Incluso con el sitio cerrado",
   "wpD": "Recibe el aviso del adhán aunque cierres el sitio y el navegador. Para enviarlo, la dirección de notificaciones de tu navegador y tu ciudad se guardan en el servidor de Tartil, y se borran cuando desactivas esta opción.",
-  "wpIos": "En iPhone: toca el botón Compartir, luego «Añadir a pantalla de inicio», abre Tartil desde su icono y activa esta opción.",
+  "wpIos": "En iPhone, primero añade Tartil a tu pantalla de inicio:\n1. Toca el botón Compartir ⬆️ en la parte inferior de Safari\n2. Elige «Añadir a pantalla de inicio»\n3. Abre Tartil desde su nuevo icono y activa la notificación",
   "wpFail": "No se pudo activar. Inténtalo de nuevo."
  },
  "fa": {
@@ -167,7 +167,7 @@
   "ntBlk": "اعلان‌ها برای این سایت مسدود شده‌اند. می‌توانید از تنظیمات مرورگر آن‌ها را مجاز کنید.",
   "wp": "حتی وقتی سایت بسته است",
   "wpD": "اعلان اذان حتی پس از بستن سایت و مرورگر هم به شما می‌رسد. برای ارسال اعلان، نشانی اعلان مرورگر و شهر شما در سرور ترتیل نگهداری می‌شود و با خاموش کردن این گزینه حذف می‌شود.",
-  "wpIos": "در آیفون: دکمهٔ «اشتراک‌گذاری» را بزنید، سپس «افزودن به صفحهٔ اصلی» را انتخاب کنید، ترتیل را از نمادش باز کنید و این گزینه را روشن کنید.",
+  "wpIos": "در آیفون ابتدا باید ترتیل را به صفحهٔ اصلی اضافه کنید:\n1. دکمهٔ «اشتراک‌گذاری» ⬆️ را در پایین سافاری بزنید\n2. «افزودن به صفحهٔ اصلی» را انتخاب کنید\n3. ترتیل را از نماد جدیدش باز کنید و اعلان را روشن کنید",
   "wpFail": "فعال‌سازی انجام نشد. دوباره تلاش کنید."
  },
  "fr": {
@@ -186,7 +186,7 @@
   "ntBlk": "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les paramètres du navigateur.",
   "wp": "Même lorsque le site est fermé",
   "wpD": "Recevez la notification de l’adhan même après avoir fermé le site et le navigateur. Pour l’envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Tartil, puis supprimées lorsque vous désactivez cette option.",
-  "wpIos": "Sur iPhone : touchez le bouton Partager, puis « Sur l’écran d’accueil », ouvrez Tartil depuis son icône et activez cette option.",
+  "wpIos": "Sur iPhone, ajoutez d’abord Tartil à votre écran d’accueil :\n1. Touchez le bouton Partager ⬆️ en bas de Safari\n2. Choisissez « Sur l’écran d’accueil »\n3. Ouvrez Tartil depuis sa nouvelle icône et activez la notification",
   "wpFail": "Impossible d’activer cette option. Veuillez réessayer."
  },
  "ha": {
@@ -205,7 +205,7 @@
   "ntBlk": "An toshe sanarwa ga wannan shafin. Za ka iya ba da izini a cikin saitunan burauzarka.",
   "wp": "Ko da shafin yana rufe",
   "wpD": "Sanarwar kiran sallah za ta zo maka ko bayan ka rufe shafin da burauzar. Ana adana adireshin sanarwar burauzarka da garinka a sabar Tartil don aiko da sanarwar, kuma ana goge su idan ka kashe wannan.",
-  "wpIos": "A iPhone: taɓa maɓallin Raba, sannan «Ƙara zuwa Allon Gida», ka buɗe Tartil daga alamarsa ka kunna wannan zaɓi.",
+  "wpIos": "A iPhone, da farko ka ƙara Tartil zuwa Allon Gida:\n1. Taɓa maɓallin Raba ⬆️ a ƙasan Safari\n2. Zaɓi «Ƙara zuwa Allon Gida»\n3. Buɗe Tartil daga sabuwar alamarsa ka kunna sanarwar",
   "wpFail": "Ba a iya kunnawa ba. Ka sake gwadawa."
  },
  "he": {
@@ -224,7 +224,7 @@
   "ntBlk": "ההתראות חסומות עבור אתר זה. אפשר לאשר אותן בהגדרות הדפדפן.",
   "wp": "גם כשהאתר סגור",
   "wpD": "התראת האד׳אן תגיע גם אחרי סגירת האתר והדפדפן. כדי לשלוח אותה, כתובת ההתראות של הדפדפן והעיר שלך נשמרות בשרת של תרתיל, ונמחקות כשמכבים את האפשרות.",
-  "wpIos": "ב‑iPhone: יש להקיש על כפתור ״שיתוף״, ואז על ״הוספה למסך הבית״, לפתוח את תרתיל מהסמל שלו ולהפעיל את האפשרות.",
+  "wpIos": "ב‑iPhone יש להוסיף קודם את תרתיל למסך הבית:\n1. יש להקיש על כפתור ״שיתוף״ ⬆️ בתחתית Safari\n2. לבחור ״הוספה למסך הבית״\n3. לפתוח את תרתיל מהסמל החדש שלו ולהפעיל את ההתראה",
   "wpFail": "לא ניתן היה להפעיל. אפשר לנסות שוב."
  },
  "hi": {
@@ -243,7 +243,7 @@
   "ntBlk": "इस साइट के लिए सूचनाएँ ब्लॉक हैं। आप ब्राउज़र की सेटिंग में इनकी अनुमति दे सकते हैं।",
   "wp": "साइट बंद होने पर भी",
   "wpD": "साइट और ब्राउज़र बंद करने के बाद भी आपको अज़ान की सूचना मिलेगी। सूचना भेजने के लिए आपके ब्राउज़र का सूचना पता और आपका शहर तरतील के सर्वर पर रखे जाते हैं, और यह विकल्प बंद करने पर हटा दिए जाते हैं।",
-  "wpIos": "iPhone पर: शेयर बटन पर टैप करें, फिर “होम स्क्रीन में जोड़ें”, आइकन से तरतील खोलें और यह विकल्प चालू करें।",
+  "wpIos": "iPhone पर पहले तरतील को अपनी होम स्क्रीन में जोड़ें:\n1. Safari में नीचे शेयर बटन ⬆️ पर टैप करें\n2. “होम स्क्रीन में जोड़ें” चुनें\n3. नए आइकन से तरतील खोलें और सूचना चालू करें",
   "wpFail": "चालू नहीं हो सका। कृपया फिर से कोशिश करें।"
  },
  "hr": {
@@ -262,7 +262,7 @@
   "ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dopustiti u postavkama preglednika.",
   "wp": "Čak i kad je stranica zatvorena",
   "wpD": "Obavijest pri ezanu stiže Vam i nakon što zatvorite stranicu i preglednik. Adresa za obavijesti Vašeg preglednika i Vaš grad čuvaju se na Tartil poslužitelju radi slanja obavijesti i brišu se kad ovo isključite.",
-  "wpIos": "Na iPhoneu: dodirnite tipku „Dijeli”, zatim „Dodaj na početni zaslon”, otvorite Tartil preko njegove ikone i uključite ovu opciju.",
+  "wpIos": "Na iPhoneu najprije dodajte Tartil na početni zaslon:\n1. Dodirnite tipku „Dijeli” ⬆️ na dnu Safarija\n2. Odaberite „Dodaj na početni zaslon”\n3. Otvorite Tartil preko njegove nove ikone i uključite obavijest",
   "wpFail": "Uključivanje nije uspjelo. Pokušajte ponovno."
  },
  "id": {
@@ -281,7 +281,7 @@
   "ntBlk": "Notifikasi diblokir untuk situs ini. Anda dapat mengizinkannya di pengaturan browser.",
   "wp": "Bahkan saat situs ditutup",
   "wpD": "Notifikasi azan tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkan opsi ini.",
-  "wpIos": "Di iPhone: ketuk tombol Bagikan, lalu “Tambah ke Layar Utama”, buka Tartil dari ikonnya dan aktifkan opsi ini.",
+  "wpIos": "Di iPhone, tambahkan Tartil ke Layar Utama terlebih dahulu:\n1. Ketuk tombol Bagikan ⬆️ di bagian bawah Safari\n2. Pilih “Tambah ke Layar Utama”\n3. Buka Tartil dari ikon barunya dan aktifkan notifikasi",
   "wpFail": "Gagal mengaktifkan. Silakan coba lagi."
  },
  "it": {
@@ -300,7 +300,7 @@
   "ntBlk": "Le notifiche sono bloccate per questo sito. Puoi consentirle nelle impostazioni del browser.",
   "wp": "Anche quando il sito è chiuso",
   "wpD": "Ricevi la notifica dell’adhan anche dopo aver chiuso il sito e il browser. Per inviarla, l’indirizzo di notifica del tuo browser e la tua città vengono conservati sul server di Tartil e cancellati quando disattivi questa opzione.",
-  "wpIos": "Su iPhone: tocca il pulsante Condividi, poi «Aggiungi alla schermata Home», apri Tartil dalla sua icona e attiva questa opzione.",
+  "wpIos": "Su iPhone, prima aggiungi Tartil alla schermata Home:\n1. Tocca il pulsante Condividi ⬆️ in basso in Safari\n2. Scegli «Aggiungi alla schermata Home»\n3. Apri Tartil dalla sua nuova icona e attiva la notifica",
   "wpFail": "Impossibile attivarla. Riprova."
  },
  "ja": {
@@ -319,7 +319,7 @@
   "ntBlk": "このサイトの通知はブロックされています。ブラウザの設定で許可できます。",
   "wp": "サイトを閉じていても",
   "wpD": "サイトやブラウザを閉じた後もアザーンの通知が届きます。通知を送るため、ブラウザの通知用アドレスとお住まいの都市がタルティールのサーバーに保存され、オフにすると削除されます。",
-  "wpIos": "iPhoneの場合：共有ボタンをタップし、「ホーム画面に追加」を選んでから、アイコンからタルティールを開いてこの設定をオンにしてください。",
+  "wpIos": "iPhoneでは、まずタルティールをホーム画面に追加してください：\n1. Safari下部の共有ボタン ⬆️ をタップします\n2. 「ホーム画面に追加」を選びます\n3. 新しいアイコンからタルティールを開き、通知をオンにします",
   "wpFail": "オンにできませんでした。もう一度お試しください。"
  },
  "kk": {
@@ -338,7 +338,7 @@
   "ntBlk": "Бұл сайт үшін хабарландырулар бұғатталған. Оларға браузер параметрлерінен рұқсат бере аласыз.",
   "wp": "Сайт жабық болса да",
   "wpD": "Сайт пен браузерді жапсаңыз да, азан хабарландыруы сізге келеді. Оны жіберу үшін браузеріңіздің хабарландыру мекенжайы мен қалаңыз «Тартил» серверінде сақталады және бұл параметрді өшіргенде жойылады.",
-  "wpIos": "iPhone-да: «Бөлісу» түймесін, содан кейін «Басты экранға қосу» тармағын басыңыз, «Тартил» белгішесі арқылы ашып, осы параметрді қосыңыз.",
+  "wpIos": "iPhone-да алдымен «Тартил» сайтын басты экранға қосыңыз:\n1. Safari-дің төменгі жағындағы «Бөлісу» түймесін ⬆️ басыңыз\n2. «Басты экранға қосу» тармағын таңдаңыз\n3. «Тартил» сайтын жаңа белгішесі арқылы ашып, хабарландыруды қосыңыз",
   "wpFail": "Қосу мүмкін болмады. Қайталап көріңіз."
  },
  "ko": {
@@ -357,7 +357,7 @@
   "ntBlk": "이 사이트의 알림이 차단되어 있습니다. 브라우저 설정에서 허용할 수 있습니다.",
   "wp": "사이트가 닫혀 있어도",
   "wpD": "사이트와 브라우저를 닫은 후에도 아잔 알림을 받을 수 있습니다. 알림을 보내기 위해 브라우저의 알림 주소와 도시가 타르틸 서버에 저장되며, 이 기능을 끄면 삭제됩니다.",
-  "wpIos": "iPhone에서: 공유 버튼을 탭한 다음 ‘홈 화면에 추가’를 선택하고, 아이콘으로 타르틸을 열어 이 옵션을 켜세요.",
+  "wpIos": "iPhone에서는 먼저 타르틸을 홈 화면에 추가하세요:\n1. Safari 하단의 공유 버튼 ⬆️을 탭하세요\n2. ‘홈 화면에 추가’를 선택하세요\n3. 새 아이콘으로 타르틸을 열고 알림을 켜세요",
   "wpFail": "켜지 못했습니다. 다시 시도해 주세요."
  },
  "mk": {
@@ -376,7 +376,7 @@
   "ntBlk": "Известувањата се блокирани за оваа страница. Можете да ги дозволите во поставките на прелистувачот.",
   "wp": "Дури и кога страницата е затворена",
   "wpD": "Известувањето при езанот ќе Ви стигне дури и откако ќе ги затворите страницата и прелистувачот. За да се испрати, адресата за известувања на Вашиот прелистувач и Вашиот град се чуваат на серверот на „Тартил“ и се бришат кога ќе ја исклучите опцијава.",
-  "wpIos": "На iPhone: допрете го копчето „Сподели“, потоа „Додај на почетниот екран“, отворете го „Тартил“ од неговата икона и вклучете ја опцијава.",
+  "wpIos": "На iPhone прво додајте го „Тартил“ на почетниот екран:\n1. Допрете го копчето „Сподели“ ⬆️ на дното од Safari\n2. Изберете „Додај на почетниот екран“\n3. Отворете го „Тартил“ од неговата нова икона и вклучете го известувањето",
   "wpFail": "Вклучувањето не успеа. Обидете се повторно."
  },
  "ml": {
@@ -395,7 +395,7 @@
   "ntBlk": "ഈ സൈറ്റിനുള്ള അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ അവ അനുവദിക്കാം.",
   "wp": "സൈറ്റ് അടച്ചിരിക്കുമ്പോഴും",
   "wpD": "സൈറ്റും ബ്രൗസറും അടച്ചാലും ബാങ്കിന്റെ അറിയിപ്പ് നിങ്ങൾക്ക് ലഭിക്കും. അറിയിപ്പ് അയയ്ക്കാൻ നിങ്ങളുടെ ബ്രൗസറിന്റെ അറിയിപ്പ് വിലാസവും നഗരവും തർതീൽ സെർവറിൽ സൂക്ഷിക്കുന്നു; ഇത് ഓഫാക്കുമ്പോൾ അവ ഇല്ലാതാക്കും.",
-  "wpIos": "iPhone-ൽ: ഷെയർ ബട്ടൺ ടാപ്പ് ചെയ്യുക, തുടർന്ന് “ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക”; ശേഷം ഐക്കണിൽ നിന്ന് തർതീൽ തുറന്ന് ഈ ഓപ്ഷൻ ഓണാക്കുക.",
+  "wpIos": "iPhone-ൽ ആദ്യം തർതീൽ ഹോം സ്ക്രീനിലേക്ക് ചേർക്കണം:\n1. Safari-യുടെ താഴെയുള്ള ഷെയർ ബട്ടൺ ⬆️ ടാപ്പ് ചെയ്യുക\n2. “ഹോം സ്ക്രീനിൽ ചേർക്കുക” തിരഞ്ഞെടുക്കുക\n3. പുതിയ ഐക്കണിൽ നിന്ന് തർതീൽ തുറന്ന് അറിയിപ്പ് ഓണാക്കുക",
   "wpFail": "ഓണാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
  },
  "ms": {
@@ -414,7 +414,7 @@
   "ntBlk": "Pemberitahuan disekat untuk laman ini. Anda boleh membenarkannya dalam tetapan pelayar.",
   "wp": "Walaupun laman ditutup",
   "wpD": "Pemberitahuan azan tetap sampai walaupun anda menutup laman dan pelayar. Untuk menghantarnya, alamat pemberitahuan pelayar anda dan bandar anda disimpan di pelayan Tartil, dan dipadam apabila anda mematikan pilihan ini.",
-  "wpIos": "Di iPhone: ketik butang Kongsi, kemudian “Tambah ke Skrin Utama”, buka Tartil daripada ikonnya dan hidupkan pilihan ini.",
+  "wpIos": "Di iPhone, tambahkan Tartil ke Skrin Utama terlebih dahulu:\n1. Ketik butang Kongsi ⬆️ di bahagian bawah Safari\n2. Pilih “Tambah ke Skrin Utama”\n3. Buka Tartil daripada ikon barunya dan hidupkan pemberitahuan",
   "wpFail": "Tidak dapat dihidupkan. Sila cuba lagi."
  },
  "nl": {
@@ -433,7 +433,7 @@
   "ntBlk": "Meldingen zijn geblokkeerd voor deze site. Je kunt ze toestaan in de browserinstellingen.",
   "wp": "Ook als de site gesloten is",
   "wpD": "Je krijgt de melding bij de adhan ook als je de site en de browser hebt gesloten. Om die te versturen worden het meldingsadres van je browser en je stad bewaard op de Tartil-server, en verwijderd zodra je dit uitzet.",
-  "wpIos": "Op de iPhone: tik op de deelknop en dan op ‘Zet op beginscherm’, open Tartil via het pictogram en zet deze optie aan.",
+  "wpIos": "Op de iPhone zet je Tartil eerst op je beginscherm:\n1. Tik onder in Safari op de deelknop ⬆️\n2. Kies ‘Zet op beginscherm’\n3. Open Tartil via het nieuwe pictogram en zet de melding aan",
   "wpFail": "Inschakelen is niet gelukt. Probeer het opnieuw."
  },
  "ps": {
@@ -452,7 +452,7 @@
   "ntBlk": "د دې سایټ لپاره خبرتیاوې بندې دي. تاسو کولی شئ د براوزر له تنظیماتو یې اجازه ورکړئ.",
   "wp": "حتی که سایټ تړلی وي",
   "wpD": "که سایټ او براوزر هم وتړئ، د اذان خبرتیا به درته رسېږي. د خبرتیا د لېږلو لپاره ستاسو د براوزر د خبرتیا پته او ستاسو ښار د ترتیل په سرور کې ساتل کېږي، او کله چې دا بند کړئ، پاکېږي.",
-  "wpIos": "په آیفون کې: د شریکولو تڼۍ کېکاږئ، بیا «کور سکرین ته زیاتول»، ترتیل له خپل آیکن څخه پرانیزئ او دا انتخاب چالان کړئ.",
+  "wpIos": "په آیفون کې لومړی باید ترتیل کور سکرین ته زیات کړئ:\n1. د سفاري په لاندېنۍ برخه کې د شریکولو تڼۍ ⬆️ کېکاږئ\n2. «کور سکرین ته زیاتول» وټاکئ\n3. ترتیل له نوي آیکن څخه پرانیزئ او خبرتیا چالانه کړئ",
   "wpFail": "چالانول ونه شول. بیا هڅه وکړئ."
  },
  "pt": {
@@ -471,7 +471,7 @@
   "ntBlk": "As notificações estão bloqueadas para este site. Você pode permiti-las nas definições do navegador.",
   "wp": "Mesmo com o site fechado",
   "wpD": "Receba a notificação do adhan mesmo depois de fechar o site e o navegador. Para enviá-la, o endereço de notificações do seu navegador e a sua cidade ficam guardados no servidor do Tartil e são apagados quando você desativar esta opção.",
-  "wpIos": "No iPhone: toque no botão Compartilhar, depois em “Adicionar à Tela de Início”, abra o Tartil pelo ícone e ative esta opção.",
+  "wpIos": "No iPhone, primeiro adicione o Tartil à Tela de Início:\n1. Toque no botão Compartilhar ⬆️ na parte inferior do Safari\n2. Escolha “Adicionar à Tela de Início”\n3. Abra o Tartil pelo novo ícone e ative a notificação",
   "wpFail": "Não foi possível ativar. Tente novamente."
  },
  "ro": {
@@ -490,7 +490,7 @@
   "ntBlk": "Notificările sunt blocate pentru acest site. Le poți permite din setările browserului.",
   "wp": "Chiar și când site-ul este închis",
   "wpD": "Primești notificarea la adhan chiar și după ce închizi site-ul și browserul. Pentru a o trimite, adresa de notificări a browserului tău și orașul tău sunt păstrate pe serverul Tartil și sunt șterse când dezactivezi opțiunea.",
-  "wpIos": "Pe iPhone: atinge butonul Partajează, apoi „Adaugă pe ecranul principal”, deschide Tartil din pictograma lui și activează această opțiune.",
+  "wpIos": "Pe iPhone, adaugă mai întâi Tartil pe ecranul principal:\n1. Atinge butonul Partajează ⬆️ din partea de jos a Safari\n2. Alege „Adaugă pe ecranul principal”\n3. Deschide Tartil din noua lui pictogramă și activează notificarea",
   "wpFail": "Activarea nu a reușit. Încearcă din nou."
  },
  "ru": {
@@ -509,7 +509,7 @@
   "ntBlk": "Уведомления для этого сайта заблокированы. Их можно разрешить в настройках браузера.",
   "wp": "Даже когда сайт закрыт",
   "wpD": "Уведомление об азане придёт, даже если закрыть сайт и браузер. Для его отправки адрес уведомлений вашего браузера и ваш город хранятся на сервере «Тартиля» и удаляются, когда вы отключаете эту функцию.",
-  "wpIos": "На iPhone: нажмите кнопку «Поделиться», затем «На экран „Домой“», откройте «Тартиль» с его значка и включите эту функцию.",
+  "wpIos": "На iPhone сначала добавьте «Тартиль» на экран «Домой»:\n1. Нажмите кнопку «Поделиться» ⬆️ внизу Safari\n2. Выберите «На экран „Домой“»\n3. Откройте «Тартиль» с нового значка и включите уведомление",
   "wpFail": "Не удалось включить. Попробуйте ещё раз."
  },
  "so": {
@@ -528,7 +528,7 @@
   "ntBlk": "Ogeysiisyada boggan waa la xannibay. Waxaad ka oggolaan kartaa dejinta browser-kaaga.",
   "wp": "Xitaa marka boggu xiran yahay",
   "wpD": "Ogeysiiska aadaanka wuu ku soo gaarayaa xitaa haddii aad xirto bogga iyo browser-ka. Si loo diro, cinwaanka ogeysiisyada browser-kaaga iyo magaaladaada waxaa lagu kaydiyaa server-ka Tartil, waana la tirtiraa marka aad tan damiso.",
-  "wpIos": "iPhone-ka: taabo badhanka «La wadaag», kadibna «Ku dar Shaashadda Hore», ka fur Tartil astaantiisa oo shid doorashadan.",
+  "wpIos": "iPhone-ka, marka hore Tartil ku dar Shaashadda Hore:\n1. Taabo badhanka «La wadaag» ⬆️ ee ku yaal hoosta Safari\n2. Dooro «Ku dar Shaashadda Hore»\n3. Ka fur Tartil astaantiisa cusub oo shid ogeysiiska",
   "wpFail": "Lama shidi karin. Fadlan isku day mar kale."
  },
  "sq": {
@@ -547,7 +547,7 @@
   "ntBlk": "Njoftimet janë të bllokuara për këtë faqe. Mund t’i lejoni te cilësimet e shfletuesit.",
   "wp": "Edhe kur faqja është e mbyllur",
   "wpD": "Njoftimi i ezanit ju vjen edhe pasi të mbyllni faqen dhe shfletuesin. Për ta dërguar, adresa e njoftimeve të shfletuesit tuaj dhe qyteti juaj ruhen në serverin e Tartil dhe fshihen kur e çaktivizoni këtë.",
-  "wpIos": "Në iPhone: prekni butonin “Ndaj”, pastaj “Shto në ekranin bazë”, hapni Tartil nga ikona e tij dhe aktivizoni këtë opsion.",
+  "wpIos": "Në iPhone, fillimisht shtoni Tartil në ekranin bazë:\n1. Prekni butonin “Ndaj” ⬆️ në fund të Safarit\n2. Zgjidhni “Shto në ekranin bazë”\n3. Hapni Tartil nga ikona e tij e re dhe aktivizoni njoftimin",
   "wpFail": "Aktivizimi nuk u arrit. Provoni përsëri."
  },
  "sr": {
@@ -566,7 +566,7 @@
   "ntBlk": "Обавештења су блокирана за овај сајт. Можете их дозволити у подешавањима прегледача.",
   "wp": "Чак и када је сајт затворен",
   "wpD": "Обавештење при езану стиже вам и када затворите сајт и прегледач. Ради слања, адреса за обавештења вашег прегледача и ваш град чувају се на серверу „Тартила“ и бришу се када ово искључите.",
-  "wpIos": "На iPhone уређају: додирните дугме „Дели“, затим „Додај на почетни екран“, отворите „Тартил“ преко његове иконе и укључите ову опцију.",
+  "wpIos": "На iPhone уређају прво додајте „Тартил“ на почетни екран:\n1. Додирните дугме „Дели“ ⬆️ на дну Safari прегледача\n2. Изаберите „Додај на почетни екран“\n3. Отворите „Тартил“ преко његове нове иконе и укључите обавештење",
   "wpFail": "Укључивање није успело. Покушајте поново."
  },
  "sv": {
@@ -585,7 +585,7 @@
   "ntBlk": "Aviseringar är blockerade för den här webbplatsen. Du kan tillåta dem i webbläsarens inställningar.",
   "wp": "Även när webbplatsen är stängd",
   "wpD": "Du får aviseringen vid adhan även efter att du har stängt webbplatsen och webbläsaren. För att kunna skicka den sparas webbläsarens aviseringsadress och din stad på Tartils server, och raderas när du stänger av det här.",
-  "wpIos": "På iPhone: tryck på delningsknappen och sedan på ”Lägg till på hemskärmen”, öppna Tartil från symbolen och slå på det här.",
+  "wpIos": "På iPhone behöver du först lägga till Tartil på hemskärmen:\n1. Tryck på delningsknappen ⬆️ längst ned i Safari\n2. Välj ”Lägg till på hemskärmen”\n3. Öppna Tartil från den nya symbolen och slå på aviseringen",
   "wpFail": "Det gick inte att slå på. Försök igen."
  },
  "sw": {
@@ -604,7 +604,7 @@
   "ntBlk": "Arifa zimezuiwa kwa tovuti hii. Unaweza kuziruhusu katika mipangilio ya kivinjari.",
   "wp": "Hata tovuti ikiwa imefungwa",
   "wpD": "Utapata arifa ya adhana hata baada ya kufunga tovuti na kivinjari. Ili kuituma, anwani ya arifa ya kivinjari chako na mji wako huhifadhiwa kwenye seva ya Tartil, na hufutwa unapozima chaguo hili.",
-  "wpIos": "Kwenye iPhone: gusa kitufe cha Kushiriki, kisha «Ongeza kwenye Skrini ya Mwanzo», fungua Tartil kupitia aikoni yake na uwashe chaguo hili.",
+  "wpIos": "Kwenye iPhone, kwanza ongeza Tartil kwenye Skrini ya Mwanzo:\n1. Gusa kitufe cha Kushiriki ⬆️ chini ya Safari\n2. Chagua «Ongeza kwenye Skrini ya Mwanzo»\n3. Fungua Tartil kupitia aikoni yake mpya na uwashe arifa",
   "wpFail": "Imeshindikana kuwasha. Tafadhali jaribu tena."
  },
  "ta": {
@@ -623,7 +623,7 @@
   "ntBlk": "இந்தத் தளத்திற்கான அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி அமைப்புகளில் அவற்றை அனுமதிக்கலாம்.",
   "wp": "தளம் மூடப்பட்டிருந்தாலும்",
   "wpD": "தளத்தையும் உலாவியையும் மூடிய பிறகும் பாங்கு அறிவிப்பு உங்களுக்கு வரும். அதை அனுப்புவதற்காக உங்கள் உலாவியின் அறிவிப்பு முகவரியும் உங்கள் நகரமும் தர்தீல் சேவையகத்தில் வைக்கப்படும்; இதை முடக்கும்போது அவை நீக்கப்படும்.",
-  "wpIos": "iPhone-இல்: பகிர் பொத்தானைத் தட்டி, பிறகு “முகப்புத் திரையில் சேர்” என்பதைத் தேர்ந்தெடுத்து, அதன் ஐகானிலிருந்து தர்தீலைத் திறந்து இந்த விருப்பத்தை இயக்கவும்.",
+  "wpIos": "iPhone-இல் முதலில் தர்தீலை முகப்புத் திரையில் சேர்க்க வேண்டும்:\n1. Safari-இன் கீழே உள்ள பகிர் பொத்தானை ⬆️ தட்டவும்\n2. “முகப்புத் திரையில் சேர்” என்பதைத் தேர்ந்தெடுக்கவும்\n3. புதிய ஐகானிலிருந்து தர்தீலைத் திறந்து அறிவிப்பை இயக்கவும்",
   "wpFail": "இயக்க முடியவில்லை. மீண்டும் முயலவும்."
  },
  "te": {
@@ -642,7 +642,7 @@
   "ntBlk": "ఈ సైట్‌కు నోటిఫికేషన్‌లు బ్లాక్ చేయబడ్డాయి. బ్రౌజర్ సెట్టింగ్‌లలో వాటిని అనుమతించవచ్చు.",
   "wp": "సైట్ మూసి ఉన్నా కూడా",
   "wpD": "సైట్‌ను, బ్రౌజర్‌ను మూసివేసిన తర్వాత కూడా అజాన్ నోటిఫికేషన్ మీకు వస్తుంది. దాన్ని పంపడానికి మీ బ్రౌజర్ నోటిఫికేషన్ చిరునామా, మీ నగరం తర్తీల్ సర్వర్‌లో ఉంచబడతాయి; దీన్ని ఆఫ్ చేసినప్పుడు అవి తొలగించబడతాయి.",
-  "wpIos": "iPhoneలో: షేర్ బటన్‌ను ట్యాప్ చేసి, ఆపై “హోమ్ స్క్రీన్‌కు జోడించు” ఎంచుకోండి; తర్వాత ఐకాన్ నుండి తర్తీల్‌ను తెరిచి ఈ ఎంపికను ఆన్ చేయండి.",
+  "wpIos": "iPhoneలో ముందుగా తర్తీల్‌ను హోమ్ స్క్రీన్‌కు జోడించాలి:\n1. Safari కింద ఉన్న షేర్ బటన్‌ను ⬆️ ట్యాప్ చేయండి\n2. “హోమ్ స్క్రీన్‌కు జోడించు” ఎంచుకోండి\n3. కొత్త ఐకాన్ నుండి తర్తీల్‌ను తెరిచి నోటిఫికేషన్‌ను ఆన్ చేయండి",
   "wpFail": "ఆన్ చేయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి."
  },
  "th": {
@@ -661,7 +661,7 @@
   "ntBlk": "การแจ้งเตือนของเว็บไซต์นี้ถูกบล็อก คุณสามารถอนุญาตได้ในการตั้งค่าเบราว์เซอร์",
   "wp": "แม้ปิดเว็บไซต์อยู่",
   "wpD": "รับการแจ้งเตือนอะซานได้แม้ปิดเว็บไซต์และเบราว์เซอร์แล้ว ระบบจะเก็บที่อยู่การแจ้งเตือนของเบราว์เซอร์และเมืองของคุณไว้บนเซิร์ฟเวอร์ของตัรตีลเพื่อส่งการแจ้งเตือน และจะลบออกเมื่อคุณปิดตัวเลือกนี้",
-  "wpIos": "บน iPhone: แตะปุ่มแชร์ แล้วแตะ “เพิ่มไปยังหน้าจอโฮม” จากนั้นเปิดตัรตีลจากไอคอนและเปิดตัวเลือกนี้",
+  "wpIos": "บน iPhone ต้องเพิ่มตัรตีลไปยังหน้าจอโฮมก่อน:\n1. แตะปุ่มแชร์ ⬆️ ที่ด้านล่างของ Safari\n2. เลือก “เพิ่มไปยังหน้าจอโฮม”\n3. เปิดตัรตีลจากไอคอนใหม่ แล้วเปิดการแจ้งเตือน",
   "wpFail": "เปิดใช้งานไม่สำเร็จ โปรดลองอีกครั้ง"
  },
  "tl": {
@@ -680,7 +680,7 @@
   "ntBlk": "Naka-block ang mga abiso para sa site na ito. Maaari mong payagan ang mga ito sa mga setting ng browser.",
   "wp": "Kahit sarado ang site",
   "wpD": "Matatanggap mo ang abiso ng adhan kahit naisara mo na ang site at ang browser. Para maipadala ito, iniingatan sa server ng Tartil ang notification address ng iyong browser at ang iyong lungsod, at binubura ang mga ito kapag pinatay mo ito.",
-  "wpIos": "Sa iPhone: i-tap ang Share button, saka ang “Add to Home Screen”, buksan ang Tartil mula sa icon nito at i-on ito.",
+  "wpIos": "Sa iPhone, idagdag muna ang Tartil sa iyong Home Screen:\n1. I-tap ang Share button ⬆️ sa ibaba ng Safari\n2. Piliin ang “Add to Home Screen”\n3. Buksan ang Tartil mula sa bago nitong icon at i-on ang abiso",
   "wpFail": "Hindi ito ma-on. Pakisubukang muli."
  },
  "tr": {
@@ -699,7 +699,7 @@
   "ntBlk": "Bu site için bildirimler engellendi. Tarayıcı ayarlarından izin verebilirsiniz.",
   "wp": "Site kapalıyken bile",
   "wpD": "Siteyi ve tarayıcıyı kapatsanız bile ezan bildirimi size ulaşır. Bildirimi göndermek için tarayıcınızın bildirim adresi ve şehriniz Tartil sunucusunda saklanır, bu seçeneği kapattığınızda silinir.",
-  "wpIos": "iPhone’da: Paylaş düğmesine, ardından “Ana Ekrana Ekle”ye dokunun, Tartil’i simgesinden açın ve bu seçeneği etkinleştirin.",
+  "wpIos": "iPhone’da önce Tartil’i ana ekranınıza ekleyin:\n1. Safari’nin altındaki Paylaş düğmesine ⬆️ dokunun\n2. “Ana Ekrana Ekle”yi seçin\n3. Tartil’i yeni simgesinden açın ve bildirimi etkinleştirin",
   "wpFail": "Etkinleştirilemedi. Lütfen tekrar deneyin."
  },
  "uk": {
@@ -718,7 +718,7 @@
   "ntBlk": "Сповіщення для цього сайту заблоковано. Їх можна дозволити в налаштуваннях браузера.",
   "wp": "Навіть коли сайт закритий",
   "wpD": "Сповіщення про азан надійде, навіть якщо закрити сайт і браузер. Для його надсилання адресу сповіщень вашого браузера та ваше місто зберігають на сервері «Тартіля» й видаляють, коли ви вимикаєте цю функцію.",
-  "wpIos": "На iPhone: торкніться кнопки «Поширити», потім «На початковий екран», відкрийте «Тартіль» з його іконки й увімкніть цю функцію.",
+  "wpIos": "На iPhone спершу додайте «Тартіль» на початковий екран:\n1. Торкніться кнопки «Поширити» ⬆️ унизу Safari\n2. Виберіть «На початковий екран»\n3. Відкрийте «Тартіль» з нової іконки й увімкніть сповіщення",
   "wpFail": "Не вдалося увімкнути. Спробуйте ще раз."
  },
  "ur": {
@@ -737,7 +737,7 @@
   "ntBlk": "اس سائٹ کے لیے اطلاعات بلاک ہیں۔ آپ براؤزر کی ترتیبات سے انہیں اجازت دے سکتے ہیں۔",
   "wp": "سائٹ بند ہونے پر بھی",
   "wpD": "سائٹ اور براؤزر بند کرنے کے بعد بھی آپ کو اذان کی اطلاع ملے گی۔ اطلاع بھیجنے کے لیے آپ کے براؤزر کا اطلاعات کا پتہ اور آپ کا شہر ترتیل کے سرور پر محفوظ کیے جاتے ہیں، اور یہ آپشن بند کرنے پر حذف کر دیے جاتے ہیں۔",
-  "wpIos": "آئی فون پر: شیئر بٹن پر ٹیپ کریں، پھر ”ہوم اسکرین میں شامل کریں“ منتخب کریں، اس کے آئیکن سے ترتیل کھولیں اور یہ آپشن آن کریں۔",
+  "wpIos": "آئی فون پر پہلے ترتیل کو اپنی ہوم اسکرین میں شامل کریں:\n1. سفاری کے نیچے شیئر بٹن ⬆️ پر ٹیپ کریں\n2. ”ہوم اسکرین میں شامل کریں“ منتخب کریں\n3. نئے آئیکن سے ترتیل کھولیں اور اطلاع آن کریں",
   "wpFail": "آن نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔"
  },
  "uz": {
@@ -756,7 +756,7 @@
   "ntBlk": "Bu sayt uchun bildirishnomalar bloklangan. Ularga brauzer sozlamalaridan ruxsat berishingiz mumkin.",
   "wp": "Sayt yopiq bo'lsa ham",
   "wpD": "Sayt va brauzerni yopganingizdan keyin ham azon bildirishnomasi sizga yetib keladi. Uni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Tartil serverida saqlanadi hamda bu funksiyani o'chirganingizda o'chirib tashlanadi.",
-  "wpIos": "iPhone'da: “Ulashish” tugmasini, so'ng “Bosh ekranga qo'shish”ni bosing, Tartilni belgisidan oching va bu funksiyani yoqing.",
+  "wpIos": "iPhone'da avval Tartilni bosh ekranga qo'shing:\n1. Safari pastidagi “Ulashish” tugmasini ⬆️ bosing\n2. “Bosh ekranga qo'shish”ni tanlang\n3. Tartilni yangi belgisidan oching va bildirishnomani yoqing",
   "wpFail": "Yoqib bo'lmadi. Qaytadan urinib ko'ring."
  },
  "vi": {
@@ -775,7 +775,7 @@
   "ntBlk": "Thông báo của trang này đang bị chặn. Bạn có thể cho phép trong cài đặt trình duyệt.",
   "wp": "Kể cả khi đã đóng trang",
   "wpD": "Bạn vẫn nhận được thông báo adhan ngay cả khi đã đóng trang và trình duyệt. Để gửi thông báo, địa chỉ nhận thông báo của trình duyệt và thành phố của bạn được lưu trên máy chủ của Tartil, và sẽ bị xóa khi bạn tắt tùy chọn này.",
-  "wpIos": "Trên iPhone: chạm vào nút Chia sẻ, rồi chọn “Thêm vào MH chính”, mở Tartil từ biểu tượng của nó và bật tùy chọn này.",
+  "wpIos": "Trên iPhone, trước tiên hãy thêm Tartil vào Màn hình chính:\n1. Chạm vào nút Chia sẻ ⬆️ ở phía dưới Safari\n2. Chọn “Thêm vào MH chính”\n3. Mở Tartil từ biểu tượng mới và bật thông báo",
   "wpFail": "Không thể bật. Vui lòng thử lại."
  },
  "zh": {
@@ -794,7 +794,7 @@
   "ntBlk": "此网站的通知已被阻止。您可以在浏览器设置中允许通知。",
   "wp": "即使网站已关闭",
   "wpD": "即使关闭网站和浏览器，也能收到宣礼通知。为发送通知，您浏览器的通知地址和您所在的城市会保存在 Tartil 服务器上，关闭此选项后即被删除。",
-  "wpIos": "在 iPhone 上：轻点“共享”按钮，再选择“添加到主屏幕”，然后从图标打开 Tartil 并开启此选项。",
+  "wpIos": "在 iPhone 上，请先将 Tartil 添加到主屏幕：\n1. 轻点 Safari 底部的“共享”按钮 ⬆️\n2. 选择“添加到主屏幕”\n3. 从新图标打开 Tartil 并开启通知",
   "wpFail": "无法开启，请重试。"
  },
  "en": {
@@ -813,7 +813,7 @@
   "ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings.",
   "wp": "Even when the site is closed",
   "wpD": "Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.",
-  "wpIos": "On iPhone: tap the Share button, then “Add to Home Screen”, open Tartil from its icon and turn this on.",
+  "wpIos": "On iPhone, first add Tartil to your Home Screen:\n1. Tap the Share button ⬆️ at the bottom of Safari\n2. Choose “Add to Home Screen”\n3. Open Tartil from its new icon and turn on the notification",
   "wpFail": "Could not turn it on. Please try again."
  }
 }
