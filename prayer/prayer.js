@@ -488,12 +488,11 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       const n = [P.notify, live, ev, gen].filter(Boolean).length;
       let g = '';
       g += item('notify', P.notify, t('ntPr'), t('ntfOn'));
-      if (P.notify) {
-        g += snd('sound', P.sound);
-        g += '<label class="row sub"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + mins([5, 10, 15, 20, 30, 45, 60], P.dismiss, '') + '</select></label>';
-      }
+      /* «يختفي الإشعار بعد» من لحظة الأذان، ويحكم «مضى» في الإشعار الحي أيضًا (2026-12-04)؛ يظهر تحت أول بند مفعّل */
+      const dis = '<label class="row sub"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + mins([5, 10, 15, 20, 30, 45, 60], P.dismiss, '') + '</select></label>';
+      if (P.notify) g += snd('sound', P.sound) + dis;
       g += item('live', live, t('ntLive'), '');
-      if (live) g += '<label class="row sub"><span>' + esc(t('preW')) + '</span><select data-k="pre">' + mins([5, 10, 15, 20, 30], P.pre, '') + '</select></label>';
+      if (live) g += '<label class="row sub"><span>' + esc(t('preW')) + '</span><select data-k="pre">' + mins([5, 10, 15, 20, 30], P.pre, '') + '</select></label>' + (P.notify ? '' : dis);
       g += item('ev', ev, t('ntEv'), t('ntEvD'));
       if (ev) g += snd('esound', ES);
       g += item('gen', gen, t('ntGen'), t('ntGenD'));
