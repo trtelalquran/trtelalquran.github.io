@@ -617,6 +617,7 @@ html.mcomp .lv,html.embed .lv{display:none}
 html.cmp .toast{bottom:6px}
 /* المصحف داخل التبويبات: يترك مكان شريط التبويبات (مقاسه في --nb و--ns من السكربت) */
 #musFrame{inset:auto;top:0;inset-inline-start:var(--ns,0px);width:calc(100% - var(--ns,0px));height:calc(100% - var(--nb,0px))}
+html.musFs #musFrame{inset:0;width:100%;height:100%;z-index:200}   /* ملء شاشة المصحف داخل التطبيق */
 html.mread .wrap{display:block;left:calc(var(--mx,0px) + var(--fx,0px));flex:none}
 html.mread .hd,html.mread .lists,html.mread .views>:not(.grid){display:none!important}
 html.mread .views{padding:0;overflow:visible}html.mread .views>*{max-width:none;zoom:1!important}
@@ -1300,6 +1301,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     setTimeout(() => { try { f.focus(); } catch (e) {} }, 300);
   }
   function closeReader() { const f = $('musFrame'); if (f) f.remove(); mlay = null; root.classList.remove('mread', 'mtwo', 'mcomp');
+    if (root.classList.contains('musFs')) { root.classList.remove('musFs'); try { TrtelNative.full(false); } catch (e) {} }
     try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen(); } catch (e) {}
     upCmp(); render(); }
   if (window.ResizeObserver) new ResizeObserver(() => { if ($('musFrame')) tellRh(); }).observe(document.querySelector('.player'));
