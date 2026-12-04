@@ -115,14 +115,11 @@
     return h + ':' + p(Math.floor(x / 60) % 60) + ':' + p(x % 60);
   }
   function left(ms) { return t('left').replace('{t}', leftS(ms)); }
-  /* بعد الأذان «مضى» محسوبًا من الأذان بالثواني (أيوب 2026-11-30، كالساعة): يظهر مدة الإقامة + 30 دقيقة، ثم يعود «باقي» للقادمة.
-     الإقامة الافتراضية كتطبيق الساعة: أم القرى الفجر 25 والمغرب 10 والبقية 20، وغيرها 20/10/15 */
-  function iqama(k) { const um = method(city()) === 'umm'; return k === 'fajr' ? (um ? 25 : 20) : k === 'maghrib' ? 10 : (um ? 20 : 15); }
-  /* داخل التطبيق: مدة «يختفي الإشعار بعد» كإشعار الجوال وويدجته والساعة (أيوب 2026-12-04) */
-  const agoMin = k => NATIVE ? (+P.dismiss || 30) : iqama(k) + 30;
+  /* بعد الأذان «مضى» محسوبًا من الأذان بالثواني، مدة «يختفي الإشعار بعد» (30 افتراضيًا) في الموقع والتطبيق كالإشعار والويدجت والساعة (أيوب 2026-12-04؛ كانت الإقامة + 30) */
+  const agoMin = () => +P.dismiss || 30;
   function phase(now) {
     const n = next(now), pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
-    if (!isNaN(n.prev) && now >= n.prev && now - n.prev < agoMin(pk) * 60000) return { ago: true, k: pk, ms: now - n.prev, n };
+    if (!isNaN(n.prev) && now >= n.prev && now - n.prev < agoMin() * 60000) return { ago: true, k: pk, ms: now - n.prev, n };
     return { ago: false, k: n.k, ms: n.at - now, n };
   }
   const since = ms => t('ago').replace('{t}', leftS(ms));
