@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/bg.js?v=835780d1"></script>
+<script src="../i18n/bg.js?v=d51e6dab"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -459,19 +459,25 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   /* ---------- ملء الشاشة: الزر يبقى ظاهرًا أثناء الملء لإلغائه (غير مدعوم في الآيفون فلا يظهر الزر) ---------- */
   (() => { let d = document; if (IN) { try { d = window.parent.document; } catch (e) {} }
     const el = d.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, exit = d.exitFullscreen || d.webkitExitFullscreen;
-    if (!req || !exit || !(d.fullscreenEnabled || d.webkitFullscreenEnabled)) return;
-    const on = () => !!(d.fullscreenElement || d.webkitFullscreenElement), b = $('bFs');
+    /* داخل تطبيق أندرويد لا يدعم WebView ملء الشاشة حق المتصفح: التطبيق يخفي شريطي الجوال (TrtelNative.full) والمصحف يغطي الصفحة (html.musFs في الأم) */
+    let NBF = null; try { NBF = (window.TrtelNative && TrtelNative.full) ? TrtelNative : (IN && parent.TrtelNative && parent.TrtelNative.full) ? parent.TrtelNative : null; } catch (e) {}
+    const web = !!(req && exit && (d.fullscreenEnabled || d.webkitFullscreenEnabled));
+    if (!web && !NBF) return;
+    let ps = false;
+    const on = () => web ? !!(d.fullscreenElement || d.webkitFullscreenElement) : ps, b = $('bFs');
+    const psSet = v => { ps = !!v; try { NBF.full(ps); } catch (e) {} if (IN) try { d.documentElement.classList.toggle('musFs', ps); } catch (e) {} document.dispatchEvent(new Event('trfs')); };
+    window.trFull = psSet;   // زر الرجوع في الجوال يخرج من ملء الشاشة (MainActivity)
     const paint = () => { const o = on(); $('fsI').setAttribute('d', o ? 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' : 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
       b.setAttribute('aria-label', T(o ? 'fsOff' : 'fsOn')); b.title = T(o ? 'fsOff' : 'fsOn'); b.setAttribute('aria-pressed', o); };
     b.hidden = false; paint();
-    b.onclick = () => { try { const p = on() ? exit.call(d) : req.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
-    d.addEventListener('fullscreenchange', paint); d.addEventListener('webkitfullscreenchange', paint);
+    b.onclick = () => { if (!web) return psSet(!ps); try { const p = on() ? exit.call(d) : req.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+    d.addEventListener('fullscreenchange', paint); d.addEventListener('webkitfullscreenchange', paint); document.addEventListener('trfs', paint);
     /* انطواء الشريط أثناء ملء الشاشة */
     const R = document.documentElement, bar = document.querySelector('.bar'); let tm = 0;
     const barOn = v => { if (v && Date.now() < quiet) return; clearTimeout(tm); R.classList.toggle('barOn', v); if (v) tm = setTimeout(() => { if (!bar.matches(':hover') && !document.querySelector('.ft').matches(':hover') && $('zm').hidden) R.classList.remove('barOn'); }, 4000); };
     let quiet = 0;
     const mode = () => { const o = on(); quiet = Date.now() + 900; R.classList.toggle('fsm', o); R.classList.remove('barOn'); setTimeout(() => { try { fit(); } catch (e) {} }, 60); };
-    d.addEventListener('fullscreenchange', mode); d.addEventListener('webkitfullscreenchange', mode);
+    d.addEventListener('fullscreenchange', mode); d.addEventListener('webkitfullscreenchange', mode); document.addEventListener('trfs', mode);
     $('fsTab').onclick = () => barOn(true);
     document.addEventListener('mousemove', e => { if (R.classList.contains('fsm') && (e.clientY < 8 || e.clientY > innerHeight - 8)) barOn(true); });
     document.querySelector('.ft').addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });

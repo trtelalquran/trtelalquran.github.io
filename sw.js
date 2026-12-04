@@ -4,7 +4,8 @@
    - التلاوات: لا يُخزَّن منها شيء تلقائيًا. ما يحفظه المستخدم (offline.js) يُشغَّل من الجهاز، مع دعم التقديم والتأخير (Range).
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
-const V = 'v10';
+const V = 'v11';
+try { importScripts('prayer/core.js?v=1'); } catch (e) {}   // لحساب الصلاة عند وصول إشعار الخادم
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
 const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
@@ -113,4 +114,35 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(swr(e));
+});
+
+/* إشعار الأذان من الموقع (2026-12-04): الضغط عليه يفتح الموقع أو يعيد تبويبه المفتوح */
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
+    const w = l.find(c => c.url.startsWith(BASE));
+    return w ? w.focus() : self.clients.openWindow(BASE);
+  }));
+});
+
+/* إشعار الأذان من خادم ترتيل والموقع مغلق (2026-12-04): الرسالة بلا محتوى، والنص يُبنى هنا بلغة المستخدم من إعداده المحفوظ */
+self.addEventListener('push', e => {
+  e.waitUntil(caches.open(KEEP).then(c => c.match('/__prayer_push.json')).then(r => r ? r.json() : null).catch(() => null).then(cfg => {
+    const now = Date.now(), FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    let k = null, at = now;
+    if (cfg && self.TrtelPrayerCore) {
+      try {
+        const p = new Intl.DateTimeFormat('en-US-u-ca-gregory-nu-latn', { timeZone: cfg.tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(now));
+        const g = x => +p.find(y => y.type === x).value;
+        const ram = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: cfg.tz, month: 'numeric' }).format(new Date(now)) === '9';
+        const T = self.TrtelPrayerCore.times({ lat: cfg.lat, lng: cfg.lng, method: cfg.method, hanafi: cfg.hanafi, ramadan: ram }, g('year'), g('month'), g('day'));
+        for (const x of FIVE) if (Math.abs(T[x] - now) < 15 * 60000) { k = x; at = T[x]; }
+      } catch (err) {}
+    }
+    if (cfg && !cfg.on) return;   // أوقفه المستخدم وما زال الاشتراك قائمًا لحظة الإيقاف
+    let time = '';
+    try { time = new Intl.DateTimeFormat(cfg.loc, { timeZone: cfg.tz, hour: cfg.h24 ? '2-digit' : 'numeric', minute: '2-digit', hour12: !cfg.h24 }).format(new Date(at)); } catch (err) {}
+    const title = cfg && k ? cfg.title.replace('{p}', cfg.names[k]) : 'ترتيل';
+    return self.registration.showNotification(title, { body: [time, cfg && cfg.city].filter(Boolean).join(' · '), tag: 'trtel-prayer', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', lang: cfg ? cfg.lang : 'ar', dir: cfg ? cfg.dir : 'rtl' });
+  }));
 });
