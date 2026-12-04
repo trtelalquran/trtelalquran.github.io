@@ -749,8 +749,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 .ayt{margin:0;font:400 15.5px/1.85 var(--body);color:var(--ink);white-space:pre-line}
 .ayfn{font-size:13px;line-height:1.7;color:var(--mut)}
 .ayt .qw{color:var(--rec);font-weight:600}
-.tdl{margin:4px 0 6px;padding:0 1.2em 0 0;font:400 15.5px/1.85 var(--body);color:var(--ink)}
-html[dir="ltr"] .tdl{padding:0 0 0 1.2em}
+.tdl{margin:4px 0 6px;padding:0;padding-inline-start:1.2em;font:400 15.5px/1.85 var(--body);color:var(--ink)}
 .tdl li{margin:0 0 6px}.tdl li::marker{color:var(--rec)}
 :root[data-theme="dark"] .tdl li::marker{color:var(--gold)}
 .ayc{position:relative;max-height:9.6em;overflow:hidden}
@@ -1558,26 +1557,27 @@ html[dir="ltr"] .tdl{padding:0 0 0 1.2em}
        لا تظهر البطاقة إن لم يوجد ملف الصفحة بلغة الزائر. ---------- */
     (() => {
       const box = $('tdb'); if (!box) return;
-      const ar = lang === 'ar', TFK = TRL && TRL.tf; if (!ar && !TFK) return;
+      // لغة لها مختصر مترجم: الفوائد بها؛ وغيرها (مثل الإنجليزية) بالعربي. ولغات البلدان بلا واجهة تأخذ لغة بلدها (TRL) أصلًا.
+      const ui = lang === 'ar', TFK = TRL && TRL.tf && /mokhtasar/.test(TRL.tf) ? TRL.tf : '', ar = !TFK;
       const N0 = Math.floor(Date.UTC(2026, 10, 30) / 864e5) * 5;   // نفس صفحة «آية وتفسير»
       const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
       const J = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
-      const nm = k => ar ? 'سورة ' + SURAH_AR[k - 1] : (SURAH_EN[k - 1] || SURAH_AR[k - 1]);
+      const nm = k => ui ? 'سورة ' + SURAH_AR[k - 1] : (SURAH_EN[k - 1] || SURAH_AR[k - 1]);
       let seq = 0;
       const draw = n => { const my = ++seq, pg = (((n - N0) % 604) + 604) % 604 + 1;
         return Promise.all([J(B + 'mushaf/p/' + pg + '.json'), ar ? J(B + 'mushaf/f/' + pg + '.json') : QTR(TFK + '/f/' + pg + '.json'), ar ? null : QTR('index.json').catch(() => ({}))]).then(([rows, list, idx]) => {
           if (my !== seq || !Array.isArray(list) || !list.length) throw 0;
           const a0 = rows[0], a1 = rows[rows.length - 1];
-          $('tdn').textContent = a0[0] === a1[0] ? nm(a0[0]) + ' · ' + (ar ? 'الآيات ' : '') + a0[1] + '-' + a1[1] : nm(a0[0]) + ' ' + a0[1] + ' – ' + nm(a1[0]) + ' ' + a1[1];
-          $('tdG').textContent = (ar ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg;
+          $('tdn').textContent = a0[0] === a1[0] ? nm(a0[0]) + ' · ' + (ui ? 'الآيات ' : '') + a0[1] + '-' + a1[1] : nm(a0[0]) + ' ' + a0[1] + ' – ' + nm(a1[0]) + ' ' + a1[1];
+          $('tdG').textContent = (ui ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg;
           $('tdu').href = 'mushaf.html#p=' + pg;
           const L = $('tdl'); L.innerHTML = list.map(x => '<li>' + esc(x) + '</li>').join('');
-          if (!ar) { L.dir = (TRL && TRL.dir) || 'ltr'; L.lang = lang; }
+          if (ar) { L.dir = 'rtl'; L.lang = 'ar'; } else { L.dir = (TRL && TRL.dir) || 'ltr'; L.lang = lang; }
           let src;
-          if (ar) { src = 'المصدر: «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net)، قسم «من فوائد الآيات».'; $('tds').textContent = src; }
+          if (ar) { src = ui ? 'المصدر: «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net)، قسم «من فوائد الآيات».' : 'المختصر في تفسير القرآن الكريم · Tafsir Center for Quranic Studies (tafsir.net) · CC BY 4.0'; $('tds').textContent = src; $('tds').dir = ui ? 'rtl' : 'auto'; }
           else { const m = (idx && idx[TFK]) || {}; src = (m.title || TFK) + (m.version ? ' · v' + m.version : '') + ' (QuranEnc.com)';
             $('tds').innerHTML = esc(m.title || TFK) + (m.version ? ' · v' + esc(m.version) : '') + ' · <a href="https://quranenc.com/' + ((TRL && TRL.qe) || 'en') + '/browse/' + TFK + '" target="_blank" rel="noopener">QuranEnc.com</a>'; }
-          $('tdShr').onclick = () => { const txt = T('tdH') + ' — ' + $('tdn').textContent + '\n\n' + list.map(x => '• ' + x).join('\n') + '\n\n' + src + '\nhttps://trtel.vip/' + (ar ? '' : lang + '/') + 'mushaf.html#p=' + pg;
+          $('tdShr').onclick = () => { const txt = T('tdH') + ' — ' + $('tdn').textContent + '\n\n' + list.map(x => '• ' + x).join('\n') + '\n\n' + src + '\nhttps://trtel.vip/' + (ui ? '' : lang + '/') + 'mushaf.html#p=' + pg;
             if (navigator.share) navigator.share({ title: T('tdT'), text: txt }).catch(() => {}); else copy(txt); };
         }); };
       // صفحة بلا ملف (أو تعذّر التحميل): يختفي التبويب حتى الصلاة التالية
