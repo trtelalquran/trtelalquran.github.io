@@ -96,7 +96,7 @@ T5 = {"en": "Virtues of the Quran, Ramadan and Eid notifications", "am": "የቁ
 # زر الشاشة الخافتة في تبويب الصلاة (أُضيف 2026-12-02)
 T6 = {"en": "Dim screen", "am": "ደብዛዛ ማያ", "az": "Tutqun ekran", "bg": "Затъмнен екран", "bn": "নিষ্প্রভ স্ক্রিন", "bs": "Zatamnjen ekran", "de": "Gedimmter Bildschirm", "el": "Χαμηλωμένη οθόνη", "es": "Pantalla atenuada", "fa": "صفحهٔ کم‌نور", "fr": "Écran tamisé", "ha": "Allon da ya dushe", "he": "מסך מעומעם", "hi": "मंद स्क्रीन", "hr": "Zatamnjen zaslon", "id": "Layar redup", "it": "Schermo attenuato", "ja": "画面を暗く", "kk": "Күңгірт экран", "ko": "어두운 화면", "mk": "Затемнет екран", "ml": "മങ്ങിയ സ്ക്രീൻ", "ms": "Skrin malap", "nl": "Gedimd scherm", "ps": "تته پرده", "pt": "Ecrã escurecido", "ro": "Ecran estompat", "ru": "Затемнённый экран", "so": "Shaashad iftiin yar", "sq": "Ekran i zbehur", "sr": "Затамњен екран", "sv": "Dämpad skärm", "sw": "Skrini hafifu", "ta": "மங்கலான திரை", "te": "మసక తెర", "th": "หน้าจอหรี่", "tl": "Madilim na screen", "tr": "Kısık ekran", "uk": "Притемнений екран", "ur": "مدھم اسکرین", "uz": "Xira ekran", "vi": "Màn hình mờ", "zh": "暗屏"}
 # الإشعارات الأربعة وصفحات الإعدادات الفرعية (أُضيفت 2026-12-03، ترجمة ثم مراجعة ثانية): من i18n_notif.json
-K7 = ['nt', 'ntPr', 'ntLive', 'preW', 'ntEv', 'ntEvD', 'ntGen', 'ntGenD', 'ntOnN', 'prs']
+K7 = ['nt', 'ntPr', 'ntLive', 'preW', 'ntEv', 'ntEvD', 'ntGen', 'ntGenD', 'ntOnN', 'prs', 'nowT', 'ntWeb', 'ntBlk']
 T7 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_notif.json'), encoding='utf-8'))
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')

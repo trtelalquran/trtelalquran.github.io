@@ -169,7 +169,8 @@
   "pr_fmtL": "Tijdnotatie", "pr_h12": "12-uurs", "pr_h24": "24-uurs", "pr_fmtAuto": "Automatisch (zoals apparaat)", "pr_hIn": "Gebedstijden in {c}", "pr_hjL": "Hidjri-datum aanpassen (dagen)",
   "pr_ago": "{t} geleden", "pr_hjNote": "Vandaag is het {d} volgens Umm al-Qura, en je Hijri-aanpassing is {n}.", "pr_hjKeep": "Behouden", "pr_hjReset": "Terug naar 0", "pr_nh": "Meldingen over de deugden van de Koran, de Ramadan en de twee Eid-feesten", "pr_dim": "Gedimd scherm",
   "pr_nt": "Meldingen", "pr_ntPr": "Gebedstijden", "pr_ntLive": "Live melding vóór het gebed", "pr_preW": "Begint vóór de adhan", "pr_ntEv": "Bijzondere dagen", "pr_ntEvD": "Herinneringen aan het begin van de Ramadan en de laatste tien nachten ervan, Eid al-Fitr, de eerste tien dagen van Dhul-Hiddja, de Dag van Arafah en Eid al-Adha, volgens maanwaarneming of de Umm al-Qura-kalender, met de Hidjri-datumaanpassing uit je instellingen.",
-  "pr_ntGen": "Algemene meldingen", "pr_ntGenD": "Elke vrijdag, een uur vóór het gebed, een vers over de deugden van de Koran, en op donderdagavond na het isja-gebed een herinnering om zegeningen over de Profeet ﷺ uit te spreken.", "pr_ntOnN": "{n} van 4 aan", "pr_prs": "Instellingen gebedstijden"
+  "pr_ntGen": "Algemene meldingen", "pr_ntGenD": "Elke vrijdag, een uur vóór het gebed, een vers over de deugden van de Koran, en op donderdagavond na het isja-gebed een herinnering om zegeningen over de Profeet ﷺ uit te spreken.", "pr_ntOnN": "{n} van 4 aan", "pr_prs": "Instellingen gebedstijden", "pr_nowT": "Tijd voor het {p}-gebed", "pr_ntWeb": "Melding bij de adhan zolang de site open is",
+  "pr_ntBlk": "Meldingen zijn geblokkeerd voor deze site. Je kunt ze toestaan in de browserinstellingen."
  },
  "m": {
   "trMore": "Andere talen…",

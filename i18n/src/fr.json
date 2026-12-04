@@ -169,7 +169,8 @@
     "pr_fmtL": "Format de l’heure", "pr_h12": "12 heures", "pr_h24": "24 heures", "pr_fmtAuto": "Automatique (selon l’appareil)", "pr_hIn": "Heures de prière à {c}", "pr_hjL": "Ajustement de la date hégirienne (jours)",
     "pr_ago": "il y a {t}", "pr_hjNote": "Aujourd’hui : {d} selon Umm al-Qura, et votre ajustement hégirien est de {n}.", "pr_hjKeep": "Garder", "pr_hjReset": "Remettre à 0", "pr_nh": "Alertes sur les mérites du Coran, du Ramadan et des deux Aïds", "pr_dim": "Écran tamisé",
     "pr_nt": "Notifications", "pr_ntPr": "Heures de prière", "pr_ntLive": "Notification en direct avant la prière", "pr_preW": "Délai avant l’adhan", "pr_ntEv": "Événements islamiques", "pr_ntEvD": "Rappels pour le début du Ramadan et ses dix dernières nuits, l’Aïd al-Fitr, les dix premiers jours de Dhou al-Hijja, le jour d’Arafat et l’Aïd al-Adha, selon l’observation du croissant ou le calendrier Umm al-Qura, avec l’ajustement de la date hégirienne de vos réglages.",
-    "pr_ntGen": "Notifications générales", "pr_ntGenD": "Un verset sur les vertus du Coran chaque vendredi, une heure avant la prière, et le jeudi soir après l’Icha, un rappel pour prier sur le Prophète ﷺ.", "pr_ntOnN": "{n} sur 4 activées", "pr_prs": "Réglages des heures de prière"
+    "pr_ntGen": "Notifications générales", "pr_ntGenD": "Un verset sur les vertus du Coran chaque vendredi, une heure avant la prière, et le jeudi soir après l’Icha, un rappel pour prier sur le Prophète ﷺ.", "pr_ntOnN": "{n} sur 4 activées", "pr_prs": "Réglages des heures de prière", "pr_nowT": "C’est l’heure de la prière : {p}", "pr_ntWeb": "Notification à l’adhan tant que le site est ouvert",
+    "pr_ntBlk": "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les paramètres du navigateur."
   },
   "m": {
     "trMore": "Autres langues…",

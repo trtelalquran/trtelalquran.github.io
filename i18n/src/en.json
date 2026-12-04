@@ -172,7 +172,8 @@
   "pr_fmtL": "Time format", "pr_h12": "12-hour (AM/PM)", "pr_h24": "24-hour", "pr_fmtAuto": "Automatic (device)", "pr_hIn": "Prayer times in {c}", "pr_hjL": "Hijri date adjustment (days)",
   "pr_ago": "{t} ago", "pr_hjNote": "Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.", "pr_hjKeep": "Keep", "pr_hjReset": "Reset to 0", "pr_nh": "Virtues of the Quran, Ramadan and Eid notifications", "pr_dim": "Dim screen",
   "pr_nt": "Notifications", "pr_ntPr": "Prayer times", "pr_ntLive": "Live notification before prayer", "pr_preW": "Starts before the adhan by", "pr_ntEv": "Occasions", "pr_ntEvD": "Reminders for the start of Ramadan and its last ten nights, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha, by moon sighting or the Umm al-Qura calendar, with the Hijri date adjustment in your settings.",
-  "pr_ntGen": "General notifications", "pr_ntGenD": "A verse on the virtues of the Quran every Friday, an hour before the prayer, and on Thursday night after Isha a reminder to send blessings upon the Prophet ﷺ.", "pr_ntOnN": "{n} of 4 on", "pr_prs": "Prayer time settings"
+  "pr_ntGen": "General notifications", "pr_ntGenD": "A verse on the virtues of the Quran every Friday, an hour before the prayer, and on Thursday night after Isha a reminder to send blessings upon the Prophet ﷺ.", "pr_ntOnN": "{n} of 4 on", "pr_prs": "Prayer time settings", "pr_nowT": "Time for {p} prayer", "pr_ntWeb": "Notify at the adhan while the site is open",
+  "pr_ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings."
  },
  "m": {
   "trMore": "Other languages…",

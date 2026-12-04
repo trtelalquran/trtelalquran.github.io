@@ -114,3 +114,12 @@ self.addEventListener('fetch', e => {
   }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(swr(e));
 });
+
+/* إشعار الأذان من الموقع (2026-12-04): الضغط عليه يفتح الموقع أو يعيد تبويبه المفتوح */
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
+    const w = l.find(c => c.url.startsWith(BASE));
+    return w ? w.focus() : self.clients.openWindow(BASE);
+  }));
+});

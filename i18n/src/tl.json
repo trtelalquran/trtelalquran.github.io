@@ -89,7 +89,8 @@
   "pr_fmtL": "Format ng oras", "pr_h12": "12 oras", "pr_h24": "24 oras", "pr_fmtAuto": "Awtomatiko (ayon sa device)", "pr_hIn": "Mga oras ng salah sa {c}", "pr_hjL": "Pag-aayos ng petsang Hijri (araw)",
   "pr_ago": "{t} na ang lumipas", "pr_hjNote": "Ngayon ay {d} ayon sa Umm al-Qura, at ang pag-aayos mo ng petsang Hijri ay {n}.", "pr_hjKeep": "Panatilihin", "pr_hjReset": "Ibalik sa 0", "pr_nh": "Mga paalala sa kainaman ng Qur'an, Ramadan at dalawang Eid", "pr_dim": "Madilim na screen",
   "pr_nt": "Mga abiso", "pr_ntPr": "Mga oras ng salah", "pr_ntLive": "Live na abiso bago ang salah", "pr_preW": "Nagsisimula bago ang adhan nang", "pr_ntEv": "Mga okasyon", "pr_ntEvD": "Mga paalala sa pagpasok ng Ramadan at sa huling sampung gabi nito, Eid al-Fitr, unang sampung araw ng Dhul-Hijjah, Araw ng Arafah at Eid al-Adha, ayon sa pagkakita sa bagong buwan o sa kalendaryong Umm al-Qura, kasama ang pag-aayos ng petsang Hijri sa iyong mga setting.",
-  "pr_ntGen": "Mga pangkalahatang abiso", "pr_ntGenD": "Isang ayah tungkol sa kainaman ng Qur'an tuwing Biyernes, isang oras bago ang salah, at tuwing Huwebes ng gabi pagkatapos ng Isha, paalala na magpadala ng pagpapala sa Propeta ﷺ.", "pr_ntOnN": "{n} sa 4 ang naka-on", "pr_prs": "Mga setting ng oras ng salah"
+  "pr_ntGen": "Mga pangkalahatang abiso", "pr_ntGenD": "Isang ayah tungkol sa kainaman ng Qur'an tuwing Biyernes, isang oras bago ang salah, at tuwing Huwebes ng gabi pagkatapos ng Isha, paalala na magpadala ng pagpapala sa Propeta ﷺ.", "pr_ntOnN": "{n} sa 4 ang naka-on", "pr_prs": "Mga setting ng oras ng salah", "pr_nowT": "Oras na ng salah ng {p}", "pr_ntWeb": "Abiso sa oras ng adhan habang bukas ang site",
+  "pr_ntBlk": "Naka-block ang mga abiso para sa site na ito. Maaari mong payagan ang mga ito sa mga setting ng browser."
  },
  "m": {
   "trMore": "Iba pang wika…",
