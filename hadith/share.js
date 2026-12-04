@@ -23,14 +23,14 @@ window.trShareCard = async function (o) {
     t.split('\n').forEach(par => { let l = ''; par.split(/\s+/).filter(Boolean).forEach(z0 => { const z = l ? l + ' ' + z0 : z0; if (l && x.measureText(z).width > (w || TW)) { out.push(l); l = z0; } else l = z; }); out.push(l); });
     return out; };
   const tFont = '400 ' + fs + 'px ' + TF, lines = wrap(o.text, tFont), qlines = o.ayah ? wrap(o.ayah, QF) : [], qH = qlines.length ? qlines.length * qlh + 34 : 0;
-  const mFont = '700 28px ' + BODY, meta = wrap([o.ayah ? '' : o.att, o.grade].filter(Boolean).join('  ·  '), mFont);
+  const mFont = '700 28px ' + BODY, meta = wrap([o.ayah ? '' : o.att, o.grade].filter(Boolean).join('  ·  '), mFont).filter(Boolean);
   /* مرجع الآية بعد نهايتها [سورة …: أرقام] مثل بطاقة نهاية المقطع، وإن ضاق السطر نزل تحته */
   const rFont = '700 30px ' + BODY, ref = o.ayah && o.att ? '[' + o.att + ']' : '';
   let refOwn = false; if (ref && qlines.length) { x.font = QF; const w1 = x.measureText(qlines[qlines.length - 1]).width; x.font = rFont; refOwn = w1 + 18 + x.measureText(ref).width > TW; }
   const qH2 = qH + (refOwn ? 52 : 0);
   const sl = String(o.srcLine || o.srcName || ''), sm = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = sm ? sm[1].trim() : '', l2 = sm ? sm[2] : sl, SRH = l2 ? 40 : 0;
   const LH = 132, QS = 112, FH = 168;
-  const top = M + 44, yTitle = top + LH + 54, yQt = yTitle + 58, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = yMeta + meta.length * 44, yFoot = ySrc + SRH + 30, H = yFoot + 34 + FH + 30 + M;
+  const top = M + 44, yTitle = top + LH + 54, yQt = yTitle + 58, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = yFoot + 34 + FH + 30 + M;
   cv.width = W; cv.height = H;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg2); g.addColorStop(1, C.bg); x.fillStyle = g; x.fillRect(0, 0, W, H);
