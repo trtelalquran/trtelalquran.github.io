@@ -91,7 +91,8 @@
   "pr_ago": "acum {t}", "pr_hjNote": "Astăzi este {d} după Umm al-Qura, iar ajustarea datei hijri este {n}.", "pr_hjKeep": "Păstrează", "pr_hjReset": "Resetează la 0", "pr_nh": "Alerte despre virtuțile Coranului, ale Ramadanului și ale celor două sărbători de Eid", "pr_dim": "Ecran estompat"
  },
  "m": {
-    "fwT": "Meditație", "fwH": "Învățăminte din versetele acestei pagini",
+    "zm": "Dimensiunea textului", "zmOut": "Mai mic", "zmIn": "Mai mare", "barShow": "Afișează bara",
+"fwT": "Meditație", "fwH": "Învățăminte din versetele acestei pagini",
   "trMore": "Alte limbi…",
   "back": "Înapoi la radio", "copy": "Copiază versetul", "tafsir": "Tafsir pe scurt", "tafsirS": "Tafsir", "tfGroup": "Versetele {a}-{b} explicate împreună", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Pagina",
   "tfSrc": "Sursa: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Centrul Tafsir pentru Studii Coranice", "tSurahs": "Sure", "tJuz": "Juz", "tMarks": "Semne de carte", "tSearch": "Căutare",

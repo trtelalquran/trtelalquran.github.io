@@ -91,7 +91,8 @@
   "pr_ago": "{t} fa", "pr_hjNote": "Oggi è il {d} secondo Umm al-Qura, e la tua correzione della data dell'Egira è {n}.", "pr_hjKeep": "Mantieni", "pr_hjReset": "Riporta a 0", "pr_nh": "Avvisi sulle virtù del Corano, del Ramadan e dei due Eid", "pr_dim": "Schermo attenuato"
  },
  "m": {
-    "fwT": "Riflessione", "fwH": "Insegnamenti dei versetti di questa pagina",
+    "zm": "Dimensione testo", "zmOut": "Più piccolo", "zmIn": "Più grande", "barShow": "Mostra barra",
+"fwT": "Riflessione", "fwH": "Insegnamenti dei versetti di questa pagina",
   "trMore": "Altre lingue…",
   "back": "Torna alla radio", "copy": "Copia il versetto", "tafsir": "Tafsir sintetico", "tafsirS": "Tafsir", "tfGroup": "Versetti {a}-{b} spiegati insieme", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Pagina",
   "tfSrc": "Fonte: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Centro Tafsir per gli Studi Coranici", "tSurahs": "Sure", "tJuz": "Juz", "tMarks": "Segnalibri", "tSearch": "Ricerca",

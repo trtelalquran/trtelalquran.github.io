@@ -91,7 +91,8 @@
   "pr_ago": "{t} yang lalu", "pr_hjNote": "Hari ini {d} menurut Umm al-Qura, dan penyesuaian tanggal Hijriah Anda {n}.", "pr_hjKeep": "Pertahankan", "pr_hjReset": "Kembalikan ke 0", "pr_nh": "Pengingat keutamaan Al-Qur'an, Ramadan, dan dua hari raya", "pr_dim": "Layar redup"
  },
  "m": {
-    "fwT": "Tadabur", "fwH": "Faedah ayat-ayat di halaman ini",
+    "zm": "Ukuran teks", "zmOut": "Perkecil", "zmIn": "Perbesar", "barShow": "Tampilkan bilah",
+"fwT": "Tadabur", "fwH": "Faedah ayat-ayat di halaman ini",
   "trMore": "Bahasa lain…",
   "back": "Kembali ke radio", "copy": "Salin ayat", "tafsir": "Tafsir ringkas", "tafsirS": "Tafsir", "tfGroup": "Tafsir ayat {a}-{b} sekaligus", "tfH": "Al-Mukhtashar fi at-Tafsir", "mushaf": "Mushaf", "page": "Halaman",
   "tfSrc": "Sumber: Al-Mukhtashar fi Tafsir Al-Qur’an Al-Karim, Markaz Tafsir untuk Studi Al-Qur’an", "tSurahs": "Surah", "tJuz": "Juz", "tMarks": "Penanda", "tSearch": "Cari",

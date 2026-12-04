@@ -171,7 +171,8 @@
     "pr_ago": "il y a {t}", "pr_hjNote": "Aujourd’hui : {d} selon Umm al-Qura, et votre ajustement hégirien est de {n}.", "pr_hjKeep": "Garder", "pr_hjReset": "Remettre à 0", "pr_nh": "Alertes sur les mérites du Coran, du Ramadan et des deux Aïds", "pr_dim": "Écran tamisé"
   },
   "m": {
-    "fwT": "Méditation", "fwH": "Enseignements des versets de cette page",
+    "zm": "Taille du texte", "zmOut": "Plus petit", "zmIn": "Plus grand", "barShow": "Afficher la barre",
+"fwT": "Méditation", "fwH": "Enseignements des versets de cette page",
     "trMore": "Autres langues…",
     "back": "Retour à la radio",
     "copy": "Copier le verset",
