@@ -1,0 +1,28 @@
+name: probe fawaid (temporary)
+on:
+  push:
+    branches: [claude/project-thread-abrcke]
+    paths: ['.github/workflows/probe-fawaid.yml']
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p _probe
+          curl -sSL -o /tmp/quran.db "https://huggingface.co/datasets/tafsircenter/tafsir-mcp-data/resolve/main/quran.db"
+          ls -la /tmp/quran.db
+          python3 - <<'PY' > _probe/hf.txt
+          import sqlite3
+          db = sqlite3.connect('/tmp/quran.db')
+          for (n, sql) in db.execute("select name, sql from sqlite_master where type in ('table','view')"):
+              c = db.execute(f'select count(*) from "{n}"').fetchone()[0]
+              print('==', n, c); print(sql)
+              for r in db.execute(f'select * from "{n}" limit 2'):
+                  print('  ', [str(x)[:300] for x in r])
+          PY
+          head -c 20000 _probe/hf.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _probe; git commit -m "probe" && git push origin HEAD:${{ github.ref_name }}
