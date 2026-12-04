@@ -94,7 +94,8 @@
   "pr_ntBlk": "Thông báo của trang này đang bị chặn. Bạn có thể cho phép trong cài đặt trình duyệt.", "pr_wp": "Kể cả khi đã đóng trang", "pr_wpD": "Bạn vẫn nhận được thông báo adhan ngay cả khi đã đóng trang và trình duyệt. Để gửi thông báo, địa chỉ nhận thông báo của trình duyệt và thành phố của bạn được lưu trên máy chủ của Tartil, và sẽ bị xóa khi bạn tắt tùy chọn này.", "pr_wpIos": "Trên iPhone, trước tiên hãy thêm Tartil vào Màn hình chính:\n1. Chạm vào nút Chia sẻ ⬆️ ở phía dưới Safari\n2. Chọn “Thêm vào MH chính”\n3. Mở Tartil từ biểu tượng mới và bật thông báo", "pr_wpFail": "Không thể bật. Vui lòng thử lại."
  },
  "m": {
-    "fwT": "Suy ngẫm", "fwH": "Bài học từ các câu kinh trong trang này",
+    "zm": "Cỡ chữ", "zmOut": "Nhỏ hơn", "zmIn": "Lớn hơn", "barShow": "Hiện thanh công cụ",
+"fwT": "Suy ngẫm", "fwH": "Bài học từ các câu kinh trong trang này",
   "trMore": "Ngôn ngữ khác…",
   "back": "Quay lại radio", "copy": "Sao chép câu", "tafsir": "Tafsir tóm lược", "tafsirS": "Tafsir", "tfGroup": "Giải thích chung các câu {a}-{b}", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Trang",
   "tfSrc": "Nguồn: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Trung tâm Tafsir nghiên cứu Qur'an", "tSurahs": "Surah", "tJuz": "Juz", "tMarks": "Dấu trang", "tSearch": "Tìm kiếm",

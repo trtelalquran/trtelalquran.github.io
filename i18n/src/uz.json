@@ -95,7 +95,8 @@
   "pr_ntBlk": "Bu sayt uchun bildirishnomalar bloklangan. Ularga brauzer sozlamalaridan ruxsat berishingiz mumkin.", "pr_wp": "Sayt yopiq bo'lsa ham", "pr_wpD": "Sayt va brauzerni yopganingizdan keyin ham azon bildirishnomasi sizga yetib keladi. Uni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Tartil serverida saqlanadi hamda bu funksiyani o'chirganingizda o'chirib tashlanadi.", "pr_wpIos": "iPhone'da avval Tartilni bosh ekranga qo'shing:\n1. Safari pastidagi “Ulashish” tugmasini ⬆️ bosing\n2. “Bosh ekranga qo'shish”ni tanlang\n3. Tartilni yangi belgisidan oching va bildirishnomani yoqing", "pr_wpFail": "Yoqib bo'lmadi. Qaytadan urinib ko'ring."
  },
  "m": {
-    "fwT": "Tadabbur", "fwH": "Ushbu sahifadagi oyatlarning foydalari",
+    "zm": "Matn oʻlchami", "zmOut": "Kichraytirish", "zmIn": "Kattalashtirish", "barShow": "Panelni koʻrsatish",
+"fwT": "Tadabbur", "fwH": "Ushbu sahifadagi oyatlarning foydalari",
   "trMore": "Boshqa tillar…",
   "back": "Radioga qaytish", "copy": "Oyatni nusxalash", "tafsir": "Qisqa tafsir", "tafsirS": "Tafsir", "tfGroup": "{a}-{b} oyatlar tafsiri birga", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Musʼhaf", "page": "Sahifa",
   "tfSrc": "Manba: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Tafsir Qurʼoniy tadqiqotlar markazi", "tSurahs": "Suralar", "tJuz": "Poralar", "tMarks": "Belgilar", "tSearch": "Qidiruv",

@@ -173,7 +173,8 @@
     "pr_ntBlk": "Las notificaciones están bloqueadas para este sitio. Puedes permitirlas en la configuración del navegador.", "pr_wp": "Incluso con el sitio cerrado", "pr_wpD": "Recibe el aviso del adhán aunque cierres el sitio y el navegador. Para enviarlo, la dirección de notificaciones de tu navegador y tu ciudad se guardan en el servidor de Tartil, y se borran cuando desactivas esta opción.", "pr_wpIos": "En iPhone, primero añade Tartil a tu pantalla de inicio:\n1. Toca el botón Compartir ⬆️ en la parte inferior de Safari\n2. Elige «Añadir a pantalla de inicio»\n3. Abre Tartil desde su nuevo icono y activa la notificación", "pr_wpFail": "No se pudo activar. Inténtalo de nuevo."
   },
   "m": {
-    "fwT": "Reflexión", "fwH": "Beneficios de las aleyas de esta página",
+    "zm": "Tamaño del texto", "zmOut": "Más pequeño", "zmIn": "Más grande", "barShow": "Mostrar barra",
+"fwT": "Reflexión", "fwH": "Beneficios de las aleyas de esta página",
     "trMore": "Otros idiomas…",
     "back": "Volver a la radio",
     "copy": "Copiar la aleya",

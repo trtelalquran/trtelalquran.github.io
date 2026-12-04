@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/ta.js?v=cf101dc9"></script>
+<script src="../i18n/ta.js?v=a67b2730"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -291,14 +291,14 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <button class="ib txt wide-only" id="bView" type="button"></button>
     <button class="ib wide-only" id="bDock" type="button" aria-pressed="true" data-i-aria="tafsirS" aria-label="தஃப்ஸீர்"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M5.8 8.5h1.6M5.8 11.5h1.6"/></svg></button>
     <button class="ib wide-only" id="bSwap" type="button" data-i-aria="swap" aria-label="இடம்-வலம் மாற்று" title="تبديل الجانبين" hidden><svg viewBox="0 0 24 24"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>
-    <button class="ib" id="bZm" type="button" aria-label="حجم الخط" title="حجم الخط"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M15 12h6M18 9v6"/></svg></button>
+    <button class="ib" id="bZm" type="button" data-i-aria="zm" aria-label="எழுத்து அளவு" title="حجم الخط"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M15 12h6M18 9v6"/></svg></button>
     <button class="ib" id="bIdx" type="button" data-i-aria="index" aria-label="அட்டவணை"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="bSrch" type="button" data-i-aria="search" aria-label="தேடல்"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     <button class="ib" id="bMarks" type="button" data-i-aria="marks" aria-label="புக்மார்க்குகள்"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   </div>
 </header>
-<button class="fsTab" id="fsTab" type="button" aria-label="إظهار الشريط"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="zm" id="zm" hidden><button type="button" id="zmM" aria-label="تصغير">أ−</button><b id="zmV">100%</b><button type="button" id="zmP" aria-label="تكبير">أ+</button></div>
+<button class="fsTab" id="fsTab" type="button" data-i-aria="barShow" aria-label="கருவிப்பட்டியைக் காட்டு"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="zm" id="zm" hidden><button type="button" id="zmM" data-i-aria="zmOut" aria-label="சிறிதாக்கு">أ−</button><b id="zmV">100%</b><button type="button" id="zmP" data-i-aria="zmIn" aria-label="பெரிதாக்கு">أ+</button></div>
 <div class="now" id="now" hidden><button type="button" class="pp" id="nowP" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path id="nowPi" d="M8 5v14l11-7z"/></svg></button><span class="dot" id="nowDot"></span><span class="tx" id="nowTx"></span><button type="button" id="nowF" aria-pressed="false"></button></div>
 <main class="stage" id="stage">
   <div class="pages" id="pages">
@@ -355,7 +355,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   let ZM = Math.min(2.5, Math.max(1, +store.get('mushaf:zoom') || 1)), BASE = 0;
   const jget = (k, d) => { try { const v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } };
   const TRL = window.TRL || null, B = TRL ? '../' : '', en = !!TRL;   // TRL: نصوص اللغة من i18n/<code>.js في صفحات اللغات
-  const AR = { trMore: 'أخرى…', trL: 'ترجمة المعاني', trNone: 'بلا ترجمة', trVer: 'الإصدار {v}', back: 'الرجوع للإذاعة', copy: 'نسخ الآية', tafsir: 'التفسير المختصر', tafsirS: 'التفسير', tfGroup: 'تفسير الآيات {a}-{b} معًا', tfH: 'المختصر في التفسير', fwT: 'تدبر', fwH: 'من فوائد الآيات في هذه الصفحة', mushaf: 'المصحف', page: 'صفحة',
+  const AR = { trMore: 'أخرى…', trL: 'ترجمة المعاني', trNone: 'بلا ترجمة', trVer: 'الإصدار {v}', back: 'الرجوع للإذاعة', copy: 'نسخ الآية', tafsir: 'التفسير المختصر', tafsirS: 'التفسير', tfGroup: 'تفسير الآيات {a}-{b} معًا', tfH: 'المختصر في التفسير', fwT: 'تدبر', fwH: 'من فوائد الآيات في هذه الصفحة', zm: 'حجم الخط', zmOut: 'تصغير', zmIn: 'تكبير', barShow: 'إظهار الشريط', mushaf: 'المصحف', page: 'صفحة',
     tfSrc: 'المصدر: المختصر في تفسير القرآن الكريم، مركز تفسير للدراسات القرآنية', tSurahs: 'السور', tJuz: 'الأجزاء', tMarks: 'العلامات', tSearch: 'البحث',
     index: 'الفهرس', search: 'البحث', marks: 'العلامات', close: 'إغلاق', swap: 'تبديل الجانبين', surah: 'سورة', juz: 'الجزء', ayah: 'الآية', ayat: 'آياتها',
     pageOf: 'صفحة {p} من 604', pagesOf: 'الصفحتان {a}-{b}', viewTwo: 'المصحف فقط', viewRadio: 'مع الإذاعة', fsOn: 'ملء الشاشة', fsOff: 'إلغاء ملء الشاشة',
@@ -369,7 +369,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const T = k => (en ? EN : AR)[k] ?? AR[k];
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
   document.querySelectorAll('[data-i-aria]').forEach(e => { e.setAttribute('aria-label', T(e.dataset.iAria)); e.title = T(e.dataset.iAria); });
-  if (en) document.title = T('mushaf') + ' — ' + TRL.brand;
+  if (en) { document.title = T('mushaf') + ' — ' + TRL.brand; $('zmM').textContent = 'A−'; $('zmP').textContent = 'A+'; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ind = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   let tipT; const tip = t => { const e = $('tip'); e.textContent = t; e.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => e.hidden = true, 2000); };

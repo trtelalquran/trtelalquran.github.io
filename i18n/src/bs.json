@@ -95,7 +95,8 @@
   "pr_ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dozvoliti u postavkama preglednika.", "pr_wp": "Čak i kada je stranica zatvorena", "pr_wpD": "Obavijest pri ezanu stiže Vam čak i nakon što zatvorite stranicu i preglednik. Adresa za obavijesti Vašeg preglednika i Vaš grad čuvaju se na Tartil serveru radi slanja obavijesti i brišu se kada ovo isključite.", "pr_wpIos": "Na iPhoneu prvo dodajte Tartil na početni zaslon:\n1. Dodirnite dugme „Dijeli” ⬆️ na dnu Safarija\n2. Odaberite „Dodaj na početni zaslon”\n3. Otvorite Tartil preko njegove nove ikone i uključite obavijest", "pr_wpFail": "Uključivanje nije uspjelo. Pokušajte ponovo."
  },
  "m": {
-    "fwT": "Razmišljanje", "fwH": "Pouke ajeta na ovoj stranici",
+    "zm": "Veličina teksta", "zmOut": "Manje", "zmIn": "Veće", "barShow": "Prikaži traku",
+"fwT": "Razmišljanje", "fwH": "Pouke ajeta na ovoj stranici",
   "trMore": "Drugi jezici…",
   "back": "Nazad na radio", "copy": "Kopiraj ajet", "tafsir": "Kratki tefsir", "tafsirS": "Tefsir", "tfGroup": "Tefsir ajeta {a}-{b} zajedno", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Stranica",
   "tfSrc": "Izvor: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Centar Tefsir za kur'anske studije", "tSurahs": "Sure", "tJuz": "Džuzovi", "tMarks": "Oznake", "tSearch": "Pretraga",

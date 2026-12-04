@@ -174,7 +174,8 @@
   "pr_ntBlk": "Meldingen zijn geblokkeerd voor deze site. Je kunt ze toestaan in de browserinstellingen.", "pr_wp": "Ook als de site gesloten is", "pr_wpD": "Je krijgt de melding bij de adhan ook als je de site en de browser hebt gesloten. Om die te versturen worden het meldingsadres van je browser en je stad bewaard op de Tartil-server, en verwijderd zodra je dit uitzet.", "pr_wpIos": "Op de iPhone zet je Tartil eerst op je beginscherm:\n1. Tik onder in Safari op de deelknop ⬆️\n2. Kies ‘Zet op beginscherm’\n3. Open Tartil via het nieuwe pictogram en zet de melding aan", "pr_wpFail": "Inschakelen is niet gelukt. Probeer het opnieuw."
  },
  "m": {
-    "fwT": "Overpeinzing", "fwH": "Lessen uit de verzen op deze pagina",
+    "zm": "Tekstgrootte", "zmOut": "Kleiner", "zmIn": "Groter", "barShow": "Balk tonen",
+"fwT": "Overpeinzing", "fwH": "Lessen uit de verzen op deze pagina",
   "trMore": "Andere talen…",
   "back": "Terug naar de radio",
   "copy": "Vers kopiëren",

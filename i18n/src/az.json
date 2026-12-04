@@ -95,7 +95,8 @@
   "pr_ntBlk": "Bu sayt üçün bildirişlər bloklanıb. Onlara brauzer ayarlarından icazə verə bilərsiniz.", "pr_wp": "Sayt bağlı olsa belə", "pr_wpD": "Saytı və brauzeri bağlasanız belə azan bildirişi sizə çatacaq. Bildirişi göndərmək üçün brauzerinizin bildiriş ünvanı və şəhəriniz Tartil serverində saxlanılır, bu seçimi söndürdükdə isə silinir.", "pr_wpIos": "iPhone-da əvvəlcə Tartili əsas ekranınıza əlavə edin:\n1. Safari-nin aşağısındakı «Paylaş» düyməsinə ⬆️ toxunun\n2. «Əsas ekrana əlavə et» bəndini seçin\n3. Tartili yeni ikonundan açın və bildirişi aktiv edin", "pr_wpFail": "Aktiv etmək mümkün olmadı. Yenidən cəhd edin."
  },
  "m": {
-    "fwT": "Təfəkkür", "fwH": "Bu səhifədəki ayələrin faydalarından",
+    "zm": "Mətn ölçüsü", "zmOut": "Kiçilt", "zmIn": "Böyüt", "barShow": "Paneli göstər",
+"fwT": "Təfəkkür", "fwH": "Bu səhifədəki ayələrin faydalarından",
   "trMore": "Digər dillər…",
   "back": "Radioya qayıt", "copy": "Ayəni kopyala", "tafsir": "Qısa təfsir", "tafsirS": "Təfsir", "tfGroup": "{a}-{b} ayələrin birgə təfsiri", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Müshəf", "page": "Səhifə",
   "tfSrc": "Mənbə: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Quran Araşdırmaları üzrə Təfsir Mərkəzi", "tSurahs": "Surələr", "tJuz": "Cüzlər", "tMarks": "Əlfəcinlər", "tSearch": "Axtarış",
