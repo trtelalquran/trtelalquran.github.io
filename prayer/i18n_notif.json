@@ -12,7 +12,11 @@
   "prs": "የሶላት ጊዜያት ቅንብሮች",
   "nowT": "የ{p} ሶላት ወቅት ደርሷል",
   "ntWeb": "ድረ-ገጹ ክፍት እስካለ ድረስ በአዛን ጊዜ ማሳወቂያ",
-  "ntBlk": "ለዚህ ድረ-ገጽ ማሳወቂያዎች ታግደዋል። በአሳሽህ ቅንብሮች ውስጥ ልትፈቅዳቸው ትችላለህ።"
+  "ntBlk": "ለዚህ ድረ-ገጽ ማሳወቂያዎች ታግደዋል። በአሳሽህ ቅንብሮች ውስጥ ልትፈቅዳቸው ትችላለህ።",
+  "wp": "ድረ-ገጹ ዝግ ቢሆንም እንኳ",
+  "wpD": "ድረ-ገጹንና አሳሹን ብትዘጋም የአዛን ማሳወቂያ ይደርስሃል። ማሳወቂያውን ለመላክ የአሳሽህ የማሳወቂያ አድራሻና ከተማህ በተርቲል አገልጋይ ላይ ይቀመጣሉ፤ ይህን ስታጠፋ ይሰረዛሉ።",
+  "wpIos": "በአይፎን፦ የማጋሪያ ቁልፉን ንካ፣ ከዚያ «ወደ መነሻ ማያ ገጽ አክል» የሚለውን ምረጥ፤ ተርቲልን ከአዶው ከፍተህ ይህን አማራጭ አብራ።",
+  "wpFail": "ማብራት አልተቻለም። እባክህ እንደገና ሞክር።"
  },
  "az": {
   "nt": "Bildirişlər",
@@ -27,7 +31,11 @@
   "prs": "Namaz vaxtlarının ayarları",
   "nowT": "{p} namazının vaxtıdır",
   "ntWeb": "Sayt açıq olduqca azan vaxtı bildiriş",
-  "ntBlk": "Bu sayt üçün bildirişlər bloklanıb. Onlara brauzer ayarlarından icazə verə bilərsiniz."
+  "ntBlk": "Bu sayt üçün bildirişlər bloklanıb. Onlara brauzer ayarlarından icazə verə bilərsiniz.",
+  "wp": "Sayt bağlı olsa belə",
+  "wpD": "Saytı və brauzeri bağlasanız belə azan bildirişi sizə çatacaq. Bildirişi göndərmək üçün brauzerinizin bildiriş ünvanı və şəhəriniz Tartil serverində saxlanılır, bu seçimi söndürdükdə isə silinir.",
+  "wpIos": "iPhone-da: «Paylaş» düyməsinə, sonra «Əsas ekrana əlavə et» seçiminə toxunun, Tartili ikonundan açın və bu seçimi aktiv edin.",
+  "wpFail": "Aktiv etmək mümkün olmadı. Yenidən cəhd edin."
  },
  "bg": {
   "nt": "Известия",
@@ -42,7 +50,11 @@
   "prs": "Настройки на времената за молитва",
   "nowT": "Време е за {p} намаз",
   "ntWeb": "Известие при езана, докато сайтът е отворен",
-  "ntBlk": "Известията за този сайт са блокирани. Можете да ги разрешите от настройките на браузъра."
+  "ntBlk": "Известията за този сайт са блокирани. Можете да ги разрешите от настройките на браузъра.",
+  "wp": "Дори когато сайтът е затворен",
+  "wpD": "Ще получавате известие при езана дори след като затворите сайта и браузъра. За изпращането му адресът за известия на браузъра Ви и градът Ви се съхраняват на сървъра на „Тартил“ и се изтриват, когато изключите тази опция.",
+  "wpIos": "На iPhone: докоснете бутона „Споделяне“, после „Добави към Начален екран“, отворете „Тартил“ от иконата му и включете тази опция.",
+  "wpFail": "Включването не бе успешно. Опитайте отново."
  },
  "bn": {
   "nt": "নোটিফিকেশন",
@@ -57,7 +69,11 @@
   "prs": "নামাজের সময়ের সেটিংস",
   "nowT": "{p}-এর নামাজের সময় হয়েছে",
   "ntWeb": "সাইট খোলা থাকা অবস্থায় আজানের সময় নোটিফিকেশন",
-  "ntBlk": "এই সাইটের নোটিফিকেশন ব্লক করা আছে। ব্রাউজারের সেটিংস থেকে এগুলোর অনুমতি দিতে পারেন।"
+  "ntBlk": "এই সাইটের নোটিফিকেশন ব্লক করা আছে। ব্রাউজারের সেটিংস থেকে এগুলোর অনুমতি দিতে পারেন।",
+  "wp": "সাইট বন্ধ থাকলেও",
+  "wpD": "সাইট ও ব্রাউজার বন্ধ করে দিলেও আজানের নোটিফিকেশন পাবেন। নোটিফিকেশন পাঠাতে আপনার ব্রাউজারের নোটিফিকেশন ঠিকানা ও আপনার শহর তারতীলের সার্ভারে রাখা হয়, আর এই অপশনটি বন্ধ করলে সেগুলো মুছে ফেলা হয়।",
+  "wpIos": "আইফোনে: শেয়ার বোতামে ট্যাপ করুন, তারপর “হোম স্ক্রিনে যোগ করুন”; এরপর আইকন থেকে তারতীল খুলে এটি চালু করুন।",
+  "wpFail": "চালু করা যায়নি। আবার চেষ্টা করুন।"
  },
  "bs": {
   "nt": "Obavijesti",
@@ -72,7 +88,11 @@
   "prs": "Postavke namaskih vremena",
   "nowT": "Nastupilo je vrijeme namaza: {p}",
   "ntWeb": "Obavijest pri ezanu dok je stranica otvorena",
-  "ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dozvoliti u postavkama preglednika."
+  "ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dozvoliti u postavkama preglednika.",
+  "wp": "Čak i kada je stranica zatvorena",
+  "wpD": "Obavijest pri ezanu stiže Vam čak i nakon što zatvorite stranicu i preglednik. Adresa za obavijesti Vašeg preglednika i Vaš grad čuvaju se na Tartil serveru radi slanja obavijesti i brišu se kada ovo isključite.",
+  "wpIos": "Na iPhoneu: dodirnite dugme „Dijeli”, zatim „Dodaj na početni zaslon”, otvorite Tartil preko njegove ikone i uključite ovu opciju.",
+  "wpFail": "Uključivanje nije uspjelo. Pokušajte ponovo."
  },
  "de": {
   "nt": "Benachrichtigungen",
@@ -87,7 +107,11 @@
   "prs": "Gebetszeit-Einstellungen",
   "nowT": "Zeit für das {p}-Gebet",
   "ntWeb": "Benachrichtigung zum Adhan, solange die Seite geöffnet ist",
-  "ntBlk": "Benachrichtigungen sind für diese Seite blockiert. Sie können sie in den Browsereinstellungen erlauben."
+  "ntBlk": "Benachrichtigungen sind für diese Seite blockiert. Sie können sie in den Browsereinstellungen erlauben.",
+  "wp": "Auch wenn die Seite geschlossen ist",
+  "wpD": "Sie erhalten die Benachrichtigung zum Adhan auch dann, wenn Seite und Browser geschlossen sind. Dafür werden die Benachrichtigungsadresse Ihres Browsers und Ihre Stadt auf dem Tartil-Server gespeichert und beim Ausschalten wieder gelöscht.",
+  "wpIos": "Auf dem iPhone: Tippen Sie auf „Teilen“ und dann auf „Zum Home-Bildschirm“, öffnen Sie Tartil über das Symbol und schalten Sie diese Option ein.",
+  "wpFail": "Aktivierung fehlgeschlagen. Bitte versuchen Sie es erneut."
  },
  "el": {
   "nt": "Ειδοποιήσεις",
@@ -102,7 +126,11 @@
   "prs": "Ρυθμίσεις ωρών προσευχής",
   "nowT": "Ώρα για την προσευχή {p}",
   "ntWeb": "Ειδοποίηση την ώρα του αζάν όσο ο ιστότοπος είναι ανοιχτός",
-  "ntBlk": "Οι ειδοποιήσεις έχουν αποκλειστεί για αυτόν τον ιστότοπο. Μπορείτε να τις επιτρέψετε από τις ρυθμίσεις του προγράμματος περιήγησης."
+  "ntBlk": "Οι ειδοποιήσεις έχουν αποκλειστεί για αυτόν τον ιστότοπο. Μπορείτε να τις επιτρέψετε από τις ρυθμίσεις του προγράμματος περιήγησης.",
+  "wp": "Ακόμη και όταν ο ιστότοπος είναι κλειστός",
+  "wpD": "Λαμβάνετε την ειδοποίηση του αζάν ακόμη κι αν κλείσετε τον ιστότοπο και το πρόγραμμα περιήγησης. Για την αποστολή της, η διεύθυνση ειδοποιήσεων του προγράμματος περιήγησής σας και η πόλη σας αποθηκεύονται στον διακομιστή του Ταρτίλ και διαγράφονται όταν το απενεργοποιήσετε.",
+  "wpIos": "Στο iPhone: πατήστε το κουμπί «Κοινοποίηση», έπειτα «Προσθήκη στην οθόνη Αφετηρίας», ανοίξτε το Ταρτίλ από το εικονίδιό του και ενεργοποιήστε την επιλογή.",
+  "wpFail": "Η ενεργοποίηση δεν ήταν δυνατή. Δοκιμάστε ξανά."
  },
  "es": {
   "nt": "Notificaciones",
@@ -117,7 +145,11 @@
   "prs": "Ajustes de horarios de oración",
   "nowT": "Es la hora de la oración de {p}",
   "ntWeb": "Aviso a la hora del adhán mientras el sitio esté abierto",
-  "ntBlk": "Las notificaciones están bloqueadas para este sitio. Puedes permitirlas en la configuración del navegador."
+  "ntBlk": "Las notificaciones están bloqueadas para este sitio. Puedes permitirlas en la configuración del navegador.",
+  "wp": "Incluso con el sitio cerrado",
+  "wpD": "Recibe el aviso del adhán aunque cierres el sitio y el navegador. Para enviarlo, la dirección de notificaciones de tu navegador y tu ciudad se guardan en el servidor de Tartil, y se borran cuando desactivas esta opción.",
+  "wpIos": "En iPhone: toca el botón Compartir, luego «Añadir a pantalla de inicio», abre Tartil desde su icono y activa esta opción.",
+  "wpFail": "No se pudo activar. Inténtalo de nuevo."
  },
  "fa": {
   "nt": "اعلان‌ها",
@@ -132,7 +164,11 @@
   "prs": "تنظیمات اوقات نماز",
   "nowT": "وقت نماز {p} است",
   "ntWeb": "اعلان هنگام اذان تا وقتی سایت باز است",
-  "ntBlk": "اعلان‌ها برای این سایت مسدود شده‌اند. می‌توانید از تنظیمات مرورگر آن‌ها را مجاز کنید."
+  "ntBlk": "اعلان‌ها برای این سایت مسدود شده‌اند. می‌توانید از تنظیمات مرورگر آن‌ها را مجاز کنید.",
+  "wp": "حتی وقتی سایت بسته است",
+  "wpD": "اعلان اذان حتی پس از بستن سایت و مرورگر هم به شما می‌رسد. برای ارسال اعلان، نشانی اعلان مرورگر و شهر شما در سرور ترتیل نگهداری می‌شود و با خاموش کردن این گزینه حذف می‌شود.",
+  "wpIos": "در آیفون: دکمهٔ «اشتراک‌گذاری» را بزنید، سپس «افزودن به صفحهٔ اصلی» را انتخاب کنید، ترتیل را از نمادش باز کنید و این گزینه را روشن کنید.",
+  "wpFail": "فعال‌سازی انجام نشد. دوباره تلاش کنید."
  },
  "fr": {
   "nt": "Notifications",
@@ -147,7 +183,11 @@
   "prs": "Réglages des heures de prière",
   "nowT": "C’est l’heure de la prière : {p}",
   "ntWeb": "Notification à l’adhan tant que le site est ouvert",
-  "ntBlk": "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les paramètres du navigateur."
+  "ntBlk": "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les paramètres du navigateur.",
+  "wp": "Même lorsque le site est fermé",
+  "wpD": "Recevez la notification de l’adhan même après avoir fermé le site et le navigateur. Pour l’envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Tartil, puis supprimées lorsque vous désactivez cette option.",
+  "wpIos": "Sur iPhone : touchez le bouton Partager, puis « Sur l’écran d’accueil », ouvrez Tartil depuis son icône et activez cette option.",
+  "wpFail": "Impossible d’activer cette option. Veuillez réessayer."
  },
  "ha": {
   "nt": "Sanarwa",
@@ -162,7 +202,11 @@
   "prs": "Saitunan lokutan sallah",
   "nowT": "Lokacin sallar {p} ya yi",
   "ntWeb": "Sanarwa a lokacin kiran sallah muddin shafin yana buɗe",
-  "ntBlk": "An toshe sanarwa ga wannan shafin. Za ka iya ba da izini a cikin saitunan burauzarka."
+  "ntBlk": "An toshe sanarwa ga wannan shafin. Za ka iya ba da izini a cikin saitunan burauzarka.",
+  "wp": "Ko da shafin yana rufe",
+  "wpD": "Sanarwar kiran sallah za ta zo maka ko bayan ka rufe shafin da burauzar. Ana adana adireshin sanarwar burauzarka da garinka a sabar Tartil don aiko da sanarwar, kuma ana goge su idan ka kashe wannan.",
+  "wpIos": "A iPhone: taɓa maɓallin Raba, sannan «Ƙara zuwa Allon Gida», ka buɗe Tartil daga alamarsa ka kunna wannan zaɓi.",
+  "wpFail": "Ba a iya kunnawa ba. Ka sake gwadawa."
  },
  "he": {
   "nt": "התראות",
@@ -177,7 +221,11 @@
   "prs": "הגדרות זמני התפילה",
   "nowT": "הגיע זמן תפילת {p}",
   "ntWeb": "התראה בזמן האד׳אן כל עוד האתר פתוח",
-  "ntBlk": "ההתראות חסומות עבור אתר זה. אפשר לאשר אותן בהגדרות הדפדפן."
+  "ntBlk": "ההתראות חסומות עבור אתר זה. אפשר לאשר אותן בהגדרות הדפדפן.",
+  "wp": "גם כשהאתר סגור",
+  "wpD": "התראת האד׳אן תגיע גם אחרי סגירת האתר והדפדפן. כדי לשלוח אותה, כתובת ההתראות של הדפדפן והעיר שלך נשמרות בשרת של תרתיל, ונמחקות כשמכבים את האפשרות.",
+  "wpIos": "ב‑iPhone: יש להקיש על כפתור ״שיתוף״, ואז על ״הוספה למסך הבית״, לפתוח את תרתיל מהסמל שלו ולהפעיל את האפשרות.",
+  "wpFail": "לא ניתן היה להפעיל. אפשר לנסות שוב."
  },
  "hi": {
   "nt": "सूचनाएँ",
@@ -192,7 +240,11 @@
   "prs": "नमाज़ के समय की सेटिंग्स",
   "nowT": "{p} की नमाज़ का समय हो गया",
   "ntWeb": "साइट खुली रहने तक अज़ान के समय सूचना",
-  "ntBlk": "इस साइट के लिए सूचनाएँ ब्लॉक हैं। आप ब्राउज़र की सेटिंग में इनकी अनुमति दे सकते हैं।"
+  "ntBlk": "इस साइट के लिए सूचनाएँ ब्लॉक हैं। आप ब्राउज़र की सेटिंग में इनकी अनुमति दे सकते हैं।",
+  "wp": "साइट बंद होने पर भी",
+  "wpD": "साइट और ब्राउज़र बंद करने के बाद भी आपको अज़ान की सूचना मिलेगी। सूचना भेजने के लिए आपके ब्राउज़र का सूचना पता और आपका शहर तरतील के सर्वर पर रखे जाते हैं, और यह विकल्प बंद करने पर हटा दिए जाते हैं।",
+  "wpIos": "iPhone पर: शेयर बटन पर टैप करें, फिर “होम स्क्रीन में जोड़ें”, आइकन से तरतील खोलें और यह विकल्प चालू करें।",
+  "wpFail": "चालू नहीं हो सका। कृपया फिर से कोशिश करें।"
  },
  "hr": {
   "nt": "Obavijesti",
@@ -207,7 +259,11 @@
   "prs": "Postavke vremena molitve",
   "nowT": "Vrijeme je za {p} namaz",
   "ntWeb": "Obavijest pri ezanu dok je stranica otvorena",
-  "ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dopustiti u postavkama preglednika."
+  "ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dopustiti u postavkama preglednika.",
+  "wp": "Čak i kad je stranica zatvorena",
+  "wpD": "Obavijest pri ezanu stiže Vam i nakon što zatvorite stranicu i preglednik. Adresa za obavijesti Vašeg preglednika i Vaš grad čuvaju se na Tartil poslužitelju radi slanja obavijesti i brišu se kad ovo isključite.",
+  "wpIos": "Na iPhoneu: dodirnite tipku „Dijeli”, zatim „Dodaj na početni zaslon”, otvorite Tartil preko njegove ikone i uključite ovu opciju.",
+  "wpFail": "Uključivanje nije uspjelo. Pokušajte ponovno."
  },
  "id": {
   "nt": "Notifikasi",
@@ -222,7 +278,11 @@
   "prs": "Pengaturan waktu salat",
   "nowT": "Waktunya salat {p}",
   "ntWeb": "Notifikasi saat azan selama situs terbuka",
-  "ntBlk": "Notifikasi diblokir untuk situs ini. Anda dapat mengizinkannya di pengaturan browser."
+  "ntBlk": "Notifikasi diblokir untuk situs ini. Anda dapat mengizinkannya di pengaturan browser.",
+  "wp": "Bahkan saat situs ditutup",
+  "wpD": "Notifikasi azan tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkan opsi ini.",
+  "wpIos": "Di iPhone: ketuk tombol Bagikan, lalu “Tambah ke Layar Utama”, buka Tartil dari ikonnya dan aktifkan opsi ini.",
+  "wpFail": "Gagal mengaktifkan. Silakan coba lagi."
  },
  "it": {
   "nt": "Notifiche",
@@ -237,7 +297,11 @@
   "prs": "Impostazioni degli orari di preghiera",
   "nowT": "È l'ora della preghiera di {p}",
   "ntWeb": "Notifica all’adhan finché il sito è aperto",
-  "ntBlk": "Le notifiche sono bloccate per questo sito. Puoi consentirle nelle impostazioni del browser."
+  "ntBlk": "Le notifiche sono bloccate per questo sito. Puoi consentirle nelle impostazioni del browser.",
+  "wp": "Anche quando il sito è chiuso",
+  "wpD": "Ricevi la notifica dell’adhan anche dopo aver chiuso il sito e il browser. Per inviarla, l’indirizzo di notifica del tuo browser e la tua città vengono conservati sul server di Tartil e cancellati quando disattivi questa opzione.",
+  "wpIos": "Su iPhone: tocca il pulsante Condividi, poi «Aggiungi alla schermata Home», apri Tartil dalla sua icona e attiva questa opzione.",
+  "wpFail": "Impossibile attivarla. Riprova."
  },
  "ja": {
   "nt": "通知",
@@ -252,7 +316,11 @@
   "prs": "礼拝時刻の設定",
   "nowT": "{p}の礼拝の時間です",
   "ntWeb": "サイトを開いている間、アザーンの時刻に通知",
-  "ntBlk": "このサイトの通知はブロックされています。ブラウザの設定で許可できます。"
+  "ntBlk": "このサイトの通知はブロックされています。ブラウザの設定で許可できます。",
+  "wp": "サイトを閉じていても",
+  "wpD": "サイトやブラウザを閉じた後もアザーンの通知が届きます。通知を送るため、ブラウザの通知用アドレスとお住まいの都市がタルティールのサーバーに保存され、オフにすると削除されます。",
+  "wpIos": "iPhoneの場合：共有ボタンをタップし、「ホーム画面に追加」を選んでから、アイコンからタルティールを開いてこの設定をオンにしてください。",
+  "wpFail": "オンにできませんでした。もう一度お試しください。"
  },
  "kk": {
   "nt": "Хабарландырулар",
@@ -267,7 +335,11 @@
   "prs": "Намаз уақыттарының баптаулары",
   "nowT": "{p} намазының уақыты кірді",
   "ntWeb": "Сайт ашық тұрғанда азан кезінде хабарландыру",
-  "ntBlk": "Бұл сайт үшін хабарландырулар бұғатталған. Оларға браузер параметрлерінен рұқсат бере аласыз."
+  "ntBlk": "Бұл сайт үшін хабарландырулар бұғатталған. Оларға браузер параметрлерінен рұқсат бере аласыз.",
+  "wp": "Сайт жабық болса да",
+  "wpD": "Сайт пен браузерді жапсаңыз да, азан хабарландыруы сізге келеді. Оны жіберу үшін браузеріңіздің хабарландыру мекенжайы мен қалаңыз «Тартил» серверінде сақталады және бұл параметрді өшіргенде жойылады.",
+  "wpIos": "iPhone-да: «Бөлісу» түймесін, содан кейін «Басты экранға қосу» тармағын басыңыз, «Тартил» белгішесі арқылы ашып, осы параметрді қосыңыз.",
+  "wpFail": "Қосу мүмкін болмады. Қайталап көріңіз."
  },
  "ko": {
   "nt": "알림",
@@ -282,7 +354,11 @@
   "prs": "예배 시간 설정",
   "nowT": "{p} 예배 시간입니다",
   "ntWeb": "사이트가 열려 있는 동안 아잔 시간에 알림",
-  "ntBlk": "이 사이트의 알림이 차단되어 있습니다. 브라우저 설정에서 허용할 수 있습니다."
+  "ntBlk": "이 사이트의 알림이 차단되어 있습니다. 브라우저 설정에서 허용할 수 있습니다.",
+  "wp": "사이트가 닫혀 있어도",
+  "wpD": "사이트와 브라우저를 닫은 후에도 아잔 알림을 받을 수 있습니다. 알림을 보내기 위해 브라우저의 알림 주소와 도시가 타르틸 서버에 저장되며, 이 기능을 끄면 삭제됩니다.",
+  "wpIos": "iPhone에서: 공유 버튼을 탭한 다음 ‘홈 화면에 추가’를 선택하고, 아이콘으로 타르틸을 열어 이 옵션을 켜세요.",
+  "wpFail": "켜지 못했습니다. 다시 시도해 주세요."
  },
  "mk": {
   "nt": "Известувања",
@@ -297,7 +373,11 @@
   "prs": "Поставки за времињата за молитва",
   "nowT": "Време е за {p} намаз",
   "ntWeb": "Известување при езанот додека страницата е отворена",
-  "ntBlk": "Известувањата се блокирани за оваа страница. Можете да ги дозволите во поставките на прелистувачот."
+  "ntBlk": "Известувањата се блокирани за оваа страница. Можете да ги дозволите во поставките на прелистувачот.",
+  "wp": "Дури и кога страницата е затворена",
+  "wpD": "Известувањето при езанот ќе Ви стигне дури и откако ќе ги затворите страницата и прелистувачот. За да се испрати, адресата за известувања на Вашиот прелистувач и Вашиот град се чуваат на серверот на „Тартил“ и се бришат кога ќе ја исклучите опцијава.",
+  "wpIos": "На iPhone: допрете го копчето „Сподели“, потоа „Додај на почетниот екран“, отворете го „Тартил“ од неговата икона и вклучете ја опцијава.",
+  "wpFail": "Вклучувањето не успеа. Обидете се повторно."
  },
  "ml": {
   "nt": "അറിയിപ്പുകൾ",
@@ -312,7 +392,11 @@
   "prs": "നമസ്കാര സമയ ക്രമീകരണങ്ങൾ",
   "nowT": "{p} നമസ്കാരത്തിന്റെ സമയമായി",
   "ntWeb": "സൈറ്റ് തുറന്നിരിക്കുമ്പോൾ ബാങ്കിന്റെ സമയത്ത് അറിയിപ്പ്",
-  "ntBlk": "ഈ സൈറ്റിനുള്ള അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ അവ അനുവദിക്കാം."
+  "ntBlk": "ഈ സൈറ്റിനുള്ള അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ അവ അനുവദിക്കാം.",
+  "wp": "സൈറ്റ് അടച്ചിരിക്കുമ്പോഴും",
+  "wpD": "സൈറ്റും ബ്രൗസറും അടച്ചാലും ബാങ്കിന്റെ അറിയിപ്പ് നിങ്ങൾക്ക് ലഭിക്കും. അറിയിപ്പ് അയയ്ക്കാൻ നിങ്ങളുടെ ബ്രൗസറിന്റെ അറിയിപ്പ് വിലാസവും നഗരവും തർതീൽ സെർവറിൽ സൂക്ഷിക്കുന്നു; ഇത് ഓഫാക്കുമ്പോൾ അവ ഇല്ലാതാക്കും.",
+  "wpIos": "iPhone-ൽ: ഷെയർ ബട്ടൺ ടാപ്പ് ചെയ്യുക, തുടർന്ന് “ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക”; ശേഷം ഐക്കണിൽ നിന്ന് തർതീൽ തുറന്ന് ഈ ഓപ്ഷൻ ഓണാക്കുക.",
+  "wpFail": "ഓണാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക."
  },
  "ms": {
   "nt": "Pemberitahuan",
@@ -327,7 +411,11 @@
   "prs": "Tetapan waktu solat",
   "nowT": "Telah masuk waktu solat {p}",
   "ntWeb": "Pemberitahuan semasa azan selagi laman terbuka",
-  "ntBlk": "Pemberitahuan disekat untuk laman ini. Anda boleh membenarkannya dalam tetapan pelayar."
+  "ntBlk": "Pemberitahuan disekat untuk laman ini. Anda boleh membenarkannya dalam tetapan pelayar.",
+  "wp": "Walaupun laman ditutup",
+  "wpD": "Pemberitahuan azan tetap sampai walaupun anda menutup laman dan pelayar. Untuk menghantarnya, alamat pemberitahuan pelayar anda dan bandar anda disimpan di pelayan Tartil, dan dipadam apabila anda mematikan pilihan ini.",
+  "wpIos": "Di iPhone: ketik butang Kongsi, kemudian “Tambah ke Skrin Utama”, buka Tartil daripada ikonnya dan hidupkan pilihan ini.",
+  "wpFail": "Tidak dapat dihidupkan. Sila cuba lagi."
  },
  "nl": {
   "nt": "Meldingen",
@@ -342,7 +430,11 @@
   "prs": "Instellingen gebedstijden",
   "nowT": "Tijd voor het {p}-gebed",
   "ntWeb": "Melding bij de adhan zolang de site open is",
-  "ntBlk": "Meldingen zijn geblokkeerd voor deze site. Je kunt ze toestaan in de browserinstellingen."
+  "ntBlk": "Meldingen zijn geblokkeerd voor deze site. Je kunt ze toestaan in de browserinstellingen.",
+  "wp": "Ook als de site gesloten is",
+  "wpD": "Je krijgt de melding bij de adhan ook als je de site en de browser hebt gesloten. Om die te versturen worden het meldingsadres van je browser en je stad bewaard op de Tartil-server, en verwijderd zodra je dit uitzet.",
+  "wpIos": "Op de iPhone: tik op de deelknop en dan op ‘Zet op beginscherm’, open Tartil via het pictogram en zet deze optie aan.",
+  "wpFail": "Inschakelen is niet gelukt. Probeer het opnieuw."
  },
  "ps": {
   "nt": "خبرتیاوې",
@@ -357,7 +449,11 @@
   "prs": "د لمانځه د وختونو امستنې",
   "nowT": "د {p} لمانځه وخت شو",
   "ntWeb": "تر هغه چې سایټ پرانیستی وي، د اذان پر وخت خبرتیا",
-  "ntBlk": "د دې سایټ لپاره خبرتیاوې بندې دي. تاسو کولی شئ د براوزر له تنظیماتو یې اجازه ورکړئ."
+  "ntBlk": "د دې سایټ لپاره خبرتیاوې بندې دي. تاسو کولی شئ د براوزر له تنظیماتو یې اجازه ورکړئ.",
+  "wp": "حتی که سایټ تړلی وي",
+  "wpD": "که سایټ او براوزر هم وتړئ، د اذان خبرتیا به درته رسېږي. د خبرتیا د لېږلو لپاره ستاسو د براوزر د خبرتیا پته او ستاسو ښار د ترتیل په سرور کې ساتل کېږي، او کله چې دا بند کړئ، پاکېږي.",
+  "wpIos": "په آیفون کې: د شریکولو تڼۍ کېکاږئ، بیا «کور سکرین ته زیاتول»، ترتیل له خپل آیکن څخه پرانیزئ او دا انتخاب چالان کړئ.",
+  "wpFail": "چالانول ونه شول. بیا هڅه وکړئ."
  },
  "pt": {
   "nt": "Notificações",
@@ -372,7 +468,11 @@
   "prs": "Definições dos horários de oração",
   "nowT": "Hora da oração de {p}",
   "ntWeb": "Notificação no adhan enquanto o site estiver aberto",
-  "ntBlk": "As notificações estão bloqueadas para este site. Você pode permiti-las nas definições do navegador."
+  "ntBlk": "As notificações estão bloqueadas para este site. Você pode permiti-las nas definições do navegador.",
+  "wp": "Mesmo com o site fechado",
+  "wpD": "Receba a notificação do adhan mesmo depois de fechar o site e o navegador. Para enviá-la, o endereço de notificações do seu navegador e a sua cidade ficam guardados no servidor do Tartil e são apagados quando você desativar esta opção.",
+  "wpIos": "No iPhone: toque no botão Compartilhar, depois em “Adicionar à Tela de Início”, abra o Tartil pelo ícone e ative esta opção.",
+  "wpFail": "Não foi possível ativar. Tente novamente."
  },
  "ro": {
   "nt": "Notificări",
@@ -387,7 +487,11 @@
   "prs": "Setări pentru timpii de rugăciune",
   "nowT": "Este timpul rugăciunii {p}",
   "ntWeb": "Notificare la adhan cât timp site-ul este deschis",
-  "ntBlk": "Notificările sunt blocate pentru acest site. Le poți permite din setările browserului."
+  "ntBlk": "Notificările sunt blocate pentru acest site. Le poți permite din setările browserului.",
+  "wp": "Chiar și când site-ul este închis",
+  "wpD": "Primești notificarea la adhan chiar și după ce închizi site-ul și browserul. Pentru a o trimite, adresa de notificări a browserului tău și orașul tău sunt păstrate pe serverul Tartil și sunt șterse când dezactivezi opțiunea.",
+  "wpIos": "Pe iPhone: atinge butonul Partajează, apoi „Adaugă pe ecranul principal”, deschide Tartil din pictograma lui și activează această opțiune.",
+  "wpFail": "Activarea nu a reușit. Încearcă din nou."
  },
  "ru": {
   "nt": "Уведомления",
@@ -402,7 +506,11 @@
   "prs": "Настройки времени намаза",
   "nowT": "Время намаза {p}",
   "ntWeb": "Уведомление во время азана, пока сайт открыт",
-  "ntBlk": "Уведомления для этого сайта заблокированы. Их можно разрешить в настройках браузера."
+  "ntBlk": "Уведомления для этого сайта заблокированы. Их можно разрешить в настройках браузера.",
+  "wp": "Даже когда сайт закрыт",
+  "wpD": "Уведомление об азане придёт, даже если закрыть сайт и браузер. Для его отправки адрес уведомлений вашего браузера и ваш город хранятся на сервере «Тартиля» и удаляются, когда вы отключаете эту функцию.",
+  "wpIos": "На iPhone: нажмите кнопку «Поделиться», затем «На экран „Домой“», откройте «Тартиль» с его значка и включите эту функцию.",
+  "wpFail": "Не удалось включить. Попробуйте ещё раз."
  },
  "so": {
   "nt": "Ogeysiisyada",
@@ -417,7 +525,11 @@
   "prs": "Dejinta waqtiyada salaadda",
   "nowT": "Waa waqtigii salaadda {p}",
   "ntWeb": "Ogeysiis waqtiga aadaanka inta boggu furan yahay",
-  "ntBlk": "Ogeysiisyada boggan waa la xannibay. Waxaad ka oggolaan kartaa dejinta browser-kaaga."
+  "ntBlk": "Ogeysiisyada boggan waa la xannibay. Waxaad ka oggolaan kartaa dejinta browser-kaaga.",
+  "wp": "Xitaa marka boggu xiran yahay",
+  "wpD": "Ogeysiiska aadaanka wuu ku soo gaarayaa xitaa haddii aad xirto bogga iyo browser-ka. Si loo diro, cinwaanka ogeysiisyada browser-kaaga iyo magaaladaada waxaa lagu kaydiyaa server-ka Tartil, waana la tirtiraa marka aad tan damiso.",
+  "wpIos": "iPhone-ka: taabo badhanka «La wadaag», kadibna «Ku dar Shaashadda Hore», ka fur Tartil astaantiisa oo shid doorashadan.",
+  "wpFail": "Lama shidi karin. Fadlan isku day mar kale."
  },
  "sq": {
   "nt": "Njoftimet",
@@ -432,7 +544,11 @@
   "prs": "Cilësimet e kohëve të namazit",
   "nowT": "Koha e namazit: {p}",
   "ntWeb": "Njoftim në kohën e ezanit për sa kohë faqja është e hapur",
-  "ntBlk": "Njoftimet janë të bllokuara për këtë faqe. Mund t’i lejoni te cilësimet e shfletuesit."
+  "ntBlk": "Njoftimet janë të bllokuara për këtë faqe. Mund t’i lejoni te cilësimet e shfletuesit.",
+  "wp": "Edhe kur faqja është e mbyllur",
+  "wpD": "Njoftimi i ezanit ju vjen edhe pasi të mbyllni faqen dhe shfletuesin. Për ta dërguar, adresa e njoftimeve të shfletuesit tuaj dhe qyteti juaj ruhen në serverin e Tartil dhe fshihen kur e çaktivizoni këtë.",
+  "wpIos": "Në iPhone: prekni butonin “Ndaj”, pastaj “Shto në ekranin bazë”, hapni Tartil nga ikona e tij dhe aktivizoni këtë opsion.",
+  "wpFail": "Aktivizimi nuk u arrit. Provoni përsëri."
  },
  "sr": {
   "nt": "Обавештења",
@@ -447,7 +563,11 @@
   "prs": "Подешавања намаских времена",
   "nowT": "Време је за {p} намаз",
   "ntWeb": "Обавештење при езану док је сајт отворен",
-  "ntBlk": "Обавештења су блокирана за овај сајт. Можете их дозволити у подешавањима прегледача."
+  "ntBlk": "Обавештења су блокирана за овај сајт. Можете их дозволити у подешавањима прегледача.",
+  "wp": "Чак и када је сајт затворен",
+  "wpD": "Обавештење при езану стиже вам и када затворите сајт и прегледач. Ради слања, адреса за обавештења вашег прегледача и ваш град чувају се на серверу „Тартила“ и бришу се када ово искључите.",
+  "wpIos": "На iPhone уређају: додирните дугме „Дели“, затим „Додај на почетни екран“, отворите „Тартил“ преко његове иконе и укључите ову опцију.",
+  "wpFail": "Укључивање није успело. Покушајте поново."
  },
  "sv": {
   "nt": "Aviseringar",
@@ -462,7 +582,11 @@
   "prs": "Inställningar för bönetider",
   "nowT": "Dags för {p}-bönen",
   "ntWeb": "Avisering vid adhan medan webbplatsen är öppen",
-  "ntBlk": "Aviseringar är blockerade för den här webbplatsen. Du kan tillåta dem i webbläsarens inställningar."
+  "ntBlk": "Aviseringar är blockerade för den här webbplatsen. Du kan tillåta dem i webbläsarens inställningar.",
+  "wp": "Även när webbplatsen är stängd",
+  "wpD": "Du får aviseringen vid adhan även efter att du har stängt webbplatsen och webbläsaren. För att kunna skicka den sparas webbläsarens aviseringsadress och din stad på Tartils server, och raderas när du stänger av det här.",
+  "wpIos": "På iPhone: tryck på delningsknappen och sedan på ”Lägg till på hemskärmen”, öppna Tartil från symbolen och slå på det här.",
+  "wpFail": "Det gick inte att slå på. Försök igen."
  },
  "sw": {
   "nt": "Arifa",
@@ -477,7 +601,11 @@
   "prs": "Mipangilio ya nyakati za swala",
   "nowT": "Wakati wa swala ya {p} umefika",
   "ntWeb": "Arifa wakati wa adhana maadamu tovuti iko wazi",
-  "ntBlk": "Arifa zimezuiwa kwa tovuti hii. Unaweza kuziruhusu katika mipangilio ya kivinjari."
+  "ntBlk": "Arifa zimezuiwa kwa tovuti hii. Unaweza kuziruhusu katika mipangilio ya kivinjari.",
+  "wp": "Hata tovuti ikiwa imefungwa",
+  "wpD": "Utapata arifa ya adhana hata baada ya kufunga tovuti na kivinjari. Ili kuituma, anwani ya arifa ya kivinjari chako na mji wako huhifadhiwa kwenye seva ya Tartil, na hufutwa unapozima chaguo hili.",
+  "wpIos": "Kwenye iPhone: gusa kitufe cha Kushiriki, kisha «Ongeza kwenye Skrini ya Mwanzo», fungua Tartil kupitia aikoni yake na uwashe chaguo hili.",
+  "wpFail": "Imeshindikana kuwasha. Tafadhali jaribu tena."
  },
  "ta": {
   "nt": "அறிவிப்புகள்",
@@ -492,7 +620,11 @@
   "prs": "தொழுகை நேர அமைப்புகள்",
   "nowT": "{p} தொழுகை நேரம் வந்துவிட்டது",
   "ntWeb": "தளம் திறந்திருக்கும் வரை பாங்கு நேரத்தில் அறிவிப்பு",
-  "ntBlk": "இந்தத் தளத்திற்கான அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி அமைப்புகளில் அவற்றை அனுமதிக்கலாம்."
+  "ntBlk": "இந்தத் தளத்திற்கான அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உலாவி அமைப்புகளில் அவற்றை அனுமதிக்கலாம்.",
+  "wp": "தளம் மூடப்பட்டிருந்தாலும்",
+  "wpD": "தளத்தையும் உலாவியையும் மூடிய பிறகும் பாங்கு அறிவிப்பு உங்களுக்கு வரும். அதை அனுப்புவதற்காக உங்கள் உலாவியின் அறிவிப்பு முகவரியும் உங்கள் நகரமும் தர்தீல் சேவையகத்தில் வைக்கப்படும்; இதை முடக்கும்போது அவை நீக்கப்படும்.",
+  "wpIos": "iPhone-இல்: பகிர் பொத்தானைத் தட்டி, பிறகு “முகப்புத் திரையில் சேர்” என்பதைத் தேர்ந்தெடுத்து, அதன் ஐகானிலிருந்து தர்தீலைத் திறந்து இந்த விருப்பத்தை இயக்கவும்.",
+  "wpFail": "இயக்க முடியவில்லை. மீண்டும் முயலவும்."
  },
  "te": {
   "nt": "నోటిఫికేషన్లు",
@@ -507,7 +639,11 @@
   "prs": "నమాజు సమయాల సెట్టింగ్‌లు",
   "nowT": "{p} నమాజ్ సమయం అయింది",
   "ntWeb": "సైట్ తెరిచి ఉన్నంతసేపు అజాన్ సమయంలో నోటిఫికేషన్",
-  "ntBlk": "ఈ సైట్‌కు నోటిఫికేషన్‌లు బ్లాక్ చేయబడ్డాయి. బ్రౌజర్ సెట్టింగ్‌లలో వాటిని అనుమతించవచ్చు."
+  "ntBlk": "ఈ సైట్‌కు నోటిఫికేషన్‌లు బ్లాక్ చేయబడ్డాయి. బ్రౌజర్ సెట్టింగ్‌లలో వాటిని అనుమతించవచ్చు.",
+  "wp": "సైట్ మూసి ఉన్నా కూడా",
+  "wpD": "సైట్‌ను, బ్రౌజర్‌ను మూసివేసిన తర్వాత కూడా అజాన్ నోటిఫికేషన్ మీకు వస్తుంది. దాన్ని పంపడానికి మీ బ్రౌజర్ నోటిఫికేషన్ చిరునామా, మీ నగరం తర్తీల్ సర్వర్‌లో ఉంచబడతాయి; దీన్ని ఆఫ్ చేసినప్పుడు అవి తొలగించబడతాయి.",
+  "wpIos": "iPhoneలో: షేర్ బటన్‌ను ట్యాప్ చేసి, ఆపై “హోమ్ స్క్రీన్‌కు జోడించు” ఎంచుకోండి; తర్వాత ఐకాన్ నుండి తర్తీల్‌ను తెరిచి ఈ ఎంపికను ఆన్ చేయండి.",
+  "wpFail": "ఆన్ చేయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి."
  },
  "th": {
   "nt": "การแจ้งเตือน",
@@ -522,7 +658,11 @@
   "prs": "ตั้งค่าเวลาละหมาด",
   "nowT": "ได้เวลาละหมาด {p} แล้ว",
   "ntWeb": "แจ้งเตือนเมื่อถึงเวลาอะซานขณะที่เว็บไซต์เปิดอยู่",
-  "ntBlk": "การแจ้งเตือนของเว็บไซต์นี้ถูกบล็อก คุณสามารถอนุญาตได้ในการตั้งค่าเบราว์เซอร์"
+  "ntBlk": "การแจ้งเตือนของเว็บไซต์นี้ถูกบล็อก คุณสามารถอนุญาตได้ในการตั้งค่าเบราว์เซอร์",
+  "wp": "แม้ปิดเว็บไซต์อยู่",
+  "wpD": "รับการแจ้งเตือนอะซานได้แม้ปิดเว็บไซต์และเบราว์เซอร์แล้ว ระบบจะเก็บที่อยู่การแจ้งเตือนของเบราว์เซอร์และเมืองของคุณไว้บนเซิร์ฟเวอร์ของตัรตีลเพื่อส่งการแจ้งเตือน และจะลบออกเมื่อคุณปิดตัวเลือกนี้",
+  "wpIos": "บน iPhone: แตะปุ่มแชร์ แล้วแตะ “เพิ่มไปยังหน้าจอโฮม” จากนั้นเปิดตัรตีลจากไอคอนและเปิดตัวเลือกนี้",
+  "wpFail": "เปิดใช้งานไม่สำเร็จ โปรดลองอีกครั้ง"
  },
  "tl": {
   "nt": "Mga abiso",
@@ -537,7 +677,11 @@
   "prs": "Mga setting ng oras ng salah",
   "nowT": "Oras na ng salah ng {p}",
   "ntWeb": "Abiso sa oras ng adhan habang bukas ang site",
-  "ntBlk": "Naka-block ang mga abiso para sa site na ito. Maaari mong payagan ang mga ito sa mga setting ng browser."
+  "ntBlk": "Naka-block ang mga abiso para sa site na ito. Maaari mong payagan ang mga ito sa mga setting ng browser.",
+  "wp": "Kahit sarado ang site",
+  "wpD": "Matatanggap mo ang abiso ng adhan kahit naisara mo na ang site at ang browser. Para maipadala ito, iniingatan sa server ng Tartil ang notification address ng iyong browser at ang iyong lungsod, at binubura ang mga ito kapag pinatay mo ito.",
+  "wpIos": "Sa iPhone: i-tap ang Share button, saka ang “Add to Home Screen”, buksan ang Tartil mula sa icon nito at i-on ito.",
+  "wpFail": "Hindi ito ma-on. Pakisubukang muli."
  },
  "tr": {
   "nt": "Bildirimler",
@@ -552,7 +696,11 @@
   "prs": "Namaz vakti ayarları",
   "nowT": "{p} vakti geldi",
   "ntWeb": "Site açıkken ezan vaktinde bildirim",
-  "ntBlk": "Bu site için bildirimler engellendi. Tarayıcı ayarlarından izin verebilirsiniz."
+  "ntBlk": "Bu site için bildirimler engellendi. Tarayıcı ayarlarından izin verebilirsiniz.",
+  "wp": "Site kapalıyken bile",
+  "wpD": "Siteyi ve tarayıcıyı kapatsanız bile ezan bildirimi size ulaşır. Bildirimi göndermek için tarayıcınızın bildirim adresi ve şehriniz Tartil sunucusunda saklanır, bu seçeneği kapattığınızda silinir.",
+  "wpIos": "iPhone’da: Paylaş düğmesine, ardından “Ana Ekrana Ekle”ye dokunun, Tartil’i simgesinden açın ve bu seçeneği etkinleştirin.",
+  "wpFail": "Etkinleştirilemedi. Lütfen tekrar deneyin."
  },
  "uk": {
   "nt": "Сповіщення",
@@ -567,7 +715,11 @@
   "prs": "Налаштування часу намазу",
   "nowT": "Настав час молитви {p}",
   "ntWeb": "Сповіщення під час азану, поки сайт відкритий",
-  "ntBlk": "Сповіщення для цього сайту заблоковано. Їх можна дозволити в налаштуваннях браузера."
+  "ntBlk": "Сповіщення для цього сайту заблоковано. Їх можна дозволити в налаштуваннях браузера.",
+  "wp": "Навіть коли сайт закритий",
+  "wpD": "Сповіщення про азан надійде, навіть якщо закрити сайт і браузер. Для його надсилання адресу сповіщень вашого браузера та ваше місто зберігають на сервері «Тартіля» й видаляють, коли ви вимикаєте цю функцію.",
+  "wpIos": "На iPhone: торкніться кнопки «Поширити», потім «На початковий екран», відкрийте «Тартіль» з його іконки й увімкніть цю функцію.",
+  "wpFail": "Не вдалося увімкнути. Спробуйте ще раз."
  },
  "ur": {
   "nt": "اطلاعات",
@@ -582,7 +734,11 @@
   "prs": "نماز کے اوقات کی ترتیبات",
   "nowT": "نمازِ {p} کا وقت ہو گیا",
   "ntWeb": "جب تک سائٹ کھلی ہو، اذان کے وقت اطلاع",
-  "ntBlk": "اس سائٹ کے لیے اطلاعات بلاک ہیں۔ آپ براؤزر کی ترتیبات سے انہیں اجازت دے سکتے ہیں۔"
+  "ntBlk": "اس سائٹ کے لیے اطلاعات بلاک ہیں۔ آپ براؤزر کی ترتیبات سے انہیں اجازت دے سکتے ہیں۔",
+  "wp": "سائٹ بند ہونے پر بھی",
+  "wpD": "سائٹ اور براؤزر بند کرنے کے بعد بھی آپ کو اذان کی اطلاع ملے گی۔ اطلاع بھیجنے کے لیے آپ کے براؤزر کا اطلاعات کا پتہ اور آپ کا شہر ترتیل کے سرور پر محفوظ کیے جاتے ہیں، اور یہ آپشن بند کرنے پر حذف کر دیے جاتے ہیں۔",
+  "wpIos": "آئی فون پر: شیئر بٹن پر ٹیپ کریں، پھر ”ہوم اسکرین میں شامل کریں“ منتخب کریں، اس کے آئیکن سے ترتیل کھولیں اور یہ آپشن آن کریں۔",
+  "wpFail": "آن نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔"
  },
  "uz": {
   "nt": "Bildirishnomalar",
@@ -597,7 +753,11 @@
   "prs": "Namoz vaqtlari sozlamalari",
   "nowT": "{p} namozi vaqti kirdi",
   "ntWeb": "Sayt ochiq turganda azon vaqtida bildirishnoma",
-  "ntBlk": "Bu sayt uchun bildirishnomalar bloklangan. Ularga brauzer sozlamalaridan ruxsat berishingiz mumkin."
+  "ntBlk": "Bu sayt uchun bildirishnomalar bloklangan. Ularga brauzer sozlamalaridan ruxsat berishingiz mumkin.",
+  "wp": "Sayt yopiq bo'lsa ham",
+  "wpD": "Sayt va brauzerni yopganingizdan keyin ham azon bildirishnomasi sizga yetib keladi. Uni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Tartil serverida saqlanadi hamda bu funksiyani o'chirganingizda o'chirib tashlanadi.",
+  "wpIos": "iPhone'da: “Ulashish” tugmasini, so'ng “Bosh ekranga qo'shish”ni bosing, Tartilni belgisidan oching va bu funksiyani yoqing.",
+  "wpFail": "Yoqib bo'lmadi. Qaytadan urinib ko'ring."
  },
  "vi": {
   "nt": "Thông báo",
@@ -612,7 +772,11 @@
   "prs": "Cài đặt giờ lễ nguyện",
   "nowT": "Đã đến giờ salah {p}",
   "ntWeb": "Thông báo khi đến giờ adhan trong lúc trang đang mở",
-  "ntBlk": "Thông báo của trang này đang bị chặn. Bạn có thể cho phép trong cài đặt trình duyệt."
+  "ntBlk": "Thông báo của trang này đang bị chặn. Bạn có thể cho phép trong cài đặt trình duyệt.",
+  "wp": "Kể cả khi đã đóng trang",
+  "wpD": "Bạn vẫn nhận được thông báo adhan ngay cả khi đã đóng trang và trình duyệt. Để gửi thông báo, địa chỉ nhận thông báo của trình duyệt và thành phố của bạn được lưu trên máy chủ của Tartil, và sẽ bị xóa khi bạn tắt tùy chọn này.",
+  "wpIos": "Trên iPhone: chạm vào nút Chia sẻ, rồi chọn “Thêm vào MH chính”, mở Tartil từ biểu tượng của nó và bật tùy chọn này.",
+  "wpFail": "Không thể bật. Vui lòng thử lại."
  },
  "zh": {
   "nt": "通知",
@@ -627,7 +791,11 @@
   "prs": "礼拜时间设置",
   "nowT": "{p}时间到了",
   "ntWeb": "网站打开期间，在宣礼时通知",
-  "ntBlk": "此网站的通知已被阻止。您可以在浏览器设置中允许通知。"
+  "ntBlk": "此网站的通知已被阻止。您可以在浏览器设置中允许通知。",
+  "wp": "即使网站已关闭",
+  "wpD": "即使关闭网站和浏览器，也能收到宣礼通知。为发送通知，您浏览器的通知地址和您所在的城市会保存在 Tartil 服务器上，关闭此选项后即被删除。",
+  "wpIos": "在 iPhone 上：轻点“共享”按钮，再选择“添加到主屏幕”，然后从图标打开 Tartil 并开启此选项。",
+  "wpFail": "无法开启，请重试。"
  },
  "en": {
   "nt": "Notifications",
@@ -642,6 +810,10 @@
   "prs": "Prayer time settings",
   "nowT": "Time for {p} prayer",
   "ntWeb": "Notify at the adhan while the site is open",
-  "ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings."
+  "ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings.",
+  "wp": "Even when the site is closed",
+  "wpD": "Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.",
+  "wpIos": "On iPhone: tap the Share button, then “Add to Home Screen”, open Tartil from its icon and turn this on.",
+  "wpFail": "Could not turn it on. Please try again."
  }
 }

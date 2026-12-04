@@ -173,7 +173,7 @@
   "pr_ago": "{t} ago", "pr_hjNote": "Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.", "pr_hjKeep": "Keep", "pr_hjReset": "Reset to 0", "pr_nh": "Virtues of the Quran, Ramadan and Eid notifications", "pr_dim": "Dim screen",
   "pr_nt": "Notifications", "pr_ntPr": "Prayer times", "pr_ntLive": "Live notification before prayer", "pr_preW": "Starts before the adhan by", "pr_ntEv": "Occasions", "pr_ntEvD": "Reminders for the start of Ramadan and its last ten nights, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha, by moon sighting or the Umm al-Qura calendar, with the Hijri date adjustment in your settings.",
   "pr_ntGen": "General notifications", "pr_ntGenD": "A verse on the virtues of the Quran every Friday, an hour before the prayer, and on Thursday night after Isha a reminder to send blessings upon the Prophet ﷺ.", "pr_ntOnN": "{n} of 4 on", "pr_prs": "Prayer time settings", "pr_nowT": "Time for {p} prayer", "pr_ntWeb": "Notify at the adhan while the site is open",
-  "pr_ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings."
+  "pr_ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings.", "pr_wp": "Even when the site is closed", "pr_wpD": "Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.", "pr_wpIos": "On iPhone: tap the Share button, then “Add to Home Screen”, open Tartil from its icon and turn this on.", "pr_wpFail": "Could not turn it on. Please try again."
  },
  "m": {
   "trMore": "Other languages…",

@@ -90,7 +90,7 @@
   "pr_ago": "đã qua {t}", "pr_hjNote": "Hôm nay là {d} theo Umm al-Qura, và mức điều chỉnh ngày Hijri của bạn là {n}.", "pr_hjKeep": "Giữ nguyên", "pr_hjReset": "Đặt lại 0", "pr_nh": "Thông báo về ân phúc của Qur'an, Ramadan và hai lễ Eid", "pr_dim": "Màn hình mờ",
   "pr_nt": "Thông báo", "pr_ntPr": "Giờ lễ nguyện", "pr_ntLive": "Thông báo trực tiếp trước giờ lễ nguyện", "pr_preW": "Bắt đầu trước giờ adhan", "pr_ntEv": "Dịp lễ", "pr_ntEvD": "Nhắc nhở khi bắt đầu tháng Ramadan và mười đêm cuối của tháng, lễ Eid al-Fitr, mười ngày đầu tháng Dhul Hijjah, ngày Arafah và lễ Eid al-Adha, theo việc nhìn trăng non hoặc lịch Umm al-Qura, kèm điều chỉnh ngày Hijri trong cài đặt của bạn.",
   "pr_ntGen": "Thông báo chung", "pr_ntGenD": "Một câu kinh về ân phúc của Qur'an vào mỗi thứ Sáu, một giờ trước lễ nguyện, và vào tối thứ Năm sau lễ nguyện Isha, lời nhắc gửi lời chúc phúc đến Thiên sứ ﷺ.", "pr_ntOnN": "Đã bật {n}/4", "pr_prs": "Cài đặt giờ lễ nguyện", "pr_nowT": "Đã đến giờ salah {p}", "pr_ntWeb": "Thông báo khi đến giờ adhan trong lúc trang đang mở",
-  "pr_ntBlk": "Thông báo của trang này đang bị chặn. Bạn có thể cho phép trong cài đặt trình duyệt."
+  "pr_ntBlk": "Thông báo của trang này đang bị chặn. Bạn có thể cho phép trong cài đặt trình duyệt.", "pr_wp": "Kể cả khi đã đóng trang", "pr_wpD": "Bạn vẫn nhận được thông báo adhan ngay cả khi đã đóng trang và trình duyệt. Để gửi thông báo, địa chỉ nhận thông báo của trình duyệt và thành phố của bạn được lưu trên máy chủ của Tartil, và sẽ bị xóa khi bạn tắt tùy chọn này.", "pr_wpIos": "Trên iPhone: chạm vào nút Chia sẻ, rồi chọn “Thêm vào MH chính”, mở Tartil từ biểu tượng của nó và bật tùy chọn này.", "pr_wpFail": "Không thể bật. Vui lòng thử lại."
  },
  "m": {
   "trMore": "Ngôn ngữ khác…",
