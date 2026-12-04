@@ -615,6 +615,20 @@ ROOT_INDEX = update_root('index.html', '', '<link rel="canonical" href="https://
 ROOT_MUSHAF = update_root('mushaf.html', 'mushaf.html', '<link rel="canonical" href="https://trtel.vip/mushaf.html">')
 REDIR = lang_redirect_js() if LANGS else ''
 FIXED = [('', '1.0', 'weekly'), ('mushaf.html', '0.8', 'monthly'), ('reciters.html', '0.9', 'weekly'), ('surahs.html', '0.9', 'weekly')]
+# lastmod الحقيقي: لا يتغير تاريخ الصفحة في خريطة الموقع إلا إذا تغيّر محتواها فعلًا
+# (قوقل يتجاهل lastmod إذا كان يتغير كل بناء بلا تغيير حقيقي)
+LM_FILE = os.path.join(ROOT, 'sitemap-lastmod.json')
+try: LASTMOD = json.load(open(LM_FILE, encoding='utf-8'))
+except Exception: LASTMOD = {}
+LM_NEW = {}
+def lastmod(path):
+    fp = os.path.join(ROOT, path or 'index.html')
+    try: h = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:12]
+    except OSError: h = ''
+    old = LASTMOD.get(path)
+    d = old[1] if old and old[0] == h else TODAY
+    LM_NEW[path] = [h, d]
+    return d
 maps, total = [], 0
 for code in ALL:
     C = Ctx(code)
@@ -628,14 +642,17 @@ for code in ALL:
             open(os.path.join(ROOT, code, fname), 'w', encoding='utf-8').write(localize(src, C, fname, *a))
     urls = fixed + [(w, '0.7', 'monthly') for w in written if w not in ('reciters.html', 'surahs.html')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    lms = []
     for u, pr, cf in urls:
-        sm.append(f'  <url><loc>{SITE}{C.pre}{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
+        lm = lastmod(C.pre + u); lms.append(lm)
+        sm.append(f'  <url><loc>{SITE}{C.pre}{u}</loc><lastmod>{lm}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
     sm.append('</urlset>')
     name = f'sitemap-{code}.xml'
     open(os.path.join(ROOT, name), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
-    maps.append(name); total += len(urls)
+    maps.append((name, max(lms))); total += len(urls)
 idx = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-idx += [f'  <sitemap><loc>{SITE}{m}</loc><lastmod>{TODAY}</lastmod></sitemap>' for m in maps]
+idx += [f'  <sitemap><loc>{SITE}{m}</loc><lastmod>{d}</lastmod></sitemap>' for m, d in maps]
 idx.append('</sitemapindex>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
+json.dump(LM_NEW, open(LM_FILE, 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
 print(len(ALL), 'languages;', total, 'urls in', len(maps), 'sitemaps;', sum(len(v) for v in by_surah.values()), 'surah entries')
