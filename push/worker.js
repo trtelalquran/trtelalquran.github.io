@@ -83,6 +83,12 @@ export class Place {
       await this.ctx.storage.put('s:' + b.sub.endpoint, { endpoint: b.sub.endpoint });
       if (!had) await this.ctx.storage.put('n', n + 1);
       if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(nextAdhan(b.place, Date.now()));
+    } else if (b.op === 'test') {
+      /* تجربة: إرسال فوري لاشتراك موجود فقط، بعد ثوانٍ يحددها (حتى 120) ليغلق المستخدم المتصفح */
+      const s = await this.ctx.storage.get('s:' + b.endpoint);
+      if (!s) return new Response('none', { status: 404 });
+      await this.ctx.storage.put('test', s.endpoint);
+      await this.ctx.storage.setAlarm(Date.now() + Math.min(120, Math.max(0, +b.delay || 0)) * 1000);
     } else if (b.op === 'unsub') {
       if (await this.ctx.storage.delete('s:' + b.endpoint)) await this.ctx.storage.put('n', Math.max(0, ((await this.ctx.storage.get('n')) || 1) - 1));
     }
@@ -90,6 +96,15 @@ export class Place {
   }
   async alarm() {
     const p = await this.ctx.storage.get('place');
+    const test = await this.ctx.storage.get('test');
+    if (test) {
+      await this.ctx.storage.delete('test');
+      const keys = await (await this.env.KEYS.get(this.env.KEYS.idFromName('vapid')).fetch('https://k/')).json();
+      const r = await fetch(test, { method: 'POST', headers: { Authorization: await vapidHeader(keys, test), TTL: '900', Urgency: 'high', 'Content-Length': '0' } }).catch(e => ({ status: 'err ' + e }));
+      console.log('test push', r.status);
+      if (p) await this.ctx.storage.setAlarm(nextAdhan(p, Date.now()));
+      return;
+    }
     const subs = await this.ctx.storage.list({ prefix: 's:' });
     if (!p || !subs.size) { await this.ctx.storage.deleteAll(); return; }   // لا مشتركين: لا منبّه ولا بيانات
     const keys = await (await this.env.KEYS.get(this.env.KEYS.idFromName('vapid')).fetch('https://k/')).json();
@@ -100,6 +115,7 @@ export class Place {
         try {
           const r = await fetch(s.endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(keys, s.endpoint), TTL: '900', Urgency: 'high', 'Content-Length': '0' } });
           if (r.status === 404 || r.status === 410) dead.push('s:' + s.endpoint);
+          console.log('push', r.status);
         } catch (e) {}
       }));
     }
@@ -117,13 +133,13 @@ export default {
       const k = await (await env.KEYS.get(env.KEYS.idFromName('vapid')).fetch('https://k/')).json();
       return json(req, { key: k.pub });
     }
-    if ((url.pathname === '/sub' || url.pathname === '/unsub') && req.method === 'POST') {
+    if ((url.pathname === '/sub' || url.pathname === '/unsub' || url.pathname === '/test') && req.method === 'POST') {
       let b; try { b = await req.json(); } catch (e) { return json(req, { ok: false }, 400); }
       const p = place(b || {}), ep = b && (b.sub ? b.sub.endpoint : b.endpoint);
       let host = ''; try { const u = new URL(ep); host = u.protocol === 'https:' ? u.hostname : ''; } catch (e) {}
       if (!p || !PUSH_HOSTS.test(host)) return json(req, { ok: false }, 400);
       const stub = env.PLACE.get(env.PLACE.idFromName(placeId(p)));
-      const r = await stub.fetch('https://p/', { method: 'POST', body: JSON.stringify(url.pathname === '/sub' ? { op: 'sub', place: p, sub: { endpoint: ep } } : { op: 'unsub', endpoint: ep }) });
+      const r = await stub.fetch('https://p/', { method: 'POST', body: JSON.stringify(url.pathname === '/sub' ? { op: 'sub', place: p, sub: { endpoint: ep } } : url.pathname === '/test' ? { op: 'test', endpoint: ep, delay: b.delay } : { op: 'unsub', endpoint: ep }) });
       return json(req, { ok: r.ok }, r.ok ? 200 : 503);
     }
     return new Response('ترتيل', { headers: cors(req) });

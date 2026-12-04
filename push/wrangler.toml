@@ -16,3 +16,7 @@ class_name = "Keys"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Place", "Keys"]
+
+# سجل التشغيل في لوحة Cloudflare (للتشخيص)
+[observability]
+enabled = true

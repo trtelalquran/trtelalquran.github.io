@@ -468,6 +468,8 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       };
       [setBox, genBox, ntBox, prsBox].forEach(b => b && b.addEventListener('change', onChg));
       if (prsBox) prsBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); });
+      if (ntBox) ntBox.addEventListener('click', e => { if (!e.target.closest('#wpTest')) return; const b = e.target.closest('#wpTest'); b.disabled = true;
+        navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(sub => sub ? post('/test', { endpoint: sub.endpoint, delay: 60, ...wpPlace() }).then(() => 'تم الطلب، أغلق المتصفح الآن') : 'لا يوجد اشتراك في هذا المتصفح').catch(() => 'فشل الطلب').then(m => { b.textContent = m; }); });
       setBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); if (e.target.closest('.gop') && window.TrNav) TrNav('prs'); });
     }
     const c = city(), m = method(c);
@@ -516,6 +518,8 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       /* «حتى لو كان الموقع مغلقًا» (2026-12-04): إشعار من خادم ترتيل؛ في الآيفون بعد إضافة الموقع للشاشة الرئيسية فقط */
       if (on && WP) g += IOS_TAB ? '<div class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpIos')).replace(/\n/g, '<br>') + '</small></span></div>'
         : '<label class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpD')) + (P.wpErr ? ' ' + esc(t('wpFail')) : '') + '</small></span><input class="tg" type="checkbox" data-k="wp"' + (P.wp ? ' checked' : '') + '></label>';
+      /* تشخيص مؤقت (?pushtest): يرسل إشعارًا من الخادم بعد 60 ثانية ليغلق المستخدم المتصفح قبله */
+      if (on && WP && P.wp && P.wpAt && /[?&]pushtest/.test(location.search)) g += '<div class="row sub"><button type="button" class="cbtn" id="wpTest">إرسال تجربة بعد دقيقة</button></div>';
       if (blk && !on) g += '<p class="nt">' + esc(t('ntBlk')) + '</p>';
       if (ntBox) ntBox.innerHTML = g;
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
