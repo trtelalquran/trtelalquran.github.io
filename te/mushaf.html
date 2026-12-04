@@ -103,6 +103,14 @@ html.in body.hasradio .now .pp{display:none}
 .zm button{min-width:46px;height:40px;border:1px solid var(--line);border-radius:10px;font:700 17px var(--body);color:var(--ink);background:var(--page)}
 .zm b{min-width:56px;text-align:center;font:600 14px var(--body);color:var(--mut)}
 .zm[hidden]{display:none}
+/* ملء الشاشة: الشريط العلوي ينطوي، ويطلع بسهم صغير أو بالماوس أعلى الشاشة مثل شريط المهام المخفي تلقائيًا (أيوب 2026-12-04) */
+html.fsm .bar{position:fixed;inset-inline:0;top:0;z-index:40;background:var(--bg2);box-shadow:0 4px 16px var(--shadow,#0003);transform:translateY(-105%);transition:transform .25s}
+html.fsm .ft{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--bg2);box-shadow:0 -4px 16px var(--shadow,#0003);transform:translateY(105%);transition:transform .25s}
+html.fsm .now{display:none}
+html.fsm.barOn .bar,html.fsm.barOn .ft{transform:none}
+.fsTab{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:39;width:64px;height:22px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--bg2);color:var(--mut);align-items:center;justify-content:center;opacity:.85}
+.fsTab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+html.fsm .fsTab{display:flex}html.fsm.barOn .fsTab{display:none}
 html.zmd .q{text-align:start;text-align-last:auto;line-height:1.8;word-spacing:0}
 .sh{margin:6px 4px;border:1.5px solid var(--gold);border-radius:8px;text-align:center;font:700 calc(var(--fs)*.92) var(--display);padding:2px;color:var(--gold);
   background:linear-gradient(90deg,transparent,var(--hl),transparent)}
@@ -288,6 +296,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <button class="ib" id="bMarks" type="button" data-i-aria="marks" aria-label="బుక్‌మార్క్‌లు"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   </div>
 </header>
+<button class="fsTab" id="fsTab" type="button" aria-label="إظهار الشريط"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="zm" id="zm" hidden><button type="button" id="zmM" aria-label="تصغير">أ−</button><b id="zmV">100%</b><button type="button" id="zmP" aria-label="تكبير">أ+</button></div>
 <div class="now" id="now" hidden><button type="button" class="pp" id="nowP" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path id="nowPi" d="M8 5v14l11-7z"/></svg></button><span class="dot" id="nowDot"></span><span class="tx" id="nowTx"></span><button type="button" id="nowF" aria-pressed="false"></button></div>
 <main class="stage" id="stage">
@@ -456,6 +465,17 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     b.hidden = false; paint();
     b.onclick = () => { try { const p = on() ? exit.call(d) : req.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
     d.addEventListener('fullscreenchange', paint); d.addEventListener('webkitfullscreenchange', paint);
+    /* انطواء الشريط أثناء ملء الشاشة */
+    const R = document.documentElement, bar = document.querySelector('.bar'); let tm = 0;
+    const barOn = v => { if (v && Date.now() < quiet) return; clearTimeout(tm); R.classList.toggle('barOn', v); if (v) tm = setTimeout(() => { if (!bar.matches(':hover') && !document.querySelector('.ft').matches(':hover') && $('zm').hidden) R.classList.remove('barOn'); }, 4000); };
+    let quiet = 0;
+    const mode = () => { const o = on(); quiet = Date.now() + 900; R.classList.toggle('fsm', o); R.classList.remove('barOn'); setTimeout(() => { try { fit(); } catch (e) {} }, 60); };
+    d.addEventListener('fullscreenchange', mode); d.addEventListener('webkitfullscreenchange', mode);
+    $('fsTab').onclick = () => barOn(true);
+    document.addEventListener('mousemove', e => { if (R.classList.contains('fsm') && (e.clientY < 8 || e.clientY > innerHeight - 8)) barOn(true); });
+    document.querySelector('.ft').addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });
+    bar.addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });
+    document.addEventListener('click', e => { if (R.classList.contains('barOn') && !e.target.closest('.bar,.ft,#fsTab,#zm')) R.classList.remove('barOn'); });
   })();
 
   /* ---------- رسم الصفحة ---------- */
