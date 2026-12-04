@@ -1591,7 +1591,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
             if (navigator.share) navigator.share({ title: T('tdT'), text: txt }).catch(() => {}); else copy(txt); };
           /* صورة بنفس بطاقة المشاركة (اعتمدها أيوب 2026-12-04)، وإن تعذّرت فالنص */
           $('tdShr').onclick = () => { const dk = document.documentElement.getAttribute('data-theme') === 'dark', m = (!ar && idx && idx[TFK]) || {};
-            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=4')]).then(() => window.trShareCard({ title: T('tdT'), text: list.map(x => '• ' + x).join('\n'), att: $('tdn').textContent, attTop: 1, grade: '',
+            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=4')]).then(() => window.trShareCard({ title: T('tdT'), text: list.map(x => '• ' + x).join('\n'), att: (ui ? (a0[0] === a1[0] ? nm(a0[0]) + ' · الآيات من ' + a0[1] + ' إلى ' + a1[1] : 'من ' + nm(a0[0]) + ' ' + a0[1] + ' إلى ' + nm(a1[0]) + ' ' + a1[1]) : $('tdn').textContent) + ' · ' + $('tdG').textContent, attTop: 1, grade: '',
               dir: ar ? 'rtl' : $('tdl').dir, lang: ar ? 'ar' : lang, uiDir: document.documentElement.dir || 'rtl',
               logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: ui ? 'ترتيل' : 'Trtel', tagline: '', siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live,
               srcUrl: 'https://trtel.vip/', srcLine: ar ? (ui ? 'المصدر: المختصر في التفسير' : 'المختصر في التفسير') : (m.title || TFK) })).then(blob => {
