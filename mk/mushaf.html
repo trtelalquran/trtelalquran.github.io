@@ -611,7 +611,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   function paintSel() { document.querySelectorAll('.a').forEach(e => { const s = +e.dataset.s, a = +e.dataset.a;
     e.classList.toggle('sel', !!sel && sel[0] === s && sel[1] === a); e.classList.toggle('mark', isMarked(s, a)); }); }
   function openSheet(s, a, text) {
-    sel = [s, a, text]; canSave = true; paintSel();
+    sel = [s, a, text]; canSave = true; paintSel(); fwOpen = false;
     $('shT').textContent = sName(s) + ' · ' + T('ayah') + ' ' + a; $('shP').textContent = T('page') + ' ' + pageOf(s, a);
     const m = isMarked(s, a); $('aMark').setAttribute('aria-pressed', m); $('aMarkT').textContent = T(m ? 'unmark' : 'mark');
     if (docked()) closeDrawer(); // الضغط على آية والفهرس مفتوح في اللوحة: يرجع التفسير مكانه
@@ -656,8 +656,8 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const TFSRC = $('tfSrcB').innerHTML;
   /* ---------- تدبر: «من فوائد الآيات» في المختصر لصفحة الآية المختارة، مطوية تحت التفسير حتى لا تزحم الجوال.
      العربي mushaf/f/<صفحة>.json (مركز تفسير، CC BY 4.0)، والمترجم <المختصر المترجم>/f/<صفحة>.json من quran-tr (QuranEnc)، حرفيًا بلا تعديل. ---------- */
-  const FWD = {}; let fwOpen = store.get('mushaf:fw') === '1', fwSeq = 0;
-  $('fwB').onclick = () => { fwOpen = !fwOpen; store.set('mushaf:fw', fwOpen ? '1' : '0'); $('fwB').setAttribute('aria-expanded', fwOpen); $('fwL').hidden = $('fwS').hidden = !fwOpen; };
+  const FWD = {}; let fwOpen = false, fwSeq = 0;   // مطوي افتراضيًا ولا يُحفظ (أيوب 2026-12-04)
+  $('fwB').onclick = () => { fwOpen = !fwOpen; $('fwB').setAttribute('aria-expanded', fwOpen); $('fwL').hidden = $('fwS').hidden = !fwOpen; };
   async function showFw(pg) { const my = ++fwSeq; $('fw').hidden = true; await trInit();
     const k = /mokhtasar/.test(tfKey) ? tfKey : !tfKey ? 'ar' : TRL && TRL.tf && TRI[TRL.tf] ? TRL.tf : 'ar';
     const id = (k || 'ar') + pg;
