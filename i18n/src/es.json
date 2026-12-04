@@ -5,6 +5,7 @@
   "script": "latin",
   "latinSurahs": true,
   "t": {
+    "tdT": "Reflexión", "tdH": "Beneficios de las aleyas de esta página", "tdShL": "Compartir los beneficios",
     "ayPrev": "Aleya anterior",
     "ayNext": "Aleya siguiente",
     "ayTab": "Aleya",
@@ -169,6 +170,7 @@
     "pr_ago": "hace {t}", "pr_hjNote": "Hoy es {d} según Umm al-Qura, y tu ajuste de la fecha hiyri es {n}.", "pr_hjKeep": "Mantener", "pr_hjReset": "Volver a 0", "pr_nh": "Avisos sobre las virtudes del Corán, el Ramadán y los dos Eid", "pr_dim": "Pantalla atenuada"
   },
   "m": {
+    "fwT": "Reflexión", "fwH": "Beneficios de las aleyas de esta página",
     "trMore": "Otros idiomas…",
     "back": "Volver a la radio",
     "copy": "Copiar la aleya",

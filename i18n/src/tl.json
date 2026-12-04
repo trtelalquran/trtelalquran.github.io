@@ -1,6 +1,7 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
+    "tdT": "Pagninilay", "tdH": "Mga aral ng mga talata sa pahinang ito", "tdShL": "Ibahagi ang mga aral",
     "ayPrev": "Nakaraang talata",
     "ayNext": "Susunod na talata",
     "ayTab": "Talata",
@@ -90,6 +91,7 @@
   "pr_ago": "{t} na ang lumipas", "pr_hjNote": "Ngayon ay {d} ayon sa Umm al-Qura, at ang pag-aayos mo ng petsang Hijri ay {n}.", "pr_hjKeep": "Panatilihin", "pr_hjReset": "Ibalik sa 0", "pr_nh": "Mga paalala sa kainaman ng Qur'an, Ramadan at dalawang Eid", "pr_dim": "Madilim na screen"
  },
  "m": {
+    "fwT": "Pagninilay", "fwH": "Mga aral ng mga talata sa pahinang ito",
   "trMore": "Iba pang wika…",
   "back": "Bumalik sa radyo", "copy": "Kopyahin ang ayah", "tafsir": "Maikling tafsir", "tafsirS": "Tafsir", "tfGroup": "Magkasamang paliwanag ng mga ayah {a}-{b}", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Pahina",
   "tfSrc": "Pinagmulan: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Tafsir Center for Quranic Studies", "tSurahs": "Mga surah", "tJuz": "Juz", "tMarks": "Mga bookmark", "tSearch": "Hanapin",

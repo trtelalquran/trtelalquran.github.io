@@ -1,6 +1,7 @@
 {
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
+    "tdT": "Tadabbur", "tdH": "Ushbu sahifadagi oyatlarning foydalari", "tdShL": "Foydalarni ulashish",
     "ayPrev": "Oldingi oyat",
     "ayNext": "Keyingi oyat",
     "ayTab": "Oyat",
@@ -91,6 +92,7 @@
   "pr_ago": "{t} o‘tdi", "pr_hjNote": "Bugun Ummul-Quro bo‘yicha {d}, hijriy sana tuzatishingiz esa {n}.", "pr_hjKeep": "Qoldirish", "pr_hjReset": "0 ga qaytarish", "pr_nh": "Qur'on, Ramazon va ikki hayit fazilatlari eslatmasi", "pr_dim": "Xira ekran"
  },
  "m": {
+    "fwT": "Tadabbur", "fwH": "Ushbu sahifadagi oyatlarning foydalari",
   "trMore": "Boshqa tillar…",
   "back": "Radioga qaytish", "copy": "Oyatni nusxalash", "tafsir": "Qisqa tafsir", "tafsirS": "Tafsir", "tfGroup": "{a}-{b} oyatlar tafsiri birga", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Musʼhaf", "page": "Sahifa",
   "tfSrc": "Manba: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Tafsir Qurʼoniy tadqiqotlar markazi", "tSurahs": "Suralar", "tJuz": "Poralar", "tMarks": "Belgilar", "tSearch": "Qidiruv",

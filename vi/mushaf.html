@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/vi.js?v=7e0c2263"></script>
+<script src="../i18n/vi.js?v=614c0bb1"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -206,6 +206,11 @@ body.lb .dkE{font-size:12.5px;padding:4px}body.lb .dkE svg{display:none}
 .tf .tfg{font-size:12.5px;color:var(--mut);margin-bottom:4px}
 .tf .qw{color:var(--rec);font-weight:600}
 .tf .src{font-size:11px;color:var(--mut);margin-top:8px}
+.fw{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.fwb{display:flex;align-items:center;gap:4px;width:100%;background:none;border:0;padding:2px 0;font:700 14px var(--display);color:var(--gold);cursor:pointer;text-align:start}
+.fwb svg{width:16px;height:16px;margin-inline-start:auto;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+.fwb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.fw ul{margin:6px 0 0;padding-inline-start:1.2em;line-height:1.85}.fw li{margin-bottom:5px}.fw li::marker{color:var(--gold)}
 .tf .src a{color:inherit}
 /* ترجمة المعاني (2026-11-27): من QuranEnc.com كما هي، مع اسم الترجمة ورقم الإصدار */
 .tfs{width:100%;max-width:100%;font:700 14px var(--body),system-ui,sans-serif;color:var(--gold);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-bottom:6px}
@@ -305,7 +310,8 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <button type="button" id="aTf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg><span id="aTfT" data-i="tafsir">Tafsir tóm lược</span></button>
   </div>
   <div class="tf" id="tf" hidden><div class="trb" id="trB" hidden><label class="trl"><span data-i="trL">Bản dịch ý nghĩa</span><select id="trSel"></select></label><p id="trP"></p><div class="fn" id="trF" hidden></div><div class="src" id="trS"></div></div><h4 id="tfHd" data-i="tfH">Al-Mukhtasar fi al-Tafsir</h4><select id="tfSel" class="tfs" hidden aria-label="Tafsir" data-i-aria="tafsirS"></select><div class="tfg" id="tfG" hidden></div><p id="tfP" dir="rtl" lang="ar"></p>
-    <div class="src" id="tfSrcB"><span data-i="tfSrc">Nguồn: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Trung tâm Tafsir nghiên cứu Qur&#x27;an</span> (<a href="https://tafsir.net" target="_blank" rel="noopener">tafsir.net</a>)</div></div>
+    <div class="src" id="tfSrcB"><span data-i="tfSrc">Nguồn: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Trung tâm Tafsir nghiên cứu Qur&#x27;an</span> (<a href="https://tafsir.net" target="_blank" rel="noopener">tafsir.net</a>)</div>
+    <div class="fw" id="fw" hidden><button type="button" class="fwb" id="fwB" aria-expanded="false"><span data-i="fwT">Suy ngẫm</span> · <span data-i="fwH">Bài học từ các câu kinh trong trang này</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><ul id="fwL" hidden></ul><div class="src" id="fwS" hidden></div></div></div>
 </div>
 
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true">
@@ -330,7 +336,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
                   set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
   const jget = (k, d) => { try { const v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } };
   const TRL = window.TRL || null, B = TRL ? '../' : '', en = !!TRL;   // TRL: نصوص اللغة من i18n/<code>.js في صفحات اللغات
-  const AR = { trMore: 'أخرى…', trL: 'ترجمة المعاني', trNone: 'بلا ترجمة', trVer: 'الإصدار {v}', back: 'الرجوع للإذاعة', copy: 'نسخ الآية', tafsir: 'التفسير المختصر', tafsirS: 'التفسير', tfGroup: 'تفسير الآيات {a}-{b} معًا', tfH: 'المختصر في التفسير', mushaf: 'المصحف', page: 'صفحة',
+  const AR = { trMore: 'أخرى…', trL: 'ترجمة المعاني', trNone: 'بلا ترجمة', trVer: 'الإصدار {v}', back: 'الرجوع للإذاعة', copy: 'نسخ الآية', tafsir: 'التفسير المختصر', tafsirS: 'التفسير', tfGroup: 'تفسير الآيات {a}-{b} معًا', tfH: 'المختصر في التفسير', fwT: 'تدبر', fwH: 'من فوائد الآيات في هذه الصفحة', mushaf: 'المصحف', page: 'صفحة',
     tfSrc: 'المصدر: المختصر في تفسير القرآن الكريم، مركز تفسير للدراسات القرآنية', tSurahs: 'السور', tJuz: 'الأجزاء', tMarks: 'العلامات', tSearch: 'البحث',
     index: 'الفهرس', search: 'البحث', marks: 'العلامات', close: 'إغلاق', swap: 'تبديل الجانبين', surah: 'سورة', juz: 'الجزء', ayah: 'الآية', ayat: 'آياتها',
     pageOf: 'صفحة {p} من 604', pagesOf: 'الصفحتان {a}-{b}', viewTwo: 'المصحف فقط', viewRadio: 'مع الإذاعة', fsOn: 'ملء الشاشة', fsOff: 'إلغاء ملء الشاشة',
@@ -628,7 +634,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     $('aMark').setAttribute('aria-pressed', !had); $('aMarkT').textContent = T(!had ? 'unmark' : 'mark'); paintSel(); tip(T(had ? 'unmarked' : 'marked')); };
   $('aTf').onclick = () => showTf($('tf').hidden);
   async function showTf(on) { if (!sel) return; $('aTf').setAttribute('aria-pressed', on); $('tf').hidden = !on; if (!on) return;
-    const [s, a] = sel; $('tfG').hidden = true; $('tfP').textContent = T('loading'); showTr(s, a);
+    const [s, a] = sel; $('tfG').hidden = true; $('tfP').textContent = T('loading'); showTr(s, a); showFw(pageOf(s, a));
     await trInit();
     const tk = tfKey && TRI[tfKey] ? tfKey : '';   // التفسير المختار (المختصر المترجم أو غيره)، وإلا فالمختصر العربي المدمج
     if (tk) { const m = TRI[tk], P = $('tfP'); P.dir = m.direction || 'ltr'; P.lang = m.language_iso_code;
@@ -648,6 +654,20 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     catch (e) { $('tfP').textContent = T('errLoad'); } }
 
   const TFSRC = $('tfSrcB').innerHTML;
+  /* ---------- تدبر: «من فوائد الآيات» في المختصر لصفحة الآية المختارة، مطوية تحت التفسير حتى لا تزحم الجوال.
+     العربي mushaf/f/<صفحة>.json (مركز تفسير، CC BY 4.0)، والمترجم <المختصر المترجم>/f/<صفحة>.json من quran-tr (QuranEnc)، حرفيًا بلا تعديل. ---------- */
+  const FWD = {}; let fwOpen = store.get('mushaf:fw') === '1', fwSeq = 0;
+  $('fwB').onclick = () => { fwOpen = !fwOpen; store.set('mushaf:fw', fwOpen ? '1' : '0'); $('fwB').setAttribute('aria-expanded', fwOpen); $('fwL').hidden = $('fwS').hidden = !fwOpen; };
+  async function showFw(pg) { const my = ++fwSeq; $('fw').hidden = true; await trInit();
+    const k = /mokhtasar/.test(tfKey) ? tfKey : !tfKey ? 'ar' : TRL && TRL.tf && TRI[TRL.tf] ? TRL.tf : 'ar';
+    const id = (k || 'ar') + pg;
+    try { const l = await (FWD[id] || (FWD[id] = (k && k !== 'ar' ? getT(k + '/f/' + pg + '.json') : getJ('mushaf/f/' + pg + '.json')).catch(e => { delete FWD[id]; throw e; })));
+      if (my !== fwSeq || !Array.isArray(l) || !l.length) return;
+      const L = $('fwL'), m = k && k !== 'ar' ? TRI[k] : null; L.dir = m ? m.direction || 'ltr' : 'rtl'; L.lang = m ? m.language_iso_code : 'ar';
+      L.innerHTML = l.map(x => '<li>' + esc(x) + '</li>').join('');
+      $('fwS').innerHTML = m ? esc(m.title) + ' · ' + esc(T('trVer').replace('{v}', m.version)) + ' · <a href="https://quranenc.com/' + (TRL ? TRL.qe : 'ar') + '/browse/' + k + '" target="_blank" rel="noopener">QuranEnc.com</a>' : TFSRC;
+      $('fwB').setAttribute('aria-expanded', fwOpen); L.hidden = $('fwS').hidden = !fwOpen; $('fw').hidden = false;
+    } catch (e) {} }
   /* ---------- ترجمة المعاني: نسخة محفوظة من QuranEnc.com في مستودع quran-tr (trtel.vip/quran-tr/) (لا تظهر في الواجهة العربية) ---------- */
   let TRI = null, trKey = '', tfKey = '', TRD = {}, trP = null;
   /* التفاسير (عربية أو مترجمة: المختصر، الميسر، السعدي…) تُختار في لوحة التفسير، وترجمات المعاني في قائمتها فوقها */

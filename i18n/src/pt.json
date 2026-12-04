@@ -4,6 +4,7 @@
   "loc": "pt-BR",
   "script": "latin",
   "t": {
+    "tdT": "Reflexão", "tdH": "Lições dos versículos desta página", "tdShL": "Partilhar as lições",
     "ayPrev": "Versículo anterior",
     "ayNext": "Próximo versículo",
     "ayTab": "Versículo",
@@ -168,6 +169,7 @@
     "pr_ago": "há {t}", "pr_hjNote": "Hoje é {d} segundo Umm al-Qura, e o seu ajuste da data hégira é {n}.", "pr_hjKeep": "Manter", "pr_hjReset": "Voltar a 0", "pr_nh": "Alertas sobre as virtudes do Alcorão, do Ramadã e dos dois Eids", "pr_dim": "Ecrã escurecido"
   },
   "m": {
+    "fwT": "Reflexão", "fwH": "Lições dos versículos desta página",
     "trMore": "Outros idiomas…",
     "back": "Voltar à rádio",
     "copy": "Copiar o versículo",

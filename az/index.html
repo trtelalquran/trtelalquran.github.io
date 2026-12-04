@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/az.js?v=e70e8ea2"></script>
+<script src="../i18n/az.js?v=260a2ce8"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -749,10 +749,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 .ayt{margin:0;font:400 15.5px/1.85 var(--body);color:var(--ink);white-space:pre-line}
 .ayfn{font-size:13px;line-height:1.7;color:var(--mut)}
 .ayt .qw{color:var(--rec);font-weight:600}
-.ayf ul{margin:4px 0 0;padding:0 1.2em 0 0;font:400 15.5px/1.85 var(--body);color:var(--ink)}
-html[dir="ltr"] .ayf ul{padding:0 0 0 1.2em}
-.ayf li{margin:0 0 6px}.ayf li::marker{color:var(--rec)}
-:root[data-theme="dark"] .ayf li::marker{color:var(--gold)}
+.tdl{margin:4px 0 6px;padding:0 1.2em 0 0;font:400 15.5px/1.85 var(--body);color:var(--ink)}
+html[dir="ltr"] .tdl{padding:0 0 0 1.2em}
+.tdl li{margin:0 0 6px}.tdl li::marker{color:var(--rec)}
+:root[data-theme="dark"] .tdl li::marker{color:var(--gold)}
 .ayc{position:relative;max-height:9.6em;overflow:hidden}
 .ayc.open{max-height:none}
 .ayc:not(.open)::after{content:"";position:absolute;inset:auto 0 0;height:2.4em;background:linear-gradient(transparent,var(--panel))}
@@ -855,7 +855,7 @@ html[dir="ltr"] .ayf ul{padding:0 0 0 1.2em}
       <p data-i18n="soonT">Tartil Allahın izni ilə tezliklə Google Play və Android Auto-da</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Quranın fəzilətləri</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Ayə</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Peyğəmbərimiz Məhəmmədin ﷺ sünnəsindən bir parça</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Quranın fəzilətləri</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Ayə</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>Təfəkkür</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Peyğəmbərimiz Məhəmmədin ﷺ sünnəsindən bir parça</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Ayə və təfsiri</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">Mushafda oxu</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Ayəni paylaş"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -864,9 +864,15 @@ html[dir="ltr"] .ayf ul{padding:0 0 0 1.2em}
       <div class="ayv"><button class="hdb" id="ayP" type="button" data-i18n-aria="ayPrev" aria-label="Əvvəlki ayə"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><span id="ayI" dir="ltr"></span><button class="hdb" id="ayX" type="button" data-i18n-aria="ayNext" aria-label="Növbəti ayə"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div>
       <p class="ayr" id="ayr" hidden></p>
       <div class="ayc" id="ayc"><span class="ayl" id="ayl"></span><p class="ayt" id="ayt"></p><p class="ayt ayfn" id="ayfn" hidden></p></div>
-      <div class="ayf" id="ayf" hidden><span class="ayl" id="ayfh">من فوائد الآيات في هذه الصفحة</span><ul id="ayfl"></ul></div>
       <button class="aym" id="aym" type="button" data-i18n="ayMore" hidden>Təfsirin tamamını oxu</button>
       <p class="hds" id="ays"></p>
+    </aside>
+    <aside class="hdy ayh tdb" id="tdb" role="tabpanel" hidden>
+      <div class="hdh"><h2 data-i18n="tdT">Təfəkkür</h2><a class="aymu" id="tdu" href="mushaf.html" data-i18n="ayMu">Mushafda oxu</a><button class="hdb" id="tdShr" type="button" data-i18n-aria="tdShL" aria-label="Faydaları paylaş"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <p class="hdm"><b id="tdn"></b><span id="tdG"></span></p>
+      <span class="ayl" id="tdh" data-i18n="tdH">Bu səhifədəki ayələrin faydalarından</span>
+      <ul class="tdl" id="tdl"></ul>
+      <p class="hds" id="tds"></p>
     </aside>
     <aside class="hdy" id="hdy" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="hdT">Peyğəmbərimiz Məhəmmədin ﷺ sünnəsindən bir parça</h2><a class="aymu" data-h="mu" href="mushaf.html" data-i18n="ayMu" hidden>Mushafda oxu</a><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Hədisi paylaş"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -1459,7 +1465,7 @@ html[dir="ltr"] .ayf ul{padding:0 0 0 1.2em}
       $('dnB').style.width = Math.min(100, Math.max(0, (now - s.from) / (s.to - s.from) * 100)).toFixed(2) + '%';
     };
     window.trSlot = () => cur.n;   // رقم الفترة الحالية (يزيد واحدًا مع كل صلاة) لأي بطاقة أخرى
-    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['fdq', 'ayh', 'hdy'].find(k => cards[k]) || id); } };
+    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['fdq', 'ayh', 'tdb', 'hdy'].find(k => cards[k]) || id); } };
     tick(); onSec(tick);
     /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
        وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
@@ -1487,7 +1493,7 @@ html[dir="ltr"] .ayf ul{padding:0 0 0 1.2em}
           ar ? null : QTR('index.json').catch(() => ({}))]).then(([q, t, tr, tf, idx]) => {
           if (my !== seq || !q[a - 1]) return;
           if (!ar && !tr && !tf) throw 0;
-          C.classList.remove('open'); $('aym').hidden = true; $('ayfn').hidden = true; $('ayr').hidden = true; $('ayf').hidden = true; C.hidden = false; $('ayq').hidden = false;
+          C.classList.remove('open'); $('aym').hidden = true; $('ayfn').hidden = true; $('ayr').hidden = true;
           $('ayq').textContent = ids.map(i => q[i - 1] + '\u00a0' + ind(i)).join(' ');   // رقم الآية لا ينفصل عن آخر كلمة
           $('ayn').textContent = sn + ' · ' + (ar ? (a === b ? 'الآية ' : 'الآيات ') : '') + rng;
           $('ayu').href = 'mushaf.html#s=' + s + '&a=' + a;
@@ -1538,30 +1544,46 @@ html[dir="ltr"] .ayf ul{padding:0 0 0 1.2em}
       let steps = [], at = 0, pseq = 0;
       const go = i => { if (!steps.length) return Promise.resolve(); at = Math.max(0, Math.min(steps.length - 1, i));
         $('ayP').disabled = at === 0; $('ayX').disabled = at === steps.length - 1; $('ayI').textContent = (at + 1) + ' / ' + steps.length;
-        return steps[at][0] === 'f' ? drawFw(steps[at]) : drawStep(steps[at]); };
-      // «من فوائد الآيات» في المختصر (مركز تفسير): آخر خطوة في الصفحة. العربي من mushaf/f/<صفحة>.json، والمترجم من /quran-tr/<المختصر المترجم>/f/<صفحة>.json (QuranEnc)، حرفيًا بلا تعديل.
-      const FW = pg => ar ? J(B + 'mushaf/f/' + pg + '.json') : TFK ? QTR(TFK + '/f/' + pg + '.json') : Promise.reject(0);
-      const drawFw = ([, pg, list]) => { ++seq;
-        $('ayq').hidden = true; $('ayr').hidden = true; C.hidden = true; $('aym').hidden = true;
-        const fs = steps.filter(x => x[0] !== 'f'), a0 = fs[0], a1 = fs[fs.length - 1], nm = k => ar ? 'سورة ' + SURAH_AR[k - 1] : (SURAH_EN[k - 1] || SURAH_AR[k - 1]);
-        $('ayn').textContent = a0[0] === a1[0] ? nm(a0[0]) + ' · ' + (ar ? 'الآيات ' : '') + a0[1] + '-' + a1[2] : nm(a0[0]) + ' ' + a0[1] + ' – ' + nm(a1[0]) + ' ' + a1[2];
-        $('ayu').href = 'mushaf.html#p=' + pg;
-        const F = $('ayf'), L = $('ayfl'); L.innerHTML = list.map(x => '<li>' + esc(x) + '</li>').join(''); F.hidden = false;
-        if (!ar) { const d = (TRL && TRL.dir) || 'ltr'; F.dir = d; L.lang = lang; $('ayfh').textContent = (TRL && TRL.m && TRL.m.fw) || 'Benefits of the verses on this page'; }
-        if (ar) $('ays').textContent = 'المصدر: «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net)، قسم «من فوائد الآيات».';
-        else QTR('index.json').catch(() => ({})).then(idx => { const m = (idx && idx[TFK]) || {};
-          $('ays').innerHTML = esc(m.title || TFK) + (m.version ? ' · v' + esc(m.version) : '') + ' · <a href="https://quranenc.com/' + ((TRL && TRL.qe) || 'en') + '/browse/' + TFK + '" target="_blank" rel="noopener">QuranEnc.com</a>'; });
-        $('ayShr').onclick = () => { const txt = $('ayfh').textContent + '\n\n' + list.map(x => '• ' + x).join('\n') + '\n\n' + $('ays').textContent + '\nhttps://trtel.vip/' + (ar ? '' : lang + '/') + 'mushaf.html#p=' + pg;
-          if (navigator.share) navigator.share({ title: T('ayT'), text: txt }).catch(() => {}); else copy(txt); };
-        return Promise.resolve(); };
+        return drawStep(steps[at]); };
       $('ayP').onclick = () => go(at - 1); $('ayX').onclick = () => go(at + 1);
       const draw = n => { const my = ++pseq, pg = (((n - N0) % 604) + 604) % 604 + 1;
         return J(B + 'mushaf/p/' + pg + '.json').then(rows => { if (my !== pseq) return;
           const st = []; for (let i = 0; i < rows.length; i++) { const [rs, ra] = rows[i], g = G.find(x => x[0] === rs && x[1] <= ra && ra <= x[2]);
             if (g) { const e = Math.min(g[2], ...rows.filter(r => r[0] === rs).map(r => r[1]).filter(x => x >= ra).slice(-1)); st.push([rs, ra, e]); i += e - ra; } else st.push([rs, ra, ra]); }
-          return FW(pg).then(l => { if (Array.isArray(l) && l.length) st.push(['f', pg, l]); }, () => {}).then(() => { if (my !== pseq) return;
-          steps = st; $('ayG').textContent = (ar ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg; return go(0); }); }); };
+          steps = st; $('ayG').textContent = (ar ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg; return go(0); }); };
       draw(window.TrDaily.slot()).then(() => window.TrDaily.add('ayh', n => { draw(n).catch(() => {}); })).catch(() => {});
+    })();
+    /* ---------- بطاقة «تدبر»: «من فوائد الآيات» في «المختصر في تفسير القرآن الكريم» (مركز تفسير) لنفس صفحة «آية وتفسير» مع كل صلاة.
+       العربي mushaf/f/<صفحة>.json (قاعدة مركز تفسير، CC BY 4.0)، والمترجم /quran-tr/<المختصر المترجم>/f/<صفحة>.json (QuranEnc)، حرفيًا بلا تعديل.
+       لا تظهر البطاقة إن لم يوجد ملف الصفحة بلغة الزائر. ---------- */
+    (() => {
+      const box = $('tdb'); if (!box) return;
+      const ar = lang === 'ar', TFK = TRL && TRL.tf; if (!ar && !TFK) return;
+      const N0 = Math.floor(Date.UTC(2026, 10, 30) / 864e5) * 5;   // نفس صفحة «آية وتفسير»
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const J = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+      const nm = k => ar ? 'سورة ' + SURAH_AR[k - 1] : (SURAH_EN[k - 1] || SURAH_AR[k - 1]);
+      let seq = 0;
+      const draw = n => { const my = ++seq, pg = (((n - N0) % 604) + 604) % 604 + 1;
+        return Promise.all([J(B + 'mushaf/p/' + pg + '.json'), ar ? J(B + 'mushaf/f/' + pg + '.json') : QTR(TFK + '/f/' + pg + '.json'), ar ? null : QTR('index.json').catch(() => ({}))]).then(([rows, list, idx]) => {
+          if (my !== seq || !Array.isArray(list) || !list.length) throw 0;
+          const a0 = rows[0], a1 = rows[rows.length - 1];
+          $('tdn').textContent = a0[0] === a1[0] ? nm(a0[0]) + ' · ' + (ar ? 'الآيات ' : '') + a0[1] + '-' + a1[1] : nm(a0[0]) + ' ' + a0[1] + ' – ' + nm(a1[0]) + ' ' + a1[1];
+          $('tdG').textContent = (ar ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg;
+          $('tdu').href = 'mushaf.html#p=' + pg;
+          const L = $('tdl'); L.innerHTML = list.map(x => '<li>' + esc(x) + '</li>').join('');
+          if (!ar) { L.dir = (TRL && TRL.dir) || 'ltr'; L.lang = lang; }
+          let src;
+          if (ar) { src = 'المصدر: «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net)، قسم «من فوائد الآيات».'; $('tds').textContent = src; }
+          else { const m = (idx && idx[TFK]) || {}; src = (m.title || TFK) + (m.version ? ' · v' + m.version : '') + ' (QuranEnc.com)';
+            $('tds').innerHTML = esc(m.title || TFK) + (m.version ? ' · v' + esc(m.version) : '') + ' · <a href="https://quranenc.com/' + ((TRL && TRL.qe) || 'en') + '/browse/' + TFK + '" target="_blank" rel="noopener">QuranEnc.com</a>'; }
+          $('tdShr').onclick = () => { const txt = T('tdH') + ' — ' + $('tdn').textContent + '\n\n' + list.map(x => '• ' + x).join('\n') + '\n\n' + src + '\nhttps://trtel.vip/' + (ar ? '' : lang + '/') + 'mushaf.html#p=' + pg;
+            if (navigator.share) navigator.share({ title: T('tdT'), text: txt }).catch(() => {}); else copy(txt); };
+        }); };
+      // صفحة بلا ملف (أو تعذّر التحميل): يختفي التبويب حتى الصلاة التالية
+      const tb = () => document.querySelector('#dtabs [data-d="tdb"]'), on = v => { const b = tb(); if (b) b.hidden = !v; if (!v) box.hidden = true; };
+      const run = n => draw(n).then(() => on(true), () => on(false));
+      window.TrDaily.add('tdb', run);
     })();
     /* ---------- «حديث النبي محمد ﷺ» و«فضائل القرآن» (أيوب 2026-11-30) ----------
        الأول: كل أحاديث الموسوعة المختارة (السنن والأذكار مع أحاديث القرآن) في تبويب واحد. الثاني: أحاديث القرآن وفضله وتعلمه،

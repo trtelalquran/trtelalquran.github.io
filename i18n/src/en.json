@@ -4,6 +4,7 @@
  "loc": "en-GB",
  "script": "latin",
  "t": {
+    "tdT": "Reflect", "tdH": "Benefits of the verses on this page", "tdShL": "Share the benefits",
     "ayPrev": "Previous verse",
     "ayNext": "Next verse",
     "ayTab": "Verse",
@@ -173,6 +174,7 @@
   "pr_ago": "{t} ago", "pr_hjNote": "Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.", "pr_hjKeep": "Keep", "pr_hjReset": "Reset to 0", "pr_nh": "Virtues of the Quran, Ramadan and Eid notifications", "pr_dim": "Dim screen"
  },
  "m": {
+    "fwT": "Reflect", "fwH": "Benefits of the verses on this page",
   "trMore": "Other languages…",
   "back": "Back to radio",
   "copy": "Copy verse",

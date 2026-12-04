@@ -4,6 +4,7 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "tdT": "Eftertanke", "tdH": "Lärdomar från verserna på denna sida", "tdShL": "Dela lärdomarna",
     "ayPrev": "Föregående vers",
     "ayNext": "Nästa vers",
     "ayTab": "Vers",
@@ -170,6 +171,7 @@
   "pr_ago": "för {t} sedan", "pr_hjNote": "I dag är det {d} enligt Umm al-Qura, och din hijri-justering är {n}.", "pr_hjKeep": "Behåll", "pr_hjReset": "Återställ till 0", "pr_nh": "Aviseringar om förtjänsterna med Koranen, ramadan och de två eid", "pr_dim": "Dämpad skärm"
  },
  "m": {
+    "fwT": "Eftertanke", "fwH": "Lärdomar från verserna på denna sida",
   "trMore": "Andra språk…",
   "back": "Tillbaka till radion",
   "copy": "Kopiera versen",
