@@ -502,6 +502,12 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
       if (go) go.hidden = false;
       if (cnt) cnt.textContent = t('ntOnN').replace('{n}', n);
+    } else if (!WN && IOS_TAB) {
+      /* سفاري الآيفون لا يتيح الإشعارات إلا بعد إضافة الموقع للشاشة الرئيسية */
+      if (ntBox) ntBox.innerHTML = '<div class="row it"><span>' + esc(t('ntPr')) + '<small>' + esc(t('wpIos')) + '</small></span></div>';
+      const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
+      if (go) go.hidden = false;
+      if (cnt) cnt.textContent = '';
     } else if (WN) {
       /* في المتصفح: إشعار الأذان فقط، والموقع مفتوح */
       const on = !!P.notify && Notification.permission === 'granted', blk = Notification.permission === 'denied' || (P.wnBlk && Notification.permission !== 'granted');
