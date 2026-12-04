@@ -1,6 +1,7 @@
 {
  "name": "Română", "dir": "ltr", "loc": "ro-RO", "script": "latin",
  "t": {
+    "tdT": "Meditație", "tdH": "Învățăminte din versetele acestei pagini", "tdShL": "Distribuie învățămintele",
     "ayPrev": "Versetul anterior",
     "ayNext": "Versetul următor",
     "ayTab": "Verset",
@@ -93,6 +94,7 @@
   "pr_ntBlk": "Notificările sunt blocate pentru acest site. Le poți permite din setările browserului.", "pr_wp": "Chiar și când site-ul este închis", "pr_wpD": "Primești notificarea la adhan chiar și după ce închizi site-ul și browserul. Pentru a o trimite, adresa de notificări a browserului tău și orașul tău sunt păstrate pe serverul Tartil și sunt șterse când dezactivezi opțiunea.", "pr_wpIos": "Pe iPhone, adaugă mai întâi Tartil pe ecranul principal:\n1. Atinge butonul Partajează ⬆️ din partea de jos a Safari\n2. Alege „Adaugă pe ecranul principal”\n3. Deschide Tartil din noua lui pictogramă și activează notificarea", "pr_wpFail": "Activarea nu a reușit. Încearcă din nou."
  },
  "m": {
+    "fwT": "Meditație", "fwH": "Învățăminte din versetele acestei pagini",
   "trMore": "Alte limbi…",
   "back": "Înapoi la radio", "copy": "Copiază versetul", "tafsir": "Tafsir pe scurt", "tafsirS": "Tafsir", "tfGroup": "Versetele {a}-{b} explicate împreună", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Pagina",
   "tfSrc": "Sursa: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Centrul Tafsir pentru Studii Coranice", "tSurahs": "Sure", "tJuz": "Juz", "tMarks": "Semne de carte", "tSearch": "Căutare",

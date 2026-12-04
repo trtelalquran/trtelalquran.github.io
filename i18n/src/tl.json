@@ -1,6 +1,7 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
+    "tdT": "Pagninilay", "tdH": "Mga aral ng mga talata sa pahinang ito", "tdShL": "Ibahagi ang mga aral",
     "ayPrev": "Nakaraang talata",
     "ayNext": "Susunod na talata",
     "ayTab": "Talata",
@@ -93,6 +94,7 @@
   "pr_ntBlk": "Naka-block ang mga abiso para sa site na ito. Maaari mong payagan ang mga ito sa mga setting ng browser.", "pr_wp": "Kahit sarado ang site", "pr_wpD": "Matatanggap mo ang abiso ng adhan kahit naisara mo na ang site at ang browser. Para maipadala ito, iniingatan sa server ng Tartil ang notification address ng iyong browser at ang iyong lungsod, at binubura ang mga ito kapag pinatay mo ito.", "pr_wpIos": "Sa iPhone, idagdag muna ang Tartil sa iyong Home Screen:\n1. I-tap ang Share button ⬆️ sa ibaba ng Safari\n2. Piliin ang “Add to Home Screen”\n3. Buksan ang Tartil mula sa bago nitong icon at i-on ang abiso", "pr_wpFail": "Hindi ito ma-on. Pakisubukang muli."
  },
  "m": {
+    "fwT": "Pagninilay", "fwH": "Mga aral ng mga talata sa pahinang ito",
   "trMore": "Iba pang wika…",
   "back": "Bumalik sa radyo", "copy": "Kopyahin ang ayah", "tafsir": "Maikling tafsir", "tafsirS": "Tafsir", "tfGroup": "Magkasamang paliwanag ng mga ayah {a}-{b}", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Pahina",
   "tfSrc": "Pinagmulan: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Tafsir Center for Quranic Studies", "tSurahs": "Mga surah", "tJuz": "Juz", "tMarks": "Mga bookmark", "tSearch": "Hanapin",

@@ -1,6 +1,7 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
+    "tdT": "Tadabburi", "tdH": "Darussan ayoyin wannan shafi", "tdShL": "Raba darussan",
     "ayPrev": "Ayar da ta gabata",
     "ayNext": "Aya ta gaba",
     "ayTab": "Aya",
@@ -94,6 +95,7 @@
   "pr_ntBlk": "An toshe sanarwa ga wannan shafin. Za ka iya ba da izini a cikin saitunan burauzarka.", "pr_wp": "Ko da shafin yana rufe", "pr_wpD": "Sanarwar kiran sallah za ta zo maka ko bayan ka rufe shafin da burauzar. Ana adana adireshin sanarwar burauzarka da garinka a sabar Tartil don aiko da sanarwar, kuma ana goge su idan ka kashe wannan.", "pr_wpIos": "A iPhone, da farko ka ƙara Tartil zuwa Allon Gida:\n1. Taɓa maɓallin Raba ⬆️ a ƙasan Safari\n2. Zaɓi «Ƙara zuwa Allon Gida»\n3. Buɗe Tartil daga sabuwar alamarsa ka kunna sanarwar", "pr_wpFail": "Ba a iya kunnawa ba. Ka sake gwadawa."
  },
  "m": {
+    "fwT": "Tadabburi", "fwH": "Darussan ayoyin wannan shafi",
   "trMore": "Wasu harsuna…",
   "back": "Koma zuwa rediyo", "copy": "Kwafi aya", "tafsir": "Taƙaitaccen tafsiri", "tafsirS": "Tafsiri", "tfGroup": "Tafsirin ayoyi {a}-{b} tare", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushafi", "page": "Shafi",
   "tfSrc": "Madogara: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Cibiyar Tafsir don Nazarin Alƙur'ani", "tSurahs": "Surori", "tJuz": "Juz'i", "tMarks": "Alamomi", "tSearch": "Bincike",

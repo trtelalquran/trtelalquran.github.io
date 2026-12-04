@@ -1,6 +1,7 @@
 {
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
+    "tdT": "Ka fiirsasho", "tdH": "Faa'iidooyinka aayadaha boggan", "tdShL": "La wadaag faa'iidooyinka",
     "ayPrev": "Aayaddii hore",
     "ayNext": "Aayadda xigta",
     "ayTab": "Aayad",
@@ -94,6 +95,7 @@
   "pr_ntBlk": "Ogeysiisyada boggan waa la xannibay. Waxaad ka oggolaan kartaa dejinta browser-kaaga.", "pr_wp": "Xitaa marka boggu xiran yahay", "pr_wpD": "Ogeysiiska aadaanka wuu ku soo gaarayaa xitaa haddii aad xirto bogga iyo browser-ka. Si loo diro, cinwaanka ogeysiisyada browser-kaaga iyo magaaladaada waxaa lagu kaydiyaa server-ka Tartil, waana la tirtiraa marka aad tan damiso.", "pr_wpIos": "iPhone-ka, marka hore Tartil ku dar Shaashadda Hore:\n1. Taabo badhanka «La wadaag» ⬆️ ee ku yaal hoosta Safari\n2. Dooro «Ku dar Shaashadda Hore»\n3. Ka fur Tartil astaantiisa cusub oo shid ogeysiiska", "pr_wpFail": "Lama shidi karin. Fadlan isku day mar kale."
  },
  "m": {
+    "fwT": "Ka fiirsasho", "fwH": "Faa'iidooyinka aayadaha boggan",
   "trMore": "Luqado kale…",
   "back": "Ku noqo raadiyaha", "copy": "Koobiyee aayadda", "tafsir": "Tafsiir kooban", "tafsirS": "Tafsiir", "tfGroup": "Tafsiirka aayadaha {a}-{b} oo wadajir ah", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Masxafka", "page": "Bog",
   "tfSrc": "Isha: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Xarunta Tafsiir ee Daraasaadka Qur'aanka", "tSurahs": "Suuradaha", "tJuz": "Juz'yada", "tMarks": "Calaamadaha", "tSearch": "Raadin",

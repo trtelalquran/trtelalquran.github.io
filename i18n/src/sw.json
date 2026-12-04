@@ -1,6 +1,7 @@
 {
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
+    "tdT": "Tafakari", "tdH": "Mafunzo ya aya za ukurasa huu", "tdShL": "Shiriki mafunzo",
     "ayPrev": "Aya iliyotangulia",
     "ayNext": "Aya inayofuata",
     "ayTab": "Aya",
@@ -94,6 +95,7 @@
   "pr_ntBlk": "Arifa zimezuiwa kwa tovuti hii. Unaweza kuziruhusu katika mipangilio ya kivinjari.", "pr_wp": "Hata tovuti ikiwa imefungwa", "pr_wpD": "Utapata arifa ya adhana hata baada ya kufunga tovuti na kivinjari. Ili kuituma, anwani ya arifa ya kivinjari chako na mji wako huhifadhiwa kwenye seva ya Tartil, na hufutwa unapozima chaguo hili.", "pr_wpIos": "Kwenye iPhone, kwanza ongeza Tartil kwenye Skrini ya Mwanzo:\n1. Gusa kitufe cha Kushiriki ⬆️ chini ya Safari\n2. Chagua «Ongeza kwenye Skrini ya Mwanzo»\n3. Fungua Tartil kupitia aikoni yake mpya na uwashe arifa", "pr_wpFail": "Imeshindikana kuwasha. Tafadhali jaribu tena."
  },
  "m": {
+    "fwT": "Tafakari", "fwH": "Mafunzo ya aya za ukurasa huu",
   "trMore": "Lugha nyingine…",
   "back": "Rudi kwenye redio", "copy": "Nakili aya", "tafsir": "Tafsir fupi", "tafsirS": "Tafsir", "tfGroup": "Tafsir ya aya {a}-{b} kwa pamoja", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Msahafu", "page": "Ukurasa",
   "tfSrc": "Chanzo: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Kituo cha Tafsir cha Mafunzo ya Qur'ani", "tSurahs": "Sura", "tJuz": "Juzuu", "tMarks": "Alama", "tSearch": "Tafuta",

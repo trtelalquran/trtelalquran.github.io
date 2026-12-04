@@ -4,6 +4,7 @@
  "loc": "en-GB",
  "script": "latin",
  "t": {
+    "tdT": "Reflect", "tdH": "Benefits of the verses on this page", "tdShL": "Share the benefits",
     "ayPrev": "Previous verse",
     "ayNext": "Next verse",
     "ayTab": "Verse",
@@ -176,6 +177,7 @@
   "pr_ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings.", "pr_wp": "Even when the site is closed", "pr_wpD": "Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.", "pr_wpIos": "On iPhone, first add Tartil to your Home Screen:\n1. Tap the Share button ⬆️ at the bottom of Safari\n2. Choose “Add to Home Screen”\n3. Open Tartil from its new icon and turn on the notification", "pr_wpFail": "Could not turn it on. Please try again."
  },
  "m": {
+    "fwT": "Reflect", "fwH": "Benefits of the verses on this page",
   "trMore": "Other languages…",
   "back": "Back to radio",
   "copy": "Copy verse",

@@ -4,6 +4,7 @@
   "loc": "pt-BR",
   "script": "latin",
   "t": {
+    "tdT": "Reflexão", "tdH": "Lições dos versículos desta página", "tdShL": "Partilhar as lições",
     "ayPrev": "Versículo anterior",
     "ayNext": "Próximo versículo",
     "ayTab": "Versículo",
@@ -171,6 +172,7 @@
     "pr_ntBlk": "As notificações estão bloqueadas para este site. Você pode permiti-las nas definições do navegador.", "pr_wp": "Mesmo com o site fechado", "pr_wpD": "Receba a notificação do adhan mesmo depois de fechar o site e o navegador. Para enviá-la, o endereço de notificações do seu navegador e a sua cidade ficam guardados no servidor do Tartil e são apagados quando você desativar esta opção.", "pr_wpIos": "No iPhone, primeiro adicione o Tartil à Tela de Início:\n1. Toque no botão Compartilhar ⬆️ na parte inferior do Safari\n2. Escolha “Adicionar à Tela de Início”\n3. Abra o Tartil pelo novo ícone e ative a notificação", "pr_wpFail": "Não foi possível ativar. Tente novamente."
   },
   "m": {
+    "fwT": "Reflexão", "fwH": "Lições dos versículos desta página",
     "trMore": "Outros idiomas…",
     "back": "Voltar à rádio",
     "copy": "Copiar o versículo",

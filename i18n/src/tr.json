@@ -1,6 +1,7 @@
 {
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
+    "tdT": "Tedebbür", "tdH": "Bu sayfadaki ayetlerden çıkarılan faydalar", "tdShL": "Faydaları paylaş",
     "ayPrev": "Önceki ayet",
     "ayNext": "Sonraki ayet",
     "ayTab": "Ayet",
@@ -93,6 +94,7 @@
   "pr_ntBlk": "Bu site için bildirimler engellendi. Tarayıcı ayarlarından izin verebilirsiniz.", "pr_wp": "Site kapalıyken bile", "pr_wpD": "Siteyi ve tarayıcıyı kapatsanız bile ezan bildirimi size ulaşır. Bildirimi göndermek için tarayıcınızın bildirim adresi ve şehriniz Tartil sunucusunda saklanır, bu seçeneği kapattığınızda silinir.", "pr_wpIos": "iPhone’da önce Tartil’i ana ekranınıza ekleyin:\n1. Safari’nin altındaki Paylaş düğmesine ⬆️ dokunun\n2. “Ana Ekrana Ekle”yi seçin\n3. Tartil’i yeni simgesinden açın ve bildirimi etkinleştirin", "pr_wpFail": "Etkinleştirilemedi. Lütfen tekrar deneyin."
  },
  "m": {
+    "fwT": "Tedebbür", "fwH": "Bu sayfadaki ayetlerden çıkarılan faydalar",
   "trMore": "Diğer diller…",
   "back": "Radyoya dön", "copy": "Ayeti kopyala", "tafsir": "Muhtasar tefsir", "tafsirS": "Tefsir", "tfGroup": "{a}-{b}. ayetlerin birlikte tefsiri", "tfH": "el-Muhtasar fi’t-Tefsir", "mushaf": "Mushaf", "page": "Sayfa",
   "tfSrc": "Kaynak: el-Muhtasar fi Tefsiri’l-Kur’ani’l-Kerim, Tefsir Kur’an Araştırmaları Merkezi", "tSurahs": "Sureler", "tJuz": "Cüzler", "tMarks": "İşaretler", "tSearch": "Arama",

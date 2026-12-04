@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/el.js?v=39db4a45"></script>
+<script src="../i18n/el.js?v=ad69aadc"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -752,6 +752,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 .ayt{margin:0;font:400 15.5px/1.85 var(--body);color:var(--ink);white-space:pre-line}
 .ayfn{font-size:13px;line-height:1.7;color:var(--mut)}
 .ayt .qw{color:var(--rec);font-weight:600}
+.tdl{margin:4px 0 6px;padding:0;padding-inline-start:1.2em;font:400 15.5px/1.85 var(--body);color:var(--ink)}
+.tdl li{margin:0 0 6px}.tdl li::marker{color:var(--rec)}
+:root[data-theme="dark"] .tdl li::marker{color:var(--gold)}
 .ayc{position:relative;max-height:9.6em;overflow:hidden}
 .ayc.open{max-height:none}
 .ayc:not(.open)::after{content:"";position:absolute;inset:auto 0 0;height:2.4em;background:linear-gradient(transparent,var(--panel))}
@@ -854,7 +857,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">Το Ταρτίλ σύντομα, αν θέλει ο Αλλάχ, στο Google Play και στο Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Οι αρετές του Κορανίου</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Στίχος</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Μια ματιά στη Σούννα του Προφήτη μας Μωάμεθ ﷺ</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Οι αρετές του Κορανίου</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Στίχος</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>Στοχασμός</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Μια ματιά στη Σούννα του Προφήτη μας Μωάμεθ ﷺ</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Στίχος και η ερμηνεία του</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">Διαβάστε τον στο Μους&#x27;χαφ</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Κοινοποίηση του στίχου"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -865,6 +868,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <div class="ayc" id="ayc"><span class="ayl" id="ayl"></span><p class="ayt" id="ayt"></p><p class="ayt ayfn" id="ayfn" hidden></p></div>
       <button class="aym" id="aym" type="button" data-i18n="ayMore" hidden>Διαβάστε όλη την ερμηνεία</button>
       <p class="hds" id="ays"></p>
+    </aside>
+    <aside class="hdy ayh tdb" id="tdb" role="tabpanel" hidden>
+      <div class="hdh"><h2 data-i18n="tdT">Στοχασμός</h2><a class="aymu" id="tdu" href="mushaf.html" data-i18n="ayMu">Διαβάστε τον στο Μους&#x27;χαφ</a><button class="hdb" id="tdShr" type="button" data-i18n-aria="tdShL" aria-label="Κοινοποίηση διδαγμάτων"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
+      <p class="hdm"><b id="tdn"></b><span id="tdG"></span></p>
+      <span class="ayl" id="tdh" data-i18n="tdH">Διδάγματα από τους στίχους αυτής της σελίδας</span>
+      <ul class="tdl" id="tdl"></ul>
+      <p class="hds" id="tds"></p>
     </aside>
     <aside class="hdy" id="hdy" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="hdT">Μια ματιά στη Σούννα του Προφήτη μας Μωάμεθ ﷺ</h2><a class="aymu" data-h="mu" href="mushaf.html" data-i18n="ayMu" hidden>Διαβάστε τον στο Μους&#x27;χαφ</a><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="Κοινοποίηση του χαντίθ"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -1440,9 +1450,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      وإلا خمس فترات ثابتة). المشاركة صورة بالثيم (hadith/share.js). أي بطاقة جديدة تسجّل نفسها بـ window.TrDaily.add(id, render). */
   (() => {
     const tabs = $('dtabs'); if (!tabs) return;
-    const KEY = 'trtel:dly'; let open = null; try { open = localStorage.getItem(KEY); } catch (e) {}
+    let open = '';   // قرار أيوب 2026-12-04: كل التبويبات مطوية افتراضيًا، ولا يُحفظ آخر تبويب مفتوح
     const show = id => { tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.d === id && !b.hidden; b.setAttribute('aria-selected', on); $(b.dataset.d).hidden = !on; }); };
-    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; open = open === b.dataset.d ? '' : b.dataset.d; try { localStorage.setItem(KEY, open); } catch (e) {} show(open); };
+    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; open = open === b.dataset.d ? '' : b.dataset.d; show(open); };
     const js = src => new Promise((ok, no) => { if (document.querySelector('script[data-s="' + src + '"]')) return ok(); const s = document.createElement('script'); s.src = B + src; s.dataset.s = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     /* الفترة الحالية: رقم يزيد واحدًا مع كل صلاة، ووقت بدايتها ونهايتها واسم الصلاة القادمة */
     const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], PAR = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, PEN = { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
@@ -1464,7 +1474,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       $('dnB').style.width = Math.min(100, Math.max(0, (now - s.from) / (s.to - s.from) * 100)).toFixed(2) + '%';
     };
     window.trSlot = () => cur.n;   // رقم الفترة الحالية (يزيد واحدًا مع كل صلاة) لأي بطاقة أخرى
-    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open !== null ? open : ['fdq', 'ayh', 'hdy'].find(k => cards[k]) || id); } };
+    window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open); } };
     tick(); onSec(tick);
     /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
        وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
@@ -1551,6 +1561,39 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
             if (g) { const e = Math.min(g[2], ...rows.filter(r => r[0] === rs).map(r => r[1]).filter(x => x >= ra).slice(-1)); st.push([rs, ra, e]); i += e - ra; } else st.push([rs, ra, ra]); }
           steps = st; $('ayG').textContent = (ar ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg; return go(0); }); };
       draw(window.TrDaily.slot()).then(() => window.TrDaily.add('ayh', n => { draw(n).catch(() => {}); })).catch(() => {});
+    })();
+    /* ---------- بطاقة «تدبر»: «من فوائد الآيات» في «المختصر في تفسير القرآن الكريم» (مركز تفسير) لنفس صفحة «آية وتفسير» مع كل صلاة.
+       العربي mushaf/f/<صفحة>.json (قاعدة مركز تفسير، CC BY 4.0)، والمترجم /quran-tr/<المختصر المترجم>/f/<صفحة>.json (QuranEnc)، حرفيًا بلا تعديل.
+       لا تظهر البطاقة إن لم يوجد ملف الصفحة بلغة الزائر. ---------- */
+    (() => {
+      const box = $('tdb'); if (!box) return;
+      // لغة لها مختصر مترجم: الفوائد بها؛ وغيرها (مثل الإنجليزية) بالعربي. ولغات البلدان بلا واجهة تأخذ لغة بلدها (TRL) أصلًا.
+      const ui = lang === 'ar', TFK = TRL && TRL.tf && /mokhtasar/.test(TRL.tf) ? TRL.tf : '', ar = !TFK;
+      const N0 = Math.floor(Date.UTC(2026, 10, 30) / 864e5) * 5;   // نفس صفحة «آية وتفسير»
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+      const J = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+      const nm = k => ui ? 'سورة ' + SURAH_AR[k - 1] : (SURAH_EN[k - 1] || SURAH_AR[k - 1]);
+      let seq = 0;
+      const draw = n => { const my = ++seq, pg = (((n - N0) % 604) + 604) % 604 + 1;
+        return Promise.all([J(B + 'mushaf/p/' + pg + '.json'), ar ? J(B + 'mushaf/f/' + pg + '.json') : QTR(TFK + '/f/' + pg + '.json'), ar ? null : QTR('index.json').catch(() => ({}))]).then(([rows, list, idx]) => {
+          if (my !== seq || !Array.isArray(list) || !list.length) throw 0;
+          const a0 = rows[0], a1 = rows[rows.length - 1];
+          $('tdn').textContent = a0[0] === a1[0] ? nm(a0[0]) + ' · ' + (ui ? 'الآيات ' : '') + a0[1] + '-' + a1[1] : nm(a0[0]) + ' ' + a0[1] + ' – ' + nm(a1[0]) + ' ' + a1[1];
+          $('tdG').textContent = (ui ? 'صفحة' : ((TRL && TRL.m && TRL.m.page) || 'Page')) + ' ' + pg;
+          $('tdu').href = 'mushaf.html#p=' + pg;
+          const L = $('tdl'); L.innerHTML = list.map(x => '<li>' + esc(x) + '</li>').join('');
+          if (ar) { L.dir = 'rtl'; L.lang = 'ar'; } else { L.dir = (TRL && TRL.dir) || 'ltr'; L.lang = lang; }
+          let src;
+          if (ar) { src = ui ? 'المصدر: «المختصر في تفسير القرآن الكريم» لمركز تفسير للدراسات القرآنية (tafsir.net)، قسم «من فوائد الآيات».' : 'المختصر في تفسير القرآن الكريم · Tafsir Center for Quranic Studies (tafsir.net) · CC BY 4.0'; $('tds').textContent = src; $('tds').dir = ui ? 'rtl' : 'auto'; }
+          else { const m = (idx && idx[TFK]) || {}; src = (m.title || TFK) + (m.version ? ' · v' + m.version : '') + ' (QuranEnc.com)';
+            $('tds').innerHTML = esc(m.title || TFK) + (m.version ? ' · v' + esc(m.version) : '') + ' · <a href="https://quranenc.com/' + ((TRL && TRL.qe) || 'en') + '/browse/' + TFK + '" target="_blank" rel="noopener">QuranEnc.com</a>'; }
+          $('tdShr').onclick = () => { const txt = T('tdH') + ' — ' + $('tdn').textContent + '\n\n' + list.map(x => '• ' + x).join('\n') + '\n\n' + src + '\nhttps://trtel.vip/' + (ui ? '' : lang + '/') + 'mushaf.html#p=' + pg;
+            if (navigator.share) navigator.share({ title: T('tdT'), text: txt }).catch(() => {}); else copy(txt); };
+        }); };
+      // صفحة بلا ملف (أو تعذّر التحميل): يختفي التبويب حتى الصلاة التالية
+      const tb = () => document.querySelector('#dtabs [data-d="tdb"]'), on = v => { const b = tb(); if (b) b.hidden = !v; if (!v) box.hidden = true; };
+      const run = n => draw(n).then(() => on(true), () => on(false));
+      window.TrDaily.add('tdb', run);
     })();
     /* ---------- «حديث النبي محمد ﷺ» و«فضائل القرآن» (أيوب 2026-11-30) ----------
        الأول: كل أحاديث الموسوعة المختارة (السنن والأذكار مع أحاديث القرآن) في تبويب واحد. الثاني: أحاديث القرآن وفضله وتعلمه،

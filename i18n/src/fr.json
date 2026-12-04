@@ -4,6 +4,7 @@
   "loc": "fr-FR",
   "script": "latin",
   "t": {
+    "tdT": "Méditation", "tdH": "Enseignements des versets de cette page", "tdShL": "Partager les enseignements",
     "ayPrev": "Verset précédent",
     "ayNext": "Verset suivant",
     "ayTab": "Verset",
@@ -173,6 +174,7 @@
     "pr_ntBlk": "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les paramètres du navigateur.", "pr_wp": "Même lorsque le site est fermé", "pr_wpD": "Recevez la notification de l’adhan même après avoir fermé le site et le navigateur. Pour l’envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Tartil, puis supprimées lorsque vous désactivez cette option.", "pr_wpIos": "Sur iPhone, ajoutez d’abord Tartil à votre écran d’accueil :\n1. Touchez le bouton Partager ⬆️ en bas de Safari\n2. Choisissez « Sur l’écran d’accueil »\n3. Ouvrez Tartil depuis sa nouvelle icône et activez la notification", "pr_wpFail": "Impossible d’activer cette option. Veuillez réessayer."
   },
   "m": {
+    "fwT": "Méditation", "fwH": "Enseignements des versets de cette page",
     "trMore": "Autres langues…",
     "back": "Retour à la radio",
     "copy": "Copier le verset",

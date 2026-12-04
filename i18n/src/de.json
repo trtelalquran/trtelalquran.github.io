@@ -4,6 +4,7 @@
   "loc": "de-DE",
   "script": "latin",
   "t": {
+    "tdT": "Nachsinnen", "tdH": "Lehren aus den Versen dieser Seite", "tdShL": "Lehren teilen",
     "ayPrev": "Vorheriger Vers",
     "ayNext": "Nächster Vers",
     "ayTab": "Vers",
@@ -171,6 +172,7 @@
     "pr_ntBlk": "Benachrichtigungen sind für diese Seite blockiert. Sie können sie in den Browsereinstellungen erlauben.", "pr_wp": "Auch wenn die Seite geschlossen ist", "pr_wpD": "Sie erhalten die Benachrichtigung zum Adhan auch dann, wenn Seite und Browser geschlossen sind. Dafür werden die Benachrichtigungsadresse Ihres Browsers und Ihre Stadt auf dem Tartil-Server gespeichert und beim Ausschalten wieder gelöscht.", "pr_wpIos": "Auf dem iPhone müssen Sie Tartil zuerst zum Home-Bildschirm hinzufügen:\n1. Tippen Sie unten in Safari auf „Teilen“ ⬆️\n2. Wählen Sie „Zum Home-Bildschirm“\n3. Öffnen Sie Tartil über das neue Symbol und schalten Sie die Benachrichtigung ein", "pr_wpFail": "Aktivierung fehlgeschlagen. Bitte versuchen Sie es erneut."
   },
   "m": {
+    "fwT": "Nachsinnen", "fwH": "Lehren aus den Versen dieser Seite",
     "trMore": "Weitere Sprachen…",
     "back": "Zurück zum Radio",
     "copy": "Vers kopieren",

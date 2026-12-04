@@ -4,6 +4,7 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "tdT": "Eftertanke", "tdH": "Lärdomar från verserna på denna sida", "tdShL": "Dela lärdomarna",
     "ayPrev": "Föregående vers",
     "ayNext": "Nästa vers",
     "ayTab": "Vers",
@@ -173,6 +174,7 @@
   "pr_ntBlk": "Aviseringar är blockerade för den här webbplatsen. Du kan tillåta dem i webbläsarens inställningar.", "pr_wp": "Även när webbplatsen är stängd", "pr_wpD": "Du får aviseringen vid adhan även efter att du har stängt webbplatsen och webbläsaren. För att kunna skicka den sparas webbläsarens aviseringsadress och din stad på Tartils server, och raderas när du stänger av det här.", "pr_wpIos": "På iPhone behöver du först lägga till Tartil på hemskärmen:\n1. Tryck på delningsknappen ⬆️ längst ned i Safari\n2. Välj ”Lägg till på hemskärmen”\n3. Öppna Tartil från den nya symbolen och slå på aviseringen", "pr_wpFail": "Det gick inte att slå på. Försök igen."
  },
  "m": {
+    "fwT": "Eftertanke", "fwH": "Lärdomar från verserna på denna sida",
   "trMore": "Andra språk…",
   "back": "Tillbaka till radion",
   "copy": "Kopiera versen",

@@ -1,6 +1,7 @@
 {
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
+    "tdT": "Riflessione", "tdH": "Insegnamenti dei versetti di questa pagina", "tdShL": "Condividi gli insegnamenti",
     "ayPrev": "Versetto precedente",
     "ayNext": "Versetto successivo",
     "ayTab": "Versetto",
@@ -93,6 +94,7 @@
   "pr_ntBlk": "Le notifiche sono bloccate per questo sito. Puoi consentirle nelle impostazioni del browser.", "pr_wp": "Anche quando il sito è chiuso", "pr_wpD": "Ricevi la notifica dell’adhan anche dopo aver chiuso il sito e il browser. Per inviarla, l’indirizzo di notifica del tuo browser e la tua città vengono conservati sul server di Tartil e cancellati quando disattivi questa opzione.", "pr_wpIos": "Su iPhone, prima aggiungi Tartil alla schermata Home:\n1. Tocca il pulsante Condividi ⬆️ in basso in Safari\n2. Scegli «Aggiungi alla schermata Home»\n3. Apri Tartil dalla sua nuova icona e attiva la notifica", "pr_wpFail": "Impossibile attivarla. Riprova."
  },
  "m": {
+    "fwT": "Riflessione", "fwH": "Insegnamenti dei versetti di questa pagina",
   "trMore": "Altre lingue…",
   "back": "Torna alla radio", "copy": "Copia il versetto", "tafsir": "Tafsir sintetico", "tafsirS": "Tafsir", "tfGroup": "Versetti {a}-{b} spiegati insieme", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Pagina",
   "tfSrc": "Fonte: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Centro Tafsir per gli Studi Coranici", "tSurahs": "Sure", "tJuz": "Juz", "tMarks": "Segnalibri", "tSearch": "Ricerca",

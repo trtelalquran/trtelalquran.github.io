@@ -1,6 +1,7 @@
 {
  "name": "Bahasa Indonesia", "dir": "ltr", "loc": "id-ID", "script": "latin",
  "t": {
+    "tdT": "Tadabur", "tdH": "Faedah ayat-ayat di halaman ini", "tdShL": "Bagikan faedah",
     "ayPrev": "Ayat sebelumnya",
     "ayNext": "Ayat berikutnya",
     "ayTab": "Ayat",
@@ -93,6 +94,7 @@
   "pr_ntBlk": "Notifikasi diblokir untuk situs ini. Anda dapat mengizinkannya di pengaturan browser.", "pr_wp": "Bahkan saat situs ditutup", "pr_wpD": "Notifikasi azan tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkan opsi ini.", "pr_wpIos": "Di iPhone, tambahkan Tartil ke Layar Utama terlebih dahulu:\n1. Ketuk tombol Bagikan ⬆️ di bagian bawah Safari\n2. Pilih “Tambah ke Layar Utama”\n3. Buka Tartil dari ikon barunya dan aktifkan notifikasi", "pr_wpFail": "Gagal mengaktifkan. Silakan coba lagi."
  },
  "m": {
+    "fwT": "Tadabur", "fwH": "Faedah ayat-ayat di halaman ini",
   "trMore": "Bahasa lain…",
   "back": "Kembali ke radio", "copy": "Salin ayat", "tafsir": "Tafsir ringkas", "tafsirS": "Tafsir", "tfGroup": "Tafsir ayat {a}-{b} sekaligus", "tfH": "Al-Mukhtashar fi at-Tafsir", "mushaf": "Mushaf", "page": "Halaman",
   "tfSrc": "Sumber: Al-Mukhtashar fi Tafsir Al-Qur’an Al-Karim, Markaz Tafsir untuk Studi Al-Qur’an", "tSurahs": "Surah", "tJuz": "Juz", "tMarks": "Penanda", "tSearch": "Cari",
