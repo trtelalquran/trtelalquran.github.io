@@ -105,7 +105,8 @@ html.in body.hasradio .now .pp{display:none}
 /* ملء الشاشة: الشريط العلوي ينطوي، ويطلع بسهم صغير أو بالماوس أعلى الشاشة مثل شريط المهام المخفي تلقائيًا (أيوب 2026-12-04) */
 html.fsm .bar{position:fixed;inset-inline:0;top:0;z-index:40;background:var(--bg2);box-shadow:0 4px 16px var(--shadow,#0003);transform:translateY(-105%);transition:transform .25s}
 html.fsm .ft{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--bg2);box-shadow:0 -4px 16px var(--shadow,#0003);transform:translateY(105%);transition:transform .25s}
-html.fsm .now{display:none}
+html.fsm .now,html.fsm .pnx{display:none!important}
+html.fsm .drawer,html.fsm .sheet{z-index:50}html.fsm .zm{z-index:45}
 html.fsm.barOn .bar,html.fsm.barOn .ft{transform:none}
 .fsTab{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:39;width:64px;height:22px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--bg2);color:var(--mut);align-items:center;justify-content:center;opacity:.85}
 .fsTab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
@@ -564,7 +565,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const zCap = () => Math.min(80, ($('pgA').clientWidth || innerWidth) / 6.5);
   function zApply() { root.classList.toggle('zmd', ZM > 1.2); if (BASE) root.style.setProperty('--fs', Math.max(BASE, Math.min(BASE * ZM, zCap())) + 'px'); $('zmV').textContent = Math.round(ZM * 100) + '%'; }
   const zSet = z => { ZM = Math.round(Math.min(2.5, Math.max(1, z)) * 100) / 100; store.set('mushaf:zoom', ZM > 1 ? ZM : null); if (ZM > 1) zApply(); else { root.classList.remove('zmd'); fit(); } $('zmV').textContent = Math.round(ZM * 100) + '%'; };
-  $('bZm').onclick = e => { e.stopPropagation(); const z = $('zm'); z.hidden = !z.hidden; $('zmV').textContent = Math.round(ZM * 100) + '%'; };
+  $('bZm').onclick = e => { e.stopPropagation(); const z = $('zm'); z.hidden = !z.hidden; z.style.top = (document.querySelector('.bar').getBoundingClientRect().bottom + 6) + 'px'; $('zmV').textContent = Math.round(ZM * 100) + '%'; };
   $('zmP').onclick = () => zSet(ZM + .15); $('zmM').onclick = () => zSet(ZM - .15);
   document.addEventListener('click', e => { if (!e.target.closest('#zm,#bZm')) $('zm').hidden = true; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 30));
