@@ -102,6 +102,7 @@ html.in body.hasradio .now .pp{display:none}
 .zm button{min-width:46px;height:40px;border:1px solid var(--line);border-radius:10px;font:700 17px var(--body);color:var(--ink);background:var(--page)}
 .zm b{min-width:56px;text-align:center;font:600 14px var(--body);color:var(--mut)}
 .zm[hidden]{display:none}
+html.zmd .q{text-align:start;text-align-last:auto;line-height:1.8;word-spacing:0}
 .sh{margin:6px 4px;border:1.5px solid var(--gold);border-radius:8px;text-align:center;font:700 calc(var(--fs)*.92) var(--display);padding:2px;color:var(--gold);
   background:linear-gradient(90deg,transparent,var(--hl),transparent)}
 .bs{font-family:Hafs,var(--display);font-size:calc(var(--fs)*1.02);text-align:center;margin:2px 0}
@@ -540,8 +541,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     while (hi - lo > 0.5) { const m = (lo + hi) / 2; root.style.setProperty('--fs', m + 'px'); if (ok()) lo = m; else hi = m; }
     root.style.setProperty('--fs', lo + 'px'); BASE = lo; if (ZM > 1) zApply();
   }
-  function zApply() { if (BASE) root.style.setProperty('--fs', Math.min(BASE * ZM, 80) + 'px'); $('zmV').textContent = Math.round(ZM * 100) + '%'; }
-  const zSet = z => { ZM = Math.round(Math.min(2.5, Math.max(1, z)) * 100) / 100; store.set('mushaf:zoom', ZM > 1 ? ZM : null); if (ZM > 1) zApply(); else fit(); $('zmV').textContent = Math.round(ZM * 100) + '%'; };
+  const zCap = () => Math.min(80, ($('pgA').clientWidth || innerWidth) / 6.5);
+  function zApply() { root.classList.toggle('zmd', ZM > 1.2); if (BASE) root.style.setProperty('--fs', Math.max(BASE, Math.min(BASE * ZM, zCap())) + 'px'); $('zmV').textContent = Math.round(ZM * 100) + '%'; }
+  const zSet = z => { ZM = Math.round(Math.min(2.5, Math.max(1, z)) * 100) / 100; store.set('mushaf:zoom', ZM > 1 ? ZM : null); if (ZM > 1) zApply(); else { root.classList.remove('zmd'); fit(); } $('zmV').textContent = Math.round(ZM * 100) + '%'; };
   $('bZm').onclick = e => { e.stopPropagation(); const z = $('zm'); z.hidden = !z.hidden; $('zmV').textContent = Math.round(ZM * 100) + '%'; };
   $('zmP').onclick = () => zSet(ZM + .15); $('zmM').onclick = () => zSet(ZM - .15);
   document.addEventListener('click', e => { if (!e.target.closest('#zm,#bZm')) $('zm').hidden = true; });
@@ -591,7 +593,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const kids = [...n.children].filter(c => c.firstChild), wide = wideMQ.matches || INW, ok = () => kids.every(c => c.scrollHeight <= c.clientHeight + 1);
     let lo = wide ? 14 : 18, hi = wide ? 34 : Math.max(26, Math.min(40, innerWidth / 21)); n.style.setProperty('--fs', hi + 'px');
     if (!ok()) { while (hi - lo > 0.5) { const m = (lo + hi) / 2; n.style.setProperty('--fs', m + 'px'); if (ok()) lo = m; else hi = m; } n.style.setProperty('--fs', lo + 'px'); }
-    if (ZM > 1) n.style.setProperty('--fs', Math.min(parseFloat(n.style.getPropertyValue('--fs')) * ZM, 80) + 'px');
+    if (ZM > 1) { const b = parseFloat(n.style.getPropertyValue('--fs')); n.style.setProperty('--fs', Math.max(b, Math.min(b * ZM, zCap())) + 'px'); }
     return { n, p: sl.p, dir }; }
   function dragSet(dx) { PG.style.transform = 'translateX(' + dx + 'px)';
     if (drag.side) drag.side.n.style.transform = 'translateX(' + (dx - drag.side.dir * (drag.w + GAP)) + 'px)'; }
@@ -609,7 +611,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   let pz = null; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   PG.addEventListener('touchstart', e => { if (e.touches.length === 2 && !drag) pz = { d: dist(e.touches), z: ZM }; }, { passive: true });
   PG.addEventListener('touchmove', e => { if (!pz || e.touches.length !== 2) return; e.preventDefault();
-    ZM = Math.min(2.5, Math.max(1, pz.z * dist(e.touches) / pz.d)); if (BASE) root.style.setProperty('--fs', Math.min(BASE * ZM, 80) + 'px'); }, { passive: false });
+    ZM = Math.min(2.5, Math.max(1, pz.z * dist(e.touches) / pz.d)); zApply(); }, { passive: false });
   PG.addEventListener('touchend', e => { if (pz && e.touches.length < 2) { pz = null; zSet(ZM); } }, { passive: true });
   PG.addEventListener('touchstart', e => { if (drag) return; if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
   PG.addEventListener('touchmove', e => { if (tx == null || e.touches.length !== 1) return;
