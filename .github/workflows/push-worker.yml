@@ -19,7 +19,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::warning::لم يُضف سرّا Cloudflare بعد؛ لا نشر"; exit 0; fi
-          cd push && npx --yes wrangler@4 deploy > deploy.log 2>&1; rc=$?
+          cd push && rc=0; npx --yes wrangler@4 deploy > deploy.log 2>&1 || rc=$?
           U=$(grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1)
           echo "::notice::deploy rc=$rc url=$U"
           [ $rc -ne 0 ] && { tail -15 deploy.log | sed 's/^/::error::/'; exit 1; }
