@@ -1542,10 +1542,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
           $('ayShr').onclick = () => {   // صورة بالثيم (hadith/share.js): الآية بالرسم العثماني ثم الترجمة والتفسير كما هي، وباركود الآية في مصحف ترتيل
             const dk = document.documentElement.getAttribute('data-theme') === 'dark';
             const tdir = ar ? 'rtl' : ($('ayt').dir || $('ayr').dir || 'ltr'), tl = ar ? 'ar' : ($('ayt').lang || $('ayr').lang || lang);
-            Promise.all([js('hadith/qr.js'), js('hadith/share.js')]).then(() => window.trShareCard({
+            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=2')]).then(() => window.trShareCard({
               title: T('ayT'), ayah, text: [trx, tfx].filter(Boolean).join('\n\n'), att: ar ? sn + ': ' + rng : sn + ' · ' + rng, grade: '',
               dir: tdir, lang: tl, uiDir: document.documentElement.dir || 'rtl',
-              logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: ar ? 'ترتيل' : 'Trtel', tagline: ar ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip',
+              logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: ar ? 'ترتيل' : 'Trtel', tagline: ar ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live,
               srcUrl: u, srcLine, more: T('ayMu') })).then(blob => {
               if (!blob) return plain();
               const f = new File([blob], 'trtel-ayah-' + s + '-' + a + '.png', { type: 'image/png' });
@@ -1611,8 +1611,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const mix = (A, Bq) => { const out = []; A.forEach((x, i) => out.push([(i + .5) / A.length, x])); Bq.forEach((x, i) => out.push([(i + .25) / Bq.length, x])); return out.sort((p, q) => p[0] - q[0]).map(x => x[1]); };
       const isRtl = hl => hl === 'ar' || (window.TRLANGS || []).some(x => x[0] === hl && x[2] === 'rtl');
       const img = (bid, tk, o, name, plain) => { const dk = document.documentElement.getAttribute('data-theme') === 'dark';
-        Promise.all([js('hadith/qr.js'), js('hadith/share.js')]).then(() => window.trShareCard(Object.assign({ title: T(tk), uiDir: document.documentElement.dir || 'rtl',
-          logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: lang === 'ar' ? 'ترتيل' : 'Trtel', tagline: lang === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip' }, o))).then(blob => {
+        Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=2')]).then(() => window.trShareCard(Object.assign({ title: T(tk), uiDir: document.documentElement.dir || 'rtl',
+          logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: lang === 'ar' ? 'ترتيل' : 'Trtel', tagline: lang === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live }, o))).then(blob => {
           if (!blob) return plain();
           const f = new File([blob], 'trtel-' + bid + '-' + name + '.png', { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: T(tk), text: 'www.Trtel.Vip' }).catch(() => {});
