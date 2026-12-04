@@ -1,6 +1,7 @@
 {
  "name": "አማርኛ", "dir": "ltr", "loc": "am-ET", "script": "other",
  "t": {
+    "tdT": "ማስተንተን", "tdH": "በዚህ ገጽ ካሉት አንቀጾች ጠቃሚ ትምህርቶች", "tdShL": "ትምህርቶቹን አጋራ",
     "ayPrev": "ያለፈው አንቀጽ",
     "ayNext": "የሚቀጥለው አንቀጽ",
     "ayTab": "አንቀጽ",
@@ -91,6 +92,7 @@
   "pr_ago": "{t} አልፏል", "pr_hjNote": "ዛሬ በኡሙል ቁራ {d} ነው፣ የሂጅራ ቀን ማስተካከያዎ {n} ነው።", "pr_hjKeep": "ይቆይ", "pr_hjReset": "ወደ 0 መልስ", "pr_nh": "የቁርኣን፣ የረመዳን እና የሁለቱ ዒዶች ትሩፋቶች ማሳሰቢያ", "pr_dim": "ደብዛዛ ማያ"
  },
  "m": {
+    "fwT": "ማስተንተን", "fwH": "በዚህ ገጽ ካሉት አንቀጾች ጠቃሚ ትምህርቶች",
   "trMore": "ሌሎች ቋንቋዎች…",
   "back": "ወደ ሬዲዮው ተመለስ", "copy": "አንቀጹን ቅዳ", "tafsir": "አጭር ተፍሲር", "tafsirS": "ተፍሲር", "tfGroup": "የአንቀጾች {a}-{b} ተፍሲር በአንድነት", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "ሙስሐፍ", "page": "ገጽ",
   "tfSrc": "ምንጭ፦ Al-Mukhtasar fi Tafsir al-Quran al-Karim፣ የቁርኣን ጥናቶች ተፍሲር ማዕከል", "tSurahs": "ሱራዎች", "tJuz": "ጁዞች", "tMarks": "ዕልባቶች", "tSearch": "ፍለጋ",

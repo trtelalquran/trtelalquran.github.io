@@ -1,6 +1,7 @@
 {
  "name": "Bahasa Melayu", "dir": "ltr", "loc": "ms-MY", "script": "latin",
  "t": {
+    "tdT": "Tadabbur", "tdH": "Pengajaran ayat-ayat di halaman ini", "tdShL": "Kongsi pengajaran",
     "ayPrev": "Ayat sebelumnya",
     "ayNext": "Ayat seterusnya",
     "ayTab": "Ayat",
@@ -90,6 +91,7 @@
   "pr_ago": "{t} lalu", "pr_hjNote": "Hari ini {d} mengikut Umm al-Qura, dan pelarasan tarikh Hijrah anda {n}.", "pr_hjKeep": "Kekalkan", "pr_hjReset": "Set semula ke 0", "pr_nh": "Peringatan kelebihan al-Quran, Ramadan dan dua Hari Raya", "pr_dim": "Skrin malap"
  },
  "m": {
+    "fwT": "Tadabbur", "fwH": "Pengajaran ayat-ayat di halaman ini",
   "trMore": "Bahasa lain…",
   "back": "Kembali ke radio", "copy": "Salin ayat", "tafsir": "Tafsir ringkas", "tafsirS": "Tafsir", "tfGroup": "Tafsir ayat {a}-{b} sekali gus", "tfH": "Al-Mukhtasar fi at-Tafsir", "mushaf": "Mushaf", "page": "Halaman",
   "tfSrc": "Sumber: Al-Mukhtasar fi Tafsir Al-Quran Al-Karim, Markaz Tafsir untuk Kajian Al-Quran", "tSurahs": "Surah", "tJuz": "Juzuk", "tMarks": "Penanda", "tSearch": "Cari",

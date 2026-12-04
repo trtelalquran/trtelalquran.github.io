@@ -1,6 +1,7 @@
 {
  "name": "Azərbaycanca", "dir": "ltr", "loc": "az-AZ", "script": "latin",
  "t": {
+    "tdT": "Təfəkkür", "tdH": "Bu səhifədəki ayələrin faydalarından", "tdShL": "Faydaları paylaş",
     "ayPrev": "Əvvəlki ayə",
     "ayNext": "Növbəti ayə",
     "ayTab": "Ayə",
@@ -91,6 +92,7 @@
   "pr_ago": "{t} keçib", "pr_hjNote": "Bu gün Ümmül-Qura təqviminə görə {d}, hicri tarix düzəlişiniz isə {n}.", "pr_hjKeep": "Saxla", "pr_hjReset": "0-a qaytar", "pr_nh": "Quranın, Ramazanın və bayramların fəzilətləri haqqında xəbərdarlıqlar", "pr_dim": "Tutqun ekran"
  },
  "m": {
+    "fwT": "Təfəkkür", "fwH": "Bu səhifədəki ayələrin faydalarından",
   "trMore": "Digər dillər…",
   "back": "Radioya qayıt", "copy": "Ayəni kopyala", "tafsir": "Qısa təfsir", "tafsirS": "Təfsir", "tfGroup": "{a}-{b} ayələrin birgə təfsiri", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Müshəf", "page": "Səhifə",
   "tfSrc": "Mənbə: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Quran Araşdırmaları üzrə Təfsir Mərkəzi", "tSurahs": "Surələr", "tJuz": "Cüzlər", "tMarks": "Əlfəcinlər", "tSearch": "Axtarış",

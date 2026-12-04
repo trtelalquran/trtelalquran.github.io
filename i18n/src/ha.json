@@ -1,6 +1,7 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
+    "tdT": "Tadabburi", "tdH": "Darussan ayoyin wannan shafi", "tdShL": "Raba darussan",
     "ayPrev": "Ayar da ta gabata",
     "ayNext": "Aya ta gaba",
     "ayTab": "Aya",
@@ -91,6 +92,7 @@
   "pr_ago": "{t} ya wuce", "pr_hjNote": "Yau {d} ne bisa Ummul Qura, kuma gyaran kwanan watan Hijira naka {n} ne.", "pr_hjKeep": "Bar shi", "pr_hjReset": "Mayar zuwa 0", "pr_nh": "Faɗakarwar falalar Alƙur'ani, Ramadan da Idi biyu", "pr_dim": "Allon da ya dushe"
  },
  "m": {
+    "fwT": "Tadabburi", "fwH": "Darussan ayoyin wannan shafi",
   "trMore": "Wasu harsuna…",
   "back": "Koma zuwa rediyo", "copy": "Kwafi aya", "tafsir": "Taƙaitaccen tafsiri", "tafsirS": "Tafsiri", "tfGroup": "Tafsirin ayoyi {a}-{b} tare", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushafi", "page": "Shafi",
   "tfSrc": "Madogara: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Cibiyar Tafsir don Nazarin Alƙur'ani", "tSurahs": "Surori", "tJuz": "Juz'i", "tMarks": "Alamomi", "tSearch": "Bincike",
