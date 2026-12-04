@@ -91,7 +91,8 @@
   "pr_ago": "đã qua {t}", "pr_hjNote": "Hôm nay là {d} theo Umm al-Qura, và mức điều chỉnh ngày Hijri của bạn là {n}.", "pr_hjKeep": "Giữ nguyên", "pr_hjReset": "Đặt lại 0", "pr_nh": "Thông báo về ân phúc của Qur'an, Ramadan và hai lễ Eid", "pr_dim": "Màn hình mờ"
  },
  "m": {
-    "fwT": "Suy ngẫm", "fwH": "Bài học từ các câu kinh trong trang này",
+    "zm": "Cỡ chữ", "zmOut": "Nhỏ hơn", "zmIn": "Lớn hơn", "barShow": "Hiện thanh công cụ",
+"fwT": "Suy ngẫm", "fwH": "Bài học từ các câu kinh trong trang này",
   "trMore": "Ngôn ngữ khác…",
   "back": "Quay lại radio", "copy": "Sao chép câu", "tafsir": "Tafsir tóm lược", "tafsirS": "Tafsir", "tfGroup": "Giải thích chung các câu {a}-{b}", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Trang",
   "tfSrc": "Nguồn: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Trung tâm Tafsir nghiên cứu Qur'an", "tSurahs": "Surah", "tJuz": "Juz", "tMarks": "Dấu trang", "tSearch": "Tìm kiếm",

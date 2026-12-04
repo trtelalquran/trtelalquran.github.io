@@ -171,7 +171,8 @@
   "pr_ago": "för {t} sedan", "pr_hjNote": "I dag är det {d} enligt Umm al-Qura, och din hijri-justering är {n}.", "pr_hjKeep": "Behåll", "pr_hjReset": "Återställ till 0", "pr_nh": "Aviseringar om förtjänsterna med Koranen, ramadan och de två eid", "pr_dim": "Dämpad skärm"
  },
  "m": {
-    "fwT": "Eftertanke", "fwH": "Lärdomar från verserna på denna sida",
+    "zm": "Textstorlek", "zmOut": "Mindre", "zmIn": "Större", "barShow": "Visa verktygsfältet",
+"fwT": "Eftertanke", "fwH": "Lärdomar från verserna på denna sida",
   "trMore": "Andra språk…",
   "back": "Tillbaka till radion",
   "copy": "Kopiera versen",

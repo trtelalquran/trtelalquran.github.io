@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/it.js?v=360dc735"></script>
+<script src="../i18n/it.js?v=938be5eb"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -98,6 +98,21 @@ html.in body.hasradio .now .pp{display:none}
 .pg .in{margin:auto 0}
 .pg .pn{text-align:center;font-size:11.5px;color:var(--mut);padding:4px 0 2px;margin-top:auto;flex:none}
 #pgB{display:none}
+/* حجم خط المصحف (تجربة أيوب 2026-12-04): أزرار أ− وأ+ والتكبير بإصبعين، وإن كبرت الصفحة تُمرَّر داخلها */
+.zm{position:fixed;z-index:30;top:58px;inset-inline-end:12px;display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 6px 20px var(--shadow,#0003)}
+.zm button{min-width:46px;height:40px;border:1px solid var(--line);border-radius:10px;font:700 17px var(--body);color:var(--ink);background:var(--page)}
+.zm b{min-width:56px;text-align:center;font:600 14px var(--body);color:var(--mut)}
+.zm[hidden]{display:none}
+/* ملء الشاشة: الشريط العلوي ينطوي، ويطلع بسهم صغير أو بالماوس أعلى الشاشة مثل شريط المهام المخفي تلقائيًا (أيوب 2026-12-04) */
+html.fsm .bar{position:fixed;inset-inline:0;top:0;z-index:40;background:var(--bg2);box-shadow:0 4px 16px var(--shadow,#0003);transform:translateY(-105%);transition:transform .25s}
+html.fsm .ft{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--bg2);box-shadow:0 -4px 16px var(--shadow,#0003);transform:translateY(105%);transition:transform .25s}
+html.fsm .now,html.fsm .pnx{display:none!important}
+html.fsm .drawer,html.fsm .sheet{z-index:50}html.fsm .zm{z-index:45}
+html.fsm.barOn .bar,html.fsm.barOn .ft{transform:none}
+.fsTab{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:39;width:64px;height:22px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--bg2);color:var(--mut);align-items:center;justify-content:center;opacity:.85}
+.fsTab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+html.fsm .fsTab{display:flex}html.fsm.barOn .fsTab{display:none}
+html.zmd .q{text-align:start;text-align-last:auto;line-height:1.8;word-spacing:0}
 .sh{margin:6px 4px;border:1.5px solid var(--gold);border-radius:8px;text-align:center;font:700 calc(var(--fs)*.92) var(--display);padding:2px;color:var(--gold);
   background:linear-gradient(90deg,transparent,var(--hl),transparent)}
 .bs{font-family:Hafs,var(--display);font-size:calc(var(--fs)*1.02);text-align:center;margin:2px 0}
@@ -276,11 +291,14 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <button class="ib txt wide-only" id="bView" type="button"></button>
     <button class="ib wide-only" id="bDock" type="button" aria-pressed="true" data-i-aria="tafsirS" aria-label="Tafsir"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15M5.8 8.5h1.6M5.8 11.5h1.6"/></svg></button>
     <button class="ib wide-only" id="bSwap" type="button" data-i-aria="swap" aria-label="Inverti i lati" title="تبديل الجانبين" hidden><svg viewBox="0 0 24 24"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg></button>
+    <button class="ib" id="bZm" type="button" data-i-aria="zm" aria-label="Dimensione testo" title="حجم الخط"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13M4.8 14.5h6.4M15 12h6M18 9v6"/></svg></button>
     <button class="ib" id="bIdx" type="button" data-i-aria="index" aria-label="Indice"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></button>
     <button class="ib" id="bSrch" type="button" data-i-aria="search" aria-label="Ricerca"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     <button class="ib" id="bMarks" type="button" data-i-aria="marks" aria-label="Segnalibri"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
   </div>
 </header>
+<button class="fsTab" id="fsTab" type="button" data-i-aria="barShow" aria-label="Mostra barra"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="zm" id="zm" hidden><button type="button" id="zmM" data-i-aria="zmOut" aria-label="Più piccolo">أ−</button><b id="zmV">100%</b><button type="button" id="zmP" data-i-aria="zmIn" aria-label="Più grande">أ+</button></div>
 <div class="now" id="now" hidden><button type="button" class="pp" id="nowP" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path id="nowPi" d="M8 5v14l11-7z"/></svg></button><span class="dot" id="nowDot"></span><span class="tx" id="nowTx"></span><button type="button" id="nowF" aria-pressed="false"></button></div>
 <main class="stage" id="stage">
   <div class="pages" id="pages">
@@ -334,9 +352,10 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const $ = id => document.getElementById(id), root = document.documentElement;
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
                   set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+  let ZM = Math.min(2.5, Math.max(1, +store.get('mushaf:zoom') || 1)), BASE = 0;
   const jget = (k, d) => { try { const v = JSON.parse(store.get(k)); return v == null ? d : v; } catch (e) { return d; } };
   const TRL = window.TRL || null, B = TRL ? '../' : '', en = !!TRL;   // TRL: نصوص اللغة من i18n/<code>.js في صفحات اللغات
-  const AR = { trMore: 'أخرى…', trL: 'ترجمة المعاني', trNone: 'بلا ترجمة', trVer: 'الإصدار {v}', back: 'الرجوع للإذاعة', copy: 'نسخ الآية', tafsir: 'التفسير المختصر', tafsirS: 'التفسير', tfGroup: 'تفسير الآيات {a}-{b} معًا', tfH: 'المختصر في التفسير', fwT: 'تدبر', fwH: 'من فوائد الآيات في هذه الصفحة', mushaf: 'المصحف', page: 'صفحة',
+  const AR = { trMore: 'أخرى…', trL: 'ترجمة المعاني', trNone: 'بلا ترجمة', trVer: 'الإصدار {v}', back: 'الرجوع للإذاعة', copy: 'نسخ الآية', tafsir: 'التفسير المختصر', tafsirS: 'التفسير', tfGroup: 'تفسير الآيات {a}-{b} معًا', tfH: 'المختصر في التفسير', fwT: 'تدبر', fwH: 'من فوائد الآيات في هذه الصفحة', zm: 'حجم الخط', zmOut: 'تصغير', zmIn: 'تكبير', barShow: 'إظهار الشريط', mushaf: 'المصحف', page: 'صفحة',
     tfSrc: 'المصدر: المختصر في تفسير القرآن الكريم، مركز تفسير للدراسات القرآنية', tSurahs: 'السور', tJuz: 'الأجزاء', tMarks: 'العلامات', tSearch: 'البحث',
     index: 'الفهرس', search: 'البحث', marks: 'العلامات', close: 'إغلاق', swap: 'تبديل الجانبين', surah: 'سورة', juz: 'الجزء', ayah: 'الآية', ayat: 'آياتها',
     pageOf: 'صفحة {p} من 604', pagesOf: 'الصفحتان {a}-{b}', viewTwo: 'المصحف فقط', viewRadio: 'مع الإذاعة', fsOn: 'ملء الشاشة', fsOff: 'إلغاء ملء الشاشة',
@@ -350,7 +369,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const T = k => (en ? EN : AR)[k] ?? AR[k];
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
   document.querySelectorAll('[data-i-aria]').forEach(e => { e.setAttribute('aria-label', T(e.dataset.iAria)); e.title = T(e.dataset.iAria); });
-  if (en) document.title = T('mushaf') + ' — ' + TRL.brand;
+  if (en) { document.title = T('mushaf') + ' — ' + TRL.brand; $('zmM').textContent = 'A−'; $('zmP').textContent = 'A+'; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ind = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   let tipT; const tip = t => { const e = $('tip'); e.textContent = t; e.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => e.hidden = true, 2000); };
@@ -447,6 +466,17 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     b.hidden = false; paint();
     b.onclick = () => { try { const p = on() ? exit.call(d) : req.call(el); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
     d.addEventListener('fullscreenchange', paint); d.addEventListener('webkitfullscreenchange', paint);
+    /* انطواء الشريط أثناء ملء الشاشة */
+    const R = document.documentElement, bar = document.querySelector('.bar'); let tm = 0;
+    const barOn = v => { if (v && Date.now() < quiet) return; clearTimeout(tm); R.classList.toggle('barOn', v); if (v) tm = setTimeout(() => { if (!bar.matches(':hover') && !document.querySelector('.ft').matches(':hover') && $('zm').hidden) R.classList.remove('barOn'); }, 4000); };
+    let quiet = 0;
+    const mode = () => { const o = on(); quiet = Date.now() + 900; R.classList.toggle('fsm', o); R.classList.remove('barOn'); setTimeout(() => { try { fit(); } catch (e) {} }, 60); };
+    d.addEventListener('fullscreenchange', mode); d.addEventListener('webkitfullscreenchange', mode);
+    $('fsTab').onclick = () => barOn(true);
+    document.addEventListener('mousemove', e => { if (R.classList.contains('fsm') && (e.clientY < 8 || e.clientY > innerHeight - 8)) barOn(true); });
+    document.querySelector('.ft').addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });
+    bar.addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });
+    document.addEventListener('click', e => { if (R.classList.contains('barOn') && !e.target.closest('.bar,.ft,#fsTab,#zm')) R.classList.remove('barOn'); });
   })();
 
   /* ---------- رسم الصفحة ---------- */
@@ -529,10 +559,16 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const wide = wideMQ.matches || INW, max = wide ? 34 : Math.max(26, Math.min(40, innerWidth / 21)), min = wide ? 14 : 18, els = [$('pgA'), $('pgB')].filter(e => e.offsetParent && e.firstChild);
     let lo = min, hi = max;
     const ok = () => els.every(e => e.scrollHeight <= e.clientHeight + 1);
-    root.style.setProperty('--fs', hi + 'px'); if (ok()) return;
+    root.style.setProperty('--fs', hi + 'px'); if (ok()) { BASE = hi; if (ZM > 1) zApply(); return; }
     while (hi - lo > 0.5) { const m = (lo + hi) / 2; root.style.setProperty('--fs', m + 'px'); if (ok()) lo = m; else hi = m; }
-    root.style.setProperty('--fs', lo + 'px');
+    root.style.setProperty('--fs', lo + 'px'); BASE = lo; if (ZM > 1) zApply();
   }
+  const zCap = () => Math.min(80, ($('pgA').clientWidth || innerWidth) / 6.5);
+  function zApply() { root.classList.toggle('zmd', ZM > 1.2); if (BASE) root.style.setProperty('--fs', Math.max(BASE, Math.min(BASE * ZM, zCap())) + 'px'); $('zmV').textContent = Math.round(ZM * 100) + '%'; }
+  const zSet = z => { ZM = Math.round(Math.min(2.5, Math.max(1, z)) * 100) / 100; store.set('mushaf:zoom', ZM > 1 ? ZM : null); if (ZM > 1) zApply(); else { root.classList.remove('zmd'); fit(); } $('zmV').textContent = Math.round(ZM * 100) + '%'; };
+  $('bZm').onclick = e => { e.stopPropagation(); const z = $('zm'); z.hidden = !z.hidden; z.style.top = (document.querySelector('.bar').getBoundingClientRect().bottom + 6) + 'px'; $('zmV').textContent = Math.round(ZM * 100) + '%'; };
+  $('zmP').onclick = () => zSet(ZM + .15); $('zmM').onclick = () => zSet(ZM - .15);
+  document.addEventListener('click', e => { if (!e.target.closest('#zm,#bZm')) $('zm').hidden = true; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 30));
 
   function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0;
@@ -579,6 +615,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const kids = [...n.children].filter(c => c.firstChild), wide = wideMQ.matches || INW, ok = () => kids.every(c => c.scrollHeight <= c.clientHeight + 1);
     let lo = wide ? 14 : 18, hi = wide ? 34 : Math.max(26, Math.min(40, innerWidth / 21)); n.style.setProperty('--fs', hi + 'px');
     if (!ok()) { while (hi - lo > 0.5) { const m = (lo + hi) / 2; n.style.setProperty('--fs', m + 'px'); if (ok()) lo = m; else hi = m; } n.style.setProperty('--fs', lo + 'px'); }
+    if (ZM > 1) { const b = parseFloat(n.style.getPropertyValue('--fs')); n.style.setProperty('--fs', Math.max(b, Math.min(b * ZM, zCap())) + 'px'); }
     return { n, p: sl.p, dir }; }
   function dragSet(dx) { PG.style.transform = 'translateX(' + dx + 'px)';
     if (drag.side) drag.side.n.style.transform = 'translateX(' + (dx - drag.side.dir * (drag.w + GAP)) + 'px)'; }
@@ -592,6 +629,12 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
         show(d.side.p).finally(() => { PG.style.visibility = ''; end(); }); }, ms);
     } else { PG.style.transform = 'translateX(0)'; if (d.side) d.side.n.style.transform = 'translateX(' + (-d.side.dir * (d.w + GAP)) + 'px)'; setTimeout(end, ms); }
   }
+  /* التكبير بإصبعين */
+  let pz = null; const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  PG.addEventListener('touchstart', e => { if (e.touches.length === 2 && !drag) pz = { d: dist(e.touches), z: ZM }; }, { passive: true });
+  PG.addEventListener('touchmove', e => { if (!pz || e.touches.length !== 2) return; e.preventDefault();
+    ZM = Math.min(2.5, Math.max(1, pz.z * dist(e.touches) / pz.d)); zApply(); }, { passive: false });
+  PG.addEventListener('touchend', e => { if (pz && e.touches.length < 2) { pz = null; zSet(ZM); } }, { passive: true });
   PG.addEventListener('touchstart', e => { if (drag) return; if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
   PG.addEventListener('touchmove', e => { if (tx == null || e.touches.length !== 1) return;
     const t = e.touches[0], dx = t.clientX - tx, dy = t.clientY - ty, now = performance.now();

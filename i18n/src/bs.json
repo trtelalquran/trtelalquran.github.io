@@ -92,7 +92,8 @@
   "pr_ago": "prošlo {t}", "pr_hjNote": "Danas je {d} po Umm al-Kura, a vaša korekcija hidžretskog datuma je {n}.", "pr_hjKeep": "Zadrži", "pr_hjReset": "Vrati na 0", "pr_nh": "Obavijesti o vrijednostima Kur'ana, ramazana i bajrama", "pr_dim": "Zatamnjen ekran"
  },
  "m": {
-    "fwT": "Razmišljanje", "fwH": "Pouke ajeta na ovoj stranici",
+    "zm": "Veličina teksta", "zmOut": "Manje", "zmIn": "Veće", "barShow": "Prikaži traku",
+"fwT": "Razmišljanje", "fwH": "Pouke ajeta na ovoj stranici",
   "trMore": "Drugi jezici…",
   "back": "Nazad na radio", "copy": "Kopiraj ajet", "tafsir": "Kratki tefsir", "tafsirS": "Tefsir", "tfGroup": "Tefsir ajeta {a}-{b} zajedno", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mushaf", "page": "Stranica",
   "tfSrc": "Izvor: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Centar Tefsir za kur'anske studije", "tSurahs": "Sure", "tJuz": "Džuzovi", "tMarks": "Oznake", "tSearch": "Pretraga",

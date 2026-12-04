@@ -92,7 +92,8 @@
   "pr_ago": "zimepita {t}", "pr_hjNote": "Leo ni {d} kwa Umm al-Qura, na marekebisho yako ya tarehe ya Hijria ni {n}.", "pr_hjKeep": "Baki nayo", "pr_hjReset": "Rudisha 0", "pr_nh": "Vikumbusho vya fadhila za Qur'ani, Ramadhani na Idi mbili", "pr_dim": "Skrini hafifu"
  },
  "m": {
-    "fwT": "Tafakari", "fwH": "Mafunzo ya aya za ukurasa huu",
+    "zm": "Ukubwa wa maandishi", "zmOut": "Punguza", "zmIn": "Ongeza", "barShow": "Onyesha upau",
+"fwT": "Tafakari", "fwH": "Mafunzo ya aya za ukurasa huu",
   "trMore": "Lugha nyingine…",
   "back": "Rudi kwenye redio", "copy": "Nakili aya", "tafsir": "Tafsir fupi", "tafsirS": "Tafsir", "tfGroup": "Tafsir ya aya {a}-{b} kwa pamoja", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Msahafu", "page": "Ukurasa",
   "tfSrc": "Chanzo: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Kituo cha Tafsir cha Mafunzo ya Qur'ani", "tSurahs": "Sura", "tJuz": "Juzuu", "tMarks": "Alama", "tSearch": "Tafuta",

@@ -171,7 +171,8 @@
   "pr_ago": "{t} geleden", "pr_hjNote": "Vandaag is het {d} volgens Umm al-Qura, en je Hijri-aanpassing is {n}.", "pr_hjKeep": "Behouden", "pr_hjReset": "Terug naar 0", "pr_nh": "Meldingen over de deugden van de Koran, de Ramadan en de twee Eid-feesten", "pr_dim": "Gedimd scherm"
  },
  "m": {
-    "fwT": "Overpeinzing", "fwH": "Lessen uit de verzen op deze pagina",
+    "zm": "Tekstgrootte", "zmOut": "Kleiner", "zmIn": "Groter", "barShow": "Balk tonen",
+"fwT": "Overpeinzing", "fwH": "Lessen uit de verzen op deze pagina",
   "trMore": "Andere talen…",
   "back": "Terug naar de radio",
   "copy": "Vers kopiëren",

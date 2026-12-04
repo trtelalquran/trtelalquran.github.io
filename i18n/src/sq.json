@@ -92,7 +92,8 @@
   "pr_ago": "kanë kaluar {t}", "pr_hjNote": "Sot është {d} sipas Umm al-Kura, dhe rregullimi juaj i datës hixhri është {n}.", "pr_hjKeep": "Mbaje", "pr_hjReset": "Ktheje në 0", "pr_nh": "Njoftime për vlerat e Kuranit, Ramazanit dhe dy Bajrameve", "pr_dim": "Ekran i zbehur"
  },
  "m": {
-    "fwT": "Meditim", "fwH": "Mësime nga ajetet e kësaj faqeje",
+    "zm": "Madhësia e tekstit", "zmOut": "Më i vogël", "zmIn": "Më i madh", "barShow": "Shfaq shiritin",
+"fwT": "Meditim", "fwH": "Mësime nga ajetet e kësaj faqeje",
   "trMore": "Gjuhë të tjera…",
   "back": "Kthehu te radioja", "copy": "Kopjo ajetin", "tafsir": "Tefsir i shkurtër", "tafsirS": "Tefsiri", "tfGroup": "Tefsiri i ajeteve {a}-{b} së bashku", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Mus'hafi", "page": "Faqja",
   "tfSrc": "Burimi: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Qendra Tefsir për Studime Kur'anore", "tSurahs": "Suret", "tJuz": "Xhuzet", "tMarks": "Shënjuesit", "tSearch": "Kërkimi",

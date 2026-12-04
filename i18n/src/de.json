@@ -169,7 +169,8 @@
     "pr_ago": "vor {t}", "pr_hjNote": "Heute ist laut Umm al-Qura der {d}, und deine Hidschri-Anpassung ist {n}.", "pr_hjKeep": "Beibehalten", "pr_hjReset": "Auf 0 zurücksetzen", "pr_nh": "Hinweise zu den Vorzügen von Koran, Ramadan und den beiden Eid-Festen", "pr_dim": "Gedimmter Bildschirm"
   },
   "m": {
-    "fwT": "Nachsinnen", "fwH": "Lehren aus den Versen dieser Seite",
+    "zm": "Schriftgröße", "zmOut": "Kleiner", "zmIn": "Größer", "barShow": "Leiste anzeigen",
+"fwT": "Nachsinnen", "fwH": "Lehren aus den Versen dieser Seite",
     "trMore": "Weitere Sprachen…",
     "back": "Zurück zum Radio",
     "copy": "Vers kopieren",

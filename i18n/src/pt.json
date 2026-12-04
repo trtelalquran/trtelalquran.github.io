@@ -169,7 +169,8 @@
     "pr_ago": "há {t}", "pr_hjNote": "Hoje é {d} segundo Umm al-Qura, e o seu ajuste da data hégira é {n}.", "pr_hjKeep": "Manter", "pr_hjReset": "Voltar a 0", "pr_nh": "Alertas sobre as virtudes do Alcorão, do Ramadã e dos dois Eids", "pr_dim": "Ecrã escurecido"
   },
   "m": {
-    "fwT": "Reflexão", "fwH": "Lições dos versículos desta página",
+    "zm": "Tamanho do texto", "zmOut": "Menor", "zmIn": "Maior", "barShow": "Mostrar barra",
+"fwT": "Reflexão", "fwH": "Lições dos versículos desta página",
     "trMore": "Outros idiomas…",
     "back": "Voltar à rádio",
     "copy": "Copiar o versículo",

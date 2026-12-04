@@ -92,7 +92,8 @@
   "pr_ago": "{t} ayaa ka soo wareegtay", "pr_hjNote": "Maanta waa {d} sida Umm al-Qura, hagaajintaada taariikhda Hijriga waa {n}.", "pr_hjKeep": "Hay", "pr_hjReset": "Ku celi 0", "pr_nh": "Digniinta fadliga Qur'aanka, Ramadaanka iyo labada Ciid", "pr_dim": "Shaashad iftiin yar"
  },
  "m": {
-    "fwT": "Ka fiirsasho", "fwH": "Faa'iidooyinka aayadaha boggan",
+    "zm": "Cabbirka qoraalka", "zmOut": "Yaree", "zmIn": "Weynee", "barShow": "Muuji barta",
+"fwT": "Ka fiirsasho", "fwH": "Faa'iidooyinka aayadaha boggan",
   "trMore": "Luqado kale…",
   "back": "Ku noqo raadiyaha", "copy": "Koobiyee aayadda", "tafsir": "Tafsiir kooban", "tafsirS": "Tafsiir", "tfGroup": "Tafsiirka aayadaha {a}-{b} oo wadajir ah", "tfH": "Al-Mukhtasar fi al-Tafsir", "mushaf": "Masxafka", "page": "Bog",
   "tfSrc": "Isha: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Xarunta Tafsiir ee Daraasaadka Qur'aanka", "tSurahs": "Suuradaha", "tJuz": "Juz'yada", "tMarks": "Calaamadaha", "tSearch": "Raadin",
