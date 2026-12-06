@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/ha.js?v=9e0e291e"></script>
+<script src="../i18n/ha.js?v=a6bde6ab"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -485,7 +485,7 @@ html[dir="ltr"] .bk svg{transform:scaleX(-1)}
 .views>*{max-width:460px;margin-inline:auto}
 @media (min-width:700px){.views>*{max-width:600px}}
 html:not([data-v="listen"]):not(.mread):not(.cmp) [data-view="listen"],html:not([data-v="lib"]) [data-view="lib"],html:not([data-v="my"]) [data-view="my"],html:not([data-v="page"]) [data-view="page"],
-html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"]{display:none!important}
+html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"]{display:none!important}
 html[data-v="lib"] .views,html[data-v="my"] .views,html[data-v="page"] .views{padding:0;overflow:hidden}
 .views>.vf{display:block;width:100%;height:100%;max-width:none;border:0;background:var(--bg)}
 /* شريط التبويبات */
@@ -516,6 +516,9 @@ html[data-v="lib"] .views,html[data-v="my"] .views,html[data-v="page"] .views{pa
 :root[data-skin="blue"] .sec,html:not([lang="ar"]) .sec{font:700 14px var(--body)}:root[data-skin="blue"] .sec{color:var(--rec);margin-inline:4px}
 .lists{margin-top:22px}
 .lists details{border-bottom:1px solid var(--line)}
+/* زرّا «الإشعارات» و«اللغات» في الإعدادات: يفتحان صفحتين فرعيتين */
+.sgo{margin-top:6px}.sgo small{color:var(--mut);font-size:12.5px;font-weight:400}
+[data-view="lng"] .lmenu.lst{margin-top:4px}
 .lists summary{display:flex;align-items:center;gap:8px;padding:11px 2px;cursor:pointer;font-weight:600;list-style:none}
 .lists summary::-webkit-details-marker{display:none}
 .lists summary small{color:var(--mut);font-weight:400;font-size:12px;margin-inline-end:auto}
@@ -608,6 +611,7 @@ html.mcomp .lv,html.embed .lv{display:none}
 html.cmp .toast{bottom:6px}
 /* المصحف داخل التبويبات: يترك مكان شريط التبويبات (مقاسه في --nb و--ns من السكربت) */
 #musFrame{inset:auto;top:0;inset-inline-start:var(--ns,0px);width:calc(100% - var(--ns,0px));height:calc(100% - var(--nb,0px))}
+html.musFs #musFrame{inset:0;width:100%;height:100%;z-index:200}   /* ملء شاشة المصحف داخل التطبيق */
 html.mread .wrap{display:block;left:calc(var(--mx,0px) + var(--fx,0px));flex:none}
 html.mread .hd,html.mread .lists,html.mread .views>:not(.grid){display:none!important}
 html.mread .views{padding:0;overflow:visible}html.mread .views>*{max-width:none;zoom:1!important}
@@ -961,9 +965,16 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   <section class="pg" data-view="set">
     <h2 class="sec" data-i18n="themeGroup">Jigo</h2>
     <span class="sws lg" role="group" data-i18n-aria="themeGroup" aria-label="Jigo"><button class="sw" type="button" data-t="paper" data-i18n-aria="thPaper" aria-label="Jigon takarda"></button><button class="sw" type="button" data-t="blue" data-i18n-aria="thBlue" aria-label="Jigo shuɗi"></button><button class="sw" type="button" data-t="dark" data-i18n-aria="thDark" aria-label="Jigo mai duhu"></button><button class="sw" type="button" data-t="black" data-i18n-aria="thBlack" aria-label="Jigo baki da fari"></button></span>
-    <h2 class="sec" data-i18n="langs">Harsuna</h2>
-    <div class="lmenu lst" id="lMenu2"></div>
+    <div class="mlist sgo">
+      <button type="button" data-go="ntf" id="goNtf" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span data-i18n="pr_nt">Sanarwa</span><small id="ntCnt"></small></button>
+      <button type="button" data-go="lng"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg><span data-i18n="langs">Harsuna</span><small id="lCur"></small></button>
+    </div>
   </section>
+
+  <!-- صفحات فرعية في الإعدادات: إعداد مواقيت الصلوات و بزر رجوع (2026-12-03): الإشعارات (يملؤها prayer.js داخل التطبيق) واللغات -->
+  <section class="pg" data-view="prs"><div class="prset" id="prsBox"></div></section>
+  <section class="pg" data-view="ntf"><div class="prset ntp" id="ntBox"></div></section>
+  <section class="pg" data-view="lng"><div class="lmenu lst" id="lMenu2"></div></section>
 
   <section class="pg" data-view="about">
   <footer>
@@ -1008,7 +1019,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const TRL = window.TRL || null, B = TRL ? '../' : '';   // TRL: نصوص اللغة من i18n/<code>.js في صفحات اللغات، وB مسار الجذر
   const EN = TRL ? TRL.t : {};
   const AR = {}; // يُملأ من النصوص الأصلية في الصفحة
-  const ARX = {
+  const ARX = { pr_prs: 'إعداد مواقيت الصلوات',
     title: 'تلاوات من القرآن الكريم', stNab: 'تلاوات المسجد النبوي', stTrt: 'إذاعة ترتيل', stTar: 'تراويح المسجد النبوي',
     backLive: 'العودة للبث المباشر', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
     allImams: 'إذاعة لكل الأئمة', allImamsSub: 'كل سورة بقراءة إمام مختلف',
@@ -1284,6 +1295,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     setTimeout(() => { try { f.focus(); } catch (e) {} }, 300);
   }
   function closeReader() { const f = $('musFrame'); if (f) f.remove(); mlay = null; root.classList.remove('mread', 'mtwo', 'mcomp');
+    if (root.classList.contains('musFs')) { root.classList.remove('musFs'); try { TrtelNative.full(false); } catch (e) {} }
     try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement) document.webkitExitFullscreen(); } catch (e) {}
     upCmp(); render(); }
   if (window.ResizeObserver) new ResizeObserver(() => { if ($('musFrame')) tellRh(); }).observe(document.querySelector('.player'));
@@ -1807,6 +1819,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const all = [['ar', 'العربية', 'rtl']].concat(LG);
     m.innerHTML = all.map((x, i) => `<a href="../${url(x[3] || x[0])}" lang="${x[0]}"${x[3] ? '' : ` hreflang="${x[0]}"`} dir="${x[2] || 'ltr'}" data-i="${i}"${x[0] === cur ? ' aria-current="true"' : ''}>${x[1]}</a>`).join('');
     $('lMenu2').innerHTML = m.innerHTML;
+    { const c = all.find(x => x[0] === cur); if (c && $('lCur')) $('lCur').textContent = c[1]; }   // اللغة الحالية بجانب «اللغات» المطوية
     m.onclick = $('lMenu2').onclick = e => { const a = e.target.closest('a'); if (!a) return; const x = all[+a.dataset.i]; pick(x[3] || x[0], x[3] ? x : null); if ((x[3] || x[0]) === lang) { e.preventDefault(); location.reload(); } };
     const shut = () => { m.hidden = true; g.setAttribute('aria-expanded', false); };
     g.onclick = e => { e.stopPropagation(); m.hidden = !m.hidden; g.setAttribute('aria-expanded', !m.hidden); if (!m.hidden) { const c = m.querySelector('[aria-current]'); if (c) c.scrollIntoView({ block: 'center' }); } };
@@ -1851,18 +1864,19 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   /* ---------- التبويبات (2026-11-28) ----------
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
-  const VT = { prayer: 'pr_h', lib: 'nvLib', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus' };
-  const UP = { set: 'more', ways: 'more', about: 'more' };
+  const VT = { prayer: 'pr_h', lib: 'nvLib', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', prs: 'pr_prs' };
+  const UP = { set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set' };
+  const SUB = { ntf: 1, lng: 1, prs: 1 };   // صفحات فرعية في الإعدادات: زر رجوع إليها في الجوال والكمبيوتر، وزر الرجوع في الجهاز يعيد إليها
   const abs = u => new URL(u, location.href).href;
   const FR = { lib: ['libF', abs('reciters.html')], my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''] };
   const viewsEl = document.querySelector('.views');
   let view = 'listen', pageT = '', fnav = 0;
   const frDeep = () => { if (view !== 'lib') return false; try { return !/\/reciters\.html$/.test($('libF').contentWindow.location.pathname); } catch (e) { return true; } };   // صفحة خارجية داخل الإطار: زر الرجوع يعيدها
   function upHead() {
-    const W = wide.matches, up = !W && UP[view];
+    const W = wide.matches, up = SUB[view] ? UP[view] : !W && UP[view];
     $('vt').textContent = view === 'page' ? pageT : VT[view] ? T(VT[view]) : (TRL && TRL.brand) || 'ترتيل';
     $('bk').hidden = !(view === 'page' || up || frDeep());
-    const on = up || (view === 'page' ? 'listen' : view);
+    const on = SUB[view] ? (W ? 'set' : 'more') : up || (view === 'page' ? 'listen' : view);
     document.querySelectorAll('.nb[data-v]').forEach(b => b.dataset.v === on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   }
   function navVars() { // مقاس شريط التبويبات الفعلي ليأخذ المصحف بقية الشاشة
@@ -1889,6 +1903,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     try { localStorage.setItem('trtel:tab', v === 'prayer' ? 'prayer' : ''); } catch (e) {}   // من أغلق التطبيق على تبويب الصلاة يفتح عليه (prayer.js)
   }
   function nav(v) {
+    if (SUB[v] && v !== view) { try { history.pushState({ v }, ''); } catch (e) {} show(v); return; }
     if (v === view) { const f = FR[v]; if (f && f[1]) try { $(f[0]).contentWindow.location.replace(f[1]); } catch (e) {} else viewsEl.scrollTop = 0; return; }
     const pushed = history.state && history.state.v;
     try { if (v === 'listen' && pushed && pushed !== 'listen' && !fnav) { history.back(); return; }   // الرجوع يعيد «استمع» (popstate)
@@ -1900,8 +1915,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   root.dataset.v = 'listen';
   window.TrNav = nav;   // لشريط أوقات الصلاة: لمسه يفتح تبويبها (prayer.js)
   $('nav').onclick = e => { const b = e.target.closest('.nb[data-v]'); if (b) nav(b.dataset.v); };
-  document.querySelector('.mlist').onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); };
-  $('bk').onclick = () => { if (frDeep()) { try { $('libF').contentWindow.history.back(); } catch (e) {} return; } nav(UP[view] && !wide.matches ? UP[view] : 'listen'); };
+  document.querySelectorAll('.mlist').forEach(m => m.onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); });
+  $('bk').onclick = () => { if (SUB[view]) { if (history.state && history.state.v === view) history.back(); else nav('set'); return; }
+    if (frDeep()) { try { $('libF').contentWindow.history.back(); } catch (e) {} return; } nav(UP[view] && !wide.matches ? UP[view] : 'listen'); };
   // الصفحات داخل الإطار: بلا ترويستها وتذييلها، ومشغّل واحد يعمل، وروابط الرئيسية والمصحف تفتح تبويبيهما
   const home = location.pathname.replace(/index\.html$/, '');
   // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
@@ -1987,6 +2003,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=9a37acdf" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=8" defer></script>
+<script src="../prayer/prayer.js?v=12" defer></script>
 </body>
 </html>
