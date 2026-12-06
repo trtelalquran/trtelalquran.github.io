@@ -168,7 +168,8 @@
   "pr_locFail": "Det gick inte att hitta din plats", "pr_note": "Tiderna beräknas på din enhet och kan skilja sig en eller två minuter från din moskés schema.", "pr_ntf": "Avisering om bönetid", "pr_ntfOn": "Avisera vid bönetid", "pr_snd": "Avisering", "pr_sndSound": "Ljud och vibration",
   "pr_sndVib": "Endast vibration", "pr_sndSil": "Tyst", "pr_pre": "Liveavisering före bönen", "pr_off": "Av", "pr_min": "{n} min", "pr_dis": "Aviseringen försvinner efter",
   "pr_fmtL": "Tidsformat", "pr_h12": "12 timmar", "pr_h24": "24 timmar", "pr_fmtAuto": "Automatiskt (enligt enheten)", "pr_hIn": "Bönetider i {c}", "pr_hjL": "Justera hijri-datum (dagar)",
-  "pr_ago": "för {t} sedan", "pr_hjNote": "I dag är det {d} enligt Umm al-Qura, och din hijri-justering är {n}.", "pr_hjKeep": "Behåll", "pr_hjReset": "Återställ till 0", "pr_nh": "Aviseringar om förtjänsterna med Koranen, ramadan och de två eid", "pr_dim": "Dämpad skärm"
+  "pr_ago": "för {t} sedan", "pr_hjNote": "I dag är det {d} enligt Umm al-Qura, och din hijri-justering är {n}.", "pr_hjKeep": "Behåll", "pr_hjReset": "Återställ till 0", "pr_nh": "Aviseringar om förtjänsterna med Koranen, ramadan och de två eid", "pr_dim": "Dämpad skärm",
+  "pr_midN": "Midnatt", "pr_lastT": "Nattens sista tredjedel"
  },
  "m": {
     "zm": "Textstorlek", "zmOut": "Mindre", "zmIn": "Större", "barShow": "Visa verktygsfältet",

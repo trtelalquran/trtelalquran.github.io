@@ -13,7 +13,7 @@
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
     m_umm: 'أم القرى (السعودية)', m_mwl: 'رابطة العالم الإسلامي', m_egypt: 'الهيئة المصرية للمساحة', m_karachi: 'جامعة العلوم الإسلامية بكراتشي', m_dubai: 'دبي',
     m_kuwait: 'الكويت', m_qatar: 'قطر', m_singapore: 'سنغافورة وماليزيا وإندونيسيا', m_turkey: 'رئاسة الشؤون الدينية التركية', m_isna: 'أمريكا الشمالية',
-    m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_france: 'فرنسا', dim: 'شاشة خافتة'
+    m_algeria: 'الجزائر', m_morocco: 'المغرب', m_tunisia: 'تونس', m_jordan: 'الأردن', m_france: 'فرنسا', dim: 'شاشة خافتة', midN: 'نصف الليل', lastT: 'الثلث الأخير'
   };
   const S_EN = {
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
@@ -23,7 +23,7 @@
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
     m_kuwait: 'Kuwait', m_qatar: 'Qatar', m_singapore: 'Singapore, Malaysia and Indonesia', m_turkey: 'Diyanet (Türkiye)', m_isna: 'North America (ISNA)',
-    m_algeria: 'Algeria', m_morocco: 'Morocco', m_tunisia: 'Tunisia', m_jordan: 'Jordan', m_france: 'France', dim: 'Dim screen'
+    m_algeria: 'Algeria', m_morocco: 'Morocco', m_tunisia: 'Tunisia', m_jordan: 'Jordan', m_france: 'France', dim: 'Dim screen', midN: 'Midnight', lastT: 'Last third of the night'
   };
   /* النصوص: العربية في الصفحة العربية، وفي صفحات اللغات من نصوص اللغة (مفاتيح pr_*) إن وُجدت وإلا الإنجليزية */
   const t = k => AR ? S_AR[k] : ((TRL.t && TRL.t['pr_' + k]) || S_EN[k]);
@@ -87,9 +87,9 @@
     return C.times({ lat: c.lat, lng: c.lng, method: method(c), hanafi: hanafi(c), ramadan: ramadan(ms, c.tz) }, d[0], d[1], d[2]);
   }
   /* الصلاة القادمة (بلا الشروق) ووقتها؛ بعد العشاء فجر الغد */
-  function next(now) {
+  function next(now, seq) {
     const T = day(now); let prev = NaN;
-    for (const k of FIVE) { if (T[k] > now) return { k, at: T[k], T, prev: isNaN(prev) ? day(now - 86400000).isha : prev }; if (!isNaN(T[k])) prev = T[k]; }
+    for (const k of seq || FIVE) { if (T[k] > now) return { k, at: T[k], T, prev: isNaN(prev) ? day(now - 86400000).isha : prev }; if (!isNaN(T[k])) prev = T[k]; }
     const T2 = day(now + 86400000); return { k: 'fajr', at: T2.fajr, T, tomorrow: true, prev };
   }
   const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
@@ -122,6 +122,22 @@
     return { ago: false, k: n.k, ms: n.at - now, n };
   }
   const since = ms => t('ago').replace('{t}', leftS(ms));
+  /* عدّاد تبويب الصلاة (أيوب 2026-12-06): الشروق داخل العدّاد («متبقي على الشروق» ثم «مضى على الشروق» بنفس مدة «مضى») ولا إشعار له */
+  const CNT = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  function phase6(now) {
+    const n = next(now, CNT), pk = CNT[(CNT.indexOf(n.k) + 5) % 6];
+    if (!isNaN(n.prev) && now >= n.prev && now - n.prev < (pk === 'sunrise' ? +P.dismiss || 30 : iqama(pk) + 30) * 60000) return { ago: true, k: pk, ms: now - n.prev, n };
+    return { ago: false, k: n.k, ms: n.at - now, n };
+  }
+  /* الليل من المغرب إلى الفجر: نصفه وثلثه الأخير، لليلة الجارية (قبل الفجر) أو القادمة */
+  function night(now) {
+    const T = day(now), y = now < T.fajr, m = y ? day(now - 86400000).maghrib : T.maghrib, f = y ? T.fajr : day(now + 86400000).fajr;
+    if (isNaN(m) || isNaN(f) || f <= m) return null;
+    return { midN: m + (f - m) / 2, lastT: m + (f - m) * 2 / 3 };
+  }
+  /* لمس أي وقت في التبويب: «باقي …» أو «مضى …» من الآن بدل الوقت، يرجع بعد دقيقة أو بلمسة ثانية */
+  const TAP = {};
+  const rel = (at, now) => t(at > now ? 'left' : 'ago').replace('{t}', leftS(Math.abs(at - now)));
 
   /* ---------- الشريط تحت التاريخ ---------- */
   const css = document.createElement('style');
@@ -221,16 +237,25 @@ html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
 .prv li.nx{background:var(--rec);border-color:var(--rec);color:#fff}.prv li.nx b{color:#fff}
 :root[data-theme="dark"] .prv li.nx{background:var(--gold);border-color:var(--gold);color:var(--on-ink)}:root[data-theme="dark"] .prv li.nx b{color:var(--on-ink)}
 .prv li.ps{opacity:.55}
+/* نصف الليل والثلث الأخير سطر صغير تحت الأوقات، ولمس أي وقت يعرض الباقي أو المضى (أيوب 2026-12-06) */
+.prv [data-at]{cursor:pointer;-webkit-tap-highlight-color:transparent}.prv .tp b{color:var(--rec)!important}:root[data-theme="dark"] .prv .tp b{color:var(--gold)!important}
+.prv li.nx.tp b{color:inherit!important;text-decoration:underline dotted}
+.prv li.ng,:root[data-skin="blue"] .prv li.ng{grid-column:1/-1;flex-direction:row;justify-content:center;gap:4%;border:0;background:none;min-height:0;padding:.3em 0;font-size:.82em;opacity:1}
+.prv li.ng button{all:unset;cursor:pointer;display:inline-flex;gap:.4em;align-items:baseline;white-space:nowrap}.prv li.ng b{font-size:1.1em}
+.prv li.ng i{width:1px;align-self:stretch;background:var(--line)}
+.prv:not([data-s="b"]):not([data-s="c"]) ul{grid-template-rows:repeat(2,minmax(0,1fr)) auto}
+.prv[data-s="c"] ul{padding-bottom:2.4em}.prv[data-s="c"] li.ng{position:absolute;bottom:0;inset-inline:0;font-size:clamp(12px,min(3.2cqw,4.2cqh),26px)}.prv[data-s="c"] li.ng::before{display:none}
 /* الشاشة العريضة (السيارة، التابلت الأفقي، الكمبيوتر): العدّاد جهة والأوقات عمودان بجانبه */
 @container (min-aspect-ratio:13/10){
   .prv .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:4cqw}
   .prv ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prv:not([data-s="b"]):not([data-s="c"]) ul{grid-template-rows:repeat(3,minmax(0,1fr)) auto}
   .prv .lf em{font-size:clamp(46px,min(12.5cqw,34cqh),260px)}
   .prv .nm{font-size:clamp(22px,min(5cqw,11cqh),84px)}
   .prv li{font-size:clamp(13px,min(2.3cqw,5.4cqh),34px)}
 }
 /* شاشة عريضة قصيرة جدًا: الأوقات صف واحد */
-@container (min-aspect-ratio:3/1){.prv ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (min-aspect-ratio:3/1){.prv ul{grid-template-columns:repeat(3,minmax(0,1fr))}.prv:not([data-s="b"]):not([data-s="c"]) ul{grid-template-rows:repeat(2,minmax(0,1fr)) auto}}
 /* المشغّل المصغّر في تبويب الصلاة أوضح قليلًا: اسم السورة والقارئ وزر التشغيل */
 html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .mx small{font-size:13px}
 .prv li b.sh{display:none}
@@ -376,10 +401,11 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     tabEl = tabEl || $('prv'); if (!tabEl) return;
     if (!P.on) { if (document.documentElement.dataset.v === 'prayer' && window.TrNav) TrNav('listen'); return; }
     if (!tabEl.offsetParent && !force) return;
-    const now = Date.now(), n = next(now), c = city(), T = n.T, ph = phase(now), key = [n.k, n.at, ph.ago, cname(c), is24()].join('|');
-    if (!force && key === lastTab) return; lastTab = key;
-    if (!tabEl.firstChild) tabEl.onclick = e => { if (e.target.closest('[data-dim]')) return dimOn(); const b = e.target.closest('[data-tv]'); if (b) { P.tv = b.dataset.tv; try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (x) {} drawTab(true); } else if (e.target.closest('.cy')) openCity(); };
-    const pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
+    const now = Date.now(), ph = phase6(now), n = ph.n, c = city(), T = n.T, key = [n.k, n.at, ph.ago, cname(c), is24()].join('|');
+    if (!force && key === lastTab) return; lastTab = key; tabAt = n.at; tabAgo = ph.ago;
+    if (!tabEl.firstChild) tabEl.onclick = e => { if (e.target.closest('[data-dim]')) return dimOn();
+      const tp = e.target.closest('[data-at]'); if (tp) { const k = tp.dataset.k; if (TAP[k]) delete TAP[k]; else TAP[k] = Date.now() + 60000; tapPaint(); return; } const b = e.target.closest('[data-tv]'); if (b) { P.tv = b.dataset.tv; try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (x) {} drawTab(true); } else if (e.target.closest('.cy')) openCity(); };
+    const pk = CNT[(CNT.indexOf(n.k) + 5) % 6], NG = night(now);
     /* بعد العشاء تُعرض أوقات الغد (الفجر القادم أولها)؛ والقادمة ملوّنة، وما مضى من اليوم باهت */
     const TT = n.tomorrow ? day(now + 86400000) : T;
     const tv = TV.includes(P.tv) ? P.tv : 'b'; tabEl.dataset.s = tv;
@@ -390,16 +416,26 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       '<div class="lf">' + esc(t(ph.ago ? 'ago' : 'left')).replace('{t}', '<em>' + leftS(ph.ms) + '</em>') + '</div>' +
       '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pctOf(n, now).toFixed(2) + '%"></i></div>' +
       '<div class="pve"><span>' + esc(t(NAMES[pk])) + ' <b>' + esc(isNaN(n.prev) ? '' : fmt(n.prev)) + '</b></span><span>' + esc(t(NAMES[n.k])) + ' <b>' + esc(fmt(n.at)) + '</b></span></div></div>' +
-      '<ul>' + SIX.map(k => '<li class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : k === n.k ? 'nx' : '') + (!n.tomorrow && TT[k] <= now && !(ph.ago && k === ph.k) ? ' ps' : '') + '"><span>' + esc(t(NAMES[k])) + '</span><b class="fl">' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k], true)) + '</b><b class="sh">' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k])) + '</b></li>').join('') + '</ul></div>';
+      '<ul>' + SIX.map(k => '<li class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : k === n.k ? 'nx' : '') + (!n.tomorrow && TT[k] <= now && !(ph.ago && k === ph.k) ? ' ps' : '') + '"' + (isNaN(TT[k]) ? '' : ' data-k="' + k + '" data-at="' + TT[k] + '" role="button" tabindex="0"') + '><span>' + esc(t(NAMES[k])) + '</span><b class="fl">' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k], true)) + '</b><b class="sh">' + esc(isNaN(TT[k]) ? '--' : fmt(TT[k])) + '</b></li>').join('') +
+      (NG ? '<li class="ng">' + ['midN', 'lastT'].map(k => '<button type="button" data-k="' + k + '" data-at="' + Math.round(NG[k]) + '"><span>' + esc(t(k)) + '</span> <b class="fl">' + esc(fmt(NG[k], true)) + '</b><b class="sh">' + esc(fmt(NG[k])) + '</b></button>').join('<i></i>') + '</li>' : '') + '</ul></div>';
+    tapPaint();
 
   }
-  let cardAt = 0, cardAgo = false;
+  let cardAt = 0, cardAgo = false, tabAt = 0, tabAgo = false;
+  /* الأوقات الملموسة: النص النسبي يتحدّث كل ثانية مع العدّاد، ويرجع الوقت بعد دقيقة */
+  function tapPaint() {
+    if (!tabEl) return; const now = Date.now();
+    tabEl.querySelectorAll('[data-at]').forEach(el => { const k = el.dataset.k, on = TAP[k] && TAP[k] > now; if (!on) delete TAP[k];
+      el.classList.toggle('tp', !!on);
+      el.querySelectorAll('b').forEach(b => { if (!b.dataset.v) b.dataset.v = b.textContent; b.textContent = on ? rel(+el.dataset.at, now) : b.dataset.v; }); });
+  }
   /* كل ثانية: رقم الباقي (أو المضى) فقط في الشريط والبطاقة، وعند دخول الوقت أو انتهاء «مضى» يُعاد الرسم */
   function tickCard() {
     if (!P.on) return;
     const now = Date.now(), ph = phase(now);
     if (now >= cardAt || ph.ago !== cardAgo) { draw(true); drawCard(true); drawTab(true); return; }
-    if (tabEl && tabEl.offsetParent) { const e2 = tabEl.querySelector('.lf em'), b2 = tabEl.querySelector('.pb i'); if (e2) e2.textContent = leftS(ph.ms); if (b2) b2.style.width = pctOf(ph.n, now).toFixed(2) + '%'; }
+    if (tabEl && tabEl.offsetParent) { const p6 = phase6(now); if (now >= tabAt || p6.ago !== tabAgo) drawTab(true); else { const e2 = tabEl.querySelector('.lf em'), b2 = tabEl.querySelector('.pb i'); if (e2) e2.textContent = leftS(p6.ms); if (b2) b2.style.width = pctOf(p6.n, now).toFixed(2) + '%'; }
+      if (Object.keys(TAP).length) tapPaint(); }
     const sp = strip && strip.querySelector('button .lf'); if (sp && strip.offsetParent) sp.textContent = ph.ago ? since(ph.ms) : left(ph.ms);
     const em = card && card.offsetParent && card.querySelector('.bg em'); if (em) em.textContent = leftS(ph.ms);
   }
@@ -417,7 +453,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   }
   function dimDraw() {
     clearTimeout(dimT); if (!dimEl || document.hidden) return;
-    const now = Date.now(), ph = phase(now), d = $('date');
+    const now = Date.now(), ph = phase6(now), d = $('date');
     dimEl.innerHTML = '<div class="dc"><b class="ck">' + esc(fmt(now)) + '</b>' + (d && d.textContent.trim() ? '<span class="dt">' + esc(d.textContent.trim()) + '</span>' : '') +
       (P.on ? '<span class="np"><b>' + esc(t(NAMES[ph.k])) + '</b> · ' + esc(t(ph.ago ? 'ago' : 'left').replace('{t}', ph.ago ? hm(ph.ms - 59999) : hm(ph.ms))) + '</span>' : '') + '</div>';
     const r = () => (Math.random() * 2 - 1).toFixed(2);
