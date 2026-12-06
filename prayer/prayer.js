@@ -359,10 +359,12 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     const now = Date.now(), n = next(now), c = city();
     const key = [n.k, n.at, phase(now).ago, cname(c)].join('|');
     if (!force && key === lastKey) return; lastKey = key;
-    const T = n.T;
     const ph = phase(now); cardAt = n.at; cardAgo = ph.ago;
+    /* بعد العشاء أوقات الغد كالبطاقة وتبويب الصلاة (كانت أوقات اليوم فيظهر فرق دقيقة عن سطح المكتب)، إلا العشاء أثناء «مضى» فهي عشاء الليلة */
+    const T0 = n.T, T1 = n.tomorrow ? day(now + 86400000) : T0, T = {};
+    FIVE.forEach(k => { T[k] = n.tomorrow && !(ph.ago && k === ph.k) ? T1[k] : T0[k]; });
     el.innerHTML = '<button type="button" aria-label="' + esc(t('city') + ': ' + cname(c)) + '"><b>' + esc(cname(c)) + '</b><span class="lf" dir="auto">' + esc(ph.ago ? since(ph.ms) : left(ph.ms)) + '</span></button>' +
-      FIVE.map(k => '<div class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : (k === n.k && !n.tomorrow ? 'nx' : (T[k] <= now && !n.tomorrow) || (n.tomorrow) ? 'ps' : '') + (n.tomorrow && k === 'fajr' ? ' nx' : '')) + '">' + esc(t(NAMES[k])) + '<b>' + esc(fmt(n.tomorrow && k === 'fajr' ? n.at : T[k])) + '</b></div>').join('');
+      FIVE.map(k => '<div class="' + (ph.ago ? (k === ph.k ? 'nx' : '') : (k === n.k && !n.tomorrow ? 'nx' : T[k] <= now && !n.tomorrow ? 'ps' : '') + (n.tomorrow && k === 'fajr' ? ' nx' : '')) + '">' + esc(t(NAMES[k])) + '<b>' + esc(fmt(T[k])) + '</b></div>').join('');
     el.querySelectorAll('.nx.ps').forEach(x => x.classList.remove('ps'));
   }
   /* القائمة فوق «قوائم التشغيل» في العرض الأفقي الواسع */
