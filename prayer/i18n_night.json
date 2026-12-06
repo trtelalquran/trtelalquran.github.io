@@ -1,0 +1,174 @@
+{
+ "am": {
+  "midN": "የሌሊት እኩሌታ",
+  "lastT": "የሌሊቱ የመጨረሻ ሲሶ"
+ },
+ "az": {
+  "midN": "Gecə yarısı",
+  "lastT": "Gecənin son üçdə biri"
+ },
+ "bg": {
+  "midN": "Половината на нощта",
+  "lastT": "Последната третина на нощта"
+ },
+ "bn": {
+  "midN": "মধ্যরাত",
+  "lastT": "রাতের শেষ তৃতীয়াংশ"
+ },
+ "bs": {
+  "midN": "Pola noći",
+  "lastT": "Posljednja trećina noći"
+ },
+ "de": {
+  "midN": "Mitte der Nacht",
+  "lastT": "Letztes Drittel der Nacht"
+ },
+ "el": {
+  "midN": "Μέσο της νύχτας",
+  "lastT": "Τελευταίο τρίτο της νύχτας"
+ },
+ "es": {
+  "midN": "Media noche",
+  "lastT": "Último tercio de la noche"
+ },
+ "fa": {
+  "midN": "نیمه‌شب",
+  "lastT": "یک‌سوم پایانی شب"
+ },
+ "fr": {
+  "midN": "Milieu de la nuit",
+  "lastT": "Dernier tiers de la nuit"
+ },
+ "ha": {
+  "midN": "Tsakar dare",
+  "lastT": "Sulusin ƙarshe na dare"
+ },
+ "he": {
+  "midN": "חצות הלילה",
+  "lastT": "השליש האחרון של הלילה"
+ },
+ "hi": {
+  "midN": "आधी रात",
+  "lastT": "रात का अंतिम तिहाई"
+ },
+ "hr": {
+  "midN": "Pola noći",
+  "lastT": "Posljednja trećina noći"
+ },
+ "id": {
+  "midN": "Tengah malam",
+  "lastT": "Sepertiga malam terakhir"
+ },
+ "it": {
+  "midN": "Metà della notte",
+  "lastT": "Ultimo terzo della notte"
+ },
+ "ja": {
+  "midN": "夜半",
+  "lastT": "夜の最後の三分の一"
+ },
+ "kk": {
+  "midN": "Түн ортасы",
+  "lastT": "Түннің соңғы үштен бірі"
+ },
+ "ko": {
+  "midN": "한밤중",
+  "lastT": "밤의 마지막 3분의 1"
+ },
+ "mk": {
+  "midN": "Половина од ноќта",
+  "lastT": "Последната третина од ноќта"
+ },
+ "ml": {
+  "midN": "അർധരാത്രി",
+  "lastT": "രാത്രിയുടെ അവസാന മൂന്നിലൊന്ന്"
+ },
+ "ms": {
+  "midN": "Tengah malam",
+  "lastT": "Sepertiga malam terakhir"
+ },
+ "nl": {
+  "midN": "Middernacht",
+  "lastT": "Laatste derde van de nacht"
+ },
+ "ps": {
+  "midN": "نیمه شپه",
+  "lastT": "د شپې وروستۍ دریمه برخه"
+ },
+ "pt": {
+  "midN": "Meia-noite",
+  "lastT": "Último terço da noite"
+ },
+ "ro": {
+  "midN": "Miezul nopții",
+  "lastT": "Ultima treime a nopții"
+ },
+ "ru": {
+  "midN": "Середина ночи",
+  "lastT": "Последняя треть ночи"
+ },
+ "so": {
+  "midN": "Badhka habeenka",
+  "lastT": "Saddex-meelood-meel ee ugu dambeysa habeenka"
+ },
+ "sq": {
+  "midN": "Mesi i natës",
+  "lastT": "Pjesa e fundit e tretë e natës"
+ },
+ "sr": {
+  "midN": "Пола ноћи",
+  "lastT": "Последња трећина ноћи"
+ },
+ "sv": {
+  "midN": "Midnatt",
+  "lastT": "Nattens sista tredjedel"
+ },
+ "sw": {
+  "midN": "Nusu ya usiku",
+  "lastT": "Theluthi ya mwisho ya usiku"
+ },
+ "ta": {
+  "midN": "நள்ளிரவு",
+  "lastT": "இரவின் கடைசி மூன்றில் ஒரு பகுதி"
+ },
+ "te": {
+  "midN": "అర్ధరాత్రి",
+  "lastT": "రాత్రి చివరి మూడో భాగం"
+ },
+ "th": {
+  "midN": "เที่ยงคืน",
+  "lastT": "หนึ่งในสามสุดท้ายของคืน"
+ },
+ "tl": {
+  "midN": "Hatinggabi",
+  "lastT": "Huling ikatlong bahagi ng gabi"
+ },
+ "tr": {
+  "midN": "Gece yarısı",
+  "lastT": "Gecenin son üçte biri"
+ },
+ "uk": {
+  "midN": "Середина ночі",
+  "lastT": "Остання третина ночі"
+ },
+ "ur": {
+  "midN": "آدھی رات",
+  "lastT": "رات کا آخری تہائی حصہ"
+ },
+ "uz": {
+  "midN": "Yarim tun",
+  "lastT": "Tunning oxirgi uchdan biri"
+ },
+ "vi": {
+  "midN": "Nửa đêm",
+  "lastT": "Một phần ba cuối đêm"
+ },
+ "zh": {
+  "midN": "午夜",
+  "lastT": "夜的最后三分之一"
+ },
+ "en": {
+  "midN": "Midnight",
+  "lastT": "Last third of the night"
+ }
+}

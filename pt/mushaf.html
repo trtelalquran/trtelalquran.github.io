@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/pt.js?v=4b4b54dd"></script>
+<script src="../i18n/pt.js?v=e6581c51"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -578,8 +578,10 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(fit, 30));
 
   function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0;
-    if (flipDir && !drag && !calm.matches && slide(flipDir, p)) return; show(p); }
-  /* الأزرار والعجلة ولوحة المفاتيح (أيوب 2026-12-02): نفس انزلاق السحب، الصفحة تخرج والمجاورة تدخل بجانبها */
+    if (flipDir && !drag && !calm.matches && !two() && slide(flipDir, p)) return; show(p); }
+  /* صفحتان (الكمبيوتر، أيوب 2026-12-06): لا انزلاق للصفحتين معًا، لأن منتصف الانزلاق يُظهر صفحة من القديمتين بجانب صفحة من الجديدتين فيبدو كأنه تكرار،
+     ويمرّ فوق الإذاعة. بدلها تقليب الورقة حول كعب المصحف (flip) */
+  /* الأزرار والعجلة ولوحة المفاتيح في الصفحة الواحدة (أيوب 2026-12-02): نفس انزلاق السحب، الصفحة تخرج والمجاورة تدخل بجانبها */
   function slide(dir, p) {
     const sl = sideList(dir); if (!sl || sl.p !== p) return false;
     flipEnd(); const r = PG.getBoundingClientRect(), side = sidePane(dir, r); if (!side) return false;

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "vip.trtel.app",
+      "sha256_cert_fingerprints": [
+        "49:A0:F4:11:EF:D0:46:22:E8:6B:9A:E4:CD:E7:13:D9:D5:69:01:F0:7A:9F:38:5E:8C:10:65:5E:93:CB:31:16",
+        "CC:E8:BD:52:1C:CA:09:93:06:81:3C:A7:5F:23:E6:07:F3:E1:B7:31:7F:1E:91:5D:8F:9F:21:4A:EF:41:F5:37",
+        "12:FE:86:C1:29:14:7C:F4:75:62:E2:B7:19:32:50:16:CC:2E:E1:92:7E:C7:B2:20:9C:0F:3E:8A:DD:B0:48:D3"
+      ]
+    }
+  }
+]

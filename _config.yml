@@ -1,0 +1,2 @@
+# GitHub Pages (Jekyll) يتجاهل المجلدات المبدوءة بنقطة؛ هذا يضمّن .well-known لروابط التطبيق (assetlinks.json).
+include: [".well-known"]
