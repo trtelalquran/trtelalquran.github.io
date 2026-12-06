@@ -687,9 +687,9 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     caches.open('trtel-keep-v1').then(k => k.put('/__prayer_push.json', new Response(JSON.stringify(cfg), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
   /* يطابق الاشتراك في الخادم مع الإعداد: اشتراك، أو نقل لمدينة أخرى، أو إلغاء */
-  let wpBusy = false;
+  let wpBusy = false, wpHold = false;   // wpHold: الحفظ بعد المحاولة لا يعيد المحاولة نفسها (لا دوران عند فشل متكرر)
   function wpSync() {
-    if (!WP || wpBusy) return;
+    if (!WP || wpBusy || wpHold) return;
     const want = !!(P.on && P.notify && P.wp) && Notification.permission === 'granted', pl = wpPlace(), key = wpKey(pl);
     if (want === !!P.wpAt && (!want || P.wpPlace === key)) return;
     wpBusy = true;
@@ -702,7 +702,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         await post('/sub', { sub: { endpoint: sub.endpoint }, ...pl });
         P.wpAt = Date.now(); P.wpPlace = key;
       } else if (sub) await sub.unsubscribe().catch(() => {});
-    }).catch(() => { if (P.wp && !P.wpAt) { P.wp = false; P.wpErr = 1; } }).finally(() => { wpBusy = false; save(); });
+    }).catch(() => { if (P.wp && !P.wpAt) { P.wp = false; P.wpErr = 1; } }).finally(() => { wpBusy = false; wpHold = true; save(); wpHold = false; });
   }
   function webAsk() {
     Notification.requestPermission().then(p => { if (p !== 'granted') { P.notify = false; P.wnBlk = 1; } else delete P.wnBlk; save(); }).catch(() => {});
