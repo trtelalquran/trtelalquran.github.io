@@ -4,6 +4,7 @@
  "loc": "sv-SE",
  "script": "latin",
  "t": {
+    "adT": "Åkallelser & adhkar", "adPh": "Sök på ord eller betydelse", "adNone": "Inga resultat", "adCnt": "Räknare", "adFree": "Fri räknare", "adTarget": "Antal", "adReset": "Nollställ", "adNoLim": "Ingen gräns", "adTap": "Tryck var som helst för att räkna", "adSnd": "Ljud när antalet nås", "adSrc": "Källor: ”Hisn al-Muslim” (Muslimens fästning) av shejk Sa‘id ibn Ali ibn Wahf al-Qahtani och Encyklopedin över profetiska hadither", "adHisn": "Källa: Hisn al-Muslim", "adEnc": "Från Encyklopedin över profetiska hadither", "adShL": "Dela dhikr", "adMean": "Matchar betydelsen",
     "tdT": "Eftertanke", "tdH": "Lärdomar från verserna på denna sida", "tdShL": "Dela lärdomarna",
     "ayPrev": "Föregående vers",
     "ayNext": "Nästa vers",

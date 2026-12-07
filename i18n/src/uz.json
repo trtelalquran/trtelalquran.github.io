@@ -1,6 +1,7 @@
 {
  "name": "Oʻzbekcha", "dir": "ltr", "loc": "uz-UZ", "script": "latin", "latinSurahs": true,
  "t": {
+    "adT": "Duolar va zikrlar", "adPh": "Soʻz yoki maʼno boʻyicha qidiring", "adNone": "Natija yoʻq", "adCnt": "Hisoblagich", "adFree": "Erkin hisoblagich", "adTarget": "Son", "adReset": "Nolga qaytarish", "adNoLim": "Cheksiz", "adTap": "Sanash uchun istalgan joyga teging", "adSnd": "Songa yetganda tovush", "adSrc": "Manbalar: Shayx Said ibn Ali ibn Vahf al-Qahtoniyning «Hisnul Muslim» kitobi va Paygʻambar hadislari ensiklopediyasi", "adHisn": "Manba: Hisnul Muslim", "adEnc": "Paygʻambar hadislari ensiklopediyasidan", "adShL": "Zikrni ulashish", "adMean": "Maʼnoga mos keladi",
     "tdT": "Tadabbur", "tdH": "Ushbu sahifadagi oyatlarning foydalari", "tdShL": "Foydalarni ulashish",
     "ayPrev": "Oldingi oyat",
     "ayNext": "Keyingi oyat",

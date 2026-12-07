@@ -1,6 +1,7 @@
 {
  "name": "Bahasa Melayu", "dir": "ltr", "loc": "ms-MY", "script": "latin",
  "t": {
+    "adT": "Doa & Zikir", "adPh": "Cari dengan perkataan atau makna", "adNone": "Tiada hasil", "adCnt": "Pembilang", "adFree": "Pembilang bebas", "adTarget": "Bilangan", "adReset": "Set semula", "adNoLim": "Tanpa had", "adTap": "Sentuh di mana-mana untuk mengira", "adSnd": "Bunyi apabila bilangan dicapai", "adSrc": "Sumber: “Hisnul Muslim” karya Syeikh Sa’id bin Ali bin Wahf al-Qahtani, dan Ensiklopedia Hadis Nabi", "adHisn": "Sumber: Hisnul Muslim", "adEnc": "Daripada Ensiklopedia Hadis Nabi", "adShL": "Kongsi zikir", "adMean": "Sepadan dengan makna",
     "tdT": "Tadabbur", "tdH": "Pengajaran ayat-ayat di halaman ini", "tdShL": "Kongsi pengajaran",
     "ayPrev": "Ayat sebelumnya",
     "ayNext": "Ayat seterusnya",

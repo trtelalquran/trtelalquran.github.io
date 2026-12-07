@@ -1,6 +1,7 @@
 {
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
+    "adT": "Dualar ve Zikirler", "adPh": "Kelime veya anlamla ara", "adNone": "Sonuç yok", "adCnt": "Sayaç", "adFree": "Serbest sayaç", "adTarget": "Sayı", "adReset": "Sıfırla", "adNoLim": "Sınırsız", "adTap": "Saymak için herhangi bir yere dokunun", "adSnd": "Sayıya ulaşınca ses", "adSrc": "Kaynaklar: Şeyh Saîd b. Ali b. Vehf el-Kahtânî’nin “Hısnü’l-Müslim” adlı eseri ve Nebevî Hadisler Ansiklopedisi", "adHisn": "Kaynak: Hısnü’l-Müslim", "adEnc": "Nebevî Hadisler Ansiklopedisi’nden", "adShL": "Zikri paylaş", "adMean": "Anlamla eşleşiyor",
     "tdT": "Tedebbür", "tdH": "Bu sayfadaki ayetlerden çıkarılan faydalar", "tdShL": "Faydaları paylaş",
     "ayPrev": "Önceki ayet",
     "ayNext": "Sonraki ayet",

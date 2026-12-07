@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/pt.js?v=e6581c51"></script>
+<script src="../i18n/pt.js?v=40bbdb82"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -485,8 +485,9 @@ html[dir="ltr"] .bk svg{transform:scaleX(-1)}
 .views>*{max-width:460px;margin-inline:auto}
 @media (min-width:700px){.views>*{max-width:600px}}
 html:not([data-v="listen"]):not(.mread):not(.cmp) [data-view="listen"],html:not([data-v="lib"]) [data-view="lib"],html:not([data-v="my"]) [data-view="my"],html:not([data-v="page"]) [data-view="page"],
-html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"]{display:none!important}
-html[data-v="lib"] .views,html[data-v="my"] .views,html[data-v="page"] .views{padding:0;overflow:hidden}
+html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"]{display:none!important}
+html[data-v="lib"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views{padding:0;overflow:hidden}
+html[data-v="adh"] .clk{display:none}html[data-v="adh"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
 .views>.vf{display:block;width:100%;height:100%;max-width:none;border:0;background:var(--bg)}
 /* شريط التبويبات */
 .nav{flex:none;order:2;display:flex;background:var(--bg2);border-top:1px solid var(--line);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));z-index:8}
@@ -500,6 +501,8 @@ html[data-v="lib"] .views,html[data-v="my"] .views,html[data-v="page"] .views{pa
 .nb[aria-current="page"]{color:var(--rec);font-weight:600}.nb.b[aria-current="page"]{font-weight:700}
 :root[data-theme="dark"] .nb[aria-current="page"]{color:var(--gold)}
 .nvlogo,.nvsub,.nb.dsk{display:none}
+/* الأدعية والأذكار: تظهر في شريط التابلت أيضًا (بعد المصحف)، لا في الجوال */
+@media (min-width:700px) and (min-height:500px){.nb[data-v="adh"]{display:flex}}
 :root[data-skin="blue"] .nav{background:var(--card);border-top:0;box-shadow:0 -2px 14px #142d500f}
 /* مباشر */
 .lv{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;margin-bottom:10px;font-size:12.5px;font-weight:700;color:#c0392b;line-height:1.4}
@@ -793,6 +796,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="nb" type="button" data-v="listen"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span data-i18n="nvListen">Ouvir</span></button>
     <button class="nb" type="button" data-v="prayer" id="nbPr" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="pr_h">Horários de oração</span></button>
     <button class="nb b" type="button" data-v="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span data-i18n="mus">Mushaf</span></button>
+    <button class="nb dsk" type="button" data-v="adh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle class="f" cx="12" cy="3.5" r="1.6"/><circle class="f" cx="19.4" cy="7.8" r="1.6"/><circle class="f" cx="19.4" cy="16.2" r="1.6"/><circle class="f" cx="12" cy="20.5" r="1.6"/><circle class="f" cx="4.6" cy="16.2" r="1.6"/><circle class="f" cx="4.6" cy="7.8" r="1.6"/></svg><span data-i18n="adT">Súplicas e adhkar</span></button>
     <button class="nb" type="button" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Biblioteca</span></button>
     <button class="nb" type="button" data-v="my"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span data-i18n="nvMy">Downloads</span></button>
     <button class="nb dsk" type="button" data-v="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Formas de ouvir</span></button>
@@ -858,7 +862,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">Tartil em breve, se Allah quiser, no Google Play e no Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Virtudes do Alcorão</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Versículo</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>Reflexão</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Um vislumbre da Sunnah do nosso Profeta Muhammad ﷺ</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Virtudes do Alcorão</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Versículo</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>Reflexão</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Um vislumbre da Sunnah do nosso Profeta Muhammad ﷺ</button><button type="button" class="dgo" data-go="adh" data-i18n="adT">Súplicas e adhkar</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Versículo e sua explicação</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">Ler no Mushaf</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Partilhar o versículo"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -904,6 +908,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 
   <iframe class="vf" id="libF" data-view="lib" title="المكتبة" data-i18n-aria="nvLib" aria-label="Biblioteca"></iframe>
   <iframe class="vf" id="myF" data-view="my" title="تحميلاتي" data-i18n-aria="nvMy" aria-label="Downloads"></iframe>
+  <iframe class="vf" id="adhF" data-view="adh" title="الأدعية والأذكار" data-i18n-aria="adT" aria-label="Súplicas e adhkar"></iframe>
   <iframe class="vf" id="pgF" data-view="page" title="قوائم التشغيل" data-i18n-aria="plsH" aria-label="Listas de reprodução"></iframe>
 
   <section class="prv" data-view="prayer" id="prv" data-i18n-aria="pr_h" aria-label="Horários de oração"></section>
@@ -1453,8 +1458,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   (() => {
     const tabs = $('dtabs'); if (!tabs) return;
     let open = '';   // قرار أيوب 2026-12-04: كل التبويبات مطوية افتراضيًا، ولا يُحفظ آخر تبويب مفتوح
-    const show = id => { tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.d === id && !b.hidden; b.setAttribute('aria-selected', on); $(b.dataset.d).hidden = !on; }); };
-    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; open = open === b.dataset.d ? '' : b.dataset.d; show(open); };
+    const show = id => { tabs.querySelectorAll('button[data-d]').forEach(b => { const on = b.dataset.d === id && !b.hidden; b.setAttribute('aria-selected', on); $(b.dataset.d).hidden = !on; }); };
+    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { window.TrNav && window.TrNav(b.dataset.go); return; }   // «الأدعية والأذكار»: يفتح قسمه لا بطاقة
+      open = open === b.dataset.d ? '' : b.dataset.d; show(open); };
     const js = src => new Promise((ok, no) => { if (document.querySelector('script[data-s="' + src + '"]')) return ok(); const s = document.createElement('script'); s.src = B + src; s.dataset.s = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     /* الفترة الحالية: رقم يزيد واحدًا مع كل صلاة، ووقت بدايتها ونهايتها واسم الصلاة القادمة */
     const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], PAR = { fajr: 'الفجر', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' }, PEN = { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' };
@@ -1864,11 +1870,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   /* ---------- التبويبات (2026-11-28) ----------
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
-  const VT = { prayer: 'pr_h', lib: 'nvLib', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', prs: 'pr_prs' };
-  const UP = { set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set' };
+  const VT = { adh: 'adT', prayer: 'pr_h', lib: 'nvLib', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', prs: 'pr_prs' };
+  const UP = { adh: 'listen', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set' };
   const SUB = { ntf: 1, lng: 1, prs: 1 };   // صفحات فرعية في الإعدادات: زر رجوع إليها في الجوال والكمبيوتر، وزر الرجوع في الجهاز يعيد إليها
   const abs = u => new URL(u, location.href).href;
-  const FR = { lib: ['libF', abs('reciters.html')], my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''] };
+  const FR = { lib: ['libF', abs('reciters.html')], my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''], adh: ['adhF', abs(B + 'adhkar.html?l=' + lang)] };   // adh: قسم الأدعية والأذكار (adhkar.html)
   const viewsEl = document.querySelector('.views');
   let view = 'listen', pageT = '', fnav = 0;
   const frDeep = () => { if (view !== 'lib') return false; try { return !/\/reciters\.html$/.test($('libF').contentWindow.location.pathname); } catch (e) { return true; } };   // صفحة خارجية داخل الإطار: زر الرجوع يعيدها

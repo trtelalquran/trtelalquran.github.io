@@ -4,6 +4,7 @@
   "loc": "de-DE",
   "script": "latin",
   "t": {
+    "adT": "Bittgebete & Adhkar", "adPh": "Nach Wort oder Bedeutung suchen", "adNone": "Keine Ergebnisse", "adCnt": "Zähler", "adFree": "Freier Zähler", "adTarget": "Anzahl", "adReset": "Zurücksetzen", "adNoLim": "Ohne Grenze", "adTap": "Zum Zählen irgendwo tippen", "adSnd": "Ton beim Erreichen der Anzahl", "adSrc": "Quellen: „Hisn al-Muslim“ (Die Festung des Muslims) von Scheich Sa‘id ibn Ali ibn Wahf al-Qahtani und die Enzyklopädie der prophetischen Hadithe", "adHisn": "Quelle: Hisn al-Muslim", "adEnc": "Aus der Enzyklopädie der prophetischen Hadithe", "adShL": "Dhikr teilen", "adMean": "Passt zur Bedeutung",
     "tdT": "Nachsinnen", "tdH": "Lehren aus den Versen dieser Seite", "tdShL": "Lehren teilen",
     "ayPrev": "Vorheriger Vers",
     "ayNext": "Nächster Vers",
