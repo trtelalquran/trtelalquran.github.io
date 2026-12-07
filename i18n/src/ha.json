@@ -90,7 +90,10 @@
   "pr_sndVib": "Girgiza kawai", "pr_sndSil": "Shiru", "pr_pre": "Sanarwa kai tsaye kafin sallah", "pr_off": "A kashe", "pr_min": "Minti {n}", "pr_dis": "Sanarwar za ta ɓace bayan",
   "pr_fmtL": "Tsarin lokaci", "pr_h12": "Awa 12", "pr_h24": "Awa 24", "pr_fmtAuto": "Ta atomatik (bisa na’ura)", "pr_hIn": "Lokutan sallah a {c}", "pr_hjL": "Gyaran kwanan watan Hijira (kwanaki)",
   "pr_ago": "{t} ya wuce", "pr_hjNote": "Yau {d} ne bisa Ummul Qura, kuma gyaran kwanan watan Hijira naka {n} ne.", "pr_hjKeep": "Bar shi", "pr_hjReset": "Mayar zuwa 0", "pr_nh": "Faɗakarwar falalar Alƙur'ani, Ramadan da Idi biyu", "pr_dim": "Allon da ya dushe",
-  "pr_midN": "Tsakar dare", "pr_lastT": "Sulusin ƙarshe na dare"
+  "pr_midN": "Tsakar dare", "pr_lastT": "Sulusin ƙarshe na dare", "pr_nt": "Sanarwa", "pr_ntPr": "Lokutan sallah", "pr_ntLive": "Sanarwa kai tsaye kafin sallah", "pr_preW": "Yana farawa kafin kiran sallah da",
+  "pr_ntEv": "Lokuta na musamman", "pr_ntEvD": "Tunatarwa kan shigowar Ramadan da darare goma na ƙarshensa, Idin Ƙaramar Sallah, kwanaki goma na farkon Zul-Hijja, ranar Arafa da Idin Babbar Sallah, bisa ganin wata ko kalandar Ummul-Ƙura, tare da gyaran kwanan watan Hijira a saitunanka.", "pr_ntGen": "Sanarwa na gaba ɗaya", "pr_ntGenD": "Aya game da falalar Alƙur’ani kowace Juma’a sa’a ɗaya kafin sallah, kuma a daren Juma’a bayan Isha’i, tunatarwa don yin salati ga Annabi ﷺ.", "pr_ntOnN": "{n} cikin 4 a kunne", "pr_prs": "Saitunan lokutan sallah",
+  "pr_nowT": "Lokacin sallar {p} ya yi", "pr_ntWeb": "Sanarwa a lokacin kiran sallah muddin shafin yana buɗe", "pr_ntBlk": "An toshe sanarwa ga wannan shafin. Za ka iya ba da izini a cikin saitunan burauzarka.", "pr_wp": "Ko da shafin yana rufe", "pr_wpD": "Sanarwar kiran sallah za ta zo maka ko bayan ka rufe shafin da burauzar. Ana adana adireshin sanarwar burauzarka da garinka a sabar Tartil don aiko da sanarwar, kuma ana goge su idan ka kashe wannan.", "pr_wpIos": "A iPhone, da farko ka ƙara Tartil zuwa Allon Gida:\n1. Taɓa maɓallin Raba ⬆️ a ƙasan Safari\n2. Zaɓi «Ƙara zuwa Allon Gida»\n3. Buɗe Tartil daga sabuwar alamarsa ka kunna sanarwar",
+  "pr_wpFail": "Ba a iya kunnawa ba. Ka sake gwadawa."
  },
  "m": {
     "zm": "Girman rubutu", "zmOut": "Ƙarami", "zmIn": "Babba", "barShow": "Nuna sandar kayan aiki",
