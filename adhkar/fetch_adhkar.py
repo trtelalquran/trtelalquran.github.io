@@ -30,15 +30,20 @@ NOMATCH = set()             # (id الذكر في الحصن) مطابقات آ�
 UA = {'User-Agent': 'Mozilla/5.0 (static-site sync)', 'Accept': 'application/json'}
 
 
-def fetch(url):
+def fetch(url, soft=False):
     for i in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                return json.loads(r.read().decode('utf-8-sig'), strict=False)   # ملفات الحصن فيها أسطر داخل النصوص
+                raw = r.read().decode('utf-8-sig')
+            break
         except Exception as e:
             print('retry', url, e, file=sys.stderr)
             if i == 5: raise
             time.sleep(3 * (i + 1))
+    try: return json.loads(raw, strict=False)   # ملفات الحصن فيها أسطر داخل النصوص
+    except ValueError as e:
+        if not soft: raise
+        print('BAD JSON (skipped)', url, e); return None
 
 
 def get(path, **q):
@@ -86,8 +91,8 @@ def hisn(lang):
     idx = list(fetch(f'{HISN}{lang}/husn_{lang}.json').values())[0]
 
     def one(c):
-        j = fetch(f'{HISN}{lang}/{c["ID"]}.json')
-        return c, list(j.values())[0]
+        j = fetch(f'{HISN}{lang}/{c["ID"]}.json', soft=lang != 'ar')   # ملف ترجمة تالف في المصدر: يبقى بابه بالعربية
+        return c, list(j.values())[0] if j else []
     with ThreadPoolExecutor(4) as ex:
         return sorted(ex.map(one, idx), key=lambda x: int(x[0]['ID']))
 
