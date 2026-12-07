@@ -487,7 +487,7 @@ html[dir="ltr"] .bk svg{transform:scaleX(-1)}
 html:not([data-v="listen"]):not(.mread):not(.cmp) [data-view="listen"],html:not([data-v="lib"]) [data-view="lib"],html:not([data-v="my"]) [data-view="my"],html:not([data-v="page"]) [data-view="page"],
 html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"]{display:none!important}
 html[data-v="lib"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views{padding:0;overflow:hidden}
-html[data-v="adh"] .clk{display:none}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
+html[data-v="adh"] .clk{display:none}html[data-v="adh"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
 .views>.vf{display:block;width:100%;height:100%;max-width:none;border:0;background:var(--bg)}
 /* شريط التبويبات */
 .nav{flex:none;order:2;display:flex;background:var(--bg2);border-top:1px solid var(--line);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));z-index:8}
