@@ -43,6 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .box{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:2px 12px}
 .li{display:flex;align-items:center;gap:10px;width:100%;padding:12px 2px;border-bottom:1px solid var(--line);text-align:start;font:500 15px/1.5 var(--body)}
 .li:last-child{border-bottom:0}
+@media (min-width:860px){.w:has(.g2){max-width:1040px}.g2{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}.g2 .li:nth-last-child(2):nth-child(odd){border-bottom:0}}
 .li i{font-style:normal;margin-inline-start:auto;color:var(--mut);font-size:12.5px;flex:none}
 .li small{display:block;color:var(--mut);font:400 12.5px/1.6 var(--body)}
 .li mark,.hit mark{background:var(--soft);color:var(--rec);border-radius:4px;padding:0 3px}
@@ -174,7 +175,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   function home() {
     const L = $('list'); L.textContent = '';
     const f = el('button', 'free'); f.type = 'button'; f.innerHTML = ICN; f.append(T('adFree')); f.onclick = () => counter(null); L.append(f);
-    const b1 = el('div', 'box'), b2 = el('div', 'box'); CH.forEach(c => (c.enc ? b2 : b1).append(row(c)));
+    const b1 = el('div', 'box g2'), b2 = el('div', 'box g2'); CH.forEach(c => (c.enc ? b2 : b1).append(row(c)));
     L.append(b1); if (b2.children.length) L.append(el('p', 'gh', T('adEnc')), b2);
     const s = $('src'); s.textContent = T('adSrc') + ' · '; const a = el('a', '', 'HadeethEnc.com'); a.href = 'https://hadeethenc.com/' + (UL || 'ar') + '/'; a.target = '_blank'; a.rel = 'noopener'; s.append(a);
   }

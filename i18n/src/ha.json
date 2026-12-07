@@ -1,7 +1,7 @@
 {
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
-    "adT": "Addu’o’i da Zikirai", "adPh": "Bincika da kalma ko ma’ana", "adNone": "Babu sakamako", "adCnt": "Mai ƙirga", "adFree": "Ƙirga kyauta", "adTarget": "Adadi", "adReset": "Sake farawa", "adNoLim": "Babu iyaka", "adTap": "Taɓa ko’ina don ƙirgawa", "adSnd": "Sauti idan adadin ya cika", "adSrc": "Tushe: «Hisnul Muslim» na Sheikh Sa’id bn Ali bn Wahf al-Qahtani, da Kundin Hadisan Annabi", "adHisn": "Tushe: Hisnul Muslim", "adEnc": "Daga Kundin Hadisan Annabi", "adShL": "Raba zikirin", "adMean": "Ya dace da ma’anar",
+    "adT": "Addu’o’i da Zikirai", "adPh": "Bincika da kalma ko ma’ana", "adNone": "Babu sakamako", "adCnt": "Mai ƙirga", "adFree": "Buɗaɗɗen ƙirga", "adTarget": "Adadi", "adReset": "Sake farawa", "adNoLim": "Babu iyaka", "adTap": "Taɓa ko’ina don ƙirgawa", "adSnd": "Sauti idan adadin ya cika", "adSrc": "Tushe: «Hisnul Muslim» na Sheikh Sa’id bn Ali bn Wahf al-Qahtani, da Kundin Hadisan Annabi", "adHisn": "Tushe: Hisnul Muslim", "adEnc": "Daga Kundin Hadisan Annabi", "adShL": "Raba zikirin", "adMean": "Ya dace da ma’anar",
     "tdT": "Tadabburi", "tdH": "Darussan ayoyin wannan shafi", "tdShL": "Raba darussan",
     "ayPrev": "Ayar da ta gabata",
     "ayNext": "Aya ta gaba",

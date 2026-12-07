@@ -4,7 +4,7 @@
   "loc": "zh-CN",
   "script": "other",
   "t": {
-    "adT": "祈祷词与记念词", "adPh": "按词语或含义搜索", "adNone": "没有结果", "adCnt": "计数器", "adFree": "自由计数", "adTarget": "次数", "adReset": "归零", "adNoLim": "不限", "adTap": "点击任意位置计数", "adSnd": "达到次数时响铃", "adSrc": "来源：谢赫赛义德·本·阿里·本·瓦赫夫·盖哈塔尼所著《穆斯林的堡垒》（Hisn al-Muslim），以及圣训百科全书", "adHisn": "来源：《穆斯林的堡垒》", "adEnc": "摘自圣训百科全书", "adShL": "分享记念词", "adMean": "含义相符",
+    "adT": "祈祷词与记念词", "adPh": "按词语或含义搜索", "adNone": "没有结果", "adCnt": "计数器", "adFree": "自由计数", "adTarget": "次数", "adReset": "归零", "adNoLim": "不限", "adTap": "点击任意位置计数", "adSnd": "达到次数时发出提示音", "adSrc": "来源：谢赫赛义德·本·阿里·本·瓦赫夫·盖哈塔尼所著《穆斯林的堡垒》（Hisn al-Muslim），以及圣训百科全书", "adHisn": "来源：《穆斯林的堡垒》", "adEnc": "摘自圣训百科全书", "adShL": "分享记念词", "adMean": "含义相符",
     "tdT": "沉思", "tdH": "本页经文的启示", "tdShL": "分享启示",
     "ayPrev": "上一节",
     "ayNext": "下一节",
