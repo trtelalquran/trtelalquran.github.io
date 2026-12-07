@@ -5,6 +5,7 @@
 
 المصادر:
 - hisnmuslim.com/api: نص «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني بأبوابه وعدد التكرار، بالعربية والإنجليزية. يُنقل كما هو.
+  وترجمات الكتاب ببقية لغاته (HISN_LANGS) من صفحات الموقع نفسه hisnmuslim.com/i/<lang>/<باب> كما هي.
 - HadeethEnc.com: أحاديث التصنيف 268 وفروعه (الصحيح والحسن فقط) بنصها وتخريجها ودرجتها وشرحها وترجماتها، كما هي حرفيًا.
   شروطها: ذكرها مصدرًا بوضوح، وعدم تعديل النص، وبقاؤه مجانيًا.
 - كل ذكر في الحصن يُطابَق آليًا مع حديثه في الموسوعة (تطابق ألفاظ صارم)؛ إن وُجد أخذ منها الدرجة والشرح والترجمات، وإلا بقي بنص الكتاب.
@@ -29,6 +30,8 @@ ENC_ROOT = '268'            # فقه الأدعية والأذكار
 NOMATCH = {'15'}            # (id الذكر في الحصن) مطابقات آلية رُفضت بعد المراجعة: 15 ذكر بعد الوضوء طابق لفظه حديث كفارة المجلس
 # مطابقات صحيحة دون الحد الآلي، أُثبتت بعد مراجعة اللفظ (id الذكر في الحصن → رقم الحديث في الموسوعة)
 FORCE = {'2': '65725', '10': '3150', '23': '6272', '25': '10635', '35': '6015', '36': '8280', '37': '8281', '43': '6015', '45': '8281', '48': '65104', '53': '5377', '55': '3103', '77': '3008', '85': '3006', '92': '5517', '94': '5508', '97': '66086', '105': '65913', '109': '3006', '111': '65911', '132': '3303', '144': '5493', '146': '66082', '147': '6009', '148': '6270', '152': '6273', '157': '5021', '158': '5022', '163': '65581', '170': '3174', '173': '65010', '179': '66011', '185': '58114', '189': '5337', '193': '3578', '200': '3028', '212': '3058', '214': '6206', '217': '6003', '252': '5382', '254': '5516', '256': '5507'}
+DROP = {'145'}             # (أيوب 2026-12-07) تهنئة المولود: ليست حديثًا (من كلام الحسن البصري)، فتُحذف مع بابها
+HISN_LANGS = ['bn', 'bs', 'es', 'fa', 'ha', 'hi', 'id', 'pt', 'so', 'sw', 'th', 'yo', 'zh']   # لغات الكتاب في صفحات الموقع غير العربية والإنجليزية
 UA = {'User-Agent': 'Mozilla/5.0 (static-site sync)', 'Accept': 'application/json'}
 
 
@@ -99,6 +102,35 @@ def hisn(lang):
         return list(ex.map(one, idx))   # بترتيب المصدر: أذكار الصباح والمساء ثم النوم ثم بقية الأبواب
 
 
+def strip_html(s):
+    import html
+    return clean(re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))))
+
+
+def hisn_html(lang, pages):
+    """ترجمة الكتاب من صفحات الموقع: {رقم ملف الصوت (= ترتيب الذكر في الكتاب): النص}."""
+    def one(c):
+        url = f'https://hisnmuslim.com/i/{lang}/{c}'
+        for i in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA['User-Agent']}), timeout=60) as r:
+                    return r.read().decode('utf-8-sig', 'replace')
+            except Exception as e:
+                print('retry', url, e, file=sys.stderr); time.sleep(3 * (i + 1))
+        print('FAIL page', url); return ''
+    out = {}
+    with ThreadPoolExecutor(4) as ex:
+        for p in ex.map(one, pages):
+            k = p.find('id="share"'); p = p[:k] if k >= 0 else p
+            for b in p.split('<div class="thikr">')[1:]:
+                m = re.search(r'/(\d+)\.mp3', b)
+                if not m: continue
+                k = b.find('<div class="meaning">')
+                t = strip_html(b[:k] if k >= 0 else b) or (strip_html(b[k:]) if k >= 0 else '')
+                if t: out[m.group(1)] = t
+    return out
+
+
 def ids_of(cat):
     out, page = [], 1
     while True:
@@ -147,13 +179,16 @@ def main():
     # ---- حصن المسلم ----
     har, hen = hisn('ar'), hisn('en')
     en_t = {str(c['ID']): clean(c['TITLE']) for c, _ in hen}
-    en_x = {str(x['ID']): clean(x.get('TRANSLATED_TEXT')) for _, its in hen for x in its}
+    en_x = {str(x['ID']): clean(x.get('TRANSLATED_TEXT')) for _, its in hen for x in its if str(x['ID']) not in DROP}
     eg = [(i, grams(words(h.get('hadeeth')))) for i, h in ar.items()]
-    ch, match = [], {}
+    ch, match, aud = [], {}, {}
     for c, its in har:
         rows = []
         for x in its:
             iid, txt = str(x['ID']), clean(x.get('ARABIC_TEXT'))
+            if iid in DROP: continue
+            m = re.search(r'/(\d+)\.mp3', x.get('AUDIO') or '')
+            if m: aud[m.group(1)] = iid
             g = grams(words(txt)); best = None
             if len(g) >= 2 and iid not in NOMATCH and '﴿' not in txt:
                 for i, tg in eg:
@@ -169,7 +204,7 @@ def main():
                 print('MATCH', iid, '->', hid, f'{best[1]}/{len(g)}', '|', txt[:60], '||', (ar[hid].get('title') or '')[:70])
             en = 1 if en_x.get(iid) or (hid and 'en' in (ar[hid].get('translations') or [])) else 0
             rows.append([iid, txt, int(x.get('REPEAT') or 1), hid, ar[hid].get('attribution') if hid else '', ar[hid].get('grade') if hid else '', en])
-        ch.append([str(c['ID']), title(c['TITLE']), rows])
+        if rows: ch.append([str(c['ID']), title(c['TITLE']), rows])
     n_h = sum(len(c[2]) for c in ch)
     print('hisn items', n_h, 'chapters', len(ch), 'matched', len(match))
     if n_h < 200: sys.exit('hisn looks incomplete')
@@ -206,8 +241,13 @@ def main():
             row = [h.get('hadeeth'), h.get('attribution'), h.get('grade')]
             if i in order: it['e' + i] = row
             for iid in back.get(i, []): it[iid] = row
-        if l == 'en':
-            for iid, t in en_x.items():
+        hx = en_x if l == 'en' else {}
+        if l in HISN_LANGS:
+            raw = hisn_html(l, range(0, len(har) + 2))
+            hx = {aud[a]: t for a, t in raw.items() if a in aud}
+            print('hisn html', l, len(raw), '->', len(hx))
+        if hx:
+            for iid, t in hx.items():
                 if t: it[iid] = [t, (it.get(iid) or ['', '', ''])[1], (it.get(iid) or ['', '', ''])[2]]
         if not it and not titles: continue
         save(l + '.json', {'fetched': stamp, 'n': len(it), 'ch': titles, 'it': it}, len(it))
