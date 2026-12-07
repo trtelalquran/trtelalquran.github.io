@@ -17,7 +17,7 @@
 أبواب الحصن أرقامها كما في الكتاب، وأبواب الموسوعة «e<رقم التصنيف>» وعناصرها «e<رقم الحديث>».
 عناوين أبواب الحصن بغير العربية والإنجليزية من adhkar/titles/<lang>.json إن وُجد (ترجمة بالمعنى مراجَعة)، وإلا تبقى بالإنجليزية.
 """
-import json, os, re, sys, time, urllib.request, urllib.parse
+import json, os, re, sys, time, unicodedata, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 API = 'https://hadeethenc.com/api/v1/'
@@ -34,7 +34,7 @@ def fetch(url):
     for i in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                return json.loads(r.read().decode('utf-8-sig'))
+                return json.loads(r.read().decode('utf-8-sig'), strict=False)   # ملفات الحصن فيها أسطر داخل النصوص
         except Exception as e:
             print('retry', url, e, file=sys.stderr)
             if i == 5: raise
@@ -62,6 +62,20 @@ def words(s):
     s = TASH.sub('', s or '')
     s = re.sub('[إأآٱ]', 'ا', s).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
     return re.sub(r'[^ء-ي ]', ' ', s).split()
+
+
+PRES = re.compile('[\uFB50-\uFD3D\uFD50-\uFDF9\uFE70-\uFEFF]')   # أشكال العرض القديمة في ملفات المصدر تُردّ لحروفها (لا تغيير في اللفظ)
+TFIX = {'مترلا': 'منزلا', 'دعاء ُلبْس': 'دعاء لُبْس', 'أو ُ غلب': 'أو غُلب'}   # أخطاء طباعة في عناوين الأبواب فقط
+
+
+def clean(s):
+    return re.sub(r'[ \t]+', ' ', PRES.sub(lambda m: unicodedata.normalize('NFKC', m.group()), s or '')).strip()
+
+
+def title(s):
+    s = clean(s)
+    for a, b in TFIX.items(): s = s.replace(a, b)
+    return s
 
 
 def grams(w, n=3):
@@ -124,14 +138,14 @@ def main():
 
     # ---- حصن المسلم ----
     har, hen = hisn('ar'), hisn('en')
-    en_t = {str(c['ID']): c['TITLE'].strip() for c, _ in hen}
-    en_x = {str(x['ID']): (x.get('TRANSLATED_TEXT') or '').strip() for _, its in hen for x in its}
+    en_t = {str(c['ID']): clean(c['TITLE']) for c, _ in hen}
+    en_x = {str(x['ID']): clean(x.get('TRANSLATED_TEXT')) for _, its in hen for x in its}
     eg = [(i, grams(words(h.get('hadeeth')))) for i, h in ar.items()]
     ch, match = [], {}
     for c, its in har:
         rows = []
         for x in its:
-            iid, txt = str(x['ID']), (x.get('ARABIC_TEXT') or '').strip()
+            iid, txt = str(x['ID']), clean(x.get('ARABIC_TEXT'))
             g = grams(words(txt)); best = None
             if len(g) >= 2 and iid not in NOMATCH and '﴿' not in txt:
                 for i, tg in eg:
@@ -142,13 +156,14 @@ def main():
             if hid:
                 match[iid] = hid
                 print('MATCH', iid, '->', hid, f'{best[1]}/{len(g)}', '|', txt[:60], '||', (ar[hid].get('title') or '')[:70])
-            rows.append([iid, txt, int(x.get('REPEAT') or 1), hid, ar[hid].get('attribution') if hid else '', ar[hid].get('grade') if hid else ''])
-        ch.append([str(c['ID']), c['TITLE'].strip(), rows])
+            en = 1 if en_x.get(iid) or (hid and 'en' in (ar[hid].get('translations') or [])) else 0
+            rows.append([iid, txt, int(x.get('REPEAT') or 1), hid, ar[hid].get('attribution') if hid else '', ar[hid].get('grade') if hid else '', en])
+        ch.append([str(c['ID']), title(c['TITLE']), rows])
     n_h = sum(len(c[2]) for c in ch)
     print('hisn items', n_h, 'chapters', len(ch), 'matched', len(match))
     if n_h < 200: sys.exit('hisn looks incomplete')
     for c in subs:
-        rows = [['e' + i, ar[i].get('hadeeth'), 1, i, ar[i].get('attribution'), ar[i].get('grade')] for i in cat_ids[c['id']] if i in ar]
+        rows = [['e' + i, ar[i].get('hadeeth'), 1, i, ar[i].get('attribution'), ar[i].get('grade'), 1 if 'en' in (ar[i].get('translations') or []) else 0] for i in cat_ids[c['id']] if i in ar]
         if rows: ch.append(['e' + c['id'], c['title'], rows])
     total = sum(len(c[2]) for c in ch)
     save('ar.json', {'src': ['حصن المسلم', 'HadeethEnc.com'], 'fetched': stamp, 'n': total, 'ch': ch}, total)
