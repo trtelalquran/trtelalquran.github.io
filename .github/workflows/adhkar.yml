@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['adhkar/fetch_adhkar.py']
+    paths: ['adhkar/fetch_adhkar.py', 'adhkar/titles/**']
 permissions:
   contents: write
 concurrency: { group: adhkar, cancel-in-progress: false }
