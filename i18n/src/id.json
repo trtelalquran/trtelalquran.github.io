@@ -1,6 +1,7 @@
 {
  "name": "Bahasa Indonesia", "dir": "ltr", "loc": "id-ID", "script": "latin",
  "t": {
+    "adT": "Doa & Zikir", "adPh": "Cari dengan kata atau makna", "adNone": "Tidak ada hasil", "adCnt": "Penghitung", "adFree": "Penghitung bebas", "adTarget": "Jumlah", "adReset": "Atur ulang", "adNoLim": "Tanpa batas", "adTap": "Sentuh di mana saja untuk menghitung", "adSnd": "Bunyi saat jumlah tercapai", "adSrc": "Sumber: “Hisnul Muslim” karya Syekh Sa’id bin Ali bin Wahf al-Qahthani, dan Ensiklopedia Hadis Nabi", "adHisn": "Sumber: Hisnul Muslim", "adEnc": "Dari Ensiklopedia Hadis Nabi", "adShL": "Bagikan zikir", "adMean": "Sesuai makna",
     "tdT": "Tadabur", "tdH": "Faedah ayat-ayat di halaman ini", "tdShL": "Bagikan faedah",
     "ayPrev": "Ayat sebelumnya",
     "ayNext": "Ayat berikutnya",

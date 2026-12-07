@@ -1,6 +1,7 @@
 {
  "name": "Filipino", "dir": "ltr", "loc": "fil-PH", "script": "latin",
  "t": {
+    "adT": "Mga Dua at Dhikr", "adPh": "Maghanap ayon sa salita o kahulugan", "adNone": "Walang resulta", "adCnt": "Pambilang", "adFree": "Malayang pambilang", "adTarget": "Bilang", "adReset": "I-reset", "adNoLim": "Walang hangganan", "adTap": "Pindutin kahit saan para magbilang", "adSnd": "Tunog kapag naabot ang bilang", "adSrc": "Mga pinagmulan: “Hisn al-Muslim” ni Sheikh Sa‘id ibn Ali ibn Wahf al-Qahtani, at ang Ensiklopedya ng mga Hadith ng Propeta", "adHisn": "Pinagmulan: Hisn al-Muslim", "adEnc": "Mula sa Ensiklopedya ng mga Hadith ng Propeta", "adShL": "Ibahagi ang dhikr", "adMean": "Tumutugma sa kahulugan",
     "tdT": "Pagninilay", "tdH": "Mga aral ng mga talata sa pahinang ito", "tdShL": "Ibahagi ang mga aral",
     "ayPrev": "Nakaraang talata",
     "ayNext": "Susunod na talata",

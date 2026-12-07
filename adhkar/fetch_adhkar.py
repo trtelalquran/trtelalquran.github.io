@@ -25,8 +25,10 @@ HISN = 'http://www.hisnmuslim.com/api/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 ENC_ROOT = '268'            # فقه الأدعية والأذكار
-MATCH_MORE = ['278', '279']  # فضائل الذكر، فضل الدعاء: للمطابقة مع الحصن فقط
-NOMATCH = set()             # (id الذكر في الحصن) مطابقات آلية رُفضت بعد المراجعة
+# المطابقة الآلية: 80% فأكثر من ألفاظ الذكر (ثلاثيات) موجودة في حديث الموسوعة، والذكر 7 كلمات فأكثر. وما دون ذلك يُطبع NEAR للمراجعة.
+NOMATCH = {'15'}            # (id الذكر في الحصن) مطابقات آلية رُفضت بعد المراجعة: 15 ذكر بعد الوضوء طابق لفظه حديث كفارة المجلس
+# مطابقات صحيحة دون الحد الآلي، أُثبتت بعد مراجعة اللفظ (id الذكر في الحصن → رقم الحديث في الموسوعة)
+FORCE = {'77': '3008', '92': '5517', '94': '5508', '97': '66086', '152': '6273', '179': '66011', '217': '6003', '252': '5382', '254': '5516', '256': '5507'}
 UA = {'User-Agent': 'Mozilla/5.0 (static-site sync)', 'Accept': 'application/json'}
 
 
@@ -94,7 +96,7 @@ def hisn(lang):
         j = fetch(f'{HISN}{lang}/{c["ID"]}.json', soft=lang != 'ar')   # ملف ترجمة تالف في المصدر: يبقى بابه بالعربية
         return c, list(j.values())[0] if j else []
     with ThreadPoolExecutor(4) as ex:
-        return sorted(ex.map(one, idx), key=lambda x: int(x[0]['ID']))
+        return list(ex.map(one, idx))   # بترتيب المصدر: أذكار الصباح والمساء ثم النوم ثم بقية الأبواب
 
 
 def ids_of(cat):
@@ -132,7 +134,8 @@ def main():
     for c in subs:
         cat_ids[c['id']] = [i for i in cat_ids[c['id']] if not (i in seen or seen.add(i))]
         order += cat_ids[c['id']]
-    more = [i for m in MATCH_MORE for i in ids_of(m) if i not in seen and not seen.add(i)]
+    # بقية الموسوعة كلها للمطابقة مع أذكار الحصن فقط (لا تُعرض)
+    more = [i for r in get('categories/roots/', language='ar') for i in ids_of(r['id']) if i not in seen and not seen.add(i)]
 
     def one_ar(i):
         try: return get('hadeeths/one/', language='ar', id=i)
@@ -156,7 +159,10 @@ def main():
                 for i, tg in eg:
                     k = len(g & tg)
                     if k and (best is None or k > best[1]): best = (i, k)
-                if best and best[1] / len(g) < 0.6: best = None
+                if best and (best[1] / len(g) < 0.8 or len(g) < 5):
+                    if best[1] / len(g) >= 0.6: print('NEAR', iid, '->', best[0], f'{best[1]}/{len(g)}', '|', txt[:60], '||', (ar[best[0]].get('title') or '')[:70])
+                    best = None
+            if FORCE.get(iid) in ar: best = (FORCE[iid], 0)
             hid = best[0] if best else 0
             if hid:
                 match[iid] = hid
@@ -190,8 +196,7 @@ def main():
     back = {}
     for iid, hid in match.items(): back.setdefault(hid, []).append(iid)
     for l in want:
-        try: ct = {c['id']: c['title'] for c in get('categories/list/', language=l)}
-        except Exception as e: print('FAIL cats', l, e); ct = {}
+        ct = {c['id']: c['title'] for c in (fetch(API + 'categories/list/?language=' + l, soft=True) or [])}
         titles = {'e' + c['id']: ct[c['id']] for c in subs if ct.get(c['id'])}
         try: titles.update(json.load(open(os.path.join(HERE, 'titles', l + '.json'), encoding='utf-8')))
         except Exception: pass
