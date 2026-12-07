@@ -1,0 +1,195 @@
+# -*- coding: utf-8 -*-
+"""يبني بيانات قسم «الأدعية والأذكار» (قرار أيوب 2026-12-07): حصن المسلم كاملًا + تصنيف «فقه الأدعية والأذكار» من موسوعة الأحاديث.
+
+التشغيل من GitHub Actions (المصدران محجوبان عن بعض الشبكات):  python adhkar/fetch_adhkar.py
+
+المصادر:
+- hisnmuslim.com/api: نص «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني بأبوابه وعدد التكرار، بالعربية والإنجليزية. يُنقل كما هو.
+- HadeethEnc.com: أحاديث التصنيف 268 وفروعه (الصحيح والحسن فقط) بنصها وتخريجها ودرجتها وشرحها وترجماتها، كما هي حرفيًا.
+  شروطها: ذكرها مصدرًا بوضوح، وعدم تعديل النص، وبقاؤه مجانيًا.
+- كل ذكر في الحصن يُطابَق آليًا مع حديثه في الموسوعة (تطابق ألفاظ صارم)؛ إن وُجد أخذ منها الدرجة والشرح والترجمات، وإلا بقي بنص الكتاب.
+  المطابقات تُطبع في سجل التشغيل (MATCH) للمراجعة، وما يُرفض منها يوضع في NOMATCH.
+
+الناتج:
+  adhkar/ar.json    = {"src", "fetched", "ch": [[رقم الباب, عنوانه, [[id, النص, التكرار, رقم حديث الموسوعة أو 0, التخريج, الدرجة], ...]], ...]}
+  adhkar/<lang>.json = {"ch": {رقم الباب: عنوانه}, "it": {id: [الترجمة, التخريج, الدرجة]}}
+  adhkar/x-<lang>.json = {رقم حديث الموسوعة: الشرح}   (يُحمَّل عند طلب الشرح أو البحث بالمعنى فقط)
+أبواب الحصن أرقامها كما في الكتاب، وأبواب الموسوعة «e<رقم التصنيف>» وعناصرها «e<رقم الحديث>».
+عناوين أبواب الحصن بغير العربية والإنجليزية من adhkar/titles/<lang>.json إن وُجد (ترجمة بالمعنى مراجَعة)، وإلا تبقى بالإنجليزية.
+"""
+import json, os, re, sys, time, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+
+API = 'https://hadeethenc.com/api/v1/'
+HISN = 'http://www.hisnmuslim.com/api/'
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ENC_ROOT = '268'            # فقه الأدعية والأذكار
+MATCH_MORE = ['278', '279']  # فضائل الذكر، فضل الدعاء: للمطابقة مع الحصن فقط
+NOMATCH = set()             # (id الذكر في الحصن) مطابقات آلية رُفضت بعد المراجعة
+UA = {'User-Agent': 'Mozilla/5.0 (static-site sync)', 'Accept': 'application/json'}
+
+
+def fetch(url):
+    for i in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return json.loads(r.read().decode('utf-8-sig'))
+        except Exception as e:
+            print('retry', url, e, file=sys.stderr)
+            if i == 5: raise
+            time.sleep(3 * (i + 1))
+
+
+def get(path, **q):
+    return fetch(API + path + ('?' + urllib.parse.urlencode(q) if q else ''))
+
+
+def ok_grade(g):
+    g = (g or '').strip()
+    return bool(re.match(r'^(صحيح|حسن)', g)) and not re.search(r'ضعيف|موضوع|منكر|باطل', g)
+
+
+def site_langs():
+    s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    return [x[0] for x in json.loads(re.search(r'/\*LANGS\*/(.*?)/\*/LANGS\*/', s, re.S).group(1))]
+
+
+TASH = re.compile(r'[ؐ-ًؚ-ٰٟۖ-ۭـ]')
+
+
+def words(s):
+    s = TASH.sub('', s or '')
+    s = re.sub('[إأآٱ]', 'ا', s).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي')
+    return re.sub(r'[^ء-ي ]', ' ', s).split()
+
+
+def grams(w, n=3):
+    return {' '.join(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def hisn(lang):
+    idx = list(fetch(f'{HISN}{lang}/husn_{lang}.json').values())[0]
+
+    def one(c):
+        j = fetch(f'{HISN}{lang}/{c["ID"]}.json')
+        return c, list(j.values())[0]
+    with ThreadPoolExecutor(4) as ex:
+        return sorted(ex.map(one, idx), key=lambda x: int(x[0]['ID']))
+
+
+def ids_of(cat):
+    out, page = [], 1
+    while True:
+        r = get('hadeeths/list/', language='ar', category_id=cat, page=page, per_page=100)
+        out += [h['id'] for h in r.get('data', [])]
+        m = r.get('meta', {})
+        if int(m.get('current_page', page)) >= int(m.get('last_page', page)): break
+        page += 1
+    return out
+
+
+def save(name, data, count, floor=0.8):
+    fn = os.path.join(HERE, name)
+    try: old = json.load(open(fn, encoding='utf-8'))
+    except Exception: old = None
+    if old is not None:
+        cmp = dict(old); cmp.pop('fetched', None); new = dict(data); new.pop('fetched', None)
+        if cmp == new: return
+        oc = old.get('n', 0) if isinstance(old, dict) else 0
+        if oc and count < oc * floor: print('KEEP OLD', name, oc, '->', count); return
+    with open(fn, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
+
+
+def main():
+    stamp = time.strftime('%Y-%m-%d')
+    # ---- الموسوعة: فروع التصنيف 268 بترتيبها ----
+    cats = get('categories/list/', language='ar')
+    subs = [c for c in cats if str(c.get('parent_id')) == ENC_ROOT]
+    if not subs: sys.exit('no sub categories under ' + ENC_ROOT)
+    cat_ids = {c['id']: ids_of(c['id']) for c in subs}
+    seen, order = set(), []
+    for c in subs:
+        cat_ids[c['id']] = [i for i in cat_ids[c['id']] if not (i in seen or seen.add(i))]
+        order += cat_ids[c['id']]
+    more = [i for m in MATCH_MORE for i in ids_of(m) if i not in seen and not seen.add(i)]
+
+    def one_ar(i):
+        try: return get('hadeeths/one/', language='ar', id=i)
+        except Exception as e: print('FAIL ar', i, e); return None
+    with ThreadPoolExecutor(6) as ex:
+        ar = {h['id']: h for h in ex.map(one_ar, order + more) if h and ok_grade(h.get('grade'))}
+    print('enc kept', len(ar), 'of', len(order) + len(more))
+
+    # ---- حصن المسلم ----
+    har, hen = hisn('ar'), hisn('en')
+    en_t = {str(c['ID']): c['TITLE'].strip() for c, _ in hen}
+    en_x = {str(x['ID']): (x.get('TRANSLATED_TEXT') or '').strip() for _, its in hen for x in its}
+    eg = [(i, grams(words(h.get('hadeeth')))) for i, h in ar.items()]
+    ch, match = [], {}
+    for c, its in har:
+        rows = []
+        for x in its:
+            iid, txt = str(x['ID']), (x.get('ARABIC_TEXT') or '').strip()
+            g = grams(words(txt)); best = None
+            if len(g) >= 2 and iid not in NOMATCH and '﴿' not in txt:
+                for i, tg in eg:
+                    k = len(g & tg)
+                    if k and (best is None or k > best[1]): best = (i, k)
+                if best and best[1] / len(g) < 0.6: best = None
+            hid = best[0] if best else 0
+            if hid:
+                match[iid] = hid
+                print('MATCH', iid, '->', hid, f'{best[1]}/{len(g)}', '|', txt[:60], '||', (ar[hid].get('title') or '')[:70])
+            rows.append([iid, txt, int(x.get('REPEAT') or 1), hid, ar[hid].get('attribution') if hid else '', ar[hid].get('grade') if hid else ''])
+        ch.append([str(c['ID']), c['TITLE'].strip(), rows])
+    n_h = sum(len(c[2]) for c in ch)
+    print('hisn items', n_h, 'chapters', len(ch), 'matched', len(match))
+    if n_h < 200: sys.exit('hisn looks incomplete')
+    for c in subs:
+        rows = [['e' + i, ar[i].get('hadeeth'), 1, i, ar[i].get('attribution'), ar[i].get('grade')] for i in cat_ids[c['id']] if i in ar]
+        if rows: ch.append(['e' + c['id'], c['title'], rows])
+    total = sum(len(c[2]) for c in ch)
+    save('ar.json', {'src': ['حصن المسلم', 'HadeethEnc.com'], 'fetched': stamp, 'n': total, 'ch': ch}, total)
+    used = [i for i in ar if i in order or i in match.values()]
+    save('x-ar.json', {'n': len(used), 'x': {i: ar[i].get('explanation') or '' for i in used}}, len(used))
+
+    # ---- الترجمات ----
+    want = [l for l in site_langs() if l != 'ar']
+    jobs = [(l, i) for i in used for l in want if l in (ar[i].get('translations') or [])]
+    print('translation requests', len(jobs))
+
+    def one(j):
+        try: return j, get('hadeeths/one/', language=j[0], id=j[1])
+        except Exception as e: print('FAIL', j, e); return j, None
+    got = {}
+    with ThreadPoolExecutor(6) as ex:
+        for (l, i), h in ex.map(one, jobs):
+            if h and h.get('hadeeth'): got.setdefault(l, {})[i] = h
+    back = {}
+    for iid, hid in match.items(): back.setdefault(hid, []).append(iid)
+    for l in want:
+        try: ct = {c['id']: c['title'] for c in get('categories/list/', language=l)}
+        except Exception as e: print('FAIL cats', l, e); ct = {}
+        titles = {'e' + c['id']: ct[c['id']] for c in subs if ct.get(c['id'])}
+        try: titles.update(json.load(open(os.path.join(HERE, 'titles', l + '.json'), encoding='utf-8')))
+        except Exception: pass
+        if l == 'en': titles.update(en_t)
+        it = {}
+        for i, h in got.get(l, {}).items():
+            row = [h.get('hadeeth'), h.get('attribution'), h.get('grade')]
+            if i in order: it['e' + i] = row
+            for iid in back.get(i, []): it[iid] = row
+        if l == 'en':
+            for iid, t in en_x.items():
+                if t: it[iid] = [t, (it.get(iid) or ['', '', ''])[1], (it.get(iid) or ['', '', ''])[2]]
+        if not it and not titles: continue
+        save(l + '.json', {'fetched': stamp, 'n': len(it), 'ch': titles, 'it': it}, len(it))
+        xs = {i: h.get('explanation') or '' for i, h in got.get(l, {}).items() if h.get('explanation')}
+        if xs: save('x-' + l + '.json', {'n': len(xs), 'x': xs}, len(xs))
+        print(l, len(it), len(xs))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,32 @@
+name: Adhkar sync
+# يبني بيانات قسم «الأدعية والأذكار»: حصن المسلم كاملًا + أدعية وأذكار HadeethEnc.com (قرار أيوب 2026-12-07).
+# تحديث شهري تلقائي يوم 4 من كل شهر 03:40 بتوقيت غرينتش، ينشر على main مباشرة مثل أحاديث الموسوعة.
+on:
+  schedule:
+    - cron: '40 3 4 * *'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['adhkar/fetch_adhkar.py']
+permissions:
+  contents: write
+concurrency: { group: adhkar, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Fetch
+        run: python adhkar/fetch_adhkar.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A adhkar
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "الأدعية والأذكار: تحديث البيانات ($(date +%Y-%m-%d))"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
