@@ -3,6 +3,19 @@
    - التلاوة المحفوظة تُخزَّن في Cache Storage («trtel-audio-v1») بمفتاح رابط الأرشيف، ويشغّلها sw.js من الجهاز.
    - البيانات الصغيرة في localStorage: off:items (المحفوظ)، off:groups (القوائم)، fav (المفضلة)، off:pos (المواضع).
    النصوص: العربية والإنجليزية هنا، وباقي اللغات في i18n/o/<code>.js (يبنيها build_seo_pages.py من i18n/src/<code>.json → o). */
+/* عدّاد الزيارات (2026-12-07): Cloudflare Web Analytics بلا كوكيز ولا تخزين على الجهاز.
+   للموقع فقط: لا يعمل داخل تطبيق ترتيل (TrtelNative أو TrtelApp/1 في وصف المتصفح) ولا داخل الإطارات ولا محليًا. */
+(function () {
+  try {
+    if (window.top !== window || window.TrtelApp || window.TrtelNative || /TrtelApp\//.test(navigator.userAgent)) return;
+    if (!/(^|\.)trtel\.vip$|\.pages\.dev$|\.netlify\.app$/.test(location.hostname) || document.querySelector('script[data-cf-beacon]')) return;
+    const s = document.createElement('script');
+    s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', '{"token":"bd6ae55109a5461994f84c8da392da41"}');
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
+
 (function () {
   if (window.TrtelOff) return;
   const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', AUDIO = 'trtel-audio-v1';
