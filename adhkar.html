@@ -70,6 +70,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .src a{color:inherit}
 .msg{padding:26px 10px;text-align:center;color:var(--mut)}
 [hidden]{display:none!important}
+.gotop{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2,var(--bg));color:var(--rec);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.gotop.on{opacity:1;transform:none;pointer-events:auto}.gotop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -99,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   /* نصوص الواجهة: العربية هنا، وغيرها من i18n/<لغة>.js (مفاتيح ad*) */
   const AR = { adT: 'الأدعية والأذكار', adPh: 'ابحث بكلمة أو بمعنى', adNone: 'لا توجد نتائج', adCnt: 'العدّاد', adFree: 'عدّاد حر', adTarget: 'العدد', adReset: 'تصفير', adNoLim: 'بلا حد',
     adTap: 'المس أي مكان للعدّ', adSnd: 'صوت عند بلوغ العدد', adSrc: 'المصادر: «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، وموسوعة الأحاديث النبوية', adHisn: 'المصدر: حصن المسلم',
-    adEnc: 'من موسوعة الأحاديث النبوية', adShL: 'شارك الذكر', adMean: 'يطابق المعنى', hdMore: 'الشرح', hdSrc: 'المصدر: موسوعة الأحاديث النبوية', back: 'رجوع', close: 'إغلاق' };
+    adEnc: 'من موسوعة الأحاديث النبوية', adShL: 'شارك الذكر', adTop: 'أعلى الصفحة', adMean: 'يطابق المعنى', hdMore: 'الشرح', hdSrc: 'المصدر: موسوعة الأحاديث النبوية', back: 'رجوع', close: 'إغلاق' };
   let TRL = null;
   if (lang !== 'ar') { TRL = top_.TRL || null; for (const l of [lang, LG && LG[3], 'en']) { if (TRL || !l || l === 'ar') break; try { await js(window, 'i18n/' + l + '.js'); TRL = window.TRL || null; } catch (e) {} } }
   const T = k => (TRL && TRL.t && TRL.t[k]) || AR[k] || k;
@@ -221,16 +223,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   /* ---------- المشاركة: صورة بثيم المستخدم كبطاقات الموقع (hadith/share.js)، والأسود والأبيض يأخذ الداكن ---------- */
   function share(i, l, text, mt) {
-    const W = top_, dk = root.dataset.theme === 'dark', r = l === 'ar' ? null : tr(i, l), att = i.h ? (r ? r[1] : i.att) : '', gr = i.h ? (r ? r[2] : i.gr) : '';
+    /* المشاركة من نافذة الصفحة الأم: فيها جسر المشاركة في التطبيق، والقسم داخل إطار (كان الزر لا يعمل في التطبيق، أيوب 2026-12-08) */
+    const W = top_, N = W.navigator, dk = root.dataset.theme === 'dark', r = l === 'ar' ? null : tr(i, l), att = i.h ? (r ? r[1] : i.att) : '', gr = i.h ? (r ? r[2] : i.gr) : '';
     const src = i.h ? 'https://hadeethenc.com/' + l + '/browse/hadith/' + i.h : 'https://trtel.vip/', title = T('adT');
     const plain = () => { const t = text + '\n' + [att, gr].filter(Boolean).join(' · ') + '\n' + (i.h ? T('hdSrc') + ' (HadeethEnc.com)\n' + src : T('adHisn')) + '\nwww.Trtel.Vip';
-      if (navigator.share) navigator.share({ title, text: t }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); };
+      if (N.share) N.share({ title, text: t }).catch(() => {}); else if (N.clipboard) N.clipboard.writeText(t).catch(() => {}); };
     Promise.all([js(W, 'hadith/qr.js'), js(W, 'hadith/share.js?v=4')]).then(() => W.trShareCard({ title, uiDir: root.dir, text, att, grade: gr, dir: isRtl(l) ? 'rtl' : 'ltr', lang: l,
       logo: new URL(dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2', location.href).href, siteName: ui === 'ar' ? 'ترتيل' : 'Trtel', tagline: ui === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'),
       siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live, srcUrl: src, srcLine: i.h ? T('hdSrc') : T('adHisn') })).then(blob => {
       if (!blob) return plain();
-      const f = new File([blob], 'trtel-adhkar-' + i.id + '.png', { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title, text: 'www.Trtel.Vip' }).catch(() => {});
+      const f = new W.File([blob], 'trtel-adhkar-' + i.id + '.png', { type: 'image/png' });
+      if (N.canShare && N.canShare({ files: [f] })) return N.share({ files: [f], title, text: 'www.Trtel.Vip' }).catch(() => {});
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4e3);
     }).catch(plain);
   }
@@ -275,6 +278,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     try { W.TrtelNative && W.TrtelNative.counter && W.TrtelNative.counter(true); } catch (e) {}
     try { W.navigator.wakeLock && W.navigator.wakeLock.request('screen').then(x => { wl = x; if (!o.isConnected) x.release(); }).catch(() => {}); } catch (e) {}
   }
+  /* سهم أعلى الصفحة: يظهر لمن نزل بعيدًا ثم سحب للأعلى، ويختفي عند النزول أو قرب البداية (أيوب 2026-12-08). مستمع تمرير فقط، بلا مؤقتات */
+  (() => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gotop'; b.setAttribute('aria-label', T('adTop')); b.title = T('adTop');
+    b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>'; document.body.appendChild(b);
+    let y0 = scrollY; b.onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); b.classList.remove('on'); };
+    addEventListener('scroll', () => { const y = scrollY, d = y - y0; if (Math.abs(d) < 6) return; y0 = y;
+      b.classList.toggle('on', d < 0 && y > innerHeight * 1.5); }, { passive: true });
+    addEventListener('hashchange', () => b.classList.remove('on')); })();
 })();
 </script>
 </body>
