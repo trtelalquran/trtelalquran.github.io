@@ -1,7 +1,7 @@
 {
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
-    "adT": "Ducooyin iyo Adkaar", "adPh": "Ku raadi eray ama macne", "adNone": "Natiijo ma jirto", "adCnt": "Tiriye", "adFree": "Tiriye xor ah", "adTarget": "Tirada", "adReset": "Dib u bilow", "adNoLim": "Xad la’aan", "adTap": "Taabo meel kasta si aad u tiriso", "adSnd": "Cod marka tirada la gaaro", "adSrc": "Ilaha: «Xisnul Muslim» ee Sheekh Saciid bin Cali bin Wahf al-Qaxdaani, iyo Mawsuucada Axaadiista Nabiga", "adHisn": "Isha: Xisnul Muslim", "adEnc": "Laga soo qaaday Mawsuucada Axaadiista Nabiga", "adShL": "La wadaag dikriga", "adMean": "Wuxuu u dhigmaa macnaha",
+    "adT": "Ducooyin iyo Adkaar", "adPh": "Ku raadi eray ama macne", "adNone": "Natiijo ma jirto", "adCnt": "Tiriye", "adFree": "Tiriye xor ah", "adTarget": "Tirada", "adReset": "Dib u bilow", "adNoLim": "Xad la’aan", "adTap": "Taabo meel kasta si aad u tiriso", "adSnd": "Cod marka tirada la gaaro", "adSrc": "Ilaha: «Xisnul Muslim» ee Sheekh Saciid bin Cali bin Wahf al-Qaxdaani, iyo Mawsuucada Axaadiista Nabiga", "adHisn": "Isha: Xisnul Muslim", "adEnc": "Laga soo qaaday Mawsuucada Axaadiista Nabiga", "adShL": "La wadaag dikriga", "adTop": "Ku noqo xagga sare", "hfN": "Far naskh", "hfS": "Far caadi ah", "adMean": "Wuxuu u dhigmaa macnaha",
     "tdT": "Ka fiirsasho", "tdH": "Faa'iidooyinka aayadaha boggan", "tdShL": "La wadaag faa'iidooyinka",
     "ayPrev": "Aayaddii hore",
     "ayNext": "Aayadda xigta",

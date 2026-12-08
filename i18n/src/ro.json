@@ -1,7 +1,7 @@
 {
  "name": "Română", "dir": "ltr", "loc": "ro-RO", "script": "latin",
  "t": {
-    "adT": "Rugi și adhkar", "adPh": "Caută după cuvânt sau sens", "adNone": "Niciun rezultat", "adCnt": "Contor", "adFree": "Contor liber", "adTarget": "Număr", "adReset": "Resetează", "adNoLim": "Fără limită", "adTap": "Atinge oriunde pentru a număra", "adSnd": "Sunet la atingerea numărului", "adSrc": "Surse: „Hisn al-Muslim” (Fortăreața musulmanului) de șeicul Sa‘id ibn Ali ibn Wahf al-Qahtani și Enciclopedia hadisurilor profetice", "adHisn": "Sursă: Hisn al-Muslim", "adEnc": "Din Enciclopedia hadisurilor profetice", "adShL": "Distribuie dhikr-ul", "adMean": "Corespunde sensului",
+    "adT": "Rugi și adhkar", "adPh": "Caută după cuvânt sau sens", "adNone": "Niciun rezultat", "adCnt": "Contor", "adFree": "Contor liber", "adTarget": "Număr", "adReset": "Resetează", "adNoLim": "Fără limită", "adTap": "Atinge oriunde pentru a număra", "adSnd": "Sunet la atingerea numărului", "adSrc": "Surse: „Hisn al-Muslim” (Fortăreața musulmanului) de șeicul Sa‘id ibn Ali ibn Wahf al-Qahtani și Enciclopedia hadisurilor profetice", "adHisn": "Sursă: Hisn al-Muslim", "adEnc": "Din Enciclopedia hadisurilor profetice", "adShL": "Distribuie dhikr-ul", "adTop": "Înapoi sus", "hfN": "Font naskh", "hfS": "Font simplu", "adMean": "Corespunde sensului",
     "tdT": "Meditație", "tdH": "Învățăminte din versetele acestei pagini", "tdShL": "Distribuie învățămintele",
     "ayPrev": "Versetul anterior",
     "ayNext": "Versetul următor",

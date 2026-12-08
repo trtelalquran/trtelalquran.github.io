@@ -72,6 +72,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 [hidden]{display:none!important}
 .gotop{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2,var(--bg));color:var(--rec);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
 .gotop.on{opacity:1;transform:none;pointer-events:auto}.gotop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frow{display:flex;gap:8px;align-items:stretch;margin:0 0 10px}.frow .free{flex:1;margin:0}
+.hft{flex:none;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.hft button{width:38px;border-radius:999px;color:var(--mut);font-size:19px;line-height:1;padding:0}.hft button[data-hf="n"]{font-family:var(--display)}.hft button[data-hf="s"]{font-family:var(--body);font-size:16px}
+.hft button[aria-pressed="true"]{background:var(--soft,var(--line));color:var(--ink)}
+html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
 </style>
 </head>
 <body>
@@ -101,7 +106,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   /* نصوص الواجهة: العربية هنا، وغيرها من i18n/<لغة>.js (مفاتيح ad*) */
   const AR = { adT: 'الأدعية والأذكار', adPh: 'ابحث بكلمة أو بمعنى', adNone: 'لا توجد نتائج', adCnt: 'العدّاد', adFree: 'عدّاد حر', adTarget: 'العدد', adReset: 'تصفير', adNoLim: 'بلا حد',
     adTap: 'المس أي مكان للعدّ', adSnd: 'صوت عند بلوغ العدد', adSrc: 'المصادر: «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، وموسوعة الأحاديث النبوية', adHisn: 'المصدر: حصن المسلم',
-    adEnc: 'من موسوعة الأحاديث النبوية', adShL: 'شارك الذكر', adTop: 'أعلى الصفحة', adMean: 'يطابق المعنى', hdMore: 'الشرح', hdSrc: 'المصدر: موسوعة الأحاديث النبوية', back: 'رجوع', close: 'إغلاق' };
+    adEnc: 'من موسوعة الأحاديث النبوية', adShL: 'شارك الذكر', adTop: 'أعلى الصفحة', hfN: 'خط النسخ', hfS: 'خط عادي', adMean: 'يطابق المعنى', hdMore: 'الشرح', hdSrc: 'المصدر: موسوعة الأحاديث النبوية', back: 'رجوع', close: 'إغلاق' };
   let TRL = null;
   if (lang !== 'ar') { TRL = top_.TRL || null; for (const l of [lang, LG && LG[3], 'en']) { if (TRL || !l || l === 'ar') break; try { await js(window, 'i18n/' + l + '.js'); TRL = window.TRL || null; } catch (e) {} } }
   const T = k => (TRL && TRL.t && TRL.t[k]) || AR[k] || k;
@@ -173,10 +178,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   let cur = null;
   const ICN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>';
   const SHR = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
+  /* خط نص الأذكار والأحاديث باختيار المستخدم (أيوب 2026-12-08): n نسخ (الأميري، الافتراضي) أو s خط الواجهة. يثبت في trtel:hf ويسري هنا وفي قبس بالصفحة الأم */
+  const hfDocs = () => [document, top_.document].concat([...top_.document.querySelectorAll('iframe.vf')].map(x => { try { return x.contentDocument; } catch (e) { return null; } })).filter(Boolean);
+  const hfSet = v => { try { localStorage.setItem('trtel:hf', v); } catch (e) {} hfDocs().forEach(d => { d.documentElement.dataset.hf = v; d.querySelectorAll('.hft [data-hf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hf === v)); }); };
+  const hfNow = () => { try { return localStorage.getItem('trtel:hf') === 's' ? 's' : 'n'; } catch (e) { return 'n'; } };
+  root.dataset.hf = hfNow();
+  const hfT = () => { const w = el('div', 'hft'); w.setAttribute('role', 'group'); [['n', 'hfN'], ['s', 'hfS']].forEach(([v, k]) => { const b = el('button'); b.type = 'button'; b.dataset.hf = v; b.textContent = 'أ'; b.setAttribute('aria-label', T(k)); b.title = T(k); b.setAttribute('aria-pressed', hfNow() === v); b.onclick = () => hfSet(v); w.append(b); }); return w; };
   const row = (c, sub) => { const b = el('button', 'li'); b.type = 'button'; const s = el('span'); s.append(c.name); if (c.tl) s.lang = c.tl; if (sub) s.append(sub); b.append(s, el('i', '', c.it.length)); b.onclick = () => { location.hash = 'c' + c.id; }; return b; };
   function home() {
     const L = $('list'); L.textContent = '';
-    const f = el('button', 'free'); f.type = 'button'; f.innerHTML = ICN; f.append(T('adFree')); f.onclick = () => counter(null); L.append(f);
+    const f = el('button', 'free'); f.type = 'button'; f.innerHTML = ICN; f.append(T('adFree')); f.onclick = () => counter(null);
+    const fr = el('div', 'frow'); fr.append(hfT(), f); L.append(fr);
     const b1 = el('div', 'box g2'), b2 = el('div', 'box g2'); CH.forEach(c => (c.enc ? b2 : b1).append(row(c)));
     L.append(b1); if (b2.children.length) L.append(el('p', 'gh', T('adEnc')), b2);
     const s = $('src'); s.textContent = T('adSrc') + ' · '; const a = el('a', '', 'HadeethEnc.com'); a.href = 'https://hadeethenc.com/' + (UL || 'ar') + '/'; a.target = '_blank'; a.rel = 'noopener'; s.append(a);
@@ -247,7 +259,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     o.innerHTML = '<style>#adhC{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body);padding:max(14px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;touch-action:manipulation;outline:0;overflow:hidden}'
       + '#adhC button{font:inherit;color:inherit;background:none;border:1px solid var(--line);cursor:pointer}#adhC .t{display:flex;justify-content:space-between;width:100%;max-width:560px}'
       + '#adhC .i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}#adhC .i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#adhC .i.off{opacity:.45}'
-      + '#adhC .x{max-width:560px;max-height:22vh;overflow:hidden;margin:6px 0 0;text-align:center;font:400 15px/1.7 var(--body);-webkit-mask-image:linear-gradient(#000 80%,transparent)}#adhC .x[lang=ar]{font:400 21px/1.9 var(--display)}'
+      + '#adhC .x{max-width:560px;max-height:22vh;overflow:hidden;margin:6px 0 0;text-align:center;font:400 15px/1.7 var(--body);-webkit-mask-image:linear-gradient(#000 80%,transparent)}#adhC .x[lang=ar]{font:400 21px/1.9 var(--display)}html[data-hf=s] #adhC .x[lang=ar]{font:500 18.5px/1.9 var(--body)}'
       + '#adhC .r{flex:1;min-height:0;display:grid;place-items:center;width:100%}#adhC svg.g{width:min(72vw,52vh,340px);height:auto;overflow:visible}#adhC .g circle{fill:none;stroke-width:5}#adhC .g .a{stroke:var(--line)}#adhC .g .b{stroke:var(--on);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}'
       + '#adhC .g text{fill:var(--ink);font:700 44px var(--body);text-anchor:middle}#adhC .g .s{fill:var(--mut);font:400 9px var(--body);direction:ltr;unicode-bidi:isolate}#adhC.done .g .b{stroke:var(--gold)}'
       + '#adhC .o{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}#adhC .o button{padding:7px 15px;border-radius:999px;font-size:13.5px}#adhC .o button[aria-pressed=true]{background:var(--on);color:var(--on-ink);border-color:var(--on)}'

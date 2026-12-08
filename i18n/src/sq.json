@@ -1,7 +1,7 @@
 {
  "name": "Shqip", "dir": "ltr", "loc": "sq-AL", "script": "latin",
  "t": {
-    "adT": "Lutje dhe dhikre", "adPh": "Kërko me fjalë ose kuptim", "adNone": "Nuk ka rezultate", "adCnt": "Numërues", "adFree": "Numërues i lirë", "adTarget": "Numri", "adReset": "Rivendos", "adNoLim": "Pa kufi", "adTap": "Prek kudo për të numëruar", "adSnd": "Tingull kur arrihet numri", "adSrc": "Burimet: “Hisnul-Muslim” i shejh Seid ibn Ali ibn Vehf el-Kahtanit dhe Enciklopedia e haditheve profetike", "adHisn": "Burimi: Hisnul-Muslim", "adEnc": "Nga Enciklopedia e haditheve profetike", "adShL": "Shpërndaje dhikrin", "adMean": "Përputhet me kuptimin",
+    "adT": "Lutje dhe dhikre", "adPh": "Kërko me fjalë ose kuptim", "adNone": "Nuk ka rezultate", "adCnt": "Numërues", "adFree": "Numërues i lirë", "adTarget": "Numri", "adReset": "Rivendos", "adNoLim": "Pa kufi", "adTap": "Prek kudo për të numëruar", "adSnd": "Tingull kur arrihet numri", "adSrc": "Burimet: “Hisnul-Muslim” i shejh Seid ibn Ali ibn Vehf el-Kahtanit dhe Enciklopedia e haditheve profetike", "adHisn": "Burimi: Hisnul-Muslim", "adEnc": "Nga Enciklopedia e haditheve profetike", "adShL": "Shpërndaje dhikrin", "adTop": "Kthehu në krye", "hfN": "Shkronja nesh", "hfS": "Shkronja e thjeshtë", "adMean": "Përputhet me kuptimin",
     "tdT": "Meditim", "tdH": "Mësime nga ajetet e kësaj faqeje", "tdShL": "Ndaj mësimet",
     "ayPrev": "Ajeti i mëparshëm",
     "ayNext": "Ajeti tjetër",

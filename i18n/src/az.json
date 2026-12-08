@@ -1,7 +1,7 @@
 {
  "name": "Azərbaycanca", "dir": "ltr", "loc": "az-AZ", "script": "latin",
  "t": {
-    "adT": "Dualar və zikrlər", "adPh": "Söz və ya məna ilə axtarın", "adNone": "Nəticə yoxdur", "adCnt": "Sayğac", "adFree": "Sərbəst sayğac", "adTarget": "Say", "adReset": "Sıfırla", "adNoLim": "Limitsiz", "adTap": "Saymaq üçün istənilən yerə toxunun", "adSnd": "Saya çatanda səs", "adSrc": "Mənbələr: Şeyx Səid ibn Əli ibn Vəhf əl-Qəhtaninin «Hisnul-Muslim» kitabı və Peyğəmbər hədisləri ensiklopediyası", "adHisn": "Mənbə: Hisnul-Muslim", "adEnc": "Peyğəmbər hədisləri ensiklopediyasından", "adShL": "Zikri paylaş", "adMean": "Mənaya uyğundur",
+    "adT": "Dualar və zikrlər", "adPh": "Söz və ya məna ilə axtarın", "adNone": "Nəticə yoxdur", "adCnt": "Sayğac", "adFree": "Sərbəst sayğac", "adTarget": "Say", "adReset": "Sıfırla", "adNoLim": "Limitsiz", "adTap": "Saymaq üçün istənilən yerə toxunun", "adSnd": "Saya çatanda səs", "adSrc": "Mənbələr: Şeyx Səid ibn Əli ibn Vəhf əl-Qəhtaninin «Hisnul-Muslim» kitabı və Peyğəmbər hədisləri ensiklopediyası", "adHisn": "Mənbə: Hisnul-Muslim", "adEnc": "Peyğəmbər hədisləri ensiklopediyasından", "adShL": "Zikri paylaş", "adTop": "Yuxarıya qayıt", "hfN": "Nəsx şrifti", "hfS": "Sadə şrift", "adMean": "Mənaya uyğundur",
     "tdT": "Təfəkkür", "tdH": "Bu səhifədəki ayələrin faydalarından", "tdShL": "Faydaları paylaş",
     "ayPrev": "Əvvəlki ayə",
     "ayNext": "Növbəti ayə",
