@@ -246,9 +246,9 @@ html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
 .prv li.nx.tp b{color:inherit!important;text-decoration:underline dotted}
 .prv li.ng,:root[data-skin="blue"] .prv li.ng{grid-column:1/-1;flex-direction:row;justify-content:center;gap:4%;border:0;background:none;min-height:0;padding:.3em 0;font-size:.82em;opacity:1}
 .prv li.ng button{all:unset;cursor:pointer;display:inline-flex;gap:.4em;align-items:baseline;white-space:nowrap}.prv li.ng b{font-size:1.1em}
-.prv li.ng i{width:1px;align-self:stretch;background:var(--line)}
+.prv li.ng i{width:1px;align-self:stretch;background:var(--line)}.prv li.ng{flex-wrap:wrap;row-gap:.2em}.prv li.ng b.fl{display:none}.prv li.ng b.sh{display:inline}/* وقتا الليل بلا ص/م حتى يتسع السطر في الأعمدة الضيقة (2026-12-08) */
 .prv:not([data-s="b"]):not([data-s="c"]) ul{grid-template-rows:repeat(2,minmax(0,1fr)) auto}
-.prv[data-s="c"] ul{padding-bottom:2.4em}.prv[data-s="c"] li.ng{position:absolute;bottom:0;inset-inline:0;font-size:clamp(12px,min(3.2cqw,4.2cqh),26px)}.prv[data-s="c"] li.ng::before{display:none}
+
 /* الشاشة العريضة (السيارة، التابلت الأفقي، الكمبيوتر): العدّاد جهة والأوقات عمودان بجانبه */
 @container (min-aspect-ratio:13/10){
   .prv .in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:4cqw}
@@ -279,6 +279,7 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 .prv[data-s="b"] ul{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:0}
 .prv[data-s="b"] li{flex-direction:row;justify-content:space-between;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:0 4%;min-height:clamp(28px,7.6cqh,84px);font-size:clamp(14px,min(4.6cqw,3.2cqh),34px)}
 :root[data-skin="blue"] .prv[data-s="b"] li:not(.nx){background:none;border-color:var(--line)}
+.prv[data-s="b"] li.ng{font-size:.7em;border:0;min-height:0;padding:.5em 4% 0}   /* سطر الليل أصغر من سطور الصلوات حتى لا يلتف (2026-12-08) */
 .prv[data-s="b"] li:last-child{border-bottom:0}
 .prv[data-s="b"] li.nx{background:var(--rec);border-radius:clamp(10px,2.4vmin,18px);border-bottom-color:transparent}
 :root[data-theme="dark"] .prv[data-s="b"] li.nx{background:var(--gold)}
@@ -287,10 +288,10 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 .prv[data-s="c"] .lf em{font-size:clamp(44px,min(21cqw,26cqh),280px)}
 .prv[data-s="c"] .nm{font-size:clamp(20px,min(8cqw,9cqh),90px)}
 .prv[data-s="c"] ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:1.5cqmin 0;position:relative}
-.prv[data-s="c"] ul::before{content:"";position:absolute;inset-inline:8.33%;top:50%;height:2px;background:var(--line)}
+.prv[data-s="c"] ul{grid-auto-rows:auto;align-content:center;row-gap:1.2em}/* خط الزمن يُرسم من كل صلاة لا من القائمة، حتى يبقى على النقاط مع سطر الليل تحتها (أيوب 2026-12-08) */.prv[data-s="c"] li:not(.ng)::after{content:"";position:absolute;top:50%;inset-inline:0;height:2px;margin-top:-1px;background:var(--line);z-index:0}.prv[data-s="c"] li:first-child::after{inset-inline-start:50%}.prv[data-s="c"] li:nth-child(6)::after{inset-inline-end:50%}.prv[data-s="c"] li.ng{font-size:clamp(12px,min(3.2cqw,4.2cqh),26px);padding:0}.prv[data-s="c"] li.ng::before{display:none}
 .prv[data-s="c"] li,:root[data-skin="blue"] .prv[data-s="c"] li{border:0;background:none;border-radius:0;gap:1.5em;position:relative;padding:.2em 0;font-size:clamp(12px,min(3.4cqw,4.6cqh),30px)}
 .prv[data-s="c"] li b.fl{display:none}.prv[data-s="c"] li b.sh{display:block}
-.prv[data-s="c"] li::before{content:"";position:absolute;top:50%;left:50%;width:.7em;height:.7em;margin:-.35em 0 0 -.35em;border-radius:50%;background:var(--bg,#fff);border:2px solid var(--mut);box-sizing:border-box}
+.prv[data-s="c"] li::before{content:"";position:absolute;top:50%;left:50%;width:.7em;height:.7em;margin:-.35em 0 0 -.35em;border-radius:50%;background:var(--bg,#fff);border:2px solid var(--mut);box-sizing:border-box;z-index:1}
 .prv[data-s="c"] li.ps::before{background:var(--mut)}
 .prv[data-s="c"] li.nx,.prv[data-s="c"] li.nx b{background:none;color:var(--rec)}
 .prv[data-s="c"] li.nx::before{width:1.1em;height:1.1em;margin:-.55em 0 0 -.55em;background:var(--rec);border-color:var(--rec)}
@@ -309,6 +310,8 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
   .prv[data-s="c"] li{font-size:clamp(12px,min(2.4cqw,5cqh),30px)}
   .prv .pvh{grid-column:1/-1}
 }
+/* الخط الزمني في شاشة قصيرة (سيارة، جوال بالعرض): يُضغط حتى لا تتراكب الأوقات على العدّاد (2026-12-08) */
+@container (max-height:300px){.prv[data-s="c"] .in{gap:1cqmin}.prv[data-s="c"] .pve{display:none}.prv[data-s="c"] ul{padding:0;row-gap:.3em}.prv[data-s="c"] li{gap:.75em;padding:0}.prv[data-s="c"] .lf em{font-size:clamp(28px,min(21cqw,20cqh),280px)}.prv[data-s="c"] .nm{font-size:clamp(16px,min(8cqw,10cqh),90px);line-height:1.1}.prv[data-s="c"] .lf{line-height:1.2}}
 /* العمودي: الساعة تنزل قليلًا في الشاشة الطويلة، وتعود للأعلى في القصيرة */
 @media (orientation:portrait){
   html[data-v="prayer"] .hd{padding-top:max(10px,calc((100vh - 680px)*.1))}
