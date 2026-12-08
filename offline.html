@@ -86,7 +86,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     const it = O.items();
     return list.map((t, i) => { const o = it[t.u] || {}, s = o.st || '';
       const st = s === 'q' ? T('queued') : s === 'err' ? T('errN', { n: '' }).trim() : '';
-      return `<li data-g="${E(g)}" data-i="${i}" class="${s === 'q' ? 'q' : ''}"><button class="pl" type="button" aria-label="${E(T('play'))}">${IC_PLAY}</button>` +
+      return `<li data-g="${E(g)}" data-i="${i}" data-u="${E(t.u)}" class="${s === 'q' ? 'q' : ''}"><button class="pl" type="button" aria-label="${E(T('play'))}">${IC_PLAY}</button>` +
         `<span class="t"><b>${E(t.t)}</b><small>${t.d ? fmt(t.d) + ' · ' : ''}${E(t.r || '')}${o.sz ? ' · ' + O.size(o.sz) : ''}${st ? ' · <span class="st">' + E(st) + '</span>' : ''}</small></span>` +
         `<span class="oact"><button type="button" class="ob osh" title="${E(T('share'))}" aria-label="${E(T('share'))}"></button>` +
         (s ? `<button type="button" class="ob odel" title="${E(T('delOne'))}" aria-label="${E(T('delOne'))}"></button>` : O.canSave ? `<button type="button" class="ob osv" title="${E(T('save'))}" aria-label="${E(T('save'))}"></button>` : '') + `</span></li>`; }).join('');
@@ -169,7 +169,13 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
   const KEEP = 'trtel-keep-v1';
   function mushafState() { const m = ls.get('off:mushaf', null);
     $('mushafS').textContent = m ? T('mushafOk') + ' · ' + new Date(m.at).toLocaleDateString(document.documentElement.lang + '-u-nu-latn') : '';
-    $('mushafBtn').textContent = m ? T('mushafRe') : T('mushafBtn'); $('mushafBtn').disabled = false; }
+    $('mushafBtn').textContent = m ? T('mushafRe') : T('mushafBtn'); $('mushafBtn').disabled = false;
+    /* زر «تحديث» يظهر فقط إن تغيّرت بيانات المصحف (mushaf/v.json) أو الترجمة المختارة عمّا حُفظ (أيوب 2026-12-08) */
+    $('mushafBtn').hidden = !!m; if (m) mushafNeed(m).then(n => { $('mushafBtn').hidden = !n; }); }
+  async function mushafNeed(m) {
+    const ks = await trKeys(); if (ks.join() !== (m.ks || []).join()) return true;
+    try { const v = (await (await fetch('mushaf/v.json', { cache: 'no-cache' })).json()).v; return v !== (m.v ?? 1); } catch (e) { return false; } }
+  let mushafV = 1; fetch('mushaf/v.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { mushafV = j.v || 1; }).catch(() => {});
   async function trKeys() {
     let tr = '', tf = '';
     try { tr = localStorage.getItem('mushaf:tr') || ''; tf = localStorage.getItem('mushaf:tf') || ''; } catch (e) {}
@@ -189,7 +195,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     const c = await caches.open(KEEP); let done = 0, fail = 0; const all = [...new Set(urls.map(u => new URL(u, location.href).href))];
     const one = async u => { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await c.put(u, r); else fail++; } catch (e) { fail++; } done++; if (done % 10 === 0 || done === all.length) b.textContent = T('mushafP', { p: Math.round(done / all.length * 100) }); };
     for (let i = 0; i < all.length; i += 8) await Promise.all(all.slice(i, i + 8).map(one));
-    if (fail < 3) ls.set('off:mushaf', { at: Date.now(), ks }); else O.toast(T('fail', { t: T('mushafH') }));
+    if (fail < 3) ls.set('off:mushaf', { at: Date.now(), ks, v: mushafV }); else O.toast(T('fail', { t: T('mushafH') }));
     mushafState(); space();
   };
 
@@ -200,7 +206,10 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
   $('instBtn').onclick = () => { if (dp) { dp.prompt(); dp = null; $('inst').hidden = true; } };
 
   texts(); draw(); mushafState(); O.verify();
-  let rt = 0; O.on(m => { if (m.k === 'p') return; if (m.k === 'lang') { texts(); mushafState(); } clearTimeout(rt); rt = setTimeout(draw, 150); });
+  /* أثناء التنزيل: «جارٍ الحفظ… 37%» بدل «في انتظار الحفظ» (والنسبة تُترك إن لم يُعرف حجم الملف) */
+  const pRow = m => document.querySelectorAll('li[data-u]').forEach(li => { if (li.dataset.u !== m.u) return; const e = li.querySelector('.st'); if (!e) return;
+    e.textContent = O.T('saving').replace(/…$/, '') + (m.p > 0 ? '… ' + Math.round(m.p * 100) + '%' : '…'); });
+  let rt = 0; O.on(m => { if (m.k === 'p') return pRow(m); if (m.k === 'lang') { texts(); mushafState(); } clearTimeout(rt); rt = setTimeout(draw, 150); });
   addEventListener('online', draw); addEventListener('offline', draw);
 })();
 </script>

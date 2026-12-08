@@ -97,6 +97,8 @@
   let bc = null; try { bc = new BroadcastChannel('trtel-off'); bc.onmessage = e => onChange(e.data); } catch (e) {}
   const listeners = [];
   function onChange(m) { paintAll(); listeners.forEach(f => { try { f(m || {}); } catch (e) {} }); }
+  /* التقدّم يصل لصفحة «تحميلاتي» في نفس الإطار أيضًا (كانت تبقى على «في انتظار الحفظ» أثناء التنزيل، أيوب 2026-12-08) */
+  const pTell = u => listeners.forEach(f => { try { f({ k: 'p', u, p: prog[u] }); } catch (e) {} });
   const changed = m => { onChange(m); if (bc) try { bc.postMessage(m || {}); } catch (e) {} };
 
   function toggleFav(t) {
@@ -158,7 +160,7 @@
       const c = await caches.open(AUDIO);
       const h = { 'Content-Type': r.headers.get('content-type') || 'audio/mpeg' }; if (len) h['Content-Length'] = String(len);
       let body = r.body;
-      if (body.pipeThrough && typeof TransformStream === 'function') body = body.pipeThrough(new TransformStream({ transform(ch, ctl) { kick(); got += ch.byteLength; prog[u] = len ? got / len : 0; if (Date.now() - tk > 500) { tk = Date.now(); paintProg(u); if (bc) try { bc.postMessage({ k: 'p', u, p: prog[u] }); } catch (e) {} } ctl.enqueue(ch); } }));
+      if (body.pipeThrough && typeof TransformStream === 'function') body = body.pipeThrough(new TransformStream({ transform(ch, ctl) { kick(); got += ch.byteLength; prog[u] = len ? got / len : 0; if (Date.now() - tk > 500) { tk = Date.now(); paintProg(u); pTell(u); if (bc) try { bc.postMessage({ k: 'p', u, p: prog[u] }); } catch (e) {} } ctl.enqueue(ch); } }));
       else clearTimeout(wd);   // متصفح قديم بلا TransformStream: نحفظ بلا نسبة تقدم
       await c.put(u, new Response(body, { headers: h }));
       if (!got) { const m = await c.match(u); got = m ? (await m.blob()).size : 0; }
@@ -199,7 +201,7 @@
   }
   if (APP) addEventListener('trtel:dl', e => {
     const d = e.detail || {}, u = appU(d.k); if (!u) return;
-    if (d.st === 'p') { prog[u] = d.p; paintProg(u); if (bc) try { bc.postMessage({ k: 'p', u, p: d.p }); } catch (x) {} return; }
+    if (d.st === 'p') { prog[u] = d.p; paintProg(u); pTell(u); if (bc) try { bc.postMessage({ k: 'p', u, p: d.p }); } catch (x) {} return; }
     const it = items(), o = it[u]; if (!o) return; delete prog[u];
     if (d.st === 'ok') { if (o.st !== 'ok') appOk++; o.st = 'ok'; o.sz = d.sz || o.sz; o.tries = 0; o.done = Date.now(); }
     else { o.tries = (o.tries || 0) + 1; o.at = Date.now(); if (!navigator.onLine) o.st = 'q'; else if (o.tries >= 3) { o.st = 'err'; toast(T('fail', { t: o.t })); } else { o.st = 'q'; setTimeout(appRun, 5000); } }
