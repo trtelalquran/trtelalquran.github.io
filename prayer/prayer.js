@@ -138,6 +138,7 @@
   }
   /* لمس أي وقت في التبويب: «باقي …» أو «مضى …» من الآن بدل الوقت، يرجع بعد دقيقة أو بلمسة ثانية */
   const TAP = {};
+  const hmT = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
   const rel = (at, now) => t(at > now ? 'left' : 'ago').replace('{t}', leftS(Math.abs(at - now)));
 
   /* ---------- الشريط تحت التاريخ ---------- */
@@ -153,7 +154,9 @@
 html.cmp .hjn,html.embed .hjn,html.mread .hjn{display:none!important}
 .prs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 6px;border-inline-end:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.35;white-space:nowrap}
 .prs button b{font-size:12.5px;color:var(--ink);max-width:92px;overflow:hidden;text-overflow:ellipsis}
-.prs button .lf{font-variant-numeric:tabular-nums}
+/* الباقي فوق وواضح، واسم المدينة صغير تحته (أيوب 2026-12-08) */
+.prs button .lf{order:-1;font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:600;color:var(--ink)}
+.prs button b{font-size:11px!important;font-weight:400;color:var(--mut)!important}
 .prs div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--mut);line-height:1.4;border-radius:10px;padding:2px 0}
 .prs div b{font-size:13.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .prs div.nx{background:var(--rec);color:#fff}.prs div.nx b{color:#fff}
@@ -291,6 +294,7 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 .prv[data-s="c"] ul{grid-auto-rows:auto;align-content:center;row-gap:1.2em}/* خط الزمن يُرسم من كل صلاة لا من القائمة، حتى يبقى على النقاط مع سطر الليل تحتها (أيوب 2026-12-08) */.prv[data-s="c"] li:not(.ng)::after{content:"";position:absolute;top:50%;inset-inline:0;height:2px;margin-top:-1px;background:var(--line);z-index:0}.prv[data-s="c"] li:first-child::after{inset-inline-start:50%}.prv[data-s="c"] li:nth-child(6)::after{inset-inline-end:50%}.prv[data-s="c"] li.ng{font-size:clamp(12px,min(3.2cqw,4.2cqh),26px);padding:0}.prv[data-s="c"] li.ng::before{display:none}
 .prv[data-s="c"] li,:root[data-skin="blue"] .prv[data-s="c"] li{border:0;background:none;border-radius:0;gap:1.5em;position:relative;padding:.2em 0;font-size:clamp(12px,min(3.4cqw,4.6cqh),30px)}
 .prv[data-s="c"] li b.fl{display:none}.prv[data-s="c"] li b.sh{display:block}
+.prv[data-s="c"] li.tp b{position:relative;text-align:center}.prv[data-s="c"] li.tp b small{position:absolute;top:100%;inset-inline:-50%;font-size:.62em;font-weight:400;opacity:.85;line-height:1.2}
 .prv[data-s="c"] li::before{content:"";position:absolute;top:50%;left:50%;width:.7em;height:.7em;margin:-.35em 0 0 -.35em;border-radius:50%;background:var(--bg,#fff);border:2px solid var(--mut);box-sizing:border-box;z-index:1}
 .prv[data-s="c"] li.ps::before{background:var(--mut)}
 .prv[data-s="c"] li.nx,.prv[data-s="c"] li.nx b{background:none;color:var(--rec)}
@@ -433,10 +437,14 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   let cardAt = 0, cardAgo = false, tabAt = 0, tabAgo = false;
   /* الأوقات الملموسة: النص النسبي يتحدّث كل ثانية مع العدّاد، ويرجع الوقت بعد دقيقة */
   function tapPaint() {
-    if (!tabEl) return; const now = Date.now();
+    if (!tabEl) return; const now = Date.now(), tl = tabEl.dataset.s === 'c';
     tabEl.querySelectorAll('[data-at]').forEach(el => { const k = el.dataset.k, on = TAP[k] && TAP[k] > now; if (!on) delete TAP[k];
       el.classList.toggle('tp', !!on);
-      el.querySelectorAll('b').forEach(b => { if (!b.dataset.v) b.dataset.v = b.textContent; b.textContent = on ? rel(+el.dataset.at, now) : b.dataset.v; }); });
+      el.querySelectorAll('b').forEach(b => { if (!b.dataset.v) b.dataset.v = b.textContent;
+        if (!on) { b.textContent = b.dataset.v; return; }
+        /* الخط الزمني ضيق: الكلمة سطر صغير والوقت بالساعات والدقائق تحتها حتى لا تتداخل الأعمدة (أيوب 2026-12-08) */
+        if (tl && !el.closest('.ng')) { const at = +el.dataset.at, w = t(at > now ? 'left' : 'ago').replace('{t}', '').trim(); b.innerHTML = '<small>' + esc(w) + '</small>' + esc(hmT(Math.abs(at - now))); }
+        else b.textContent = rel(+el.dataset.at, now); }); });
   }
   /* كل ثانية: رقم الباقي (أو المضى) فقط في الشريط والبطاقة، وعند دخول الوقت أو انتهاء «مضى» يُعاد الرسم */
   function tickCard() {
