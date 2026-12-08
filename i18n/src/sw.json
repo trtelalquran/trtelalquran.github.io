@@ -1,7 +1,7 @@
 {
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
-    "adT": "Dua na Adhkari", "adPh": "Tafuta kwa neno au maana", "adNone": "Hakuna matokeo", "adCnt": "Kihesabio", "adFree": "Kihesabio huru", "adTarget": "Idadi", "adReset": "Anza upya", "adNoLim": "Bila kikomo", "adTap": "Gusa popote ili kuhesabu", "adSnd": "Sauti idadi inapofikiwa", "adSrc": "Vyanzo: “Hisnul Muslim” cha Sheikh Said bin Ali bin Wahf al-Qahtani, na Ensaiklopidia ya Hadithi za Mtume", "adHisn": "Chanzo: Hisnul Muslim", "adEnc": "Kutoka Ensaiklopidia ya Hadithi za Mtume", "adShL": "Shiriki dhikri", "adMean": "Inalingana na maana",
+    "adT": "Dua na Adhkari", "adPh": "Tafuta kwa neno au maana", "adNone": "Hakuna matokeo", "adCnt": "Kihesabio", "adFree": "Kihesabio huru", "adTarget": "Idadi", "adReset": "Anza upya", "adNoLim": "Bila kikomo", "adTap": "Gusa popote ili kuhesabu", "adSnd": "Sauti idadi inapofikiwa", "adSrc": "Vyanzo: “Hisnul Muslim” cha Sheikh Said bin Ali bin Wahf al-Qahtani, na Ensaiklopidia ya Hadithi za Mtume", "adHisn": "Chanzo: Hisnul Muslim", "adEnc": "Kutoka Ensaiklopidia ya Hadithi za Mtume", "adShL": "Shiriki dhikri", "adTop": "Rudi juu", "hfN": "Hati ya naskh", "hfS": "Hati ya kawaida", "adMean": "Inalingana na maana",
     "tdT": "Tafakari", "tdH": "Mafunzo ya aya za ukurasa huu", "tdShL": "Shiriki mafunzo",
     "ayPrev": "Aya iliyotangulia",
     "ayNext": "Aya inayofuata",

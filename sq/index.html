@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/sq.js?v=f463151d"></script>
+<script src="../i18n/sq.js?v=cf4722b7"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -746,6 +746,12 @@ html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs,html.mread .dnext,html.embed
 .hdm b{padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
 .hds{display:block;width:fit-content;margin-inline-start:auto;line-height:1.6;font-size:12px;color:var(--mut);text-decoration:none}
 .hds:hover{text-decoration:underline}
+/* خط نص الأحاديث باختيار المستخدم (أيوب 2026-12-08): trtel:hf، n الأميري (الافتراضي) و s خط الواجهة؛ الزران في قبس فقط ولا يظهران في صورة المشاركة */
+html[data-hf="s"] .hdx:lang(ar){font:500 17px/1.85 var(--body)}
+.hdf{display:flex;align-items:center;gap:10px}.hdf .hds{margin-inline-start:auto}
+.hft{flex:none;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
+.hft button{all:unset;cursor:pointer;width:32px;height:26px;border-radius:999px;display:grid;place-items:center;color:var(--mut);font:400 17px/1 var(--display)}.hft button[data-hf="s"]{font:500 14px/1 var(--body)}
+.hft button[aria-pressed="true"]{background:var(--soft,var(--line));color:var(--ink)}
 html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 /* آية وتفسير (مع كل صلاة): نص المصحف (مجمع الملك فهد) والمختصر في التفسير (مركز تفسير) وترجمات QuranEnc، حرفيًا، بترتيب المصحف */
 @font-face{font-family:Hafs;src:url(../mushaf/uthmanic_hafs_v22.ttf) format('truetype');font-display:swap}
@@ -886,7 +892,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p class="ayq" data-h="q" dir="rtl" lang="ar" hidden></p>
       <p class="hdx" data-h="x"></p>
       <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
-      <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">Burimi: Enciklopedia e haditheve profetike të përkthyera</span> · <span data-i18n="hdMore">Shpjegimi</span></a>
+      <div class="hdf"><span class="hft" role="group"><button type="button" data-hf="n" data-i18n-aria="hfN" aria-label="Shkronja nesh" aria-pressed="true">أ</button><button type="button" data-hf="s" data-i18n-aria="hfS" aria-label="Shkronja e thjeshtë" aria-pressed="false">أ</button></span><a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">Burimi: Enciklopedia e haditheve profetike të përkthyera</span> · <span data-i18n="hdMore">Shpjegimi</span></a></div>
       <p class="hds" data-h="vs" hidden></p>
     </aside>
     <aside class="hdy" id="fdq" role="tabpanel" hidden>
@@ -1919,7 +1925,12 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   addEventListener('popstate', e => show((e.state && e.state.v) || 'listen'));
   try { if (history.state && history.state.v) history.replaceState(null, ''); } catch (e) {}
   root.dataset.v = 'listen';
-  window.TrNav = nav;   // لشريط أوقات الصلاة: لمسه يفتح تبويبها (prayer.js)
+  window.TrNav = nav;
+  /* خط الأحاديث (trtel:hf): يسري في الصفحة وإطار الأدعية */
+  { const hfDocs = () => [document].concat([...document.querySelectorAll('iframe.vf')].map(x => { try { return x.contentDocument; } catch (e) { return null; } })).filter(Boolean);
+    const hfSet = v => { try { localStorage.setItem('trtel:hf', v); } catch (e) {} hfDocs().forEach(d => { d.documentElement.dataset.hf = v; d.querySelectorAll('.hft [data-hf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hf === v)); }); };
+    let v0 = 'n'; try { if (localStorage.getItem('trtel:hf') === 's') v0 = 's'; } catch (e) {}
+    root.dataset.hf = v0; document.querySelectorAll('.hft [data-hf]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.hf === v0); b.onclick = () => hfSet(b.dataset.hf); }); }   // لشريط أوقات الصلاة: لمسه يفتح تبويبها (prayer.js)
   $('nav').onclick = e => { const b = e.target.closest('.nb[data-v]'); if (b) nav(b.dataset.v); };
   document.querySelectorAll('.mlist').forEach(m => m.onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); });
   $('bk').onclick = () => { if (SUB[view]) { if (history.state && history.state.v === view) history.back(); else nav('set'); return; }
@@ -2009,6 +2020,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=b6b45157" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=13" defer></script>
+<script src="../prayer/prayer.js?v=15" defer></script>
 </body>
 </html>
