@@ -89,11 +89,11 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
       return `<li data-g="${E(g)}" data-i="${i}" data-u="${E(t.u)}" class="${s === 'q' ? 'q' : ''}"><button class="pl" type="button" aria-label="${E(T('play'))}">${IC_PLAY}</button>` +
         `<span class="t"><b>${E(t.t)}</b><small>${t.d ? fmt(t.d) + ' · ' : ''}${E(t.r || '')}${o.sz ? ' · ' + O.size(o.sz) : ''}${st ? ' · <span class="st">' + E(st) + '</span>' : ''}</small></span>` +
         `<span class="oact"><button type="button" class="ob osh" title="${E(T('share'))}" aria-label="${E(T('share'))}"></button>` +
-        (s ? `<button type="button" class="ob odel" title="${E(T('delOne'))}" aria-label="${E(T('delOne'))}"></button>` : O.canSave ? `<button type="button" class="ob osv" title="${E(T('save'))}" aria-label="${E(T('save'))}"></button>` : '') + `</span></li>`; }).join('');
+        (s ? `<button type="button" class="ob odel" title="${E(T('delOne'))}" aria-label="${E(T('delOne'))}"></button>` : O.canSave ? `<button type="button" class="osv otx" title="${E(T('save'))}">${E(T('dlW'))}</button>` : '') + `</span></li>`; }).join('');
   }
   const SH = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
   const DEL = '<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>', DN = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>';
-  const icons = el => { el.querySelectorAll('.osh').forEach(b => b.innerHTML = SH); el.querySelectorAll('.odel').forEach(b => b.innerHTML = DEL); el.querySelectorAll('.osv').forEach(b => b.innerHTML = DN); };
+  const icons = el => { el.querySelectorAll('.osh').forEach(b => b.innerHTML = SH); el.querySelectorAll('.odel').forEach(b => b.innerHTML = DEL); };
   let LISTS = {};   // g → [track]
   function groupList(g) { const it = O.items(), gs = O.groups()[g]; return gs ? gs.us.filter(u => it[u]).map(u => Object.assign({ u }, it[u])) : []; }
   function draw() {
@@ -114,7 +114,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     const f = O.favs(); LISTS.fav = f.map(x => Object.assign({}, x, O.items()[x.u] || {}, { u: x.u, t: x.t, r: x.r, pg: x.pg }));
     $('fav').innerHTML = !f.length ? `<p class="ofl">${E(T('favEmpty'))}</p>` :
       `<div class="row" style="margin:0 0 8px"><button class="bt pri" type="button" data-a="play" data-g="fav">${E(T('playAll'))}</button>` +
-      (O.canSave && f.some(x => !O.state(x.u)) ? `<button class="bt" type="button" data-a="savefav">${DN.replace('<svg', '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"')} ${E(T('favSave'))}</button>` : '') + `</div><ul class="tr">${rows(LISTS.fav, 'fav')}</ul>`;
+      (O.canSave && f.some(x => !O.state(x.u)) ? `<button class="bt" type="button" data-a="savefav">${E(T('favSave'))}</button>` : '') + `</div><ul class="tr">${rows(LISTS.fav, 'fav')}</ul>`;
     icons($('fav'));
     space(); mark();
   }
