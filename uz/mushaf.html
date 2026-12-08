@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/uz.js?v=570d8feb"></script>
+<script src="../i18n/uz.js?v=0cb898de"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -774,7 +774,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
       if (!(sel && sel[0] === s && sel[1] === a) || k !== trKey) return;
       const x = d[a - 1], g = Array.isArray(x);
       P.textContent = g ? x[0] : (x || ''); F.hidden = !g; F.textContent = g ? x[1] : '';
-      S.innerHTML = esc(m.title) + ' · ' + esc(T('trVer').replace('{v}', m.version)) + ' · <a href="https://quranenc.com/' + (TRL ? TRL.qe : 'ar') + '/browse/' + k + '/' + s + '" target="_blank" rel="noopener">QuranEnc.com</a>'; }
+      S.innerHTML = esc(m.title) + ' · ' + esc(T('trVer').replace('{v}', m.version)) + ' · ' + (m.src   // ترجمة من غير QuranEnc (الأوزبكية اللاتينية من Quran.com)؛ الرابط بعلامة ' حتى لا يعدّله بناء صفحات اللغات
+        ? "<a href='" + esc(m.src + '/' + s) + "' target='_blank' rel='noopener'>" + esc(m.src_name || m.src) + '</a>'
+        : '<a href="https://quranenc.com/' + (TRL ? TRL.qe : 'ar') + '/browse/' + k + '/' + s + '" target="_blank" rel="noopener">QuranEnc.com</a>'); }
     catch (e) { P.textContent = T('errLoad'); } }
 
   /* ---------- الفهرس والعلامات والبحث ---------- */

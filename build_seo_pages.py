@@ -475,7 +475,8 @@ def build_pages(C):
         meta = {} if C.ar else TRIDX[key]
         tdir, tlang = ('rtl', 'ar') if C.ar else (meta.get('direction', C.dir), meta.get('language_iso_code', C.code))
         src = (E(P['qSrc']) + ' (<a href="https://tafsir.net" rel="noopener">tafsir.net</a>)') if C.ar else \
-            (E(C.t('qSrc', t=meta['title'], v=meta['version'])) + f' (<a href="https://quranenc.com/{C.L["qe"]}/browse/{key}" rel="noopener">QuranEnc.com</a>)')
+            (f'{E(meta["title"])} (<a href="{E(meta["src"])}" rel="noopener">{E(meta.get("src_name") or meta["src"])}</a>)' if meta.get('src') else  # ترجمة من غير QuranEnc: لا تُذكر QuranEnc
+             E(C.t('qSrc', t=meta['title'], v=meta['version'])) + f' (<a href="https://quranenc.com/{C.L["qe"]}/browse/{key}" rel="noopener">QuranEnc.com</a>)')
         for n in range(1, 115):
             ar, en, ay, pg = META[n - 1]
             q = QTEXT[n - 1]
