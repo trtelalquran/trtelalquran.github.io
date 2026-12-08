@@ -40,7 +40,7 @@
     pageLead: 'ما تحفظه هنا يعمل بدون إنترنت. يستمر الحفظ ما دامت صفحة من ترتيل مفتوحة، ويكمل تلقائيًا عند فتحها مرة أخرى.',
     space: 'مساحة التحميلات: {u}', free: 'المتاح للحفظ: نحو {f}', resume: 'متابعة الاستماع', savedH: 'المحفوظ على جهازك', favH: 'المفضلة',
     favEmpty: 'اضغط ♡ بجانب أي تلاوة في صفحات القرّاء والسور لتجدها هنا.', favSave: 'حفظ المفضلة بدون إنترنت',
-    emptyH: 'لم تحفظ شيئًا بعد', emptyD: 'افتح صفحة قارئ أو مصحف أو سورة، واضغط ⬇ بجانب أي تلاوة، أو «حفظ الكل».',
+    emptyH: 'لم تحفظ شيئًا بعد', emptyD: 'افتح صفحة قارئ أو مصحف أو سورة، واضغط «تحميل» بجانب أي تلاوة، أو «حفظ الكل».', dlW: 'تحميل', savedS: 'محفوظة', dlArch: 'تحميل الملف من الأرشيف',
     addFrom: 'أضف من:', navRec: 'القرّاء والمصاحف والتراويح', navSur: 'السور', playAll: 'تشغيل', delAll: 'حذف القائمة', open: 'صفحة القائمة',
     waiting: '{n} في الانتظار', errN: '{n} تعذّر حفظها', retry: 'إعادة المحاولة', play: 'تشغيل', prev: 'السابق', next: 'التالي',
     mushafH: 'المصحف والتفسير', mushafD: 'صفحات المصحف والتفسير والبحث (نحو 7 ميجا)، ومعها ترجمة المعاني المختارة في لغتك.',
@@ -59,7 +59,7 @@
     pageLead: 'What you save here works without internet. Saving continues while any Tartil page is open, and resumes when you open one again.',
     space: 'Downloads use {u}', free: 'Available for saving: about {f}', resume: 'Continue listening', savedH: 'Saved on your device', favH: 'Favourites',
     favEmpty: 'Tap ♡ next to any recitation on the reciter and surah pages to find it here.', favSave: 'Save favourites for offline',
-    emptyH: 'Nothing saved yet', emptyD: 'Open a reciter, Mushaf or surah page and tap ⬇ next to a recitation, or “Save all”.',
+    emptyH: 'Nothing saved yet', emptyD: 'Open a reciter, Mushaf or surah page and tap “Download” next to a recitation, or “Save all”.', dlW: 'Download', savedS: 'Saved', dlArch: 'Download the file from the Archive',
     addFrom: 'Add from:', navRec: 'Reciters, Mushafs and Tarawih', navSur: 'Surahs', playAll: 'Play', delAll: 'Remove list', open: 'List page',
     waiting: '{n} waiting', errN: '{n} could not be saved', retry: 'Retry', play: 'Play', prev: 'Previous', next: 'Next',
     mushafH: 'Mushaf and tafsir', mushafD: 'The Mushaf pages, tafsir and search (about 7 MB), with the translation of meanings chosen for your language.',
@@ -310,11 +310,19 @@
     lis.forEach((li, i) => {
       li.dataset.n = i + 1;
       const box = document.createElement('span'); box.className = 'oact';
-      box.innerHTML = `<button type="button" class="ob ofav">${IC.heart}</button>${canSave ? `<button type="button" class="ob osv">${IC.down}<i></i></button>` : ''}<button type="button" class="ob osh">${IC.share}</button>`;
-      const dl = li.querySelector('.dl'); li.insertBefore(box, dl || null);
+      /* كلمة «تحميل» تحفظ التلاوة في الموقع أو التطبيق، وزر السهم يحمّل الملف من الأرشيف (أيوب 2026-12-08؛ كانا بالعكس).
+         بلا قدرة حفظ يبقى «تحميل» رابط الأرشيف كما هو */
+      const dl = li.querySelector('.dl');
+      if (canSave && dl) {
+        box.innerHTML = `<button type="button" class="ob ofav">${IC.heart}</button><a class="ob oarc" href="${dl.getAttribute('href')}" download rel="nofollow" target="_blank">${IC.down}</a><button type="button" class="ob osh">${IC.share}</button>`;
+        const sv = document.createElement('button'); sv.type = 'button'; sv.className = 'osv otx'; sv.dataset.w = dl.textContent; dl.replaceWith(sv); li.insertBefore(box, sv);
+      } else {
+        box.innerHTML = `<button type="button" class="ob ofav">${IC.heart}</button><button type="button" class="ob osh">${IC.share}</button>`;
+        li.insertBefore(box, dl || null);
+      }
     });
     document.addEventListener('click', e => {
-      const b = e.target.closest('.oact .ob'); if (!b) return;
+      const b = e.target.closest('.oact .ob, li > .osv'); if (!b || b.classList.contains('oarc')) return;
       const li = b.closest('li'), t = trackOf(li, +li.dataset.n - 1);
       if (b.classList.contains('ofav')) toggleFav(t);
       else if (b.classList.contains('osh')) share(t);
@@ -323,7 +331,7 @@
     // زر «حفظ الكل» في صفحات القرّاء والمصاحف والتراويح
     if (canSave && /\/reciter\//.test(location.pathname)) {
       const chips = document.querySelector('.chips');
-      if (chips) { const a = document.createElement('button'); a.type = 'button'; a.className = 'osaveall'; a.innerHTML = IC.down + '<span></span>'; chips.insertBefore(a, chips.firstChild);
+      if (chips) { const a = document.createElement('button'); a.type = 'button'; a.className = 'osaveall'; a.innerHTML = '<span></span>'; chips.insertBefore(a, chips.firstChild);
         a.onclick = async () => {
           const all = lis.map(trackOf), left = all.filter(t => state(canon(t.u)) !== 'ok');
           if (!left.length) { location.href = BASE + 'offline.html'; return; }
@@ -342,7 +350,7 @@
       for (const k of Object.keys(L)) for (const x of (Array.isArray(L[k]) ? L[k] : [])) if (x && x.m3u && x.m3u.endsWith('/' + slug + '.m3u')) return x.mb || 0; } catch (e) {}
     return 0;
   }
-  function paintProg(u) { lis.forEach(li => { if (canon(li.dataset.u) === u) { const i = li.querySelector('.osv i'); if (i) i.style.setProperty('--p', Math.round((prog[u] || 0) * 100) + '%'); } }); }
+  function paintProg(u) { lis.forEach(li => { if (canon(li.dataset.u) === u) { const v = li.querySelector('.osv'); if (v && (items()[u] || {}).st === 'q') v.textContent = T('saving').replace(/…$/, '') + (prog[u] > 0 ? '… ' + Math.round(prog[u] * 100) + '%' : '…'); } }); }
   function paintAll() {
     if (!lis.length) return;
     const it = items(), f = new Set(favs().map(x => x.u)); let all = true;
@@ -350,7 +358,8 @@
       const u = canon(li.dataset.u), s = (it[u] || {}).st || '', fv = li.querySelector('.ofav'), sv = li.querySelector('.osv'), sh = li.querySelector('.osh');
       if (!fv) return;
       fv.classList.toggle('on', f.has(u)); fv.title = fv.ariaLabel = T(f.has(u) ? 'favDel' : 'favAdd'); fv.setAttribute('aria-pressed', f.has(u));
-      if (sv) sv.dataset.s = s, sv.innerHTML = (s === 'ok' ? IC.ok : IC.down) + '<i></i>'; if (sv) sv.title = sv.ariaLabel = T(s === 'ok' ? 'saved' : s === 'q' ? 'saving' : 'save');
+      if (sv) { sv.dataset.s = s; sv.innerHTML = s === 'ok' ? IC.ok + '<span>' + T('savedS') + '</span>' : s === 'q' ? T('queued') : sv.dataset.w; sv.title = T(s === 'ok' ? 'saved' : s === 'q' ? 'saving' : 'save'); }
+      const ar = li.querySelector('.oarc'); if (ar) ar.title = ar.ariaLabel = T('dlArch');
       sh.title = sh.ariaLabel = T('share');
       if (s !== 'ok') all = false; if (s === 'q') paintProg(u);
     });
@@ -388,11 +397,13 @@
   /* ---------- التنسيق ---------- */
   const css = `.oact{display:inline-flex;gap:4px;flex:none}.ob{width:30px;height:30px;border-radius:50%;border:1px solid var(--line,#dccfae);background:transparent;color:var(--mut,#7d6f52);display:grid;place-items:center;cursor:pointer;padding:0;position:relative}
 .ob svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ob:hover{color:var(--ink,#22303f);border-color:var(--gold,#a8873a)}
-.ofav.on{color:#c0392b;border-color:#c0392b55}.ofav.on svg{fill:currentColor}.osv[data-s="ok"]{color:#2e7d32;border-color:#2e7d3266}
+.ofav.on{color:#c0392b;border-color:#c0392b55}.ofav.on svg{fill:currentColor}
+.otx{flex:none;font:inherit;font-size:13px;color:var(--mut,#7d6f52);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.otx:hover{color:var(--ink,#22303f)}
+.otx[data-s="q"]{text-decoration:none;color:var(--gold,#a8873a)}.otx[data-s="ok"]{text-decoration:none;color:#2e7d32}.otx svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}a.ob{text-decoration:none}
 .osv[data-s="q"] i{position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(var(--gold,#a8873a) var(--p,0%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 13px,#000 13.5px);mask:radial-gradient(circle,transparent 13px,#000 13.5px)}
 .osaveall{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold,#a8873a);background:var(--on,#22303f);color:var(--on-ink,#f5efe2);border-radius:999px;padding:4px 12px;font:500 14px inherit;font-family:inherit;cursor:pointer}
 .osaveall svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.osaveall.on{background:transparent;color:#2e7d32;border-color:#2e7d3266}
-@media(max-width:520px){ul.tr li{flex-wrap:wrap;row-gap:4px}ul.tr li .t{flex:1 1 calc(100% - 50px)}.oact{order:3;margin-inline-start:44px}ul.tr .dl{order:4;margin-inline-start:auto}}
+@media(max-width:520px){ul.tr li{flex-wrap:wrap;row-gap:4px}ul.tr li .t{flex:1 1 calc(100% - 50px)}.oact{order:3;margin-inline-start:44px}ul.tr .dl,ul.tr .otx{order:4;margin-inline-start:auto}}
 .oshade{position:fixed;inset:0;background:#0008;display:grid;place-items:end center;z-index:99;padding:12px}
 .osheet{width:min(440px,100%);background:var(--bg2,#fbf6ea);color:var(--ink,#22303f);border:1px solid var(--line,#dccfae);border-radius:18px;padding:18px;font-family:inherit;box-shadow:0 10px 40px #0004}
 .osheet h3{margin:0 0 2px;font-size:18px}.osub{margin:0 0 12px;color:var(--mut,#7d6f52);font-size:14px}.obtns{display:grid;gap:8px}
