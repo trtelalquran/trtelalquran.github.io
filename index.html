@@ -1325,6 +1325,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // التشغيل من سيرفر ترتيل أولًا؛ إن تعثّر ننتقل إلى الأرشيف عشر دقائق ثم نرجع لسيرفر ترتيل
   const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
   let srvOffUntil = 0, lastOff = 0, retry = null;
+  const MAX_LAG = 180;   // أقصى تأخر عن ساعة الإذاعة (ثانية) يُحتمل دون قطع التلاوة الجارية
   const srvUrl = u => (Date.now() >= srvOffUntil && u.indexOf(ARCH) === 0) ? SRV + u.slice(ARCH.length) : u;
   function load(i, offset) {
     cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
@@ -1378,7 +1379,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   audio.onpause = () => { setPlaying(false); tellNow(); };
   audio.onended = () => {
     if (!cur) return; const n = cur.items.length;
-    if (cur.radio && cur.live) { const [i, off] = livePos(cur); if (i === cur.idx) load((cur.idx + 1) % n, 0); else load(i, off); }
+    // تأخرنا عن الساعة قليلًا (تحميل أو تعثّر): التالية من أولها بدل القفز لوسطها، والقفز للبث الآن فقط إذا كبر التأخر
+    if (cur.radio && cur.live) { const [i, off] = livePos(cur); if (i === cur.idx || (i === (cur.idx + 1) % n && off <= MAX_LAG)) load((cur.idx + 1) % n, 0); else load(i, off); }
     else load((cur.idx + 1) % n, 0);
   };
   audio.onerror = () => { if (!audio.src || !cur || (audio.error && audio.error.code === 1)) return;
@@ -1403,7 +1405,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const [i, off] = livePos(cur), n = cur.items.length;
       if (audio.paused || !isLoaded()) { if (i !== cur.idx) { cur.idx = i; render(); } paint(off); }
       else if (i === cur.idx) paint(audio.currentTime || off);
-      else if (i === (cur.idx + 1) % n && off < 8) paint(audio.currentTime);              // التلاوة أطول قليلًا من المدة المسجلة: تُترك لتنتهي
+      else if (i === (cur.idx + 1) % n && off + Math.max(0, (audio.duration || cur.items[cur.idx].d) - audio.currentTime) <= MAX_LAG) paint(audio.currentTime); // متأخرون عن الساعة (تحميل أو تعثّر) أو التلاوة أطول من مدتها: تُترك لتنتهي فلا تنقطع في وسط آية
       else if ((i + 1) % n === cur.idx && cur.items[i].d - off < 8) paint(audio.currentTime); // سبقنا الساعة بثوانٍ
       else goLive();                                                                        // الساعة هي المرجع في البث المباشر
     } else { paint(isLoaded() ? audio.currentTime : 0);
