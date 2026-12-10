@@ -537,7 +537,7 @@ def set_block(s, name, content, anchor):
 # هنا وصف قصير بنصوص اللغة المعتمدة، وروابط لأشهر السور، وروابط كل اللغات (بروابط كاملة لتصلح من أي مجلد لغة).
 TOP_SURAHS = [18, 36, 67, 55, 56, 2, 1, 112, 19, 12, 32, 76]
 SEO_CSS = ('<style>.seol{max-width:760px;margin:14px auto 0;font-size:13px;line-height:1.9;color:var(--mut)}.seol p{margin:6px 0}'
-           '.seol a{color:inherit}.seol b{font-weight:600}</style>')
+           '.seol a{color:inherit}.seol .k{font-weight:600}</style>')
 
 
 def seo_block(C, home_desc):
@@ -547,8 +547,8 @@ def seo_block(C, home_desc):
     sur = ' · '.join(f'<a href="{pre}surah/{n}.html">{E(C.surah(n))}</a>' for n in TOP_SURAHS)
     langs = [['ar', 'العربية']] + [[x[0], x[1]] for x in LANG_LIST if len(x) <= 3]
     lg = ' · '.join(f'<a href="{SITE}{"" if c == "ar" else c + "/"}" hreflang="{c}" lang="{c}">{E(n)}</a>' for c, n in langs)
-    return (SEO_CSS + f'<div class="seol"><p>{E(intro)}</p><p><b>{E(P["navSur"])}:</b> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
-            f'<p><b>{E(P["langs"])}:</b> {lg}</p></div>')
+    return (SEO_CSS + f'<div class="seol"><p>{E(intro)}</p><p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
+            f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></div>')
 
 
 def update_root(fname, path, anchor):
@@ -666,7 +666,7 @@ for code in ALL:
             out = localize(src, C, fname, *a)
             if fname == 'index.html':
                 out = set_block(out, 'SEOLINKS', seo_block(C, P['homeDesc']), '<p class="idx">')
-                out = out.replace('<h1 class="big" id="big">إذاعة ترتيل</h1>', f'<h1 class="big" id="big">{E(C.L["t"]["stTrt"])}</h1>', 1)
+                out = out.replace('<h1 class="big" id="big">تلاوات من القرآن الكريم</h1>', f'<h1 class="big" id="big">{E(P["siteName"])}</h1>', 1)   # يطابق كلمات عنوان الصفحة
             open(os.path.join(ROOT, code, fname), 'w', encoding='utf-8').write(out)
     urls = fixed + [(w, '0.7', 'monthly') for w in written if w not in ('reciters.html', 'surahs.html')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
