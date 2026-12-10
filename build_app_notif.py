@@ -26,6 +26,14 @@ H = {'shaban': {'ar': '65492', '*': '4549'}, 'fitr': {'*': '4549'}, 'ashr': {'*'
 NEAR = {'az': ['tr'], 'kk': ['ru'], 'uz': ['ru', 'tr'], 'uk': ['ru'], 'bg': ['bs', 'ru'], 'mk': ['bs'], 'hr': ['bs'], 'sr': ['bs'],
         'ms': ['id'], 'ps': ['fa'], 'de': ['en'], 'nl': ['en'], 'sv': ['en'], 'fr': ['en'], 'it': ['es', 'en'], 'ro': ['es', 'en'], 'el': ['en']}
 RTL = {'ar', 'fa', 'ur', 'ps', 'he'}
+# آيات إشعار أذكار الصباح والمساء (اعتماد أيوب 2026-12-10): آية تتغير كل مرة. [سورة، من، إلى، (أول كلمة، آخر كلمة) للمقطع أو 0 للآية كاملة]
+# المقاطع (للآيات الطويلة) تبدأ بعد علامة وقف أو بأول الذكر وتنتهي بنهاية الآية أو بعلامة وقف، فلا ينقص منها معنى؛ وتُعرض بالعربية فقط (لا ترجمة لجزء آية)
+ADH = [[40, 55, 55, 0], [13, 28, 28, 0], [2, 152, 152, 0], [50, 39, 39, 0], [7, 205, 205, 0], [33, 41, 42, 0], [30, 17, 17, 0], [76, 25, 25, 0], [3, 191, 191, 0],
+       [33, 35, 35, (20, None)],   # وَٱلذَّٰكِرِينَ ٱللَّهَ كَثِيرٗا … إلى آخر الآية
+       [29, 45, 45, (14, 17)],     # وَلَذِكۡرُ ٱللَّهِ أَكۡبَرُۗ (بين علامتي وقف)
+       [3, 41, 41, (14, None)],    # وَٱذۡكُر رَّبَّكَ كَثِيرٗا وَسَبِّحۡ بِٱلۡعَشِيِّ وَٱلۡإِبۡكَٰرِ (بعد علامة الوقف)
+       [62, 10, 10, (10, None)]]   # وَٱذۡكُرُواْ ٱللَّهَ كَثِيرٗا لَّعَلَّكُمۡ تُفۡلِحُونَ
+ADH_AR = ['أذكار الصباح', 'أذكار المساء']
 
 
 def dump(name, obj):
@@ -47,7 +55,12 @@ def main():
     mus = {}
     q = lambda s: mus.setdefault(s, J(ROOT, 'mushaf', 'q', f'{s}.json'))
     ar_text = lambda s, a, b: ' '.join(q(s)[i - 1] for i in range(a, b + 1))
-    dump('index.json', {'v': 1, 'qv': [[s, a, b, ar_text(s, a, b)] for s, a, b in qv], 'fajr': ar_text(89, 1, 2), 'salah': ar_text(33, 56, 56)})
+    def adh_text(s, a, b, w):
+        t = ar_text(s, a, b)
+        return ' '.join(t.split(' ')[w[0]:w[1]]) if w else t
+    dump('index.json', {'v': 1, 'qv': [[s, a, b, ar_text(s, a, b)] for s, a, b in qv], 'fajr': ar_text(89, 1, 2), 'salah': ar_text(33, 56, 56),
+                        'adh': [[s, a, b, adh_text(s, a, b, w), 1 if w else 0] for s, a, b, w in ADH]})
+    sm = J(ROOT, 'adhkar', 'i18n_sm.json')
 
     texts = J(ROOT, 'i18n', 'notif.json')
     keys = list(texts['ar'])
@@ -69,7 +82,7 @@ def main():
                     # [النص، التخريج] بلغة الواجهة، أو [النص، التخريج، اللغة، الاتجاه] إن عُرض بلغة أخرى
                     h[k] = [r[1], r[2] or ''] + ([src, 'rtl' if src in RTL else 'ltr'] if src != lang else [])
                     break
-        o = {'dir': 'rtl', 't': t, 'h': h}
+        o = {'dir': 'rtl', 't': t, 'h': h, 'adh': ADH_AR if lang == 'ar' else [sm[lang]['adMor'], sm[lang]['adEve']]}
         if lang != 'ar':
             trl = json.loads(re.search(r'window\.TRL=(\{.*\});?\s*$', open(os.path.join(ROOT, 'i18n', f'{lang}.js'), encoding='utf-8').read(), re.S).group(1))
             o['dir'] = trl.get('dir') or 'ltr'
@@ -81,6 +94,7 @@ def main():
                 o['q'] = [join(s, a, b) for s, a, b in qv]
                 o['fajr'] = join(89, 1, 2)
                 o['salah'] = join(33, 56, 56)
+                o['adhq'] = ['' if w else join(s, a, b) for s, a, b, w in ADH]
                 m = idx.get(key) or {}
                 o['qsrc'] = (m.get('title') or key) + ' · QuranEnc.com'
                 o['qdir'] = m.get('direction') or o['dir']
