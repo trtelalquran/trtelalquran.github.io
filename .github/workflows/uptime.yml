@@ -2,7 +2,10 @@ name: Uptime watch
 # مراقب خارجي لترتيل كل 15 دقيقة (مجاني لأن المستودع عام): الموقع ونسخته، ونبضة الإذاعة، وتحويل radio.trtel.vip،
 # وصوت البث فعلًا، وملفات files.trtel.vip. يكمّل trtel-watch الذي يعمل داخل السيرفر نفسه فلا يُنبّه إن توقف السيرفر كله.
 # كل فحص فاشل يُعاد بعد دقيقة قبل اعتباره عطلًا. العطل يفتح Issue واحدة مسندة لأيوب (يصله بريد GitHub)،
-# ولا تتكرر ما دامت مفتوحة، وتُغلق وحدها بتعليق «عاد للعمل» عند الزوال. لا يعدّل شيئًا في الموقع ولا السيرفر.
+# ولا تتكرر ما دامت مفتوحة، وتُغلق وحدها بتعليق «عاد للعمل» عند الزوال.
+# إصلاح ذاتي: إن بقي السيرفر كله لا يرد (النبضة والملفات معًا) في فحصين متتاليين (20 دقيقة فأكثر)، يُعاد تشغيل
+# الـVPS من لوحة RackNerd (SolusVM API) مرة كل 3 ساعات على الأكثر. يحتاج أسرار SOLUS_KEY وSOLUS_HASH (وSOLUS_URL اختياري)،
+# وبدونها يكتفي بالتنبيه. ما دون ذلك (خدمة متوقفة داخل السيرفر) يصلحه trtel-watch على السيرفر نفسه.
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -41,7 +44,11 @@ jobs:
           echo "failed:${bad:- none}"
       - name: Report
         uses: actions/github-script@v7
-        env: { BAD: '${{ steps.c.outputs.bad }}' }
+        env:
+          BAD: '${{ steps.c.outputs.bad }}'
+          SOLUS_KEY: '${{ secrets.SOLUS_KEY }}'
+          SOLUS_HASH: '${{ secrets.SOLUS_HASH }}'
+          SOLUS_URL: '${{ secrets.SOLUS_URL }}'
         with:
           script: |
             const NAMES = { site: 'الموقع trtel.vip', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
@@ -61,6 +68,24 @@ jobs:
               const body = `وقت الفحص: ${now} (الرياض)\n\n` + bad.map(k => `- **${NAMES[k]}**: ${HINT[k]}`).join('\n') +
                 `\n\nأُعيد كل فحص بعد دقيقة قبل التنبيه. تُغلق هذه وحدها عند العودة.\n\n[سجل التشغيل](${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId})`;
               await github.rest.issues.create({ owner, repo, title: 'ترتيل: عطل في ' + bad.map(k => NAMES[k]).join('، '), body, labels: [label], assignees: ['ama470'] });
+            } else if (bad.includes('hb') && bad.includes('files') && open.length) {
+              // السيرفر كله لا يرد منذ فحص سابق على الأقل: إعادة تشغيل الـVPS (مرة كل 3 ساعات)
+              const issue = open[0], MARK = 'REBOOT ';
+              const age = Date.now() - new Date(issue.created_at).getTime();
+              const cms = (await github.rest.issues.listComments({ owner, repo, issue_number: issue.number, per_page: 100 })).data;
+              const last = cms.filter(c => c.body.startsWith(MARK)).map(c => new Date(c.created_at).getTime()).pop() || 0;
+              const { SOLUS_KEY: k, SOLUS_HASH: h } = process.env, base = process.env.SOLUS_URL || 'https://nerdvm.racknerd.com';
+              if (k && h && age >= 20 * 60000 && Date.now() - last >= 3 * 3600000) {
+                let res;
+                try {
+                  const r = await fetch(base + '/api/client/command.php', { method: 'POST',
+                    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ key: k, hash: h, action: 'reboot' }) });
+                  res = (await r.text()).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+                } catch (e) { res = 'فشل الطلب: ' + e.message; }
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
+                  body: `${MARK}${now} (الرياض): السيرفر لا يرد منذ ${Math.round(age / 60000)} دقيقة، فطُلبت إعادة تشغيله من لوحة RackNerd. الرد: ${res}` });
+              }
             } else if (!bad.length) {
               for (const i of open) {
                 await github.rest.issues.createComment({ owner, repo, issue_number: i.number, body: `عاد للعمل: ${now} (الرياض)` });
