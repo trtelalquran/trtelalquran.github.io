@@ -1,0 +1,442 @@
+{
+ "ar": {
+  "rm1": "التذكير الأول قبل الصلاة",
+  "rm2": "التذكير الثاني قبل الصلاة",
+  "rmD": "استعد للصلاة، قبل الأذان بالوقت الذي تختاره",
+  "rmB": "قبل الأذان بـ",
+  "rmP": "الصلوات",
+  "rmT": "استعد لصلاة {p}",
+  "rmL": "بقي على {p} {t}",
+  "rmN": "تذكير قبل الصلاة"
+ },
+ "en": {
+  "rm1": "First prayer reminder",
+  "rm2": "Second prayer reminder",
+  "rmD": "Get ready for prayer, before the adhan by the time you choose",
+  "rmB": "Before the adhan by",
+  "rmP": "Prayers",
+  "rmT": "Get ready for {p} prayer",
+  "rmL": "{t} left until {p}",
+  "rmN": "Prayer reminder"
+ },
+ "am": {
+  "rm1": "የመጀመሪያ የሶላት ማሳሰቢያ",
+  "rm2": "ሁለተኛ የሶላት ማሳሰቢያ",
+  "rmD": "ለሶላት ተዘጋጁ፣ በመረጡት ጊዜ ከአዛን በፊት",
+  "rmB": "ከአዛን በፊት",
+  "rmP": "ሶላቶች",
+  "rmT": "ለ{p} ሶላት ተዘጋጁ",
+  "rmL": "ለ{p} አዛን {t} ቀርቷል",
+  "rmN": "የሶላት ማሳሰቢያ"
+ },
+ "az": {
+  "rm1": "Birinci namaz xatırlatması",
+  "rm2": "İkinci namaz xatırlatması",
+  "rmD": "Namaza hazırlaşın, azandan əvvəl seçdiyiniz vaxtda",
+  "rmB": "Azandan əvvəl",
+  "rmP": "Namazlar",
+  "rmT": "{p} namazına hazırlaşın",
+  "rmL": "{p} azanına {t} qalıb",
+  "rmN": "Namaz xatırlatması"
+ },
+ "bg": {
+  "rm1": "Първо напомняне преди молитвата",
+  "rm2": "Второ напомняне преди молитвата",
+  "rmD": "Подгответе се за молитвата, преди езана с избраното от вас време",
+  "rmB": "Преди езана с",
+  "rmP": "Молитви",
+  "rmT": "Пригответе се за {p} намаз",
+  "rmL": "Остават {t} до {p}",
+  "rmN": "Напомняне за молитва"
+ },
+ "bn": {
+  "rm1": "নামাজের আগে প্রথম রিমাইন্ডার",
+  "rm2": "নামাজের আগে দ্বিতীয় রিমাইন্ডার",
+  "rmD": "নামাজের জন্য প্রস্তুত হোন, আপনার বেছে নেওয়া সময় আজানের আগে",
+  "rmB": "আজানের আগে",
+  "rmP": "নামাজ",
+  "rmT": "{p} নামাজের জন্য প্রস্তুত হোন",
+  "rmL": "{p}-এর আজানের বাকি {t}",
+  "rmN": "নামাজের রিমাইন্ডার"
+ },
+ "bs": {
+  "rm1": "Prvi podsjetnik prije namaza",
+  "rm2": "Drugi podsjetnik prije namaza",
+  "rmD": "Pripremite se za namaz, prije ezana za vrijeme koje odaberete",
+  "rmB": "Prije ezana za",
+  "rmP": "Namazi",
+  "rmT": "Pripremite se za {p} namaz",
+  "rmL": "Još {t} do ezana: {p}",
+  "rmN": "Podsjetnik za namaz"
+ },
+ "de": {
+  "rm1": "Erste Gebetserinnerung",
+  "rm2": "Zweite Gebetserinnerung",
+  "rmD": "Bereite dich auf das Gebet vor, vor dem Adhan zur gewählten Zeit",
+  "rmB": "Vor dem Adhan um",
+  "rmP": "Gebete",
+  "rmT": "Mach dich bereit für das {p}-Gebet",
+  "rmL": "Noch {t} bis {p}",
+  "rmN": "Gebetserinnerung"
+ },
+ "el": {
+  "rm1": "Πρώτη υπενθύμιση πριν από την προσευχή",
+  "rm2": "Δεύτερη υπενθύμιση πριν από την προσευχή",
+  "rmD": "Ετοιμαστείτε για την προσευχή, πριν από το αζάν τον χρόνο που επιλέγετε",
+  "rmB": "Πριν από το αζάν κατά",
+  "rmP": "Προσευχές",
+  "rmT": "Ετοιμαστείτε για την προσευχή {p}",
+  "rmL": "Απομένουν {t} έως {p}",
+  "rmN": "Υπενθύμιση προσευχής"
+ },
+ "es": {
+  "rm1": "Primer recordatorio antes de la oración",
+  "rm2": "Segundo recordatorio antes de la oración",
+  "rmD": "Prepárate para la oración, antes del adhan con la antelación que elijas",
+  "rmB": "Antes del adhan:",
+  "rmP": "Oraciones",
+  "rmT": "Prepárate para la oración de {p}",
+  "rmL": "Faltan {t} para {p}",
+  "rmN": "Recordatorio de oración"
+ },
+ "fa": {
+  "rm1": "یادآوری اول پیش از نماز",
+  "rm2": "یادآوری دوم پیش از نماز",
+  "rmD": "برای نماز آماده شوید، پیش از اذان به‌اندازهٔ زمانی که انتخاب می‌کنید",
+  "rmB": "پیش از اذان به مدت",
+  "rmP": "نمازها",
+  "rmT": "برای نماز {p} آماده شوید",
+  "rmL": "{t} مانده تا اذان {p}",
+  "rmN": "یادآوری نماز"
+ },
+ "fr": {
+  "rm1": "Premier rappel avant la prière",
+  "rm2": "Deuxième rappel avant la prière",
+  "rmD": "Préparez-vous à la prière, avant l’adhan selon le délai que vous choisissez",
+  "rmB": "Avant l’adhan :",
+  "rmP": "Prières",
+  "rmT": "Préparez-vous pour la prière : {p}",
+  "rmL": "Encore {t} avant {p}",
+  "rmN": "Rappel de prière"
+ },
+ "ha": {
+  "rm1": "Tunatarwa ta farko kafin sallah",
+  "rm2": "Tunatarwa ta biyu kafin sallah",
+  "rmD": "Shirya don sallah, kafin kiran sallah da lokacin da ka zaɓa",
+  "rmB": "Kafin kiran sallah da",
+  "rmP": "Salloli",
+  "rmT": "Shirya don sallar {p}",
+  "rmL": "Saura {t} zuwa kiran sallar {p}",
+  "rmN": "Tunatarwar sallah"
+ },
+ "he": {
+  "rm1": "תזכורת ראשונה לפני התפילה",
+  "rm2": "תזכורת שנייה לפני התפילה",
+  "rmD": "התכוננו לתפילה, לפני האד׳אן בזמן שתבחרו",
+  "rmB": "לפני האד׳אן ב־",
+  "rmP": "תפילות",
+  "rmT": "התכוננו לתפילת {p}",
+  "rmL": "נותרו {t} עד האד׳אן של {p}",
+  "rmN": "תזכורת תפילה"
+ },
+ "hi": {
+  "rm1": "नमाज़ से पहले पहला रिमाइंडर",
+  "rm2": "नमाज़ से पहले दूसरा रिमाइंडर",
+  "rmD": "नमाज़ के लिए तैयार हो जाएँ, अज़ान से पहले आपके चुने हुए समय पर",
+  "rmB": "अज़ान से पहले",
+  "rmP": "नमाज़ें",
+  "rmT": "{p} की नमाज़ के लिए तैयार हो जाएँ",
+  "rmL": "{p} की अज़ान में {t} बाक़ी",
+  "rmN": "नमाज़ रिमाइंडर"
+ },
+ "hr": {
+  "rm1": "Prvi podsjetnik prije molitve",
+  "rm2": "Drugi podsjetnik prije molitve",
+  "rmD": "Pripremite se za molitvu, prije ezana u vrijeme koje odaberete",
+  "rmB": "Prije ezana za",
+  "rmP": "Molitve",
+  "rmT": "Pripremite se za {p} namaz",
+  "rmL": "Još {t} do ezana: {p}",
+  "rmN": "Podsjetnik za molitvu"
+ },
+ "id": {
+  "rm1": "Pengingat pertama sebelum salat",
+  "rm2": "Pengingat kedua sebelum salat",
+  "rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih",
+  "rmB": "Sebelum azan selama",
+  "rmP": "Salat",
+  "rmT": "Bersiaplah untuk salat {p}",
+  "rmL": "{t} lagi menuju azan {p}",
+  "rmN": "Pengingat salat"
+ },
+ "it": {
+  "rm1": "Primo promemoria prima della preghiera",
+  "rm2": "Secondo promemoria prima della preghiera",
+  "rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli",
+  "rmB": "Prima dell’adhan:",
+  "rmP": "Preghiere",
+  "rmT": "Preparati alla preghiera di {p}",
+  "rmL": "Mancano {t} all’adhan di {p}",
+  "rmN": "Promemoria di preghiera"
+ },
+ "ja": {
+  "rm1": "1回目の礼拝リマインダー",
+  "rm2": "2回目の礼拝リマインダー",
+  "rmD": "礼拝の準備をしましょう。アザーンの前、お好みの時間にお知らせします",
+  "rmB": "アザーンの前",
+  "rmP": "礼拝",
+  "rmT": "{p}の礼拝の準備をしましょう",
+  "rmL": "{p}のアザーンまであと{t}",
+  "rmN": "礼拝リマインダー"
+ },
+ "kk": {
+  "rm1": "Намаз алдындағы бірінші еске салғыш",
+  "rm2": "Намаз алдындағы екінші еске салғыш",
+  "rmD": "Намазға дайындалыңыз, азаннан бұрын өзіңіз таңдаған уақытта",
+  "rmB": "Азаннан бұрын",
+  "rmP": "Намаздар",
+  "rmT": "{p} намазына дайындалыңыз",
+  "rmL": "{p} азанына {t} қалды",
+  "rmN": "Намаз еске салғышы"
+ },
+ "ko": {
+  "rm1": "예배 전 첫 번째 알림",
+  "rm2": "예배 전 두 번째 알림",
+  "rmD": "예배를 준비하세요. 아잔 전에 선택한 시간에 알려 드립니다",
+  "rmB": "아잔 전",
+  "rmP": "예배",
+  "rmT": "{p} 예배를 준비하세요",
+  "rmL": "{p} 아잔까지 {t} 남음",
+  "rmN": "예배 알림"
+ },
+ "mk": {
+  "rm1": "Прв потсетник пред молитвата",
+  "rm2": "Втор потсетник пред молитвата",
+  "rmD": "Подгответе се за молитвата, пред езанот во време што ќе го изберете",
+  "rmB": "Пред езанот за",
+  "rmP": "Молитви",
+  "rmT": "Подгответе се за {p} намаз",
+  "rmL": "Уште {t} до езанот: {p}",
+  "rmN": "Потсетник за молитва"
+ },
+ "ml": {
+  "rm1": "നമസ്കാരത്തിന് മുമ്പുള്ള ആദ്യ ഓർമ്മപ്പെടുത്തൽ",
+  "rm2": "നമസ്കാരത്തിന് മുമ്പുള്ള രണ്ടാം ഓർമ്മപ്പെടുത്തൽ",
+  "rmD": "നമസ്കാരത്തിന് ഒരുങ്ങുക, നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സമയത്ത് ബാങ്കിന് മുമ്പ്",
+  "rmB": "ബാങ്കിന് മുമ്പ്",
+  "rmP": "നമസ്കാരങ്ങൾ",
+  "rmT": "{p} നമസ്കാരത്തിന് ഒരുങ്ങുക",
+  "rmL": "{p} ബാങ്കിന് {t} ബാക്കി",
+  "rmN": "നമസ്കാര ഓർമ്മപ്പെടുത്തൽ"
+ },
+ "ms": {
+  "rm1": "Peringatan pertama sebelum solat",
+  "rm2": "Peringatan kedua sebelum solat",
+  "rmD": "Bersedia untuk solat, sebelum azan pada masa yang anda pilih",
+  "rmB": "Sebelum azan selama",
+  "rmP": "Solat",
+  "rmT": "Bersedia untuk solat {p}",
+  "rmL": "{t} lagi sebelum azan {p}",
+  "rmN": "Peringatan solat"
+ },
+ "nl": {
+  "rm1": "Eerste gebedsherinnering",
+  "rm2": "Tweede gebedsherinnering",
+  "rmD": "Maak je klaar voor het gebed, vóór de adhan op het gekozen tijdstip",
+  "rmB": "Vóór de adhan met",
+  "rmP": "Gebeden",
+  "rmT": "Maak je klaar voor het {p}-gebed",
+  "rmL": "Nog {t} tot de adhan van {p}",
+  "rmN": "Gebedsherinnering"
+ },
+ "ps": {
+  "rm1": "له لمانځه مخکې لومړی یادونه",
+  "rm2": "له لمانځه مخکې دویمه یادونه",
+  "rmD": "د لمانځه لپاره چمتو شئ، له اذان مخکې په هغه وخت چې غوره کوئ",
+  "rmB": "له اذان مخکې",
+  "rmP": "لمونځونه",
+  "rmT": "د {p} لمانځه لپاره چمتو شئ",
+  "rmL": "د {p} تر اذانه {t} پاتې",
+  "rmN": "د لمانځه یادونه"
+ },
+ "pt": {
+  "rm1": "Primeiro lembrete antes da oração",
+  "rm2": "Segundo lembrete antes da oração",
+  "rmD": "Prepare-se para a oração, antes do adhan com a antecedência que escolher",
+  "rmB": "Antes do adhan:",
+  "rmP": "Orações",
+  "rmT": "Prepare-se para a oração de {p}",
+  "rmL": "Faltam {t} para o adhan de {p}",
+  "rmN": "Lembrete de oração"
+ },
+ "ro": {
+  "rm1": "Prima reamintire înainte de rugăciune",
+  "rm2": "A doua reamintire înainte de rugăciune",
+  "rmD": "Pregătește-te pentru rugăciune, înainte de adhan, la momentul ales",
+  "rmB": "Înainte de adhan cu",
+  "rmP": "Rugăciuni",
+  "rmT": "Pregătește-te pentru rugăciunea {p}",
+  "rmL": "Mai sunt {t} până la adhanul de {p}",
+  "rmN": "Reamintire de rugăciune"
+ },
+ "ru": {
+  "rm1": "Первое напоминание перед намазом",
+  "rm2": "Второе напоминание перед намазом",
+  "rmD": "Подготовьтесь к намазу: напоминание перед азаном за выбранное время",
+  "rmB": "До азана за",
+  "rmP": "Намазы",
+  "rmT": "Приготовьтесь к намазу {p}",
+  "rmL": "До азана {p} осталось {t}",
+  "rmN": "Напоминание о намазе"
+ },
+ "so": {
+  "rm1": "Xasuusinta koowaad ka hor salaadda",
+  "rm2": "Xasuusinta labaad ka hor salaadda",
+  "rmD": "Isu diyaari salaadda, ka hor aadaanka waqtiga aad doorato",
+  "rmB": "Ka hor aadaanka",
+  "rmP": "Salaadaha",
+  "rmT": "Isu diyaari salaadda {p}",
+  "rmL": "{t} ayaa ka hartay aadaanka {p}",
+  "rmN": "Xasuusinta salaadda"
+ },
+ "sq": {
+  "rm1": "Kujtesa e parë para namazit",
+  "rm2": "Kujtesa e dytë para namazit",
+  "rmD": "Përgatituni për namazin, para ezanit në kohën që zgjidhni",
+  "rmB": "Para ezanit me",
+  "rmP": "Namazet",
+  "rmT": "Përgatituni për namazin e {p}",
+  "rmL": "{p}: edhe {t}",
+  "rmN": "Kujtesë për namazin"
+ },
+ "sr": {
+  "rm1": "Први подсетник пре намаза",
+  "rm2": "Други подсетник пре намаза",
+  "rmD": "Припремите се за намаз, пре езана у време које одаберете",
+  "rmB": "Пре езана за",
+  "rmP": "Намази",
+  "rmT": "Припремите се за {p} намаз",
+  "rmL": "Још {t} до езана за {p}",
+  "rmN": "Подсетник за намаз"
+ },
+ "sv": {
+  "rm1": "Första bönepåminnelsen",
+  "rm2": "Andra bönepåminnelsen",
+  "rmD": "Gör dig redo för bönen, före adhan vid den tid du väljer",
+  "rmB": "Före adhan med",
+  "rmP": "Böner",
+  "rmT": "Gör dig redo för {p}-bönen",
+  "rmL": "{t} kvar till adhan för {p}",
+  "rmN": "Bönepåminnelse"
+ },
+ "sw": {
+  "rm1": "Ukumbusho wa kwanza kabla ya swala",
+  "rm2": "Ukumbusho wa pili kabla ya swala",
+  "rmD": "Jiandae kwa swala, kabla ya adhana kwa muda utakaochagua",
+  "rmB": "Kabla ya adhana kwa",
+  "rmP": "Swala",
+  "rmT": "Jiandae kwa swala ya {p}",
+  "rmL": "Zimebaki {t} hadi adhana ya {p}",
+  "rmN": "Ukumbusho wa swala"
+ },
+ "ta": {
+  "rm1": "தொழுகைக்கு முன் முதல் நினைவூட்டல்",
+  "rm2": "தொழுகைக்கு முன் இரண்டாம் நினைவூட்டல்",
+  "rmD": "தொழுகைக்குத் தயாராகுங்கள், நீங்கள் தேர்ந்தெடுக்கும் நேரத்தில் பாங்குக்கு முன்",
+  "rmB": "பாங்குக்கு முன்",
+  "rmP": "தொழுகைகள்",
+  "rmT": "{p} தொழுகைக்குத் தயாராகுங்கள்",
+  "rmL": "{p} பாங்கிற்கு இன்னும் {t}",
+  "rmN": "தொழுகை நினைவூட்டல்"
+ },
+ "te": {
+  "rm1": "నమాజుకు ముందు మొదటి రిమైండర్",
+  "rm2": "నమాజుకు ముందు రెండో రిమైండర్",
+  "rmD": "నమాజుకు సిద్ధం అవ్వండి, మీరు ఎంచుకున్న సమయానికి అజాన్‌కు ముందు",
+  "rmB": "అజాన్‌కు ముందు",
+  "rmP": "నమాజులు",
+  "rmT": "{p} నమాజుకు సిద్ధం అవ్వండి",
+  "rmL": "{p} అజాన్‌కు {t} మిగిలి ఉంది",
+  "rmN": "నమాజు రిమైండర్"
+ },
+ "th": {
+  "rm1": "การเตือนครั้งแรกก่อนละหมาด",
+  "rm2": "การเตือนครั้งที่สองก่อนละหมาด",
+  "rmD": "เตรียมตัวละหมาด เตือนก่อนอะซานตามเวลาที่คุณเลือก",
+  "rmB": "ก่อนอะซาน",
+  "rmP": "ละหมาด",
+  "rmT": "เตรียมตัวละหมาด {p}",
+  "rmL": "อีก {t} ถึงอะซาน {p}",
+  "rmN": "การเตือนละหมาด"
+ },
+ "tl": {
+  "rm1": "Unang paalala bago ang salah",
+  "rm2": "Pangalawang paalala bago ang salah",
+  "rmD": "Maghanda para sa salah, bago ang adhan sa oras na pipiliin mo",
+  "rmB": "Bago ang adhan nang",
+  "rmP": "Mga salah",
+  "rmT": "Maghanda para sa salah ng {p}",
+  "rmL": "{t} na lang bago ang adhan ng {p}",
+  "rmN": "Paalala sa salah"
+ },
+ "tr": {
+  "rm1": "Namazdan önce birinci hatırlatma",
+  "rm2": "Namazdan önce ikinci hatırlatma",
+  "rmD": "Namaza hazırlanın, ezandan önce seçtiğiniz sürede",
+  "rmB": "Ezandan önce",
+  "rmP": "Namazlar",
+  "rmT": "{p} namazına hazırlanın",
+  "rmL": "{p} vaktine {t} kaldı",
+  "rmN": "Namaz hatırlatıcısı"
+ },
+ "uk": {
+  "rm1": "Перше нагадування перед намазом",
+  "rm2": "Друге нагадування перед намазом",
+  "rmD": "Підготуйтеся до намазу: нагадування перед азаном за обраний час",
+  "rmB": "До азану за",
+  "rmP": "Намази",
+  "rmT": "Приготуйтеся до намазу {p}",
+  "rmL": "До азану {p} залишилось {t}",
+  "rmN": "Нагадування про намаз"
+ },
+ "ur": {
+  "rm1": "نماز سے پہلے پہلی یاد دہانی",
+  "rm2": "نماز سے پہلے دوسری یاد دہانی",
+  "rmD": "نماز کے لیے تیار ہو جائیں، اذان سے پہلے آپ کے منتخب کردہ وقت پر",
+  "rmB": "اذان سے پہلے",
+  "rmP": "نمازیں",
+  "rmT": "نمازِ {p} کے لیے تیار ہو جائیں",
+  "rmL": "اذانِ {p} میں {t} باقی",
+  "rmN": "نماز کی یاد دہانی"
+ },
+ "uz": {
+  "rm1": "Namozdan oldingi birinchi eslatma",
+  "rm2": "Namozdan oldingi ikkinchi eslatma",
+  "rmD": "Namozga tayyorlaning, azondan oldin siz tanlagan vaqtda",
+  "rmB": "Azondan oldin",
+  "rmP": "Namozlar",
+  "rmT": "{p} namoziga tayyorlaning",
+  "rmL": "{p} azonigacha {t} qoldi",
+  "rmN": "Namoz eslatmasi"
+ },
+ "vi": {
+  "rm1": "Nhắc nhở thứ nhất trước giờ salah",
+  "rm2": "Nhắc nhở thứ hai trước giờ salah",
+  "rmD": "Hãy chuẩn bị cho salah, nhắc trước Adhan theo thời gian bạn chọn",
+  "rmB": "Trước Adhan",
+  "rmP": "Các buổi salah",
+  "rmT": "Hãy chuẩn bị cho salah {p}",
+  "rmL": "Còn {t} đến Adhan {p}",
+  "rmN": "Nhắc nhở salah"
+ },
+ "zh": {
+  "rm1": "礼拜前第一次提醒",
+  "rm2": "礼拜前第二次提醒",
+  "rmD": "为礼拜做好准备，在宣礼前按您选择的时间提醒",
+  "rmB": "宣礼前",
+  "rmP": "礼拜",
+  "rmT": "请为{p}礼拜做好准备",
+  "rmL": "距{p}宣礼还剩 {t}",
+  "rmN": "礼拜提醒"
+ }
+}
