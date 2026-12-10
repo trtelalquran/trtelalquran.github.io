@@ -569,6 +569,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     s = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, s, count=1)
     s = re.sub(r'(<meta property="og:locale" content=")[^"]*', lambda m: m.group(1) + L['loc'].replace('-', '_'), s, count=1)
     s = re.sub(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*', lambda m: m.group(1) + E(L['p']['brand']), s, count=1)
+    s = re.sub(r'(<meta property="og:site_name" content=")[^"]*', lambda m: m.group(1) + E(L['p']['brand']), s, count=1)
     if keywords: s = re.sub(r'(<meta name="keywords" content=")[^"]*', lambda m: m.group(1) + E(keywords), s, count=1)
     s = re.sub(r'<meta name="google-site-verification"[^>]*>\n?', '', s)
     # الملفات المشتركة من الجذر، وصفحات اللغة تبقى داخل مجلدها
