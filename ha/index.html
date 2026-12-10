@@ -1379,7 +1379,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   };
   audio.onerror = () => { if (!audio.src || !cur || (audio.error && audio.error.code === 1)) return;
     switching = false;
-    if (!navigator.onLine) { wantPlay = false; audio.pause(); toast(T('offPlay')); return; }
+    if (!navigator.onLine) { wantPlay = false; offStop = true; audio.pause(); toast(T('offPlay')); return; }
     // تعثّر التحميل (انقطاع لحظي أو خادم بطيء): نكمل نفس التلاوة من نفس الثانية من المصدر الآخر بدل تخطيها،
     // والإذاعة المباشرة ترجع لموضع البث الآن فتبقى على وقته
     const k = cur.key, i = cur.idx, at = audio.currentTime || lastOff;
@@ -1392,9 +1392,20 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     toast(T('loadErr'));
     setTimeout(() => { if (cur && cur.key === k && cur.idx === i && wantPlay) { if (cur.radio) cur.live = false; load((i + 1) % cur.items.length, 0); } }, 3000); };
 
+  // استمرار التشغيل بلا تدخل: رجع الإنترنت بعد أن أوقفه انقطاعه فنكمل من حيث توقف (والإذاعة من موضع البث الآن)،
+  // والصوت المعلّق بلا خطأ (اتصال عالق لا يرد) أكثر من 25ث يُعامل كتعثّر فيُكمل من المصدر الآخر (في التطبيق يتولاه مشغّله)
+  let offStop = false, progT = -1, progAt = 0;
+  addEventListener('online', () => { if (!offStop || !cur) return; offStop = false; wantPlay = true;
+    if (cur.radio && cur.live) goLive(); else load(cur.idx, audio.currentTime || lastOff); });
+  audio.addEventListener('play', () => { offStop = false; });
+  const stallCheck = () => { if (window.TrtelApp || window.TrtelNative || !wantPlay || audio.paused || switching || !isLoaded()) { progAt = 0; return; }
+    const t = audio.currentTime, now = Date.now();
+    if (t !== progT || !progAt) { progT = t; progAt = now; return; }
+    if (now - progAt > 25000) { progAt = 0; audio.onerror(); } };
   let ptN = 0;
   setInterval(() => {
     if (!cur) return;
+    stallCheck();
     if (cur.radio && cur.live) {
       const [i, off] = livePos(cur), n = cur.items.length;
       if (audio.paused || !isLoaded()) { if (i !== cur.idx) { cur.idx = i; render(); } paint(off); }

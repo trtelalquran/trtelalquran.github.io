@@ -1,0 +1,69 @@
+name: Uptime watch
+# مراقب خارجي لترتيل كل 15 دقيقة (مجاني لأن المستودع عام): الموقع ونسخته، ونبضة الإذاعة، وتحويل radio.trtel.vip،
+# وصوت البث فعلًا، وملفات files.trtel.vip. يكمّل trtel-watch الذي يعمل داخل السيرفر نفسه فلا يُنبّه إن توقف السيرفر كله.
+# كل فحص فاشل يُعاد بعد دقيقة قبل اعتباره عطلًا. العطل يفتح Issue واحدة مسندة لأيوب (يصله بريد GitHub)،
+# ولا تتكرر ما دامت مفتوحة، وتُغلق وحدها بتعليق «عاد للعمل» عند الزوال. لا يعدّل شيئًا في الموقع ولا السيرفر.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: uptime, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: playlist.json, sparse-checkout-cone-mode: false }
+      - name: Check
+        id: c
+        run: |
+          set +e
+          SAMPLE=$(python3 -c "import json;print(json.load(open('playlist.json'))['items'][0]['u'].replace('https://archive.org/download/','https://files.trtel.vip/a/'))")
+          one() {  # $1 الاسم، يعيد 0 إن سليم
+            case "$1" in
+              site)   curl -fsS -o /dev/null -m 20 https://trtel.vip/ ;;
+              mirror) curl -fsS -o /dev/null -m 20 https://trtel.pages.dev/ ;;
+              hb)     curl -fsS -m 15 https://live.trtel.vip/hb.json | python3 -c "import sys,json,time;h=json.load(sys.stdin);a=time.time()-float(h['t']);print('hb age',int(a));sys.exit(a>300)" ;;
+              redirect) curl -fsS -m 15 https://radio.trtel.vip/status | python3 -c "import sys,json;s=json.load(sys.stdin)['source'];print('radio source',s);sys.exit(s=='')" ;;
+              audio)  n=$(curl -sSL -m 12 https://radio.trtel.vip/aac 2>/dev/null | head -c 40000 | wc -c); echo "audio bytes $n"; [ "$n" -ge 30000 ] ;;
+              files)  curl -fsS -o /dev/null -r 0-1023 -m 20 "$SAMPLE" ;;
+            esac
+          }
+          bad=""
+          for k in site mirror hb redirect audio files; do
+            one $k || { sleep 60; one $k || bad="$bad $k"; }
+          done
+          echo "bad=$bad" >> "$GITHUB_OUTPUT"
+          echo "failed:${bad:- none}"
+      - name: Report
+        uses: actions/github-script@v7
+        env: { BAD: '${{ steps.c.outputs.bad }}' }
+        with:
+          script: |
+            const NAMES = { site: 'الموقع trtel.vip', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
+              redirect: 'تحويل radio.trtel.vip', audio: 'صوت البث عبر radio.trtel.vip/aac', files: 'ملفات files.trtel.vip' };
+            const HINT = { site: 'GitHub Pages: التطبيق ينتقل وحده لـtrtel.pages.dev.', mirror: 'Cloudflare Pages.',
+              hb: 'سيرفر RackNerd: إن كان متوقفًا كله فجهاز البيت يبث وradio.trtel.vip يحوّل لـFreeSHOUTcast وحده.',
+              redirect: 'Worker في Cloudflare.', audio: 'البث نفسه (Icecast أو FreeSHOUTcast).',
+              files: 'nginx على السيرفر: الموقع والتطبيق ينتقلان للأرشيف وحدهما.' };
+            const bad = (process.env.BAD || '').trim().split(/\s+/).filter(Boolean);
+            const label = 'uptime';
+            const { owner, repo } = context.repo;
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label })).data;
+            const now = new Date().toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh' });
+            if (bad.length && !open.length) {
+              try { await github.rest.issues.getLabel({ owner, repo, name: label }); }
+              catch (e) { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'b60205' }); }
+              const body = `وقت الفحص: ${now} (الرياض)\n\n` + bad.map(k => `- **${NAMES[k]}**: ${HINT[k]}`).join('\n') +
+                `\n\nأُعيد كل فحص بعد دقيقة قبل التنبيه. تُغلق هذه وحدها عند العودة.\n\n[سجل التشغيل](${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId})`;
+              await github.rest.issues.create({ owner, repo, title: 'ترتيل: عطل في ' + bad.map(k => NAMES[k]).join('، '), body, labels: [label], assignees: ['ama470'] });
+            } else if (!bad.length) {
+              for (const i of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: i.number, body: `عاد للعمل: ${now} (الرياض)` });
+                await github.rest.issues.update({ owner, repo, issue_number: i.number, state: 'closed' });
+              }
+            }
