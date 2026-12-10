@@ -77,6 +77,31 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hft button{width:38px;border-radius:999px;color:var(--mut);font-size:19px;line-height:1;padding:0}.hft button[data-hf="n"]{font-family:var(--display)}.hft button[data-hf="s"]{font-family:var(--body);font-size:16px}
 .hft button[aria-pressed="true"]{background:var(--soft,var(--line));color:var(--ink)}
 html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
+/* أذكار الصباح والمساء (أيوب 2026-12-10): تبويبان كرأس للقسم، وبطاقات واحدة بعد واحدة */
+@font-face{font-family:Hafs;src:url(mushaf/uthmanic_hafs_v22.ttf) format('truetype');font-display:block}
+.smh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.smt{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
+.smt svg,.smx svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.smt span{min-width:0}.smt b{display:block;font:600 16px/1.4 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.smt small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+.smt.now{border-color:var(--gold);background:linear-gradient(var(--soft),var(--soft)),var(--panel)}
+.smt em{position:absolute;top:7px;inset-inline-end:9px;padding:0 8px;border-radius:999px;background:var(--on);color:var(--on-ink);font:600 10.5px/1.7 var(--body);font-style:normal}
+.smx{display:inline-flex;align-items:center;gap:8px}.smx svg{width:22px;height:22px}
+.hd .hft{height:36px}
+.smp{height:5px;margin:0 2px;border-radius:99px;background:var(--line);overflow:hidden}.smp i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.smn{margin:4px 4px 10px;color:var(--mut);font-size:12.5px;text-align:end;font-variant-numeric:tabular-nums}
+.spre{margin:10px 0 0;text-align:center;color:var(--mut);font:400 17px/1.8 var(--display)}
+.sq{margin:8px 0 6px;text-align:center;font:400 23px/2.1 Hafs,var(--display);overflow-wrap:anywhere}
+.str{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14.5px;line-height:1.8;white-space:pre-line}
+.rg{display:flex;flex-direction:column;align-items:center;margin:6px 0 0}
+.rg button{width:112px;height:112px;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rg svg{width:100%;height:100%;overflow:visible}.rg circle{fill:none;stroke-width:6}.rg .a{stroke:var(--line)}.rg .b{stroke:var(--on);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .2s}
+:root[data-theme="dark"] .rg .b{stroke:var(--gold)}
+.rg text{fill:var(--ink);font:700 34px var(--body);text-anchor:middle}.rg .s{fill:var(--mut);font:400 13px var(--body)}
+.rg small{color:var(--mut);font-size:12px;margin-top:2px}
+.sa{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sa button{padding:12px;border:1px solid var(--line);border-radius:14px;font:600 15px var(--body)}.sa .ok{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+.sfin{padding:34px 10px 10px;text-align:center}.sfin svg{width:54px;height:54px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round}
+.sfin p{margin:10px 0 22px;font:400 26px/1.7 var(--display)}.sfin .sa{max-width:420px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -90,6 +115,11 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   <div id="chap" hidden>
     <div class="hd"><button class="ib bk" id="bk" type="button"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="ct"></h1></div>
     <div id="cards"></div>
+  </div>
+  <div id="sm" hidden>
+    <div class="hd"><button class="ib bk" id="smb" type="button"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h1 class="smx" id="smt"></h1><span id="smf"></span></div>
+    <div class="smp"><i id="smbar"></i></div><p class="smn" id="smn" dir="ltr"></p>
+    <div id="smc"></div>
   </div>
   <p class="msg" id="msg" hidden></p>
 </div>
@@ -106,7 +136,8 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   /* نصوص الواجهة: العربية هنا، وغيرها من i18n/<لغة>.js (مفاتيح ad*) */
   const AR = { adT: 'الأدعية والأذكار', adPh: 'ابحث بكلمة أو بمعنى', adNone: 'لا توجد نتائج', adCnt: 'العدّاد', adFree: 'عدّاد حر', adTarget: 'العدد', adReset: 'تصفير', adNoLim: 'بلا حد',
     adTap: 'المس أي مكان للعدّ', adSnd: 'صوت عند بلوغ العدد', adSrc: 'المصادر: «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، وموسوعة الأحاديث النبوية', adHisn: 'المصدر: حصن المسلم',
-    adEnc: 'من موسوعة الأحاديث النبوية', adShL: 'شارك الذكر', adTop: 'أعلى الصفحة', hfN: 'خط النسخ', hfS: 'خط عادي', adMean: 'يطابق المعنى', hdMore: 'الشرح', hdSrc: 'المصدر: موسوعة الأحاديث النبوية', back: 'رجوع', close: 'إغلاق' };
+    adEnc: 'من موسوعة الأحاديث النبوية', adShL: 'شارك الذكر', adTop: 'أعلى الصفحة', hfN: 'خط النسخ', hfS: 'خط عادي', adMean: 'يطابق المعنى', hdMore: 'الشرح', hdSrc: 'المصدر: موسوعة الأحاديث النبوية', back: 'رجوع', close: 'إغلاق',
+    adMor: 'أذكار الصباح', adEve: 'أذكار المساء', adNow: 'الآن', adOk: 'إتمام', adSkip: 'تخطٍّ', adTapR: 'المس الدائرة مع كل مرة', adFin: 'تقبّل الله منك', adAgain: 'من البداية' };
   let TRL = null;
   if (lang !== 'ar') { TRL = top_.TRL || null; for (const l of [lang, LG && LG[3], 'en']) { if (TRL || !l || l === 'ar') break; try { await js(window, 'i18n/' + l + '.js'); TRL = window.TRL || null; } catch (e) {} } }
   const T = k => (TRL && TRL.t && TRL.t[k]) || AR[k] || k;
@@ -188,7 +219,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   function home() {
     const L = $('list'); L.textContent = '';
     const f = el('button', 'free'); f.type = 'button'; f.innerHTML = ICN; f.append(T('adFree')); f.onclick = () => counter(null);
-    const fr = el('div', 'frow'); fr.append(hfT(), f); L.append(fr);
+    const fr = el('div', 'frow'); fr.append(hfT(), f); L.append(smHead(), fr);
     const b1 = el('div', 'box g2'), b2 = el('div', 'box g2'); CH.forEach(c => (c.enc ? b2 : b1).append(row(c)));
     L.append(b1); if (b2.children.length) L.append(el('p', 'gh', T('adEnc')), b2);
     const s = $('src'); s.textContent = T('adSrc') + ' · '; const a = el('a', '', 'HadeethEnc.com'); a.href = 'https://hadeethenc.com/' + (UL || 'ar') + '/'; a.target = '_blank'; a.rel = 'noopener'; s.append(a);
@@ -225,12 +256,85 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   }
   $('q').oninput = () => { const q = $('q').value.trim(); results(q); if (q && !xNorm) loadX().then(() => { if ($('q').value.trim() === q) results(q); }); };
   $('qx').onclick = () => { $('q').value = ''; results(''); $('q').focus(); };
-  function route() {
-    const h = location.hash.slice(1), c = h[0] === 'c' && CH.find(x => x.id === h.slice(1));
-    cur = c || null; $('home').hidden = !!c; $('chap').hidden = !c;
-    if (c) { chapter(c); scrollTo(0, 0); } else if (!$('list').children.length) home();
+  /* ---------- أذكار الصباح والمساء (أيوب 2026-12-10): أول تبويبين في القسم، وبطاقات واحدة بعد واحدة بترتيب أيوب (adhkar/sm.json من build_sm.py).
+     «إتمام» أو «تخطٍّ» ينقل للتالي، وما له عدد له دائرة عدّ تنقل وحدها عند بلوغه. الآيات بخط المصحف ورسمه، وفي غير العربية ترجمة معانيها تحتها.
+     لا حفظ ولا مؤقتات (إلا لحظة الانتقال بعد آخر عدّة). ---------- */
+  let SM = null, smP = null, S = null;
+  const needSM = () => smP || (smP = J('adhkar/sm.json').then(d => SM = d).catch(() => { smP = null; return null; }));
+  const SMI = { m: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+    e: '<svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>' };
+  const smName = k => T(k === 'm' ? 'adMor' : 'adEve');
+  const nowK = () => { try { return top_.TrtelPrayer && top_.TrtelPrayer.adh ? top_.TrtelPrayer.adh() : ''; } catch (e) { return ''; } };
+  const HI = {}; CH.forEach(c => { if (c.id === '27') c.it.forEach(i => HI[i.id] = i); });
+  function smHead() {
+    const w = el('div', 'smh'), k0 = nowK();
+    ['m', 'e'].forEach(k => { const b = el('button', 'smt' + (k === k0 ? ' now' : '')); b.type = 'button'; b.innerHTML = SMI[k];
+      const s = el('span'), c = el('small', '', SM ? String(SM[k].length) : ' '); s.append(el('b', '', smName(k)), c); b.append(s); if (k === k0) b.append(el('em', '', T('adNow')));
+      b.onclick = () => { smFrom = true; location.hash = k; }; w.append(b);
+      if (!SM) needSM().then(d => { if (d) c.textContent = d[k].length; }); });
+    return w;
   }
-  $('bk').onclick = () => { if (history.length > 1) history.back(); else location.hash = ''; };
+  /* ترجمة معاني الآيات (QuranEnc في مستودع quran-tr، كالمصحف) */
+  const QT = {}, qget = s => QT[s] || (QT[s] = J('/quran-tr/' + TRL.tr + '/' + s + '.json').catch(() => J('https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + TRL.tr + '/' + s + '.json')).catch(() => null));
+  const qtr = V => Promise.all(V.map(([s, a, b]) => qget(s).then(d => d ? d.slice(a - 1, b).map((r, j) => String(Array.isArray(r) ? r[0] : r).replace(/\[\d+\]/g, '').trim() + ' (' + (a + j) + ')').join(' ') : ''))).then(x => x.filter(Boolean).join('\n\n'));
+  function smStart(k) {
+    if (!S || S.k !== k) S = { k, i: 0 };
+    $('smt').innerHTML = SMI[k]; $('smt').append(smName(k)); document.title = smName(k);
+    const f = $('smf'); f.textContent = ''; f.append(hfT()); smDraw();
+  }
+  function smNext() { S.i++; smDraw(); }
+  function smDraw() {
+    const L = SM[S.k], N = L.length, C = $('smc'); C.textContent = '';
+    $('smbar').style.width = (Math.min(S.i, N) / N * 100) + '%'; $('smn').textContent = Math.min(S.i + 1, N) + ' / ' + N; $('smn').hidden = S.i >= N;
+    if (S.i >= N) { const w = el('div', 'sfin'); w.innerHTML = SMI[S.k]; w.append(el('p', '', T('adFin')));
+      const a = el('div', 'sa'), r = el('button', 'ok', T('adAgain')), b = el('button', '', T('back')); r.type = b.type = 'button';
+      r.onclick = () => { S.i = 0; smDraw(); }; b.onclick = () => $('smb').click(); a.append(r, b); w.append(a); C.append(w); scrollTo(0, 0); return; }
+    const id = L[S.i], s = SM.it[id], i = HI[id] || { id, ar: '', n: s.n, h: s.h, att: s.att, gr: s.gr, en: false };
+    const cd = el('article', 'cd'), lg = el('div', 'lg'), mt = el('p', 'mt'), ft = el('div', 'ft'), body = el('div'); let at = 'ar', qt = '';
+    const arT = S.k === 'e' && s.e ? s.e : s.t;
+    const meta = r => { const a = r ? r[1] : s.att, g = r ? r[2] : s.gr; mt.textContent = '';
+      if (s.h) { mt.append((a || '') + (a && g ? ' · ' : '')); if (g) mt.append(el('b', '', g)); mt.dir = r ? (isRtl(at) ? 'rtl' : 'ltr') : 'rtl'; mt.lang = r ? at : 'ar'; }
+      else { mt.textContent = T('adHisn'); mt.dir = root.dir; mt.lang = ui; } };
+    if (s.q) {   // آيات: بالرسم العثماني دائمًا، والترجمة تحتها لغير العربية
+      lg.hidden = true; if (s.pre) body.append(el('p', 'spre', s.pre));
+      const q = el('p', 'sq', s.q.join(' ')); q.lang = 'ar'; q.dir = 'rtl'; body.append(q);
+      if (lang !== 'ar' && TRL && TRL.tr) { const tb = el('div', 'str'); tb.hidden = true; tb.lang = ui; tb.dir = root.dir; body.append(tb); qtr(s.v).then(t => { if (t) { qt = t; tb.textContent = t; tb.hidden = false; } }); }
+      meta(null);
+    } else {
+      const tx = el('p', 'tx'); body.append(tx);
+      const langs = []; if (UL && tr(i, UL)) langs.push(UL); langs.push('ar'); if (UL !== 'en' && i.en) langs.push('en');
+      const set = l => { const go = () => { const r = l === 'ar' ? null : tr(i, l); if (l !== 'ar' && !r) return; at = l; tx.textContent = r ? r[0] : arT; tx.lang = l; tx.dir = isRtl(l) ? 'rtl' : 'ltr'; meta(r);
+          lg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); }; if (l === 'en' && !EN) needEN().then(go); else go(); };
+      langs.forEach(l => { const b = el('button', '', lname(l)); b.type = 'button'; b.dataset.l = l; b.lang = l; b.onclick = () => set(l); lg.append(b); });
+      if (langs.length < 2) lg.hidden = true; set(langs[0]);
+    }
+    /* دائرة العدّ لما له عدد: لمسها يعدّ، وعند بلوغ العدد اهتزاز ثم التالي */
+    let rg = null;
+    if (s.n > 1) { let c = 0; const LEN = 2 * Math.PI * 52; rg = el('div', 'rg'); const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', T('adCnt'));
+      b.innerHTML = '<svg viewBox="0 0 120 120"><circle class="a" cx="60" cy="60" r="52"/><circle class="b" cx="60" cy="60" r="52" stroke-dasharray="' + LEN + '" stroke-dashoffset="' + LEN + '"/><text x="60" y="68" direction="ltr"><tspan class="n">0</tspan><tspan class="s" dx="4">/ ' + s.n + '</tspan></text></svg>';
+      b.onclick = () => { if (c >= s.n) return; c++; b.querySelector('.n').textContent = c; b.querySelector('.b').style.strokeDashoffset = LEN * (1 - c / s.n);
+        if (c >= s.n) { try { top_.navigator.vibrate && top_.navigator.vibrate([100, 60, 100]); } catch (e) {} setTimeout(() => { if (S && S.i === L.indexOf(id) && !$('sm').hidden) smNext(); }, 450); } };
+      rg.append(b, el('small', '', T('adTapR'))); }
+    const sh = el('button', 'mb'); sh.type = 'button'; sh.innerHTML = SHR; sh.setAttribute('aria-label', T('adShL')); sh.title = T('adShL');
+    sh.onclick = () => { const r = at === 'ar' || s.q ? null : tr(i, at), tit = smName(S.k), txt = s.q ? qt : body.querySelector('.tx').textContent,
+        att = s.q ? '' : s.h ? (r ? r[1] : s.att) : '', gr = s.q ? '' : s.h ? (r ? r[2] : s.gr) : '';
+      const plain = () => { const t = (s.q ? (s.pre ? s.pre + '\n' : '') + s.q.join(' ') + (qt ? '\n\n' + qt : '') : txt) + (att || gr ? '\n' + [att, gr].filter(Boolean).join(' · ') : '') + '\nwww.Trtel.Vip';
+        const N = top_.navigator; if (N.share) N.share({ title: tit, text: t }).catch(() => {}); else if (N.clipboard) N.clipboard.writeText(t).catch(() => {}); };
+      shareImg({ title: tit, uiDir: root.dir, text: txt || '', ayah: s.q ? s.q.join(' ') : '', pre: s.pre || '', att, grade: gr, dir: s.q ? root.dir : (isRtl(at) ? 'rtl' : 'ltr'), lang: s.q ? (qt ? ui : 'ar') : at,
+        noQr: true, siteAt: 'tl', srcUrl: s.h ? 'https://hadeethenc.com/' + (r ? at : 'ar') + '/browse/hadith/' + s.h : 'https://trtel.vip/', srcLine: s.h ? T('hdSrc') : T('adHisn') }, 'trtel-' + (S.k === 'm' ? 'morning' : 'evening') + '-' + id, plain); };
+    ft.append(sh); cd.append(lg, body); if (rg) cd.append(rg); cd.append(mt, ft); C.append(cd);
+    const a = el('div', 'sa'), ok = el('button', 'ok', T('adOk')), sk = el('button', '', T('adSkip')); ok.type = sk.type = 'button'; ok.onclick = sk.onclick = smNext; a.append(ok, sk); C.append(a);
+    scrollTo(0, 0);
+  }
+  function route() {
+    const h = location.hash.slice(1), c = h[0] === 'c' && CH.find(x => x.id === h.slice(1)), sm = h === 'm' || h === 'e';
+    cur = c || null; $('home').hidden = !!c || sm; $('chap').hidden = !c; $('sm').hidden = !sm;
+    if (!sm) document.title = T('adT');
+    if (sm) { $('smc').textContent = ''; S = null; needSM().then(d => { if (d && location.hash.slice(1) === h) smStart(h); }); }
+    else if (c) { chapter(c); scrollTo(0, 0); } else if (!$('list').children.length) home(); else { const o = $('list').querySelector('.smh'); if (o) o.replaceWith(smHead()); }
+  }
+  $('bk').onclick = $('smb').onclick = () => { if (history.length > 1 && smFrom) history.back(); else location.hash = ''; };
+  let smFrom = true; if (/^#[me]$/.test(location.hash)) smFrom = false;   // فُتح مباشرة من زر الصلاة أو الإشعار: الرجوع للقسم لا للخارج
   addEventListener('hashchange', route); route();
 
   /* ---------- المشاركة: صورة بثيم المستخدم كبطاقات الموقع (hadith/share.js)، والأسود والأبيض يأخذ الداكن ---------- */
@@ -240,11 +344,15 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
     const src = i.h ? 'https://hadeethenc.com/' + l + '/browse/hadith/' + i.h : 'https://trtel.vip/', title = T('adT');
     const plain = () => { const t = text + '\n' + [att, gr].filter(Boolean).join(' · ') + '\n' + (i.h ? T('hdSrc') + ' (HadeethEnc.com)\n' + src : T('adHisn')) + '\nwww.Trtel.Vip';
       if (N.share) N.share({ title, text: t }).catch(() => {}); else if (N.clipboard) N.clipboard.writeText(t).catch(() => {}); };
-    Promise.all([js(W, 'hadith/qr.js'), js(W, 'hadith/share.js?v=4')]).then(() => W.trShareCard({ title, uiDir: root.dir, text, att, grade: gr, dir: isRtl(l) ? 'rtl' : 'ltr', lang: l,
+    shareImg({ title, uiDir: root.dir, text, att, grade: gr, dir: isRtl(l) ? 'rtl' : 'ltr', lang: l, srcUrl: src, srcLine: i.h ? T('hdSrc') : T('adHisn') }, 'trtel-adhkar-' + i.id, plain);
+  }
+  function shareImg(o, name, plain) {
+    const W = top_, N = W.navigator, dk = root.dataset.theme === 'dark', title = o.title;
+    Promise.all([js(W, 'hadith/qr.js'), js(W, 'hadith/share.js?v=5')]).then(() => W.trShareCard(Object.assign({
       logo: new URL(dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2', location.href).href, siteName: ui === 'ar' ? 'ترتيل' : 'Trtel', tagline: ui === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'),
-      siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live, srcUrl: src, srcLine: i.h ? T('hdSrc') : T('adHisn') })).then(blob => {
+      siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live }, o))).then(blob => {
       if (!blob) return plain();
-      const f = new W.File([blob], 'trtel-adhkar-' + i.id + '.png', { type: 'image/png' });
+      const f = new W.File([blob], name + '.png', { type: 'image/png' });
       if (N.canShare && N.canShare({ files: [f] })) return N.share({ files: [f], title, text: 'www.Trtel.Vip' }).catch(() => {});
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4e3);
     }).catch(plain);

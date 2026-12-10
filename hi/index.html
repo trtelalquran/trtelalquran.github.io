@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/hi.js?v=e9808215"></script>
+<script src="../i18n/hi.js?v=71000332"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -1552,7 +1552,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
           $('ayShr').onclick = () => {   // صورة بالثيم (hadith/share.js): الآية بالرسم العثماني ثم الترجمة والتفسير كما هي، وباركود الآية في مصحف ترتيل
             const dk = document.documentElement.getAttribute('data-theme') === 'dark';
             const tdir = ar ? 'rtl' : ($('ayt').dir || $('ayr').dir || 'ltr'), tl = ar ? 'ar' : ($('ayt').lang || $('ayr').lang || lang);
-            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=4')]).then(() => window.trShareCard({
+            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=5')]).then(() => window.trShareCard({
               title: T('ayT'), ayah, text: [trx, tfx].filter(Boolean).join('\n\n'), att: ar ? sn + ': ' + rng : sn + ' · ' + rng, grade: '',
               dir: tdir, lang: tl, uiDir: document.documentElement.dir || 'rtl',
               logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: ar ? 'ترتيل' : 'Trtel', tagline: ar ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live,
@@ -1607,7 +1607,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
             if (navigator.share) navigator.share({ title: T('tdT'), text: txt }).catch(() => {}); else copy(txt); };
           /* صورة بنفس بطاقة المشاركة (اعتمدها أيوب 2026-12-04)، وإن تعذّرت فالنص */
           $('tdShr').onclick = () => { const dk = document.documentElement.getAttribute('data-theme') === 'dark', m = (!ar && idx && idx[TFK]) || {};
-            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=4')]).then(() => window.trShareCard({ title: T('tdT'), text: list.map(x => '• ' + x).join('\n'), att: (ui ? (a0[0] === a1[0] ? nm(a0[0]) + ' · الآيات من ' + a0[1] + ' إلى ' + a1[1] : 'من ' + nm(a0[0]) + ' ' + a0[1] + ' إلى ' + nm(a1[0]) + ' ' + a1[1]) : $('tdn').textContent) + ' · ' + $('tdG').textContent, attTop: 1, grade: '',
+            Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=5')]).then(() => window.trShareCard({ title: T('tdT'), text: list.map(x => '• ' + x).join('\n'), att: (ui ? (a0[0] === a1[0] ? nm(a0[0]) + ' · الآيات من ' + a0[1] + ' إلى ' + a1[1] : 'من ' + nm(a0[0]) + ' ' + a0[1] + ' إلى ' + nm(a1[0]) + ' ' + a1[1]) : $('tdn').textContent) + ' · ' + $('tdG').textContent, attTop: 1, grade: '',
               dir: ar ? 'rtl' : $('tdl').dir, lang: ar ? 'ar' : lang, uiDir: document.documentElement.dir || 'rtl',
               logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: ui ? 'ترتيل' : 'Trtel', tagline: '', siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live,
               srcUrl: 'https://trtel.vip/', srcLine: ar ? (ui ? 'المصدر: المختصر في التفسير' : 'المختصر في التفسير') : (m.title || TFK) })).then(blob => {
@@ -1632,7 +1632,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const mix = (A, Bq) => { const out = []; A.forEach((x, i) => out.push([(i + .5) / A.length, x])); Bq.forEach((x, i) => out.push([(i + .25) / Bq.length, x])); return out.sort((p, q) => p[0] - q[0]).map(x => x[1]); };
       const isRtl = hl => hl === 'ar' || (window.TRLANGS || []).some(x => x[0] === hl && x[2] === 'rtl');
       const img = (bid, tk, o, name, plain) => { const dk = document.documentElement.getAttribute('data-theme') === 'dark';
-        Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=4')]).then(() => window.trShareCard(Object.assign({ title: T(tk), uiDir: document.documentElement.dir || 'rtl',
+        Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=5')]).then(() => window.trShareCard(Object.assign({ title: T(tk), uiDir: document.documentElement.dir || 'rtl',
           logo: B + (dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2'), siteName: lang === 'ar' ? 'ترتيل' : 'Trtel', tagline: lang === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'), siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live }, o))).then(blob => {
           if (!blob) return plain();
           const f = new File([blob], 'trtel-' + bid + '-' + name + '.png', { type: 'image/png' });
@@ -1928,6 +1928,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   try { if (history.state && history.state.v) history.replaceState(null, ''); } catch (e) {}
   root.dataset.v = 'listen';
   window.TrNav = nav;
+  /* أذكار الصباح (m) والمساء (e): زرّاهما في تبويب الصلاة ولمس إشعارهما في التطبيق (?adh=m) يفتحان بطاقاتهما في قسم الأدعية (أيوب 2026-12-10) */
+  window.TrAdh = k => { k = k === 'e' ? 'e' : 'm'; const f = $('adhF'), u = FR.adh[1] + '#' + k;
+    if (view === 'adh') { try { f.contentWindow.location.hash = k; return; } catch (e) {} }
+    if (f.getAttribute('src')) try { f.contentWindow.location.replace(u); } catch (e) { f.src = u; } else f.src = u; nav('adh'); };
+  { const m = /[?&]adh=([me])\b/.exec(location.search); if (m && !EMBED) { TrAdh(m[1]); try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])adh=[me]&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} } }
   /* خط الأحاديث (trtel:hf): يسري في الصفحة وإطار الأدعية */
   { const hfDocs = () => [document].concat([...document.querySelectorAll('iframe.vf')].map(x => { try { return x.contentDocument; } catch (e) { return null; } })).filter(Boolean);
     const hfSet = v => { try { localStorage.setItem('trtel:hf', v); } catch (e) {} hfDocs().forEach(d => { d.documentElement.dataset.hf = v; d.querySelectorAll('.hft [data-hf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hf === v)); }); };

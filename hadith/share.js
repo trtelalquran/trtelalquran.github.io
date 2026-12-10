@@ -22,26 +22,30 @@ window.trShareCard = async function (o) {
   const wrap = (t, font, w) => { x.font = font; const out = [];
     t.split('\n').forEach(par => { let l = ''; par.split(/\s+/).filter(Boolean).forEach(z0 => { const z = l ? l + ' ' + z0 : z0; if (l && x.measureText(z).width > (w || TW)) { out.push(l); l = z0; } else l = z; }); out.push(l); });
     return out; };
-  const tFont = '400 ' + fs + 'px ' + TF, lines = wrap(o.text, tFont), qlines = o.ayah ? wrap(o.ayah, QF) : [], qH = qlines.length ? qlines.length * qlh + 34 : 0;
+  const tFont = '400 ' + fs + 'px ' + TF, lines = o.text ? wrap(o.text, tFont) : [], qlines = o.ayah ? wrap(o.ayah, QF) : [], qH = qlines.length ? qlines.length * qlh + 34 : 0;
   const mFont = '700 28px ' + BODY, meta = wrap([o.ayah || o.attTop ? '' : o.att, o.grade].filter(Boolean).join('  ·  '), mFont).filter(Boolean);
   /* مرجع الآية بعد نهايتها [سورة …: أرقام] مثل بطاقة نهاية المقطع، وإن ضاق السطر نزل تحته */
   const rFont = '700 30px ' + BODY, ref = o.ayah && o.att ? '[' + o.att + ']' : '';
   let refOwn = false; if (ref && qlines.length) { x.font = QF; const w1 = x.measureText(qlines[qlines.length - 1]).width; x.font = rFont; refOwn = w1 + 18 + x.measureText(ref).width > TW; }
   const qH2 = qH + (refOwn ? 52 : 0);
   const sl = String(o.srcLine || o.srcName || ''), sm = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = sm ? sm[1].trim() : '', l2 = sm ? sm[2] : sl, SRH = l2 ? 40 : 0;
-  const LH = 132, QS = 112, FH = 168;
-  const top = M + 44, yTitle = top + LH + 54, AT = o.attTop && o.att ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = yFoot + 34 + FH + 30 + M;
+  /* o.noQr: تذييل بلا باركود، الموقع وحده بالوسط (بطاقات أذكار الصباح والمساء، أيوب 2026-12-10) */
+  const LH = 132, QS = 112, FH = o.noQr ? 96 : 168;
+  const SA = o.siteAt || '', ST = 0, top = M + 44, yTitle = top + LH + 54 + ST, AT = (o.attTop && o.att) || o.pre ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = SA ? yFoot + M + 10 : yFoot + 34 + FH + 30 + M;
   cv.width = W; cv.height = H;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg2); g.addColorStop(1, C.bg); x.fillStyle = g; x.fillRect(0, 0, W, H);
   rr(M, M, W - 2 * M, H - 2 * M, 40); x.fillStyle = C.panel; x.fill(); x.lineWidth = 3; x.strokeStyle = C.gold; x.stroke();
   if (logo) { const w = LH * logo.width / logo.height; x.drawImage(logo, (W - w) / 2, top, w, LH); }
   x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr';
+  /* o.siteAt: الموقع في زاوية بلا تذييل؛ 'tl' أعلى اليسار، 'br' أسفل في الجهة المقابلة للمصدر (تجربة، أيوب 2026-12-10) */
+  const SF = "600 26px 'Segoe UI','Helvetica Neue',Arial,sans-serif";
+  if (SA === 'tl') { x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = C.mut; x.font = SF; x.fillText(o.siteLabel, P - 10, top + 22); x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr'; }
   x.fillStyle = acc; x.font = '700 34px ' + BODY; x.fillText(o.title, W / 2, yTitle);
   const hr = y => { x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(P, y); x.lineTo(W - P, y); x.stroke(); };
   hr(yTitle + 22);
   /* «تدبر»: اسم السورة والآيات فوق تحت العنوان (أيوب 2026-12-04) */
-  if (AT) { x.direction = rtl ? 'rtl' : 'ltr'; x.fillStyle = acc; x.font = mFont; x.fillText(o.att, W / 2, yTitle + 76); }
+  if (AT) { x.direction = rtl ? 'rtl' : 'ltr'; x.fillStyle = o.pre ? C.mut : acc; x.font = o.pre ? '400 34px ' + DISP : mFont; x.fillText(o.pre || o.att, W / 2, yTitle + 76); }
   if (qlines.length) { x.direction = 'rtl'; x.fillStyle = C.ink; const n1 = qlines.length - 1, yl = i => yQt + (i + 1) * qlh - Math.round(qlh * .3);
     qlines.forEach((l, i) => { x.font = QF; if (i < n1 || !ref || refOwn) return x.fillText(l, W / 2, yl(i));
       const w1 = x.measureText(l).width; x.font = rFont; const w2 = x.measureText(ref).width, L = (W - w1 - 18 - w2) / 2;
@@ -58,6 +62,8 @@ window.trShareCard = async function (o) {
     x.fillStyle = C.ink; x.fillText(l2, rtl ? P : W - P, yS);
     if (lab) { x.fillStyle = C.mut; x.font = '500 ' + fz + 'px ' + BODY; x.fillText(lab, rtl ? P + w2 + 8 : W - P - w2 - 8, yS); }
     x.textAlign = 'center'; }
+  if (SA === 'br') { x.direction = 'ltr'; x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = C.ink; x.font = SF; x.fillText(o.siteLabel, rtl ? W - P : P, ySrc + 30); x.textAlign = 'center'; }
+  if (SA) return new Promise(r => cv.toBlob(r, 'image/png'));
   hr(yFoot);
   /* التذييل (اعتمده أيوب 2026-12-04، مستوحى من شريط الإذاعة في المونتاج الزجاجي): باركود الموقع على مربع بلوري بالوسط،
      «إذاعة مباشرة 24/7» في جهة البداية والرابط في الجهة الأخرى، كلها في شريط زجاجي واحد */
@@ -66,6 +72,9 @@ window.trShareCard = async function (o) {
     rr(X, Y, sz, sz, 18); const gg = x.createLinearGradient(X, Y, X + sz, Y + sz); gg.addColorStop(0, dark ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.85)'); gg.addColorStop(1, dark ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.35)');
     x.fillStyle = gg; x.fill(); x.lineWidth = 2; x.strokeStyle = dark ? 'rgba(255,255,255,.22)' : 'rgba(20,40,70,.16)'; x.stroke();
     x.fillStyle = C.ink; for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) if (q.isDark(r, k)) x.fillRect(X + pd + k * s, Y + pd + r * s, s + .4, s + .4); };
+  if (o.noQr) { const cy = y0 + FH / 2; x.direction = 'ltr'; x.font = "700 34px 'Segoe UI','Helvetica Neue',Arial,sans-serif"; const w = x.measureText(o.siteLabel).width + 120, bx = (W - w) / 2;
+    rr(bx, y0, w, FH, 30); x.fillStyle = dark ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.45)'; x.fill(); x.lineWidth = 2; x.strokeStyle = dark ? 'rgba(255,255,255,.14)' : 'rgba(20,40,70,.12)'; x.stroke();
+    x.textAlign = 'center'; x.fillStyle = C.ink; x.fillText(o.siteLabel, W / 2, cy + 12); return new Promise(r => cv.toBlob(r, 'image/png')); }
   const RF = '700 26px ' + BODY, UF = "700 30px 'Segoe UI','Helvetica Neue',Arial,sans-serif", radio = '● ' + (o.radio || (ar ? 'إذاعة مباشرة' : 'Live radio'));
   x.direction = rtl ? 'rtl' : 'ltr'; x.font = RF; const wR = Math.max(x.measureText(radio).width, 80); x.direction = 'ltr'; x.font = UF; const wU = x.measureText(o.siteLabel).width;
   const side = Math.max(wR, wU), bw = Math.min(W - 2 * P + 40, QS + 2 * (GAP + side) + 80), bx = (W - bw) / 2, cx = W / 2, cy = y0 + FH / 2;
