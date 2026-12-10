@@ -68,7 +68,7 @@
     try {
       NATIVE.prayer(JSON.stringify({
         on: !!P.on, lat: c.lat, lng: c.lng, tz: c.tz, city: cname(c), method: method(c), hanafi: hanafi(c),
-        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', esound: P.esound || P.nsound || 'sound', gen: P.gen !== false, ev: P.ev !== false, pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj(), adh: !!P.adh,
+        notify: !!P.notify, sound: P.sound, nsound: P.nsound || 'sound', esound: P.esound || P.nsound || 'sound', gen: P.gen !== false, ev: P.ev !== false, pre: +P.pre || 0, dismiss: +P.dismiss || 30, hijri: hj(), adh: !!P.adh, asound: P.asound || P.nsound || 'sound',
         /* مدينة مبدئية لم يخترها المستخدم: التطبيق يقدّر إشعاري الجمعة بساعة الجوال إن كانت منطقته غير منطقة المدينة */ guess: !!c.guess
       }));
     } catch (e) {}
@@ -566,7 +566,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       g += item('gen', gen, t('ntGen'), t('ntGenD'));
       if (gen) g += snd('nsound', NS);
       /* أذكار الصباح والمساء: تظهر الخانة في نسخة التطبيق التي تعرف الإشعار فقط (TrtelNative.adhkar)، حتى لا تُفعَّل في نسخة قديمة بلا أثر */
-      if (ADHN) g += item('adh', P.adh, t('ntAdh'), t('ntAdhD'));
+      if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (أيوب 2026-12-10)، افتراضيًا تنبيه العامة
       if (ntBox) ntBox.innerHTML = g;
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
       if (go) go.hidden = false;
