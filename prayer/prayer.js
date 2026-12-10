@@ -567,7 +567,15 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       if (gen) g += snd('nsound', NS);
       /* أذكار الصباح والمساء: تظهر الخانة في نسخة التطبيق التي تعرف الإشعار فقط (TrtelNative.adhkar)، حتى لا تُفعَّل في نسخة قديمة بلا أثر */
       if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (أيوب 2026-12-10)، افتراضيًا تنبيه العامة
+      /* تذكير بالذكر (أيوب 2026-12-10): صفحة إعداداته أصلية في التطبيق (DhikrActivity)؛ السطر يظهر للنسخة التي تعرفها فقط، واسمه ووصفه منها بلغة التطبيق */
+      if (typeof NATIVE.dhikr === 'function') {
+        let di = null;
+        try { di = JSON.parse(NATIVE.dhikrInfo()); } catch (e) {}
+        if (di) g += '<div class="row it" id="goDhk" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(di.t) + '<small>' + esc(di.d) + '</small></span><span aria-hidden="true">' + (document.documentElement.dir === 'rtl' ? '‹' : '›') + '</span></div>';
+      }
       if (ntBox) ntBox.innerHTML = g;
+      const dk = document.getElementById('goDhk');
+      if (dk) dk.onclick = () => { try { NATIVE.dhikr(); } catch (e) {} };
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
       if (go) go.hidden = false;
       if (cnt) cnt.textContent = t('ntOnN').replace(/[5৫٥۵]/, d => ADHN ? d : { '5': '4', '৫': '৪', '٥': '٤', '۵': '۴' }[d]).replace('{n}', n);   // نسخة التطبيق القديمة: أربعة
