@@ -1,0 +1,22 @@
+name: IndexNow
+# يبلّغ Bing وYandex وNaver وSeznam بالصفحات التي تغيّرت فعلًا بعد كل نشر للموقع (2026-12-10).
+# بعد نجاح نشر GitHub Pages: ما تغيّر خلال يومين. وأسبوعيًا احتياطًا: ما تغيّر خلال 8 أيام. ويدويًا: كل الروابط.
+on:
+  deployment_status:
+  schedule:
+    - cron: '20 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      days: { description: 'عدد الأيام أو all', default: 'all' }
+permissions:
+  contents: read
+concurrency: { group: indexnow, cancel-in-progress: false }
+jobs:
+  ping:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "sitemap-lastmod.json\n.github/scripts/indexnow.py\n/*.txt", sparse-checkout-cone-mode: false }
+      - run: python3 .github/scripts/indexnow.py "${{ github.event_name == 'workflow_dispatch' && inputs.days || (github.event_name == 'schedule' && '8' || '2') }}"
