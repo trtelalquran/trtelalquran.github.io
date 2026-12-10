@@ -31,15 +31,16 @@ window.trShareCard = async function (o) {
   const sl = String(o.srcLine || o.srcName || ''), sm = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = sm ? sm[1].trim() : '', l2 = sm ? sm[2] : sl, SRH = l2 ? 40 : 0;
   /* o.noQr: تذييل بلا باركود، الموقع وحده بالوسط (بطاقات أذكار الصباح والمساء، أيوب 2026-12-10) */
   const LH = 132, QS = 112, FH = o.noQr ? 96 : 168;
-  const ST = o.siteTop ? 52 : 0, top = M + 44, yTitle = top + LH + 54 + ST, AT = (o.attTop && o.att) || o.pre ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = o.siteTop ? yFoot + M + 10 : yFoot + 34 + FH + 30 + M;
+  const SA = o.siteAt || '', ST = 0, top = M + 44, yTitle = top + LH + 54 + ST, AT = (o.attTop && o.att) || o.pre ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = SA ? yFoot + M + 10 : yFoot + 34 + FH + 30 + M;
   cv.width = W; cv.height = H;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg2); g.addColorStop(1, C.bg); x.fillStyle = g; x.fillRect(0, 0, W, H);
   rr(M, M, W - 2 * M, H - 2 * M, 40); x.fillStyle = C.panel; x.fill(); x.lineWidth = 3; x.strokeStyle = C.gold; x.stroke();
   if (logo) { const w = LH * logo.width / logo.height; x.drawImage(logo, (W - w) / 2, top, w, LH); }
   x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr';
-  /* o.siteTop: الموقع تحت الشعار بدل التذييل (تجربة، أيوب 2026-12-10) */
-  if (ST) { x.direction = 'ltr'; x.fillStyle = C.mut; x.font = "600 28px 'Segoe UI','Helvetica Neue',Arial,sans-serif"; x.fillText(o.siteLabel, W / 2, top + LH + 40); x.direction = rtl ? 'rtl' : 'ltr'; }
+  /* o.siteAt: الموقع في زاوية بلا تذييل؛ 'tl' أعلى اليسار، 'br' أسفل في الجهة المقابلة للمصدر (تجربة، أيوب 2026-12-10) */
+  const SF = "600 26px 'Segoe UI','Helvetica Neue',Arial,sans-serif";
+  if (SA === 'tl') { x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = C.mut; x.font = SF; x.fillText(o.siteLabel, P - 10, top + 22); x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr'; }
   x.fillStyle = acc; x.font = '700 34px ' + BODY; x.fillText(o.title, W / 2, yTitle);
   const hr = y => { x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(P, y); x.lineTo(W - P, y); x.stroke(); };
   hr(yTitle + 22);
@@ -61,7 +62,8 @@ window.trShareCard = async function (o) {
     x.fillStyle = C.ink; x.fillText(l2, rtl ? P : W - P, yS);
     if (lab) { x.fillStyle = C.mut; x.font = '500 ' + fz + 'px ' + BODY; x.fillText(lab, rtl ? P + w2 + 8 : W - P - w2 - 8, yS); }
     x.textAlign = 'center'; }
-  if (ST) return new Promise(r => cv.toBlob(r, 'image/png'));
+  if (SA === 'br') { x.direction = 'ltr'; x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = C.ink; x.font = SF; x.fillText(o.siteLabel, rtl ? W - P : P, ySrc + 30); x.textAlign = 'center'; }
+  if (SA) return new Promise(r => cv.toBlob(r, 'image/png'));
   hr(yFoot);
   /* التذييل (اعتمده أيوب 2026-12-04، مستوحى من شريط الإذاعة في المونتاج الزجاجي): باركود الموقع على مربع بلوري بالوسط،
      «إذاعة مباشرة 24/7» في جهة البداية والرابط في الجهة الأخرى، كلها في شريط زجاجي واحد */
