@@ -1,0 +1,13 @@
+// موقع trtel.vip على Cloudflare Workers (ملفات ثابتة) كي لا يتعطل مع أعطال GitHub Pages. يُنشر تلقائيًا مع كل دمج في main (Workers Builds).
+{
+  "name": "trtel-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
