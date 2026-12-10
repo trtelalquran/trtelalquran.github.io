@@ -1,0 +1,346 @@
+{
+ "am": {
+  "dk": "የዚክር ቅጽበት",
+  "dkD": "በቀን ውስጥ የሚታዩና በራሳቸው የሚጠፉ አጫጭር ዚክሮች",
+  "dkRate": "በቀን ስንት ጊዜ",
+  "dkTr": "የዚክሩ ጽሑፍ",
+  "dkTrAr": "ዐረብኛ ብቻ",
+  "dkTrBoth": "ዐረብኛ ከትርጉሙ ጋር"
+ },
+ "az": {
+  "dk": "Zikr anı",
+  "dkD": "Gün ərzində görünən və öz-özünə yox olan qısa zikrlər",
+  "dkRate": "Gündə neçə dəfə",
+  "dkTr": "Zikr mətni",
+  "dkTrAr": "Yalnız ərəbcə",
+  "dkTrBoth": "Ərəbcə və mənası"
+ },
+ "bg": {
+  "dk": "Миг за зикр",
+  "dkD": "Кратки зикри, които се появяват през деня и изчезват сами",
+  "dkRate": "Пъти на ден",
+  "dkTr": "Текст на зикра",
+  "dkTrAr": "Само на арабски",
+  "dkTrBoth": "На арабски със значението"
+ },
+ "bn": {
+  "dk": "জিকিরের মুহূর্ত",
+  "dkD": "সারা দিনে ছোট ছোট জিকির ভেসে ওঠে এবং নিজে থেকেই মিলিয়ে যায়",
+  "dkRate": "দিনে কতবার",
+  "dkTr": "জিকিরের লেখা",
+  "dkTrAr": "শুধু আরবি",
+  "dkTrBoth": "অর্থসহ আরবি"
+ },
+ "bs": {
+  "dk": "Trenutak zikra",
+  "dkD": "Kratki zikrovi koji se pojavljuju tokom dana i sami nestaju",
+  "dkRate": "Koliko puta dnevno",
+  "dkTr": "Tekst zikra",
+  "dkTrAr": "Samo arapski",
+  "dkTrBoth": "Arapski sa značenjem"
+ },
+ "de": {
+  "dk": "Ein Moment des Dhikr",
+  "dkD": "Kurze Dhikr, die tagsüber erscheinen und von selbst verschwinden",
+  "dkRate": "Häufigkeit pro Tag",
+  "dkTr": "Dhikr-Text",
+  "dkTrAr": "Nur Arabisch",
+  "dkTrBoth": "Arabisch mit Bedeutung"
+ },
+ "el": {
+  "dk": "Μια στιγμή ζικρ",
+  "dkD": "Σύντομα ζικρ που εμφανίζονται μέσα στην ημέρα και εξαφανίζονται μόνα τους",
+  "dkRate": "Φορές την ημέρα",
+  "dkTr": "Κείμενο του ζικρ",
+  "dkTrAr": "Μόνο αραβικά",
+  "dkTrBoth": "Αραβικά με τη σημασία"
+ },
+ "en": {
+  "dk": "A Moment of Dhikr",
+  "dkD": "Short dhikr that appears during the day and disappears by itself",
+  "dkRate": "Times per day",
+  "dkTr": "Dhikr text",
+  "dkTrAr": "Arabic only",
+  "dkTrBoth": "Arabic with meaning"
+ },
+ "es": {
+  "dk": "Un momento de dhikr",
+  "dkD": "Dhikr breves que aparecen durante el día y desaparecen solos",
+  "dkRate": "Veces al día",
+  "dkTr": "Texto del dhikr",
+  "dkTrAr": "Solo árabe",
+  "dkTrBoth": "Árabe con significado"
+ },
+ "fa": {
+  "dk": "لحظه‌ای ذکر",
+  "dkD": "ذکرهای کوتاهی که در طول روز ظاهر می‌شوند و خودبه‌خود پنهان می‌شوند",
+  "dkRate": "تعداد در روز",
+  "dkTr": "متن ذکر",
+  "dkTrAr": "فقط عربی",
+  "dkTrBoth": "عربی با معنی"
+ },
+ "fr": {
+  "dk": "Un instant de dhikr",
+  "dkD": "De courts dhikr qui apparaissent dans la journée et disparaissent d’eux-mêmes",
+  "dkRate": "Nombre de fois par jour",
+  "dkTr": "Texte du dhikr",
+  "dkTrAr": "Arabe uniquement",
+  "dkTrBoth": "Arabe avec le sens"
+ },
+ "ha": {
+  "dk": "Lokacin zikiri",
+  "dkD": "Gajerun zikirai da suke bayyana a cikin yini sannan su ɓace da kansu",
+  "dkRate": "Sau nawa a rana",
+  "dkTr": "Rubutun zikiri",
+  "dkTrAr": "Larabci kawai",
+  "dkTrBoth": "Larabci tare da ma’ana"
+ },
+ "he": {
+  "dk": "רגע של ד׳יכר",
+  "dkD": "אמירות ד׳יכר קצרות שמופיעות במהלך היום ונעלמות מעצמן",
+  "dkRate": "מספר פעמים ביום",
+  "dkTr": "נוסח הד׳יכר",
+  "dkTrAr": "ערבית בלבד",
+  "dkTrBoth": "ערבית עם המשמעות"
+ },
+ "hi": {
+  "dk": "ज़िक्र का एक पल",
+  "dkD": "दिन भर में दिखने वाले छोटे ज़िक्र, जो अपने आप हट जाते हैं",
+  "dkRate": "दिन में कितनी बार",
+  "dkTr": "ज़िक्र का टेक्स्ट",
+  "dkTrAr": "केवल अरबी",
+  "dkTrBoth": "अरबी और अर्थ"
+ },
+ "hr": {
+  "dk": "Trenutak zikra",
+  "dkD": "Kratki zikrovi koji se pojavljuju tijekom dana i sami nestaju",
+  "dkRate": "Koliko puta dnevno",
+  "dkTr": "Tekst zikra",
+  "dkTrAr": "Samo arapski",
+  "dkTrBoth": "Arapski sa značenjem"
+ },
+ "id": {
+  "dk": "Sejenak Berzikir",
+  "dkD": "Zikir singkat yang muncul sepanjang hari dan hilang dengan sendirinya",
+  "dkRate": "Berapa kali sehari",
+  "dkTr": "Teks zikir",
+  "dkTrAr": "Arab saja",
+  "dkTrBoth": "Arab dengan arti"
+ },
+ "it": {
+  "dk": "Un momento di dhikr",
+  "dkD": "Brevi dhikr che compaiono durante il giorno e scompaiono da soli",
+  "dkRate": "Volte al giorno",
+  "dkTr": "Testo del dhikr",
+  "dkTrAr": "Solo arabo",
+  "dkTrBoth": "Arabo con significato"
+ },
+ "ja": {
+  "dk": "ズィクルのひととき",
+  "dkD": "一日のうちに短いズィクルが表示され、自動的に消えます",
+  "dkRate": "1日の回数",
+  "dkTr": "ズィクルの表示",
+  "dkTrAr": "アラビア語のみ",
+  "dkTrBoth": "アラビア語と意味"
+ },
+ "kk": {
+  "dk": "Зікір сәті",
+  "dkD": "Күн ішінде көрініп, өздігінен жоғалатын қысқа зікірлер",
+  "dkRate": "Күніне неше рет",
+  "dkTr": "Зікір мәтіні",
+  "dkTrAr": "Тек арабша",
+  "dkTrBoth": "Арабша және мағынасы"
+ },
+ "ko": {
+  "dk": "지크르의 순간",
+  "dkD": "하루 중 짧은 지크르가 나타났다가 저절로 사라집니다",
+  "dkRate": "하루 횟수",
+  "dkTr": "지크르 표시",
+  "dkTrAr": "아랍어만",
+  "dkTrBoth": "아랍어와 의미"
+ },
+ "mk": {
+  "dk": "Миг за зикр",
+  "dkD": "Кратки зикри што се појавуваат во текот на денот и сами исчезнуваат",
+  "dkRate": "Колку пати дневно",
+  "dkTr": "Текст на зикрот",
+  "dkTrAr": "Само арапски",
+  "dkTrBoth": "Арапски со значење"
+ },
+ "ml": {
+  "dk": "ദിക്റിന്റെ ഒരു നിമിഷം",
+  "dkD": "പകൽ മുഴുവൻ തെളിഞ്ഞ് തനിയെ മായുന്ന ചെറിയ ദിക്റുകൾ",
+  "dkRate": "ദിവസം എത്ര തവണ",
+  "dkTr": "ദിക്ർ വാചകം",
+  "dkTrAr": "അറബി മാത്രം",
+  "dkTrBoth": "അറബിയും അർത്ഥവും"
+ },
+ "ms": {
+  "dk": "Seketika Berzikir",
+  "dkD": "Zikir ringkas yang muncul sepanjang hari dan hilang dengan sendirinya",
+  "dkRate": "Berapa kali sehari",
+  "dkTr": "Teks zikir",
+  "dkTrAr": "Arab sahaja",
+  "dkTrBoth": "Arab dengan makna"
+ },
+ "nl": {
+  "dk": "Een moment van dhikr",
+  "dkD": "Korte dhikr die overdag verschijnen en vanzelf verdwijnen",
+  "dkRate": "Aantal keer per dag",
+  "dkTr": "Dhikr-tekst",
+  "dkTrAr": "Alleen Arabisch",
+  "dkTrBoth": "Arabisch met betekenis"
+ },
+ "ps": {
+  "dk": "د ذکر یوه شېبه",
+  "dkD": "لنډ ذکرونه چې د ورځې په اوږدو کې ښکاري او پخپله ورکېږي",
+  "dkRate": "په ورځ کې څو ځله",
+  "dkTr": "د ذکر متن",
+  "dkTrAr": "یوازې عربي",
+  "dkTrBoth": "عربي له مانا سره"
+ },
+ "pt": {
+  "dk": "Um momento de dhikr",
+  "dkD": "Dhikr curtos que aparecem ao longo do dia e desaparecem sozinhos",
+  "dkRate": "Vezes por dia",
+  "dkTr": "Texto do dhikr",
+  "dkTrAr": "Apenas árabe",
+  "dkTrBoth": "Árabe com significado"
+ },
+ "ro": {
+  "dk": "Un moment de dhikr",
+  "dkD": "Dhikr scurte care apar în timpul zilei și dispar singure",
+  "dkRate": "De câte ori pe zi",
+  "dkTr": "Textul dhikr-ului",
+  "dkTrAr": "Doar arabă",
+  "dkTrBoth": "Arabă cu traducere"
+ },
+ "ru": {
+  "dk": "Мгновение зикра",
+  "dkD": "Короткие зикры, которые появляются в течение дня и исчезают сами",
+  "dkRate": "Сколько раз в день",
+  "dkTr": "Текст зикра",
+  "dkTrAr": "Только на арабском",
+  "dkTrBoth": "На арабском со значением"
+ },
+ "so": {
+  "dk": "Daqiiqad dikri",
+  "dkD": "Dikri gaagaaban oo soo muuqda maalintii kadibna iskood u baaba’a",
+  "dkRate": "Imisa jeer maalintii",
+  "dkTr": "Qoraalka dikriga",
+  "dkTrAr": "Carabi keliya",
+  "dkTrBoth": "Carabi iyo macnaha"
+ },
+ "sq": {
+  "dk": "Një çast dhikri",
+  "dkD": "Dhikre të shkurtra që shfaqen gjatë ditës dhe zhduken vetë",
+  "dkRate": "Sa herë në ditë",
+  "dkTr": "Teksti i dhikrit",
+  "dkTrAr": "Vetëm arabisht",
+  "dkTrBoth": "Arabisht me kuptimin"
+ },
+ "sr": {
+  "dk": "Тренутак зикра",
+  "dkD": "Кратки зикрови који се појављују током дана и сами нестају",
+  "dkRate": "Колико пута дневно",
+  "dkTr": "Текст зикра",
+  "dkTrAr": "Само арапски",
+  "dkTrBoth": "Арапски са значењем"
+ },
+ "sv": {
+  "dk": "En stund av dhikr",
+  "dkD": "Korta dhikr som visas under dagen och försvinner av sig själva",
+  "dkRate": "Antal gånger per dag",
+  "dkTr": "Dhikr-text",
+  "dkTrAr": "Endast arabiska",
+  "dkTrBoth": "Arabiska med betydelse"
+ },
+ "sw": {
+  "dk": "Muda wa dhikri",
+  "dkD": "Dhikri fupi zinazoonekana mchana na kutoweka zenyewe",
+  "dkRate": "Mara ngapi kwa siku",
+  "dkTr": "Maandishi ya dhikri",
+  "dkTrAr": "Kiarabu pekee",
+  "dkTrBoth": "Kiarabu pamoja na maana"
+ },
+ "ta": {
+  "dk": "திக்ரின் ஒரு கணம்",
+  "dkD": "நாள் முழுவதும் தோன்றி தானாகவே மறையும் சிறிய திக்ருகள்",
+  "dkRate": "ஒரு நாளில் எத்தனை முறை",
+  "dkTr": "திக்ர் உரை",
+  "dkTrAr": "அரபி மட்டும்",
+  "dkTrBoth": "அரபியும் பொருளும்"
+ },
+ "te": {
+  "dk": "జిక్ర్ క్షణం",
+  "dkD": "రోజంతా కనిపించి వాటంతట అవే మాయమయ్యే చిన్న జిక్ర్‌లు",
+  "dkRate": "రోజుకు ఎన్ని సార్లు",
+  "dkTr": "జిక్ర్ టెక్స్ట్",
+  "dkTrAr": "అరబీ మాత్రమే",
+  "dkTrBoth": "అరబీ మరియు అర్థం"
+ },
+ "th": {
+  "dk": "ชั่วขณะแห่งซิกิร",
+  "dkD": "ซิกิรสั้น ๆ ที่ปรากฏระหว่างวันและหายไปเอง",
+  "dkRate": "จำนวนครั้งต่อวัน",
+  "dkTr": "ข้อความซิกิร",
+  "dkTrAr": "ภาษาอาหรับเท่านั้น",
+  "dkTrBoth": "ภาษาอาหรับพร้อมความหมาย"
+ },
+ "tl": {
+  "dk": "Sandali ng Dhikr",
+  "dkD": "Maiikling dhikr na lumalabas sa maghapon at kusang nawawala",
+  "dkRate": "Ilang beses bawat araw",
+  "dkTr": "Teksto ng dhikr",
+  "dkTrAr": "Arabic lamang",
+  "dkTrBoth": "Arabic na may kahulugan"
+ },
+ "tr": {
+  "dk": "Bir Anlık Zikir",
+  "dkD": "Gün içinde görünen ve kendiliğinden kaybolan kısa zikirler",
+  "dkRate": "Günde kaç kez",
+  "dkTr": "Zikir metni",
+  "dkTrAr": "Yalnızca Arapça",
+  "dkTrBoth": "Arapça ve anlamı"
+ },
+ "uk": {
+  "dk": "Мить зікру",
+  "dkD": "Короткі зікри, що з’являються протягом дня й самі зникають",
+  "dkRate": "Скільки разів на день",
+  "dkTr": "Текст зікру",
+  "dkTrAr": "Лише арабською",
+  "dkTrBoth": "Арабською зі значенням"
+ },
+ "ur": {
+  "dk": "لمحۂ ذکر",
+  "dkD": "دن بھر میں ظاہر ہونے والے مختصر اذکار جو خود ہی غائب ہو جاتے ہیں",
+  "dkRate": "دن میں کتنی بار",
+  "dkTr": "ذکر کا متن",
+  "dkTrAr": "صرف عربی",
+  "dkTrBoth": "عربی مع معنی"
+ },
+ "uz": {
+  "dk": "Zikr lahzasi",
+  "dkD": "Kun davomida ko‘rinib, o‘z-o‘zidan yo‘qoladigan qisqa zikrlar",
+  "dkRate": "Kuniga necha marta",
+  "dkTr": "Zikr matni",
+  "dkTrAr": "Faqat arabcha",
+  "dkTrBoth": "Arabcha va ma’nosi"
+ },
+ "vi": {
+  "dk": "Khoảnh khắc dhikr",
+  "dkD": "Những câu dhikr ngắn hiện lên trong ngày rồi tự biến mất",
+  "dkRate": "Số lần mỗi ngày",
+  "dkTr": "Văn bản dhikr",
+  "dkTrAr": "Chỉ tiếng Ả Rập",
+  "dkTrBoth": "Tiếng Ả Rập kèm ý nghĩa"
+ },
+ "zh": {
+  "dk": "记主一刻",
+  "dkD": "白天不时出现简短的记主词，随后自动消失",
+  "dkRate": "每天次数",
+  "dkTr": "记主词文字",
+  "dkTrAr": "仅阿拉伯语",
+  "dkTrBoth": "阿拉伯语附释义"
+ }
+}

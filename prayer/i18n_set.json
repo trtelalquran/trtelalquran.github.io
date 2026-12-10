@@ -1,0 +1,131 @@
+{
+ "am": {
+  "dt": "ሰዓት እና ቀን"
+ },
+ "az": {
+  "dt": "Vaxt və tarix"
+ },
+ "bg": {
+  "dt": "Час и дата"
+ },
+ "bn": {
+  "dt": "সময় ও তারিখ"
+ },
+ "bs": {
+  "dt": "Vrijeme i datum"
+ },
+ "de": {
+  "dt": "Uhrzeit und Datum"
+ },
+ "el": {
+  "dt": "Ώρα και ημερομηνία"
+ },
+ "en": {
+  "dt": "Time and date"
+ },
+ "es": {
+  "dt": "Hora y fecha"
+ },
+ "fa": {
+  "dt": "زمان و تاریخ"
+ },
+ "fr": {
+  "dt": "Heure et date"
+ },
+ "ha": {
+  "dt": "Lokaci da kwanan wata"
+ },
+ "he": {
+  "dt": "שעה ותאריך"
+ },
+ "hi": {
+  "dt": "समय और तारीख़"
+ },
+ "hr": {
+  "dt": "Vrijeme i datum"
+ },
+ "id": {
+  "dt": "Waktu dan tanggal"
+ },
+ "it": {
+  "dt": "Ora e data"
+ },
+ "ja": {
+  "dt": "時刻と日付"
+ },
+ "kk": {
+  "dt": "Уақыт пен күн"
+ },
+ "ko": {
+  "dt": "시간 및 날짜"
+ },
+ "mk": {
+  "dt": "Време и датум"
+ },
+ "ml": {
+  "dt": "സമയവും തീയതിയും"
+ },
+ "ms": {
+  "dt": "Masa dan tarikh"
+ },
+ "nl": {
+  "dt": "Tijd en datum"
+ },
+ "ps": {
+  "dt": "وخت او نېټه"
+ },
+ "pt": {
+  "dt": "Hora e data"
+ },
+ "ro": {
+  "dt": "Ora și data"
+ },
+ "ru": {
+  "dt": "Время и дата"
+ },
+ "so": {
+  "dt": "Waqtiga iyo taariikhda"
+ },
+ "sq": {
+  "dt": "Ora dhe data"
+ },
+ "sr": {
+  "dt": "Време и датум"
+ },
+ "sv": {
+  "dt": "Tid och datum"
+ },
+ "sw": {
+  "dt": "Saa na tarehe"
+ },
+ "ta": {
+  "dt": "நேரம் மற்றும் தேதி"
+ },
+ "te": {
+  "dt": "సమయం మరియు తేదీ"
+ },
+ "th": {
+  "dt": "เวลาและวันที่"
+ },
+ "tl": {
+  "dt": "Oras at petsa"
+ },
+ "tr": {
+  "dt": "Saat ve tarih"
+ },
+ "uk": {
+  "dt": "Час і дата"
+ },
+ "ur": {
+  "dt": "وقت اور تاریخ"
+ },
+ "uz": {
+  "dt": "Vaqt va sana"
+ },
+ "vi": {
+  "dt": "Giờ và ngày"
+ },
+ "zh": {
+  "dt": "时间和日期"
+ }
+}
