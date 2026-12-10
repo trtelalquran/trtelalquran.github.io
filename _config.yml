@@ -1,4 +1,4 @@
 # GitHub Pages (Jekyll) يتجاهل المجلدات المبدوءة بنقطة؛ هذا يضمّن .well-known لروابط التطبيق (assetlinks.json).
 include: [".well-known"]
 # functions/ خاص بـCloudflare Pages (الأساسي منذ 2026-12-10)، لا يُنشر في GitHub Pages.
-exclude: ["functions"]
+exclude: ["functions", "worker", "wrangler.jsonc"]

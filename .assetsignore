@@ -1,0 +1,13 @@
+.git
+.github
+.gitignore
+.assetsignore
+worker
+functions
+wrangler.jsonc
+__pycache__
+*.py
+_config.yml
+README.md
+node_modules
+.wrangler
