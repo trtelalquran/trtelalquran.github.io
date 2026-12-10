@@ -532,6 +532,25 @@ def set_block(s, name, content, anchor):
     return s[:i] + '\n' + a + content + b + s[i:]
 
 
+# ---------- كتلة نصية وروابط ثابتة في أسفل الصفحة الرئيسية (2026-12-10) ----------
+# الصفحة الرئيسية تُبنى بالجافاسكربت، فمن يقرؤها بلا تشغيل (Bing وغيره) يجد 138 كلمة و4 روابط داخلية فقط.
+# هنا وصف قصير بنصوص اللغة المعتمدة، وروابط لأشهر السور، وروابط كل اللغات (بروابط كاملة لتصلح من أي مجلد لغة).
+TOP_SURAHS = [18, 36, 67, 55, 56, 2, 1, 112, 19, 12, 32, 76]
+SEO_CSS = ('<style>.seol{max-width:760px;margin:14px auto 0;font-size:13px;line-height:1.9;color:var(--mut)}.seol p{margin:6px 0}'
+           '.seol a{color:inherit}.seol b{font-weight:600}</style>')
+
+
+def seo_block(C, home_desc):
+    P = C.P
+    pre = SITE + C.pre
+    intro = ' '.join(x for x in (home_desc, P['sursLead'], P['recsLead']) if x)
+    sur = ' · '.join(f'<a href="{pre}surah/{n}.html">{E(C.surah(n))}</a>' for n in TOP_SURAHS)
+    langs = [['ar', 'العربية']] + [[x[0], x[1]] for x in LANG_LIST if len(x) <= 3]
+    lg = ' · '.join(f'<a href="{SITE}{"" if c == "ar" else c + "/"}" hreflang="{c}" lang="{c}">{E(n)}</a>' for c, n in langs)
+    return (SEO_CSS + f'<div class="seol"><p>{E(intro)}</p><p><b>{E(P["navSur"])}:</b> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
+            f'<p><b>{E(P["langs"])}:</b> {lg}</p></div>')
+
+
 def update_root(fname, path, anchor):
     """يحدّث قائمة اللغات وروابط hreflang في صفحة الجذر العربية."""
     p = os.path.join(ROOT, fname); s = open(p, encoding='utf-8').read()
@@ -614,6 +633,9 @@ for _n, _q in enumerate(QTEXT, 1):
 SHARED = shared_files()
 OFFV = hashlib.md5(open(os.path.join(ROOT, 'offline.js'), 'rb').read()).hexdigest()[:8]   # بصمة offline.js في روابطه
 ROOT_INDEX = update_root('index.html', '', '<link rel="canonical" href="https://trtel.vip/">')
+_ar = Ctx('ar'); _d = re.search(r'<meta name="description" content="([^"]*)"', ROOT_INDEX).group(1)
+ROOT_INDEX = set_block(ROOT_INDEX, 'SEOLINKS', seo_block(_ar, html.unescape(_d)), '<p class="idx">')
+open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(ROOT_INDEX)
 ROOT_MUSHAF = update_root('mushaf.html', 'mushaf.html', '<link rel="canonical" href="https://trtel.vip/mushaf.html">')
 REDIR = lang_redirect_js() if LANGS else ''
 FIXED = [('', '1.0', 'weekly'), ('mushaf.html', '0.8', 'monthly'), ('reciters.html', '0.9', 'weekly'), ('surahs.html', '0.9', 'weekly')]
@@ -641,7 +663,11 @@ for code in ALL:
         write_lang_js(C); P = C.L['p']
         for fname, src, a in (('index.html', ROOT_INDEX, (P['homeTitle'], P['homeDesc'], P['homeOgTitle'], P['homeOgDesc'], P['homeKeywords'])),
                               ('mushaf.html', ROOT_MUSHAF, (P['musTitle'], P['musDesc']))):
-            open(os.path.join(ROOT, code, fname), 'w', encoding='utf-8').write(localize(src, C, fname, *a))
+            out = localize(src, C, fname, *a)
+            if fname == 'index.html':
+                out = set_block(out, 'SEOLINKS', seo_block(C, P['homeDesc']), '<p class="idx">')
+                out = out.replace('<h1 class="big" id="big">إذاعة ترتيل</h1>', f'<h1 class="big" id="big">{E(C.L["t"]["stTrt"])}</h1>', 1)
+            open(os.path.join(ROOT, code, fname), 'w', encoding='utf-8').write(out)
     urls = fixed + [(w, '0.7', 'monthly') for w in written if w not in ('reciters.html', 'surahs.html')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     lms = []
