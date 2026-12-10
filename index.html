@@ -604,7 +604,7 @@ html[dir="ltr"] .mlist button::after{transform:rotate(-135deg)}
 /* المشغّل المصغّر في غير تبويب «استمع» */
 .mini{flex:none;display:flex;align-items:center;gap:8px;margin:0 10px 8px;padding:7px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px var(--shadow)}
 :root[data-skin="blue"] .mini{background:var(--card);border:0}
-html[data-v="listen"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini{display:none}
+html[data-v="listen"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (أيوب 2026-12-10) */
 .mini button{background:none;border:0;padding:0}
 .mini .mp{flex:none;width:40px;height:40px;border-radius:50%;background:var(--on);color:var(--on-ink);display:grid;place-items:center}
 :root[data-theme="dark"] .mini .mp{background:none;border:2px solid var(--gold);color:var(--gold)}
@@ -1340,7 +1340,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function goLive() { cur.live = true; const [i, off] = livePos(cur); load(i, off); }
   function next(e, d) { if (!cur) return; if (cur.radio) cur.live = false; const n = cur.items.length, i = (cur.idx + (d || 1) + n) % n;
     if (wantPlay) load(i, 0); else { cur.idx = i; loaded = null; if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null); render(); paint(0); } }
-  function setPlaying(p) { const d = p ? 'M7 5h4v14H7zm6 0h4v14h-4z' : 'M8 5v14l11-7z', l = p ? T('pause') : T('play'); $('playIc').setAttribute('d', d); $('mIc').setAttribute('d', d); $('playBtn').setAttribute('aria-label', l); $('mPlay').setAttribute('aria-label', l); }
+  function setPlaying(p) { document.documentElement.classList.toggle('playing', !!p);   // يقرؤه قسم الأدعية لزر الإيقاف في بطاقات الأذكار
+    const d = p ? 'M7 5h4v14H7zm6 0h4v14h-4z' : 'M8 5v14l11-7z', l = p ? T('pause') : T('play'); $('playIc').setAttribute('d', d); $('mIc').setAttribute('d', d); $('playBtn').setAttribute('aria-label', l); $('mPlay').setAttribute('aria-label', l); }
 
   // تبديل المحطة أو الاختيار
   function use() {
