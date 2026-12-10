@@ -1328,7 +1328,16 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let srvOffUntil = 0, lastOff = 0, retry = null;
   const MAX_LAG = 180;   // أقصى تأخر عن ساعة الإذاعة (ثانية) يُحتمل دون قطع التلاوة الجارية
   const srvUrl = u => (Date.now() >= srvOffUntil && u.indexOf(ARCH) === 0) ? SRV + u.slice(ARCH.length) : u;
+  // مفتاح الطوارئ على السيرفر (يفعّله وحده عند ازدحام الطريق إليه): الملفات من الأرشيف ما دام مفعّلًا.
+  // يُقرأ عند التشغيل فقط، مرة في الدقيقة على الأكثر، بلا مؤقت.
+  let relayAt = 0;
+  function relayCheck() {
+    if (Date.now() - relayAt < 60e3) return; relayAt = Date.now();
+    fetch('https://live.trtel.vip/relay.json', { cache: 'no-store' }).then(r => r.json())
+      .then(j => { if (j && j.on) srvOffUntil = Math.max(srvOffUntil, Date.now() + 10 * 60e3); }).catch(() => {});
+  }
   function load(i, offset) {
+    relayCheck();
     cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
     lastOff = offset || 0; audio.src = srvUrl(cur.items[i].u);
