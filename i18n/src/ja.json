@@ -164,6 +164,7 @@
   "nvMy": "マイダウンロード",
   "soonT": "タルティールは、インシャーアッラー、まもなく Google Play と Android Auto に登場します",
   "altD": "trtel.vip が開けない場合は、次の2つのリンクから同じサイトをすべての機能そのままでご利用いただけます：",
+  "helpH": "サイトの普及にご協力ください",
   "pr_h": "礼拝時刻", "pr_show": "礼拝時刻を表示", "pr_city": "都市", "pr_here": "現在地", "pr_search": "都市を検索", "pr_none": "該当なし",
   "pr_asr": "アスルの時刻", "pr_asrStd": "標準（シャーフィイー、マーリキー、ハンバリー）", "pr_asrHan": "ハナフィー", "pr_method": "計算方法", "pr_auto": "国に応じて自動", "pr_fajr": "ファジュル",
   "pr_sunrise": "日の出", "pr_dhuhr": "ズフル", "pr_asrN": "アスル", "pr_maghrib": "マグリブ", "pr_isha": "イシャー", "pr_left": "あと {t}",
@@ -250,7 +251,8 @@
   "shBy": "「ウェブサイト『タルティール』より」を追加",
   "shByL": "ウェブサイト『タルティール』より",
   "creditIm": "コピー・共有される標準表記のアラビア語テキスト：Tanzil.net の Tanzil Quran Text（Simple Minimal および Simple Clean、バージョン1.1）、CC BY 3.0 ライセンス、無改変。",
-  "shImgTo": "画像は見やすさを保つため{a}節までです。テキストは何節でも共有できます。"
+  "shImgTo": "画像は見やすさを保つため{a}節までです。テキストは何節でも共有できます。",
+  "shHelp2": "サイトの普及にご協力ください。"
  },
  "x": {
   "surah": "{s}",
