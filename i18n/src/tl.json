@@ -111,7 +111,20 @@
   "sPh": "Mag-type ng isa o higit pang salitang Arabe para maghanap sa Qur'an", "sCount": "{n} ayah · i-tap ang resulta para buksan ang pahina nito", "sNone": "Walang resulta", "sLoad": "Nilo-load ang search index…", "more": "Ipakita pa",
   "errLoad": "Hindi ma-load. Suriin ang iyong koneksiyon at subukang muli.", "retry": "Subukang muli", "lastPos": "Huling naabot na posisyon",
   "credit": "Teksto ng Mushaf: King Fahd Complex for the Printing of the Holy Quran (Hafs, font na KFGQPC Uthmanic Hafs). Pagbilang ng pahina at search index: Tanzil.net. Tafsir: Al-Mukhtasar, Tafsir Center for Quranic Studies (tafsir.net), lisensiyang CC BY 4.0. Mga salin ng kahulugan: QuranEnc.com, inilathala nang walang pagbabago.",
-  "trL": "Salin ng kahulugan", "trNone": "Walang salin", "trVer": "bersiyon {v}"
+  "trL": "Salin ng kahulugan", "trNone": "Walang salin", "trVer": "bersiyon {v}",
+  "copiedN": "✓ Nakopya",
+  "shr": "Ibahagi",
+  "shFrom": "Mula",
+  "shTo": "Hanggang",
+  "shImg": "Ibahagi bilang larawan",
+  "shTxt": "Ibahagi bilang teksto",
+  "shCln": "Tekstong walang harakat",
+  "shCopy": "Kopyahin",
+  "shBy": "Idagdag ang “sa pamamagitan ng website ng Tartil”",
+  "shByL": "sa pamamagitan ng website ng Tartil",
+  "creditIm": "Tekstong Arabe sa karaniwang baybay na kinokopya at ibinabahagi: Tanzil Quran Text (Simple Minimal at Simple Clean, bersyon 1.1) mula sa Tanzil.net, sa ilalim ng lisensyang CC BY 3.0, nang walang pagbabago.",
+  "shHelp2": "Tumulong sa pagpapalaganap ng website.",
+  "shImgTo": "Hanggang talata {a} lang ang larawan para manatiling malinaw; walang limitasyon ang bilang ng talata sa teksto."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Mga piling bahagi mula sa $1 surah, simula sa", "tarawih": "Tarawih sa Masjid an-Nabawi", "recited": "Binigkas na Mushaf", "haramain": "Mushaf ng Haramain", "incomplete": "Hindi kumpletong Mushaf"},
  "p": {

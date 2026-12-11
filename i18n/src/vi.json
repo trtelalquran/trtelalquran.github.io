@@ -111,7 +111,20 @@
   "sPh": "Nhập một hoặc vài từ tiếng Ả Rập để tìm trong Qur'an", "sCount": "{n} câu · chạm vào kết quả để mở trang", "sNone": "Không có kết quả", "sLoad": "Đang tải chỉ mục tìm kiếm…", "more": "Xem thêm",
   "errLoad": "Không tải được. Hãy kiểm tra kết nối rồi thử lại.", "retry": "Thử lại", "lastPos": "Vị trí đọc gần nhất",
   "credit": "Văn bản Mushaf: Tổ hợp in Thiên Kinh Qur'an Vua Fahd (bản Hafs, phông KFGQPC Uthmanic Hafs). Đánh số trang và chỉ mục tìm kiếm: Tanzil.net. Tafsir: Al-Mukhtasar, Trung tâm Tafsir nghiên cứu Qur'an (tafsir.net), giấy phép CC BY 4.0. Bản dịch ý nghĩa: QuranEnc.com (Bách khoa Thiên Kinh Qur'an), giữ nguyên không chỉnh sửa.",
-  "trL": "Bản dịch ý nghĩa", "trNone": "Không có bản dịch", "trVer": "phiên bản {v}"
+  "trL": "Bản dịch ý nghĩa", "trNone": "Không có bản dịch", "trVer": "phiên bản {v}",
+  "copiedN": "✓ Đã sao chép",
+  "shr": "Chia sẻ",
+  "shFrom": "Từ",
+  "shTo": "Đến",
+  "shImg": "Chia sẻ dạng ảnh",
+  "shTxt": "Chia sẻ dạng văn bản",
+  "shCln": "Văn bản không có dấu phụ",
+  "shCopy": "Sao chép",
+  "shBy": "Thêm “qua trang web Tartil”",
+  "shByL": "qua trang web Tartil",
+  "creditIm": "Văn bản Ả Rập được sao chép và chia sẻ theo chính tả thông thường: Tanzil Quran Text (Simple Minimal và Simple Clean, phiên bản 1.1) từ Tanzil.net, giấy phép CC BY 3.0, không chỉnh sửa.",
+  "shHelp2": "Hãy giúp lan tỏa trang web.",
+  "shImgTo": "Ảnh chỉ đến câu {a} để luôn rõ nét; văn bản thì không giới hạn số câu."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Tuyển chọn từ $1 surah, bắt đầu bằng", "tarawih": "Tarawih tại Thánh đường Nabawi", "recited": "Mushaf xướng đọc", "haramain": "Mushaf Haramain", "incomplete": "Mushaf chưa hoàn chỉnh"},
  "p": {

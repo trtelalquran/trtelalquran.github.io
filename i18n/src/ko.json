@@ -111,7 +111,20 @@
   "sPh": "아랍어 단어를 하나 이상 입력해 꾸란을 검색하세요", "sCount": "아야 {n}개 · 결과를 탭하면 해당 페이지가 열립니다", "sNone": "결과가 없습니다", "sLoad": "검색 색인을 불러오는 중…", "more": "더 보기",
   "errLoad": "불러오지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.", "retry": "다시 시도", "lastPos": "마지막으로 읽은 위치",
   "credit": "무스하프 본문: 파흐드 국왕 성 꾸란 인쇄 단지(하프스 전승, KFGQPC Uthmanic Hafs 글꼴). 페이지 번호와 검색 색인: Tanzil.net. 타프시르: 알무크타사르, 타프시르 꾸란 연구 센터(tafsir.net), CC BY 4.0 라이선스. 의미 번역: QuranEnc.com(성 꾸란 백과사전), 수정 없이 수록.",
-  "trL": "의미 번역", "trNone": "번역 없음", "trVer": "버전 {v}"
+  "trL": "의미 번역", "trNone": "번역 없음", "trVer": "버전 {v}",
+  "copiedN": "✓ 복사됨",
+  "shr": "공유",
+  "shFrom": "시작",
+  "shTo": "끝",
+  "shImg": "이미지로 공유",
+  "shTxt": "텍스트로 공유",
+  "shCln": "모음 부호 없는 텍스트",
+  "shCopy": "복사",
+  "shBy": "‘타르틸 웹사이트에서’ 추가",
+  "shByL": "타르틸 웹사이트에서",
+  "creditIm": "복사 및 공유되는 표준 철자 아랍어 텍스트: Tanzil.net의 Tanzil Quran Text (Simple Minimal 및 Simple Clean, 버전 1.1), CC BY 3.0 라이선스, 수정 없이 원문 그대로 사용.",
+  "shHelp2": "사이트를 널리 알리는 데 도움을 주세요.",
+  "shImgTo": "이미지는 선명하게 보이도록 {a}절까지만 담기며, 텍스트는 구절 수에 제한이 없습니다."
  },
  "x": {"surah": "수라 ", "comma": ",", "ah": "히즈라력 $1년", "sel": "$1개 수라 발췌, 첫 수라는", "tarawih": "예언자 성원의 타라위", "recited": "낭송 무스하프", "haramain": "두 성원의 무스하프", "incomplete": "미완성 무스하프"},
  "p": {

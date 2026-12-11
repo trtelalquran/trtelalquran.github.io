@@ -236,7 +236,20 @@
     "credit": "Texto del Mushaf: Complejo del Rey Fahd para la Impresión del Noble Corán (lectura de Hafs, fuente KFGQPC Uthmanic Hafs). Numeración de páginas e índice de búsqueda: Tanzil.net. Tafsir: Al-Mukhtasar, Centro Tafsir de Estudios Coránicos (tafsir.net), licencia CC BY 4.0. Traducciones de los significados: QuranEnc.com, reproducidas sin modificación.",
     "trL": "Traducción de los significados",
     "trNone": "Sin traducción",
-    "trVer": "versión {v}"
+    "trVer": "versión {v}",
+  "copiedN": "✓ Copiado",
+  "shr": "Compartir",
+  "shFrom": "Desde",
+  "shTo": "Hasta",
+  "shImg": "Compartir como imagen",
+  "shTxt": "Compartir como texto",
+  "shCln": "Texto sin signos diacríticos",
+  "shCopy": "Copiar",
+  "shBy": "Añadir «a través del sitio web Tartil»",
+  "shByL": "a través del sitio web Tartil",
+  "creditIm": "Texto copiado y compartido en ortografía árabe estándar: Tanzil Quran Text (Simple Minimal y Simple Clean, versión 1.1) de Tanzil.net, con licencia CC BY 3.0, sin modificaciones.",
+  "shHelp2": "Ayuda a difundir el sitio web.",
+  "shImgTo": "La imagen llega hasta la aleya {a} para que se vea nítida; el texto admite cualquier número de aleyas."
   },
   "x": {
     "surah": "Sura ",

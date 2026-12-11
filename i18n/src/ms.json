@@ -111,7 +111,20 @@
   "sPh": "Taip satu atau lebih perkataan Arab untuk mencari dalam Al-Quran", "sCount": "{n} ayat · ketik hasil untuk membuka halamannya", "sNone": "Tiada hasil", "sLoad": "Memuatkan indeks carian…", "more": "Tunjuk lagi",
   "errLoad": "Gagal dimuatkan. Semak sambungan anda, kemudian cuba lagi.", "retry": "Cuba lagi", "lastPos": "Kedudukan terakhir yang anda capai",
   "credit": "Teks Mushaf: Kompleks Raja Fahd untuk Percetakan Mushaf Syarif (riwayat Hafs, fon KFGQPC Uthmanic Hafs). Penomboran halaman dan indeks carian: Tanzil.net. Tafsir: Al-Mukhtasar, Markaz Tafsir untuk Kajian Al-Quran (tafsir.net), lesen CC BY 4.0. Terjemahan makna: QuranEnc.com, dipetik tanpa pengubahsuaian.",
-  "trL": "Terjemahan makna", "trNone": "Tanpa terjemahan", "trVer": "versi {v}"
+  "trL": "Terjemahan makna", "trNone": "Tanpa terjemahan", "trVer": "versi {v}",
+  "copiedN": "✓ Disalin",
+  "shr": "Kongsi",
+  "shFrom": "Dari",
+  "shTo": "Hingga",
+  "shImg": "Kongsi sebagai imej",
+  "shTxt": "Kongsi sebagai teks",
+  "shCln": "Teks tanpa baris",
+  "shCopy": "Salin",
+  "shBy": "Tambah “melalui laman web Tartil”",
+  "shByL": "melalui laman web Tartil",
+  "creditIm": "Teks Arab yang disalin dan dikongsi dalam ejaan imla'i: Tanzil Quran Text (Simple Minimal dan Simple Clean, versi 1.1) daripada Tanzil.net di bawah lesen CC BY 3.0, tanpa sebarang perubahan.",
+  "shHelp2": "Bantu sebarkan laman web ini.",
+  "shImgTo": "Imej hanya sehingga ayat {a} supaya kekal jelas; teks boleh mengandungi sebarang bilangan ayat."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Pilihan daripada $1 surah, bermula dengan", "tarawih": "Tarawih Masjid Nabawi", "recited": "Mushaf Murattal", "haramain": "Mushaf Haramain", "incomplete": "Mushaf tidak lengkap"},
  "p": {

@@ -111,7 +111,20 @@
   "sPh": "Scrivi una o più parole in arabo", "sCount": "{n} versetti · tocca un risultato per aprirne la pagina", "sNone": "Nessun risultato", "sLoad": "Caricamento dell’indice di ricerca…", "more": "Mostra altro",
   "errLoad": "Caricamento non riuscito. Controlla la connessione e riprova.", "retry": "Riprova", "lastPos": "Ultima posizione raggiunta",
   "credit": "Testo del Mushaf: Complesso Re Fahd per la stampa del Nobile Corano (lettura di Hafs, carattere KFGQPC Uthmanic Hafs). Numerazione delle pagine e indice di ricerca: Tanzil.net. Tafsir: Al-Mukhtasar, Centro Tafsir per gli Studi Coranici (tafsir.net), dal database ufficiale del Centro con licenza CC BY 4.0. Traduzioni dei significati: QuranEnc.com, riprodotte senza modifiche.",
-  "trL": "Traduzione dei significati", "trNone": "Senza traduzione", "trVer": "versione {v}"
+  "trL": "Traduzione dei significati", "trNone": "Senza traduzione", "trVer": "versione {v}",
+  "copiedN": "✓ Copiato",
+  "shr": "Condividi",
+  "shFrom": "Da",
+  "shTo": "A",
+  "shImg": "Condividi come immagine",
+  "shTxt": "Condividi come testo",
+  "shCln": "Testo senza segni diacritici",
+  "shCopy": "Copia",
+  "shBy": "Aggiungi «tramite il sito Tartil»",
+  "shByL": "tramite il sito Tartil",
+  "creditIm": "Testo arabo copiato e condiviso in grafia standard: Tanzil Quran Text (Simple Minimal e Simple Clean, versione 1.1) da Tanzil.net, con licenza CC BY 3.0, senza modifiche.",
+  "shHelp2": "Aiutaci a far conoscere il sito.",
+  "shImgTo": "L’immagine arriva fino al versetto {a} per restare leggibile; il testo accetta qualsiasi numero di versetti."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selezione di $1 sure, a partire da", "tarawih": "Tarawih della Moschea del Profeta", "recited": "Mushaf recitato", "haramain": "Mushaf delle Due Sacre Moschee", "incomplete": "Mushaf incompleto"},
  "p": {

@@ -237,7 +237,20 @@
     "credit": "Texte du Mushaf : Complexe du Roi Fahd pour l’impression du Noble Coran (lecture de Hafs, police KFGQPC Uthmanic Hafs). Numérotation des pages et index de recherche : Tanzil.net. Tafsir : Al-Mukhtasar, Centre Tafsir d’études coraniques (tafsir.net), licence CC BY 4.0. Traductions des sens : QuranEnc.com, reproduites sans modification.",
     "trL": "Traduction des sens",
     "trNone": "Sans traduction",
-    "trVer": "version {v}"
+    "trVer": "version {v}",
+  "copiedN": "✓ Copié",
+  "shr": "Partager",
+  "shFrom": "De",
+  "shTo": "À",
+  "shImg": "Partager en image",
+  "shTxt": "Partager en texte",
+  "shCln": "Texte sans signes diacritiques",
+  "shCopy": "Copier",
+  "shBy": "Ajouter « via le site Tartil »",
+  "shByL": "via le site Tartil",
+  "creditIm": "Texte arabe copié et partagé en graphie usuelle : Tanzil Quran Text (Simple Minimal et Simple Clean, version 1.1) de Tanzil.net, sous licence CC BY 3.0, sans modification.",
+  "shHelp2": "Aidez à faire connaître le site.",
+  "shImgTo": "L’image s’arrête au verset {a} pour rester lisible ; le texte accepte n’importe quel nombre de versets."
   },
   "x": {
     "surah": "Sourate ",

@@ -112,7 +112,20 @@
   "sPh": "Rubuta kalmar Larabci ɗaya ko fiye don bincike a cikin Alƙur'ani", "sCount": "Ayoyi {n} · taɓa sakamako don buɗe shafinsa", "sNone": "Babu sakamako", "sLoad": "Ana loda fihirisar bincike…", "more": "Nuna ƙari", "loading": "…",
   "errLoad": "Ba a iya lodawa ba. Duba haɗin intanet ɗinka sannan ka sake gwadawa.", "retry": "Sake gwadawa", "lastPos": "Wuri na ƙarshe da ka kai",
   "credit": "Rubutun Mushafi: Cibiyar Sarki Fahd don Buga Alƙur'ani Mai Girma (riwayar Hafs, rubutun KFGQPC Uthmanic Hafs). Lambobin shafuffuka da fihirisar bincike: Tanzil.net. Tafsiri: Al-Mukhtasar, Cibiyar Tafsir don Nazarin Alƙur'ani (tafsir.net), da lasisin CC BY 4.0. Fassarorin ma'anoni: QuranEnc.com, an kawo su ba tare da canji ba.",
-  "trL": "Fassarar ma'anoni", "trNone": "Ba fassara", "trVer": "bugu na {v}"
+  "trL": "Fassarar ma'anoni", "trNone": "Ba fassara", "trVer": "bugu na {v}",
+  "copiedN": "✓ An kwafa",
+  "shr": "Raba",
+  "shFrom": "Daga",
+  "shTo": "Zuwa",
+  "shImg": "Raba a matsayin hoto",
+  "shTxt": "Raba a matsayin rubutu",
+  "shCln": "Rubutu ba tare da wasula ba",
+  "shCopy": "Kwafa",
+  "shBy": "Ƙara «ta shafin Tartil»",
+  "shByL": "ta shafin Tartil",
+  "creditIm": "Rubutun Larabci da ake kwafa da rabawa (rubutun imla'i): Tanzil Quran Text (Simple Minimal da Simple Clean, sigar 1.1) daga Tanzil.net, ƙarƙashin lasisin CC BY 3.0, ba tare da canji ba.",
+  "shHelp2": "Taimaka wajen yaɗa shafin.",
+  "shImgTo": "Hoton yana tsayawa a aya ta {a} don ya kasance a bayyane; rubutu kuwa yana ɗaukar kowane adadin ayoyi."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Zaɓaɓɓu daga surori $1, ta farko ita ce", "tarawih": "Tarawihin Masallacin Annabi", "recited": "Mushafi da aka karanta", "haramain": "Mushafin Masallatai Biyu Masu Alfarma", "incomplete": "Mushafi mara cika"},
  "p": {

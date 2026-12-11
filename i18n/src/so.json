@@ -112,7 +112,20 @@
   "sPh": "Qor hal eray ama in ka badan oo Carabi ah si aad Qur'aanka uga raadiso", "sCount": "{n} aayadood · taabo natiijada si aad boggeeda u furto", "sNone": "Natiijo lama helin", "sLoad": "Waxaa la soo dejinayaa tusmada raadinta…", "more": "Muuji wax badan", "loading": "…",
   "errLoad": "Lama soo dejin karin. Hubi xiriirkaaga kadibna isku day mar kale.", "retry": "Isku day mar kale", "lastPos": "Meeshii ugu dambaysay ee aad gaartay",
   "credit": "Qoraalka Masxafka: Xarunta Boqor Fahad ee Daabacaadda Kitaabka Qur'aanka Kariimka (riwaayadda Xafs, farta KFGQPC Uthmanic Hafs). Tirsiga bogagga iyo tusmada raadinta: Tanzil.net. Tafsiirka: Al-Mukhtasar, Xarunta Tafsiir ee Daraasaadka Qur'aanka (tafsir.net), shatiga CC BY 4.0. Turjumaadaha macnayaasha: QuranEnc.com, sidooda loo soo qaaday iyadoo aan waxba laga beddelin.",
-  "trL": "Turjumaadda macnayaasha", "trNone": "Turjumaad la'aan", "trVer": "nuqulka {v}"
+  "trL": "Turjumaadda macnayaasha", "trNone": "Turjumaad la'aan", "trVer": "nuqulka {v}",
+  "copiedN": "✓ Waa la koobiyeeyay",
+  "shr": "La wadaag",
+  "shFrom": "Laga bilaabo",
+  "shTo": "Ilaa",
+  "shImg": "La wadaag sawir ahaan",
+  "shTxt": "La wadaag qoraal ahaan",
+  "shCln": "Qoraal aan shakal lahayn",
+  "shCopy": "Koobiyee",
+  "shBy": "Ku dar «Laga soo wadaagay bogga Tartil»",
+  "shByL": "Laga soo wadaagay bogga Tartil",
+  "creditIm": "Qoraalka la koobiyeeyo ee la wadaago ee ku qoran higaadda caadiga ah: Tanzil Quran Text (Simple Minimal iyo Simple Clean, nooca 1.1) oo laga soo qaaday Tanzil.net, shatiga CC BY 3.0, sidiisa oo aan wax laga beddelin.",
+  "shHelp2": "Naga caawi faafinta mareegta.",
+  "shImgTo": "Sawirku wuxuu ku eg yahay ilaa aayadda {a} si uu u caddaado; qoraalkuse wuxuu qaadi karaa tiro kasta oo aayado ah."
  },
  "x": {"surah": "Suuradda ", "comma": ",", "ah": "$1 H", "sel": "Xulasho ka mid ah $1 suuradood, oo ay ugu horreyso", "tarawih": "Taraawiixda Masjidka Nabiga", "recited": "Masxaf la akhriyey", "haramain": "Masxafka Labada Xaram", "incomplete": "Masxaf aan dhammaystirnayn"},
  "p": {

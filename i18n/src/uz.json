@@ -112,7 +112,20 @@
   "sPh": "Qurʼondan qidirish uchun bir yoki bir nechta arabcha soʻz yozing", "sCount": "{n} ta oyat · sahifasini ochish uchun natijani bosing", "sNone": "Natija topilmadi", "sLoad": "Qidiruv indeksi yuklanmoqda…", "more": "Yana koʻrsatish", "loading": "…",
   "errLoad": "Yuklab boʻlmadi. Internet aloqasini tekshirib, qayta urinib koʻring.", "retry": "Qayta urinish", "lastPos": "Soʻnggi yetgan joyingiz",
   "credit": "Musʼhaf matni: Qirol Fahd nomidagi Qurʼoni karimni chop etish majmuasi (Hafs rivoyati, KFGQPC Uthmanic Hafs shrifti). Sahifa raqamlari va qidiruv indeksi: Tanzil.net. Tafsir: Al-Mukhtasar, Tafsir Qurʼoniy tadqiqotlar markazi (tafsir.net), CC BY 4.0 litsenziyasi asosida. Maʼnolar tarjimalari: QuranEnc.com, oʻzgartirishsiz keltirilgan.",
-  "trL": "Maʼnolar tarjimasi", "trNone": "Tarjimasiz", "trVer": "{v}-versiya"
+  "trL": "Maʼnolar tarjimasi", "trNone": "Tarjimasiz", "trVer": "{v}-versiya",
+  "copiedN": "✓ Nusxa olindi",
+  "shr": "Ulashish",
+  "shFrom": "Boshlanishi",
+  "shTo": "Oxiri",
+  "shImg": "Rasm sifatida ulashish",
+  "shTxt": "Matn sifatida ulashish",
+  "shCln": "Harakatlarsiz matn",
+  "shCopy": "Nusxa olish",
+  "shBy": "«Tartil sayti orqali» yozuvini qoʻshish",
+  "shByL": "Tartil sayti orqali",
+  "creditIm": "Nusxa olinadigan va ulashiladigan oddiy imlodagi arabcha matn: Tanzil.net saytidagi Tanzil Quran Text (Simple Minimal va Simple Clean, 1.1-versiya), CC BY 3.0 litsenziyasi asosida, oʻzgarishsiz.",
+  "shHelp2": "Saytni tarqatishga yordam bering.",
+  "shImgTo": "Rasm tiniq chiqishi uchun {a}-oyatgacha olinadi, matnda esa oyatlar soni cheklanmagan."
  },
  "x": {"surah": "{s} surasi", "comma": ",", "ah": "$1 h.", "sel": "$1 ta suradan tanlanganlar, birinchisi", "tarawih": "Masjidi Nabaviy tarovehlari", "recited": "Tilovat qilingan musʼhaf", "haramain": "Haramayn musʼhafi", "incomplete": "Toʻliq boʻlmagan musʼhaf"},
  "p": {

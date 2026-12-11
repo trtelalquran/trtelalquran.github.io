@@ -112,7 +112,20 @@
   "sPh": "Quranda axtarmaq üçün bir və ya bir neçə ərəbcə söz yazın", "sCount": "{n} ayə · səhifəsini açmaq üçün nəticəyə toxunun", "sNone": "Nəticə yoxdur", "sLoad": "Axtarış indeksi yüklənir…", "more": "Daha çox göstər", "loading": "…",
   "errLoad": "Yükləmək mümkün olmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.", "retry": "Yenidən cəhd et", "lastPos": "Çatdığınız son yer",
   "credit": "Müshəf mətni: Qurani-Kərimin Çapı üzrə Kral Fəhd Kompleksi (Həfs rivayəti, KFGQPC Uthmanic Hafs şrifti). Səhifə nömrələri və axtarış indeksi: Tanzil.net. Təfsir: Al-Mukhtasar, Quran Araşdırmaları üzrə Təfsir Mərkəzi (tafsir.net), CC BY 4.0 lisenziyası ilə. Mənaların tərcümələri: QuranEnc.com, dəyişiklik edilmədən götürülüb.",
-  "trL": "Mənaların tərcüməsi", "trNone": "Tərcüməsiz", "trVer": "versiya {v}"
+  "trL": "Mənaların tərcüməsi", "trNone": "Tərcüməsiz", "trVer": "versiya {v}",
+  "copiedN": "✓ Kopyalandı",
+  "shr": "Paylaş",
+  "shFrom": "Başlanğıc",
+  "shTo": "Son",
+  "shImg": "Şəkil kimi paylaş",
+  "shTxt": "Mətn kimi paylaş",
+  "shCln": "Hərəkəsiz mətn",
+  "shCopy": "Kopyala",
+  "shBy": "«Tərtil saytı vasitəsilə» əlavə et",
+  "shByL": "Tərtil saytı vasitəsilə",
+  "creditIm": "Kopyalanan və paylaşılan standart imladakı ərəb mətni: Tanzil.net saytından Tanzil Quran Text (Simple Minimal və Simple Clean, versiya 1.1), CC BY 3.0 lisenziyası ilə, dəyişdirilmədən.",
+  "shHelp2": "Saytın yayılmasına kömək edin.",
+  "shImgTo": "Aydın qalması üçün şəkil {a} nömrəli ayəyə qədər olur, mətn isə istənilən sayda ayəni əhatə edir."
  },
  "x": {"surah": "{s} surəsi", "comma": ",", "ah": "$1 h.q.", "sel": "$1 surədən seçmələr, ilki", "tarawih": "Məscidi-Nəbəvi təravihləri", "recited": "Tilavət olunmuş müshəf", "haramain": "Hərəmeyn müshəfi", "incomplete": "Natamam müshəf"},
  "p": {
