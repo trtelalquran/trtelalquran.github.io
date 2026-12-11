@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/hr.js?v=56df73c5"></script>
+<script src="../i18n/hr.js?v=54c8cebb"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -395,7 +395,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     pageOf: 'صفحة {p} من 604', pagesOf: 'الصفحتان {a}-{b}', viewTwo: 'المصحف فقط', viewRadio: 'مع الإذاعة', fsOn: 'ملء الشاشة', fsOff: 'إلغاء ملء الشاشة',
     dockE: 'اضغط على أي آية لعرض تفسيرها من «المختصر في التفسير»، ونسخها، ووضع علامة توقف عندها.', dockH: 'الأسهم ← → للتنقل بين الصفحات', mark: 'علامة توقف', unmark: 'إزالة العلامة',
     copied: '✓ تم نسخ الآية', copiedN: '✓ تم النسخ', shr: 'مشاركة', shFrom: 'من', shTo: 'إلى', shImg: 'مشاركة صورة', shTxt: 'مشاركة نص', shCln: 'نص بدون تشكيل', shCopy: 'نسخ',
-    shBy: 'إضافة «بواسطة موقع ترتيل»', shHelp2: 'ساعد في نشر الموقع.', shByL: 'بواسطة موقع ترتيل', istiadha: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
+    shBy: 'إضافة «بواسطة موقع ترتيل»', shHelp2: 'ساعد في نشر الموقع.', shImgTo: 'الصورة إلى الآية {a} حتى تبقى واضحة، والنص يأخذ أي عدد.', shByL: 'بواسطة موقع ترتيل', istiadha: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
     creditIm: 'النص المنسوخ والمشارك بالرسم الإملائي: Tanzil Quran Text (Simple Minimal و Simple Clean، الإصدار 1.1) من Tanzil.net برخصة CC BY 3.0، كما هو دون تغيير.', marked: '✓ وُضعت علامة التوقف', unmarked: 'أُزيلت العلامة', now: 'يُتلى الآن', follow: 'تتبّع الصفحة', play: 'تشغيل', pause: 'إيقاف مؤقت', start: 'بداية التلاوة', here: 'يُتلى هنا تقريبًا',
     resume: 'آخر موضع لك', resGo: 'تابع من حيث توقفت', resNo: 'إغلاق', noMarks: 'لا توجد علامات توقف بعد. اضغط على أي آية ثم «علامة توقف».',
     sPh: 'اكتب كلمة أو أكثر للبحث في القرآن', sCount: '{n} آية · اضغط على النتيجة لفتح صفحتها', sNone: 'لا توجد نتائج', sLoad: 'جارٍ تحميل فهرس البحث…', more: 'عرض المزيد',
@@ -730,7 +730,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   $('aCopy').onclick = async () => { if (!sel) return; const [s, a] = sel;
     try { await copyTxt(await ayText(s, a, a, false, false)); tip(T('copied')); } catch (e) { tip(T('errLoad')); } };
 
-  const IMGMAX = 50, SH = { s: 0 };   // الصورة حتى 50 آية (تطبيق «آية» يقبل 31 فأكثر)، والنص لأي عدد
+  const IMGMAX = 50, IMGCH = 2600, SH = { s: 0 };   // الصورة حتى 50 آية ونحو 2600 حرف (سورة النبأ كاملة 1600) حتى تبقى واضحة، والنص لأي عدد
   const shK = () => (document.querySelector('input[name="shK"]:checked') || {}).value || 'txt';
   function shOpts(sel_, from, to, v) { const sn = sName(SH.s); let h = '';
     for (let i = from; i <= to; i++) h += '<option value="' + i + '"' + (i === v ? ' selected' : '') + '>' + esc(sn) + ': ' + i + '</option>';
@@ -792,8 +792,11 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
        وإلا الاستعاذة، ثم الآيات بالرسم العثماني بعلامات أرقامها، بلا شعار، و www.Trtel.Vip صغير تحتها إن اختار «بواسطة موقع ترتيل» */
     const bb = Math.min(b, a + IMGMAX - 1);
     try { const pgs = [...new Set(Array.from({ length: bb - a + 1 }, (_, i) => pageOf(s, a + i)))]; await Promise.all(pgs.map(page));
-      const rows = [].concat(...pgs.map(n => PAGES_SYNC[n] || [])).filter(r => r[0] === s && r[1] >= a && r[1] <= bb);
-      const blob = await ayCard(s, a, rows, $('shBy').checked), rng = a === bb ? '' + a : a + '-' + bb;
+      let rows = [].concat(...pgs.map(n => PAGES_SYNC[n] || [])).filter(r => r[0] === s && r[1] >= a && r[1] <= bb).sort((p, q) => p[1] - q[1]);
+      /* الآيات الطويلة (مثل البقرة): تقف الصورة عند آخر آية تتسع لها، وأولها آية كاملة مهما طالت */
+      let ch = 0; rows = rows.filter((r, i) => (ch += r[2].length) <= IMGCH || i === 0);
+      const last = rows[rows.length - 1][1]; if (last < b) tip(T('shImgTo').replace('{a}', last));
+      const blob = await ayCard(s, a, rows, $('shBy').checked), rng = a === last ? '' + a : a + '-' + last;
       const f = new File([blob], 'trtel-ayah-' + s + '-' + rng + '.png', { type: 'image/png' }); shClose();
       if (NV.canShare && NV.canShare({ files: [f] })) return NV.share({ files: [f] }).catch(() => {});
       const l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = f.name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(l.href), 4e3);
