@@ -90,7 +90,7 @@ UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 def check_url(u):
     u = u.rstrip('.,;:')
-    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1', u):
+    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
     for method in ('HEAD', 'GET'):
         try:
