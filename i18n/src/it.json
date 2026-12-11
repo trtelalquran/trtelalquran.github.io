@@ -121,10 +121,7 @@
   "shCln": "Testo senza segni diacritici",
   "shCopy": "Copia",
   "shBy": "Aggiungi «tramite il sito Tartil»",
-  "shHelp": "Aiutaci a far conoscere il sito.",
   "shByL": "tramite il sito Tartil",
-  "shImgMax": "L’immagine può contenere fino a {n} versetti, il testo un numero qualsiasi.",
-  "shSrc": "Testo arabo in grafia standard da Tanzil.net (Simple Minimal), senza modifiche.",
   "creditIm": "Testo arabo copiato e condiviso in grafia standard: Tanzil Quran Text (Simple Minimal e Simple Clean, versione 1.1) da Tanzil.net, con licenza CC BY 3.0, senza modifiche."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selezione di $1 sure, a partire da", "tarawih": "Tarawih della Moschea del Profeta", "recited": "Mushaf recitato", "haramain": "Mushaf delle Due Sacre Moschee", "incomplete": "Mushaf incompleto"},

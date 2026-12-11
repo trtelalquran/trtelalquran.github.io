@@ -122,10 +122,7 @@
   "shCln": "Tekst pa harekete",
   "shCopy": "Kopjo",
   "shBy": "Shto «nga faqja Tartil»",
-  "shHelp": "Na ndihmo ta përhapim faqen.",
   "shByL": "nga faqja Tartil",
-  "shImgMax": "Imazhi: deri në {n} ajete; teksti: pa kufi.",
-  "shSrc": "Teksti arab në drejtshkrim standard nga Tanzil.net (Simple Minimal), pa ndryshime.",
   "creditIm": "Teksti arab i kopjuar dhe i shpërndarë në drejtshkrim standard: Tanzil Quran Text (Simple Minimal dhe Simple Clean, versioni 1.1) nga Tanzil.net, me licencë CC BY 3.0, pa ndryshime."
  },
  "x": {"surah": "Sureja ", "comma": ",", "ah": "$1 h.", "sel": "Përzgjedhje nga $1 sure, duke filluar me", "tarawih": "Teravitë e Xhamisë së Pejgamberit", "recited": "Mus'haf i recituar", "haramain": "Mus'hafi i dy Xhamive të Shenjta", "incomplete": "Mus'haf i paplotë"},

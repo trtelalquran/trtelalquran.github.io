@@ -121,10 +121,7 @@
   "shCln": "Harekesiz metin",
   "shCopy": "Kopyala",
   "shBy": "“Tartil sitesi aracılığıyla” ekle",
-  "shHelp": "Siteyi duyurmamıza yardım edin.",
   "shByL": "Tartil sitesi aracılığıyla",
-  "shImgMax": "Görsel en fazla {n} ayet içerebilir, metinde sınır yoktur.",
-  "shSrc": "Standart imlalı Arapça metin Tanzil.net’ten (Simple Minimal) değiştirilmeden alınmıştır.",
   "creditIm": "Kopyalanan ve paylaşılan standart imlalı Arapça metin: Tanzil Quran Text (Simple Minimal ve Simple Clean, sürüm 1.1), Tanzil.net’ten, CC BY 3.0 lisansı altında, değiştirilmeden."
  },
  "x": {"surah": "Sure ", "comma": ",", "ah": "$1 H", "sel": "$1 sureden seçmeler, ilki", "tarawih": "Mescid-i Nebevî Teravihleri", "recited": "Tertil Mushafı", "haramain": "Harameyn Mushafı", "incomplete": "Tamamlanmamış Mushaf"},

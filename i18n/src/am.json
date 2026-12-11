@@ -122,10 +122,7 @@
   "shCln": "ያለ ሐረካት ጽሑፍ",
   "shCopy": "ቅዳ",
   "shBy": "«በተርቲል ድረ-ገጽ በኩል» አክል",
-  "shHelp": "ድረ-ገጹን እንድናሰራጭ ይርዱን።",
   "shByL": "በተርቲል ድረ-ገጽ በኩል",
-  "shImgMax": "ምስል እስከ {n} አንቀጾች ብቻ፤ ጽሑፍ ግን ለማንኛውም ብዛት።",
-  "shSrc": "በመደበኛ አጻጻፍ ያለው የዐረብኛ ጽሑፍ ከTanzil.net (Simple Minimal) ያለ ለውጥ የተወሰደ ነው።",
   "creditIm": "የሚቀዳውና የሚጋራው በመደበኛ አጻጻፍ ያለው የዐረብኛ ጽሑፍ፦ Tanzil Quran Text (Simple Minimal እና Simple Clean፣ ስሪት 1.1) ከTanzil.net፣ በCC BY 3.0 ፈቃድ፣ ያለ ምንም ለውጥ።"
  },
  "x": {"surah": "ሱራ ", "comma": "፣", "ah": "$1 ዓ.ሂ.", "sel": "ከ$1 ሱራዎች የተመረጡ፣ የመጀመሪያው", "tarawih": "የነቢዩ መስጂድ ተራዊሕ", "recited": "በድምፅ የተቀራ ሙስሐፍ", "haramain": "የሁለቱ ቅዱሳን መስጂዶች ሙስሐፍ", "incomplete": "ያልተሟላ ሙስሐፍ"},

@@ -122,10 +122,7 @@
   "shCln": "Hərəkəsiz mətn",
   "shCopy": "Kopyala",
   "shBy": "«Tərtil saytı vasitəsilə» əlavə et",
-  "shHelp": "Saytı yaymaqda bizə kömək edin.",
   "shByL": "Tərtil saytı vasitəsilə",
-  "shImgMax": "Şəkildə {n} ayəyə qədər, mətndə isə istənilən sayda ayə ola bilər.",
-  "shSrc": "Standart imladakı ərəb mətni Tanzil.net (Simple Minimal) saytından dəyişdirilmədən götürülüb.",
   "creditIm": "Kopyalanan və paylaşılan standart imladakı ərəb mətni: Tanzil.net saytından Tanzil Quran Text (Simple Minimal və Simple Clean, versiya 1.1), CC BY 3.0 lisenziyası ilə, dəyişdirilmədən."
  },
  "x": {"surah": "{s} surəsi", "comma": ",", "ah": "$1 h.q.", "sel": "$1 surədən seçmələr, ilki", "tarawih": "Məscidi-Nəbəvi təravihləri", "recited": "Tilavət olunmuş müshəf", "haramain": "Hərəmeyn müshəfi", "incomplete": "Natamam müshəf"},
