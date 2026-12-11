@@ -223,7 +223,7 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
 .ntp .row.it{font-weight:600}.ntp .row.it small{font-weight:400;line-height:1.6}
 .ntp .row.sub{padding-inline-start:18px;font-size:14px}
 .ntp .rpk{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px 4px;padding-inline-start:18px;border-bottom:1px solid var(--line)}
-.ntp .rpk label{cursor:pointer}.ntp .rpk input{position:absolute;opacity:0;pointer-events:none}
+.ntp .rpk label{cursor:pointer;position:relative;display:inline-block}.ntp .rpk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .ntp .rpk span{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--mut)}
 .ntp .rpk input:checked+span{background:var(--rec);border-color:var(--rec);color:#fff}
 :root[data-theme="dark"] .ntp .rpk input:checked+span{background:var(--gold);border-color:var(--gold);color:#000}
