@@ -1,0 +1,82 @@
+name: AI translation review
+# المراجعة الثانية الشهرية لترجمات الموقع بكل اللغات (اعتمدها أيوب 2026-12-11).
+# يوم 21 من كل شهر 9:00 الرياض، قبل تجدد رصيد API يوم 23، فيصرف المتبقي على تحسين الترجمات القائمة:
+# مراجع يقترح تصحيح الأخطاء الحقيقية فقط، ثم مدقق مستقل يقبل أو يرفض، ثم فحص المتغيرات وإعادة بناء ملفات اللغات،
+# ثم PR باسم أيوب فيه جدول بكل تصحيح (كان/صار/السبب). لا يمس الآيات ولا الأحاديث ولا الأذكار.
+# الحالة في .github/ai/review_state.json: بعد أول مراجعة كاملة لا يُراجع إلا ما تغيّر، وما لم يتسع له السقف يكمل الشهر القادم.
+on:
+  schedule:
+    - cron: '0 6 21 * *'
+  workflow_dispatch:
+    inputs:
+      max_usd: { description: 'سقف الجولة بالدولار', default: '50' }
+      lang: { description: 'لغات محددة (fr,de) أو فارغ للكل', default: '' }
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency: { group: ai-review, cancel-in-progress: false }
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TRTEL_AI_MAX_USD: ${{ inputs.max_usd || '50' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q "anthropic==2.20.0"
+      - name: Review translations
+        id: rv
+        run: python .github/ai/review.py --report /tmp/ai-review.md ${{ inputs.lang && format('--lang {0}', inputs.lang) || '' }}
+      - name: Meaning translations for page rebuild
+        if: steps.rv.outputs.written != '0'
+        uses: actions/checkout@v4
+        with: { repository: trtelalquran/quran-tr, path: _quran-tr }
+      - name: Rebuild language files
+        if: steps.rv.outputs.written != '0'
+        run: |
+          mv _quran-tr ../quran-tr
+          python prayer/i18n_prayer.py
+          python i18n/check.py
+          python build_seo_pages.py
+          git checkout -- 'sitemap*.xml' sitemap-lastmod.json 2>/dev/null || true
+      - name: Commit
+        id: commit
+        if: always() && steps.rv.outcome == 'success'
+        run: |
+          git config user.name "trtel-ai"
+          git config user.email "trtel-ai@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "المراجعة الثانية الشهرية للترجمات $(date +%Y-%m)"
+          b="ai/review-$(date +%Y%m%d-%H%M)"
+          git push origin "HEAD:refs/heads/$b"
+          echo "branch=$b" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ai-review-report, path: /tmp/ai-review.md, if-no-files-found: ignore }
+      - name: Open PR
+        if: always() && steps.commit.outputs.branch != ''
+        uses: actions/github-script@v7
+        env:
+          BRANCH: ${{ steps.commit.outputs.branch }}
+        with:
+          script: |
+            const fs = require('fs');
+            let body = fs.existsSync('/tmp/ai-review.md') ? fs.readFileSync('/tmp/ai-review.md', 'utf8') : 'لم يكتمل التشغيل، راجع السجل.';
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            if (body.length > 60000) body = body.slice(0, 60000) + `\n\n… التقرير كاملًا في مرفقات [سجل التشغيل](${run}).`;
+            body += `\n\n[سجل التشغيل](${run})`;
+            let n;
+            try {
+              n = (await github.rest.pulls.create({ ...context.repo, head: process.env.BRANCH, base: 'main',
+                title: 'المراجعة الثانية الشهرية للترجمات', body })).data.number;
+            } catch (e) {
+              n = (await github.rest.issues.create({ ...context.repo, title: 'مراجعة الترجمات جاهزة في فرع ' + process.env.BRANCH,
+                body: body + `\n\nافتح PR من الفرع: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/compare/main...${process.env.BRANCH}` })).data.number;
+            }
+            await github.rest.issues.addAssignees({ ...context.repo, issue_number: n, assignees: ['ama470'] });
