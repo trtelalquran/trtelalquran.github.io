@@ -83,6 +83,8 @@
   "navL": "Menü",
   "nvMy": "İndirdiklerim",
   "soonT": "Tartil yakında, Allah’ın izniyle, Google Play ve Android Auto’da",
+  "altD": "trtel.vip sizde açılmıyorsa, aynı site tüm içeriğiyle şu iki bağlantıdan da çalışır:",
+  "helpH": "Sitenin duyurulmasına katkıda bulunun",
   "pr_h": "Namaz vakitleri", "pr_show": "Namaz vakitlerini göster", "pr_city": "Şehir", "pr_here": "Mevcut konumum", "pr_search": "Şehrinizi arayın", "pr_none": "Sonuç yok",
   "pr_asr": "İkindi vakti", "pr_asrStd": "Standart (Şafii, Maliki, Hanbeli)", "pr_asrHan": "Hanefi", "pr_method": "Hesaplama yöntemi", "pr_auto": "Ülkeye göre otomatik", "pr_fajr": "İmsak",
   "pr_sunrise": "Güneş", "pr_dhuhr": "Öğle", "pr_asrN": "İkindi", "pr_maghrib": "Akşam", "pr_isha": "Yatsı", "pr_left": "{t} kaldı",
@@ -123,8 +125,8 @@
   "shBy": "“Tartil sitesi aracılığıyla” ekle",
   "shByL": "Tartil sitesi aracılığıyla",
   "creditIm": "Kopyalanan ve paylaşılan standart imlalı Arapça metin: Tanzil Quran Text (Simple Minimal ve Simple Clean, sürüm 1.1), Tanzil.net’ten, CC BY 3.0 lisansı altında, değiştirilmeden.",
-  "shHelp2": "Sitenin yayılmasına yardım edin.",
-  "shImgTo": "Görsel, net kalması için en fazla {a}. ayete kadar oluşturulur; metinde ayet sınırı yoktur."
+  "shImgTo": "Görsel, net kalması için en fazla {a}. ayete kadar oluşturulur; metinde ayet sınırı yoktur.",
+  "shHelp2": "Sitenin duyurulmasına katkıda bulunun."
  },
  "x": {"surah": "Sure ", "comma": ",", "ah": "$1 H", "sel": "$1 sureden seçmeler, ilki", "tarawih": "Mescid-i Nebevî Teravihleri", "recited": "Tertil Mushafı", "haramain": "Harameyn Mushafı", "incomplete": "Tamamlanmamış Mushaf"},
  "p": {
@@ -224,7 +226,7 @@
   "prev": "Önceki",
   "next": "Sonraki",
   "mushafH": "Mushaf ve tefsir",
-  "mushafD": "Mushaf sayfaları, tefsir ve arama (yaklaşık 7 MB), dilinize göre seçilen meal ile birlikte.",
+  "mushafD": "Mushaf sayfaları, tefsir ve arama (yaklaşık 9 MB), dilinize göre seçilen meal ile birlikte.",
   "mushafBtn": "Mushafı çevrimdışı kaydet",
   "mushafOk": "Mushaf cihazınıza kaydedildi",
   "mushafP": "Mushaf kaydediliyor… {p}%",
@@ -234,6 +236,8 @@
   "installBtn": "Yükle",
   "radioNote": "Canlı radyo internet bağlantısı gerektirir.",
   "playAll": "Oynat",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Tüm indirilenleri sil",
+  "clearQ": "Cihazınızdaki tüm indirilenler (kaydedilen tilavetler ve Mushaf) silinsin mi? Bu işlem geri alınamaz."
  }
 }

@@ -84,6 +84,8 @@
   "navL": "Izbornik",
   "nvMy": "Preuzimanja",
   "soonT": "Tartil uskoro, ako Bog da, na Google Playu i Android Autu",
+  "altD": "Ako vam se trtel.vip ne otvara, ista stranica sa svim sadržajem radi i preko ova dva linka:",
+  "helpH": "Pomozite proširiti glas o stranici",
   "pr_h": "Vremena molitve", "pr_show": "Prikaži vremena molitve", "pr_city": "Grad", "pr_here": "Moja trenutna lokacija", "pr_search": "Potražite svoj grad", "pr_none": "Nema rezultata",
   "pr_asr": "Vrijeme ikindije", "pr_asrStd": "Standardno (šafijski, malikijski, hanbelijski)", "pr_asrHan": "Hanefijski", "pr_method": "Metoda izračuna", "pr_auto": "Automatski prema državi", "pr_fajr": "Sabah",
   "pr_sunrise": "Izlazak sunca", "pr_dhuhr": "Podne", "pr_asrN": "Ikindija", "pr_maghrib": "Akšam", "pr_isha": "Jacija", "pr_left": "još {t}",
@@ -124,8 +126,8 @@
   "shBy": "Dodaj „putem stranice Tartil“",
   "shByL": "putem stranice Tartil",
   "creditIm": "Kopirani i podijeljeni arapski tekst standardnim pravopisom: Tanzil Quran Text (Simple Minimal i Simple Clean, verzija 1.1) s Tanzil.net, pod licencom CC BY 3.0, bez izmjena.",
-  "shHelp2": "Pomozite širiti glas o stranici.",
-  "shImgTo": "Slika ide do ajeta {a} kako bi ostala čitljiva, a tekst može obuhvatiti bilo koji broj ajeta."
+  "shImgTo": "Slika ide do ajeta {a} kako bi ostala čitljiva, a tekst može obuhvatiti bilo koji broj ajeta.",
+  "shHelp2": "Pomozite proširiti glas o stranici."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1. h. g.", "sel": "Odabrano iz $1 sura, počevši od", "tarawih": "Teravije u Poslanikovoj džamiji", "recited": "Proučeni Mushaf", "haramain": "Mushaf dvaju Harema", "incomplete": "Nepotpuni Mushaf"},
  "p": {
@@ -225,7 +227,7 @@
   "prev": "Prethodno",
   "next": "Sljedeće",
   "mushafH": "Mushaf i tefsir",
-  "mushafD": "Stranice mushafa, tefsir i pretraživanje (oko 7 MB), uz prijevod značenja odabran za tvoj jezik.",
+  "mushafD": "Stranice mushafa, tefsir i pretraživanje (oko 9 MB), uz prijevod značenja odabran za tvoj jezik.",
   "mushafBtn": "Spremi mushaf izvan mreže",
   "mushafOk": "Mushaf je spremljen na uređaju",
   "mushafP": "Spremanje mushafa… {p} %",
@@ -235,6 +237,8 @@
   "installBtn": "Instaliraj",
   "radioNote": "Radio uživo zahtijeva internetsku vezu.",
   "playAll": "Reproduciraj",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Izbriši sva preuzimanja",
+  "clearQ": "Izbrisati sva preuzimanja s vašeg uređaja (spremljena učenja i Mushaf)? Ovo se ne može poništiti."
  }
 }

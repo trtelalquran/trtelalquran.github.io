@@ -166,6 +166,8 @@
   "navL": "Menu",
   "nvMy": "My downloads",
   "soonT": "Tartil is coming soon, in sha Allah, to Google Play and Android Auto",
+  "altD": "If trtel.vip does not open for you, the same website with everything in it works from these two links:",
+  "helpH": "Contribute to spreading the website",
   "pr_h": "Prayer times", "pr_show": "Show prayer times", "pr_city": "City", "pr_here": "My current location", "pr_search": "Search for your city", "pr_none": "No results",
   "pr_asr": "Asr time", "pr_asrStd": "Standard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Calculation method", "pr_auto": "Automatic by country", "pr_fajr": "Fajr",
   "pr_sunrise": "Sunrise", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} left",
@@ -226,7 +228,6 @@
   "shCln": "Text without diacritics",
   "shCopy": "Copy",
   "shBy": "Add “via the Tartil website”",
-  "shHelp2": "Help spread the website.",
   "shImgTo": "The image goes up to verse {a} to stay clear; text takes any number of verses.",
   "shByL": "via the Tartil website",
   "creditIm": "Copied and shared Arabic text in standard spelling: Tanzil Quran Text (Simple Minimal and Simple Clean, version 1.1) from Tanzil.net, CC BY 3.0, unmodified.",
@@ -254,7 +255,8 @@
   "credit": "Mushaf text: King Fahd Complex for the Printing of the Holy Quran (Hafs, KFGQPC Uthmanic Hafs font). Page numbering and search index: Tanzil.net. Tafsir: Al-Mukhtasar, Tafsir Center for Quranic Studies (tafsir.net), CC BY 4.0. Translations of the meanings: QuranEnc.com, reproduced without modification.",
   "trL": "Translation of the meanings",
   "trNone": "No translation",
-  "trVer": "version {v}"
+  "trVer": "version {v}",
+  "shHelp2": "Contribute to spreading the website."
  },
  "x": {
   "surah": "Surah ",
@@ -384,7 +386,7 @@
   "prev": "Previous",
   "next": "Next",
   "mushafH": "Mushaf and tafsir",
-  "mushafD": "The Mushaf pages, tafsir and search (about 7 MB), with the translation of meanings chosen for your language.",
+  "mushafD": "The Mushaf pages, tafsir and search (about 9 MB), with the translation of meanings chosen for your language.",
   "mushafBtn": "Save the Mushaf for offline",
   "mushafOk": "The Mushaf is saved on your device",
   "mushafP": "Saving the Mushaf… {p}%",
@@ -393,6 +395,8 @@
   "installH": "Install Tartil as an app",
   "installD": "Opens in its own window with an icon on your desktop or home screen, works offline, and gets every site update automatically.",
   "installBtn": "Install",
-  "radioNote": "The live radio needs an internet connection."
+  "radioNote": "The live radio needs an internet connection.",
+  "clearAll": "Clear all downloads",
+  "clearQ": "Clear all downloads from your device (saved recitations and the Mushaf)? This cannot be undone."
  }
 }

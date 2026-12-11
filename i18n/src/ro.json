@@ -83,6 +83,8 @@
   "navL": "Meniu",
   "nvMy": "Descărcări",
   "soonT": "Tartil în curând, cu voia lui Allah, pe Google Play și Android Auto",
+  "altD": "Dacă nu reușești să deschizi trtel.vip, același site, cu tot conținutul său, funcționează și la aceste două linkuri:",
+  "helpH": "Ajută la promovarea site-ului",
   "pr_h": "Timpii de rugăciune", "pr_show": "Afișează timpii de rugăciune", "pr_city": "Oraș", "pr_here": "Locația mea actuală", "pr_search": "Căutați orașul dvs.", "pr_none": "Niciun rezultat",
   "pr_asr": "Timpul pentru Asr", "pr_asrStd": "Standard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Metoda de calcul", "pr_auto": "Automat după țară", "pr_fajr": "Fajr",
   "pr_sunrise": "Răsărit", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "încă {t}",
@@ -123,8 +125,8 @@
   "shBy": "Adaugă „prin site-ul Tartil”",
   "shByL": "prin site-ul Tartil",
   "creditIm": "Textul arab copiat și distribuit în ortografie standard: Tanzil Quran Text (Simple Minimal și Simple Clean, versiunea 1.1) de pe Tanzil.net, sub licența CC BY 3.0, nemodificat.",
-  "shHelp2": "Ajută la răspândirea site-ului.",
-  "shImgTo": "Imaginea merge până la versetul {a} ca să rămână clară; textul acceptă oricâte versete."
+  "shImgTo": "Imaginea merge până la versetul {a} ca să rămână clară; textul acceptă oricâte versete.",
+  "shHelp2": "Ajută la promovarea site-ului."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selecție din $1 sure, începând cu", "tarawih": "Tarawih în Moscheea Profetului", "recited": "Mushaf recitat", "haramain": "Mushaful celor Două Moschei Sfinte", "incomplete": "Mushaf incomplet"},
  "p": {
@@ -224,7 +226,7 @@
   "prev": "Anterioara",
   "next": "Următoarea",
   "mushafH": "Mushaf și tafsir",
-  "mushafD": "Paginile mushafului, tafsirul și căutarea (aproximativ 7 MB), cu traducerea sensurilor aleasă pentru limba ta.",
+  "mushafD": "Paginile mushafului, tafsirul și căutarea (aproximativ 9 MB), cu traducerea sensurilor aleasă pentru limba ta.",
   "mushafBtn": "Salvează mushaful offline",
   "mushafOk": "Mushaful este salvat pe dispozitiv",
   "mushafP": "Se salvează mushaful… {p}%",
@@ -234,6 +236,8 @@
   "installBtn": "Instalează",
   "radioNote": "Radioul live are nevoie de conexiune la internet.",
   "playAll": "Redă",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Șterge toate descărcările",
+  "clearQ": "Ștergi toate descărcările de pe dispozitiv (recitările salvate și Mushaful)? Acțiunea nu poate fi anulată."
  }
 }

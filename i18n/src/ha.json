@@ -84,6 +84,8 @@
   "navL": "Menu",
   "nvMy": "Abubuwan da na sauke",
   "soonT": "Tartil na zuwa nan ba da daɗewa ba, in Allah ya yarda, a Google Play da Android Auto",
+  "altD": "Idan trtel.vip bai buɗe maka ba, shafin nan da kansa da duk abin da ke cikinsa yana aiki ta waɗannan hanyoyin haɗi guda biyu:",
+  "helpH": "Taimaka wajen yaɗa shafin",
   "pr_h": "Lokutan sallah", "pr_show": "Nuna lokutan sallah", "pr_city": "Gari", "pr_here": "Inda nake yanzu", "pr_search": "Nemo garinku", "pr_none": "Babu sakamako",
   "pr_asr": "Lokacin La’asar", "pr_asrStd": "Na gama-gari (Shafi’i, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Hanyar lissafi", "pr_auto": "Ta atomatik bisa ƙasa", "pr_fajr": "Asuba",
   "pr_sunrise": "Fitowar rana", "pr_dhuhr": "Azahar", "pr_asrN": "La’asar", "pr_maghrib": "Magariba", "pr_isha": "Isha", "pr_left": "saura {t}",
@@ -124,8 +126,8 @@
   "shBy": "Ƙara «ta shafin Tartil»",
   "shByL": "ta shafin Tartil",
   "creditIm": "Rubutun Larabci da ake kwafa da rabawa (rubutun imla'i): Tanzil Quran Text (Simple Minimal da Simple Clean, sigar 1.1) daga Tanzil.net, ƙarƙashin lasisin CC BY 3.0, ba tare da canji ba.",
-  "shHelp2": "Taimaka wajen yaɗa shafin.",
-  "shImgTo": "Hoton yana tsayawa a aya ta {a} don ya kasance a bayyane; rubutu kuwa yana ɗaukar kowane adadin ayoyi."
+  "shImgTo": "Hoton yana tsayawa a aya ta {a} don ya kasance a bayyane; rubutu kuwa yana ɗaukar kowane adadin ayoyi.",
+  "shHelp2": "Taimaka wajen yaɗa shafin."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Zaɓaɓɓu daga surori $1, ta farko ita ce", "tarawih": "Tarawihin Masallacin Annabi", "recited": "Mushafi da aka karanta", "haramain": "Mushafin Masallatai Biyu Masu Alfarma", "incomplete": "Mushafi mara cika"},
  "p": {
@@ -225,7 +227,7 @@
   "prev": "Na baya",
   "next": "Na gaba",
   "mushafH": "Mushafi da tafsiri",
-  "mushafD": "Shafukan Mushafi, tafsiri da bincike (kusan 7 MB), tare da fassarar ma’anoni da aka zaɓa don harshenka.",
+  "mushafD": "Shafukan Mushafi, tafsiri da bincike (kusan 9 MB), tare da fassarar ma’anoni da aka zaɓa don harshenka.",
   "mushafBtn": "Adana Mushafi don amfani ba tare da intanet ba",
   "mushafOk": "An adana Mushafi a na’urarka",
   "mushafP": "Ana adana Mushafi… {p}%",
@@ -235,6 +237,8 @@
   "installBtn": "Saka",
   "radioNote": "Rediyo kai tsaye yana buƙatar intanet.",
   "playAll": "Kunna",
-  "mushafGo": "Mushafi"
+  "mushafGo": "Mushafi",
+  "clearAll": "Goge duk abubuwan da aka sauke",
+  "clearQ": "A goge duk abubuwan da aka sauke daga na'urarka (karatuttukan da aka adana da Mushafi)? Ba za a iya dawo da su ba."
  }
 }

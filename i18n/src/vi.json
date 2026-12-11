@@ -83,6 +83,8 @@
   "navL": "Menu",
   "nvMy": "Đã tải xuống",
   "soonT": "Tartil sắp ra mắt, insha Allah, trên Google Play và Android Auto",
+  "altD": "Nếu bạn không mở được trtel.vip, chính trang web này với đầy đủ nội dung vẫn hoạt động qua hai liên kết sau:",
+  "helpH": "Chung tay lan tỏa trang web",
   "pr_h": "Giờ lễ nguyện", "pr_show": "Hiển thị giờ lễ nguyện", "pr_city": "Thành phố", "pr_here": "Vị trí hiện tại của tôi", "pr_search": "Tìm thành phố của bạn", "pr_none": "Không có kết quả",
   "pr_asr": "Giờ Asr", "pr_asrStd": "Thông thường (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Phương pháp tính", "pr_auto": "Tự động theo quốc gia", "pr_fajr": "Fajr",
   "pr_sunrise": "Mặt trời mọc", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "còn {t}",
@@ -123,8 +125,8 @@
   "shBy": "Thêm “qua trang web Tartil”",
   "shByL": "qua trang web Tartil",
   "creditIm": "Văn bản Ả Rập được sao chép và chia sẻ theo chính tả thông thường: Tanzil Quran Text (Simple Minimal và Simple Clean, phiên bản 1.1) từ Tanzil.net, giấy phép CC BY 3.0, không chỉnh sửa.",
-  "shHelp2": "Hãy giúp lan tỏa trang web.",
-  "shImgTo": "Ảnh chỉ đến câu {a} để luôn rõ nét; văn bản thì không giới hạn số câu."
+  "shImgTo": "Ảnh chỉ đến câu {a} để luôn rõ nét; văn bản thì không giới hạn số câu.",
+  "shHelp2": "Chung tay lan tỏa trang web."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Tuyển chọn từ $1 surah, bắt đầu bằng", "tarawih": "Tarawih tại Thánh đường Nabawi", "recited": "Mushaf xướng đọc", "haramain": "Mushaf Haramain", "incomplete": "Mushaf chưa hoàn chỉnh"},
  "p": {
@@ -224,7 +226,7 @@
   "prev": "Trước",
   "next": "Tiếp",
   "mushafH": "Mushaf và tafsir",
-  "mushafD": "Các trang mushaf, tafsir và tìm kiếm (khoảng 7 MB), kèm bản dịch ý nghĩa được chọn cho ngôn ngữ của bạn.",
+  "mushafD": "Các trang mushaf, tafsir và tìm kiếm (khoảng 9 MB), kèm bản dịch ý nghĩa được chọn cho ngôn ngữ của bạn.",
   "mushafBtn": "Lưu mushaf để dùng ngoại tuyến",
   "mushafOk": "Mushaf đã được lưu trên thiết bị",
   "mushafP": "Đang lưu mushaf… {p}%",
@@ -234,6 +236,8 @@
   "installBtn": "Cài đặt",
   "radioNote": "Radio trực tiếp cần kết nối internet.",
   "playAll": "Phát",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Xóa tất cả nội dung đã tải",
+  "clearQ": "Xóa tất cả nội dung đã tải khỏi thiết bị của bạn (các bài xướng đọc đã lưu và Mushaf)? Thao tác này không thể hoàn tác."
  }
 }

@@ -43,9 +43,10 @@
     emptyH: 'لم تحفظ شيئًا بعد', emptyD: 'افتح صفحة قارئ أو مصحف أو سورة، واضغط «تحميل» بجانب أي تلاوة، أو «حفظ الكل».', dlW: 'تحميل', savedS: 'محفوظة', dlArch: 'تحميل الملف من الأرشيف',
     addFrom: 'أضف من:', navRec: 'القرّاء والمصاحف والتراويح', navSur: 'السور', playAll: 'تشغيل', delAll: 'حذف القائمة', open: 'صفحة القائمة',
     waiting: '{n} في الانتظار', errN: '{n} تعذّر حفظها', retry: 'إعادة المحاولة', play: 'تشغيل', prev: 'السابق', next: 'التالي',
-    mushafH: 'المصحف والتفسير', mushafD: 'صفحات المصحف والتفسير والبحث (نحو 7 ميجا)، ومعها ترجمة المعاني المختارة في لغتك.',
+    mushafH: 'المصحف والتفسير', mushafD: 'صفحات المصحف والتفسير والبحث (نحو 9 ميجا)، ومعها ترجمة المعاني المختارة في لغتك.',
     mushafBtn: 'حفظ المصحف بدون إنترنت', mushafOk: 'المصحف محفوظ على جهازك', mushafP: 'جارٍ حفظ المصحف… {p}%', mushafGo: 'افتح المصحف', mushafRe: 'تحديث',
     installH: 'ثبّت ترتيل تطبيقًا', installD: 'يفتح بنافذة مستقلة وأيقونة على سطح المكتب أو الشاشة الرئيسية، ويعمل بدون إنترنت، ويصله كل تحديث للموقع تلقائيًا.', installBtn: 'تثبيت',
+    clearAll: 'مسح جميع التنزيلات', clearQ: 'مسح جميع التنزيلات من جهازك (التلاوات المحفوظة والمصحف)؟ لا يمكن التراجع.',
     radioNote: 'الإذاعة المباشرة تحتاج اتصالًا بالإنترنت.', live: 'الإذاعة المباشرة', brand: 'ترتيل'
   };
   const EN = {
@@ -62,9 +63,10 @@
     emptyH: 'Nothing saved yet', emptyD: 'Open a reciter, Mushaf or surah page and tap “Download” next to a recitation, or “Save all”.', dlW: 'Download', savedS: 'Saved', dlArch: 'Download the file from the Archive',
     addFrom: 'Add from:', navRec: 'Reciters, Mushafs and Tarawih', navSur: 'Surahs', playAll: 'Play', delAll: 'Remove list', open: 'List page',
     waiting: '{n} waiting', errN: '{n} could not be saved', retry: 'Retry', play: 'Play', prev: 'Previous', next: 'Next',
-    mushafH: 'Mushaf and tafsir', mushafD: 'The Mushaf pages, tafsir and search (about 7 MB), with the translation of meanings chosen for your language.',
+    mushafH: 'Mushaf and tafsir', mushafD: 'The Mushaf pages, tafsir and search (about 9 MB), with the translation of meanings chosen for your language.',
     mushafBtn: 'Save the Mushaf for offline', mushafOk: 'The Mushaf is saved on your device', mushafP: 'Saving the Mushaf… {p}%', mushafGo: 'Open the Mushaf', mushafRe: 'Update',
     installH: 'Install Tartil as an app', installD: 'Opens in its own window with an icon on your desktop or home screen, works offline, and gets every site update automatically.', installBtn: 'Install',
+    clearAll: 'Clear all downloads', clearQ: 'Clear all downloads from your device (saved recitations and the Mushaf)? This cannot be undone.',
     radioNote: 'The live radio needs an internet connection.', live: 'Live radio', brand: 'Tartil'
   };
   let D = LG === 'ar' ? AR : Object.assign({}, EN, (window.TRL && window.TRL.o) || window.TRO || {});

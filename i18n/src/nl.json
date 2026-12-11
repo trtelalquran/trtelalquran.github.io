@@ -163,6 +163,8 @@
   "navL": "Menu",
   "nvMy": "Downloads",
   "soonT": "Tartil binnenkort, als Allah het wil, op Google Play en Android Auto",
+  "altD": "Lukt het niet om trtel.vip te openen? Dezelfde website, met alles erop, werkt ook via deze twee links:",
+  "helpH": "Help de site bekender te maken",
   "pr_h": "Gebedstijden", "pr_show": "Gebedstijden tonen", "pr_city": "Stad", "pr_here": "Mijn huidige locatie", "pr_search": "Zoek je stad", "pr_none": "Geen resultaten",
   "pr_asr": "Asr-tijd", "pr_asrStd": "Standaard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Berekeningsmethode", "pr_auto": "Automatisch per land", "pr_fajr": "Fajr",
   "pr_sunrise": "Zonsopkomst", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "nog {t}",
@@ -249,8 +251,8 @@
   "shBy": "„via de website Tartil” toevoegen",
   "shByL": "via de website Tartil",
   "creditIm": "Gekopieerde en gedeelde Arabische tekst in standaardspelling: Tanzil Quran Text (Simple Minimal en Simple Clean, versie 1.1) van Tanzil.net, onder licentie CC BY 3.0, ongewijzigd.",
-  "shHelp2": "Help de website bekend te maken.",
-  "shImgTo": "De afbeelding gaat tot vers {a} om duidelijk te blijven; tekst kan een onbeperkt aantal verzen bevatten."
+  "shImgTo": "De afbeelding gaat tot vers {a} om duidelijk te blijven; tekst kan een onbeperkt aantal verzen bevatten.",
+  "shHelp2": "Help de site bekender te maken."
  },
  "x": {
   "surah": "Soera ",
@@ -378,7 +380,7 @@
   "prev": "Vorige",
   "next": "Volgende",
   "mushafH": "Mushaf en tafsir",
-  "mushafD": "De pagina’s van de mushaf, de tafsir en de zoekfunctie (ongeveer 7 MB), met de vertaling van de betekenissen die voor jouw taal is gekozen.",
+  "mushafD": "De pagina’s van de mushaf, de tafsir en de zoekfunctie (ongeveer 9 MB), met de vertaling van de betekenissen die voor jouw taal is gekozen.",
   "mushafBtn": "Mushaf offline opslaan",
   "mushafOk": "De mushaf is opgeslagen op je apparaat",
   "mushafP": "Mushaf opslaan… {p}%",
@@ -388,6 +390,8 @@
   "installBtn": "Installeren",
   "radioNote": "De live radio heeft een internetverbinding nodig.",
   "playAll": "Afspelen",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Alle downloads wissen",
+  "clearQ": "Alle downloads van je apparaat wissen (opgeslagen recitaties en de Mushaf)? Dit kan niet ongedaan worden gemaakt."
  }
 }

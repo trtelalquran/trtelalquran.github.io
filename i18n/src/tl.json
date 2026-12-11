@@ -83,6 +83,8 @@
   "navL": "Menu",
   "nvMy": "Mga download",
   "soonT": "Tartil, malapit na, in sha Allah, sa Google Play at Android Auto",
+  "altD": "Kung hindi mo mabuksan ang trtel.vip, gumagana rin ang mismong website, kasama ang lahat ng nilalaman nito, sa dalawang link na ito:",
+  "helpH": "Tumulong sa pagpapalaganap ng site",
   "pr_h": "Mga oras ng salah", "pr_show": "Ipakita ang mga oras ng salah", "pr_city": "Lungsod", "pr_here": "Kasalukuyan kong lokasyon", "pr_search": "Hanapin ang iyong lungsod", "pr_none": "Walang resulta",
   "pr_asr": "Oras ng Asr", "pr_asrStd": "Karaniwan (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Paraan ng pagkalkula", "pr_auto": "Awtomatiko ayon sa bansa", "pr_fajr": "Fajr",
   "pr_sunrise": "Pagsikat ng araw", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} na lang",
@@ -123,8 +125,8 @@
   "shBy": "Idagdag ang “sa pamamagitan ng website ng Tartil”",
   "shByL": "sa pamamagitan ng website ng Tartil",
   "creditIm": "Tekstong Arabe sa karaniwang baybay na kinokopya at ibinabahagi: Tanzil Quran Text (Simple Minimal at Simple Clean, bersyon 1.1) mula sa Tanzil.net, sa ilalim ng lisensyang CC BY 3.0, nang walang pagbabago.",
-  "shHelp2": "Tumulong sa pagpapalaganap ng website.",
-  "shImgTo": "Hanggang talata {a} lang ang larawan para manatiling malinaw; walang limitasyon ang bilang ng talata sa teksto."
+  "shImgTo": "Hanggang talata {a} lang ang larawan para manatiling malinaw; walang limitasyon ang bilang ng talata sa teksto.",
+  "shHelp2": "Tumulong sa pagpapalaganap ng site."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Mga piling bahagi mula sa $1 surah, simula sa", "tarawih": "Tarawih sa Masjid an-Nabawi", "recited": "Binigkas na Mushaf", "haramain": "Mushaf ng Haramain", "incomplete": "Hindi kumpletong Mushaf"},
  "p": {
@@ -224,7 +226,7 @@
   "prev": "Nakaraan",
   "next": "Susunod",
   "mushafH": "Mushaf at tafsir",
-  "mushafD": "Ang mga pahina ng mushaf, tafsir at paghahanap (mga 7 MB), kasama ang salin ng kahulugan na pinili para sa iyong wika.",
+  "mushafD": "Ang mga pahina ng mushaf, tafsir at paghahanap (mga 9 MB), kasama ang salin ng kahulugan na pinili para sa iyong wika.",
   "mushafBtn": "I-save ang mushaf offline",
   "mushafOk": "Naka-save ang mushaf sa iyong device",
   "mushafP": "Sine-save ang mushaf… {p}%",
@@ -234,6 +236,8 @@
   "installBtn": "I-install",
   "radioNote": "Kailangan ng internet ang live na radyo.",
   "playAll": "I-play",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Burahin ang lahat ng download",
+  "clearQ": "Burahin ang lahat ng download sa iyong device (mga naka-save na pagbigkas at ang Mushaf)? Hindi na ito maibabalik."
  }
 }

@@ -161,6 +161,8 @@
    "navL": "Menü",
    "nvMy": "Downloads",
    "soonT": "Tartil bald, so Allah will, bei Google Play und Android Auto",
+  "altD": "Falls sich trtel.vip bei dir nicht öffnen lässt, funktioniert dieselbe Website mit allen Inhalten auch über diese zwei Links:",
+  "helpH": "Hilf mit, die Website bekannt zu machen",
     "pr_h": "Gebetszeiten", "pr_show": "Gebetszeiten anzeigen", "pr_city": "Stadt", "pr_here": "Mein aktueller Standort", "pr_search": "Stadt suchen", "pr_none": "Keine Ergebnisse",
     "pr_asr": "Asr-Zeit", "pr_asrStd": "Standard (Schafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Berechnungsmethode", "pr_auto": "Automatisch nach Land", "pr_fajr": "Fadschr",
     "pr_sunrise": "Sonnenaufgang", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Ischa", "pr_left": "noch {t}",
@@ -247,8 +249,8 @@
   "shBy": "„Über die Tartil-Website“ hinzufügen",
   "shByL": "über die Tartil-Website",
   "creditIm": "Kopierter und geteilter arabischer Text in Standardschreibweise: Tanzil Quran Text (Simple Minimal und Simple Clean, Version 1.1) von Tanzil.net, lizenziert unter CC BY 3.0, unverändert.",
-  "shHelp2": "Hilf mit, die Website zu verbreiten.",
-  "shImgTo": "Das Bild reicht bis Vers {a}, damit es gut lesbar bleibt; als Text sind beliebig viele Verse möglich."
+  "shImgTo": "Das Bild reicht bis Vers {a}, damit es gut lesbar bleibt; als Text sind beliebig viele Verse möglich.",
+  "shHelp2": "Hilf mit, die Website bekannt zu machen."
   },
   "x": {
     "surah": "Sure ",
@@ -376,7 +378,7 @@
   "prev": "Zurück",
   "next": "Weiter",
   "mushafH": "Mushaf und Tafsir",
-  "mushafD": "Die Mushaf-Seiten, Tafsir und Suche (etwa 7 MB), mit der für Ihre Sprache gewählten Bedeutungsübersetzung.",
+  "mushafD": "Die Mushaf-Seiten, Tafsir und Suche (etwa 9 MB), mit der für Ihre Sprache gewählten Bedeutungsübersetzung.",
   "mushafBtn": "Mushaf offline speichern",
   "mushafOk": "Der Mushaf ist auf dem Gerät gespeichert",
   "mushafP": "Mushaf wird gespeichert… {p} %",
@@ -386,6 +388,8 @@
   "installBtn": "Installieren",
   "radioNote": "Das Live-Radio benötigt eine Internetverbindung.",
   "playAll": "Wiedergabe",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Alle Downloads löschen",
+  "clearQ": "Alle Downloads von deinem Gerät löschen (gespeicherte Rezitationen und den Mushaf)? Dies kann nicht rückgängig gemacht werden."
  }
 }
