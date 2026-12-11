@@ -235,7 +235,21 @@
     "credit": "Mushaf-Text: König-Fahd-Komplex für den Druck des Edlen Koran (Lesart Hafs, Schrift KFGQPC Uthmanic Hafs). Seitenzählung und Suchindex: Tanzil.net. Tafsir: Al-Mukhtasar, Tafsir-Zentrum für Koranstudien (tafsir.net), Lizenz CC BY 4.0. Übersetzungen der Bedeutungen: QuranEnc.com, unverändert wiedergegeben.",
     "trL": "Übersetzung der Bedeutungen",
     "trNone": "Ohne Übersetzung",
-    "trVer": "Version {v}"
+    "trVer": "Version {v}",
+  "copiedN": "✓ Kopiert",
+  "shr": "Teilen",
+  "shFrom": "Von",
+  "shTo": "Bis",
+  "shImg": "Als Bild teilen",
+  "shTxt": "Als Text teilen",
+  "shCln": "Text ohne Vokalzeichen",
+  "shCopy": "Kopieren",
+  "shBy": "„Über die Tartil-Website“ hinzufügen",
+  "shHelp": "Hilf uns, die Website bekannt zu machen.",
+  "shByL": "über die Tartil-Website",
+  "shImgMax": "Als Bild bis zu {n} Verse, als Text beliebig viele.",
+  "shSrc": "Arabischer Text in Standardschreibweise von Tanzil.net (Simple Minimal), unverändert.",
+  "creditIm": "Kopierter und geteilter arabischer Text in Standardschreibweise: Tanzil Quran Text (Simple Minimal und Simple Clean, Version 1.1) von Tanzil.net, lizenziert unter CC BY 3.0, unverändert."
   },
   "x": {
     "surah": "Sure ",

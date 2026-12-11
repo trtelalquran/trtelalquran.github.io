@@ -237,7 +237,21 @@
   "credit": "Tekst van de Mushaf: King Fahd Complex voor het drukken van de Edele Koran (overlevering van Hafs, lettertype KFGQPC Uthmanic Hafs). Paginanummering en zoekindex: Tanzil.net. Tafsir: Al-Mukhtasar, Tafsir Centrum voor Koranstudies (tafsir.net), uit de officiële database van het centrum onder licentie CC BY 4.0. Vertalingen van de betekenissen: QuranEnc.com, ongewijzigd overgenomen.",
   "trL": "Vertaling van de betekenissen",
   "trNone": "Geen vertaling",
-  "trVer": "versie {v}"
+  "trVer": "versie {v}",
+  "copiedN": "✓ Gekopieerd",
+  "shr": "Delen",
+  "shFrom": "Van",
+  "shTo": "Tot",
+  "shImg": "Delen als afbeelding",
+  "shTxt": "Delen als tekst",
+  "shCln": "Tekst zonder klinkertekens",
+  "shCopy": "Kopiëren",
+  "shBy": "„via de website Tartil” toevoegen",
+  "shHelp": "Help ons de website bekend te maken.",
+  "shByL": "via de website Tartil",
+  "shImgMax": "Als afbeelding tot {n} verzen, als tekst onbeperkt.",
+  "shSrc": "Arabische tekst in standaardspelling van Tanzil.net (Simple Minimal), ongewijzigd.",
+  "creditIm": "Gekopieerde en gedeelde Arabische tekst in standaardspelling: Tanzil Quran Text (Simple Minimal en Simple Clean, versie 1.1) van Tanzil.net, onder licentie CC BY 3.0, ongewijzigd."
  },
  "x": {
   "surah": "Soera ",

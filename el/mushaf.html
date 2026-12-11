@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/el.js?v=6c508b9b"></script>
+<script src="../i18n/el.js?v=740359bc"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -348,7 +348,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <button type="button" id="aCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span data-i="copy">Αντιγραφή εδαφίου</span></button>
     <button type="button" id="aMark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span id="aMarkT">علامة توقف</span></button>
     <button type="button" id="aTf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg><span id="aTfT" data-i="tafsir">Σύντομο ταφσίρ</span></button>
-    <button type="button" id="aShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i="shr">Share</span></button>
+    <button type="button" id="aShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i="shr">Κοινοποίηση</span></button>
   </div>
   <div class="tf" id="tf" hidden><div class="trb" id="trB" hidden><label class="trl"><span data-i="trL">Μετάφραση των νοημάτων</span><select id="trSel"></select></label><p id="trP"></p><div class="fn" id="trF" hidden></div><div class="src" id="trS"></div></div><h4 id="tfHd" data-i="tfH">Al-Mukhtasar fi al-Tafsir</h4><select id="tfSel" class="tfs" hidden aria-label="Ταφσίρ" data-i-aria="tafsirS"></select><div class="tfg" id="tfG" hidden></div><p id="tfP" dir="rtl" lang="ar"></p>
     <div class="src" id="tfSrcB"><span data-i="tfSrc">Πηγή: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Κέντρο Tafsir Κορανικών Σπουδών</span> (<a href="https://tafsir.net" target="_blank" rel="noopener">tafsir.net</a>)</div>
@@ -356,16 +356,16 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 </div>
 
 <div class="shov" id="shOv" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shH">
-  <div class="hd"><b id="shH" data-i="shr">Share</b><button class="x" id="shC" type="button" data-i-aria="close" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sec shrg"><label><span data-i="shFrom">From</span><select id="shA"></select></label><label><span data-i="shTo">To</span><select id="shB"></select></label></div>
+  <div class="hd"><b id="shH" data-i="shr">Κοινοποίηση</b><button class="x" id="shC" type="button" data-i-aria="close" aria-label="Κλείσιμο"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sec shrg"><label><span data-i="shFrom">Από</span><select id="shA"></select></label><label><span data-i="shTo">Έως</span><select id="shB"></select></label></div>
   <div class="sec">
-    <label class="shop"><input type="radio" name="shK" value="img"><span data-i="shImg">Share as image</span></label>
-    <label class="shop"><input type="radio" name="shK" value="txt" checked><span data-i="shTxt">Share as text</span></label>
-    <label class="shop"><input type="radio" name="shK" value="cln"><span data-i="shCln">Text without diacritics</span></label>
+    <label class="shop"><input type="radio" name="shK" value="img"><span data-i="shImg">Κοινοποίηση ως εικόνα</span></label>
+    <label class="shop"><input type="radio" name="shK" value="txt" checked><span data-i="shTxt">Κοινοποίηση ως κείμενο</span></label>
+    <label class="shop"><input type="radio" name="shK" value="cln"><span data-i="shCln">Κείμενο χωρίς διακριτικά σημεία</span></label>
   </div>
-  <div class="sec" id="shByW"><label class="shtg"><span data-i="shBy">Add “via the Tartil website”</span><input type="checkbox" id="shBy" checked></label><div class="shnote" data-i="shHelp">Help us spread the website.</div></div>
+  <div class="sec" id="shByW"><label class="shtg"><span data-i="shBy">Προσθήκη «μέσω του ιστότοπου Tartil»</span><input type="checkbox" id="shBy" checked></label><div class="shnote" data-i="shHelp">Βοηθήστε μας να διαδώσουμε τον ιστότοπο.</div></div>
   <div class="sec" id="shPvW"><div class="shpv" id="shPv" dir="rtl" lang="ar"></div><div class="shnote" id="shSrc"></div></div>
-  <div class="shbt"><button type="button" class="pri" id="shGo" data-i="shr">Share</button><button type="button" id="shCp" data-i="shCopy">Copy</button></div>
+  <div class="shbt"><button type="button" class="pri" id="shGo" data-i="shr">Κοινοποίηση</button><button type="button" id="shCp" data-i="shCopy">Αντιγραφή</button></div>
 </div></div>
 
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true">

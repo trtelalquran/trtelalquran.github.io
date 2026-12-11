@@ -111,7 +111,21 @@
   "sPh": "Kur’an’da aramak için Arapça bir veya birkaç kelime yazın", "sCount": "{n} ayet · sayfasını açmak için bir sonuca dokunun", "sNone": "Sonuç bulunamadı", "sLoad": "Arama dizini yükleniyor…", "more": "Daha fazla göster",
   "errLoad": "Yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.", "retry": "Tekrar dene", "lastPos": "Son ulaştığınız yer",
   "credit": "Mushaf metni: Kral Fahd Mushaf-ı Şerif Basım Kompleksi (Hafs rivayeti, KFGQPC Uthmanic Hafs yazı tipi). Sayfa numaraları ve arama dizini: Tanzil.net. Tefsir: el-Muhtasar, Tefsir Kur’an Araştırmaları Merkezi (tafsir.net), CC BY 4.0 lisansıyla. Mealler: QuranEnc.com, değiştirilmeden aktarılmıştır.",
-  "trL": "Meal", "trNone": "Mealsiz", "trVer": "sürüm {v}"
+  "trL": "Meal", "trNone": "Mealsiz", "trVer": "sürüm {v}",
+  "copiedN": "✓ Kopyalandı",
+  "shr": "Paylaş",
+  "shFrom": "Başlangıç",
+  "shTo": "Bitiş",
+  "shImg": "Görsel olarak paylaş",
+  "shTxt": "Metin olarak paylaş",
+  "shCln": "Harekesiz metin",
+  "shCopy": "Kopyala",
+  "shBy": "“Tartil sitesi aracılığıyla” ekle",
+  "shHelp": "Siteyi duyurmamıza yardım edin.",
+  "shByL": "Tartil sitesi aracılığıyla",
+  "shImgMax": "Görsel en fazla {n} ayet içerebilir, metinde sınır yoktur.",
+  "shSrc": "Standart imlalı Arapça metin Tanzil.net’ten (Simple Minimal) değiştirilmeden alınmıştır.",
+  "creditIm": "Kopyalanan ve paylaşılan standart imlalı Arapça metin: Tanzil Quran Text (Simple Minimal ve Simple Clean, sürüm 1.1), Tanzil.net’ten, CC BY 3.0 lisansı altında, değiştirilmeden."
  },
  "x": {"surah": "Sure ", "comma": ",", "ah": "$1 H", "sel": "$1 sureden seçmeler, ilki", "tarawih": "Mescid-i Nebevî Teravihleri", "recited": "Tertil Mushafı", "haramain": "Harameyn Mushafı", "incomplete": "Tamamlanmamış Mushaf"},
  "p": {

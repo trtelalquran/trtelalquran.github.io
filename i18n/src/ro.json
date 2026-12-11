@@ -111,7 +111,21 @@
   "sPh": "Scrie unul sau mai multe cuvinte în arabă", "sCount": "{n} versete · atinge un rezultat pentru a-i deschide pagina", "sNone": "Niciun rezultat", "sLoad": "Se încarcă indexul de căutare…", "more": "Arată mai mult",
   "errLoad": "Încărcarea a eșuat. Verifică conexiunea și încearcă din nou.", "retry": "Încearcă din nou", "lastPos": "Ultima poziție la care ai ajuns",
   "credit": "Textul Mushafului: Complexul Regele Fahd pentru Tipărirea Nobilului Coran (lectura Hafs, fontul KFGQPC Uthmanic Hafs). Numerotarea paginilor și indexul de căutare: Tanzil.net. Tafsir: Al-Mukhtasar, Centrul Tafsir pentru Studii Coranice (tafsir.net), din baza de date oficială a centrului, sub licența CC BY 4.0. Traducerile sensurilor: QuranEnc.com, preluate fără modificări.",
-  "trL": "Traducerea sensurilor", "trNone": "Fără traducere", "trVer": "versiunea {v}"
+  "trL": "Traducerea sensurilor", "trNone": "Fără traducere", "trVer": "versiunea {v}",
+  "copiedN": "✓ Copiat",
+  "shr": "Distribuie",
+  "shFrom": "De la",
+  "shTo": "Până la",
+  "shImg": "Distribuie ca imagine",
+  "shTxt": "Distribuie ca text",
+  "shCln": "Text fără diacritice",
+  "shCopy": "Copiază",
+  "shBy": "Adaugă „prin site-ul Tartil”",
+  "shHelp": "Ajută-ne să facem cunoscut site-ul.",
+  "shByL": "prin site-ul Tartil",
+  "shImgMax": "Număr maxim de versete pentru imagine: {n}. Textul nu are limită.",
+  "shSrc": "Textul arab în ortografie standard provine de pe Tanzil.net (Simple Minimal), nemodificat.",
+  "creditIm": "Textul arab copiat și distribuit în ortografie standard: Tanzil Quran Text (Simple Minimal și Simple Clean, versiunea 1.1) de pe Tanzil.net, sub licența CC BY 3.0, nemodificat."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selecție din $1 sure, începând cu", "tarawih": "Tarawih în Moscheea Profetului", "recited": "Mushaf recitat", "haramain": "Mushaful celor Două Moschei Sfinte", "incomplete": "Mushaf incomplet"},
  "p": {

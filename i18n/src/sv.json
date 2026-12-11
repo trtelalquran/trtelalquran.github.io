@@ -237,7 +237,21 @@
   "credit": "Mushafens text: Kung Fahds komplex för tryckning av den ädla Koranen (Hafs läsart, typsnittet KFGQPC Uthmanic Hafs). Sidnumrering och sökindex: Tanzil.net. Tafsir: Al-Mukhtasar, Tafsir-centret för koranstudier (tafsir.net), från centrets officiella databas under licensen CC BY 4.0. Översättningar av betydelserna: QuranEnc.com, återgivna utan ändringar.",
   "trL": "Översättning av betydelserna",
   "trNone": "Ingen översättning",
-  "trVer": "version {v}"
+  "trVer": "version {v}",
+  "copiedN": "✓ Kopierat",
+  "shr": "Dela",
+  "shFrom": "Från",
+  "shTo": "Till",
+  "shImg": "Dela som bild",
+  "shTxt": "Dela som text",
+  "shCln": "Text utan vokaltecken",
+  "shCopy": "Kopiera",
+  "shBy": "Lägg till ”via webbplatsen Tartil”",
+  "shHelp": "Hjälp oss att sprida webbplatsen.",
+  "shByL": "via webbplatsen Tartil",
+  "shImgMax": "Bilder rymmer upp till {n} verser, text valfritt antal.",
+  "shSrc": "Arabisk text i standardstavning från Tanzil.net (Simple Minimal), oförändrad.",
+  "creditIm": "Kopierad och delad arabisk text i standardstavning: Tanzil Quran Text (Simple Minimal och Simple Clean, version 1.1) från Tanzil.net, licens CC BY 3.0, oförändrad."
  },
  "x": {
   "surah": "Sura ",

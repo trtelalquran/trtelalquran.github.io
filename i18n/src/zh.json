@@ -237,7 +237,21 @@
     "credit": "古兰经经文：法赫德国王古兰经印制中心（哈夫斯传本，KFGQPC Uthmanic Hafs 字体）。页码与搜索索引：Tanzil.net。经注：《古兰经简明注释》，泰夫西尔古兰经研究中心（tafsir.net），采用 CC BY 4.0 许可。经文意译：QuranEnc.com（古兰经百科），原文转载，未作修改。",
     "trL": "经文意译",
     "trNone": "不显示译文",
-    "trVer": "版本 {v}"
+    "trVer": "版本 {v}",
+  "copiedN": "✓ 已复制",
+  "shr": "分享",
+  "shFrom": "从",
+  "shTo": "到",
+  "shImg": "以图片分享",
+  "shTxt": "以文本分享",
+  "shCln": "不带元音符号的文本",
+  "shCopy": "复制",
+  "shBy": "添加“来自 Tartil 网站”",
+  "shHelp": "帮助我们推广本网站。",
+  "shByL": "来自 Tartil 网站",
+  "shImgMax": "图片最多 {n} 节经文，文本不限数量。",
+  "shSrc": "常规拼写经文取自 Tanzil.net（Simple Minimal），未作改动。",
+  "creditIm": "复制和分享的常规拼写经文：Tanzil Quran Text（Simple Minimal 与 Simple Clean，1.1 版），来自 Tanzil.net，采用 CC BY 3.0 许可，原样未作改动。"
   },
   "x": {
     "surah": "{s}章",

@@ -112,7 +112,21 @@
   "sPh": "Shkruani një ose më shumë fjalë në arabisht për të kërkuar në Kur'an", "sCount": "{n} ajete · prekni një rezultat për të hapur faqen e tij", "sNone": "Nuk ka rezultate", "sLoad": "Po ngarkohet indeksi i kërkimit…", "more": "Shfaq më shumë", "loading": "…",
   "errLoad": "Ngarkimi dështoi. Kontrolloni lidhjen dhe provoni përsëri.", "retry": "Provo përsëri", "lastPos": "Vendi i fundit ku arritët",
   "credit": "Teksti i Mus'hafit: Kompleksi i Mbretit Fahd për Shtypjen e Kur'anit Fisnik (transmetimi i Hafsit, shkronjat KFGQPC Uthmanic Hafs). Numërimi i faqeve dhe indeksi i kërkimit: Tanzil.net. Tefsiri: Al-Mukhtasar, Qendra Tefsir për Studime Kur'anore (tafsir.net), me licencë CC BY 4.0. Përkthimet e kuptimeve: QuranEnc.com, të sjella pa ndryshime.",
-  "trL": "Përkthimi i kuptimeve", "trNone": "Pa përkthim", "trVer": "versioni {v}"
+  "trL": "Përkthimi i kuptimeve", "trNone": "Pa përkthim", "trVer": "versioni {v}",
+  "copiedN": "✓ U kopjua",
+  "shr": "Ndaj",
+  "shFrom": "Nga",
+  "shTo": "Deri",
+  "shImg": "Ndaj si imazh",
+  "shTxt": "Ndaj si tekst",
+  "shCln": "Tekst pa harekete",
+  "shCopy": "Kopjo",
+  "shBy": "Shto «nga faqja Tartil»",
+  "shHelp": "Na ndihmo ta përhapim faqen.",
+  "shByL": "nga faqja Tartil",
+  "shImgMax": "Imazhi: deri në {n} ajete; teksti: pa kufi.",
+  "shSrc": "Teksti arab në drejtshkrim standard nga Tanzil.net (Simple Minimal), pa ndryshime.",
+  "creditIm": "Teksti arab i kopjuar dhe i shpërndarë në drejtshkrim standard: Tanzil Quran Text (Simple Minimal dhe Simple Clean, versioni 1.1) nga Tanzil.net, me licencë CC BY 3.0, pa ndryshime."
  },
  "x": {"surah": "Sureja ", "comma": ",", "ah": "$1 h.", "sel": "Përzgjedhje nga $1 sure, duke filluar me", "tarawih": "Teravitë e Xhamisë së Pejgamberit", "recited": "Mus'haf i recituar", "haramain": "Mus'hafi i dy Xhamive të Shenjta", "incomplete": "Mus'haf i paplotë"},
  "p": {

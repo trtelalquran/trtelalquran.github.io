@@ -112,7 +112,21 @@
   "sPh": "Andika neno moja au zaidi la Kiarabu ili kutafuta katika Qur'ani", "sCount": "Aya {n} · gusa tokeo ili kufungua ukurasa wake", "sNone": "Hakuna matokeo", "sLoad": "Inapakia faharasa ya utafutaji…", "more": "Onyesha zaidi", "loading": "…",
   "errLoad": "Imeshindikana kupakia. Angalia muunganisho wako kisha ujaribu tena.", "retry": "Jaribu tena", "lastPos": "Mahali pa mwisho ulipofikia",
   "credit": "Maandishi ya Msahafu: Kituo cha Mfalme Fahd cha Kuchapisha Msahafu Mtukufu (riwaya ya Hafs, fonti ya KFGQPC Uthmanic Hafs). Namba za kurasa na faharasa ya utafutaji: Tanzil.net. Tafsir: Al-Mukhtasar, Kituo cha Tafsir cha Mafunzo ya Qur'ani (tafsir.net), kwa leseni ya CC BY 4.0. Tafsiri za maana: QuranEnc.com, zimenakiliwa bila mabadiliko.",
-  "trL": "Tafsiri ya maana", "trNone": "Bila tafsiri", "trVer": "toleo {v}"
+  "trL": "Tafsiri ya maana", "trNone": "Bila tafsiri", "trVer": "toleo {v}",
+  "copiedN": "✓ Imenakiliwa",
+  "shr": "Shiriki",
+  "shFrom": "Kutoka",
+  "shTo": "Hadi",
+  "shImg": "Shiriki kama picha",
+  "shTxt": "Shiriki kama maandishi",
+  "shCln": "Maandishi bila irabu",
+  "shCopy": "Nakili",
+  "shBy": "Ongeza «kupitia tovuti ya Tartil»",
+  "shHelp": "Tusaidie kueneza tovuti.",
+  "shByL": "kupitia tovuti ya Tartil",
+  "shImgMax": "Picha hadi aya {n}; maandishi kwa idadi yoyote.",
+  "shSrc": "Maandishi ya Kiarabu kutoka Tanzil.net (Simple Minimal), bila kubadilishwa.",
+  "creditIm": "Maandishi ya Kiarabu yanayonakiliwa na kushirikiwa kwa hati ya kawaida: Tanzil Quran Text (Simple Minimal na Simple Clean, toleo 1.1) kutoka Tanzil.net, chini ya leseni CC BY 3.0, kama yalivyo bila kubadilishwa."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Machaguo kutoka sura $1, kuanzia na", "tarawih": "Tarawehe za Msikiti wa Mtume", "recited": "Msahafu uliosomwa", "haramain": "Msahafu wa Misikiti Miwili Mitukufu", "incomplete": "Msahafu usiokamilika"},
  "p": {

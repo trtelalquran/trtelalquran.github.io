@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/zh.js?v=8f911067"></script>
+<script src="../i18n/zh.js?v=cf9881d1"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -348,7 +348,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <button type="button" id="aCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span data-i="copy">复制经文</span></button>
     <button type="button" id="aMark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span id="aMarkT">علامة توقف</span></button>
     <button type="button" id="aTf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg><span id="aTfT" data-i="tafsir">简明经注</span></button>
-    <button type="button" id="aShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i="shr">Share</span></button>
+    <button type="button" id="aShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i="shr">分享</span></button>
   </div>
   <div class="tf" id="tf" hidden><div class="trb" id="trB" hidden><label class="trl"><span data-i="trL">经文意译</span><select id="trSel"></select></label><p id="trP"></p><div class="fn" id="trF" hidden></div><div class="src" id="trS"></div></div><h4 id="tfHd" data-i="tfH">《古兰经简明注释》</h4><select id="tfSel" class="tfs" hidden aria-label="经注" data-i-aria="tafsirS"></select><div class="tfg" id="tfG" hidden></div><p id="tfP" dir="rtl" lang="ar"></p>
     <div class="src" id="tfSrcB"><span data-i="tfSrc">来源：《尊贵古兰经简明注释》，泰夫西尔古兰经研究中心</span> (<a href="https://tafsir.net" target="_blank" rel="noopener">tafsir.net</a>)</div>
@@ -356,16 +356,16 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 </div>
 
 <div class="shov" id="shOv" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shH">
-  <div class="hd"><b id="shH" data-i="shr">Share</b><button class="x" id="shC" type="button" data-i-aria="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="sec shrg"><label><span data-i="shFrom">From</span><select id="shA"></select></label><label><span data-i="shTo">To</span><select id="shB"></select></label></div>
+  <div class="hd"><b id="shH" data-i="shr">分享</b><button class="x" id="shC" type="button" data-i-aria="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sec shrg"><label><span data-i="shFrom">从</span><select id="shA"></select></label><label><span data-i="shTo">到</span><select id="shB"></select></label></div>
   <div class="sec">
-    <label class="shop"><input type="radio" name="shK" value="img"><span data-i="shImg">Share as image</span></label>
-    <label class="shop"><input type="radio" name="shK" value="txt" checked><span data-i="shTxt">Share as text</span></label>
-    <label class="shop"><input type="radio" name="shK" value="cln"><span data-i="shCln">Text without diacritics</span></label>
+    <label class="shop"><input type="radio" name="shK" value="img"><span data-i="shImg">以图片分享</span></label>
+    <label class="shop"><input type="radio" name="shK" value="txt" checked><span data-i="shTxt">以文本分享</span></label>
+    <label class="shop"><input type="radio" name="shK" value="cln"><span data-i="shCln">不带元音符号的文本</span></label>
   </div>
-  <div class="sec" id="shByW"><label class="shtg"><span data-i="shBy">Add “via the Tartil website”</span><input type="checkbox" id="shBy" checked></label><div class="shnote" data-i="shHelp">Help us spread the website.</div></div>
+  <div class="sec" id="shByW"><label class="shtg"><span data-i="shBy">添加“来自 Tartil 网站”</span><input type="checkbox" id="shBy" checked></label><div class="shnote" data-i="shHelp">帮助我们推广本网站。</div></div>
   <div class="sec" id="shPvW"><div class="shpv" id="shPv" dir="rtl" lang="ar"></div><div class="shnote" id="shSrc"></div></div>
-  <div class="shbt"><button type="button" class="pri" id="shGo" data-i="shr">Share</button><button type="button" id="shCp" data-i="shCopy">Copy</button></div>
+  <div class="shbt"><button type="button" class="pri" id="shGo" data-i="shr">分享</button><button type="button" id="shCp" data-i="shCopy">复制</button></div>
 </div></div>
 
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true">
