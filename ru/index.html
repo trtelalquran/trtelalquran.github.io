@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="../i18n/ru.js?v=0ad4f40a"></script>
+<script src="../i18n/ru.js?v=ba51f798"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -208,6 +208,10 @@ html[dir="ltr"] #nextBtn .l1 svg{transform:none}
 .two button[aria-expanded="true"]{border-bottom:3px solid var(--ink)}
 .panel{padding-top:6px}
 .it{margin-top:12px}
+/* الروابط البديلة في «عن ترتيل»: مربع مظلل بلون الثيم حتى تتميّز (أيوب 2026-12-11) */
+footer p.alt{margin:12px auto;max-width:560px;padding:10px 14px;border-radius:14px;background:var(--soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--ink)}
+footer p.alt b{color:var(--gold)}footer p.alt a{color:var(--gold);font-weight:700}
+:root[data-skin="blue"] footer p.alt b,:root[data-skin="blue"] footer p.alt a{color:var(--rec)}
 .it .alt{margin:10px 0 0;padding:0 8px;font-size:13px;color:var(--mut);background:none;border:0;display:flex;align-items:center;gap:5px;cursor:pointer;text-align:start;font-family:inherit}
 .it .alt svg{width:14px;height:14px;flex:none;transition:transform .15s}.it .alt[aria-expanded="true"] svg{transform:rotate(180deg)}
 #pListen .it .url[hidden]{display:none}.it .alt b{font-weight:700;color:inherit}
@@ -970,7 +974,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
           <p class="sm" id="rssSub"></p>
           <div class="url"><code id="rssUrl"></code><button class="cp" type="button" id="rssCopy" data-i18n="copy">Копировать</button></div>
         </div>
-        <div class="it alexa" id="alexaIt"><b data-i18n="alexaH">4. Alexa</b>
+        <div class="it alexa open" id="alexaIt"><b data-i18n="alexaH">4. Alexa</b>
           <div class="axrow"><span class="axic"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12C0 18.09 4.53 23.11 10.4 23.9V21.5A1.59 1.59 0 0 0 9.32 19.97A8.41 8.41 0 0 1 3.6 11.8A8.37 8.37 0 0 1 12.09 3.6A8.4 8.4 0 0 1 20.4 12.31L20.39 12.38A8.68 8.68 0 0 1 20.36 12.76C20.36 12.83 20.35 12.9 20.34 12.96C20.34 13.04 20.33 13.12 20.32 13.19L20.3 13.29C19.27 20.07 10.45 23.87 10.4 23.9C10.92 23.97 11.46 24 12 24C18.63 24 24 18.63 24 12S18.63 0 12 0Z"/></svg></span>
           <div class="axtx"><p data-i18n-html="alexaSay">قل: <q>«أليكسا، افتح تلاوات من القرآن»</q></p>
           <p class="sm" data-i18n="alexaMore">Воспроизведение начнётся с того места, где сейчас идёт эфир сайта. Управление: «Alexa, next» — следующая сура, «Alexa, stop» — остановить.</p></div></div>
@@ -1957,6 +1961,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function foldAll(v) {
     document.querySelectorAll('.lists details[open]').forEach(d => d.open = false);
     document.querySelectorAll('#pListen .it.open').forEach(x => x.classList.remove('open'));
+    $('alexaIt').classList.add('open');   // أليكسا مفتوحة افتراضيًا، وفتح غيرها يطويها (أيوب 2026-12-11)
     const f = FR[v]; if (f) try { $(f[0]).contentDocument.querySelectorAll('details[open]').forEach(d => d.open = false); } catch (e) {}
   }
   function show(v) {

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/uz.js?v=5a3d3bd4"></script>
+<script src="../i18n/uz.js?v=5d8163ea"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -216,7 +216,7 @@ body.lb .dkE{font-size:12.5px;padding:4px}body.lb .dkE svg{display:none}
 .sheet .hd b{font:700 17px var(--display)}
 .sheet .hd span{font-size:12px;color:var(--mut)}
 .sheet .x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
-.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:10px 0 4px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 4px}
 .acts button{border:1px solid var(--line);border-radius:12px;padding:8px 4px;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--bg2)}
 .acts button[aria-pressed="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
 .tf{border-top:1px dashed var(--line);margin-top:8px;padding-top:9px;overflow:auto;min-height:0}
@@ -344,10 +344,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="false">
   <div class="hd"><b id="shT"></b><span id="shP"></span><button class="x" id="shX" type="button" data-i-aria="close" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="acts">
-    <button type="button" id="aCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span data-i="copy">Oyatni nusxalash</span></button>
     <button type="button" id="aMark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span id="aMarkT">علامة توقف</span></button>
     <button type="button" id="aTf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6M8 11h6"/></svg><span id="aTfT" data-i="tafsir">Qisqa tafsir</span></button>
-    <button type="button" id="aShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i="shr">Ulashish</span></button>
+    <button type="button" id="aShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i="shCS">Nusxalash va ulashish</span></button>
   </div>
   <div class="tf" id="tf" hidden><div class="trb" id="trB" hidden><label class="trl"><span data-i="trL">Maʼnolar tarjimasi</span><select id="trSel"></select></label><p id="trP"></p><div class="fn" id="trF" hidden></div><div class="src" id="trS"></div></div><h4 id="tfHd" data-i="tfH">Al-Mukhtasar fi al-Tafsir</h4><select id="tfSel" class="tfs" hidden aria-label="Tafsir" data-i-aria="tafsirS"></select><div class="tfg" id="tfG" hidden></div><p id="tfP" dir="rtl" lang="ar"></p>
     <div class="src" id="tfSrcB"><span data-i="tfSrc">Manba: Al-Mukhtasar fi Tafsir al-Quran al-Karim, Tafsir Qurʼoniy tadqiqotlar markazi</span> (<a href="https://tafsir.net" target="_blank" rel="noopener">tafsir.net</a>)</div>
@@ -355,7 +354,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 </div>
 
 <div class="shov" id="shOv" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shH">
-  <div class="hd"><b id="shH" data-i="shr">Ulashish</b><button class="x" id="shC" type="button" data-i-aria="close" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="hd"><b id="shH" data-i="shCS">Nusxalash va ulashish</b><button class="x" id="shC" type="button" data-i-aria="close" aria-label="Yopish"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sec shrg"><label><span data-i="shFrom">Boshlanishi</span><select id="shA"></select></label><label><span data-i="shTo">Oxiri</span><select id="shB"></select></label></div>
   <div class="sec">
     <label class="shop"><input type="radio" name="shK" value="img"><span data-i="shImg">Rasm sifatida ulashish</span></label>
@@ -394,7 +393,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     index: 'الفهرس', search: 'البحث', marks: 'العلامات', close: 'إغلاق', swap: 'تبديل الجانبين', surah: 'سورة', juz: 'الجزء', ayah: 'الآية', ayat: 'آياتها',
     pageOf: 'صفحة {p} من 604', pagesOf: 'الصفحتان {a}-{b}', viewTwo: 'المصحف فقط', viewRadio: 'مع الإذاعة', fsOn: 'ملء الشاشة', fsOff: 'إلغاء ملء الشاشة',
     dockE: 'اضغط على أي آية لعرض تفسيرها من «المختصر في التفسير»، ونسخها، ووضع علامة توقف عندها.', dockH: 'الأسهم ← → للتنقل بين الصفحات', mark: 'علامة توقف', unmark: 'إزالة العلامة',
-    copied: '✓ تم نسخ الآية', copiedN: '✓ تم النسخ', shr: 'مشاركة', shFrom: 'من', shTo: 'إلى', shImg: 'مشاركة صورة', shTxt: 'مشاركة نص', shCln: 'نص بدون تشكيل', shCopy: 'نسخ',
+    copied: '✓ تم نسخ الآية', copiedN: '✓ تم النسخ', shr: 'مشاركة', shCS: 'نسخ ومشاركة', shFrom: 'من', shTo: 'إلى', shImg: 'مشاركة صورة', shTxt: 'مشاركة نص', shCln: 'نص بدون تشكيل', shCopy: 'نسخ',
     shBy: 'إضافة «بواسطة موقع ترتيل»', shHelp2: 'ساهم في نشر الموقع.', shImgTo: 'الصورة إلى الآية {a} حتى تبقى واضحة، والنص يأخذ أي عدد.', shByL: 'بواسطة موقع ترتيل', istiadha: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',
     creditIm: 'النص المنسوخ والمشارك بالرسم الإملائي: Tanzil Quran Text (Simple Minimal و Simple Clean، الإصدار 1.1) من Tanzil.net برخصة CC BY 3.0، كما هو دون تغيير.', marked: '✓ وُضعت علامة التوقف', unmarked: 'أُزيلت العلامة', now: 'يُتلى الآن', follow: 'تتبّع الصفحة', play: 'تشغيل', pause: 'إيقاف مؤقت', start: 'بداية التلاوة', here: 'يُتلى هنا تقريبًا',
     resume: 'آخر موضع لك', resGo: 'تابع من حيث توقفت', resNo: 'إغلاق', noMarks: 'لا توجد علامات توقف بعد. اضغط على أي آية ثم «علامة توقف».',
@@ -727,8 +726,6 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   async function ayText(s, a, b, clean, by) { const d = (await imT(s, clean)).v, sn = META.surahs[s - 1][0];
     const body = a === b ? d[a - 1] : Array.from({ length: b - a + 1 }, (_, i) => d[a + i - 1] + (a + i < b ? ' (' + (a + i) + ')' : '')).join(' ');
     return '﴿' + body + '﴾ [' + sn + ': ' + (a === b ? a : a + '-' + b) + ']' + (by ? '\n' + T('shByL') + '\nhttps://trtel.vip' : '')   /* مثل «بواسطة تطبيق آية» (أيوب 2026-12-11) */; }
-  $('aCopy').onclick = async () => { if (!sel) return; const [s, a] = sel;
-    try { await copyTxt(await ayText(s, a, a, false, false)); tip(T('copied')); } catch (e) { tip(T('errLoad')); } };
 
   const IMGMAX = 50, IMGCH = 2600, SH = { s: 0 };   // الصورة حتى 50 آية ونحو 2600 حرف (سورة النبأ كاملة 1600) حتى تبقى واضحة، والنص لأي عدد
   const shK = () => (document.querySelector('input[name="shK"]:checked') || {}).value || 'txt';

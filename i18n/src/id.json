@@ -126,7 +126,8 @@
   "shByL": "melalui situs Tartil",
   "creditIm": "Teks yang disalin dan dibagikan dalam ejaan imla’i: Tanzil Quran Text (Simple Minimal dan Simple Clean, versi 1.1) dari Tanzil.net dengan lisensi CC BY 3.0, apa adanya tanpa perubahan.",
   "shImgTo": "Gambar hanya sampai ayat {a} agar tetap jelas, sedangkan teks bisa memuat berapa pun jumlah ayat.",
-  "shHelp2": "Bantu sebarkan situs ini."
+  "shHelp2": "Bantu sebarkan situs ini.",
+  "shCS": "Salin & bagikan"
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Pilihan dari $1 surah, dimulai dengan", "tarawih": "Tarawih Masjid Nabawi", "recited": "Mushaf Murattal", "haramain": "Mushaf Haramain", "incomplete": "Mushaf belum lengkap"},
  "p": {
