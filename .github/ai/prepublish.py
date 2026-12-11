@@ -120,7 +120,7 @@ def main():
     # 1) الآيات
     _, idx = load_quran(a.quran)
     if a.all:
-        files = [f for f in subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.split()]
+        files = subprocess.run(['git', '-c', 'core.quotePath=false', 'ls-files'], capture_output=True, text=True, encoding='utf-8').stdout.splitlines()
     else:
         files = changed_files(a.base)
     files = [f for f in files if f.endswith(EXT) and not f.startswith(SKIP_DIRS) and not SKIP_RE.search(f) and os.path.exists(f)]
@@ -151,13 +151,15 @@ def main():
         notes.append(f'الروابط: {len(urls)} رابطًا جديدًا')
 
     # 3) الترجمات الناقصة
+    env = {k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'}
+    env['PYTHONUTF8'] = '1'  # ويندوز: الإخراج العربي بلا cp1256
     r = subprocess.run([sys.executable, os.path.join(HERE, 'translate.py'), '--check', '--strict'], capture_output=True, text=True,
-                       env={k: v for k, v in os.environ.items() if k != 'ANTHROPIC_API_KEY'})
+                       encoding='utf-8', env=env)
     if r.returncode:
         probs.append('ترجمات ناقصة:\n' + '\n'.join('  ' + l for l in r.stdout.splitlines() if l.startswith('- ')))
     notes.append('الترجمات: ' + ('ناقصة' if r.returncode else 'مكتملة'))
     if os.path.exists('i18n/check.py'):
-        c = subprocess.run([sys.executable, 'i18n/check.py'], capture_output=True, text=True)
+        c = subprocess.run([sys.executable, 'i18n/check.py'], capture_output=True, text=True, encoding='utf-8', env=env)
         if c.returncode:
             probs.append('i18n/check.py:\n' + '\n'.join('  ' + l for l in c.stdout.splitlines()[-15:]))
 
