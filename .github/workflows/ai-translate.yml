@@ -33,9 +33,14 @@ jobs:
       - name: Translate missing texts
         id: tr
         run: python .github/ai/translate.py --report /tmp/ai-report.md
+      - name: Meaning translations for page rebuild
+        if: steps.tr.outputs.written != '0'
+        uses: actions/checkout@v4
+        with: { repository: trtelalquran/quran-tr, path: _quran-tr }
       - name: Rebuild language files
         if: steps.tr.outputs.written != '0'
         run: |
+          mv _quran-tr ../quran-tr   # build_seo_pages.py يقرأ ../quran-tr بدل الموقع المنشور
           python prayer/i18n_prayer.py
           python i18n/check.py
           python build_seo_pages.py
@@ -52,6 +57,8 @@ jobs:
           git commit -q -m "ترجمة تلقائية للنصوص الجديدة (ترجمة ثم مراجعة ثانية)"
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             git push origin "HEAD:${{ github.head_ref }}"
+          elif [ "${{ github.ref_name }}" != "main" ]; then
+            git push origin "HEAD:${{ github.ref_name }}"
           else
             b="ai/translate-$(date +%Y%m%d-%H%M)"
             git push origin "HEAD:refs/heads/$b"

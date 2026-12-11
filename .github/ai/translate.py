@@ -222,6 +222,9 @@ Rules:
 - Do NOT translate or paraphrase any Quranic verse, hadith, or dhikr/supplication wording. If an item's text is or quotes
   such content, put its id in "religious" and leave it out of "items".
 - If the source meaning is unclear, put the id in "unsure" with a short reason instead of guessing.
+
+Placeholders in the clip-publishing templates (cm*): {s} = surah name, {v} = one verse number or a range such as 1-7,
+{r} = the reciter's name, always a male reciter, inserted as-is (nominative). Word the sentence so it stays correct with these.
 """
 
 SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Tartil" (ترتيل), a Quran recitation
@@ -230,6 +233,10 @@ Check meaning against the Arabic, naturalness, length suitable for UI, terminolo
 every placeholder/tag ({x}, $1, %d, %1$s, <b>...) is kept exactly. Return the final text for every item (the candidate
 unchanged if it is good, or your corrected version). Put in "religious" any id whose text is or quotes a Quranic verse,
 hadith or dhikr wording, and in "unsure" any id you cannot confirm (with a reason). Those two lists are not published.
+A wording choice you have already resolved yourself goes in "items", not in "unsure".
+
+Placeholders in the clip-publishing templates (cm*): {s} = surah name, {v} = one verse number or a range such as 1-7,
+{r} = the reciter's name, always a male reciter, inserted as-is (nominative). Word the sentence so it stays correct with these.
 """
 
 SCHEMA = {
