@@ -1,0 +1,92 @@
+name: AI translate
+# الترجمة التلقائية لأي نص جديد في الموقع لكل اللغات (أيوب 2026-12-11).
+# في أي PR يغيّر نصوص اللغات: يترجم الناقص من العربية بالمعنى، ثم مراجع ثانٍ مستقل، ثم فحص المتغيرات (i18n/check.py)،
+# ثم يعيد بناء ملفات اللغات، ويضيف ذلك كله في نفس الـPR مع تعليق بما فعل وما تركه لأيوب (آيات/أحاديث/غير مؤكد).
+# وبعد الدمج في main: إن بقي ناقص يفتح PR مستقلًا بالترجمة.
+# يحتاج سرّ ANTHROPIC_API_KEY (سرّ المنظمة)؛ بدونه يكتفي بعرض الناقص. سقف الجولة 3$.
+on:
+  pull_request:
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json']
+  push:
+    branches: [main]
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: 'ai-translate-${{ github.head_ref || github.ref }}', cancel-in-progress: true }
+jobs:
+  translate:
+    # PR من نسخة خارجية لا يصل للأسرار ولا يُكتب فيه
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TRTEL_AI_MAX_USD: '3'
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.head_ref || github.ref_name }}' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q "anthropic==2.20.0"
+      - name: Translate missing texts
+        id: tr
+        run: python .github/ai/translate.py --report /tmp/ai-report.md
+      - name: Meaning translations for page rebuild
+        if: steps.tr.outputs.written != '0'
+        uses: actions/checkout@v4
+        with: { repository: trtelalquran/quran-tr, path: _quran-tr }
+      - name: Rebuild language files
+        if: steps.tr.outputs.written != '0'
+        run: |
+          mv _quran-tr ../quran-tr   # build_seo_pages.py يقرأ ../quran-tr بدل الموقع المنشور
+          python prayer/i18n_prayer.py
+          python i18n/check.py
+          python build_seo_pages.py
+          # إعادة البناء من هنا تغيّر lastmod الخرائط بلا سبب؛ الترجمة لا تضيف صفحات
+          git checkout -- 'sitemap*.xml' sitemap-lastmod.json 2>/dev/null || true
+      - name: Commit
+        if: steps.tr.outputs.written != '0'
+        id: commit
+        run: |
+          git config user.name "trtel-ai"
+          git config user.email "trtel-ai@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; }
+          git commit -q -m "ترجمة تلقائية للنصوص الجديدة (ترجمة ثم مراجعة ثانية)"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git push origin "HEAD:${{ github.head_ref }}"
+          elif [ "${{ github.ref_name }}" != "main" ]; then
+            git push origin "HEAD:${{ github.ref_name }}"
+          else
+            b="ai/translate-$(date +%Y%m%d-%H%M)"
+            git push origin "HEAD:refs/heads/$b"
+            echo "branch=$b" >> "$GITHUB_OUTPUT"
+          fi
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Report
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          BRANCH: ${{ steps.commit.outputs.branch }}
+          WRITTEN: ${{ steps.tr.outputs.written }}
+        with:
+          script: |
+            const fs = require('fs');
+            let body = fs.existsSync('/tmp/ai-report.md') ? fs.readFileSync('/tmp/ai-report.md', 'utf8') : 'لم يكتمل التشغيل، راجع السجل.';
+            body += `\n[سجل التشغيل](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
+            if (context.eventName === 'pull_request') {
+              if (process.env.WRITTEN === '0' && body.includes('لا شيء ناقص')) return;
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            } else if (process.env.BRANCH) {
+              let n;
+              try {
+                n = (await github.rest.pulls.create({ ...context.repo, head: process.env.BRANCH, base: 'main',
+                  title: 'ترجمة تلقائية للنصوص الجديدة', body })).data.number;
+              } catch (e) {  // إن كان إنشاء PR من Actions ممنوعًا في الإعدادات: Issue برابط الفرع
+                n = (await github.rest.issues.create({ ...context.repo, title: 'ترجمة تلقائية جاهزة في فرع ' + process.env.BRANCH,
+                  body: body + `\n\nافتح PR من الفرع: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/compare/main...${process.env.BRANCH}` })).data.number;
+              }
+              await github.rest.issues.addAssignees({ ...context.repo, issue_number: n, assignees: ['ama470'] });
+            }
