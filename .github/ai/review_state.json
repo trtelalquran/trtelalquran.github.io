@@ -1,0 +1,34 @@
+{
+ "adhkar/i18n_sm.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "i18n/clip_meta.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "i18n/src|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "prayer/i18n_dk.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "prayer/i18n_night.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "prayer/i18n_notif.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "prayer/i18n_rem.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ },
+ "prayer/i18n_set.json|fr": {
+  "at": "2026-12-11",
+  "sha": "2d9c3562ab4a6ff8dcdc57aac0b92c97b2371722"
+ }
+}
