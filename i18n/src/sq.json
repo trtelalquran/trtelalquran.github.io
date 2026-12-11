@@ -127,7 +127,8 @@
   "shByL": "nga faqja Tartil",
   "creditIm": "Teksti arab i kopjuar dhe i shpërndarë në drejtshkrim standard: Tanzil Quran Text (Simple Minimal dhe Simple Clean, versioni 1.1) nga Tanzil.net, me licencë CC BY 3.0, pa ndryshime.",
   "shImgTo": "Imazhi shkon deri te ajeti {a} që të mbetet i qartë; teksti pranon çdo numër ajetesh.",
-  "shHelp2": "Ndihmo në përhapjen e faqes."
+  "shHelp2": "Ndihmo në përhapjen e faqes.",
+  "shCS": "Kopjo dhe ndaj"
  },
  "x": {"surah": "Sureja ", "comma": ",", "ah": "$1 h.", "sel": "Përzgjedhje nga $1 sure, duke filluar me", "tarawih": "Teravitë e Xhamisë së Pejgamberit", "recited": "Mus'haf i recituar", "haramain": "Mus'hafi i dy Xhamive të Shenjta", "incomplete": "Mus'haf i paplotë"},
  "p": {

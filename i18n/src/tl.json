@@ -126,7 +126,8 @@
   "shByL": "sa pamamagitan ng website ng Tartil",
   "creditIm": "Tekstong Arabe sa karaniwang baybay na kinokopya at ibinabahagi: Tanzil Quran Text (Simple Minimal at Simple Clean, bersyon 1.1) mula sa Tanzil.net, sa ilalim ng lisensyang CC BY 3.0, nang walang pagbabago.",
   "shImgTo": "Hanggang talata {a} lang ang larawan para manatiling malinaw; walang limitasyon ang bilang ng talata sa teksto.",
-  "shHelp2": "Tumulong sa pagpapalaganap ng site."
+  "shHelp2": "Tumulong sa pagpapalaganap ng site.",
+  "shCS": "Kopyahin at ibahagi"
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Mga piling bahagi mula sa $1 surah, simula sa", "tarawih": "Tarawih sa Masjid an-Nabawi", "recited": "Binigkas na Mushaf", "haramain": "Mushaf ng Haramain", "incomplete": "Hindi kumpletong Mushaf"},
  "p": {
