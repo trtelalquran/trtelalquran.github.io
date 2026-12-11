@@ -238,7 +238,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
     langs.forEach(l => { const b = el('button', '', lname(l)); b.type = 'button'; b.dataset.l = l; b.lang = l; b.onclick = () => set(l); lg.append(b); });
     if (langs.length < 2) lg.hidden = true;
     const explain = () => { const l = at; Promise.all([needX(l), needX('ar')]).then(([a, b]) => { const t = a[i.h] || b[i.h] || ''; ex.textContent = t; ex.lang = a[i.h] ? l : 'ar'; ex.dir = isRtl(ex.lang) ? 'rtl' : 'ltr';
-        const k = el('a', '', T('hdSrc')); k.href = 'https://hadeethenc.com/' + (a[i.h] ? l : 'ar') + '/browse/hadith/' + i.h; k.target = '_blank'; k.rel = 'noopener'; ex.append(k); }); };
+        const k = el('a', '', T('hdSrc')); k.href = ('https://hadeethenc.com/{l}/browse/hadith/' + i.h).replace('{l}', a[i.h] ? l : 'ar'); k.target = '_blank'; k.rel = 'noopener'; ex.append(k); }); };
     if (i.h) { const b = el('button', 'mb', T('hdMore')); b.type = 'button'; b.onclick = () => { if (!ex) { ex = el('div', 'ex'); cd.append(ex); explain(); } else { ex.hidden = !ex.hidden; if (!ex.hidden) explain(); } }; ft.append(b); }
     const sh = el('button', 'mb'); sh.type = 'button'; sh.innerHTML = SHR; sh.setAttribute('aria-label', T('adShL')); sh.title = T('adShL'); sh.onclick = () => share(i, at, tx.textContent, mt); ft.append(sh);
     const cn = el('button', 'cn'); cn.type = 'button'; cn.innerHTML = ICN; cn.setAttribute('aria-label', T('adCnt')); const tg = (ST.tg && ST.tg[i.id]) || (i.n > 1 ? i.n : 0); if (tg) cn.append(String(tg)); cn.onclick = () => counter(i, () => tx.textContent, () => tx.lang); ft.append(cn);
@@ -327,7 +327,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
       const plain = () => { const t = (s.q ? (s.pre ? s.pre + '\n' : '') + s.q.join(' ') + (qt ? '\n\n' + qt : '') : txt) + (att || gr ? '\n' + [att, gr].filter(Boolean).join(' · ') : '') + '\nwww.Trtel.Vip';
         const N = top_.navigator; if (N.share) N.share({ title: tit, text: t }).catch(() => {}); else if (N.clipboard) N.clipboard.writeText(t).catch(() => {}); };
       shareImg({ title: tit, uiDir: root.dir, text: txt || '', ayah: s.q ? s.q.join(' ') : '', pre: s.pre || '', att, grade: gr, dir: s.q ? root.dir : (isRtl(at) ? 'rtl' : 'ltr'), lang: s.q ? (qt ? ui : 'ar') : at,
-        noQr: true, siteAt: 'tl', srcUrl: s.h ? 'https://hadeethenc.com/' + (r ? at : 'ar') + '/browse/hadith/' + s.h : 'https://trtel.vip/', srcLine: s.h ? T('hdSrc') : T('adHisn') }, 'trtel-' + (S.k === 'm' ? 'morning' : 'evening') + '-' + id, plain); };
+        noQr: true, siteAt: 'tl', srcUrl: s.h ? ('https://hadeethenc.com/{l}/browse/hadith/' + s.h).replace('{l}', r ? at : 'ar') : 'https://trtel.vip/', srcLine: s.h ? T('hdSrc') : T('adHisn') }, 'trtel-' + (S.k === 'm' ? 'morning' : 'evening') + '-' + id, plain); };
     ft.append(sh); cd.append(lg, body); if (rg) cd.append(rg); cd.append(mt, ft); C.append(cd);
     const a = el('div', 'sa'), ok = el('button', 'ok', T('adOk')), sk = el('button', '', T('adSkip')); ok.type = sk.type = 'button'; ok.onclick = sk.onclick = smNext; a.append(ok, sk); C.append(a);
     scrollTo(0, 0);
@@ -348,7 +348,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   function share(i, l, text, mt) {
     /* المشاركة من نافذة الصفحة الأم: فيها جسر المشاركة في التطبيق، والقسم داخل إطار (كان الزر لا يعمل في التطبيق، أيوب 2026-12-08) */
     const W = top_, N = W.navigator, dk = root.dataset.theme === 'dark', r = l === 'ar' ? null : tr(i, l), att = i.h ? (r ? r[1] : i.att) : '', gr = i.h ? (r ? r[2] : i.gr) : '';
-    const src = i.h ? 'https://hadeethenc.com/' + l + '/browse/hadith/' + i.h : 'https://trtel.vip/', title = T('adT');
+    const src = i.h ? ('https://hadeethenc.com/{l}/browse/hadith/' + i.h).replace('{l}', l) : 'https://trtel.vip/', title = T('adT');
     const plain = () => { const t = text + '\n' + [att, gr].filter(Boolean).join(' · ') + '\n' + (i.h ? T('hdSrc') + ' (HadeethEnc.com)\n' + src : T('adHisn')) + '\nwww.Trtel.Vip';
       if (N.share) N.share({ title, text: t }).catch(() => {}); else if (N.clipboard) N.clipboard.writeText(t).catch(() => {}); };
     shareImg({ title, uiDir: root.dir, text, att, grade: gr, dir: isRtl(l) ? 'rtl' : 'ltr', lang: l, srcUrl: src, srcLine: i.h ? T('hdSrc') : T('adHisn') }, 'trtel-adhkar-' + i.id, plain);

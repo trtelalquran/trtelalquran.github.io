@@ -716,7 +716,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   async function showFw(pg) { const my = ++fwSeq; $('fw').hidden = true; await trInit();
     const k = /mokhtasar/.test(tfKey) ? tfKey : !tfKey ? 'ar' : TRL && TRL.tf && TRI[TRL.tf] ? TRL.tf : 'ar';
     const id = (k || 'ar') + pg;
-    try { const l = await (FWD[id] || (FWD[id] = (k && k !== 'ar' ? getT(k + '/f/' + pg + '.json') : getJ('mushaf/f/' + pg + '.json')).catch(e => { delete FWD[id]; throw e; })));
+    try { const l = await (FWD[id] || (FWD[id] = (k && k !== 'ar' ? getT([k, 'f', pg + '.json'].join('/')) : getJ('mushaf/f/' + pg + '.json')).catch(e => { delete FWD[id]; throw e; })));
       if (my !== fwSeq || !Array.isArray(l) || !l.length) return;
       const L = $('fwL'), m = k && k !== 'ar' ? TRI[k] : null; L.dir = m ? m.direction || 'ltr' : 'rtl'; L.lang = m ? m.language_iso_code : 'ar';
       L.innerHTML = l.map(x => '<li>' + esc(x) + '</li>').join('');

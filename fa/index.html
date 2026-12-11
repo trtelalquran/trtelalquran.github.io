@@ -1619,7 +1619,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const nm = k => ui ? 'سورة ' + SURAH_AR[k - 1] : (SURAH_EN[k - 1] || SURAH_AR[k - 1]);
       let seq = 0;
       const draw = n => { const my = ++seq, pg = (((n - N0) % 604) + 604) % 604 + 1;
-        return Promise.all([J(B + 'mushaf/p/' + pg + '.json'), ar ? J(B + 'mushaf/f/' + pg + '.json') : QTR(TFK + '/f/' + pg + '.json'), ar ? null : QTR('index.json').catch(() => ({}))]).then(([rows, list, idx]) => {
+        return Promise.all([J(B + 'mushaf/p/' + pg + '.json'), ar ? J(B + 'mushaf/f/' + pg + '.json') : QTR([TFK, 'f', pg + '.json'].join('/')), ar ? null : QTR('index.json').catch(() => ({}))]).then(([rows, list, idx]) => {
           if (my !== seq || !Array.isArray(list) || !list.length) throw 0;
           const a0 = rows[0], a1 = rows[rows.length - 1];
           $('tdn').textContent = a0[0] === a1[0] ? nm(a0[0]) + ' · ' + (ui ? 'الآيات ' : '') + a0[1] + '-' + a1[1] : nm(a0[0]) + ' ' + a0[1] + ' – ' + nm(a1[0]) + ' ' + a1[1];
@@ -1672,7 +1672,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
         q('q').hidden = true; q('mu').hidden = true; q('vs').hidden = true; q('s').hidden = false; q('x').className = 'hdx';
         q('x').textContent = txt; q('a').textContent = att || ''; q('g').textContent = gr || ''; q('g').hidden = !gr;
         [q('x'), q('a').parentNode].forEach(e => { e.lang = hl; e.dir = dir; });
-        const src = 'https://hadeethenc.com/' + hl + '/browse/hadith/' + id; q('s').href = src;
+        const src = ('https://hadeethenc.com/{l}/browse/hadith/' + id).replace('{l}', hl); q('s').href = src;
         const plain = () => { const t = txt + '\n' + [att, gr].filter(Boolean).join(' · ') + '\n' + T('hdSrc') + ' (HadeethEnc.com)\n' + src;
           if (navigator.share) navigator.share({ title: T(tk), text: t }).catch(() => {}); else copy(t); };
         q('Shr').onclick = () => img(bid, tk, { text: txt, att, grade: gr, dir, lang: hl, srcUrl: src, srcLine: T('hdSrc') }, id, plain); };
