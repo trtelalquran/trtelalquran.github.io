@@ -573,7 +573,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         if (k === 'wp') { delete P.wpErr; save(); return wpSync(); }
         save();
       };
-      [setBox, genBox, ntBox, prsBox].forEach(b => b && b.addEventListener('change', onChg));
+      [setBox, genBox, ntBox, prsBox, document.getElementById('nqBox')].forEach(b => b && b.addEventListener('change', onChg));
       if (prsBox) prsBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); });
       if (ntBox) ntBox.addEventListener('click', e => { if (!e.target.closest('#wpTest')) return; const b = e.target.closest('#wpTest'); b.disabled = true;
         navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(sub => sub ? post('/test', { endpoint: sub.endpoint, delay: 60, ...wpPlace() }).then(() => 'تم الطلب، أغلق المتصفح الآن') : 'لا يوجد اشتراك في هذا المتصفح').catch(() => 'فشل الطلب').then(m => { b.textContent = m; }); });
@@ -595,16 +595,26 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       const snd = (k, v) => '<label class="row sub"><span>' + esc(t('snd')) + '</span><select data-k="' + k + '">' + opt('sound', t('sndSound'), v) + opt('vibrate', t('sndVib'), v) + opt('silent', t('sndSil'), v) + '</select></label>';
       const item = (k, on, name, desc) => '<label class="row it"><span>' + esc(name) + (desc ? '<small>' + esc(desc) + '</small>' : '') + '</span><input class="tg" type="checkbox" data-k="' + k + '"' + (on ? ' checked' : '') + '></label>';
       const live = +P.pre > 0, gen = P.gen !== false, ev = P.ev !== false, NS = P.nsound || 'sound', ES = P.esound || NS;
-      const ADHN = typeof NATIVE.adhkar === 'function', RMC = typeof NATIVE.reminders === 'function', n = [P.notify, live, ev, gen, ADHN && P.adh, RMC && P.r1, RMC && P.r2].filter(Boolean).length;
+      const ADHN = typeof NATIVE.adhkar === 'function', RMC = typeof NATIVE.reminders === 'function';
+      let DKON = false; try { DKON = typeof NATIVE.dhikr === 'function' && !!JSON.parse(NATIVE.dhikrInfo()).on; } catch (e) {}
+      const n = [P.notify, live, ev, gen, ADHN && P.adh, RMC && P.r1, RMC && P.r2, DKON].filter(Boolean).length;
       let g = '';
-      g += item('notify', P.notify, t('ntPr'), t('ntfOn'));
+      /* إشعارات الصلاة (أيوب 2026-12-11): الأذان والإشعار الحي والتذكيران في صفحة فرعية «مواقيت الصلوات» (ntq) بسطر واحد في الإشعارات */
+      const nqBox = document.getElementById('nqBox');
+      let q2 = '';
+      q2 += item('notify', P.notify, t('ntfOn'), '');   // داخل الصفحة الفرعية: «إشعار عند الأذان» عنوانًا بلا تكرار «مواقيت الصلوات»
       /* «يختفي الإشعار بعد» من لحظة الأذان، ويحكم «مضى» في الإشعار الحي أيضًا (2026-12-04)؛ يظهر تحت أول بند مفعّل */
       const dis = '<label class="row sub"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + mins([5, 10, 15, 20, 30, 45, 60], P.dismiss, '') + '</select></label>';
-      if (P.notify) g += snd('sound', P.sound) + dis;
-      g += item('live', live, t('ntLive'), '');
-      if (live) g += '<label class="row sub"><span>' + esc(t('preW')) + '</span><select data-k="pre">' + mins([5, 10, 15, 20, 30], P.pre, '') + '</select></label>' + (P.notify ? '' : dis);
+      if (P.notify) q2 += snd('sound', P.sound) + dis;
+      q2 += item('live', live, t('ntLive'), '');
+      if (live) q2 += '<label class="row sub"><span>' + esc(t('preW')) + '</span><select data-k="pre">' + mins([5, 10, 15, 20, 30], P.pre, '') + '</select></label>' + (P.notify ? '' : dis);
       /* التذكيران: يظهران في نسخة التطبيق التي تعرفهما فقط (TrtelNative.reminders) */
-      if (typeof NATIVE.reminders === 'function') g += remRows(true, mins, snd, item);
+      if (typeof NATIVE.reminders === 'function') q2 += remRows(true, mins, snd, item);
+      const pn = [P.notify, live, RMC && P.r1, RMC && P.r2].filter(Boolean).length, pt = RMC ? 4 : 2;
+      if (nqBox) {
+        nqBox.innerHTML = q2;
+        g += '<div class="row it" id="goNtq" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(t('ntPr')) + '<small>' + esc(t('ntOnN').replace(/[5৫٥۵]/, d => d.replace(/./, c => String.fromCharCode(c.charCodeAt(0) - 5 + pt))).replace('{n}', pn)) + '</small></span><span aria-hidden="true" style="flex:none;color:var(--mut)">›</span></div>';
+      } else g += q2;
       /* ومضة ذكر (أيوب 2026-12-10)، فوق المناسبات: صفحة إعداداته أصلية في التطبيق (DhikrActivity)؛ السطر يظهر للنسخة التي تعرفها فقط، واسمه ووصفه منها بلغة التطبيق */
       if (typeof NATIVE.dhikr === 'function') {
         let di = null;
@@ -618,11 +628,13 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       /* أذكار الصباح والمساء: تظهر الخانة في نسخة التطبيق التي تعرف الإشعار فقط (TrtelNative.adhkar)، حتى لا تُفعَّل في نسخة قديمة بلا أثر */
       if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (أيوب 2026-12-10)، افتراضيًا تنبيه العامة
       if (ntBox) ntBox.innerHTML = g;
+      const nq = document.getElementById('goNtq');
+      if (nq) { nq.onclick = () => window.TrNav && TrNav('ntq'); nq.onkeydown = e => { if (e.key === 'Enter') nq.click(); }; }
       const dk = document.getElementById('goDhk');
       if (dk) dk.onclick = () => { try { NATIVE.dhikr(); } catch (e) {} };
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
       if (go) go.hidden = false;
-      if (cnt) cnt.textContent = t('ntOnN').replace(/[5৫٥۵]/, d => RMC ? { '5': '7', '৫': '৭', '٥': '٧', '۵': '۷' }[d] : ADHN ? d : { '5': '4', '৫': '৪', '٥': '٤', '۵': '۴' }[d]).replace('{n}', n);   // نسخة التطبيق القديمة: أربعة، والتي تعرف التذكيرين: سبعة
+      if (cnt) cnt.textContent = t('ntOnN').replace(/[5৫٥۵]/, d => RMC ? { '5': '8', '৫': '৮', '٥': '٨', '۵': '۸' }[d] : ADHN ? d : { '5': '4', '৫': '৪', '٥': '٤', '۵': '۴' }[d]).replace('{n}', n);   // نسخة التطبيق القديمة: أربعة، والتي تعرف التذكيرين: سبعة
     } else if (!WN && IOS_TAB) {
       /* سفاري الآيفون لا يتيح الإشعارات إلا بعد إضافة الموقع للشاشة الرئيسية */
       if (ntBox) ntBox.innerHTML = '<div class="row it"><span>' + esc(t('ntPr')) + '<small>' + esc(t('wpIos')).replace(/\n/g, '<br>') + '</small></span></div>' + webDk();
