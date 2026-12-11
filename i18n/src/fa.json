@@ -122,7 +122,8 @@
   "shCopy": "کپی",
   "shBy": "افزودن «از طریق وب‌سایت ترتیل»",
   "shByL": "از طریق وب‌سایت ترتیل",
-  "creditIm": "متن کپی‌شده و اشتراک‌گذاشته‌شده به رسم‌الخط املایی: Tanzil Quran Text (Simple Minimal و Simple Clean، نسخهٔ 1.1) از Tanzil.net با مجوز CC BY 3.0، بدون تغییر."
+  "creditIm": "متن کپی‌شده و اشتراک‌گذاشته‌شده به رسم‌الخط املایی: Tanzil Quran Text (Simple Minimal و Simple Clean، نسخهٔ 1.1) از Tanzil.net با مجوز CC BY 3.0، بدون تغییر.",
+  "shHelp2": "در معرفی این وب‌سایت به دیگران کمک کنید."
  },
  "x": {"surah": "سورهٔ ", "comma": "،", "ah": "$1 هـ.ق", "sel": "گزیده‌ای از $1 سوره، نخستینِ آن‌ها", "tarawih": "تراویح مسجدالنبی", "recited": "مصحف مرتّل", "haramain": "مصحف حرمین", "incomplete": "مصحف ناقص"},
  "p": {

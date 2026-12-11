@@ -122,7 +122,8 @@
   "shCopy": "Copia",
   "shBy": "Aggiungi «tramite il sito Tartil»",
   "shByL": "tramite il sito Tartil",
-  "creditIm": "Testo arabo copiato e condiviso in grafia standard: Tanzil Quran Text (Simple Minimal e Simple Clean, versione 1.1) da Tanzil.net, con licenza CC BY 3.0, senza modifiche."
+  "creditIm": "Testo arabo copiato e condiviso in grafia standard: Tanzil Quran Text (Simple Minimal e Simple Clean, versione 1.1) da Tanzil.net, con licenza CC BY 3.0, senza modifiche.",
+  "shHelp2": "Aiutaci a far conoscere il sito."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selezione di $1 sure, a partire da", "tarawih": "Tarawih della Moschea del Profeta", "recited": "Mushaf recitato", "haramain": "Mushaf delle Due Sacre Moschee", "incomplete": "Mushaf incompleto"},
  "p": {

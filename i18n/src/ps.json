@@ -122,7 +122,8 @@
   "shCopy": "کاپي",
   "shBy": "«د ترتیل وېبپاڼې له لارې» ورزیات کړئ",
   "shByL": "د ترتیل وېبپاڼې له لارې",
-  "creditIm": "په عادي املا کاپي او شریک شوی عربي متن: Tanzil Quran Text (Simple Minimal او Simple Clean، 1.1 نسخه) له Tanzil.net څخه، د CC BY 3.0 جواز لاندې، بې له کوم بدلونه."
+  "creditIm": "په عادي املا کاپي او شریک شوی عربي متن: Tanzil Quran Text (Simple Minimal او Simple Clean، 1.1 نسخه) له Tanzil.net څخه، د CC BY 3.0 جواز لاندې، بې له کوم بدلونه.",
+  "shHelp2": "د وېبپاڼې په خپرولو کې مرسته وکړئ."
  },
  "x": {"surah": "سورة ", "comma": "،", "ah": "$1 هـ ق", "sel": "له $1 سورتونو ټاکنه، لومړی یې", "tarawih": "د مسجد نبوي تراویح", "recited": "ترتیل شوی مصحف", "haramain": "د حرمینو مصحف", "incomplete": "نیمګړی مصحف"},
  "p": {

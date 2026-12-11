@@ -122,7 +122,8 @@
   "shCopy": "Copiază",
   "shBy": "Adaugă „prin site-ul Tartil”",
   "shByL": "prin site-ul Tartil",
-  "creditIm": "Textul arab copiat și distribuit în ortografie standard: Tanzil Quran Text (Simple Minimal și Simple Clean, versiunea 1.1) de pe Tanzil.net, sub licența CC BY 3.0, nemodificat."
+  "creditIm": "Textul arab copiat și distribuit în ortografie standard: Tanzil Quran Text (Simple Minimal și Simple Clean, versiunea 1.1) de pe Tanzil.net, sub licența CC BY 3.0, nemodificat.",
+  "shHelp2": "Ajută la răspândirea site-ului."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selecție din $1 sure, începând cu", "tarawih": "Tarawih în Moscheea Profetului", "recited": "Mushaf recitat", "haramain": "Mushaful celor Două Moschei Sfinte", "incomplete": "Mushaf incomplet"},
  "p": {

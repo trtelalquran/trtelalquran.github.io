@@ -123,7 +123,8 @@
   "shCopy": "Nakili",
   "shBy": "Ongeza «kupitia tovuti ya Tartil»",
   "shByL": "kupitia tovuti ya Tartil",
-  "creditIm": "Maandishi ya Kiarabu yanayonakiliwa na kushirikiwa kwa hati ya kawaida: Tanzil Quran Text (Simple Minimal na Simple Clean, toleo 1.1) kutoka Tanzil.net, chini ya leseni CC BY 3.0, kama yalivyo bila kubadilishwa."
+  "creditIm": "Maandishi ya Kiarabu yanayonakiliwa na kushirikiwa kwa hati ya kawaida: Tanzil Quran Text (Simple Minimal na Simple Clean, toleo 1.1) kutoka Tanzil.net, chini ya leseni CC BY 3.0, kama yalivyo bila kubadilishwa.",
+  "shHelp2": "Saidia kueneza tovuti hii."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Machaguo kutoka sura $1, kuanzia na", "tarawih": "Tarawehe za Msikiti wa Mtume", "recited": "Msahafu uliosomwa", "haramain": "Msahafu wa Misikiti Miwili Mitukufu", "incomplete": "Msahafu usiokamilika"},
  "p": {

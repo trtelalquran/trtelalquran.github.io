@@ -123,7 +123,8 @@
   "shCopy": "Kopiraj",
   "shBy": "Dodaj „putem stranice Tartil“",
   "shByL": "putem stranice Tartil",
-  "creditIm": "Kopirani i podijeljeni arapski tekst u standardnom pravopisu: Tanzil Quran Text (Simple Minimal i Simple Clean, verzija 1.1) sa Tanzil.net, pod licencom CC BY 3.0, bez izmjena."
+  "creditIm": "Kopirani i podijeljeni arapski tekst u standardnom pravopisu: Tanzil Quran Text (Simple Minimal i Simple Clean, verzija 1.1) sa Tanzil.net, pod licencom CC BY 3.0, bez izmjena.",
+  "shHelp2": "Pomozite u širenju stranice."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1. h. g.", "sel": "Odabrano iz $1 sura, počevši od", "tarawih": "Teravije u Poslanikovoj džamiji", "recited": "Proučeni Mushaf", "haramain": "Mushaf dvaju Harema", "incomplete": "Nepotpuni Mushaf"},
  "p": {

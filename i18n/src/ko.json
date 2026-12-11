@@ -122,7 +122,8 @@
   "shCopy": "복사",
   "shBy": "‘타르틸 웹사이트에서’ 추가",
   "shByL": "타르틸 웹사이트에서",
-  "creditIm": "복사 및 공유되는 표준 철자 아랍어 텍스트: Tanzil.net의 Tanzil Quran Text (Simple Minimal 및 Simple Clean, 버전 1.1), CC BY 3.0 라이선스, 수정 없이 원문 그대로 사용."
+  "creditIm": "복사 및 공유되는 표준 철자 아랍어 텍스트: Tanzil.net의 Tanzil Quran Text (Simple Minimal 및 Simple Clean, 버전 1.1), CC BY 3.0 라이선스, 수정 없이 원문 그대로 사용.",
+  "shHelp2": "사이트를 널리 알리는 데 도움을 주세요."
  },
  "x": {"surah": "수라 ", "comma": ",", "ah": "히즈라력 $1년", "sel": "$1개 수라 발췌, 첫 수라는", "tarawih": "예언자 성원의 타라위", "recited": "낭송 무스하프", "haramain": "두 성원의 무스하프", "incomplete": "미완성 무스하프"},
  "p": {

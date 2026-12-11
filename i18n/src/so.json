@@ -123,7 +123,8 @@
   "shCopy": "Koobiyee",
   "shBy": "Ku dar «Laga soo wadaagay bogga Tartil»",
   "shByL": "Laga soo wadaagay bogga Tartil",
-  "creditIm": "Qoraalka la koobiyeeyo ee la wadaago ee ku qoran higaadda caadiga ah: Tanzil Quran Text (Simple Minimal iyo Simple Clean, nooca 1.1) oo laga soo qaaday Tanzil.net, shatiga CC BY 3.0, sidiisa oo aan wax laga beddelin."
+  "creditIm": "Qoraalka la koobiyeeyo ee la wadaago ee ku qoran higaadda caadiga ah: Tanzil Quran Text (Simple Minimal iyo Simple Clean, nooca 1.1) oo laga soo qaaday Tanzil.net, shatiga CC BY 3.0, sidiisa oo aan wax laga beddelin.",
+  "shHelp2": "Naga caawi faafinta mareegta."
  },
  "x": {"surah": "Suuradda ", "comma": ",", "ah": "$1 H", "sel": "Xulasho ka mid ah $1 suuradood, oo ay ugu horreyso", "tarawih": "Taraawiixda Masjidka Nabiga", "recited": "Masxaf la akhriyey", "haramain": "Masxafka Labada Xaram", "incomplete": "Masxaf aan dhammaystirnayn"},
  "p": {

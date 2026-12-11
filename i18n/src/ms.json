@@ -122,7 +122,8 @@
   "shCopy": "Salin",
   "shBy": "Tambah “melalui laman web Tartil”",
   "shByL": "melalui laman web Tartil",
-  "creditIm": "Teks Arab yang disalin dan dikongsi dalam ejaan imla'i: Tanzil Quran Text (Simple Minimal dan Simple Clean, versi 1.1) daripada Tanzil.net di bawah lesen CC BY 3.0, tanpa sebarang perubahan."
+  "creditIm": "Teks Arab yang disalin dan dikongsi dalam ejaan imla'i: Tanzil Quran Text (Simple Minimal dan Simple Clean, versi 1.1) daripada Tanzil.net di bawah lesen CC BY 3.0, tanpa sebarang perubahan.",
+  "shHelp2": "Bantu sebarkan laman web ini."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Pilihan daripada $1 surah, bermula dengan", "tarawih": "Tarawih Masjid Nabawi", "recited": "Mushaf Murattal", "haramain": "Mushaf Haramain", "incomplete": "Mushaf tidak lengkap"},
  "p": {
