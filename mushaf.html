@@ -715,7 +715,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const row = [].concat(...shown.map(n => PAGES_SYNC[n] || [])).find(r => r[0] === s && r[1] === a); openSheet(s, a, row ? row[2] : ''); });
   /* ---------- النسخ والمشاركة (أيوب 2026-12-11): النص المنسوخ بالرسم الإملائي المشكول من Tanzil «Simple Minimal»
      (أو «Simple Clean» بلا تشكيل) حرفيًا كما هو، والصورة بالرسم العثماني من نص المصحف. ملف السورة يُحمَّل عند الضغط فقط
-     (mushaf/i/<سورة>.json و mushaf/ic/<سورة>.json). الصيغة: ﴿النص﴾ [السورة: الرقم]، وللآيات: ﴿نص (4) نص (5) نص﴾ [السورة: 4-6] ---------- */
+     (mushaf/i/<سورة>.json و mushaf/ic/<سورة>.json). الصيغة: النص بين قوسي الآية ثم [السورة: الرقم]، وللآيات يُفصل بينها برقم الآية بين قوسين ثم [السورة: 4-6] ---------- */
   const IM = {};
   /* داخل إطار الموقع (تبويب المصحف) المشاركة والحافظة من الصفحة الأم، لأن المتصفح يمنعهما في الإطار (مثل الأذكار) */
   const NV = (() => { try { return top.navigator && top.location.origin === location.origin ? top.navigator : navigator; } catch (e) { return navigator; } })();
