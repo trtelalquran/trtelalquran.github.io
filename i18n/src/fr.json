@@ -249,7 +249,8 @@
   "shBy": "Ajouter « via le site Tartil »",
   "shByL": "via le site Tartil",
   "creditIm": "Texte arabe copié et partagé en graphie usuelle : Tanzil Quran Text (Simple Minimal et Simple Clean, version 1.1) de Tanzil.net, sous licence CC BY 3.0, sans modification.",
-  "shHelp2": "Aidez à faire connaître le site."
+  "shHelp2": "Aidez à faire connaître le site.",
+  "shImgTo": "L’image s’arrête au verset {a} pour rester lisible ; le texte accepte n’importe quel nombre de versets."
   },
   "x": {
     "surah": "Sourate ",

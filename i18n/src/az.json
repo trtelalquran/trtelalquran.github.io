@@ -124,7 +124,8 @@
   "shBy": "«Tərtil saytı vasitəsilə» əlavə et",
   "shByL": "Tərtil saytı vasitəsilə",
   "creditIm": "Kopyalanan və paylaşılan standart imladakı ərəb mətni: Tanzil.net saytından Tanzil Quran Text (Simple Minimal və Simple Clean, versiya 1.1), CC BY 3.0 lisenziyası ilə, dəyişdirilmədən.",
-  "shHelp2": "Saytın yayılmasına kömək edin."
+  "shHelp2": "Saytın yayılmasına kömək edin.",
+  "shImgTo": "Aydın qalması üçün şəkil {a} nömrəli ayəyə qədər olur, mətn isə istənilən sayda ayəni əhatə edir."
  },
  "x": {"surah": "{s} surəsi", "comma": ",", "ah": "$1 h.q.", "sel": "$1 surədən seçmələr, ilki", "tarawih": "Məscidi-Nəbəvi təravihləri", "recited": "Tilavət olunmuş müshəf", "haramain": "Hərəmeyn müshəfi", "incomplete": "Natamam müshəf"},
  "p": {

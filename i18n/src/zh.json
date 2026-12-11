@@ -249,7 +249,8 @@
   "shBy": "添加“来自 Tartil 网站”",
   "shByL": "来自 Tartil 网站",
   "creditIm": "复制和分享的常规拼写经文：Tanzil Quran Text（Simple Minimal 与 Simple Clean，1.1 版），来自 Tanzil.net，采用 CC BY 3.0 许可，原样未作改动。",
-  "shHelp2": "帮助推广本网站。"
+  "shHelp2": "帮助推广本网站。",
+  "shImgTo": "图片最多到第 {a} 节经文，以保持清晰；文字可包含任意数量的经文。"
   },
   "x": {
     "surah": "{s}章",
