@@ -19,10 +19,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/vi.js?v=3c4e8941"></script>
+<script src="../i18n/vi.js?v=c5a753f3"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
-(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
+(function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
 d.setAttribute('data-theme',t==='dark'||t==='black'?'dark':'light');if(t==='blue'||t==='black')d.setAttribute('data-skin',t);
 }catch(e){}})();
 window.TRLANGS=/*LANGS*/[["en","English","ltr"],["id","Bahasa Indonesia","ltr"],["ur","اردو","rtl"],["bn","বাংলা","ltr"],["hi","हिन्दी","ltr"],["tr","Türkçe","ltr"],["ha","Hausa","ltr"],["ms","Bahasa Melayu","ltr"],["uz","Oʻzbekcha","ltr"],["ps","پښتو","rtl"],["sw","Kiswahili","ltr"],["so","Soomaali","ltr"],["am","አማርኛ","ltr"],["az","Azərbaycanca","ltr"],["kk","Қазақ тілі","ltr"],["ku","کوردی","rtl","ar","kurdish_bamoki","kurdish_mokhtasar"],["fr","Français","ltr"],["ru","Русский","ltr"],["ff","Fulfulde","ltr","fr","fulani_rwwad","fulani_mokhtasar"],["yo","Yorùbá","ltr","en","yoruba_mikail",""],["tg","Тоҷикӣ","ltr","ru","tajik_arifi",""],["ky","Кыргызча","ltr","ru","kyrgyz_hakimov","kyrgyz_mokhtasar"],["ug","ئۇيغۇرچە","rtl","zh","uyghur_saleh","uyghur_mokhtasar"],["prs","دری","rtl","fa","dari_badkhashani",""],["ta","தமிழ்","ltr"],["ml","മലയാളം","ltr"],["te","తెలుగు","ltr"],["zh","中文","ltr"],["sq","Shqip","ltr"],["bs","Bosanski","ltr"],["tl","Filipino","ltr"],["th","ไทย","ltr"],["aa","Qafaraf","ltr","fr","afar_hamza",""],["ak","Akan","ltr","en","asante_harun",""],["as","অসমীয়া","ltr","hi","assamese_rafeeq","assamese_mokhtasar"],["be","Беларуская","ltr","ru","belarusian_krivtsov",""],["bg","Български","ltr"],["ca","Català","ltr","es","catalan_garcia",""],["ceb","Binisaya","ltr","tl","bisayan_rwwad",""],["dag","Dagbanli","ltr","en","dagbani_ghatubo",""],["de","Deutsch","ltr"],["el","Ελληνικά","ltr"],["es","Español","ltr"],["gu","ગુજરાતી","ltr","hi","gujarati_omari",""],["he","עברית","rtl"],["hr","Hrvatski","ltr"],["ilp","Iranun","ltr","tl","iranun_sarro",""],["it","Italiano","ltr"],["ja","日本語","ltr"],["ka","ქართული","ltr","en","georgian_rwwad",""],["kbd","Адыгэбзэ","ltr","ru","circassian_rwwad",""],["km","ខ្មែរ","ltr","en","khmer_rwwad","khmer_mokhtasar"],["kmr","Kurmancî","ltr","tr","kurmanji_ismail",""],["kn","ಕನ್ನಡ","ltr","en","kannada_hamza",""],["ko","한국어","ltr"],["lg","Luganda","ltr","en","luganda_foundation",""],["ln","Lingála","ltr","fr","lingala_zakaria",""],["lt","Lietuvių","ltr","en","lithuanian_rwwad",""],["luy","Luluhya","ltr","sw","luhya_center",""],["mdh","Maguindanaon","ltr","tl","maguindanao_rwwad",""],["mg","Malagasy","ltr","fr","malagasy_rwwad",""],["mk","Македонски","ltr"],["mos","Mooré","ltr","fr","moore_rwwad",""],["mr","मराठी","ltr","hi","marathi_ansari",""],["ne","नेपाली","ltr","en","nepali_central",""],["nl","Nederlands","ltr"],["nqo","ߒߞߏ","rtl","fr","ankobambara_dayyan",""],["ny","Chichewa","ltr","en","chichewa_betala",""],["om","Afaan Oromoo","ltr","am","oromo_rwwad",""],["pa","ਪੰਜਾਬੀ","ltr","hi","punjabi_arif",""],["pt","Português","ltr"],["rn","Ikirundi","ltr","fr","ikirundi_gehiti",""],["ro","Română","ltr"],["rw","Ikinyarwanda","ltr","en","kinyarwanda_assoc",""],["si","සිංහල","ltr","en","sinhalese_mahir","sinhalese_mokhtasar"],["sn","chiShona","ltr","en","shona_institute",""],["sr","Српски","ltr"],["sv","Svenska","ltr"],["uk","Українська","ltr"],["vi","Tiếng Việt","ltr"],["yao","Chiyao","ltr","en","yaw_silika",""],["zu","isiZulu","ltr","en","zulu_adel",""],["fa","فارسی","rtl"]]/*/LANGS*/;
@@ -966,7 +966,8 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     $('resGo').onclick = () => { hideResume(); canSave = true; follow(false); tag = null; goAyah(last.s, last.a); }; $('resNo').onclick = hideResume; }
 
   /* ---------- الربط مع الإذاعة: ما يُتلى الآن ---------- */
-  let NOW = null, fol = store.get('mushaf:follow') === '1', bc = null;
+  const FL = /[?&]fl=([01])/.exec(location.search);   // فُتح من الموقع: 1 من أيقونة المصحف عند الإذاعة (تتبع مفعّل)، 0 من التبويبات (مقفل)
+  let NOW = null, fol = FL ? FL[1] === '1' : store.get('mushaf:follow') === '1', bc = null;
   function follow(v) { fol = v; store.set('mushaf:follow', v ? '1' : null); $('nowF').setAttribute('aria-pressed', v); }
   // زر التشغيل: داخل صفحة الموقع يضغط زر المشغّل نفسه مباشرة (ضمن لمسة المستخدم فيسمح المتصفح بالصوت)، وفي تبويب مستقل يرسل أمرًا
   $('nowP').onclick = () => { if (IN) { try { window.parent.document.getElementById('playBtn').click(); return; } catch (e) {} }
@@ -1035,6 +1036,6 @@ addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 });
 </script>
-<script src="../offline.js?v=2cbfe26e" defer></script>
+<script src="../offline.js?v=4f977701" defer></script>
 </body>
 </html>

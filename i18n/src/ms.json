@@ -95,7 +95,8 @@
   "pr_nowT": "Telah masuk waktu solat {p}", "pr_ntWeb": "Pemberitahuan semasa azan selagi laman terbuka", "pr_ntBlk": "Pemberitahuan disekat untuk laman ini. Anda boleh membenarkannya dalam tetapan pelayar.", "pr_wp": "Walaupun laman ditutup", "pr_wpD": "Pemberitahuan azan tetap sampai walaupun anda menutup laman dan pelayar. Untuk menghantarnya, alamat pemberitahuan pelayar anda dan bandar anda disimpan di pelayan Tartil, dan dipadam apabila anda mematikan pilihan ini.", "pr_wpIos": "Di iPhone, tambahkan Tartil ke Skrin Utama terlebih dahulu:\n1. Ketik butang Kongsi ⬆️ di bahagian bawah Safari\n2. Pilih “Tambah ke Skrin Utama”\n3. Buka Tartil daripada ikon barunya dan hidupkan pemberitahuan",
   "pr_wpFail": "Tidak dapat dihidupkan. Sila cuba lagi.", "pr_ntAdh": "Zikir pagi dan petang", "pr_ntAdhD": "Peringatan setengah jam sebelum matahari terbit dan sebelum Maghrib; hilang selepas satu jam setengah.", "pr_dt": "Masa dan tarikh", "pr_dk": "Seketika Berzikir", "pr_dkD": "Zikir ringkas yang muncul sepanjang hari dan hilang dengan sendirinya",
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab sahaja", "pr_dkTrBoth": "Arab dengan makna", "pr_rm1": "Peringatan pertama sebelum solat", "pr_rm2": "Peringatan kedua sebelum solat",
-  "pr_rmD": "Bersedia untuk solat, sebelum azan pada masa yang anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Solat", "pr_rmT": "Bersedia untuk solat {p}", "pr_rmL": "{t} lagi sebelum azan {p}"
+  "pr_rmD": "Bersedia untuk solat, sebelum azan pada masa yang anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Solat", "pr_rmT": "Bersedia untuk solat {p}", "pr_rmL": "{t} lagi sebelum azan {p}",
+  "helpH": "Bantu sebarkan laman web ini"
  },
  "m": {
     "zm": "Saiz teks", "zmOut": "Kecilkan", "zmIn": "Besarkan", "barShow": "Tunjukkan bar",
@@ -224,7 +225,7 @@
   "prev": "Sebelumnya",
   "next": "Seterusnya",
   "mushafH": "Mushaf dan tafsir",
-  "mushafD": "Halaman mushaf, tafsir dan carian (kira-kira 7 MB), bersama terjemahan makna pilihan bahasa anda.",
+  "mushafD": "Halaman mushaf, tafsir dan carian (kira-kira 9 MB), bersama terjemahan makna pilihan bahasa anda.",
   "mushafBtn": "Simpan mushaf untuk luar talian",
   "mushafOk": "Mushaf disimpan pada peranti anda",
   "mushafP": "Menyimpan mushaf… {p}%",

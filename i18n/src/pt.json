@@ -173,7 +173,8 @@
     "pr_nowT": "Hora da oração de {p}", "pr_ntWeb": "Notificação no adhan enquanto o site estiver aberto", "pr_ntBlk": "As notificações estão bloqueadas para este site. Você pode permiti-las nas definições do navegador.", "pr_wp": "Mesmo com o site fechado", "pr_wpD": "Receba a notificação do adhan mesmo depois de fechar o site e o navegador. Para enviá-la, o endereço de notificações do seu navegador e a sua cidade ficam guardados no servidor do Tartil e são apagados quando você desativar esta opção.", "pr_wpIos": "No iPhone, primeiro adicione o Tartil à Tela de Início:\n1. Toque no botão Compartilhar ⬆️ na parte inferior do Safari\n2. Escolha “Adicionar à Tela de Início”\n3. Abra o Tartil pelo novo ícone e ative a notificação",
     "pr_wpFail": "Não foi possível ativar. Tente novamente.", "pr_ntAdh": "Recordações da manhã e da tarde", "pr_ntAdhD": "Um lembrete meia hora antes do nascer do sol e do magrib; desaparece após hora e meia.", "pr_dt": "Hora e data", "pr_dk": "Um momento de dhikr", "pr_dkD": "Dhikr curtos que aparecem ao longo do dia e desaparecem sozinhos",
     "pr_dkRate": "Vezes por dia", "pr_dkTr": "Texto do dhikr", "pr_dkTrAr": "Apenas árabe", "pr_dkTrBoth": "Árabe com significado", "pr_rm1": "Primeiro lembrete antes da oração", "pr_rm2": "Segundo lembrete antes da oração",
-    "pr_rmD": "Prepare-se para a oração, antes do adhan com a antecedência que escolher", "pr_rmB": "Antes do adhan:", "pr_rmP": "Orações", "pr_rmT": "Prepare-se para a oração de {p}", "pr_rmL": "Faltam {t} para o adhan de {p}"
+    "pr_rmD": "Prepare-se para a oração, antes do adhan com a antecedência que escolher", "pr_rmB": "Antes do adhan:", "pr_rmP": "Orações", "pr_rmT": "Prepare-se para a oração de {p}", "pr_rmL": "Faltam {t} para o adhan de {p}",
+  "helpH": "Ajude a divulgar o site"
   },
   "m": {
     "zm": "Tamanho do texto", "zmOut": "Menor", "zmIn": "Maior", "barShow": "Mostrar barra",
@@ -376,7 +377,7 @@
   "prev": "Anterior",
   "next": "Seguinte",
   "mushafH": "Mushaf e tafsir",
-  "mushafD": "As páginas do mushaf, o tafsir e a pesquisa (cerca de 7 MB), com a tradução dos significados escolhida para o seu idioma.",
+  "mushafD": "As páginas do mushaf, o tafsir e a pesquisa (cerca de 9 MB), com a tradução dos significados escolhida para o seu idioma.",
   "mushafBtn": "Guardar o mushaf offline",
   "mushafOk": "O mushaf está guardado no seu dispositivo",
   "mushafP": "A guardar o mushaf… {p}%",

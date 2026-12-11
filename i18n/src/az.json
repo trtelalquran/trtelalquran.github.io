@@ -96,7 +96,8 @@
   "pr_nowT": "{p} namazının vaxtıdır", "pr_ntWeb": "Sayt açıq olduqca azan vaxtı bildiriş", "pr_ntBlk": "Bu sayt üçün bildirişlər bloklanıb. Onlara brauzer ayarlarından icazə verə bilərsiniz.", "pr_wp": "Sayt bağlı olsa belə", "pr_wpD": "Saytı və brauzeri bağlasanız belə azan bildirişi sizə çatacaq. Bildirişi göndərmək üçün brauzerinizin bildiriş ünvanı və şəhəriniz Tartil serverində saxlanılır, bu seçimi söndürdükdə isə silinir.", "pr_wpIos": "iPhone-da əvvəlcə Tartili əsas ekranınıza əlavə edin:\n1. Safari-nin aşağısındakı «Paylaş» düyməsinə ⬆️ toxunun\n2. «Əsas ekrana əlavə et» bəndini seçin\n3. Tartili yeni ikonundan açın və bildirişi aktiv edin",
   "pr_wpFail": "Aktiv etmək mümkün olmadı. Yenidən cəhd edin.", "pr_ntAdh": "Səhər və axşam zikrləri", "pr_ntAdhD": "Gün çıxmazdan və məğribdən yarım saat əvvəl xatırlatma; bir yarım saatdan sonra yox olur.", "pr_dt": "Vaxt və tarix", "pr_dk": "Zikr anı", "pr_dkD": "Gün ərzində görünən və öz-özünə yox olan qısa zikrlər",
   "pr_dkRate": "Gündə neçə dəfə", "pr_dkTr": "Zikr mətni", "pr_dkTrAr": "Yalnız ərəbcə", "pr_dkTrBoth": "Ərəbcə və mənası", "pr_rm1": "Birinci namaz xatırlatması", "pr_rm2": "İkinci namaz xatırlatması",
-  "pr_rmD": "Namaza hazırlaşın, azandan əvvəl seçdiyiniz vaxtda", "pr_rmB": "Azandan əvvəl", "pr_rmP": "Namazlar", "pr_rmT": "{p} namazına hazırlaşın", "pr_rmL": "{p} azanına {t} qalıb"
+  "pr_rmD": "Namaza hazırlaşın, azandan əvvəl seçdiyiniz vaxtda", "pr_rmB": "Azandan əvvəl", "pr_rmP": "Namazlar", "pr_rmT": "{p} namazına hazırlaşın", "pr_rmL": "{p} azanına {t} qalıb",
+  "helpH": "Saytın yayılmasına kömək edin"
  },
  "m": {
     "zm": "Mətn ölçüsü", "zmOut": "Kiçilt", "zmIn": "Böyüt", "barShow": "Paneli göstər",
@@ -225,7 +226,7 @@
   "prev": "Əvvəlki",
   "next": "Növbəti",
   "mushafH": "Müshəf və təfsir",
-  "mushafD": "Müshəf səhifələri, təfsir və axtarış (təxminən 7 MB), dilinizə seçilmiş məna tərcüməsi ilə birlikdə.",
+  "mushafD": "Müshəf səhifələri, təfsir və axtarış (təxminən 9 MB), dilinizə seçilmiş məna tərcüməsi ilə birlikdə.",
   "mushafBtn": "Müshəfi oflayn saxla",
   "mushafOk": "Müshəf cihazınızda saxlanılıb",
   "mushafP": "Müshəf saxlanılır… {p}%",

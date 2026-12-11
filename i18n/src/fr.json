@@ -175,7 +175,8 @@
     "pr_nowT": "C’est l’heure de la prière : {p}", "pr_ntWeb": "Notification à l’adhan tant que le site est ouvert", "pr_ntBlk": "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les paramètres du navigateur.", "pr_wp": "Même lorsque le site est fermé", "pr_wpD": "Recevez la notification de l’adhan même après avoir fermé le site et le navigateur. Pour l’envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Tartil, puis supprimées lorsque vous désactivez cette option.", "pr_wpIos": "Sur iPhone, ajoutez d’abord Tartil à votre écran d’accueil :\n1. Touchez le bouton Partager ⬆️ en bas de Safari\n2. Choisissez « Sur l’écran d’accueil »\n3. Ouvrez Tartil depuis sa nouvelle icône et activez la notification",
     "pr_wpFail": "Impossible d’activer cette option. Veuillez réessayer.", "pr_ntAdh": "Invocations du matin et du soir", "pr_ntAdhD": "Un rappel une demi-heure avant le lever du soleil et avant le maghrib ; il disparaît après une heure et demie.", "pr_dt": "Heure et date", "pr_dk": "Un instant de dhikr", "pr_dkD": "De courts dhikr qui apparaissent dans la journée et disparaissent d’eux-mêmes",
     "pr_dkRate": "Nombre de fois par jour", "pr_dkTr": "Texte du dhikr", "pr_dkTrAr": "Arabe uniquement", "pr_dkTrBoth": "Arabe avec le sens", "pr_rm1": "Premier rappel avant la prière", "pr_rm2": "Deuxième rappel avant la prière",
-    "pr_rmD": "Préparez-vous à la prière, avant l’adhan selon le délai que vous choisissez", "pr_rmB": "Avant l’adhan :", "pr_rmP": "Prières", "pr_rmT": "Préparez-vous pour la prière : {p}", "pr_rmL": "Encore {t} avant {p}"
+    "pr_rmD": "Préparez-vous à la prière, avant l’adhan selon le délai que vous choisissez", "pr_rmB": "Avant l’adhan :", "pr_rmP": "Prières", "pr_rmT": "Préparez-vous pour la prière : {p}", "pr_rmL": "Encore {t} avant {p}",
+  "helpH": "Aidez à faire connaître le site"
   },
   "m": {
     "zm": "Taille du texte", "zmOut": "Plus petit", "zmIn": "Plus grand", "barShow": "Afficher la barre",
@@ -378,7 +379,7 @@
   "prev": "Précédent",
   "next": "Suivant",
   "mushafH": "Mushaf et tafsir",
-  "mushafD": "Les pages du mushaf, le tafsir et la recherche (environ 7 Mo), avec la traduction des sens choisie pour votre langue.",
+  "mushafD": "Les pages du mushaf, le tafsir et la recherche (environ 9 Mo), avec la traduction des sens choisie pour votre langue.",
   "mushafBtn": "Enregistrer le mushaf hors ligne",
   "mushafOk": "Le mushaf est enregistré sur votre appareil",
   "mushafP": "Enregistrement du mushaf… {p} %",

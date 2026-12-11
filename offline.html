@@ -11,7 +11,7 @@
 <link rel="icon" href="logo512.jpg?v=2">
 <meta name="theme-color" content="#f5efe2">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
-<script>(function(){try{var S=localStorage,t=S.getItem('theme'),l=S.getItem('lang')||S.getItem('lastLang')||'ar',h=document.documentElement;
+<script>(function(){try{var S=localStorage,t=S.getItem('theme'),l=S.getItem('lang')||S.getItem('lastLang')||'ar',h=document.documentElement;if(!t&&!S.getItem('prayer'))t='dark';
 if(t==='dark'||t==='gold'||t==='black')h.setAttribute('data-theme','dark');if(t==='black')h.setAttribute('data-skin','black');
 if(/^[a-z]{2,3}$/.test(l)&&l!=='ar'){h.lang=l;h.dir=/^(ur|fa|ps|he|ug|prs|ku|nqo)$/.test(l)?'rtl':'ltr';}}catch(e){}})();</script>
 <link rel="stylesheet" href="seo.css">
@@ -21,7 +21,7 @@ if(/^[a-z]{2,3}$/.test(l)&&l!=='ar'){h.lang=l;h.dir=/^(ur|fa|ps|he|ug|prs|ku|nqo
 .card h2{margin:0 0 4px}.card p{margin:4px 0;color:var(--mut);font-size:14.5px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .bt{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.bt.pri{background:var(--on);color:var(--on-ink);border-color:transparent}.bt:disabled{opacity:.6;cursor:default}.bt.dan{color:#b03a2e}
+.bt.pri{background:var(--on);color:var(--on-ink);border-color:transparent}.bt:disabled{opacity:.6;cursor:default}.bt.dan{color:#b03a2e}.bt.clr{background:#b03a2e;color:#fff;border-color:transparent;font-weight:600}.bt.clr:disabled{background:var(--line);color:var(--mut)}#spaceC{margin-top:22px}#spaceC p{color:var(--ink)}
 .meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 2px}.meter i{display:block;height:100%;background:var(--gold);width:0}
 details.g{border:1px solid var(--line);background:var(--bg2);border-radius:14px;margin:10px 0;overflow:hidden}
 details.g>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px}details.g>summary::-webkit-details-marker{display:none}
@@ -41,22 +41,16 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
 <div class="wrap">
 <header class="top"><a class="brand" id="home" href="./"><img src="logo512.jpg?v=2" alt="" width="40" height="40"><span id="brand">ترتيل</span></a><a class="live" id="liveA" href="./">الإذاعة المباشرة</a></header>
 <h1 id="h1">تحميلاتي</h1>
-<p class="lead" id="lead"></p>
-
 <div class="card" id="inst" hidden><h2 id="instH"></h2><p id="instD"></p><div class="row"><button class="bt pri" type="button" id="instBtn"></button></div></div>
-
-<div class="card" id="spaceC"><div class="meter"><i id="meter"></i></div><p id="space"></p><div class="row" id="resumeR" hidden><button class="bt pri" type="button" id="resumeB"></button></div></div>
-
-<h2 id="savedH"></h2>
-<div id="groups"></div>
-
-<h2 id="favH"></h2>
-<div id="fav"></div>
-
+<div class="row" id="resumeR" hidden><button class="bt pri" type="button" id="resumeB"></button></div>
+<!-- الترتيب (أيوب 2026-12-11): المصحف، ثم المفضلة، ثم التنزيلات، وآخرها المساحة ومسح الكل -->
 <div class="card"><h2 id="mushafH"></h2><p id="mushafD"></p><p id="mushafS" class="ofl"></p>
   <div class="row"><button class="bt pri" type="button" id="mushafBtn"></button><a class="bt" id="mushafGo" href="mushaf.html"></a></div></div>
-
-<p class="ofl" id="radioNote"></p>
+<h2 id="favH"></h2>
+<div id="fav"></div>
+<h2 id="savedH"></h2>
+<div id="groups"></div>
+<div class="card" id="spaceC"><p id="space"></p><div class="row"><button class="bt clr" type="button" id="clearB"></button></div></div>
 <div id="obar"><div class="nm"><button class="nb" type="button" id="pv"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><b id="now"></b><button class="nb" type="button" id="nx"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></button></div><audio controls preload="none" id="au"></audio></div>
 <footer><p><a href="./" id="fLive"></a> · <a href="reciters.html" id="fRec"></a> · <a href="surahs.html" id="fSur"></a> · <a href="mushaf.html" id="fMus"></a> · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p></footer>
 </div>
@@ -71,11 +65,11 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
 
   function texts() {
     document.title = T('my') + ' — ' + T('brand');
-    $('brand').textContent = T('brand'); $('h1').textContent = T('my'); $('lead').textContent = T('pageLead');
+    $('brand').textContent = T('brand'); $('h1').textContent = T('my'); $('clearB').textContent = T('clearAll');
     $('liveA').textContent = $('fLive').textContent = T('live'); $('fRec').textContent = T('navRec'); $('fSur').textContent = T('navSur'); $('fMus').textContent = T('mushafGo');
     ['home', 'liveA', 'fLive'].forEach(i => $(i).href = './' + L); $('fRec').href = L + 'reciters.html'; $('fSur').href = L + 'surahs.html'; $('fMus').href = $('mushafGo').href = L + 'mushaf.html';
     $('savedH').textContent = T('savedH'); $('favH').textContent = T('favH'); $('mushafH').textContent = T('mushafH'); $('mushafD').textContent = T('mushafD');
-    $('mushafGo').textContent = T('mushafGo'); $('radioNote').textContent = T('radioNote');
+    $('mushafGo').textContent = T('mushafGo');
     $('instH').textContent = T('installH'); $('instD').textContent = T('installD'); $('instBtn').textContent = T('installBtn');
     $('pv').ariaLabel = T('prev'); $('nx').ariaLabel = T('next');
   }
@@ -120,9 +114,9 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
   }
   async function space() {
     const it = O.items(), used = Object.values(it).reduce((a, o) => a + (o.sz || 0), 0);
-    let free = 0, quota = 0; try { const e = await navigator.storage.estimate(); quota = e.quota || 0; free = Math.max(0, quota - (e.usage || 0)); } catch (e) {}
-    $('space').textContent = T('space', { u: O.size(used) }) + (free ? ' · ' + T('free', { f: O.size(free) }) : '');
-    $('meter').style.width = quota ? Math.min(100, Math.max(1, used / quota * 100)) + '%' : '0';
+    const mus = ls.get('off:mushaf', null) ? MUSHAF_SZ : 0;   // المصحف المحفوظ يُحسب في المساحة
+    $('space').textContent = T('space', { u: used + mus ? O.size(used + mus) : '0 ' + T('mb') });
+    $('clearB').disabled = !(Object.keys(it).length || mus);
     const last = ls.get('off:last', null), l = last && (LISTS[last.g] || []).find(t => t.u === last.u);
     $('resumeR').hidden = !l; if (l) { const p = O.pos()[l.u]; $('resumeB').textContent = '▶ ' + T('resume') + ': ' + l.t + (l.r ? ' · ' + l.r : '') + (p ? ' (' + fmt(p) + ')' : ''); $('resumeB').onclick = () => play(last.g, LISTS[last.g].indexOf(l)); }
   }
@@ -166,7 +160,12 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
   function mark() { document.querySelectorAll('ul.tr li').forEach(li => li.classList.toggle('on', !!cur && li.dataset.g === cur.g && +li.dataset.i === cur.i)); }
 
   /* ---------- المصحف والتفسير بدون إنترنت ---------- */
-  const KEEP = 'trtel-keep-v1';
+  const KEEP = 'trtel-keep-v1', MUSHAF_SZ = 9e6;
+  /* مسح جميع التنزيلات: التلاوات المحفوظة والمصحف (المفضلة تبقى قائمةً بلا ملفات)، بعد تأكيد */
+  $('clearB').onclick = async () => { if (!confirm(T('clearQ'))) return;
+    const us = Object.keys(O.items()); if (us.length) await O.remove(us);
+    if (ls.get('off:mushaf', null)) { ls.set('off:mushaf', null); try { const c = await caches.open(KEEP); for (const r of await c.keys()) if (/\/(mushaf|quran-tr)[./]/.test(new URL(r.url).pathname)) await c.delete(r); } catch (e) {} }
+    mushafState(); draw(); };
   function mushafState() { const m = ls.get('off:mushaf', null);
     $('mushafS').textContent = m ? T('mushafOk') + ' · ' + new Date(m.at).toLocaleDateString(document.documentElement.lang + '-u-nu-latn') : '';
     $('mushafBtn').textContent = m ? T('mushafRe') : T('mushafBtn'); $('mushafBtn').disabled = false;
@@ -188,6 +187,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     if (L) urls.push(L + 'mushaf.html');
     for (let n = 1; n <= 604; n++) urls.push('mushaf/p/' + n + '.json');
     for (let n = 1; n <= 114; n++) urls.push('mushaf/t/' + n + '.json');
+    for (let n = 1; n <= 114; n++) urls.push('mushaf/i/' + n + '.json', 'mushaf/ic/' + n + '.json');   // نص النسخ والمشاركة بالتشكيل وبدونه (أيوب 2026-12-11)
     const ks = await trKeys(); if (ks.length) urls.push('/quran-tr/index.json');
     ks.forEach(k => { for (let n = 1; n <= 114; n++) urls.push('/quran-tr/' + k + '/' + n + '.json'); });
     // سكربتات صفحة المصحف بلغة الزائر (مثل i18n/<code>.js بإصدارها)

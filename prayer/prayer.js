@@ -858,14 +858,14 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     waT = setTimeout(webAdh, Math.min(2147000000, Math.max(2000, w.nx - Date.now() + 500)));
   }
   /* ومضة ذكر: إطار صغير بسطر الذكر أعلى الصفحة يختفي بعد 15 ثانية، واللون الأحمر يتحرك على الكتابة، ولغير العربية المعنى تحته.
-     إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. لا يظهر من 23:00 إلى 05:00. النصوص تُجلب عند أول ظهور فقط. */
+     إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (أيوب 2026-12-11). النصوص تُجلب عند أول ظهور فقط. */
   const DK_R = [[22, 30], [11, 17], [5, 8], [2, 3]], DK_MS = 15000;
   let dkT = 0, dkD = null, dkEl = null, dkLast = -1;
   function webDhikr() {
     clearTimeout(dkT); dkT = 0;
     if (NATIVE || !P.dk) return;
     const r = DK_R[+P.dkRate >= 0 && +P.dkRate < 4 ? +P.dkRate : 1], per = r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1));
-    dkT = setTimeout(() => { const h = new Date().getHours(); if (h >= 5 && h < 23) dkShow(); webDhikr(); }, 18 * 3600000 / per * (0.7 + Math.random() * 0.6));
+    dkT = setTimeout(() => { dkShow(); webDhikr(); }, 18 * 3600000 / per * (0.7 + Math.random() * 0.6));
   }
   function dkLoad() {
     if (dkD) return Promise.resolve(dkD);

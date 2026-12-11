@@ -14,7 +14,7 @@
    الخفة: لا مؤقتات، والبيانات تُجلب عند فتح القسم فقط، والشروح عند طلبها أو عند أول بحث، ولا يُحفظ إلا العدد الذي يختاره المستخدم. */
 (function(){var d=document.documentElement,t;try{var p=parent!==window&&parent.document.documentElement;
   if(p){if(p.dataset.theme)d.dataset.theme=p.dataset.theme;if(p.dataset.skin)d.dataset.skin=p.dataset.skin;return;}
-  t=localStorage.getItem('theme')||'blue';}catch(e){t='blue';}
+  t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':'dark');}catch(e){t='dark';}
   d.dataset.theme=t==='dark'||t==='black'?'dark':'light';if(t==='blue'||t==='black')d.dataset.skin=t;})();
 </script>
 <style>

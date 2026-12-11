@@ -95,7 +95,8 @@
   "pr_nowT": "È l'ora della preghiera di {p}", "pr_ntWeb": "Notifica all’adhan finché il sito è aperto", "pr_ntBlk": "Le notifiche sono bloccate per questo sito. Puoi consentirle nelle impostazioni del browser.", "pr_wp": "Anche quando il sito è chiuso", "pr_wpD": "Ricevi la notifica dell’adhan anche dopo aver chiuso il sito e il browser. Per inviarla, l’indirizzo di notifica del tuo browser e la tua città vengono conservati sul server di Tartil e cancellati quando disattivi questa opzione.", "pr_wpIos": "Su iPhone, prima aggiungi Tartil alla schermata Home:\n1. Tocca il pulsante Condividi ⬆️ in basso in Safari\n2. Scegli «Aggiungi alla schermata Home»\n3. Apri Tartil dalla sua nuova icona e attiva la notifica",
   "pr_wpFail": "Impossibile attivarla. Riprova.", "pr_ntAdh": "Ricordi del mattino e della sera", "pr_ntAdhD": "Un promemoria mezz’ora prima del sorgere del sole e prima del maghrib; scompare dopo un’ora e mezza.", "pr_dt": "Ora e data", "pr_dk": "Un momento di dhikr", "pr_dkD": "Brevi dhikr che compaiono durante il giorno e scompaiono da soli",
   "pr_dkRate": "Volte al giorno", "pr_dkTr": "Testo del dhikr", "pr_dkTrAr": "Solo arabo", "pr_dkTrBoth": "Arabo con significato", "pr_rm1": "Primo promemoria prima della preghiera", "pr_rm2": "Secondo promemoria prima della preghiera",
-  "pr_rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli", "pr_rmB": "Prima dell’adhan:", "pr_rmP": "Preghiere", "pr_rmT": "Preparati alla preghiera di {p}", "pr_rmL": "Mancano {t} all’adhan di {p}"
+  "pr_rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli", "pr_rmB": "Prima dell’adhan:", "pr_rmP": "Preghiere", "pr_rmT": "Preparati alla preghiera di {p}", "pr_rmL": "Mancano {t} all’adhan di {p}",
+  "helpH": "Aiutaci a far conoscere il sito"
  },
  "m": {
     "zm": "Dimensione testo", "zmOut": "Più piccolo", "zmIn": "Più grande", "barShow": "Mostra barra",
@@ -224,7 +225,7 @@
   "prev": "Precedente",
   "next": "Successiva",
   "mushafH": "Mushaf e tafsir",
-  "mushafD": "Le pagine del mushaf, il tafsir e la ricerca (circa 7 MB), con la traduzione dei significati scelta per la tua lingua.",
+  "mushafD": "Le pagine del mushaf, il tafsir e la ricerca (circa 9 MB), con la traduzione dei significati scelta per la tua lingua.",
   "mushafBtn": "Salva il mushaf offline",
   "mushafOk": "Il mushaf è salvato sul dispositivo",
   "mushafP": "Salvataggio del mushaf… {p}%",

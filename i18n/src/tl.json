@@ -95,7 +95,8 @@
   "pr_nowT": "Oras na ng salah ng {p}", "pr_ntWeb": "Abiso sa oras ng adhan habang bukas ang site", "pr_ntBlk": "Naka-block ang mga abiso para sa site na ito. Maaari mong payagan ang mga ito sa mga setting ng browser.", "pr_wp": "Kahit sarado ang site", "pr_wpD": "Matatanggap mo ang abiso ng adhan kahit naisara mo na ang site at ang browser. Para maipadala ito, iniingatan sa server ng Tartil ang notification address ng iyong browser at ang iyong lungsod, at binubura ang mga ito kapag pinatay mo ito.", "pr_wpIos": "Sa iPhone, idagdag muna ang Tartil sa iyong Home Screen:\n1. I-tap ang Share button ⬆️ sa ibaba ng Safari\n2. Piliin ang “Add to Home Screen”\n3. Buksan ang Tartil mula sa bago nitong icon at i-on ang abiso",
   "pr_wpFail": "Hindi ito ma-on. Pakisubukang muli.", "pr_ntAdh": "Mga dhikr sa umaga at gabi", "pr_ntAdhD": "Paalala kalahating oras bago sumikat ang araw at bago ang Maghrib; nawawala pagkalipas ng isa’t kalahating oras.", "pr_dt": "Oras at petsa", "pr_dk": "Sandali ng Dhikr", "pr_dkD": "Maiikling dhikr na lumalabas sa maghapon at kusang nawawala",
   "pr_dkRate": "Ilang beses bawat araw", "pr_dkTr": "Teksto ng dhikr", "pr_dkTrAr": "Arabic lamang", "pr_dkTrBoth": "Arabic na may kahulugan", "pr_rm1": "Unang paalala bago ang salah", "pr_rm2": "Pangalawang paalala bago ang salah",
-  "pr_rmD": "Maghanda para sa salah, bago ang adhan sa oras na pipiliin mo", "pr_rmB": "Bago ang adhan nang", "pr_rmP": "Mga salah", "pr_rmT": "Maghanda para sa salah ng {p}", "pr_rmL": "{t} na lang bago ang adhan ng {p}"
+  "pr_rmD": "Maghanda para sa salah, bago ang adhan sa oras na pipiliin mo", "pr_rmB": "Bago ang adhan nang", "pr_rmP": "Mga salah", "pr_rmT": "Maghanda para sa salah ng {p}", "pr_rmL": "{t} na lang bago ang adhan ng {p}",
+  "helpH": "Tumulong sa pagpapalaganap ng website"
  },
  "m": {
     "zm": "Laki ng teksto", "zmOut": "Paliitin", "zmIn": "Palakihin", "barShow": "Ipakita ang toolbar",
@@ -224,7 +225,7 @@
   "prev": "Nakaraan",
   "next": "Susunod",
   "mushafH": "Mushaf at tafsir",
-  "mushafD": "Ang mga pahina ng mushaf, tafsir at paghahanap (mga 7 MB), kasama ang salin ng kahulugan na pinili para sa iyong wika.",
+  "mushafD": "Ang mga pahina ng mushaf, tafsir at paghahanap (mga 9 MB), kasama ang salin ng kahulugan na pinili para sa iyong wika.",
   "mushafBtn": "I-save ang mushaf offline",
   "mushafOk": "Naka-save ang mushaf sa iyong device",
   "mushafP": "Sine-save ang mushaf… {p}%",

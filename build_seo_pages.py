@@ -303,7 +303,7 @@ CSS += """
 html:not([lang="ar"]) h1,html:not([lang="ar"]) h2,html:not([lang="ar"]) header.top .brand{font-family:var(--body),system-ui,sans-serif}
 html:not([lang="ar"]) h1{font-size:26px}html:not([lang="ar"]) h2{font-size:19px}"""
 
-HEAD_JS = "(function(){try{var t=localStorage.getItem('theme'),d=document.documentElement;if(t==='dark'||t==='gold'||t==='black')d.setAttribute('data-theme','dark');if(t==='black')d.setAttribute('data-skin','black');}catch(e){}})();"
+HEAD_JS = "(function(){try{var t=localStorage.getItem('theme'),d=document.documentElement;if(!t&&!localStorage.getItem('prayer'))t='dark';if(t==='dark'||t==='gold'||t==='black')d.setAttribute('data-theme','dark');if(t==='black')d.setAttribute('data-skin','black');}catch(e){}})();"
 PLAY_JS = """(function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null,srv=true;
 function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;au.dataset.f='';au.src=(srv&&u.indexOf(A)===0)?S+u.slice(A.length):u;au.play().catch(function(){});}

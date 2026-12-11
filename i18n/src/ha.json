@@ -96,7 +96,8 @@
   "pr_nowT": "Lokacin sallar {p} ya yi", "pr_ntWeb": "Sanarwa a lokacin kiran sallah muddin shafin yana buɗe", "pr_ntBlk": "An toshe sanarwa ga wannan shafin. Za ka iya ba da izini a cikin saitunan burauzarka.", "pr_wp": "Ko da shafin yana rufe", "pr_wpD": "Sanarwar kiran sallah za ta zo maka ko bayan ka rufe shafin da burauzar. Ana adana adireshin sanarwar burauzarka da garinka a sabar Tartil don aiko da sanarwar, kuma ana goge su idan ka kashe wannan.", "pr_wpIos": "A iPhone, da farko ka ƙara Tartil zuwa Allon Gida:\n1. Taɓa maɓallin Raba ⬆️ a ƙasan Safari\n2. Zaɓi «Ƙara zuwa Allon Gida»\n3. Buɗe Tartil daga sabuwar alamarsa ka kunna sanarwar",
   "pr_wpFail": "Ba a iya kunnawa ba. Ka sake gwadawa.", "pr_ntAdh": "Zikiran safiya da maraice", "pr_ntAdhD": "Tunatarwa rabin sa’a kafin fitowar rana da kafin Magariba; tana ɓacewa bayan sa’a ɗaya da rabi.", "pr_dt": "Lokaci da kwanan wata", "pr_dk": "Lokacin zikiri", "pr_dkD": "Gajerun zikirai da suke bayyana a cikin yini sannan su ɓace da kansu",
   "pr_dkRate": "Sau nawa a rana", "pr_dkTr": "Rubutun zikiri", "pr_dkTrAr": "Larabci kawai", "pr_dkTrBoth": "Larabci tare da ma’ana", "pr_rm1": "Tunatarwa ta farko kafin sallah", "pr_rm2": "Tunatarwa ta biyu kafin sallah",
-  "pr_rmD": "Shirya don sallah, kafin kiran sallah da lokacin da ka zaɓa", "pr_rmB": "Kafin kiran sallah da", "pr_rmP": "Salloli", "pr_rmT": "Shirya don sallar {p}", "pr_rmL": "Saura {t} zuwa kiran sallar {p}"
+  "pr_rmD": "Shirya don sallah, kafin kiran sallah da lokacin da ka zaɓa", "pr_rmB": "Kafin kiran sallah da", "pr_rmP": "Salloli", "pr_rmT": "Shirya don sallar {p}", "pr_rmL": "Saura {t} zuwa kiran sallar {p}",
+  "helpH": "Taimaka wajen yaɗa shafin"
  },
  "m": {
     "zm": "Girman rubutu", "zmOut": "Ƙarami", "zmIn": "Babba", "barShow": "Nuna sandar kayan aiki",
@@ -225,7 +226,7 @@
   "prev": "Na baya",
   "next": "Na gaba",
   "mushafH": "Mushafi da tafsiri",
-  "mushafD": "Shafukan Mushafi, tafsiri da bincike (kusan 7 MB), tare da fassarar ma’anoni da aka zaɓa don harshenka.",
+  "mushafD": "Shafukan Mushafi, tafsiri da bincike (kusan 9 MB), tare da fassarar ma’anoni da aka zaɓa don harshenka.",
   "mushafBtn": "Adana Mushafi don amfani ba tare da intanet ba",
   "mushafOk": "An adana Mushafi a na’urarka",
   "mushafP": "Ana adana Mushafi… {p}%",

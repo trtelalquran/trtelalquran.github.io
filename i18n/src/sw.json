@@ -96,7 +96,8 @@
   "pr_nowT": "Wakati wa swala ya {p} umefika", "pr_ntWeb": "Arifa wakati wa adhana maadamu tovuti iko wazi", "pr_ntBlk": "Arifa zimezuiwa kwa tovuti hii. Unaweza kuziruhusu katika mipangilio ya kivinjari.", "pr_wp": "Hata tovuti ikiwa imefungwa", "pr_wpD": "Utapata arifa ya adhana hata baada ya kufunga tovuti na kivinjari. Ili kuituma, anwani ya arifa ya kivinjari chako na mji wako huhifadhiwa kwenye seva ya Tartil, na hufutwa unapozima chaguo hili.", "pr_wpIos": "Kwenye iPhone, kwanza ongeza Tartil kwenye Skrini ya Mwanzo:\n1. Gusa kitufe cha Kushiriki ⬆️ chini ya Safari\n2. Chagua «Ongeza kwenye Skrini ya Mwanzo»\n3. Fungua Tartil kupitia aikoni yake mpya na uwashe arifa",
   "pr_wpFail": "Imeshindikana kuwasha. Tafadhali jaribu tena.", "pr_ntAdh": "Adhkari za asubuhi na jioni", "pr_ntAdhD": "Ukumbusho nusu saa kabla ya jua kuchomoza na kabla ya Magharibi; hutoweka baada ya saa moja na nusu.", "pr_dt": "Saa na tarehe", "pr_dk": "Muda wa dhikri", "pr_dkD": "Dhikri fupi zinazoonekana mchana na kutoweka zenyewe",
   "pr_dkRate": "Mara ngapi kwa siku", "pr_dkTr": "Maandishi ya dhikri", "pr_dkTrAr": "Kiarabu pekee", "pr_dkTrBoth": "Kiarabu pamoja na maana", "pr_rm1": "Ukumbusho wa kwanza kabla ya swala", "pr_rm2": "Ukumbusho wa pili kabla ya swala",
-  "pr_rmD": "Jiandae kwa swala, kabla ya adhana kwa muda utakaochagua", "pr_rmB": "Kabla ya adhana kwa", "pr_rmP": "Swala", "pr_rmT": "Jiandae kwa swala ya {p}", "pr_rmL": "Zimebaki {t} hadi adhana ya {p}"
+  "pr_rmD": "Jiandae kwa swala, kabla ya adhana kwa muda utakaochagua", "pr_rmB": "Kabla ya adhana kwa", "pr_rmP": "Swala", "pr_rmT": "Jiandae kwa swala ya {p}", "pr_rmL": "Zimebaki {t} hadi adhana ya {p}",
+  "helpH": "Saidia kueneza tovuti hii"
  },
  "m": {
     "zm": "Ukubwa wa maandishi", "zmOut": "Punguza", "zmIn": "Ongeza", "barShow": "Onyesha upau",
@@ -225,7 +226,7 @@
   "prev": "Kilichotangulia",
   "next": "Kinachofuata",
   "mushafH": "Msahafu na tafsir",
-  "mushafD": "Kurasa za msahafu, tafsir na utafutaji (karibu 7 MB), pamoja na tafsiri ya maana iliyochaguliwa kwa lugha yako.",
+  "mushafD": "Kurasa za msahafu, tafsir na utafutaji (karibu 9 MB), pamoja na tafsiri ya maana iliyochaguliwa kwa lugha yako.",
   "mushafBtn": "Hifadhi msahafu bila intaneti",
   "mushafOk": "Msahafu umehifadhiwa kwenye kifaa chako",
   "mushafP": "Inahifadhi msahafu… {p}%",
