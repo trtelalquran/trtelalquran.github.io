@@ -1,0 +1,52 @@
+name: Site audit
+# فحص شهري للموقع (بلا رصيد API): الروابط الداخلية المكسورة، وشريحة متناوبة من الروابط الخارجية،
+# والصفحات الناقصة سيو أو ترجمة، والعناوين المكررة في اللغة نفسها، وفحص الآيات والترجمات (prepublish).
+# إن وُجدت مشكلات يفتح Issue واحدة بوسم audit مسندة لأيوب (أو يحدّث المفتوحة)، وتُغلق وحدها حين ينظف الفحص.
+on:
+  schedule:
+    - cron: '0 6 1 * *'   # أول كل شهر 9:00 الرياض
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: site-audit, cancel-in-progress: false }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Audit
+        id: a
+        run: |
+          set +e
+          python .github/ai/site_audit.py --report audit.md
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          cat audit.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Report
+        uses: actions/github-script@v7
+        env: { RC: '${{ steps.a.outputs.rc }}' }
+        with:
+          script: |
+            const fs = require('fs');
+            const label = 'audit', { owner, repo } = context.repo;
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            let body = fs.existsSync('audit.md') ? fs.readFileSync('audit.md', 'utf8') : 'لم يكتمل الفحص.';
+            if (body.length > 60000) body = body.slice(0, 60000) + '\n\n… (البقية في سجل التشغيل)';
+            body += `\n\n[سجل التشغيل](${run})`;
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label })).data;
+            if (process.env.RC !== '0') {
+              if (open.length) {
+                await github.rest.issues.update({ owner, repo, issue_number: open[0].number, body });
+                await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body: 'حُدّث بنتيجة الفحص الجديد.' });
+              } else {
+                try { await github.rest.issues.getLabel({ owner, repo, name: label }); }
+                catch (e) { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'fbca04' }); }
+                await github.rest.issues.create({ owner, repo, title: 'ترتيل: نتيجة الفحص الشهري للموقع', body, labels: [label], assignees: ['ama470'] });
+              }
+            } else if (open.length) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: open[0].number, body: `الفحص الشهري نظيف الآن. [السجل](${run})` });
+              await github.rest.issues.update({ owner, repo, issue_number: open[0].number, state: 'closed' });
+            }
