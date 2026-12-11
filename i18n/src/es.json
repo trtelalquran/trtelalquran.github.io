@@ -162,7 +162,6 @@
    "navL": "Menú",
    "nvMy": "Descargas",
    "soonT": "Tartil próximamente, si Allah quiere, en Google Play y Android Auto",
-  "helpH": "Ayuda a difundir el sitio web",
   "altD": "Si no puedes abrir trtel.vip, el mismo sitio, con todo su contenido, funciona desde estos dos enlaces:",
     "pr_h": "Horarios de oración", "pr_show": "Mostrar los horarios de oración", "pr_city": "Ciudad", "pr_here": "Mi ubicación actual", "pr_search": "Busca tu ciudad", "pr_none": "Sin resultados",
     "pr_asr": "Hora del Asr", "pr_asrStd": "Estándar (shafií, malikí, hanbalí)", "pr_asrHan": "Hanafí", "pr_method": "Método de cálculo", "pr_auto": "Automático según el país", "pr_fajr": "Fayr",
@@ -250,7 +249,6 @@
   "shBy": "Añadir «a través del sitio web Tartil»",
   "shByL": "a través del sitio web Tartil",
   "creditIm": "Texto copiado y compartido en ortografía árabe estándar: Tanzil Quran Text (Simple Minimal y Simple Clean, versión 1.1) de Tanzil.net, con licencia CC BY 3.0, sin modificaciones.",
-  "shHelp2": "Ayuda a difundir el sitio web.",
   "shImgTo": "La imagen llega hasta la aleya {a} para que se vea nítida; el texto admite cualquier número de aleyas."
   },
   "x": {

@@ -163,7 +163,6 @@
   "navL": "Meny",
   "nvMy": "Nedladdat",
   "soonT": "Tartil kommer snart, om Allah vill, till Google Play och Android Auto",
-  "helpH": "Hjälp till att sprida webbplatsen",
   "altD": "Om trtel.vip inte öppnas för dig fungerar samma webbplats med allt innehåll via dessa två länkar:",
   "pr_h": "Bönetider", "pr_show": "Visa bönetider", "pr_city": "Stad", "pr_here": "Min nuvarande plats", "pr_search": "Sök efter din stad", "pr_none": "Inga resultat",
   "pr_asr": "Asr-tid", "pr_asrStd": "Standard (shafi, maliki, hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Beräkningsmetod", "pr_auto": "Automatiskt efter land", "pr_fajr": "Fajr",
@@ -251,7 +250,6 @@
   "shBy": "Lägg till ”via webbplatsen Tartil”",
   "shByL": "via webbplatsen Tartil",
   "creditIm": "Kopierad och delad arabisk text i standardstavning: Tanzil Quran Text (Simple Minimal och Simple Clean, version 1.1) från Tanzil.net, licens CC BY 3.0, oförändrad.",
-  "shHelp2": "Hjälp till att sprida webbplatsen.",
   "shImgTo": "Bilden visar upp till vers {a} så att den förblir tydlig; texten kan innehålla valfritt antal verser."
  },
  "x": {

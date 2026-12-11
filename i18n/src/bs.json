@@ -84,7 +84,6 @@
   "navL": "Meni",
   "nvMy": "Preuzimanja",
   "soonT": "Tartil uskoro, ako Bog da, na Google Playu i Android Autu",
-  "helpH": "Pomozite u širenju stranice",
   "altD": "Ako vam se trtel.vip ne otvara, ista stranica sa svim sadržajem radi i preko ova dva linka:",
   "pr_h": "Namaska vremena", "pr_show": "Prikaži namaska vremena", "pr_city": "Grad", "pr_here": "Moja trenutna lokacija", "pr_search": "Potražite svoj grad", "pr_none": "Nema rezultata",
   "pr_asr": "Vrijeme ikindije", "pr_asrStd": "Standardno (šafijski, malikijski, hanbelijski)", "pr_asrHan": "Hanefijski", "pr_method": "Metoda računanja", "pr_auto": "Automatski prema državi", "pr_fajr": "Sabah",
@@ -126,7 +125,6 @@
   "shBy": "Dodaj „putem stranice Tartil“",
   "shByL": "putem stranice Tartil",
   "creditIm": "Kopirani i podijeljeni arapski tekst u standardnom pravopisu: Tanzil Quran Text (Simple Minimal i Simple Clean, verzija 1.1) sa Tanzil.net, pod licencom CC BY 3.0, bez izmjena.",
-  "shHelp2": "Pomozite u širenju stranice.",
   "shImgTo": "Slika ide do ajeta {a} kako bi ostala čitljiva, a tekst može obuhvatiti bilo koji broj ajeta."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1. h. g.", "sel": "Odabrano iz $1 sura, počevši od", "tarawih": "Teravije u Poslanikovoj džamiji", "recited": "Proučeni Mushaf", "haramain": "Mushaf dvaju Harema", "incomplete": "Nepotpuni Mushaf"},

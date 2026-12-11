@@ -85,7 +85,6 @@
   "navL": "Menyu",
   "nvMy": "Yuklanmalarim",
   "soonT": "Tartil tez orada, Alloh xohlasa, Google Play va Android Auto’da",
-  "helpH": "Saytni tarqatishga yordam bering",
   "altD": "Agar trtel.vip sizda ochilmasa, xuddi shu sayt barcha imkoniyatlari bilan quyidagi ikki havola orqali ishlaydi:",
   "pr_h": "Namoz vaqtlari", "pr_show": "Namoz vaqtlarini ko‘rsatish", "pr_city": "Shahar", "pr_here": "Hozirgi joylashuvim", "pr_search": "Shahringizni qidiring", "pr_none": "Natija yo‘q",
   "pr_asr": "Asr vaqti", "pr_asrStd": "Odatiy (Shofe’iy, Molikiy, Hanbaliy)", "pr_asrHan": "Hanafiy", "pr_method": "Hisoblash usuli", "pr_auto": "Mamlakatga qarab avtomatik", "pr_fajr": "Bomdod",
@@ -127,7 +126,6 @@
   "shBy": "«Tartil sayti orqali» yozuvini qoʻshish",
   "shByL": "Tartil sayti orqali",
   "creditIm": "Nusxa olinadigan va ulashiladigan oddiy imlodagi arabcha matn: Tanzil.net saytidagi Tanzil Quran Text (Simple Minimal va Simple Clean, 1.1-versiya), CC BY 3.0 litsenziyasi asosida, oʻzgarishsiz.",
-  "shHelp2": "Saytni tarqatishga yordam bering.",
   "shImgTo": "Rasm tiniq chiqishi uchun {a}-oyatgacha olinadi, matnda esa oyatlar soni cheklanmagan."
  },
  "x": {"surah": "{s} surasi", "comma": ",", "ah": "$1 h.", "sel": "$1 ta suradan tanlanganlar, birinchisi", "tarawih": "Masjidi Nabaviy tarovehlari", "recited": "Tilovat qilingan musʼhaf", "haramain": "Haramayn musʼhafi", "incomplete": "Toʻliq boʻlmagan musʼhaf"},

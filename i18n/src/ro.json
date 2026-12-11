@@ -83,7 +83,6 @@
   "navL": "Meniu",
   "nvMy": "Descărcări",
   "soonT": "Tartil în curând, cu voia lui Allah, pe Google Play și Android Auto",
-  "helpH": "Ajută la răspândirea site-ului",
   "altD": "Dacă nu reușești să deschizi trtel.vip, același site, cu tot conținutul său, funcționează și la aceste două linkuri:",
   "pr_h": "Timpii de rugăciune", "pr_show": "Afișează timpii de rugăciune", "pr_city": "Oraș", "pr_here": "Locația mea actuală", "pr_search": "Căutați orașul dvs.", "pr_none": "Niciun rezultat",
   "pr_asr": "Timpul pentru Asr", "pr_asrStd": "Standard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Metoda de calcul", "pr_auto": "Automat după țară", "pr_fajr": "Fajr",
@@ -125,7 +124,6 @@
   "shBy": "Adaugă „prin site-ul Tartil”",
   "shByL": "prin site-ul Tartil",
   "creditIm": "Textul arab copiat și distribuit în ortografie standard: Tanzil Quran Text (Simple Minimal și Simple Clean, versiunea 1.1) de pe Tanzil.net, sub licența CC BY 3.0, nemodificat.",
-  "shHelp2": "Ajută la răspândirea site-ului.",
   "shImgTo": "Imaginea merge până la versetul {a} ca să rămână clară; textul acceptă oricâte versete."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selecție din $1 sure, începând cu", "tarawih": "Tarawih în Moscheea Profetului", "recited": "Mushaf recitat", "haramain": "Mushaful celor Două Moschei Sfinte", "incomplete": "Mushaf incomplet"},

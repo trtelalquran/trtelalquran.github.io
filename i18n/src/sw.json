@@ -84,7 +84,6 @@
   "navL": "Menyu",
   "nvMy": "Vipakuliwa",
   "soonT": "Tartil inakuja hivi karibuni, Inshallah, kwenye Google Play na Android Auto",
-  "helpH": "Saidia kueneza tovuti hii",
   "altD": "Ikiwa trtel.vip haifunguki kwako, tovuti hiyo hiyo pamoja na kila kilichomo inafanya kazi kupitia viungo hivi viwili:",
   "pr_h": "Nyakati za swala", "pr_show": "Onyesha nyakati za swala", "pr_city": "Mji", "pr_here": "Mahali nilipo sasa", "pr_search": "Tafuta mji wako", "pr_none": "Hakuna matokeo",
   "pr_asr": "Wakati wa Alasiri", "pr_asrStd": "Kawaida (Shafii, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Njia ya kukokotoa", "pr_auto": "Kiotomatiki kulingana na nchi", "pr_fajr": "Alfajiri",
@@ -126,7 +125,6 @@
   "shBy": "Ongeza «kupitia tovuti ya Tartil»",
   "shByL": "kupitia tovuti ya Tartil",
   "creditIm": "Maandishi ya Kiarabu yanayonakiliwa na kushirikiwa kwa hati ya kawaida: Tanzil Quran Text (Simple Minimal na Simple Clean, toleo 1.1) kutoka Tanzil.net, chini ya leseni CC BY 3.0, kama yalivyo bila kubadilishwa.",
-  "shHelp2": "Saidia kueneza tovuti hii.",
   "shImgTo": "Picha inafika hadi aya {a} ili ibaki wazi; maandishi yanaweza kuwa na idadi yoyote ya aya."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Machaguo kutoka sura $1, kuanzia na", "tarawih": "Tarawehe za Msikiti wa Mtume", "recited": "Msahafu uliosomwa", "haramain": "Msahafu wa Misikiti Miwili Mitukufu", "incomplete": "Msahafu usiokamilika"},

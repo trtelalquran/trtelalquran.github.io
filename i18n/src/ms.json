@@ -83,7 +83,6 @@
   "navL": "Menu",
   "nvMy": "Muat turun",
   "soonT": "Tartil akan datang tidak lama lagi, insya-Allah, di Google Play dan Android Auto",
-  "helpH": "Bantu sebarkan laman web ini",
   "altD": "Jika trtel.vip tidak dapat dibuka pada peranti anda, laman web yang sama dengan semua kandungannya boleh diakses melalui dua pautan ini:",
   "pr_h": "Waktu solat", "pr_show": "Papar waktu solat", "pr_city": "Bandar", "pr_here": "Lokasi semasa saya", "pr_search": "Cari bandar anda", "pr_none": "Tiada hasil",
   "pr_asr": "Waktu Asar", "pr_asrStd": "Biasa (Syafii, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Kaedah pengiraan", "pr_auto": "Automatik mengikut negara", "pr_fajr": "Subuh",
@@ -125,7 +124,6 @@
   "shBy": "Tambah “melalui laman web Tartil”",
   "shByL": "melalui laman web Tartil",
   "creditIm": "Teks Arab yang disalin dan dikongsi dalam ejaan imla'i: Tanzil Quran Text (Simple Minimal dan Simple Clean, versi 1.1) daripada Tanzil.net di bawah lesen CC BY 3.0, tanpa sebarang perubahan.",
-  "shHelp2": "Bantu sebarkan laman web ini.",
   "shImgTo": "Imej hanya sehingga ayat {a} supaya kekal jelas; teks boleh mengandungi sebarang bilangan ayat."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Pilihan daripada $1 surah, bermula dengan", "tarawih": "Tarawih Masjid Nabawi", "recited": "Mushaf Murattal", "haramain": "Mushaf Haramain", "incomplete": "Mushaf tidak lengkap"},

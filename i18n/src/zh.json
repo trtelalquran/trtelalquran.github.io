@@ -163,7 +163,6 @@
    "navL": "菜单",
    "nvMy": "我的下载",
    "soonT": "若真主意欲，Tartil 即将登陆 Google Play 和 Android Auto",
-  "helpH": "帮助推广本网站",
   "altD": "如果您无法打开 trtel.vip，可通过以下两个链接访问同一网站的全部内容：",
     "pr_h": "礼拜时间", "pr_show": "显示礼拜时间", "pr_city": "城市", "pr_here": "我的当前位置", "pr_search": "搜索您的城市", "pr_none": "没有结果",
     "pr_asr": "晡礼时间", "pr_asrStd": "通用（沙斐仪、马立克、罕百里）", "pr_asrHan": "哈乃斐", "pr_method": "计算方法", "pr_auto": "按国家自动选择", "pr_fajr": "晨礼",
@@ -251,7 +250,6 @@
   "shBy": "添加“来自 Tartil 网站”",
   "shByL": "来自 Tartil 网站",
   "creditIm": "复制和分享的常规拼写经文：Tanzil Quran Text（Simple Minimal 与 Simple Clean，1.1 版），来自 Tanzil.net，采用 CC BY 3.0 许可，原样未作改动。",
-  "shHelp2": "帮助推广本网站。",
   "shImgTo": "图片最多到第 {a} 节经文，以保持清晰；文字可包含任意数量的经文。"
   },
   "x": {

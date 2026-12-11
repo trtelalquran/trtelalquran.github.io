@@ -83,7 +83,6 @@
   "navL": "Menu",
   "nvMy": "Đã tải xuống",
   "soonT": "Tartil sắp ra mắt, insha Allah, trên Google Play và Android Auto",
-  "helpH": "Hãy giúp lan tỏa trang web",
   "altD": "Nếu bạn không mở được trtel.vip, chính trang web này với đầy đủ nội dung vẫn hoạt động qua hai liên kết sau:",
   "pr_h": "Giờ lễ nguyện", "pr_show": "Hiển thị giờ lễ nguyện", "pr_city": "Thành phố", "pr_here": "Vị trí hiện tại của tôi", "pr_search": "Tìm thành phố của bạn", "pr_none": "Không có kết quả",
   "pr_asr": "Giờ Asr", "pr_asrStd": "Thông thường (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Phương pháp tính", "pr_auto": "Tự động theo quốc gia", "pr_fajr": "Fajr",
@@ -125,7 +124,6 @@
   "shBy": "Thêm “qua trang web Tartil”",
   "shByL": "qua trang web Tartil",
   "creditIm": "Văn bản Ả Rập được sao chép và chia sẻ theo chính tả thông thường: Tanzil Quran Text (Simple Minimal và Simple Clean, phiên bản 1.1) từ Tanzil.net, giấy phép CC BY 3.0, không chỉnh sửa.",
-  "shHelp2": "Hãy giúp lan tỏa trang web.",
   "shImgTo": "Ảnh chỉ đến câu {a} để luôn rõ nét; văn bản thì không giới hạn số câu."
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Tuyển chọn từ $1 surah, bắt đầu bằng", "tarawih": "Tarawih tại Thánh đường Nabawi", "recited": "Mushaf xướng đọc", "haramain": "Mushaf Haramain", "incomplete": "Mushaf chưa hoàn chỉnh"},

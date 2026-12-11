@@ -83,7 +83,6 @@
   "navL": "Menu",
   "nvMy": "Download",
   "soonT": "Tartil presto, se Allah vuole, su Google Play e Android Auto",
-  "helpH": "Aiutaci a far conoscere il sito",
   "altD": "Se trtel.vip non si apre, lo stesso sito, con tutti i suoi contenuti, è disponibile tramite questi due link:",
   "pr_h": "Orari di preghiera", "pr_show": "Mostra gli orari di preghiera", "pr_city": "Città", "pr_here": "La mia posizione attuale", "pr_search": "Cerca la tua città", "pr_none": "Nessun risultato",
   "pr_asr": "Ora dell’Asr", "pr_asrStd": "Standard (sciafeita, malikita, hanbalita)", "pr_asrHan": "Hanafita", "pr_method": "Metodo di calcolo", "pr_auto": "Automatico in base al paese", "pr_fajr": "Fajr",
@@ -125,7 +124,6 @@
   "shBy": "Aggiungi «tramite il sito Tartil»",
   "shByL": "tramite il sito Tartil",
   "creditIm": "Testo arabo copiato e condiviso in grafia standard: Tanzil Quran Text (Simple Minimal e Simple Clean, versione 1.1) da Tanzil.net, con licenza CC BY 3.0, senza modifiche.",
-  "shHelp2": "Aiutaci a far conoscere il sito.",
   "shImgTo": "L’immagine arriva fino al versetto {a} per restare leggibile; il testo accetta qualsiasi numero di versetti."
  },
  "x": {"surah": "Sura ", "comma": ",", "ah": "$1 H", "sel": "Selezione di $1 sure, a partire da", "tarawih": "Tarawih della Moschea del Profeta", "recited": "Mushaf recitato", "haramain": "Mushaf delle Due Sacre Moschee", "incomplete": "Mushaf incompleto"},

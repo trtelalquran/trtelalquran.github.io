@@ -163,7 +163,6 @@
    "navL": "Menu",
    "nvMy": "Téléchargés",
    "soonT": "Tartil bientôt, in cha Allah, sur Google Play et Android Auto",
-  "helpH": "Aidez à faire connaître le site",
   "altD": "Si trtel.vip ne s’ouvre pas chez vous, le même site, avec tout son contenu, est accessible via ces deux liens :",
     "pr_h": "Heures de prière", "pr_show": "Afficher les heures de prière", "pr_city": "Ville", "pr_here": "Ma position actuelle", "pr_search": "Recherchez votre ville", "pr_none": "Aucun résultat",
     "pr_asr": "Heure de l’Asr", "pr_asrStd": "Standard (chafiite, malikite, hanbalite)", "pr_asrHan": "Hanafite", "pr_method": "Méthode de calcul", "pr_auto": "Automatique selon le pays", "pr_fajr": "Fajr",
@@ -251,7 +250,6 @@
   "shBy": "Ajouter « via le site Tartil »",
   "shByL": "via le site Tartil",
   "creditIm": "Texte arabe copié et partagé en graphie usuelle : Tanzil Quran Text (Simple Minimal et Simple Clean, version 1.1) de Tanzil.net, sous licence CC BY 3.0, sans modification.",
-  "shHelp2": "Aidez à faire connaître le site.",
   "shImgTo": "L’image s’arrête au verset {a} pour rester lisible ; le texte accepte n’importe quel nombre de versets."
   },
   "x": {
