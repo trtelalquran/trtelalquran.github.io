@@ -2,7 +2,8 @@ name: AI translation review
 # المراجعة الثانية الشهرية لترجمات الموقع بكل اللغات (اعتمدها أيوب 2026-12-11).
 # يوم 21 من كل شهر 9:00 الرياض، قبل تجدد رصيد API يوم 23، فيصرف المتبقي على تحسين الترجمات القائمة:
 # مراجع يقترح تصحيح الأخطاء الحقيقية فقط، ثم مدقق مستقل يقبل أو يرفض، ثم فحص المتغيرات وإعادة بناء ملفات اللغات،
-# ثم PR باسم أيوب فيه جدول بكل تصحيح (كان/صار/السبب). لا يمس الآيات ولا الأحاديث ولا الأذكار.
+# ثم يُدفع إلى main مباشرة (قاعدة الموقع: يُدمج فورًا؛ Actions لا يُسمح له بفتح PR)، مع Issue باسم أيوب فيه جدول بكل تصحيح
+# (كان/صار/السبب). إن تحرك main أثناء التشغيل وتعذّر الدفع يبقى في فرع ai/review-… ويُذكر في الـIssue. لا يمس الآيات ولا الأحاديث ولا الأذكار.
 # الحالة في .github/ai/review_state.json: بعد أول مراجعة كاملة لا يُراجع إلا ما تغيّر، وما لم يتسع له السقف يكمل الشهر القادم.
 on:
   schedule:
@@ -13,7 +14,6 @@ on:
       lang: { description: 'لغات محددة (fr,de) أو فارغ للكل', default: '' }
 permissions:
   contents: write
-  pull-requests: write
   issues: write
 concurrency: { group: ai-review, cancel-in-progress: false }
 jobs:
@@ -53,30 +53,28 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "المراجعة الثانية الشهرية للترجمات $(date +%Y-%m)"
+          if git push -q origin HEAD:main; then echo "pushed=main" >> "$GITHUB_OUTPUT"; exit 0; fi
           b="ai/review-$(date +%Y%m%d-%H%M)"
-          git push origin "HEAD:refs/heads/$b"
+          git push -q origin "HEAD:refs/heads/$b"
           echo "branch=$b" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ai-review-report, path: /tmp/ai-review.md, if-no-files-found: ignore }
-      - name: Open PR
-        if: always() && steps.commit.outputs.branch != ''
+      - name: Report issue
+        if: always() && steps.rv.outcome != 'skipped'
         uses: actions/github-script@v7
         env:
           BRANCH: ${{ steps.commit.outputs.branch }}
+          PUSHED: ${{ steps.commit.outputs.pushed }}
         with:
           script: |
             const fs = require('fs');
             let body = fs.existsSync('/tmp/ai-review.md') ? fs.readFileSync('/tmp/ai-review.md', 'utf8') : 'لم يكتمل التشغيل، راجع السجل.';
-            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const base = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}`;
+            const run = `${base}/actions/runs/${context.runId}`;
             if (body.length > 60000) body = body.slice(0, 60000) + `\n\n… التقرير كاملًا في مرفقات [سجل التشغيل](${run}).`;
+            if (process.env.PUSHED) body += '\n\n✓ دُفعت التصحيحات إلى main ونُشرت.';
+            else if (process.env.BRANCH) body += `\n\n⚠ تحرك main أثناء التشغيل فبقيت التصحيحات في الفرع ${process.env.BRANCH}: ${base}/compare/main...${process.env.BRANCH}`;
             body += `\n\n[سجل التشغيل](${run})`;
-            let n;
-            try {
-              n = (await github.rest.pulls.create({ ...context.repo, head: process.env.BRANCH, base: 'main',
-                title: 'المراجعة الثانية الشهرية للترجمات', body })).data.number;
-            } catch (e) {
-              n = (await github.rest.issues.create({ ...context.repo, title: 'مراجعة الترجمات جاهزة في فرع ' + process.env.BRANCH,
-                body: body + `\n\nافتح PR من الفرع: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/compare/main...${process.env.BRANCH}` })).data.number;
-            }
-            await github.rest.issues.addAssignees({ ...context.repo, issue_number: n, assignees: ['ama470'] });
+            await github.rest.issues.create({ ...context.repo, title: 'ترتيل: المراجعة الثانية الشهرية للترجمات',
+              body, assignees: ['ama470'] });
