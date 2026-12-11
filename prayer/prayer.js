@@ -573,7 +573,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         if (k === 'wp') { delete P.wpErr; save(); return wpSync(); }
         save();
       };
-      [setBox, genBox, ntBox, prsBox, document.getElementById('nqBox')].forEach(b => b && b.addEventListener('change', onChg));
+      [setBox, genBox, ntBox, prsBox, document.getElementById('nqBox'), document.getElementById('ngBox')].forEach(b => b && b.addEventListener('change', onChg));
       if (prsBox) prsBox.addEventListener('click', e => { if (e.target.closest('.cbtn')) openCity(); });
       if (ntBox) ntBox.addEventListener('click', e => { if (!e.target.closest('#wpTest')) return; const b = e.target.closest('#wpTest'); b.disabled = true;
         navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(sub => sub ? post('/test', { endpoint: sub.endpoint, delay: 60, ...wpPlace() }).then(() => 'تم الطلب، أغلق المتصفح الآن') : 'لا يوجد اشتراك في هذا المتصفح').catch(() => 'فشل الطلب').then(m => { b.textContent = m; }); });
@@ -615,21 +615,28 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         nqBox.innerHTML = q2;
         g += '<div class="row it" id="goNtq" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(t('ntPr')) + '<small>' + esc(t('ntOnN').replace(/[5৫٥۵]/, d => d.replace(/./, c => String.fromCharCode(c.charCodeAt(0) - 5 + pt))).replace('{n}', pn)) + '</small></span><span aria-hidden="true" style="flex:none;color:var(--mut)">›</span></div>';
       } else g += q2;
+      /* أذكار الصباح والمساء: تظهر الخانة في نسخة التطبيق التي تعرف الإشعار فقط (TrtelNative.adhkar)، حتى لا تُفعَّل في نسخة قديمة بلا أثر */
+      if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (أيوب 2026-12-10)، افتراضيًا تنبيه العامة
       /* ومضة ذكر (أيوب 2026-12-10)، فوق المناسبات: صفحة إعداداته أصلية في التطبيق (DhikrActivity)؛ السطر يظهر للنسخة التي تعرفها فقط، واسمه ووصفه منها بلغة التطبيق */
       if (typeof NATIVE.dhikr === 'function') {
         let di = null;
         try { di = JSON.parse(NATIVE.dhikrInfo()); } catch (e) {}
         if (di) g += '<div class="row it" id="goDhk" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(di.t) + '<small>' + esc(di.d) + '</small></span><span aria-hidden="true" style="flex:none;color:var(--mut)">›</span></div>';
       }
-      g += item('ev', ev, t('ntEv'), t('ntEvD'));
-      if (ev) g += snd('esound', ES);
-      g += item('gen', gen, t('ntGen'), t('ntGenD'));
-      if (gen) g += snd('nsound', NS);
-      /* أذكار الصباح والمساء: تظهر الخانة في نسخة التطبيق التي تعرف الإشعار فقط (TrtelNative.adhkar)، حتى لا تُفعَّل في نسخة قديمة بلا أثر */
-      if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (أيوب 2026-12-10)، افتراضيًا تنبيه العامة
+      /* «الإشعارات العامة» (أيوب 2026-12-11): المناسبات أولًا ثم العامة في صفحة فرعية (ntg) بسطر واحد */
+      const ngBox = document.getElementById('ngBox');
+      let q3 = '';
+      q3 += item('ev', ev, t('ntEv'), t('ntEvD'));
+      if (ev) q3 += snd('esound', ES);
+      q3 += item('gen', gen, t('ntGen'), t('ntGenD'));
+      if (gen) q3 += snd('nsound', NS);
+      if (ngBox) { ngBox.innerHTML = q3; g += '<div class="row it" id="goNtg" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(t('ntGen')) + '<small>' + esc(t('ntOnN').replace(/[5৫٥۵]/, d => String.fromCharCode(d.charCodeAt(0) - 3)).replace('{n}', [ev, gen].filter(Boolean).length)) + '</small></span><span aria-hidden="true" style="flex:none;color:var(--mut)">›</span></div>'; }
+      else g += q3;
       if (ntBox) ntBox.innerHTML = g;
       const nq = document.getElementById('goNtq');
       if (nq) { nq.onclick = () => window.TrNav && TrNav('ntq'); nq.onkeydown = e => { if (e.key === 'Enter') nq.click(); }; }
+      const ng = document.getElementById('goNtg');
+      if (ng) { ng.onclick = () => window.TrNav && TrNav('ntg'); ng.onkeydown = e => { if (e.key === 'Enter') ng.click(); }; }
       const dk = document.getElementById('goDhk');
       if (dk) dk.onclick = () => { try { NATIVE.dhikr(); } catch (e) {} };
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
