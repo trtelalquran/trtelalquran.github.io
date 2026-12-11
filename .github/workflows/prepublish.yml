@@ -1,0 +1,32 @@
+name: Prepublish check
+# فحص قبل النشر لكل PR (أيوب 2026-12-11): الآيات بين ﴿ ﴾ تُطابَق مع نص المصحف (mushaf/q)، والروابط المضافة تُطلب فعليًا،
+# والترجمات الناقصة وi18n/check.py. فحص برمجي بلا تكلفة API. الفشل يُظهر ❌ على الـPR مع تعليق بالمشكلات.
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+concurrency: { group: 'prepublish-${{ github.head_ref || github.ref }}', cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Fetch base
+        if: github.event_name == 'pull_request'
+        run: git fetch -q --depth=1 origin ${{ github.event.pull_request.base.sha }}
+      - name: Check
+        id: c
+        run: python3 .github/ai/prepublish.py --report /tmp/pre.md ${{ github.event_name == 'pull_request' && format('--base {0}', github.event.pull_request.base.sha) || '--all --no-links' }}
+      - name: Comment on problems
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('/tmp/pre.md')) return;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
+              body: fs.readFileSync('/tmp/pre.md', 'utf8') });

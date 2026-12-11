@@ -1,0 +1,343 @@
+# -*- coding: utf-8 -*-
+"""الترجمة التلقائية لنصوص ترتيل الجديدة (أيوب 2026-12-11).
+
+يبحث عن كل نص موجود في الأصل (العربية والإنجليزية) وناقص في لغة من اللغات، فيترجمه بالمعنى من العربية
+(والإنجليزية مرجع)، ثم يراجعه مراجع ثانٍ مستقل، ثم يُفحص بقاء المتغيرات ووسوم HTML قبل الكتابة.
+لا يغيّر نصًا موجودًا، ولا يترجم آية أو حديثًا أو ذكرًا (يُترك ويُذكر في التقرير لأيوب).
+
+المصادر حسب المستودع (يكتشفها وحده):
+  الموقع:  i18n/src/<code>.json (الأساس en.json والعربية _ar_reference.json)، وملفات الخرائط اللغوية في LANGMAPS.
+  التطبيق: */src/main/res/values/strings.xml (الأساس) وvalues-ar والبقية values-<code>.
+
+التشغيل:  python .github/ai/translate.py [--check] [--report report.md]
+  --check  يعرض الناقص فقط بلا استدعاء نموذج (وهو الوضع التلقائي إن لم يوجد ANTHROPIC_API_KEY).
+يخرج 0 دائمًا إلا إن بقي ناقص في وضع --strict.
+"""
+import argparse, glob, html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import trtel_ai as ai
+
+ROOT = os.getcwd()
+
+# خرائط لغوية في الموقع: {code: {key: text}}. أي ملف جديد من هذا النوع يُضاف هنا.
+LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif.json', 'prayer/i18n_rem.json',
+            'prayer/i18n_dk.json', 'adhkar/i18n_sm.json',
+            'i18n/clip_meta.json']  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز البيت)
+# مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
+# اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا
+ANDROID_SKIP = {'app_name'}
+SITE_OPT = {'alexaH', 'devIos', 'devAnd', 'loading', 'gb', 'mb', 'tfH', 'fatiha', 'nas'}
+
+NAMES = {
+    'en': 'English', 'am': 'Amharic', 'az': 'Azerbaijani', 'bg': 'Bulgarian', 'bn': 'Bengali', 'bs': 'Bosnian',
+    'de': 'German', 'el': 'Greek', 'es': 'Spanish', 'fa': 'Persian (Farsi)', 'fr': 'French', 'ha': 'Hausa',
+    'he': 'Hebrew', 'iw': 'Hebrew', 'hi': 'Hindi', 'hr': 'Croatian', 'id': 'Indonesian', 'in': 'Indonesian',
+    'it': 'Italian', 'ja': 'Japanese', 'kk': 'Kazakh', 'ko': 'Korean', 'mk': 'Macedonian', 'ml': 'Malayalam',
+    'ms': 'Malay', 'nl': 'Dutch', 'ps': 'Pashto', 'pt': 'Portuguese', 'ro': 'Romanian', 'ru': 'Russian',
+    'so': 'Somali', 'sq': 'Albanian', 'sr': 'Serbian', 'sv': 'Swedish', 'sw': 'Swahili', 'ta': 'Tamil',
+    'te': 'Telugu', 'th': 'Thai', 'tl': 'Filipino (Tagalog)', 'fil': 'Filipino (Tagalog)', 'tr': 'Turkish',
+    'uk': 'Ukrainian', 'ur': 'Urdu', 'uz': 'Uzbek (Latin script)', 'vi': 'Vietnamese', 'zh': 'Chinese (Simplified)',
+}
+
+SIG_RE = re.compile(r'\{\w+\}|\$\d|%(?:\d+\$)?[sdf]|</?[a-zA-Z]+')
+
+
+def sig(s):
+    return sorted(SIG_RE.findall(s or ''))
+
+
+# ---------------------------------------------------------------- مصادر الموقع
+class SiteSrc:
+    """i18n/src/<code>.json: الأقسام t m x p o، والتنسيق اليدوي يُحفظ بإدراج الأسطر الجديدة فقط."""
+    SECS = 'tmxpo'
+
+    def __init__(self):
+        self.dir = os.path.join(ROOT, 'i18n', 'src')
+        self.en_path = os.path.join(self.dir, 'en.json')
+        self.ar = json.load(open(os.path.join(self.dir, '_ar_reference.json'), encoding='utf-8'))
+        self.codes = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(self.dir, '*.json'))
+                            if not os.path.basename(f).startswith('_'))
+        self.label = 'i18n/src'
+
+    def load(self, code):
+        return json.load(open(os.path.join(self.dir, code + '.json'), encoding='utf-8'))
+
+    def missing(self, code):
+        en = self.load('en'); L = self.load(code); out = []
+        for sec in self.SECS:
+            base = en.get(sec, {})
+            if code == 'en':  # مفتاح أُضيف في العربية ولم يصل للإنجليزية
+                base = {k: None for k in self.ar.get(sec, {}) if k not in en.get(sec, {})}
+            for k in base:
+                if k in L.get(sec, {}) or k in SITE_OPT:
+                    continue
+                ar = self.ar.get(sec, {}).get(k)
+                if code != 'en' and not (en.get(sec, {}).get(k) or '').strip():
+                    continue
+                out.append({'id': f'{sec}.{k}', 'ar': ar, 'en': en.get(sec, {}).get(k)})
+        return out
+
+    def samples(self, code, n=25):
+        L = self.load(code); t = L.get('t', {})
+        keys = [k for k in ('brand', 'title', 'play', 'live', 'nvSet', 'back', 'shareTr', 'pr_h', 'adT', 'ayT') if k in t]
+        keys += [k for k in list(t)[:n] if k not in keys]
+        return {k: t[k] for k in keys[:n]}
+
+    def write(self, code, items):
+        path = os.path.join(self.dir, code + '.json')
+        s = open(path, encoding='utf-8').read()
+        before = json.loads(s)
+        by_sec = {}
+        for it in items:
+            sec, k = it['id'].split('.', 1); by_sec.setdefault(sec, []).append((k, it['text']))
+        for sec, kv in by_sec.items():
+            s = self._insert(s, sec, kv)
+        after = json.loads(s)  # يتأكد أن الملف ما زال JSON صحيحًا وأن الإضافة وحدها هي الفرق
+        for sec, kv in by_sec.items():
+            before.setdefault(sec, {}).update(dict(kv))
+        assert after == before, f'{code}: الفرق غير متوقع'
+        open(path, 'w', encoding='utf-8', newline='\n').write(s)
+
+    @staticmethod
+    def _insert(s, sec, kv):
+        m = re.search(r'^(\s*)"%s": \{' % sec, s, re.M)
+        if not m:
+            raise RuntimeError('قسم غير موجود ' + sec)
+        # القسم في سطر واحد مثل "x": {...}
+        line_end = s.index('\n', m.end())
+        line = s[m.start():line_end]
+        if line.rstrip().rstrip(',').endswith('}'):
+            body = json.loads(line.strip().rstrip(',')[len('"%s": ' % sec):])
+            body.update(dict(kv))
+            new = m.group(1) + '"%s": ' % sec + json.dumps(body, ensure_ascii=False) + (',' if line.rstrip().endswith(',') else '')
+            return s[:m.start()] + new + s[line_end:]
+        close = re.compile(r'^\s*\}', re.M).search(s, line_end)
+        head = s[:close.start()].rstrip()
+        if not head.endswith(',') and not head.endswith('{'):
+            head += ','
+        add = ',\n'.join('  %s: %s' % (json.dumps(k, ensure_ascii=False), json.dumps(v, ensure_ascii=False)) for k, v in kv)
+        return head + '\n' + add + '\n' + s[close.start():]
+
+
+class LangMap:
+    """ملف JSON بالشكل {code: {key: text}} والأساس فيه en (والعربية ar إن وُجدت)."""
+
+    def __init__(self, rel, codes):
+        self.rel = rel; self.path = os.path.join(ROOT, rel); self.label = rel
+        self.d = json.load(open(self.path, encoding='utf-8'))
+        self.codes = [c for c in codes if c != 'en']
+
+    def missing(self, code):
+        en = self.d.get('en', {}); ar = self.d.get('ar', {}); L = self.d.get(code, {})
+        return [{'id': k, 'ar': ar.get(k), 'en': en[k]} for k in en if k not in L and (en[k] or '').strip()]
+
+    def samples(self, code, n=15):
+        return dict(list(self.d.get(code, {}).items())[:n])
+
+    def write(self, code, items):
+        self.d.setdefault(code, {}).update({it['id']: it['text'] for it in items})
+        # نفس تنسيق الملفات الحالية: indent=1 بلا سطر أخير، والترتيب كما هو (اللغة الجديدة في الآخر)
+        open(self.path, 'w', encoding='utf-8', newline='\n').write(json.dumps(self.d, ensure_ascii=False, indent=1))
+
+
+# ---------------------------------------------------------------- مصادر التطبيق
+STR_RE = re.compile(r'<string\s+name="([^"]+)"([^>]*)>(.*?)</string>', re.S)
+
+
+def android_unescape(v):
+    v = v.strip()
+    if len(v) >= 2 and v[0] == '"' and v[-1] == '"':
+        v = v[1:-1]
+    return html.unescape(v.replace("\\'", "'").replace('\\"', '"').replace('\\n', '\n'))
+
+
+def android_escape(v):
+    v = v.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    v = v.replace('\\', '\\\\').replace("'", "\\'").replace('"', '\\"').replace('\n', '\\n')
+    return v.replace('&lt;b&gt;', '<b>').replace('&lt;/b&gt;', '</b>').replace('&lt;i&gt;', '<i>').replace('&lt;/i&gt;', '</i>')
+
+
+class AndroidStrings:
+    ALIAS = {'in': 'id', 'iw': 'he'}  # مجلدات قديمة لنفس اللغة: تُنسخ من نظيرتها بلا ترجمة
+
+    def __init__(self, res):
+        self.res = res; self.label = os.path.relpath(res, ROOT)
+        self.base = self._read(os.path.join(res, 'values', 'strings.xml'), base=True)
+        self.ar = self._read(os.path.join(res, 'values-ar', 'strings.xml'))
+        self.codes = sorted(os.path.basename(d)[7:] for d in glob.glob(os.path.join(res, 'values-*'))
+                            if os.path.exists(os.path.join(d, 'strings.xml')) and os.path.basename(d)[7:] in NAMES)
+
+    @staticmethod
+    def _read(path, base=False):
+        if not os.path.exists(path):
+            return {}
+        out = {}
+        for name, attrs, val in STR_RE.findall(open(path, encoding='utf-8').read()):
+            if base and 'translatable="false"' in attrs:
+                continue
+            out[name] = android_unescape(val)
+        return out
+
+    def path(self, code):
+        return os.path.join(self.res, 'values-' + code, 'strings.xml')
+
+    def missing(self, code):
+        L = self._read(self.path(code))
+        return [{'id': k, 'ar': self.ar.get(k), 'en': v} for k, v in self.base.items() if k not in L and k not in ANDROID_SKIP and v.strip()]
+
+    def samples(self, code, n=20):
+        return dict(list(self._read(self.path(code)).items())[:n])
+
+    def write(self, code, items):
+        p = self.path(code); s = open(p, encoding='utf-8').read()
+        add = ''.join('    <string name="%s">%s</string>\n' % (it['id'], android_escape(it['text'])) for it in items)
+        i = s.rindex('</resources>')
+        s = s[:i] + add + s[i:]
+        open(p, 'w', encoding='utf-8', newline='\n').write(s)
+
+
+def sources():
+    out = []
+    if os.path.exists(os.path.join(ROOT, 'i18n', 'src', 'en.json')):
+        site = SiteSrc(); out.append(site)
+        for rel in LANGMAPS:
+            if os.path.exists(os.path.join(ROOT, rel)):
+                out.append(LangMap(rel, site.codes))
+    for res in sorted(glob.glob(os.path.join(ROOT, '*', 'src', 'main', 'res'))):
+        if os.path.exists(os.path.join(res, 'values', 'strings.xml')):
+            out.append(AndroidStrings(res))
+    return out
+
+
+# ---------------------------------------------------------------- الترجمة والمراجعة
+SYSTEM_T = """You translate the user-interface text of "Tartil" (ترتيل, trtel.vip), a free, ad-free Quran recitation website,
+Android app and 24-hour Quran radio, run as a charitable endowment (waqf).
+
+Rules:
+- Translate the MEANING of the Arabic original. The English text is a reference made from the Arabic; when they differ, follow the Arabic.
+- Write natural, short UI text a native speaker would expect in a modern app, in the target language's usual script.
+- Keep every placeholder and tag exactly: {x}, $1, %d, %s, %1$s, <b>, </b>, <small>, <span ...>, <q>, etc. Never translate inside {}.
+- Match the terminology and brand spelling of the existing translations given as a glossary (e.g. the app's name).
+- Islamic terms: use the established term in that language (e.g. Tarawih, Mushaf, Surah, Adhan), as the glossary does.
+- Do NOT translate or paraphrase any Quranic verse, hadith, or dhikr/supplication wording. If an item's text is or quotes
+  such content, put its id in "religious" and leave it out of "items".
+- If the source meaning is unclear, put the id in "unsure" with a short reason instead of guessing.
+"""
+
+SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Tartil" (ترتيل), a Quran recitation
+website and Android app. For each item you get the Arabic original, the English reference and a candidate translation.
+Check meaning against the Arabic, naturalness, length suitable for UI, terminology consistency with the glossary, and that
+every placeholder/tag ({x}, $1, %d, %1$s, <b>...) is kept exactly. Return the final text for every item (the candidate
+unchanged if it is good, or your corrected version). Put in "religious" any id whose text is or quotes a Quranic verse,
+hadith or dhikr wording, and in "unsure" any id you cannot confirm (with a reason). Those two lists are not published.
+"""
+
+SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'items': {'type': 'array', 'items': {'type': 'object', 'properties': {
+            'id': {'type': 'string'}, 'text': {'type': 'string'}}, 'required': ['id', 'text'], 'additionalProperties': False}},
+        'religious': {'type': 'array', 'items': {'type': 'string'}},
+        'unsure': {'type': 'array', 'items': {'type': 'object', 'properties': {
+            'id': {'type': 'string'}, 'reason': {'type': 'string'}}, 'required': ['id', 'reason'], 'additionalProperties': False}},
+    },
+    'required': ['items', 'religious', 'unsure'], 'additionalProperties': False,
+}
+
+
+def translate_lang(src, code, todo, report):
+    lang = NAMES.get(code, code)
+    gloss = json.dumps(src.samples(code), ensure_ascii=False, indent=0)
+    payload = json.dumps([{'id': t['id'], 'ar': t['ar'], 'en': t['en']} for t in todo], ensure_ascii=False, indent=0)
+    u = f'Target language: {lang} ({code}).\n\nGlossary (existing approved translations in this language):\n{gloss}\n\nItems to translate:\n{payload}'
+    first = ai.ask_json(SYSTEM_T, u, SCHEMA, effort='medium')
+    if first is None:
+        report['refused'].append(f'{src.label} {code}: رفض النموذج الترجمة'); return []
+    cand = {i['id']: i['text'] for i in first['items']}
+    rev_in = [{'id': t['id'], 'ar': t['ar'], 'en': t['en'], 'candidate': cand[t['id']]} for t in todo if t['id'] in cand]
+    hold = {x: 'نص شرعي' for x in first['religious']}
+    hold.update({x['id']: x['reason'] for x in first['unsure']})
+    final = {}
+    if rev_in:
+        u2 = f'Target language: {lang} ({code}).\n\nGlossary:\n{gloss}\n\nItems to review:\n{json.dumps(rev_in, ensure_ascii=False, indent=0)}'
+        second = ai.ask_json(SYSTEM_R, u2, SCHEMA, effort='high')
+        if second is None:
+            report['refused'].append(f'{src.label} {code}: رفض المراجع'); return []
+        final = {i['id']: i['text'].strip() for i in second['items']}
+        hold.update({x: 'نص شرعي' for x in second['religious']})
+        hold.update({x['id']: 'المراجع: ' + x['reason'] for x in second['unsure']})
+    out = []
+    for t in todo:
+        tid = t['id']
+        if tid in hold:
+            report['held'].append(f'{src.label} {code} {tid}: {hold[tid]}'); continue
+        txt = final.get(tid)
+        if not txt:
+            report['held'].append(f'{src.label} {code} {tid}: لم يُرجعه المراجع'); continue
+        ref = t['en'] if code != 'en' else t['ar']
+        if code != 'en' and sig(ref) != sig(txt):
+            report['held'].append(f'{src.label} {code} {tid}: المتغيرات أو الوسوم لا تطابق {sig(ref)}'); continue
+        out.append({'id': tid, 'text': txt})
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--check', action='store_true', help='يعرض الناقص فقط بلا ترجمة')
+    ap.add_argument('--strict', action='store_true', help='يخرج 1 إن بقي ناقص')
+    ap.add_argument('--report', help='يكتب تقريرًا بصيغة Markdown')
+    a = ap.parse_args()
+    check_only = a.check or not ai.available()
+    report = {'done': [], 'held': [], 'refused': [], 'missing': []}
+    remaining = 0
+    for src in sources():
+        codes = src.codes
+        if isinstance(src, SiteSrc):  # الإنجليزية أولًا لأنها أساس بقية اللغات
+            codes = ['en'] + [c for c in codes if c != 'en']
+        for code in codes:
+            todo = src.missing(code)
+            if not todo:
+                continue
+            if isinstance(src, AndroidStrings) and code in src.ALIAS:
+                continue  # in/iw تُنسخ من id/he بعد ترجمتهما
+            if check_only:
+                report['missing'].append(f'{src.label} {code}: {len(todo)} ناقص ({", ".join(t["id"] for t in todo[:6])}{"…" if len(todo) > 6 else ""})')
+                remaining += len(todo); continue
+            try:
+                done = translate_lang(src, code, todo, report)
+            except ai.BudgetExceeded as e:
+                report['refused'].append(str(e)); remaining += len(todo); break
+            if done:
+                src.write(code, done)
+                report['done'].append(f'{src.label} {code}: {len(done)}')
+            remaining += len(todo) - len(done)
+        if isinstance(src, AndroidStrings) and not check_only:
+            for old, new in src.ALIAS.items():
+                if os.path.exists(src.path(old)) and os.path.exists(src.path(new)):
+                    have = src._read(src.path(old)); full = src._read(src.path(new))
+                    add = [{'id': k, 'text': full[k]} for k in src.base if k not in have and k in full]
+                    if add:
+                        src.write(old, add); report['done'].append(f'{src.label} {old}: {len(add)} (نسخ من {new})')
+    lines = []
+    if check_only:
+        lines.append('## الترجمات الناقصة' + (' (بلا مفتاح API: فحص فقط)' if not ai.available() else ''))
+        lines += ['- ' + x for x in report['missing']] or ['- لا شيء ناقص ✓']
+    else:
+        lines.append('## الترجمة التلقائية')
+        lines += ['- ' + x for x in report['done']] or ['- لم يُضف شيء']
+        if report['held']:
+            lines += ['', '### تُركت لمراجعة أيوب (لم تُكتب)'] + ['- ' + x for x in report['held']]
+        if report['refused']:
+            lines += ['', '### توقف'] + ['- ' + x for x in report['refused']]
+        lines += ['', f'التكلفة: {ai.summary()}. النموذج {ai.MODEL}، ترجمة ثم مراجعة ثانية مستقلة.']
+    text = '\n'.join(lines) + '\n'
+    print(text)
+    if a.report:
+        open(a.report, 'w', encoding='utf-8').write(text)
+    if os.environ.get('GITHUB_OUTPUT'):
+        open(os.environ['GITHUB_OUTPUT'], 'a').write(f'remaining={remaining}\nwritten={len(report["done"])}\n')
+    sys.exit(1 if (a.strict and remaining) else 0)
+
+
+if __name__ == '__main__':
+    main()

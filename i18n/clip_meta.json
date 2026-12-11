@@ -1,0 +1,16 @@
+{
+ "ar": {
+  "cmTitle": "سورة {s} ({v}) | {r}",
+  "cmLead": "تلاوة من سورة {s}، الآيات {v}، بصوت {r}.",
+  "cmMeaning": "معاني الآيات",
+  "cmRadio": "استمع لإذاعة ترتيل للقرآن الكريم على مدار الساعة، والمصاحف المرتلة وتراويح المسجد النبوي:",
+  "cmTags": "القرآن الكريم، تلاوة، ترتيل، قرآن"
+ },
+ "en": {
+  "cmTitle": "Surah {s} ({v}) | {r}",
+  "cmLead": "A recitation of Surah {s}, verses {v}, by {r}.",
+  "cmMeaning": "Translation of the meanings",
+  "cmRadio": "Listen to Tartil Quran Radio around the clock, plus complete recited Mushafs and Tarawih from the Prophet's Mosque:",
+  "cmTags": "Quran, Quran recitation, Tartil, Holy Quran"
+ }
+}
