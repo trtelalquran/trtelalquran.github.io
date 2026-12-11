@@ -104,11 +104,20 @@ T7 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i1
 # خانة إشعار أذكار الصباح والمساء (أيوب 2026-12-10، ترجمة ثم مراجعة ثانية): من adhkar/i18n_sm.json
 K9 = ['ntAdh', 'ntAdhD']
 T9 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'adhkar', 'i18n_sm.json'), encoding='utf-8'))
+# صفحة «الوقت والتاريخ» في الإعدادات (أيوب 2026-12-11، ترجمة ثم مراجعة ثانية): من i18n_set.json
+K10 = ['dt']
+T10 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_set.json'), encoding='utf-8'))
+# ومضة ذكر في الموقع (أيوب 2026-12-11): نصوصها من نصوص التطبيق المراجَعة، في i18n_dk.json
+K11 = ['dk', 'dkD', 'dkRate', 'dkTr', 'dkTrAr', 'dkTrBoth']
+T11 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_dk.json'), encoding='utf-8'))
+# تذكيرا ما قبل الصلاة (أيوب 2026-12-10، ترجمة ثم مراجعة ثانية مستقلة): من i18n_rem.json
+K12 = ['rm1', 'rm2', 'rmD', 'rmB', 'rmP', 'rmT', 'rmL']
+T12 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_rem.json'), encoding='utf-8'))
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')
 END = re.compile(r'\n([ \t]*)\},(\r?\n[ \t]*)"m": \{')
 for code, row in T.items():
-    v = row.split('|') + T2[code].split('|') + [T3[code]] + T4[code] + [T5[code], T6[code]] + [T8[code][k] for k in K8] + [T7[code][k] for k in K7] + [T9[code][k] for k in K9]; KK = K + K2 + ['ago', 'hjNote', 'hjKeep', 'hjReset', 'nh', 'dim'] + K8 + K7 + K9; assert len(v) == len(KK), (code, len(v))
+    v = row.split('|') + T2[code].split('|') + [T3[code]] + T4[code] + [T5[code], T6[code]] + [T8[code][k] for k in K8] + [T7[code][k] for k in K7] + [T9[code][k] for k in K9] + [T10[code][k] for k in K10] + [T11[code][k] for k in K11] + [T12[code][k] for k in K12]; KK = K + K2 + ['ago', 'hjNote', 'hjKeep', 'hjReset', 'nh', 'dim'] + K8 + K7 + K9 + K10 + K11 + K12; assert len(v) == len(KK), (code, len(v))
     for fk, fv in FIX.get(code, {}).items(): v[KK.index(fk)] = fv
     assert '{c}' in v[(K + K2).index('hIn')] and '{t}' in v[K.index('left')] and '{n}' in v[K.index('min')], code
     p = os.path.join(D, code + '.json'); s = open(p, encoding='utf-8').read()
