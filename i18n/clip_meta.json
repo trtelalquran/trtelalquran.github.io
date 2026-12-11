@@ -301,6 +301,8 @@
   "cmTags": "Thiên Kinh Qur'an, đọc Qur'an, Tartil, Qur'an"
  },
  "zh": {
+  "cmTitle": "{s}章（{v}）| {r}",
+  "cmLead": "{s}章第{v}节，{r}诵读。",
   "cmMeaning": "经文释义",
   "cmRadio": "全天候收听Tartil古兰经电台，以及完整的古兰经诵读和先知寺的塔拉威哈拜：",
   "cmTags": "尊贵的古兰经，古兰经诵读，Tartil，古兰经"
