@@ -166,6 +166,8 @@
   "navL": "Menu",
   "nvMy": "My downloads",
   "soonT": "Tartil is coming soon, in sha Allah, to Google Play and Android Auto",
+  "helpH": "Help spread the website",
+  "altD": "If trtel.vip does not open for you, the same website with everything in it works from these two links:",
   "pr_h": "Prayer times", "pr_show": "Show prayer times", "pr_city": "City", "pr_here": "My current location", "pr_search": "Search for your city", "pr_none": "No results",
   "pr_asr": "Asr time", "pr_asrStd": "Standard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Calculation method", "pr_auto": "Automatic by country", "pr_fajr": "Fajr",
   "pr_sunrise": "Sunrise", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} left",
@@ -178,9 +180,7 @@
   "pr_nowT": "Time for {p} prayer", "pr_ntWeb": "Notify at the adhan while the site is open", "pr_ntBlk": "Notifications are blocked for this site. You can allow them in your browser settings.", "pr_wp": "Even when the site is closed", "pr_wpD": "Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.", "pr_wpIos": "On iPhone, first add Tartil to your Home Screen:\n1. Tap the Share button ⬆️ at the bottom of Safari\n2. Choose “Add to Home Screen”\n3. Open Tartil from its new icon and turn on the notification",
   "pr_wpFail": "Could not turn it on. Please try again.", "pr_ntAdh": "Morning and evening adhkar", "pr_ntAdhD": "A reminder half an hour before sunrise and before Maghrib; it disappears after an hour and a half.", "pr_dt": "Time and date", "pr_dk": "A Moment of Dhikr", "pr_dkD": "Short dhikr that appears during the day and disappears by itself",
   "pr_dkRate": "Times per day", "pr_dkTr": "Dhikr text", "pr_dkTrAr": "Arabic only", "pr_dkTrBoth": "Arabic with meaning", "pr_rm1": "First prayer reminder", "pr_rm2": "Second prayer reminder",
-  "pr_rmD": "Get ready for prayer, before the adhan by the time you choose", "pr_rmB": "Before the adhan by", "pr_rmP": "Prayers", "pr_rmT": "Get ready for {p} prayer", "pr_rmL": "{t} left until {p}",
-  "helpH": "Help spread the website",
-  "altD": "If trtel.vip does not open for you, the same website with everything in it works from these two links:"
+  "pr_rmD": "Get ready for prayer, before the adhan by the time you choose", "pr_rmB": "Before the adhan by", "pr_rmP": "Prayers", "pr_rmT": "Get ready for {p} prayer", "pr_rmL": "{t} left until {p}"
  },
  "m": {
     "zm": "Text size", "zmOut": "Smaller", "zmIn": "Larger", "barShow": "Show toolbar",

@@ -83,6 +83,8 @@
   "navL": "Menu",
   "nvMy": "Unduhan saya",
   "soonT": "Tartil segera hadir, insya Allah, di Google Play dan Android Auto",
+  "helpH": "Bantu sebarkan situs ini",
+  "altD": "Jika trtel.vip tidak dapat dibuka di perangkat Anda, situs yang sama beserta seluruh isinya dapat diakses melalui dua tautan ini:",
   "pr_h": "Waktu salat", "pr_show": "Tampilkan waktu salat", "pr_city": "Kota", "pr_here": "Lokasi saya saat ini", "pr_search": "Cari kota Anda", "pr_none": "Tidak ada hasil",
   "pr_asr": "Waktu Asar", "pr_asrStd": "Umum (Syafii, Maliki, Hambali)", "pr_asrHan": "Hanafi", "pr_method": "Metode perhitungan", "pr_auto": "Otomatis menurut negara", "pr_fajr": "Subuh",
   "pr_sunrise": "Terbit", "pr_dhuhr": "Zuhur", "pr_asrN": "Asar", "pr_maghrib": "Magrib", "pr_isha": "Isya", "pr_left": "{t} lagi",
@@ -95,8 +97,7 @@
   "pr_nowT": "Waktunya salat {p}", "pr_ntWeb": "Notifikasi saat azan selama situs terbuka", "pr_ntBlk": "Notifikasi diblokir untuk situs ini. Anda dapat mengizinkannya di pengaturan browser.", "pr_wp": "Bahkan saat situs ditutup", "pr_wpD": "Notifikasi azan tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkan opsi ini.", "pr_wpIos": "Di iPhone, tambahkan Tartil ke Layar Utama terlebih dahulu:\n1. Ketuk tombol Bagikan ⬆️ di bagian bawah Safari\n2. Pilih “Tambah ke Layar Utama”\n3. Buka Tartil dari ikon barunya dan aktifkan notifikasi",
   "pr_wpFail": "Gagal mengaktifkan. Silakan coba lagi.", "pr_ntAdh": "Zikir pagi dan petang", "pr_ntAdhD": "Pengingat setengah jam sebelum terbit matahari dan sebelum Magrib; hilang setelah satu setengah jam.", "pr_dt": "Waktu dan tanggal", "pr_dk": "Sejenak Berzikir", "pr_dkD": "Zikir singkat yang muncul sepanjang hari dan hilang dengan sendirinya",
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab saja", "pr_dkTrBoth": "Arab dengan arti", "pr_rm1": "Pengingat pertama sebelum salat", "pr_rm2": "Pengingat kedua sebelum salat",
-  "pr_rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Salat", "pr_rmT": "Bersiaplah untuk salat {p}", "pr_rmL": "{t} lagi menuju azan {p}",
-  "helpH": "Bantu sebarkan situs ini"
+  "pr_rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Salat", "pr_rmT": "Bersiaplah untuk salat {p}", "pr_rmL": "{t} lagi menuju azan {p}"
  },
  "m": {
     "zm": "Ukuran teks", "zmOut": "Perkecil", "zmIn": "Perbesar", "barShow": "Tampilkan bilah",
@@ -235,6 +236,8 @@
   "installBtn": "Pasang",
   "radioNote": "Radio langsung memerlukan koneksi internet.",
   "playAll": "Putar",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Hapus semua unduhan",
+  "clearQ": "Hapus semua unduhan dari perangkat Anda (tilawah tersimpan dan Mushaf)? Tindakan ini tidak dapat dibatalkan."
  }
 }

@@ -84,6 +84,8 @@
   "navL": "Meni",
   "nvMy": "Preuzimanja",
   "soonT": "Tartil uskoro, ako Bog da, na Google Playu i Android Autu",
+  "helpH": "Pomozite u širenju stranice",
+  "altD": "Ako vam se trtel.vip ne otvara, ista stranica sa svim sadržajem radi i preko ova dva linka:",
   "pr_h": "Namaska vremena", "pr_show": "Prikaži namaska vremena", "pr_city": "Grad", "pr_here": "Moja trenutna lokacija", "pr_search": "Potražite svoj grad", "pr_none": "Nema rezultata",
   "pr_asr": "Vrijeme ikindije", "pr_asrStd": "Standardno (šafijski, malikijski, hanbelijski)", "pr_asrHan": "Hanefijski", "pr_method": "Metoda računanja", "pr_auto": "Automatski prema državi", "pr_fajr": "Sabah",
   "pr_sunrise": "Izlazak sunca", "pr_dhuhr": "Podne", "pr_asrN": "Ikindija", "pr_maghrib": "Akšam", "pr_isha": "Jacija", "pr_left": "još {t}",
@@ -96,8 +98,7 @@
   "pr_nowT": "Nastupilo je vrijeme namaza: {p}", "pr_ntWeb": "Obavijest pri ezanu dok je stranica otvorena", "pr_ntBlk": "Obavijesti su blokirane za ovu stranicu. Možete ih dozvoliti u postavkama preglednika.", "pr_wp": "Čak i kada je stranica zatvorena", "pr_wpD": "Obavijest pri ezanu stiže Vam čak i nakon što zatvorite stranicu i preglednik. Adresa za obavijesti Vašeg preglednika i Vaš grad čuvaju se na Tartil serveru radi slanja obavijesti i brišu se kada ovo isključite.", "pr_wpIos": "Na iPhoneu prvo dodajte Tartil na početni zaslon:\n1. Dodirnite dugme „Dijeli” ⬆️ na dnu Safarija\n2. Odaberite „Dodaj na početni zaslon”\n3. Otvorite Tartil preko njegove nove ikone i uključite obavijest",
   "pr_wpFail": "Uključivanje nije uspjelo. Pokušajte ponovo.", "pr_ntAdh": "Jutarnji i večernji zikrovi", "pr_ntAdhD": "Podsjetnik pola sata prije izlaska sunca i prije akšama; nestaje nakon sat i po.", "pr_dt": "Vrijeme i datum", "pr_dk": "Trenutak zikra", "pr_dkD": "Kratki zikrovi koji se pojavljuju tokom dana i sami nestaju",
   "pr_dkRate": "Koliko puta dnevno", "pr_dkTr": "Tekst zikra", "pr_dkTrAr": "Samo arapski", "pr_dkTrBoth": "Arapski sa značenjem", "pr_rm1": "Prvi podsjetnik prije namaza", "pr_rm2": "Drugi podsjetnik prije namaza",
-  "pr_rmD": "Pripremite se za namaz, prije ezana za vrijeme koje odaberete", "pr_rmB": "Prije ezana za", "pr_rmP": "Namazi", "pr_rmT": "Pripremite se za {p} namaz", "pr_rmL": "Još {t} do ezana: {p}",
-  "helpH": "Pomozite u širenju stranice"
+  "pr_rmD": "Pripremite se za namaz, prije ezana za vrijeme koje odaberete", "pr_rmB": "Prije ezana za", "pr_rmP": "Namazi", "pr_rmT": "Pripremite se za {p} namaz", "pr_rmL": "Još {t} do ezana: {p}"
  },
  "m": {
     "zm": "Veličina teksta", "zmOut": "Manje", "zmIn": "Veće", "barShow": "Prikaži traku",
@@ -236,6 +237,8 @@
   "installBtn": "Instaliraj",
   "radioNote": "Radio uživo traži internet vezu.",
   "playAll": "Pusti",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Obriši sva preuzimanja",
+  "clearQ": "Obrisati sva preuzimanja s vašeg uređaja (sačuvana učenja i Mushaf)? Ovo se ne može poništiti."
  }
 }

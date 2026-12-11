@@ -83,6 +83,8 @@
   "navL": "Menu",
   "nvMy": "Download",
   "soonT": "Tartil presto, se Allah vuole, su Google Play e Android Auto",
+  "helpH": "Aiutaci a far conoscere il sito",
+  "altD": "Se trtel.vip non si apre, lo stesso sito, con tutti i suoi contenuti, è disponibile tramite questi due link:",
   "pr_h": "Orari di preghiera", "pr_show": "Mostra gli orari di preghiera", "pr_city": "Città", "pr_here": "La mia posizione attuale", "pr_search": "Cerca la tua città", "pr_none": "Nessun risultato",
   "pr_asr": "Ora dell’Asr", "pr_asrStd": "Standard (sciafeita, malikita, hanbalita)", "pr_asrHan": "Hanafita", "pr_method": "Metodo di calcolo", "pr_auto": "Automatico in base al paese", "pr_fajr": "Fajr",
   "pr_sunrise": "Alba", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "mancano {t}",
@@ -95,8 +97,7 @@
   "pr_nowT": "È l'ora della preghiera di {p}", "pr_ntWeb": "Notifica all’adhan finché il sito è aperto", "pr_ntBlk": "Le notifiche sono bloccate per questo sito. Puoi consentirle nelle impostazioni del browser.", "pr_wp": "Anche quando il sito è chiuso", "pr_wpD": "Ricevi la notifica dell’adhan anche dopo aver chiuso il sito e il browser. Per inviarla, l’indirizzo di notifica del tuo browser e la tua città vengono conservati sul server di Tartil e cancellati quando disattivi questa opzione.", "pr_wpIos": "Su iPhone, prima aggiungi Tartil alla schermata Home:\n1. Tocca il pulsante Condividi ⬆️ in basso in Safari\n2. Scegli «Aggiungi alla schermata Home»\n3. Apri Tartil dalla sua nuova icona e attiva la notifica",
   "pr_wpFail": "Impossibile attivarla. Riprova.", "pr_ntAdh": "Ricordi del mattino e della sera", "pr_ntAdhD": "Un promemoria mezz’ora prima del sorgere del sole e prima del maghrib; scompare dopo un’ora e mezza.", "pr_dt": "Ora e data", "pr_dk": "Un momento di dhikr", "pr_dkD": "Brevi dhikr che compaiono durante il giorno e scompaiono da soli",
   "pr_dkRate": "Volte al giorno", "pr_dkTr": "Testo del dhikr", "pr_dkTrAr": "Solo arabo", "pr_dkTrBoth": "Arabo con significato", "pr_rm1": "Primo promemoria prima della preghiera", "pr_rm2": "Secondo promemoria prima della preghiera",
-  "pr_rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli", "pr_rmB": "Prima dell’adhan:", "pr_rmP": "Preghiere", "pr_rmT": "Preparati alla preghiera di {p}", "pr_rmL": "Mancano {t} all’adhan di {p}",
-  "helpH": "Aiutaci a far conoscere il sito"
+  "pr_rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli", "pr_rmB": "Prima dell’adhan:", "pr_rmP": "Preghiere", "pr_rmT": "Preparati alla preghiera di {p}", "pr_rmL": "Mancano {t} all’adhan di {p}"
  },
  "m": {
     "zm": "Dimensione testo", "zmOut": "Più piccolo", "zmIn": "Più grande", "barShow": "Mostra barra",
@@ -235,6 +236,8 @@
   "installBtn": "Installa",
   "radioNote": "La radio in diretta richiede una connessione a internet.",
   "playAll": "Riproduci",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Elimina tutti i download",
+  "clearQ": "Eliminare tutti i download dal dispositivo (recitazioni salvate e Mushaf)? L’operazione è irreversibile."
  }
 }

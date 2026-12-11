@@ -83,6 +83,8 @@
   "navL": "Menü",
   "nvMy": "İndirdiklerim",
   "soonT": "Tartil yakında, Allah’ın izniyle, Google Play ve Android Auto’da",
+  "helpH": "Sitenin yayılmasına yardım edin",
+  "altD": "trtel.vip sizde açılmıyorsa, aynı site tüm içeriğiyle şu iki bağlantıdan da çalışır:",
   "pr_h": "Namaz vakitleri", "pr_show": "Namaz vakitlerini göster", "pr_city": "Şehir", "pr_here": "Mevcut konumum", "pr_search": "Şehrinizi arayın", "pr_none": "Sonuç yok",
   "pr_asr": "İkindi vakti", "pr_asrStd": "Standart (Şafii, Maliki, Hanbeli)", "pr_asrHan": "Hanefi", "pr_method": "Hesaplama yöntemi", "pr_auto": "Ülkeye göre otomatik", "pr_fajr": "İmsak",
   "pr_sunrise": "Güneş", "pr_dhuhr": "Öğle", "pr_asrN": "İkindi", "pr_maghrib": "Akşam", "pr_isha": "Yatsı", "pr_left": "{t} kaldı",
@@ -95,8 +97,7 @@
   "pr_nowT": "{p} vakti geldi", "pr_ntWeb": "Site açıkken ezan vaktinde bildirim", "pr_ntBlk": "Bu site için bildirimler engellendi. Tarayıcı ayarlarından izin verebilirsiniz.", "pr_wp": "Site kapalıyken bile", "pr_wpD": "Siteyi ve tarayıcıyı kapatsanız bile ezan bildirimi size ulaşır. Bildirimi göndermek için tarayıcınızın bildirim adresi ve şehriniz Tartil sunucusunda saklanır, bu seçeneği kapattığınızda silinir.", "pr_wpIos": "iPhone’da önce Tartil’i ana ekranınıza ekleyin:\n1. Safari’nin altındaki Paylaş düğmesine ⬆️ dokunun\n2. “Ana Ekrana Ekle”yi seçin\n3. Tartil’i yeni simgesinden açın ve bildirimi etkinleştirin",
   "pr_wpFail": "Etkinleştirilemedi. Lütfen tekrar deneyin.", "pr_ntAdh": "Sabah ve akşam zikirleri", "pr_ntAdhD": "Güneş doğmadan ve akşam namazından yarım saat önce hatırlatır; bir buçuk saat sonra kaybolur.", "pr_dt": "Saat ve tarih", "pr_dk": "Bir Anlık Zikir", "pr_dkD": "Gün içinde görünen ve kendiliğinden kaybolan kısa zikirler",
   "pr_dkRate": "Günde kaç kez", "pr_dkTr": "Zikir metni", "pr_dkTrAr": "Yalnızca Arapça", "pr_dkTrBoth": "Arapça ve anlamı", "pr_rm1": "Namazdan önce birinci hatırlatma", "pr_rm2": "Namazdan önce ikinci hatırlatma",
-  "pr_rmD": "Namaza hazırlanın, ezandan önce seçtiğiniz sürede", "pr_rmB": "Ezandan önce", "pr_rmP": "Namazlar", "pr_rmT": "{p} namazına hazırlanın", "pr_rmL": "{p} vaktine {t} kaldı",
-  "helpH": "Sitenin yayılmasına yardım edin"
+  "pr_rmD": "Namaza hazırlanın, ezandan önce seçtiğiniz sürede", "pr_rmB": "Ezandan önce", "pr_rmP": "Namazlar", "pr_rmT": "{p} namazına hazırlanın", "pr_rmL": "{p} vaktine {t} kaldı"
  },
  "m": {
     "zm": "Yazı boyutu", "zmOut": "Küçült", "zmIn": "Büyüt", "barShow": "Araç çubuğunu göster",
@@ -235,6 +236,8 @@
   "installBtn": "Yükle",
   "radioNote": "Canlı radyo internet bağlantısı gerektirir.",
   "playAll": "Oynat",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Tüm indirilenleri sil",
+  "clearQ": "Cihazınızdaki tüm indirilenler (kaydedilen tilavetler ve Mushaf) silinsin mi? Bu işlem geri alınamaz."
  }
 }

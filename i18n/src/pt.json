@@ -161,6 +161,8 @@
    "navL": "Menu",
    "nvMy": "Downloads",
    "soonT": "Tartil em breve, se Allah quiser, no Google Play e no Android Auto",
+  "helpH": "Ajude a divulgar o site",
+  "altD": "Se o trtel.vip não abrir no seu dispositivo, o mesmo site, com todo o seu conteúdo, funciona a partir destas duas ligações:",
     "pr_h": "Horários de oração", "pr_show": "Mostrar os horários de oração", "pr_city": "Cidade", "pr_here": "A minha localização atual", "pr_search": "Procure a sua cidade", "pr_none": "Sem resultados",
     "pr_asr": "Hora do Asr", "pr_asrStd": "Padrão (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Método de cálculo", "pr_auto": "Automático por país", "pr_fajr": "Fajr",
     "pr_sunrise": "Nascer do sol", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "faltam {t}",
@@ -173,8 +175,7 @@
     "pr_nowT": "Hora da oração de {p}", "pr_ntWeb": "Notificação no adhan enquanto o site estiver aberto", "pr_ntBlk": "As notificações estão bloqueadas para este site. Você pode permiti-las nas definições do navegador.", "pr_wp": "Mesmo com o site fechado", "pr_wpD": "Receba a notificação do adhan mesmo depois de fechar o site e o navegador. Para enviá-la, o endereço de notificações do seu navegador e a sua cidade ficam guardados no servidor do Tartil e são apagados quando você desativar esta opção.", "pr_wpIos": "No iPhone, primeiro adicione o Tartil à Tela de Início:\n1. Toque no botão Compartilhar ⬆️ na parte inferior do Safari\n2. Escolha “Adicionar à Tela de Início”\n3. Abra o Tartil pelo novo ícone e ative a notificação",
     "pr_wpFail": "Não foi possível ativar. Tente novamente.", "pr_ntAdh": "Recordações da manhã e da tarde", "pr_ntAdhD": "Um lembrete meia hora antes do nascer do sol e do magrib; desaparece após hora e meia.", "pr_dt": "Hora e data", "pr_dk": "Um momento de dhikr", "pr_dkD": "Dhikr curtos que aparecem ao longo do dia e desaparecem sozinhos",
     "pr_dkRate": "Vezes por dia", "pr_dkTr": "Texto do dhikr", "pr_dkTrAr": "Apenas árabe", "pr_dkTrBoth": "Árabe com significado", "pr_rm1": "Primeiro lembrete antes da oração", "pr_rm2": "Segundo lembrete antes da oração",
-    "pr_rmD": "Prepare-se para a oração, antes do adhan com a antecedência que escolher", "pr_rmB": "Antes do adhan:", "pr_rmP": "Orações", "pr_rmT": "Prepare-se para a oração de {p}", "pr_rmL": "Faltam {t} para o adhan de {p}",
-  "helpH": "Ajude a divulgar o site"
+    "pr_rmD": "Prepare-se para a oração, antes do adhan com a antecedência que escolher", "pr_rmB": "Antes do adhan:", "pr_rmP": "Orações", "pr_rmT": "Prepare-se para a oração de {p}", "pr_rmL": "Faltam {t} para o adhan de {p}"
   },
   "m": {
     "zm": "Tamanho do texto", "zmOut": "Menor", "zmIn": "Maior", "barShow": "Mostrar barra",
@@ -387,6 +388,8 @@
   "installBtn": "Instalar",
   "radioNote": "A rádio ao vivo precisa de ligação à internet.",
   "playAll": "Reproduzir",
-  "mushafGo": "Mushaf"
+  "mushafGo": "Mushaf",
+  "clearAll": "Apagar todas as transferências",
+  "clearQ": "Apagar todas as transferências do seu dispositivo (recitações guardadas e o Mushaf)? Esta ação não pode ser desfeita."
  }
 }

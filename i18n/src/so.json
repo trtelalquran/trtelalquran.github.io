@@ -84,6 +84,8 @@
   "navL": "Liiska",
   "nvMy": "Waxyaabaha aan soo dejiyay",
   "soonT": "Tartil dhowaan, haddii Alle idmo, Google Play iyo Android Auto",
+  "helpH": "Naga caawi faafinta mareegta",
+  "altD": "Haddii trtel.vip uusan kuu furmin, isla boggan oo leh wax kasta oo ku jira ayaa ka shaqeeya labadan xiriir:",
   "pr_h": "Waqtiyada salaadda", "pr_show": "Muuji waqtiyada salaadda", "pr_city": "Magaalo", "pr_here": "Goobta aan hadda joogo", "pr_search": "Raadi magaaladaada", "pr_none": "Natiijo ma jirto",
   "pr_asr": "Waqtiga Casarka", "pr_asrStd": "Caadi (Shaafici, Maaliki, Xanbali)", "pr_asrHan": "Xanafi", "pr_method": "Habka xisaabinta", "pr_auto": "Si toos ah iyadoo dalka la eegayo", "pr_fajr": "Subax",
   "pr_sunrise": "Qorrax-soo-bax", "pr_dhuhr": "Duhur", "pr_asrN": "Casar", "pr_maghrib": "Maqrib", "pr_isha": "Cisho", "pr_left": "{t} ayaa ka hadhay",
@@ -96,8 +98,7 @@
   "pr_nowT": "Waa waqtigii salaadda {p}", "pr_ntWeb": "Ogeysiis waqtiga aadaanka inta boggu furan yahay", "pr_ntBlk": "Ogeysiisyada boggan waa la xannibay. Waxaad ka oggolaan kartaa dejinta browser-kaaga.", "pr_wp": "Xitaa marka boggu xiran yahay", "pr_wpD": "Ogeysiiska aadaanka wuu ku soo gaarayaa xitaa haddii aad xirto bogga iyo browser-ka. Si loo diro, cinwaanka ogeysiisyada browser-kaaga iyo magaaladaada waxaa lagu kaydiyaa server-ka Tartil, waana la tirtiraa marka aad tan damiso.", "pr_wpIos": "iPhone-ka, marka hore Tartil ku dar Shaashadda Hore:\n1. Taabo badhanka «La wadaag» ⬆️ ee ku yaal hoosta Safari\n2. Dooro «Ku dar Shaashadda Hore»\n3. Ka fur Tartil astaantiisa cusub oo shid ogeysiiska",
   "pr_wpFail": "Lama shidi karin. Fadlan isku day mar kale.", "pr_ntAdh": "Adkaarta subaxda iyo galabta", "pr_ntAdhD": "Xusuusin nus saac ka hor qorrax-soo-baxa iyo ka hor Maqribka; waxay baaba’daa saac iyo badh kadib.", "pr_dt": "Waqtiga iyo taariikhda", "pr_dk": "Daqiiqad dikri", "pr_dkD": "Dikri gaagaaban oo soo muuqda maalintii kadibna iskood u baaba’a",
   "pr_dkRate": "Imisa jeer maalintii", "pr_dkTr": "Qoraalka dikriga", "pr_dkTrAr": "Carabi keliya", "pr_dkTrBoth": "Carabi iyo macnaha", "pr_rm1": "Xasuusinta koowaad ka hor salaadda", "pr_rm2": "Xasuusinta labaad ka hor salaadda",
-  "pr_rmD": "Isu diyaari salaadda, ka hor aadaanka waqtiga aad doorato", "pr_rmB": "Ka hor aadaanka", "pr_rmP": "Salaadaha", "pr_rmT": "Isu diyaari salaadda {p}", "pr_rmL": "{t} ayaa ka hartay aadaanka {p}",
-  "helpH": "Naga caawi faafinta mareegta"
+  "pr_rmD": "Isu diyaari salaadda, ka hor aadaanka waqtiga aad doorato", "pr_rmB": "Ka hor aadaanka", "pr_rmP": "Salaadaha", "pr_rmT": "Isu diyaari salaadda {p}", "pr_rmL": "{t} ayaa ka hartay aadaanka {p}"
  },
  "m": {
     "zm": "Cabbirka qoraalka", "zmOut": "Yaree", "zmIn": "Weynee", "barShow": "Muuji barta",
@@ -236,6 +237,8 @@
   "installBtn": "Rakib",
   "radioNote": "Raadiyaha tooska ah wuxuu u baahan yahay internet.",
   "playAll": "Daar",
-  "mushafGo": "Masxafka"
+  "mushafGo": "Masxafka",
+  "clearAll": "Tirtir dhammaan wixii la soo dejiyey",
+  "clearQ": "Ma tirtiraysaa dhammaan wixii la soo dejiyey ee qalabkaaga ku jira (tilaawadaha la kaydiyey iyo Mushafka)? Arrintan lagama noqon karo."
  }
 }

@@ -84,6 +84,8 @@
   "navL": "Menyu",
   "nvMy": "Yuklanmalarim",
   "soonT": "Tartil tez orada, Alloh xohlasa, Google Play va Android Auto’da",
+  "helpH": "Saytni tarqatishga yordam bering",
+  "altD": "Agar trtel.vip sizda ochilmasa, xuddi shu sayt barcha imkoniyatlari bilan quyidagi ikki havola orqali ishlaydi:",
   "pr_h": "Namoz vaqtlari", "pr_show": "Namoz vaqtlarini ko‘rsatish", "pr_city": "Shahar", "pr_here": "Hozirgi joylashuvim", "pr_search": "Shahringizni qidiring", "pr_none": "Natija yo‘q",
   "pr_asr": "Asr vaqti", "pr_asrStd": "Odatiy (Shofe’iy, Molikiy, Hanbaliy)", "pr_asrHan": "Hanafiy", "pr_method": "Hisoblash usuli", "pr_auto": "Mamlakatga qarab avtomatik", "pr_fajr": "Bomdod",
   "pr_sunrise": "Quyosh", "pr_dhuhr": "Peshin", "pr_asrN": "Asr", "pr_maghrib": "Shom", "pr_isha": "Xufton", "pr_left": "{t} qoldi",
@@ -96,8 +98,7 @@
   "pr_nowT": "{p} namozi vaqti kirdi", "pr_ntWeb": "Sayt ochiq turganda azon vaqtida bildirishnoma", "pr_ntBlk": "Bu sayt uchun bildirishnomalar bloklangan. Ularga brauzer sozlamalaridan ruxsat berishingiz mumkin.", "pr_wp": "Sayt yopiq bo'lsa ham", "pr_wpD": "Sayt va brauzerni yopganingizdan keyin ham azon bildirishnomasi sizga yetib keladi. Uni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Tartil serverida saqlanadi hamda bu funksiyani o'chirganingizda o'chirib tashlanadi.", "pr_wpIos": "iPhone'da avval Tartilni bosh ekranga qo'shing:\n1. Safari pastidagi “Ulashish” tugmasini ⬆️ bosing\n2. “Bosh ekranga qo'shish”ni tanlang\n3. Tartilni yangi belgisidan oching va bildirishnomani yoqing",
   "pr_wpFail": "Yoqib bo'lmadi. Qaytadan urinib ko'ring.", "pr_ntAdh": "Tonggi va kechki zikrlar", "pr_ntAdhD": "Quyosh chiqishi va shomdan yarim soat oldin eslatadi; bir yarim soatdan keyin yo‘qoladi.", "pr_dt": "Vaqt va sana", "pr_dk": "Zikr lahzasi", "pr_dkD": "Kun davomida ko‘rinib, o‘z-o‘zidan yo‘qoladigan qisqa zikrlar",
   "pr_dkRate": "Kuniga necha marta", "pr_dkTr": "Zikr matni", "pr_dkTrAr": "Faqat arabcha", "pr_dkTrBoth": "Arabcha va ma’nosi", "pr_rm1": "Namozdan oldingi birinchi eslatma", "pr_rm2": "Namozdan oldingi ikkinchi eslatma",
-  "pr_rmD": "Namozga tayyorlaning, azondan oldin siz tanlagan vaqtda", "pr_rmB": "Azondan oldin", "pr_rmP": "Namozlar", "pr_rmT": "{p} namoziga tayyorlaning", "pr_rmL": "{p} azonigacha {t} qoldi",
-  "helpH": "Saytni tarqatishga yordam bering"
+  "pr_rmD": "Namozga tayyorlaning, azondan oldin siz tanlagan vaqtda", "pr_rmB": "Azondan oldin", "pr_rmP": "Namozlar", "pr_rmT": "{p} namoziga tayyorlaning", "pr_rmL": "{p} azonigacha {t} qoldi"
  },
  "m": {
     "zm": "Matn oʻlchami", "zmOut": "Kichraytirish", "zmIn": "Kattalashtirish", "barShow": "Panelni koʻrsatish",
@@ -236,6 +237,8 @@
   "installBtn": "Oʻrnatish",
   "radioNote": "Jonli radio uchun internet kerak.",
   "playAll": "Ijro etish",
-  "mushafGo": "Musʼhaf"
+  "mushafGo": "Musʼhaf",
+  "clearAll": "Barcha yuklanmalarni oʻchirish",
+  "clearQ": "Qurilmangizdagi barcha yuklanmalar (saqlangan tilovatlar va Mushaf) oʻchirilsinmi? Bu amalni ortga qaytarib boʻlmaydi."
  }
 }
