@@ -167,7 +167,7 @@
   "nvMy": "My downloads",
   "soonT": "Tartil is coming soon, in sha Allah, to Google Play and Android Auto",
   "altD": "If trtel.vip does not open for you, the same website with everything in it works from these two links:",
-  "helpH": "Help spread the word",
+  "helpH": "Contribute to spreading the website",
   "pr_h": "Prayer times", "pr_show": "Show prayer times", "pr_city": "City", "pr_here": "My current location", "pr_search": "Search for your city", "pr_none": "No results",
   "pr_asr": "Asr time", "pr_asrStd": "Standard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Calculation method", "pr_auto": "Automatic by country", "pr_fajr": "Fajr",
   "pr_sunrise": "Sunrise", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "{t} left",
@@ -256,7 +256,7 @@
   "trL": "Translation of the meanings",
   "trNone": "No translation",
   "trVer": "version {v}",
-  "shHelp2": "Help spread the word about the site."
+  "shHelp2": "Contribute to spreading the website."
  },
  "x": {
   "surah": "Surah ",

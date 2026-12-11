@@ -85,7 +85,7 @@
   "nvMy": "Yükləmələrim",
   "soonT": "Tartil Allahın izni ilə tezliklə Google Play və Android Auto-da",
   "altD": "trtel.vip sizdə açılmırsa, eyni sayt bütün imkanları ilə bu iki keçid vasitəsilə də işləyir:",
-  "helpH": "Saytı yaymağa kömək edin",
+  "helpH": "Saytın yayılmasına töhfə verin",
   "pr_h": "Namaz vaxtları", "pr_show": "Namaz vaxtlarını göstər", "pr_city": "Şəhər", "pr_here": "Cari yerim", "pr_search": "Şəhərinizi axtarın", "pr_none": "Nəticə yoxdur",
   "pr_asr": "Əsr vaxtı", "pr_asrStd": "Standart (Şafei, Maliki, Hənbəli)", "pr_asrHan": "Hənəfi", "pr_method": "Hesablama üsulu", "pr_auto": "Ölkəyə görə avtomatik", "pr_fajr": "Sübh",
   "pr_sunrise": "Günəş", "pr_dhuhr": "Zöhr", "pr_asrN": "Əsr", "pr_maghrib": "Məğrib", "pr_isha": "İşa", "pr_left": "{t} qalıb",
@@ -127,7 +127,7 @@
   "shByL": "Tərtil saytı vasitəsilə",
   "creditIm": "Kopyalanan və paylaşılan standart imladakı ərəb mətni: Tanzil.net saytından Tanzil Quran Text (Simple Minimal və Simple Clean, versiya 1.1), CC BY 3.0 lisenziyası ilə, dəyişdirilmədən.",
   "shImgTo": "Aydın qalması üçün şəkil {a} nömrəli ayəyə qədər olur, mətn isə istənilən sayda ayəni əhatə edir.",
-  "shHelp2": "Saytın yayılmasına kömək edin."
+  "shHelp2": "Saytın yayılmasına töhfə verin."
  },
  "x": {"surah": "{s} surəsi", "comma": ",", "ah": "$1 h.q.", "sel": "$1 surədən seçmələr, ilki", "tarawih": "Məscidi-Nəbəvi təravihləri", "recited": "Tilavət olunmuş müshəf", "haramain": "Hərəmeyn müshəfi", "incomplete": "Natamam müshəf"},
  "p": {
