@@ -126,7 +126,8 @@
   "shByL": "qua trang web Tartil",
   "creditIm": "Văn bản Ả Rập được sao chép và chia sẻ theo chính tả thông thường: Tanzil Quran Text (Simple Minimal và Simple Clean, phiên bản 1.1) từ Tanzil.net, giấy phép CC BY 3.0, không chỉnh sửa.",
   "shImgTo": "Ảnh chỉ đến câu {a} để luôn rõ nét; văn bản thì không giới hạn số câu.",
-  "shHelp2": "Chung tay lan tỏa trang web."
+  "shHelp2": "Chung tay lan tỏa trang web.",
+  "shCS": "Sao chép và chia sẻ"
  },
  "x": {"surah": "Surah ", "comma": ",", "ah": "$1 H", "sel": "Tuyển chọn từ $1 surah, bắt đầu bằng", "tarawih": "Tarawih tại Thánh đường Nabawi", "recited": "Mushaf xướng đọc", "haramain": "Mushaf Haramain", "incomplete": "Mushaf chưa hoàn chỉnh"},
  "p": {
