@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-/* قسم «الأدعية والأذكار» (أيوب 2026-12-07): حصن المسلم كاملًا + أدعية وأذكار موسوعة الأحاديث (adhkar/fetch_adhkar.py).
+/* قسم «الأدعية والأذكار» (2026-12-07): حصن المسلم كاملًا + أدعية وأذكار موسوعة الأحاديث (adhkar/fetch_adhkar.py).
    يُعرض داخل تبويب في index.html (إطار)، ويعمل وحده أيضًا: adhkar.html?l=<لغة>. الثيم واللغة من الصفحة الأم أو من جهاز الزائر.
    الخفة: لا مؤقتات، والبيانات تُجلب عند فتح القسم فقط، والشروح عند طلبها أو عند أول بحث، ولا يُحفظ إلا العدد الذي يختاره المستخدم. */
 (function(){var d=document.documentElement,t;try{var p=parent!==window&&parent.document.documentElement;
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hft button{width:38px;border-radius:999px;color:var(--mut);font-size:19px;line-height:1;padding:0}.hft button[data-hf="n"]{font-family:var(--display)}.hft button[data-hf="s"]{font-family:var(--body);font-size:16px}
 .hft button[aria-pressed="true"]{background:var(--soft,var(--line));color:var(--ink)}
 html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
-/* أذكار الصباح والمساء (أيوب 2026-12-10): تبويبان كرأس للقسم، وبطاقات واحدة بعد واحدة */
+/* أذكار الصباح والمساء (2026-12-10): تبويبان كرأس للقسم، وبطاقات واحدة بعد واحدة */
 @font-face{font-family:Hafs;src:url(mushaf/uthmanic_hafs_v22.ttf) format('truetype');font-display:block}
 .smh{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
 .smt{position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
@@ -210,7 +210,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   let cur = null;
   const ICN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>';
   const SHR = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
-  /* خط نص الأذكار والأحاديث باختيار المستخدم (أيوب 2026-12-08): n نسخ (الأميري، الافتراضي) أو s خط الواجهة. يثبت في trtel:hf ويسري هنا وفي قبس بالصفحة الأم */
+  /* خط نص الأذكار والأحاديث باختيار المستخدم (2026-12-08): n نسخ (الأميري، الافتراضي) أو s خط الواجهة. يثبت في trtel:hf ويسري هنا وفي قبس بالصفحة الأم */
   const hfDocs = () => [document, top_.document].concat([...top_.document.querySelectorAll('iframe.vf')].map(x => { try { return x.contentDocument; } catch (e) { return null; } })).filter(Boolean);
   const hfSet = v => { try { localStorage.setItem('trtel:hf', v); } catch (e) {} hfDocs().forEach(d => { d.documentElement.dataset.hf = v; d.querySelectorAll('.hft [data-hf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hf === v)); }); };
   const hfNow = () => { try { return localStorage.getItem('trtel:hf') === 's' ? 's' : 'n'; } catch (e) { return 'n'; } };
@@ -221,7 +221,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
     const L = $('list'); L.textContent = '';
     const f = el('button', 'free'); f.type = 'button'; f.innerHTML = ICN; f.append(T('adFree')); f.onclick = () => counter(null);
     const fr = el('div', 'frow'); fr.append(hfT(), f); L.append(smHead(), fr);
-    const b1 = el('div', 'box g2'); CH.forEach(c => b1.append(row(c))); L.append(b1);   // قائمة واحدة بلا تقسيم بترتيب adhkar/ar.json (أيوب 2026-12-12)
+    const b1 = el('div', 'box g2'); CH.forEach(c => b1.append(row(c))); L.append(b1);   // قائمة واحدة بلا تقسيم بترتيب adhkar/ar.json (2026-12-12)
     const s = $('src'); s.textContent = T('adSrc') + ' · '; const a = el('a', '', 'HadeethEnc.com'); a.href = 'https://hadeethenc.com/' + (UL || 'ar') + '/'; a.target = '_blank'; a.rel = 'noopener'; s.append(a);
   }
   function card(i) {
@@ -256,7 +256,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   }
   $('q').oninput = () => { const q = $('q').value.trim(); results(q); if (q && !xNorm) loadX().then(() => { if ($('q').value.trim() === q) results(q); }); };
   $('qx').onclick = () => { $('q').value = ''; results(''); $('q').focus(); };
-  /* ---------- أذكار الصباح والمساء (أيوب 2026-12-10): أول تبويبين في القسم، وبطاقات واحدة بعد واحدة بترتيب أيوب (adhkar/sm.json من build_sm.py).
+  /* ---------- أذكار الصباح والمساء (2026-12-10): أول تبويبين في القسم، وبطاقات واحدة بعد واحدة بالترتيب المعتمد (adhkar/sm.json من build_sm.py).
      «إتمام» أو «تخطٍّ» ينقل للتالي، وما له عدد له دائرة عدّ تنقل وحدها عند بلوغه. الآيات بخط المصحف ورسمه، وفي غير العربية ترجمة معانيها تحتها.
      لا حفظ ولا مؤقتات (إلا لحظة الانتقال بعد آخر عدّة). ---------- */
   let SM = null, smP = null, S = null;
@@ -280,7 +280,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   function smStart(k) {
     if (!S || S.k !== k) S = { k, i: 0 };
     $('smt').innerHTML = SMI[k]; $('smt').append(smName(k)); document.title = smName(k);
-    /* زر إيقاف التلاوة يسار زر الخطوط إن كانت تعمل، وشريط المشغّل مخفي في البطاقات (أيوب 2026-12-10) */
+    /* زر إيقاف التلاوة يسار زر الخطوط إن كانت تعمل، وشريط المشغّل مخفي في البطاقات (2026-12-10) */
     const f = $('smf'); f.textContent = ''; const st = el('button', 'ib smst'); st.type = 'button'; st.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
     st.setAttribute('aria-label', T('pause')); st.title = T('pause'); st.onclick = () => { try { const b = top_.document.getElementById('mPlay'); if (b && top_.document.documentElement.classList.contains('playing')) b.click(); } catch (e) {} };
     f.append(hfT(), st); smPlay(); smDraw();
@@ -345,7 +345,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
 
   /* ---------- المشاركة: صورة بثيم المستخدم كبطاقات الموقع (hadith/share.js)، والأسود والأبيض يأخذ الداكن ---------- */
   function share(i, l, text, mt) {
-    /* المشاركة من نافذة الصفحة الأم: فيها جسر المشاركة في التطبيق، والقسم داخل إطار (كان الزر لا يعمل في التطبيق، أيوب 2026-12-08) */
+    /* المشاركة من نافذة الصفحة الأم: فيها جسر المشاركة في التطبيق، والقسم داخل إطار (كان الزر لا يعمل في التطبيق، 2026-12-08) */
     const W = top_, N = W.navigator, dk = root.dataset.theme === 'dark', r = l === 'ar' ? null : tr(i, l), att = i.h ? (r ? r[1] : i.att) : '', gr = i.h ? (r ? r[2] : i.gr) : '';
     const src = i.h ? ('https://hadeethenc.com/{l}/browse/hadith/' + i.h).replace('{l}', l) : 'https://trtel.vip/', title = T('adT');
     const plain = () => { const t = text + '\n' + [att, gr].filter(Boolean).join(' · ') + '\n' + (i.h ? T('hdSrc') + ' (HadeethEnc.com)\n' + src : T('adHisn')) + '\nwww.Trtel.Vip';
@@ -404,7 +404,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
     try { W.TrtelNative && W.TrtelNative.counter && W.TrtelNative.counter(true); } catch (e) {}
     try { W.navigator.wakeLock && W.navigator.wakeLock.request('screen').then(x => { wl = x; if (!o.isConnected) x.release(); }).catch(() => {}); } catch (e) {}
   }
-  /* سهم أعلى الصفحة: يظهر لمن نزل بعيدًا ثم سحب للأعلى، ويختفي عند النزول أو قرب البداية (أيوب 2026-12-08). مستمع تمرير فقط، بلا مؤقتات */
+  /* سهم أعلى الصفحة: يظهر لمن نزل بعيدًا ثم سحب للأعلى، ويختفي عند النزول أو قرب البداية (2026-12-08). مستمع تمرير فقط، بلا مؤقتات */
   (() => { const b = document.createElement('button'); b.type = 'button'; b.className = 'gotop'; b.setAttribute('aria-label', T('adTop')); b.title = T('adTop');
     b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>'; document.body.appendChild(b);
     let y0 = scrollY; b.onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); b.classList.remove('on'); };

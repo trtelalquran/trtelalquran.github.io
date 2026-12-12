@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/ko.js?v=27e3761b"></script>
+<script src="../i18n/ko.js?v=66ad4750"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -68,7 +68,7 @@ svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 .ttl{text-align:center;line-height:1.25;min-width:0;flex:1}
 .ttl b{font:700 21px var(--display);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl small{display:block;font-size:11.5px;color:var(--mut)}
-/* الصلاة القادمة والباقي عليها مع شريط تقدّم، لمن فعّل أوقات الصلاة (أيوب 2026-11-30) */
+/* الصلاة القادمة والباقي عليها مع شريط تقدّم، لمن فعّل أوقات الصلاة (2026-11-30) */
 .pnx{flex:none;min-width:124px;display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:center;font-size:12.5px;line-height:1.2;color:var(--mut);white-space:nowrap}
 .pnx b{color:var(--ink);font-weight:700}
 .pnx span span{font-variant-numeric:tabular-nums}
@@ -102,12 +102,12 @@ html.in body.hasradio .now .pp{display:none}
 .pg .in{margin:auto 0}
 .pg .pn{text-align:center;font-size:11.5px;color:var(--mut);padding:4px 0 2px;margin-top:auto;flex:none}
 #pgB{display:none}
-/* حجم خط المصحف (تجربة أيوب 2026-12-04): أزرار أ− وأ+ والتكبير بإصبعين، وإن كبرت الصفحة تُمرَّر داخلها */
+/* حجم خط المصحف (تجربة 2026-12-04): أزرار أ− وأ+ والتكبير بإصبعين، وإن كبرت الصفحة تُمرَّر داخلها */
 .zm{position:fixed;z-index:30;top:58px;inset-inline-end:12px;display:flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 6px 20px var(--shadow,#0003)}
 .zm button{min-width:46px;height:40px;border:1px solid var(--line);border-radius:10px;font:700 17px var(--body);color:var(--ink);background:var(--page)}
 .zm b{min-width:56px;text-align:center;font:600 14px var(--body);color:var(--mut)}
 .zm[hidden]{display:none}
-/* ملء الشاشة: الشريط العلوي ينطوي، ويطلع بسهم صغير أو بالماوس أعلى الشاشة مثل شريط المهام المخفي تلقائيًا (أيوب 2026-12-04) */
+/* ملء الشاشة: الشريط العلوي ينطوي، ويطلع بسهم صغير أو بالماوس أعلى الشاشة مثل شريط المهام المخفي تلقائيًا (2026-12-04) */
 html.fsm .bar{position:fixed;inset-inline:0;top:0;z-index:40;background:var(--bg2);box-shadow:0 4px 16px var(--shadow,#0003);transform:translateY(-105%);transition:transform .25s}
 html.fsm .ft{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--bg2);box-shadow:0 -4px 16px var(--shadow,#0003);transform:translateY(105%);transition:transform .25s}
 html.fsm .now,html.fsm .pnx{display:none!important}
@@ -231,7 +231,7 @@ body.lb .dkE{font-size:12.5px;padding:4px}body.lb .dkE svg{display:none}
 .fwb[aria-expanded="true"] svg{transform:rotate(180deg)}
 .fw ul{margin:6px 0 0;padding-inline-start:1.2em;line-height:1.85}.fw li{margin-bottom:5px}.fw li::marker{color:var(--gold)}
 .tf .src a{color:inherit}
-/* نسخ ومشاركة الآيات (أيوب 2026-12-11): النص المنسوخ بالرسم الإملائي (Tanzil) والصورة بالرسم العثماني */
+/* نسخ ومشاركة الآيات (2026-12-11): النص المنسوخ بالرسم الإملائي (Tanzil) والصورة بالرسم العثماني */
 .shov{position:fixed;inset:0;z-index:210;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}.shov[hidden]{display:none}
 .shbox{width:min(440px,100%);max-height:92dvh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px var(--shadow)}
 .shbox .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 10px}.shbox .hd b{font:700 19px var(--display)}
@@ -614,9 +614,9 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 
   function nav(p) { canSave = true; hideResume(); closeSheet(); if (shown.length) flipDir = p > shown[shown.length - 1] ? 1 : p < shown[0] ? -1 : 0;
     if (flipDir && !drag && !calm.matches && !two() && slide(flipDir, p)) return; show(p); }
-  /* صفحتان (الكمبيوتر، أيوب 2026-12-06): لا انزلاق للصفحتين معًا، لأن منتصف الانزلاق يُظهر صفحة من القديمتين بجانب صفحة من الجديدتين فيبدو كأنه تكرار،
+  /* صفحتان (الكمبيوتر، 2026-12-06): لا انزلاق للصفحتين معًا، لأن منتصف الانزلاق يُظهر صفحة من القديمتين بجانب صفحة من الجديدتين فيبدو كأنه تكرار،
      ويمرّ فوق الإذاعة. بدلها تقليب الورقة حول كعب المصحف (flip) */
-  /* الأزرار والعجلة ولوحة المفاتيح في الصفحة الواحدة (أيوب 2026-12-02): نفس انزلاق السحب، الصفحة تخرج والمجاورة تدخل بجانبها */
+  /* الأزرار والعجلة ولوحة المفاتيح في الصفحة الواحدة (2026-12-02): نفس انزلاق السحب، الصفحة تخرج والمجاورة تدخل بجانبها */
   function slide(dir, p) {
     const sl = sideList(dir); if (!sl || sl.p !== p) return false;
     flipEnd(); const r = PG.getBoundingClientRect(), side = sidePane(dir, r); if (!side) return false;
@@ -636,7 +636,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     e.preventDefault(); clearTimeout(wT); wT = setTimeout(() => { wAcc = 0; }, 220);
     wAcc += dy; const now = Date.now(); if (Math.abs(wAcc) < 40 || now - wLast < 420) return;
     wLast = now; const b = wAcc > 0 ? $('next') : $('prev'); wAcc = 0; if (!b.disabled) b.click(); }, { passive: false });
-  /* السحب (أيوب 2026-12-02): الصفحة تتبع الإصبع والتالية تدخل بجانبها، ثم تكمل أو ترجع حسب المسافة والسرعة (السحب لليمين = الصفحة التالية).
+  /* السحب (2026-12-02): الصفحة تتبع الإصبع والتالية تدخل بجانبها، ثم تكمل أو ترجع حسب المسافة والسرعة (السحب لليمين = الصفحة التالية).
      الصفحة المجاورة من الذاكرة المحمّلة مسبقًا (PAGES_SYNC) فلا تحميل أثناء السحب، ولا شيء يعمل إلا والإصبع على الشاشة.
      إن لم تكن المجاورة جاهزة، أو مع «تقليل الحركة»، يبقى التقليب القديم عند رفع الإصبع. */
   let tx = null, ty = 0, drag = null;
@@ -711,7 +711,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     if (!el) { closeSheet(); return; }
     const s = +el.dataset.s, a = +el.dataset.a; if (sel && sel[0] === s && sel[1] === a) { closeSheet(); return; }
     const row = [].concat(...shown.map(n => PAGES_SYNC[n] || [])).find(r => r[0] === s && r[1] === a); openSheet(s, a, row ? row[2] : ''); });
-  /* ---------- النسخ والمشاركة (أيوب 2026-12-11): النص المنسوخ بالرسم الإملائي المشكول من Tanzil «Simple Minimal»
+  /* ---------- النسخ والمشاركة (2026-12-11): النص المنسوخ بالرسم الإملائي المشكول من Tanzil «Simple Minimal»
      (أو «Simple Clean» بلا تشكيل) حرفيًا كما هو، والصورة بالرسم العثماني من نص المصحف. ملف السورة يُحمَّل عند الضغط فقط
      (mushaf/i/<سورة>.json و mushaf/ic/<سورة>.json). الصيغة: النص بين قوسي الآية ثم [السورة: الرقم]، وللآيات يُفصل بينها برقم الآية بين قوسين ثم [السورة: 4-6] ---------- */
   const IM = {};
@@ -725,7 +725,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const byLink = (s, a) => 'https://trtel.vip/' + (en ? TRL.code + '/' : '') + 'mushaf.html#s=' + s + '&a=' + a;
   async function ayText(s, a, b, clean, by) { const d = (await imT(s, clean)).v, sn = META.surahs[s - 1][0];
     const body = a === b ? d[a - 1] : Array.from({ length: b - a + 1 }, (_, i) => d[a + i - 1] + (a + i < b ? ' (' + (a + i) + ')' : '')).join(' ');
-    return '﴿' + body + '﴾ [' + sn + ': ' + (a === b ? a : a + '-' + b) + ']' + (by ? '\n' + T('shByL') + '\nhttps://trtel.vip' : '')   /* مثل «بواسطة تطبيق آية» (أيوب 2026-12-11) */; }
+    return '﴿' + body + '﴾ [' + sn + ': ' + (a === b ? a : a + '-' + b) + ']' + (by ? '\n' + T('shByL') + '\nhttps://trtel.vip' : '')   /* مثل «بواسطة تطبيق آية» (2026-12-11) */; }
 
   const IMGMAX = 50, IMGCH = 2600, SH = { s: 0 };   // الصورة حتى 50 آية ونحو 2600 حرف (سورة النبأ كاملة 1600) حتى تبقى واضحة، والنص لأي عدد
   const shK = () => (document.querySelector('input[name="shK"]:checked') || {}).value || 'txt';
@@ -785,7 +785,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   $('shGo').onclick = async () => { const s = SH.s, a = +$('shA').value, b = +$('shB').value, k = shK();
     if (k !== 'img') { try { const t = await ayText(s, a, b, k === 'cln', $('shBy').checked);
         if (NV.share) NV.share({ text: t }).catch(e => { if (e && e.name !== 'AbortError') copyTxt(t).then(() => tip(T('copiedN'))); }); else { await copyTxt(t); tip(T('copiedN')); } shClose(); } catch (e) { tip(T('errLoad')); } return; }
-    /* صورة مثل صفحة المصحف بألوان ثيم المستخدم (أيوب 2026-12-11): إطار اسم السورة، ثم البسملة إن بدأت من أول السورة
+    /* صورة مثل صفحة المصحف بألوان ثيم المستخدم (2026-12-11): إطار اسم السورة، ثم البسملة إن بدأت من أول السورة
        وإلا الاستعاذة، ثم الآيات بالرسم العثماني بعلامات أرقامها، بلا شعار، و www.Trtel.Vip صغير تحتها إن اختار «بواسطة موقع ترتيل» */
     const bb = Math.min(b, a + IMGMAX - 1);
     try { const pgs = [...new Set(Array.from({ length: bb - a + 1 }, (_, i) => pageOf(s, a + i)))]; await Promise.all(pgs.map(page));
@@ -826,7 +826,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const TFSRC = $('tfSrcB').innerHTML;
   /* ---------- تدبر: «من فوائد الآيات» في المختصر لصفحة الآية المختارة، مطوية تحت التفسير حتى لا تزحم الجوال.
      العربي mushaf/f/<صفحة>.json (مركز تفسير، CC BY 4.0)، والمترجم <المختصر المترجم>/f/<صفحة>.json من quran-tr (QuranEnc)، حرفيًا بلا تعديل. ---------- */
-  const FWD = {}; let fwOpen = false, fwSeq = 0;   // مطوي افتراضيًا ولا يُحفظ (أيوب 2026-12-04)
+  const FWD = {}; let fwOpen = false, fwSeq = 0;   // مطوي افتراضيًا ولا يُحفظ (2026-12-04)
   $('fwB').onclick = () => { fwOpen = !fwOpen; $('fwB').setAttribute('aria-expanded', fwOpen); $('fwL').hidden = $('fwS').hidden = !fwOpen; };
   async function showFw(pg) { const my = ++fwSeq; $('fw').hidden = true; await trInit();
     const k = /mokhtasar/.test(tfKey) ? tfKey : !tfKey ? 'ar' : TRL && TRL.tf && TRI[TRL.tf] ? TRL.tf : 'ar';
@@ -848,7 +848,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const UL = TRL ? TRL.code : 'ar';
     let nm; try { nm = new Intl.DisplayNames([UL], { type: 'language' }); } catch (e) {}
     const lab = k => { const c = TRI[k].language_iso_code; let n = ''; try { n = c === UL ? '' : nm ? nm.of(c) : ''; } catch (e) {} const t = UL === 'ar' && TRI[k].title_ar ? TRI[k].title_ar : TRI[k].title; return (n && n !== c ? n + ': ' : '') + t; };
-    // ترتيب التفاسير (أيوب 2026-11-27): لغة الواجهة أولًا، وفي كل لغة: المختصر ثم الميسر ثم السعدي ثم الباقي
+    // ترتيب التفاسير (2026-11-27): لغة الواجهة أولًا، وفي كل لغة: المختصر ثم الميسر ثم السعدي ثم الباقي
     const KR = k => /mokhtasar/.test(k) ? 0 : /moyassar/.test(k) ? 1 : /saadi/.test(k) ? 2 : 3;
     const own = k => TRI[k].language_iso_code === UL ? 0 : 1, srt = (a, b) => own(a) - own(b) || KR(a) - KR(b) || lab(a).localeCompare(lab(b), UL);
     const opt = (k, cur) => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + esc(lab(k)) + '</option>';
@@ -1033,6 +1033,6 @@ addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 });
 </script>
-<script src="../offline.js?v=4f977701" defer></script>
+<script src="../offline.js?v=62da0e3a" defer></script>
 </body>
 </html>

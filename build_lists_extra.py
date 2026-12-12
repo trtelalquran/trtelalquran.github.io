@@ -8,7 +8,7 @@
 import json, re, os, urllib.parse, collections
 
 SITE = 'https://trtel.vip/lists/'
-# القرّاء الذين لهم مجلد مستقل في المكتبة (G:\ملفاتي\القرآن الكريم)
+# القرّاء الذين لهم مجلد مستقل في المكتبة (مجلد المكتبة المحلي)
 FOLDERS = {
     'د. سعود بن إبراهيم الشريم': 'saud-al-shuraim', 'خالد بن فهد الجليل': 'khalid-al-jaleel',
     'د. عبدالعزيز بن عبدالله الأحمد': 'abdulaziz-al-ahmad', 'ماجد الزامل': 'majed-al-zamil',

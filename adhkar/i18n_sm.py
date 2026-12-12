@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""نصوص أذكار الصباح والمساء (أيوب 2026-12-10، ترجمة بالمعنى ثم مراجعة ثانية مستقلة): من adhkar/i18n_sm.json إلى قسم t
+"""نصوص أذكار الصباح والمساء (2026-12-10، ترجمة بالمعنى ثم مراجعة ثانية مستقلة): من adhkar/i18n_sm.json إلى قسم t
 في i18n/src/<code>.json بعد مفتاح adMean، ثم يُشغَّل build_seo_pages.py. ntAdh وntAdhD تكتبهما prayer/i18n_prayer.py (pr_*).
 التشغيل: python adhkar/i18n_sm.py"""
 import json, os, re

@@ -36,7 +36,7 @@
 
   /* ---------- الإعدادات ---------- */
   const DEF = { on: true, city: null, method: 'auto', asr: 'auto', notify: false, sound: 'sound', nsound: 'sound', gen: true, ev: true, pre: 15, dismiss: 30, h24: 'auto', hijri: 0, r1: false, r1m: 15, r1s: 'sound', r1d: 5, r2: false, r2m: 5, r2s: 'sound', r2d: 5 };
-  /* تذكيرا ما قبل الصلاة (أيوب 2026-12-10): مقفلان افتراضيًا، ولكل منهما وقته وصلواته وتنبيهه ومدة اختفائه، ولا يمسّان الإشعار الحي */
+  /* تذكيرا ما قبل الصلاة (2026-12-10): مقفلان افتراضيًا، ولكل منهما وقته وصلواته وتنبيهه ومدة اختفائه، ولا يمسّان الإشعار الحي */
   const PK = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const rp = i => { const v = P['r' + i + 'p']; return Array.isArray(v) ? v.filter(k => PK.includes(k)) : PK.slice(); };
   const rem = i => ({ on: !!P['r' + i], m: +P['r' + i + 'm'] || (i === 1 ? 15 : 5), p: rp(i), s: P['r' + i + 's'] || 'sound', d: +P['r' + i + 'd'] || 5 });
@@ -122,7 +122,7 @@
     return h + ':' + p(Math.floor(x / 60) % 60) + ':' + p(x % 60);
   }
   function left(ms) { return t('left').replace('{t}', leftS(ms)); }
-  /* بعد الأذان «مضى» محسوبًا من الأذان بالثواني، مدة «يختفي الإشعار بعد» (30 افتراضيًا) في الموقع والتطبيق كالإشعار والويدجت والساعة (أيوب 2026-12-04؛ كانت الإقامة + 30) */
+  /* بعد الأذان «مضى» محسوبًا من الأذان بالثواني، مدة «يختفي الإشعار بعد» (30 افتراضيًا) في الموقع والتطبيق كالإشعار والويدجت والساعة (2026-12-04؛ كانت الإقامة + 30) */
   const agoMin = () => +P.dismiss || 30;
   function phase(now) {
     const n = next(now), pk = FIVE[(FIVE.indexOf(n.k) + 4) % 5];
@@ -130,14 +130,14 @@
     return { ago: false, k: n.k, ms: n.at - now, n };
   }
   const since = ms => t('ago').replace('{t}', leftS(ms));
-  /* عدّاد تبويب الصلاة (أيوب 2026-12-06): الشروق داخل العدّاد («متبقي على الشروق» ثم «مضى على الشروق» بنفس مدة «مضى») ولا إشعار له */
+  /* عدّاد تبويب الصلاة (2026-12-06): الشروق داخل العدّاد («متبقي على الشروق» ثم «مضى على الشروق» بنفس مدة «مضى») ولا إشعار له */
   const CNT = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
   function phase6(now) {
     const n = next(now, CNT), pk = CNT[(CNT.indexOf(n.k) + 5) % 6];
     if (!isNaN(n.prev) && now >= n.prev && now - n.prev < agoMin() * 60000) return { ago: true, k: pk, ms: now - n.prev, n };
     return { ago: false, k: n.k, ms: n.at - now, n };
   }
-  /* أذكار الصباح والمساء (أيوب 2026-12-10): زر كل منهما يظهر ساعة ونصفًا تبدأ قبل الشروق/المغرب بنصف ساعة (وقت إشعارها في التطبيق).
+  /* أذكار الصباح والمساء (2026-12-10): زر كل منهما يظهر ساعة ونصفًا تبدأ قبل الشروق/المغرب بنصف ساعة (وقت إشعارها في التطبيق).
      يرجع الظاهر الآن (m أو e أو '') ووقت التغيّر التالي، فلا حساب كل ثانية */
   function adhWin(now) {
     const T = day(now), W = [['m', T.sunrise], ['e', T.maghrib], ['m', day(now + 86400000).sunrise]]; let nx = Infinity;
@@ -169,7 +169,7 @@
 html.cmp .hjn,html.embed .hjn,html.mread .hjn{display:none!important}
 .prs button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:2px 6px;border-inline-end:1px solid var(--line);font-size:11px;color:var(--mut);line-height:1.35;white-space:nowrap}
 .prs button b{font-size:12.5px;color:var(--ink);max-width:92px;overflow:hidden;text-overflow:ellipsis}
-/* الباقي فوق وواضح، واسم المدينة صغير تحته (أيوب 2026-12-08) */
+/* الباقي فوق وواضح، واسم المدينة صغير تحته (2026-12-08) */
 .prs button .lf{order:-1;font-variant-numeric:tabular-nums;font-size:13.5px;font-weight:600;color:var(--ink)}
 .prs button b{font-size:11px!important;font-weight:400;color:var(--mut)!important}
 .prs div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;font-size:11.5px;color:var(--mut);line-height:1.4;border-radius:10px;padding:2px 0}
@@ -240,7 +240,7 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
 .prdlg ul{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:120px}
 .prdlg li{padding:11px 6px;border-top:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .prdlg li small{color:var(--mut);font-size:12.5px}
-/* ---------- تبويب أوقات الصلاة (أيوب 2026-12-01): يملأ الشاشة ويكبر ويصغر بحجمها ---------- */
+/* ---------- تبويب أوقات الصلاة (2026-12-01): يملأ الشاشة ويكبر ويصغر بحجمها ---------- */
 html[data-v="prayer"] .prs,html[data-v="prayer"] .hjn{display:none!important}
 html[data-v="prayer"] .top{grid-template-columns:minmax(0,1fr) auto}
 html[data-v="prayer"] .top .clk{grid-column:1/-1;grid-row:2;font-size:clamp(30px,10vmin,64px);font-weight:700;line-height:1.15}
@@ -250,7 +250,7 @@ html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
 .prv .in{height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1.25fr) minmax(0,1fr);gap:1.6vmin;gap:2cqmin;max-width:1500px;margin:0 auto;text-align:center}
 .prv .cy{all:unset;cursor:pointer;justify-self:center;color:var(--mut);font-size:clamp(13px,3.6vmin,22px);font-size:clamp(13px,3.6cqmin,24px);border-bottom:1px dashed var(--mut);line-height:1.5;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prv .pvc{min-height:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
-/* زرّا أذكار الصباح (يمين) والمساء (يسار) بجانب اسم الصلاة القادمة، ساعة ونصفًا فقط (أيوب 2026-12-10) */
+/* زرّا أذكار الصباح (يمين) والمساء (يسار) بجانب اسم الصلاة القادمة، ساعة ونصفًا فقط (2026-12-10) */
 .prv .nmr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:2.4cqmin}.prv .nmr .nm{grid-column:2}
 .prv .adb{all:unset;cursor:pointer;grid-row:1;display:inline-flex;align-items:center;gap:.35em;padding:.28em .8em;border:1px solid var(--gold);border-radius:999px;color:var(--rec);background:var(--soft,transparent);font:600 clamp(11px,2.8cqmin,17px)/1.3 var(--body);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent}
 .prv .adb.m{grid-column:1;justify-self:end}.prv .adb.e{grid-column:3;justify-self:start}
@@ -272,7 +272,7 @@ html[data-v="prayer"] .views{padding-bottom:8px;overflow:hidden}
 .prv li.nx{background:var(--rec);border-color:var(--rec);color:#fff}.prv li.nx b{color:#fff}
 :root[data-theme="dark"] .prv li.nx{background:var(--gold);border-color:var(--gold);color:var(--on-ink)}:root[data-theme="dark"] .prv li.nx b{color:var(--on-ink)}
 .prv li.ps{opacity:.55}
-/* نصف الليل والثلث الأخير سطر صغير تحت الأوقات، ولمس أي وقت يعرض الباقي أو المضى (أيوب 2026-12-06) */
+/* نصف الليل والثلث الأخير سطر صغير تحت الأوقات، ولمس أي وقت يعرض الباقي أو المضى (2026-12-06) */
 .prv [data-at]{cursor:pointer;-webkit-tap-highlight-color:transparent}.prv .tp b{color:var(--rec)!important}:root[data-theme="dark"] .prv .tp b{color:var(--gold)!important}
 .prv li.nx.tp b{color:inherit!important;text-decoration:underline dotted}
 .prv li.ng,:root[data-skin="blue"] .prv li.ng{grid-column:1/-1;flex-direction:row;justify-content:center;gap:4%;border:0;background:none;min-height:0;padding:.3em 0;font-size:.82em;opacity:1}
@@ -298,7 +298,7 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 .prv .pvh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
 .prv .pvh .cy{grid-column:2}
 @container (max-width:480px){.prv .pvh{display:flex;justify-content:space-between}.prv .pvh .cy{min-width:0;flex:0 1 auto}.prv .pvs{flex:none}}
-/* شكل عرض الأوقات باختيار المستخدم (أيوب 2026-12-01): b قائمة سطور (الافتراضي)، g مربعات، c خط زمني. أزرار بأيقونات بلا نص */
+/* شكل عرض الأوقات باختيار المستخدم (2026-12-01): b قائمة سطور (الافتراضي)، g مربعات، c خط زمني. أزرار بأيقونات بلا نص */
 .prv .pvs{grid-column:3;justify-self:end;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
 .prv .pvs button{all:unset;cursor:pointer;width:30px;height:26px;border-radius:999px;display:grid;place-items:center;color:var(--mut)}
 .prv .pvs button[aria-pressed="true"]{background:var(--soft,var(--line));color:var(--ink)}
@@ -319,7 +319,7 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 .prv[data-s="c"] .lf em{font-size:clamp(44px,min(21cqw,26cqh),280px)}
 .prv[data-s="c"] .nm{font-size:clamp(20px,min(8cqw,9cqh),90px)}
 .prv[data-s="c"] ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;padding:1.5cqmin 0;position:relative}
-.prv[data-s="c"] ul{grid-auto-rows:auto;align-content:center;row-gap:1.2em}/* خط الزمن يُرسم من كل صلاة لا من القائمة، حتى يبقى على النقاط مع سطر الليل تحتها (أيوب 2026-12-08) */.prv[data-s="c"] li:not(.ng)::after{content:"";position:absolute;top:50%;inset-inline:0;height:2px;margin-top:-1px;background:var(--line);z-index:0}.prv[data-s="c"] li:first-child::after{inset-inline-start:50%}.prv[data-s="c"] li:nth-child(6)::after{inset-inline-end:50%}.prv[data-s="c"] li.ng{font-size:clamp(12px,min(3.2cqw,4.2cqh),26px);padding:0}.prv[data-s="c"] li.ng::before{display:none}
+.prv[data-s="c"] ul{grid-auto-rows:auto;align-content:center;row-gap:1.2em}/* خط الزمن يُرسم من كل صلاة لا من القائمة، حتى يبقى على النقاط مع سطر الليل تحتها (2026-12-08) */.prv[data-s="c"] li:not(.ng)::after{content:"";position:absolute;top:50%;inset-inline:0;height:2px;margin-top:-1px;background:var(--line);z-index:0}.prv[data-s="c"] li:first-child::after{inset-inline-start:50%}.prv[data-s="c"] li:nth-child(6)::after{inset-inline-end:50%}.prv[data-s="c"] li.ng{font-size:clamp(12px,min(3.2cqw,4.2cqh),26px);padding:0}.prv[data-s="c"] li.ng::before{display:none}
 .prv[data-s="c"] li,:root[data-skin="blue"] .prv[data-s="c"] li{border:0;background:none;border-radius:0;gap:1.5em;position:relative;padding:.2em 0;font-size:clamp(12px,min(3.4cqw,4.6cqh),30px)}
 .prv[data-s="c"] li b.fl{display:none}.prv[data-s="c"] li b.sh{display:block}
 .prv[data-s="c"] li.tp b{position:relative;text-align:center}.prv[data-s="c"] li.tp b small{position:absolute;top:100%;inset-inline:-50%;font-size:.62em;font-weight:400;opacity:.85;line-height:1.2}
@@ -351,7 +351,7 @@ html[data-v="prayer"] .mini .mx b{font-size:15.5px}html[data-v="prayer"] .mini .
 }
 html[data-v="prayer"] .views{overflow-y:auto}
 .prs div{cursor:pointer}
-/* الجوال بالعرض (html.cpr من index.html، أيوب 2026-12-02): مربعان فقط، الباقي على الصلاة والإذاعة، بلا قائمة الأوقات ولا أزرار الشكل */
+/* الجوال بالعرض (html.cpr من index.html، 2026-12-02): مربعان فقط، الباقي على الصلاة والإذاعة، بلا قائمة الأوقات ولا أزرار الشكل */
 html.cmp.cpr .views{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:stretch;padding:12px max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))!important}
 html.cmp.cpr .views>[data-view="prayer"]{display:block!important;height:100%;min-height:0;order:0;position:relative;border-radius:28px;background:var(--card,var(--panel,transparent));border:1px solid var(--line)}
 html.cpr .player{background:var(--card,var(--panel,transparent))!important;border:1px solid var(--line)!important;box-shadow:none!important}
@@ -472,7 +472,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       el.classList.toggle('tp', !!on);
       el.querySelectorAll('b').forEach(b => { if (!b.dataset.v) b.dataset.v = b.textContent;
         if (!on) { b.textContent = b.dataset.v; return; }
-        /* الخط الزمني ضيق: الكلمة سطر صغير والوقت بالساعات والدقائق تحتها حتى لا تتداخل الأعمدة (أيوب 2026-12-08) */
+        /* الخط الزمني ضيق: الكلمة سطر صغير والوقت بالساعات والدقائق تحتها حتى لا تتداخل الأعمدة (2026-12-08) */
         if (tl && !el.closest('.ng')) { const at = +el.dataset.at, w = t(at > now ? 'left' : 'ago').replace('{t}', '').trim(); b.innerHTML = '<small>' + esc(w) + '</small>' + esc(hmT(Math.abs(at - now))); }
         else b.textContent = rel(+el.dataset.at, now); }); });
   }
@@ -487,7 +487,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     const em = card && card.offsetParent && card.querySelector('.bg em'); if (em) em.textContent = leftS(ph.ms);
   }
 
-  /* ---------- الشاشة الخافتة (أيوب 2026-12-02): للنوم أو لإبقائها شغالة دون ضرر ----------
+  /* ---------- الشاشة الخافتة (2026-12-02): للنوم أو لإبقائها شغالة دون ضرر ----------
      أسود حقيقي (شاشات OLED لا تضيء الأسود)، ونص رمادي خافت، والكتلة تنتقل قليلًا كل دقيقة فلا يثبت شيء في مكانه (حماية من الاحتراق).
      تتحدّث مرة في الدقيقة فقط وتتوقف والصفحة مخفية. داخل التطبيق: TrtelNative.dim يبقي الشاشة مضاءة ويخفض سطوع التطبيق وحده ويخفي الأشرطة،
      ويترك الشاشة تنطفئ كالعادة إن نزلت البطارية عن 15% وهو غير موصول بالشاحن. في المتصفح: Wake Lock إن توفر. اللمس في أي مكان يخرج. */
@@ -548,7 +548,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   function drawSet() {
     const pg = document.querySelector('[data-view="set"]'); if (!pg) return;
     if (!setBox) {
-      /* ترتيب الإعدادات (أيوب 2026-12-11): «الوقت والتاريخ» صفحة فرعية فيها صيغة الوقت وتعديل التاريخ، و«مواقيت الصلوات» صفحة فرعية فيها الإظهار وإعداد المواقيت */
+      /* ترتيب الإعدادات (2026-12-11): «الوقت والتاريخ» صفحة فرعية فيها صيغة الوقت وتعديل التاريخ، و«مواقيت الصلوات» صفحة فرعية فيها الإظهار وإعداد المواقيت */
       setBox = document.getElementById('pmBox'); genBox = document.getElementById('dtBox');
       if (!setBox || !genBox) {   // صفحة قديمة محفوظة بلا الصفحتين الفرعيتين: الترتيب السابق
         const h = document.createElement('h2'); h.className = 'sec'; h.textContent = t('h');
@@ -599,7 +599,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       let DKON = false; try { DKON = typeof NATIVE.dhikr === 'function' && !!JSON.parse(NATIVE.dhikrInfo()).on; } catch (e) {}
       const n = [P.notify, live, ev, gen, ADHN && P.adh, RMC && P.r1, RMC && P.r2, DKON].filter(Boolean).length;
       let g = '';
-      /* إشعارات الصلاة (أيوب 2026-12-11): الأذان والإشعار الحي والتذكيران في صفحة فرعية «مواقيت الصلوات» (ntq) بسطر واحد في الإشعارات */
+      /* إشعارات الصلاة (2026-12-11): الأذان والإشعار الحي والتذكيران في صفحة فرعية «مواقيت الصلوات» (ntq) بسطر واحد في الإشعارات */
       const nqBox = document.getElementById('nqBox');
       let q2 = '';
       q2 += item('notify', P.notify, t('ntfOn'), '');   // داخل الصفحة الفرعية: «إشعار عند الأذان» عنوانًا بلا تكرار «مواقيت الصلوات»
@@ -616,14 +616,14 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         g += '<div class="row it" id="goNtq" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(t('ntPr')) + '<small>' + esc(t('ntOnN').replace(/[5৫٥۵]/, d => d.replace(/./, c => String.fromCharCode(c.charCodeAt(0) - 5 + pt))).replace('{n}', pn)) + '</small></span><span aria-hidden="true" style="flex:none;color:var(--mut)">›</span></div>';
       } else g += q2;
       /* أذكار الصباح والمساء: تظهر الخانة في نسخة التطبيق التي تعرف الإشعار فقط (TrtelNative.adhkar)، حتى لا تُفعَّل في نسخة قديمة بلا أثر */
-      if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (أيوب 2026-12-10)، افتراضيًا تنبيه العامة
-      /* ومضة ذكر (أيوب 2026-12-10)، فوق المناسبات: صفحة إعداداته أصلية في التطبيق (DhikrActivity)؛ السطر يظهر للنسخة التي تعرفها فقط، واسمه ووصفه منها بلغة التطبيق */
+      if (ADHN) { g += item('adh', P.adh, t('ntAdh'), t('ntAdhD')); if (P.adh) g += snd('asound', P.asound || NS); }   // تنبيه خاص بالأذكار (2026-12-10)، افتراضيًا تنبيه العامة
+      /* ومضة ذكر (2026-12-10)، فوق المناسبات: صفحة إعداداته أصلية في التطبيق (DhikrActivity)؛ السطر يظهر للنسخة التي تعرفها فقط، واسمه ووصفه منها بلغة التطبيق */
       if (typeof NATIVE.dhikr === 'function') {
         let di = null;
         try { di = JSON.parse(NATIVE.dhikrInfo()); } catch (e) {}
         if (di) g += '<div class="row it" id="goDhk" role="button" tabindex="0" style="cursor:pointer"><span>' + esc(di.t) + '<small>' + esc(di.d) + '</small></span><span aria-hidden="true" style="flex:none;color:var(--mut)">›</span></div>';
       }
-      /* «الإشعارات العامة» (أيوب 2026-12-11): المناسبات أولًا ثم العامة في صفحة فرعية (ntg) بسطر واحد */
+      /* «الإشعارات العامة» (2026-12-11): المناسبات أولًا ثم العامة في صفحة فرعية (ntg) بسطر واحد */
       const ngBox = document.getElementById('ngBox');
       let q3 = '';
       q3 += item('ev', ev, t('ntEv'), t('ntEvD'));
@@ -660,7 +660,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         : '<label class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpD')) + (P.wpErr ? ' ' + esc(t('wpFail')) : '') + '</small></span><input class="tg" type="checkbox" data-k="wp"' + (P.wp ? ' checked' : '') + '></label>';
       /* تشخيص مؤقت (?pushtest): يرسل إشعارًا من الخادم بعد 60 ثانية ليغلق المستخدم المتصفح قبله */
       if (on && WP && P.wp && P.wpAt && /[?&]pushtest/.test(location.search)) g += '<div class="row sub"><button type="button" class="cbtn" id="wpTest">إرسال تجربة بعد دقيقة</button></div>';
-      /* ومضة ذكر ثم أذكار الصباح والمساء: والموقع مفتوح فقط، مغلقتان افتراضيًا (أيوب 2026-12-11) */
+      /* ومضة ذكر ثم أذكار الصباح والمساء: والموقع مفتوح فقط، مغلقتان افتراضيًا (2026-12-11) */
       g += webDk();
       g += '<label class="row it"><span>' + esc(t('ntAdh')) + '<small>' + esc(t('ntAdhD')) + '</small></span><input class="tg" type="checkbox" data-k="adh"' + (P.adh && Notification.permission === 'granted' ? ' checked' : '') + '></label>';
       if (blk && !on) g += '<p class="nt">' + esc(t('ntBlk')) + '</p>';
@@ -734,7 +734,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     if (NATIVE) return locate(true);
     try { navigator.permissions.query({ name: 'geolocation' }).then(r => { if (r.state === 'granted') locate(true); }).catch(() => {}); } catch (e) {}
   }
-  /* بداية الشهر الهجري (أيوب 2026-11-30): التعديل يبقى حتى يغيّره المستخدم، لكن في أول يومين من شهر أم القرى
+  /* بداية الشهر الهجري (2026-11-30): التعديل يبقى حتى يغيّره المستخدم، لكن في أول يومين من شهر أم القرى
      يظهر سطر صغير تحت التاريخ إن كان التعديل غير الصفر: «إبقاء» أو «إرجاع للصفر»، ولا يظهر ثانية في الشهر نفسه */
   let hjBox;
   function hjNote() {
@@ -757,7 +757,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'sw dm'; b.setAttribute('aria-label', t('dim')); b.title = t('dim');
       b.onclick = () => { const m = $('thMenu'); if (m) m.hidden = true; dimOn(); }; g.appendChild(b); });
   }
-  /* إشعار الأذان في المتصفح والموقع مفتوح (أيوب 2026-12-04): مغلق افتراضيًا، والإذن لا يُطلب إلا عند تفعيله من «الإشعارات».
+  /* إشعار الأذان في المتصفح والموقع مفتوح (2026-12-04): مغلق افتراضيًا، والإذن لا يُطلب إلا عند تفعيله من «الإشعارات».
      مؤقت واحد لأقرب أذان فقط (لا تحديث كل ثانية)، بلا سيرفر ولا بيانات، ويختفي بعد «يختفي الإشعار بعد». */
   const WN = !NATIVE && 'Notification' in window;
   let wnT = 0;
@@ -812,6 +812,9 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   /* ما يحتاجه عامل الخدمة ليعرض الإشعار بلغة المستخدم (يُحفظ في التخزين المؤقت لا في الخادم) */
   function wpCfg() {
     if (!WP || !window.caches) return;
+    // لغة الإشعار لغة المستخدم المختارة: زيارة صفحة بلغة أخرى (رابط بحث أو تجربة) لا تغيّرها (2026-12-12)
+    let pref = null; try { pref = localStorage.getItem('lang'); } catch (e) {}
+    if (pref && pref !== (AR ? 'ar' : TRL.code)) return;
     const c = city(), n = {}; FIVE.forEach(k => { n[k] = t(NAMES[k]); });
     const cfg = { on: !!(P.on && P.notify && P.wp), ...wpPlace(), city: cname(c), title: t('nowT'), names: n, loc: AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', h24: is24(), lang: AR ? 'ar' : TRL.loc, dir: AR ? 'rtl' : 'auto' };
     caches.open('trtel-keep-v1').then(k => k.put('/__prayer_push.json', new Response(JSON.stringify(cfg), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
@@ -837,7 +840,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   function webAsk(k) {
     Notification.requestPermission().then(p => { if (p !== 'granted') { P[k || 'notify'] = false; P.wnBlk = 1; } else delete P.wnBlk; save(); }).catch(() => {});
   }
-  /* أذكار الصباح والمساء وومضة ذكر في الموقع (أيوب 2026-12-11، «كلها والموقع مفتوح»): مغلقتان افتراضيًا، بلا خادم ولا بيانات.
+  /* أذكار الصباح والمساء وومضة ذكر في الموقع (2026-12-11، «كلها والموقع مفتوح»): مغلقتان افتراضيًا، بلا خادم ولا بيانات.
      لكلٍّ مؤقت واحد للموعد القادم فقط. إشعار الأذكار عند بداية نافذتها (قبل الشروق/المغرب بنصف ساعة) ويُغلق بنهايتها. */
   let waT = 0;
   function webAdh() {
@@ -858,7 +861,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     waT = setTimeout(webAdh, Math.min(2147000000, Math.max(2000, w.nx - Date.now() + 500)));
   }
   /* ومضة ذكر: إطار صغير بسطر الذكر أعلى الصفحة يختفي بعد 15 ثانية، واللون الأحمر يتحرك على الكتابة، ولغير العربية المعنى تحته.
-     إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (أيوب 2026-12-11). النصوص تُجلب عند أول ظهور فقط. */
+     إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (2026-12-11). النصوص تُجلب عند أول ظهور فقط. */
   const DK_R = [[22, 30], [11, 17], [5, 8], [2, 3]], DK_MS = 15000;
   let dkT = 0, dkD = null, dkEl = null, dkLast = -1;
   function webDhikr() {
@@ -903,7 +906,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   }
   function start() { dimSw(); if (window.TrCmp) TrCmp(); draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); webNotify(); webAdh(); webDhikr(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); tickCard(); } }); relocate();
-    /* من أغلق التطبيق أو الموقع وهو على تبويب الصلاة يفتح عليه (أيوب 2026-12-01)، إلا إن فُتح برابط لشيء بعينه */
+    /* من أغلق التطبيق أو الموقع وهو على تبويب الصلاة يفتح عليه (2026-12-01)، إلا إن فُتح برابط لشيء بعينه */
     try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {} }
   window.TrtelPrayer = { next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn };
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
