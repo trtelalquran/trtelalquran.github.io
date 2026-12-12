@@ -43,7 +43,7 @@ if(!l&&!/bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.te
 /* العربية تبقى لمن في جهازه العربية بأي ترتيب، ولمن توقيته في بلد عربي ولو كان جهازه بلغة أخرى */
 var ar=/Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Baghdad|Amman|Damascus|Beirut|Gaza|Hebron|Aden|Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott/.test(z)||n.some(function(x){return /^ar\b/i.test(x)});
 for(var i=0;i<n.length&&!l&&!ar;i++){var c=String(n[i]).toLowerCase(),b=c.split('-')[0],k=L.indexOf(c)>=0?c:L.indexOf(b)>=0?b:F[c]?c:F[b]?b:'';
-if(k&&F[k]){var y=F[k];l=y[3];S.setItem('lang',l);S.setItem('lang2',k);if(y[4])S.setItem('mushaf:tr',y[4]);if(y[5])S.setItem('mushaf:tf',y[5]);}else if(k)l=k;}}
+if(k&&F[k]){var y=F[k];l=y[3];S.setItem('lang',l);S.setItem('lang2',k);if(y[4])S.setItem('mushaf:tr',y[4]);if(y[5])S.setItem('mushaf:tf',y[5]);}else if(k)l=k;}S.setItem('lang',l||'ar');}
 if(l&&l!=='ar'&&L.indexOf(l)>=0&&location.protocol!=='file:'){var g=p.split('/'),f=g.pop(),u=window.TRUP||0,t=g.splice(g.length-u,u).concat(f==='index.html'?'':f).join('/');location.replace(g.join('/')+'/'+l+'/'+t+location.search+location.hash);}}catch(e){}})();
 </script>
 <style>
@@ -94,6 +94,9 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--re
 .tools{position:relative}a.tool{text-decoration:none;display:inline-block;line-height:1.5}
 .tool.glb{padding:4px 7px;display:inline-grid;place-items:center;cursor:pointer}
 .tool.glb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* ملء الشاشة: سطح المكتب فقط (فأرة وشاشة عريضة)، لا الجوال ولا التابلت (أيوب 2026-12-12) */
+#fsBtn{display:none}#fsBtn .fs2,html.fs #fsBtn .fs1{display:none}html.fs #fsBtn .fs2{display:block}
+@media (min-width:920px) and (hover:hover) and (pointer:fine){#fsBtn:not([hidden]){display:inline-grid}}
 .lmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;width:min(330px,calc(100vw - 28px));max-height:min(62vh,440px);overflow:auto;
   display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px var(--shadow)}
 .lmenu[hidden]{display:none}
@@ -843,7 +846,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <span class="vt"><button class="bk" id="bk" type="button" data-i18n-aria="back" aria-label="Назад" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><b id="vt">ترتيل</b></span>
       <span class="clk" id="clk">--:--</span>
       <span class="tools">
-      <button class="tool glb" id="thBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria="themeGroup" aria-label="Тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><div class="lmenu thm" id="thMenu" hidden><span class="sws lg" role="group"><button class="sw" type="button" data-t="paper" data-x="thPaper" aria-label="الورق"></button><button class="sw" type="button" data-t="blue" data-x="thBlue" aria-label="الأزرق"></button><button class="sw" type="button" data-t="dark" data-x="thDark" aria-label="الداكن"></button><button class="sw" type="button" data-t="black" data-x="thBlack" aria-label="أسود وأبيض"></button></span></div>
+      <button class="tool glb" id="thBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria="themeGroup" aria-label="Тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><div class="lmenu thm" id="thMenu" hidden><span class="sws lg" role="group"><button class="sw" type="button" data-t="paper" data-x="thPaper" aria-label="الورق"></button><button class="sw" type="button" data-t="blue" data-x="thBlue" aria-label="الأزرق"></button><button class="sw" type="button" data-t="dark" data-x="thDark" aria-label="الداكن"></button><button class="sw" type="button" data-t="black" data-x="thBlack" aria-label="أسود وأبيض"></button></span></div><button class="tool glb" id="fsBtn" type="button" data-i18n-aria="fullScr" aria-label="ملء الشاشة" hidden><svg viewBox="0 0 24 24"><path class="fs1" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs2" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
       <a class="tool" id="langBtn" href="../en/" lang="en" hreflang="en">EN</a><button class="tool glb" id="glbBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria="langs" aria-label="Мови"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg></button><div class="lmenu" id="lMenu" hidden></div>
       </span>
     </div>
@@ -1909,6 +1912,18 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const sync = () => { const t = theme(); document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); };
     document.querySelectorAll('.sw').forEach(b => b.onclick = () => { setTheme(b.dataset.t, true); sync(); });
     sync();
+    { // ملء الشاشة (أيوب 2026-12-12): يظهر إن دعمه المتصفح، ويتبدّل رسمه مع الحالة
+      const f = $('fsBtn'), d = document, on = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+      if (f && (d.fullscreenEnabled || d.webkitFullscreenEnabled)) {
+        f.hidden = false;
+        const sync = () => d.documentElement.classList.toggle('fs', on());
+        d.addEventListener('fullscreenchange', sync); d.addEventListener('webkitfullscreenchange', sync);
+        f.addEventListener('click', () => { try {
+          if (on()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+          else { const e = d.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen).call(e); }
+        } catch (x) {} });
+      }
+    }
     const m = $('thMenu'), g = $('thBtn'), shut = () => { m.hidden = true; g.setAttribute('aria-expanded', false); };
     g.onclick = e => { e.stopPropagation(); $('lMenu').hidden = true; m.hidden = !m.hidden; g.setAttribute('aria-expanded', !m.hidden); };
     $('glbBtn').addEventListener('click', shut);
@@ -2091,6 +2106,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=4f977701" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=24" defer></script>
+<script src="../prayer/prayer.js?v=25" defer></script>
 </body>
 </html>

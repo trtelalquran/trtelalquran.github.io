@@ -812,6 +812,9 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   /* ما يحتاجه عامل الخدمة ليعرض الإشعار بلغة المستخدم (يُحفظ في التخزين المؤقت لا في الخادم) */
   function wpCfg() {
     if (!WP || !window.caches) return;
+    // لغة الإشعار لغة المستخدم المختارة: زيارة صفحة بلغة أخرى (رابط بحث أو تجربة) لا تغيّرها (أيوب 2026-12-12)
+    let pref = null; try { pref = localStorage.getItem('lang'); } catch (e) {}
+    if (pref && pref !== (AR ? 'ar' : TRL.code)) return;
     const c = city(), n = {}; FIVE.forEach(k => { n[k] = t(NAMES[k]); });
     const cfg = { on: !!(P.on && P.notify && P.wp), ...wpPlace(), city: cname(c), title: t('nowT'), names: n, loc: AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', h24: is24(), lang: AR ? 'ar' : TRL.loc, dir: AR ? 'rtl' : 'auto' };
     caches.open('trtel-keep-v1').then(k => k.put('/__prayer_push.json', new Response(JSON.stringify(cfg), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
