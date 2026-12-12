@@ -58,7 +58,6 @@
   "play": "Ijro etish", "pause": "Toʻxtatish", "copied": "Havola nusxalandi",
   "loadErr": "Bu tilovatni yuklab boʻlmadi, keyingisiga oʻtyapmiz…", "plErr": "Pleylistni yuklab boʻlmadi.",
   "recit": "tilovat", "gb": "GB", "mb": "MB",
-  "shareMsg": "“Qurʼoni karim tilovatlari” radiosini kecha-kunduz jonli tinglang",
   "instH": "Bosh ekranga qoʻshish", "instBarH": "Tartil ekraningizda", "instBarS": "Radioni ilova kabi bir teginishda oching", "instAdd": "Qoʻshish", "close": "Yopish", "instBarL": "Tartilni bosh ekranga qoʻshish",
   "instT": "Tartilni bosh ekranga qoʻshing", "instTpc": "Tartilni ish stoliga qoʻshing", "instOk": "Tayyor", "instDone": "Tartil qoʻshildi",
   "instIosS": "iPhone va iPad (Safari va Chrome)", "instIos1": "Brauzer panelidagi Ulashish {share} tugmasini bosing", "instIos2": "{add} ni tanlang", "instIos3": "Yuqoridagi {ok} ni bosing", "instIosA": "Bosh ekranga qoʻshish", "instIosN": "Safarida Ulashish tugmasi pastki panelda joylashgan",

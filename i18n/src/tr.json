@@ -56,7 +56,6 @@
   "play": "Oynat", "pause": "Durdur", "copied": "Bağlantı kopyalandı",
   "loadErr": "Bu tilavet yüklenemedi, sonrakine geçiliyor…", "plErr": "Çalma listesi yüklenemedi.",
   "recit": "tilavet", "gb": "GB", "mb": "MB",
-  "shareMsg": "“Kur’an-ı Kerim’den Tilavetler” radyosunu 24 saat canlı dinleyin",
   "instH": "Ana ekrana ekle", "instBarH": "Tartil ekranınızda", "instBarS": "Radyoyu bir uygulama gibi tek dokunuşla açın", "instAdd": "Ekle", "close": "Kapat", "instBarL": "Tartil’i ana ekrana ekle",
   "instT": "Tartil’i ana ekrana ekle", "instTpc": "Tartil’i masaüstüne ekle", "instOk": "Bitti", "instDone": "Tartil eklendi",
   "instIosS": "iPhone ve iPad (Safari ve Chrome)", "instIos1": "Tarayıcı çubuğundaki Paylaş düğmesine {share} dokunun", "instIos2": "{add} seçeneğini seçin", "instIos3": "Ekranın üstündeki {ok} seçeneğine dokunun", "instIosA": "Ana Ekrana Ekle", "instIosN": "Safari’de Paylaş düğmesi alttaki çubuktadır",

@@ -56,7 +56,6 @@
   "play": "재생", "pause": "정지", "copied": "링크가 복사되었습니다",
   "loadErr": "이 낭송을 불러오지 못했습니다. 다음으로 넘어갑니다…", "plErr": "재생 목록을 불러오지 못했습니다.",
   "recit": "개 낭송", "gb": "GB", "mb": "MB",
-  "shareMsg": "‘성 꾸란 낭송’ 라디오를 24시간 실시간으로 들어 보세요",
   "instH": "홈 화면에 추가", "instBarH": "내 화면에 타르틸을", "instBarS": "앱처럼 한 번의 탭으로 라디오를 여세요", "instAdd": "추가", "close": "닫기", "instBarL": "타르틸을 홈 화면에 추가",
   "instT": "타르틸을 홈 화면에 추가", "instTpc": "타르틸을 데스크톱에 추가", "instOk": "완료", "instDone": "타르틸이 추가되었습니다",
   "instIosS": "iPhone 및 iPad(Safari, Chrome)", "instIos1": "브라우저 막대에서 공유 버튼 {share}을(를) 탭하세요", "instIos2": "{add}을(를) 선택하세요", "instIos3": "화면 위쪽의 {ok}을(를) 탭하세요", "instIosA": "홈 화면에 추가", "instIosN": "Safari에서는 공유 버튼이 아래쪽 막대에 있습니다",

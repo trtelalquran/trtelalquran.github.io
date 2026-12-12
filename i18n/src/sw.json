@@ -57,7 +57,6 @@
   "play": "Cheza", "pause": "Sitisha", "copied": "Kiungo kimenakiliwa",
   "loadErr": "Imeshindikana kupakia kisomo hiki, tunaendelea na kinachofuata…", "plErr": "Imeshindikana kupakia orodha ya kucheza.",
   "recit": "visomo", "gb": "GB", "mb": "MB",
-  "shareMsg": "Sikiliza redio ya “Visomo vya Qur'ani Tukufu” mubashara saa 24 kila siku",
   "instH": "Ongeza kwenye skrini ya mwanzo", "instBarH": "Tartil kwenye skrini yako", "instBarS": "Fungua redio kwa mguso mmoja, kama programu", "instAdd": "Ongeza", "close": "Funga", "instBarL": "Ongeza Tartil kwenye skrini ya mwanzo",
   "instT": "Ongeza Tartil kwenye skrini ya mwanzo", "instTpc": "Ongeza Tartil kwenye eneo-kazi", "instOk": "Sawa", "instDone": "Tartil imeongezwa",
   "instIosS": "iPhone na iPad (Safari na Chrome)", "instIos1": "Gusa kitufe cha Kushiriki {share} kwenye upau wa kivinjari", "instIos2": "Chagua {add}", "instIos3": "Gusa {ok} juu ya skrini", "instIosA": "Ongeza kwenye Skrini ya Mwanzo", "instIosN": "Katika Safari kitufe cha Kushiriki kiko kwenye upau wa chini",

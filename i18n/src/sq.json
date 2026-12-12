@@ -57,7 +57,6 @@
   "play": "Luaj", "pause": "Ndalo", "copied": "Lidhja u kopjua",
   "loadErr": "Ky recitim nuk u ngarkua, po kalojmë te tjetri…", "plErr": "Lista e luajtjes nuk u ngarkua.",
   "recit": "recitime", "gb": "GB", "mb": "MB",
-  "shareMsg": "Dëgjoni radion “Recitime nga Kur'ani Fisnik” drejtpërdrejt, ditë e natë",
   "instH": "Shto në ekranin bazë", "instBarH": "Tartil në ekranin tuaj", "instBarS": "Hapeni radion me një prekje, si aplikacion", "instAdd": "Shto", "close": "Mbyll", "instBarL": "Shtoni Tartil në ekranin bazë",
   "instT": "Shtoni Tartil në ekranin bazë", "instTpc": "Shtoni Tartil në desktop", "instOk": "U krye", "instDone": "Tartil u shtua",
   "instIosS": "iPhone dhe iPad (Safari dhe Chrome)", "instIos1": "Prekni butonin Ndaj {share} në shiritin e shfletuesit", "instIos2": "Zgjidhni {add}", "instIos3": "Prekni {ok} në krye të ekranit", "instIosA": "Shto në ekranin bazë", "instIosN": "Në Safari butoni Ndaj ndodhet në shiritin e poshtëm",

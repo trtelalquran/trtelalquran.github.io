@@ -56,7 +56,6 @@
   "play": "Riproduci", "pause": "Pausa", "copied": "Link copiato",
   "loadErr": "Impossibile caricare questa recitazione, passo alla successiva…", "plErr": "Impossibile caricare la playlist.",
   "recit": "recitazioni", "gb": "GB", "mb": "MB",
-  "shareMsg": "Ascolta la radio «Recitazioni del Sacro Corano» in diretta 24 ore su 24",
   "instH": "Aggiungi alla schermata Home", "instBarH": "Tartil sul tuo schermo", "instBarS": "Apri la radio con un tocco, come un’app", "instAdd": "Aggiungi", "close": "Chiudi", "instBarL": "Aggiungi Tartil alla schermata Home",
   "instT": "Aggiungi Tartil alla schermata Home", "instTpc": "Aggiungi Tartil al desktop", "instOk": "Fine", "instDone": "Tartil è stato aggiunto",
   "instIosS": "iPhone e iPad (Safari e Chrome)", "instIos1": "Tocca il pulsante Condividi {share} nella barra del browser", "instIos2": "Scegli {add}", "instIos3": "Tocca {ok} in alto", "instIosA": "Aggiungi alla schermata Home", "instIosN": "In Safari il pulsante Condividi si trova nella barra in basso",

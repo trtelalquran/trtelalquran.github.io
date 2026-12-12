@@ -537,7 +537,9 @@ def set_block(s, name, content, anchor):
 # هنا وصف قصير بنصوص اللغة المعتمدة، وروابط لأشهر السور، وروابط كل اللغات (بروابط كاملة لتصلح من أي مجلد لغة).
 TOP_SURAHS = [18, 36, 67, 55, 56, 2, 1, 112, 19, 12, 32, 76]
 SEO_CSS = ('<style>.seol{max-width:760px;margin:14px auto 0;font-size:13px;line-height:1.9;color:var(--mut)}.seol p{margin:6px 0}'
-           '.seol a{color:inherit}.seol .k{font-weight:600}</style>')
+           '.seol a{color:inherit}.seol .k{font-weight:600}'
+           '.seol>summary{cursor:pointer;text-align:center;list-style:none;opacity:.85}.seol>summary::-webkit-details-marker{display:none}'
+           '.seol>summary:after{content:" ▾"}.seol[open]>summary:after{content:" ▴"}</style>')
 
 
 def seo_block(C, home_desc):
@@ -547,8 +549,9 @@ def seo_block(C, home_desc):
     sur = ' · '.join(f'<a href="{pre}surah/{n}.html">{E(C.surah(n))}</a>' for n in TOP_SURAHS)
     langs = [['ar', 'العربية']] + [[x[0], x[1]] for x in LANG_LIST if len(x) <= 3]
     lg = ' · '.join(f'<a href="{SITE}{"" if c == "ar" else c + "/"}" hreflang="{c}" lang="{c}">{E(n)}</a>' for c, n in langs)
-    return (SEO_CSS + f'<div class="seol"><p>{E(intro)}</p><p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
-            f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></div>')
+    # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
+    return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p><p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
+            f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
 
 
 def update_root(fname, path, anchor):

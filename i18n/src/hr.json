@@ -57,7 +57,6 @@
   "play": "Reproduciraj", "pause": "Zaustavi", "copied": "Poveznica je kopirana",
   "loadErr": "Ovo učenje nije moguće učitati, prelazimo na sljedeće…", "plErr": "Popis za reprodukciju nije moguće učitati.",
   "recit": "učenja", "gb": "GB", "mb": "MB",
-  "shareMsg": "Slušajte radio „Učenje Časnog Kur'ana” uživo, danonoćno",
   "instH": "Dodaj na početni zaslon", "instBarH": "Tartil na vašem zaslonu", "instBarS": "Otvorite radio jednim dodirom, kao aplikaciju", "instAdd": "Dodaj", "close": "Zatvori", "instBarL": "Dodajte Tartil na početni zaslon",
   "instT": "Dodajte Tartil na početni zaslon", "instTpc": "Dodajte Tartil na radnu površinu", "instOk": "Gotovo", "instDone": "Tartil je dodan",
   "instIosS": "iPhone i iPad (Safari i Chrome)", "instIos1": "Dodirnite gumb Dijeli {share} na traci preglednika", "instIos2": "Odaberite {add}", "instIos3": "Dodirnite {ok} pri vrhu zaslona", "instIosA": "Dodaj na početni zaslon", "instIosN": "U Safariju je gumb Dijeli na donjoj traci",

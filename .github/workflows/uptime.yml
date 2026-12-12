@@ -54,7 +54,7 @@ jobs:
             const NAMES = { site: 'الموقع trtel.vip', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
               redirect: 'تحويل radio.trtel.vip', audio: 'صوت البث عبر radio.trtel.vip/aac', files: 'ملفات files.trtel.vip' };
             const HINT = { site: 'GitHub Pages: التطبيق ينتقل وحده لـtrtel.pages.dev.', mirror: 'Cloudflare Pages.',
-              hb: 'سيرفر RackNerd: إن كان متوقفًا كله فجهاز البيت يبث وradio.trtel.vip يحوّل لـFreeSHOUTcast وحده.',
+              hb: 'سيرفر RackNerd: إن كان متوقفًا كله فالجهاز الاحتياطي يبث وradio.trtel.vip يحوّل لـFreeSHOUTcast وحده.',
               redirect: 'Worker في Cloudflare.', audio: 'البث نفسه (Icecast أو FreeSHOUTcast).',
               files: 'nginx على السيرفر: الموقع والتطبيق ينتقلان للأرشيف وحدهما.' };
             const bad = (process.env.BAD || '').trim().split(/\s+/).filter(Boolean);

@@ -56,7 +56,6 @@
   "play": "Redă", "pause": "Pauză", "copied": "Link copiat",
   "loadErr": "Recitarea nu a putut fi încărcată, trecem la următoarea…", "plErr": "Lista de redare nu a putut fi încărcată.",
   "recit": "recitări", "gb": "GB", "mb": "MB",
-  "shareMsg": "Ascultă radioul „Recitări din Sfântul Coran”, în direct non-stop",
   "instH": "Adaugă pe ecranul principal", "instBarH": "Tartil pe ecranul tău", "instBarS": "Deschide radioul cu o atingere, ca pe o aplicație", "instAdd": "Adaugă", "close": "Închide", "instBarL": "Adaugă Tartil pe ecranul principal",
   "instT": "Adaugă Tartil pe ecranul principal", "instTpc": "Adaugă Tartil pe desktop", "instOk": "Gata", "instDone": "Tartil a fost adăugat",
   "instIosS": "iPhone și iPad (Safari și Chrome)", "instIos1": "Atinge butonul Partajează {share} din bara browserului", "instIos2": "Alege {add}", "instIos3": "Atinge {ok} în partea de sus", "instIosA": "Adaugă pe ecranul principal", "instIosN": "În Safari, butonul Partajează se află în bara de jos",

@@ -56,7 +56,6 @@
   "play": "I-play", "pause": "Ihinto", "copied": "Nakopya ang link",
   "loadErr": "Hindi ma-load ang pagbigkas na ito, lilipat sa susunod…", "plErr": "Hindi ma-load ang playlist.",
   "recit": "pagbigkas", "gb": "GB", "mb": "MB",
-  "shareMsg": "Pakinggan ang radyong “Mga Pagbigkas ng Banal na Qur'an”, live buong araw at gabi",
   "instH": "Idagdag sa Home Screen", "instBarH": "Tartil sa iyong screen", "instBarS": "Buksan ang radyo sa isang tap, gaya ng app", "instAdd": "Idagdag", "close": "Isara", "instBarL": "Idagdag ang Tartil sa home screen",
   "instT": "Idagdag ang Tartil sa iyong Home Screen", "instTpc": "Idagdag ang Tartil sa iyong desktop", "instOk": "Tapos", "instDone": "Naidagdag ang Tartil",
   "instIosS": "iPhone at iPad (Safari at Chrome)", "instIos1": "I-tap ang Share button {share} sa bar ng browser", "instIos2": "Piliin ang {add}", "instIos3": "I-tap ang {ok} sa itaas", "instIosA": "Add to Home Screen", "instIosN": "Sa Safari, nasa ibabang bar ang Share button",
