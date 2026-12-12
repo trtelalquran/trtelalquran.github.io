@@ -1,0 +1,46 @@
+Tartil: Quran recitations and a live radio around the clock, with the Mushaf, duas and adhkar, and prayer times. No ads, no sign-up.
+
+◆ Listen
+• Tartil live radio, 24 hours a day, which resumes by itself if the network drops
+• Complete recited mushafs by the imams of the Prophet's Mosque
+• Tarawih prayers from the Prophet's Mosque across 35 years, from 1411 to 1447 AH
+• Selected recitations by many reciters, in mushaf order
+• Background playback, automatic next surah, resume where you stopped, and downloads for offline listening
+
+◆ Mushaf
+• The Madinah Mushaf in Uthmani script, with a concise tafsir, lessons from the verses and translations of the meanings
+• Copy and share verses: choose from one verse to another and share them as an image of the Mushaf page, or as text with or without diacritics
+
+◆ Prayer times
+• Times for your city, with a countdown to the adhan, plus sunrise, midnight and the last third of the night
+• Adhan alert, and two reminders before prayer with the times and prayers you choose
+• A live notification before the adhan: "20 minutes left until Asr"
+• Hijri date, adjustable by one or two days
+
+◆ Morning and evening adhkar
+Shown card by card, with a circle that counts for you where a number is required. Their buttons appear on the prayer page shortly before sunrise and maghrib, and you can turn on a reminder half an hour before each.
+
+◆ Duas and adhkar
+• The adhkar of Hisn al-Muslim and the duas of the Hadith Encyclopedia, by chapter
+• Search by word or by meaning
+• A tasbih counter by touch or with the volume buttons
+• Share a dhikr as an image in your theme
+
+◆ A Moment of Dhikr (optional)
+A short dhikr from the Sunnah or a dua from the Quran appears for a few seconds in one line at the top of the screen, then fades, several times a day. It stays off until you turn it on, and you choose how it appears: a pop-up notification, or over other apps with your permission. It is silent, and never shows while the screen is locked or in Do Not Disturb.
+
+◆ Widgets
+• Home-screen widgets: time left until prayer in seconds, prayer times, clock and date, a verse that changes with every prayer, and the player
+• Each widget adapts to the size you set, and you choose its background and theme
+
+◆ Tablet
+A wider layout for large screens: the Mushaf beside the player, and a tab for duas and adhkar.
+
+◆ Android Auto
+Browse the radio, mushafs, Tarawih and reciters from your car screen or by voice.
+
+◆ 44 languages and four themes
+An interface in your language, translations of the meanings in many languages, and four themes: paper, blue, dark and black.
+
+This library is a charitable endowment (waqf) for the sake of Allah; please help spread it.
+Feedback, suggestions, and removal requests from rights holders: info@trtel.vip
