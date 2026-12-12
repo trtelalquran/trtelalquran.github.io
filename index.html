@@ -73,7 +73,7 @@ if(l&&l!=='ar'&&L.indexOf(l)>=0&&location.protocol!=='file:'){var g=p.split('/')
 :root[data-skin="blue"]{
   --bg:#e4edf6; --bg2:#f3f7fb; --ink:#13243a; --mut:#56677c; --gold:#4a86b8; --line:#c5d6e8;
   --tick:#b3c8de; --tick2:#56677c; --rec:#2f5f8f; --panel:#f4f8fc; --on:#2f5f8f; --on-ink:#ffffff; --shadow:#142d5022}
-/* الأسود والأبيض (أيوب 2026-11-30): أسود حقيقي لشاشات OLED/QHD (البكسل الأسود مطفأ)، والأبيض مخفّف (#e2e2e2 لا #fff) حتى لا يُتعب العين.
+/* الأسود والأبيض (2026-11-30): أسود حقيقي لشاشات OLED/QHD (البكسل الأسود مطفأ)، والأبيض مخفّف (#e2e2e2 لا #fff) حتى لا يُتعب العين.
    يبني على الداكن (data-theme=dark) فيأخذ أشكاله، ويغيّر الألوان فقط، بلا توهج ولا تدرّجات. */
 :root[data-skin="black"]{
   --bg:#000; --bg2:#0c0c0c; --ink:#e2e2e2; --mut:#8f8f8f; --gold:#cfcfcf; --line:#262626;
@@ -100,7 +100,7 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--re
 .tools{position:relative}a.tool{text-decoration:none;display:inline-block;line-height:1.5}
 .tool.glb{padding:4px 7px;display:inline-grid;place-items:center;cursor:pointer}
 .tool.glb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
-/* ملء الشاشة: سطح المكتب فقط (فأرة وشاشة عريضة)، لا الجوال ولا التابلت (أيوب 2026-12-12) */
+/* ملء الشاشة: سطح المكتب فقط (فأرة وشاشة عريضة)، لا الجوال ولا التابلت (2026-12-12) */
 #fsBtn{display:none}#fsBtn .fs2,html.fs #fsBtn .fs1{display:none}html.fs #fsBtn .fs2{display:block}
 @media (min-width:920px) and (hover:hover) and (pointer:fine){#fsBtn:not([hidden]){display:inline-grid}}
 .lmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:60;width:min(330px,calc(100vw - 28px));max-height:min(62vh,440px);overflow:auto;
@@ -217,7 +217,7 @@ html[dir="ltr"] #nextBtn .l1 svg{transform:none}
 .two button[aria-expanded="true"]{border-bottom:3px solid var(--ink)}
 .panel{padding-top:6px}
 .it{margin-top:12px}
-/* الروابط البديلة في «عن ترتيل»: مربع مظلل بلون الثيم حتى تتميّز (أيوب 2026-12-11) */
+/* الروابط البديلة في «عن ترتيل»: مربع مظلل بلون الثيم حتى تتميّز (2026-12-11) */
 footer p.alt{margin:12px auto;max-width:560px;padding:10px 14px;border-radius:14px;background:var(--soft);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--ink)}
 footer p.alt b{color:var(--gold)}footer p.alt a{color:var(--gold);font-weight:700}
 :root[data-skin="blue"] footer p.alt b,:root[data-skin="blue"] footer p.alt a{color:var(--rec)}
@@ -562,7 +562,7 @@ html[dir="ltr"] .pln svg{transform:scaleX(-1)}
 .mlist svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--rec);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="dark"] .mlist svg{stroke:var(--gold)}
 .mlist span{flex:1}
-/* «المزيد» (أيوب 2026-12-11): القنوات، ثم قوائم التشغيل والمكتبة وطرق الاستماع، ثم أيقونتا الإعدادات وتحميلاتي، ثم عن ترتيل */
+/* «المزيد» (2026-12-11): القنوات، ثم قوائم التشغيل والمكتبة وطرق الاستماع، ثم أيقونتا الإعدادات وتحميلاتي، ثم عن ترتيل */
 .mic{display:flex;gap:12px;margin-top:18px}
 .mic button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px 6px 13px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .mic svg{width:27px;height:27px;fill:none;stroke:var(--rec);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -620,7 +620,7 @@ html[dir="ltr"] .mlist button::after{transform:rotate(-135deg)}
 /* المشغّل المصغّر في غير تبويب «استمع» */
 .mini{flex:none;display:flex;align-items:center;gap:8px;margin:0 10px 8px;padding:7px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px var(--shadow)}
 :root[data-skin="blue"] .mini{background:var(--card);border:0}
-html[data-v="listen"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (أيوب 2026-12-10) */
+html[data-v="listen"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (2026-12-10) */
 .mini button{background:none;border:0;padding:0}
 .mini .mp{flex:none;width:40px;height:40px;border-radius:50%;background:var(--on);color:var(--on-ink);display:grid;place-items:center}
 :root[data-theme="dark"] .mini .mp{background:none;border:2px solid var(--gold);color:var(--gold)}
@@ -744,13 +744,13 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
 .cd small{display:block;font-size:11px;line-height:1.5;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
 /* حديث اليوم: من HadeethEnc.com حرفيًا (الصحيح والحسن فقط، hadith/<lang>.json) */
-/* صف التبويبات اليومية: البطاقات جنب بعض، والمضغوط يظهر تحتها (طلب أيوب 2026-11-29) */
+/* صف التبويبات اليومية: البطاقات جنب بعض، والمضغوط يظهر تحتها (طلب 2026-11-29) */
 .dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .dtabs button{flex:1 1 auto;min-width:0;padding:9px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--rec);font:700 14.5px/1.3 var(--body);cursor:pointer;white-space:normal;text-wrap:balance}
 :root[data-theme="dark"] .dtabs button{border-color:var(--line);color:var(--gold)}
 :root[data-skin="blue"] .dtabs button{border:0;border-radius:999px;background:var(--card)}
 .dtabs button[aria-selected="true"],:root[data-skin="blue"] .dtabs button[aria-selected="true"],:root[data-theme="dark"] .dtabs button[aria-selected="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
-/* مؤقت واحد لكل البطاقات: تتجدد مع كل صلاة (طلب أيوب 2026-11-29) */
+/* مؤقت واحد لكل البطاقات: تتجدد مع كل صلاة (طلب 2026-11-29) */
 .dnext{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 6px;font:600 12.5px/1.6 var(--body);color:var(--mut)}
 .dnext svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dnext b{font:700 13.5px/1.6 var(--body);font-variant-numeric:tabular-nums;color:var(--rec)}
@@ -773,7 +773,7 @@ html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs,html.mread .dnext,html.embed
 .hdm b{padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
 .hds{display:block;width:fit-content;margin-inline-start:auto;line-height:1.6;font-size:12px;color:var(--mut);text-decoration:none}
 .hds:hover{text-decoration:underline}
-/* خط نص الأحاديث باختيار المستخدم (أيوب 2026-12-08): trtel:hf، n الأميري (الافتراضي) و s خط الواجهة؛ الزران في قبس فقط ولا يظهران في صورة المشاركة */
+/* خط نص الأحاديث باختيار المستخدم (2026-12-08): trtel:hf، n الأميري (الافتراضي) و s خط الواجهة؛ الزران في قبس فقط ولا يظهران في صورة المشاركة */
 html[data-hf="s"] .hdx:lang(ar){font:500 17px/1.85 var(--body)}
 .hdf{display:flex;align-items:center;gap:10px}.hdf .hds{margin-inline-start:auto}
 .hft{flex:none;display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px}
@@ -1328,7 +1328,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       else if (m.k === 'cmd' && m.to === tabId && m.c === 'toggle') $('playBtn').click(); // زر التشغيل في شريط «يُتلى الآن» داخل المصحف
       else if (m.k === 'playing' && m.id !== tabId && !audio.paused) { wantPlay = false; audio.pause(); } }; // مشغّل واحد فقط يعمل بين التبويبات
   } catch (e) {}
-  document.querySelectorAll('.logo[data-mus]').forEach(l => { l.title = T('helpH'); l.onclick = () => shareRadio(); }); // شعار ترتيل = «شارك الإذاعة» (طلب أيوب 2026-11-28)
+  document.querySelectorAll('.logo[data-mus]').forEach(l => { l.title = T('helpH'); l.onclick = () => shareRadio(); }); // شعار ترتيل = «شارك الإذاعة» (طلب 2026-11-28)
   $('musBtn').onclick = e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
@@ -1345,7 +1345,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (!on) return;
     wrapEl.style.setProperty('--mx', m.x + 'px'); wrapEl.style.setProperty('--my', m.y + 'px'); wrapEl.style.setProperty('--mw', m.w + 'px'); wrapEl.style.setProperty('--mh', m.h + 'px');
     tellRh(); }
-  let musFl = 0;   // تتبع الصفحة: مفعّل إن فُتح المصحف من أيقونته عند الإذاعة، ومقفل إن فُتح من التبويبات (أيوب 2026-12-11)
+  let musFl = 0;   // تتبع الصفحة: مفعّل إن فُتح المصحف من أيقونته عند الإذاعة، ومقفل إن فُتح من التبويبات (2026-12-11)
   function openReader() {
     const f = document.createElement('iframe'); f.id = 'musFrame'; f.title = T('mus'); f.allow = 'fullscreen'; f.src = 'mushaf.html?in=1&fl=' + (musFl ? 1 : 0) + $('musBtn').getAttribute('href').replace(/^[^#]*/, '');
     mlay = null; readerLayout(); document.body.appendChild(f); root.classList.add('mread'); upCmp();
@@ -1532,7 +1532,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      وإلا خمس فترات ثابتة). المشاركة صورة بالثيم (hadith/share.js). أي بطاقة جديدة تسجّل نفسها بـ window.TrDaily.add(id, render). */
   (() => {
     const tabs = $('dtabs'); if (!tabs) return;
-    let open = '';   // قرار أيوب 2026-12-04: كل التبويبات مطوية افتراضيًا، ولا يُحفظ آخر تبويب مفتوح
+    let open = '';   // قرار 2026-12-04: كل التبويبات مطوية افتراضيًا، ولا يُحفظ آخر تبويب مفتوح
     const show = id => { tabs.querySelectorAll('button[data-d]').forEach(b => { const on = b.dataset.d === id && !b.hidden; b.setAttribute('aria-selected', on); $(b.dataset.d).hidden = !on; }); };
     tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; 
       open = open === b.dataset.d ? '' : b.dataset.d; show(open); };
@@ -1559,9 +1559,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     window.trSlot = () => cur.n;   // رقم الفترة الحالية (يزيد واحدًا مع كل صلاة) لأي بطاقة أخرى
     window.TrDaily = { js, slot: () => cur.n, add(id, render) { cards[id] = render; render(cur.n); const b = tabs.querySelector('[data-d="' + id + '"]'); if (b) b.hidden = false; tabs.hidden = false; $('dnext').hidden = false; show(open); } };
     tick(); onSec(tick);
-    /* ---------- آية وتفسير (أيوب 2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
+    /* ---------- آية وتفسير (2026-11-29): نص المصحف من mushaf/q، والمختصر في التفسير من mushaf/t (مركز تفسير، CC BY 4.0)،
        وفي اللغات الأخرى ترجمة المعاني وحواشيها والمختصر المترجم من QuranEnc (/quran-tr/). كل شيء حرفيًا من المصدر، ولا نص من عندنا.
-       الترتيب (أيوب 2026-11-29): صفحة من المصحف مع كل صلاة بالتتابع (ختمة كل نحو 121 يومًا)، يتنقل الزائر بين آياتها بالأسهم،
+       الترتيب (2026-11-29): صفحة من المصحف مع كل صلاة بالتتابع (ختمة كل نحو 121 يومًا)، يتنقل الزائر بين آياتها بالأسهم،
        والآيات التي يفسّرها المختصر معًا تظهر معًا. البداية الصفحة 1 من فجر 30 نوفمبر 2026. ---------- */
     (() => {
       const box = $('ayh'); if (!box) return;
@@ -1672,7 +1672,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
             $('tds').innerHTML = esc(m.title || TFK) + (m.version ? ' · v' + esc(m.version) : '') + ' · <a href="https://quranenc.com/' + ((TRL && TRL.qe) || 'en') + '/browse/' + TFK + '" target="_blank" rel="noopener">QuranEnc.com</a>'; }
           const plain = () => { const txt = T('tdH') + ' — ' + $('tdn').textContent + '\n\n' + list.map(x => '• ' + x).join('\n') + '\n\n' + src + '\nhttps://trtel.vip/' + (ui ? '' : lang + '/') + 'mushaf.html#p=' + pg;
             if (navigator.share) navigator.share({ title: T('tdT'), text: txt }).catch(() => {}); else copy(txt); };
-          /* صورة بنفس بطاقة المشاركة (اعتمدها أيوب 2026-12-04)، وإن تعذّرت فالنص */
+          /* صورة بنفس بطاقة المشاركة (اعتمدها 2026-12-04)، وإن تعذّرت فالنص */
           $('tdShr').onclick = () => { const dk = document.documentElement.getAttribute('data-theme') === 'dark', m = (!ar && idx && idx[TFK]) || {};
             Promise.all([js('hadith/qr.js'), js('hadith/share.js?v=5')]).then(() => window.trShareCard({ title: T('tdT'), text: list.map(x => '• ' + x).join('\n'), att: (ui ? (a0[0] === a1[0] ? nm(a0[0]) + ' · الآيات من ' + a0[1] + ' إلى ' + a1[1] : 'من ' + nm(a0[0]) + ' ' + a0[1] + ' إلى ' + nm(a1[0]) + ' ' + a1[1]) : $('tdn').textContent) + ' · ' + $('tdG').textContent, attTop: 1, grade: '',
               dir: ar ? 'rtl' : $('tdl').dir, lang: ar ? 'ar' : lang, uiDir: document.documentElement.dir || 'rtl',
@@ -1689,7 +1689,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       const run = n => draw(n).then(() => on(true), () => on(false));
       window.TrDaily.add('tdb', run);
     })();
-    /* ---------- «حديث النبي محمد ﷺ» و«فضائل القرآن» (أيوب 2026-11-30) ----------
+    /* ---------- «حديث النبي محمد ﷺ» و«فضائل القرآن» (2026-11-30) ----------
        الأول: كل أحاديث الموسوعة المختارة (السنن والأذكار مع أحاديث القرآن) في تبويب واحد. الثاني: أحاديث القرآن وفضله وتعلمه،
        تتناوب مع آيات من القرآن عن القرآن (QV) بنص المصحف والمختصر في التفسير أو ترجمة QuranEnc. كله حرفيًا من مصدره. */
     (() => {
@@ -1763,7 +1763,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let deferredPrompt = null;
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(B + 'sw.js').catch(() => {});
   const hideInstall = () => { document.querySelectorAll('[data-inst]').forEach(b => b.hidden = true); $('ibar').hidden = true; };
-  /* داخل تطبيق أندرويد لا معنى لـ«أضف للشاشة الرئيسية»: لا الشريط ولا الأزرار (ملاحظة أيوب 2026-12-01). الجسر قد يُحقن بعد هذا السطر فنعيد الفحص عند اكتمال التحميل */
+  /* داخل تطبيق أندرويد لا معنى لـ«أضف للشاشة الرئيسية»: لا الشريط ولا الأزرار (ملاحظة 2026-12-01). الجسر قد يُحقن بعد هذا السطر فنعيد الفحص عند اكتمال التحميل */
   const inApp = () => !!(window.TrtelApp || window.TrtelNative);
   if (standalone() || inApp()) hideInstall();
   else if (!mobile) document.querySelectorAll('[data-inst] span').forEach(sp => { sp.dataset.i18n = 'instPcH'; sp.textContent = T('instPcH'); });   // الكمبيوتر: تثبيت تطبيق بنافذة مستقلة
@@ -1805,7 +1805,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let barT = 0;
   audio.addEventListener('play', () => { if (barOk() && !barT) barT = setTimeout(() => { if (!audio.paused && barOk()) $('ibar').hidden = false; }, 60000); });
   audio.addEventListener('pause', () => { clearTimeout(barT); barT = 0; });
-  /* لا تشغيل تلقائي أبدًا (أيوب 2026-12-03): المستخدم وحده يشغّل ويوقف، فقد يفتح الصفحة أو التطبيق للصلاة أو المصحف */
+  /* لا تشغيل تلقائي أبدًا (2026-12-03): المستخدم وحده يشغّل ويوقف، فقد يفتح الصفحة أو التطبيق للصلاة أو المصحف */
 
   /* ---------- شرح الأجهزة: واحد مفتوح فقط ---------- */
   const DEV = { pc: ['vlcPc', 'rssPc', 'rssMac'], ios: ['vlcIos', 'rssAp', 'rssOv'], and: ['vlcAnd', 'rssAnd', 'rssPcA'] };
@@ -1908,7 +1908,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   })();
 
-  /* ---------- زر المظهر أعلى الصفحة وشاشة الترحيب (أيوب 2026-11-30) ----------
+  /* ---------- زر المظهر أعلى الصفحة وشاشة الترحيب (2026-11-30) ----------
      الثيم صار بضغطة من الشريط العلوي (نافذة صغيرة بالثيمات الأربعة)، ويبقى في الإعدادات أيضًا.
      الترحيب: أول فتح فقط (لمن ليس له أي اختيار محفوظ)، شاشة واحدة: المظهر واللغة ومدينة الصلاة وزر «ابدأ». كل اختيار يُطبَّق فورًا. */
   (function () {
@@ -1918,7 +1918,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const sync = () => { const t = theme(); document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); };
     document.querySelectorAll('.sw').forEach(b => b.onclick = () => { setTheme(b.dataset.t, true); sync(); });
     sync();
-    { // ملء الشاشة (أيوب 2026-12-12): يظهر إن دعمه المتصفح، ويتبدّل رسمه مع الحالة
+    { // ملء الشاشة (2026-12-12): يظهر إن دعمه المتصفح، ويتبدّل رسمه مع الحالة
       const f = $('fsBtn'), d = document, on = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
       if (f && (d.fullscreenEnabled || d.webkitFullscreenEnabled)) {
         f.hidden = false;
@@ -1978,11 +1978,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const r = $('nav').getBoundingClientRect(), W = wide.matches, vis = r.width > 0 && r.height > 0;
     root.style.setProperty('--nb', vis && !W ? r.height + 'px' : '0px'); root.style.setProperty('--ns', vis && W ? r.width + 'px' : '0px');
     root.style.setProperty('--fx', vis && W && root.dir === 'ltr' ? r.width + 'px' : '0px'); }
-  // القوائم مطوية دائمًا: لا شيء مفتوح افتراضيًا، والخروج من التبويب يطوي ما فُتح فيه (طلب أيوب 2026-11-28)
+  // القوائم مطوية دائمًا: لا شيء مفتوح افتراضيًا، والخروج من التبويب يطوي ما فُتح فيه (طلب 2026-11-28)
   function foldAll(v) {
     document.querySelectorAll('.lists details[open]').forEach(d => d.open = false);
     document.querySelectorAll('#pListen .it.open').forEach(x => x.classList.remove('open'));
-    $('alexaIt').classList.add('open');   // أليكسا مفتوحة افتراضيًا، وفتح غيرها يطويها (أيوب 2026-12-11)
+    $('alexaIt').classList.add('open');   // أليكسا مفتوحة افتراضيًا، وفتح غيرها يطويها (2026-12-11)
     const f = FR[v]; if (f) try { $(f[0]).contentDocument.querySelectorAll('details[open]').forEach(d => d.open = false); } catch (e) {}
   }
   function show(v) {
@@ -2010,7 +2010,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   try { if (history.state && history.state.v) history.replaceState(null, ''); } catch (e) {}
   root.dataset.v = 'listen';
   window.TrNav = nav;
-  /* أذكار الصباح (m) والمساء (e): زرّاهما في تبويب الصلاة ولمس إشعارهما في التطبيق (?adh=m) يفتحان بطاقاتهما في قسم الأدعية (أيوب 2026-12-10) */
+  /* أذكار الصباح (m) والمساء (e): زرّاهما في تبويب الصلاة ولمس إشعارهما في التطبيق (?adh=m) يفتحان بطاقاتهما في قسم الأدعية (2026-12-10) */
   window.TrAdh = k => { k = k === 'e' ? 'e' : 'm'; const f = $('adhF'), u = FR.adh[1] + '#' + k;
     if (view === 'adh') { try { f.contentWindow.location.hash = k; return; } catch (e) {} }
     if (f.getAttribute('src')) try { f.contentWindow.location.replace(u); } catch (e) { f.src = u; } else f.src = u; nav('adh'); };
@@ -2083,7 +2083,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (b.classList.contains('plp')) playList(p); else if (!(e.ctrlKey || e.metaKey || e.shiftKey)) { e.preventDefault(); openPage(p); } };
   /* الوضع المصغّر: نافذة قصيرة أو ضيقة (ويدجات واجهات السيارات والنوافذ العائمة) تعرض المشغّل وحده، وشريطًا واحدًا إن صغرت أكثر */
   const mqC = matchMedia('(max-height:430px),(max-width:300px)'), mqS = matchMedia('(max-height:140px)'), mqN = matchMedia('(max-width:300px)');
-  /* الجوال بالعرض (أيوب 2026-12-02): أوقات الصلاة بجانب المشغّل إن كان المستخدم مظهرها (prayer.js يرسمها في #prv) */
+  /* الجوال بالعرض (2026-12-02): أوقات الصلاة بجانب المشغّل إن كان المستخدم مظهرها (prayer.js يرسمها في #prv) */
   const mqP = matchMedia('(orientation:landscape) and (min-width:560px) and (min-height:250px)');
   function upCmp() { const on = !EMBED && mqC.matches && !root.classList.contains('mread');
     const pr = on && mqP.matches && !!(window.TrtelPrayer && TrtelPrayer.on && TrtelPrayer.on());
@@ -2093,7 +2093,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   window.TrCmp = upCmp;
   [mqC, mqS, mqN, mqP].forEach(m => m.addEventListener && m.addEventListener('change', upCmp));
   addEventListener('resize', navVars);
-  /* قوائم التشغيل: صفحة وحدها تحت «المزيد» في الجوال، وبجانب المشغّل في سطح المكتب (أيوب 2026-12-11) */
+  /* قوائم التشغيل: صفحة وحدها تحت «المزيد» في الجوال، وبجانب المشغّل في سطح المكتب (2026-12-11) */
   const placeLists = () => { const l = $('lists'), to = wide.matches ? document.querySelector('.grid[data-view="listen"]') : $('plsPg'); if (l && to && l.parentNode !== to) to.appendChild(l); };
   placeLists();
   wide.addEventListener && wide.addEventListener('change', () => { placeLists(); if (wide.matches && (view === 'more' || view === 'pls')) show('listen'); upHead(); navVars(); tick(); });
@@ -2110,7 +2110,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   upCmp();
 })();
 </script>
-<script src="offline.js?v=4f977701" defer></script>
+<script src="offline.js?v=62da0e3a" defer></script>
 <script src="prayer/core.js?v=1" defer></script>
 <script src="prayer/prayer.js?v=25" defer></script>
 </body>

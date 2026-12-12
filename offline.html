@@ -43,7 +43,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
 <h1 id="h1">تحميلاتي</h1>
 <div class="card" id="inst" hidden><h2 id="instH"></h2><p id="instD"></p><div class="row"><button class="bt pri" type="button" id="instBtn"></button></div></div>
 <div class="row" id="resumeR" hidden><button class="bt pri" type="button" id="resumeB"></button></div>
-<!-- الترتيب (أيوب 2026-12-11): المصحف، ثم المفضلة، ثم التنزيلات، وآخرها المساحة ومسح الكل -->
+<!-- الترتيب (2026-12-11): المصحف، ثم المفضلة، ثم التنزيلات، وآخرها المساحة ومسح الكل -->
 <div class="card"><h2 id="mushafH"></h2><p id="mushafD"></p><p id="mushafS" class="ofl"></p>
   <div class="row"><button class="bt pri" type="button" id="mushafBtn"></button><a class="bt" id="mushafGo" href="mushaf.html"></a></div></div>
 <h2 id="favH"></h2>
@@ -169,7 +169,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
   function mushafState() { const m = ls.get('off:mushaf', null);
     $('mushafS').textContent = m ? T('mushafOk') + ' · ' + new Date(m.at).toLocaleDateString(document.documentElement.lang + '-u-nu-latn') : '';
     $('mushafBtn').textContent = m ? T('mushafRe') : T('mushafBtn'); $('mushafBtn').disabled = false;
-    /* زر «تحديث» يظهر فقط إن تغيّرت بيانات المصحف (mushaf/v.json) أو الترجمة المختارة عمّا حُفظ (أيوب 2026-12-08) */
+    /* زر «تحديث» يظهر فقط إن تغيّرت بيانات المصحف (mushaf/v.json) أو الترجمة المختارة عمّا حُفظ (2026-12-08) */
     $('mushafBtn').hidden = !!m; if (m) mushafNeed(m).then(n => { $('mushafBtn').hidden = !n; }); }
   async function mushafNeed(m) {
     const ks = await trKeys(); if (ks.join() !== (m.ks || []).join()) return true;
@@ -187,7 +187,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     if (L) urls.push(L + 'mushaf.html');
     for (let n = 1; n <= 604; n++) urls.push('mushaf/p/' + n + '.json');
     for (let n = 1; n <= 114; n++) urls.push('mushaf/t/' + n + '.json');
-    for (let n = 1; n <= 114; n++) urls.push('mushaf/i/' + n + '.json', 'mushaf/ic/' + n + '.json');   // نص النسخ والمشاركة بالتشكيل وبدونه (أيوب 2026-12-11)
+    for (let n = 1; n <= 114; n++) urls.push('mushaf/i/' + n + '.json', 'mushaf/ic/' + n + '.json');   // نص النسخ والمشاركة بالتشكيل وبدونه (2026-12-11)
     const ks = await trKeys(); if (ks.length) urls.push('/quran-tr/index.json');
     ks.forEach(k => { for (let n = 1; n <= 114; n++) urls.push('/quran-tr/' + k + '/' + n + '.json'); });
     // سكربتات صفحة المصحف بلغة الزائر (مثل i18n/<code>.js بإصدارها)

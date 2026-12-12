@@ -1,5 +1,5 @@
 name: Push worker deploy
-# ينشر خادم إشعار الأذان (push/) على Cloudflare Workers. يحتاج سرّي CLOUDFLARE_API_TOKEN وCLOUDFLARE_ACCOUNT_ID (أضافهما أيوب).
+# ينشر خادم إشعار الأذان (push/) على Cloudflare Workers. يحتاج سرّي CLOUDFLARE_API_TOKEN وCLOUDFLARE_ACCOUNT_ID.
 on:
   workflow_dispatch:
   push:

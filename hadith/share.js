@@ -1,11 +1,11 @@
 /* صورة المشاركة للبطاقات اليومية: شعار ترتيل فوق، ثم النص كما هو من مصدره، ثم التخريج والدرجة، وتحتها سطر واحد صغير:
-   ترتيل ووصفها وموقعها، والمصدر مع باركود صغير مفرّغ لرابط الشرح، كله بألوان الثيم المختار (طلب أيوب 2026-11-29).
+   ترتيل ووصفها وموقعها، والمصدر مع باركود صغير مفرّغ لرابط الشرح، كله بألوان الثيم المختار (طلب 2026-11-29).
    يُحمَّل عند أول ضغطة مشاركة فقط. يعتمد على hadith/qr.js (qrcode-generator، MIT).
    o: {title, text, att, grade, dir, lang, uiDir, logo, siteName, tagline, siteLabel, srcUrl, srcLine, more}
    واختياريًا o.ayah: نص آية بالرسم العثماني يُرسم فوق النص (بطاقة «آية وتفسير»). srcName/srcLabel بديلان قديمان عن srcLine/more. */
 window.trShareCard = async function (o) {
   const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
-  /* البطاقة بألوان الثيم المختار، والأسود والأبيض يأخذ ألوان الداكن (أيوب 2026-12-04) */
+  /* البطاقة بألوان الثيم المختار، والأسود والأبيض يأخذ ألوان الداكن (2026-12-04) */
   const C = document.documentElement.getAttribute('data-skin') === 'black'
     ? { bg: '#0f1a26', bg2: '#17283b', ink: '#e9e2d0', mut: '#8fa3b8', gold: '#c9a35a', rec: '#c9a35a', panel: '#0c1520', line: '#23344a' }
     : { bg: v('--bg'), bg2: v('--bg2'), ink: v('--ink'), mut: v('--mut'), gold: v('--gold'), rec: v('--rec'), panel: v('--panel'), line: v('--line') };
@@ -29,7 +29,7 @@ window.trShareCard = async function (o) {
   let refOwn = false; if (ref && qlines.length) { x.font = QF; const w1 = x.measureText(qlines[qlines.length - 1]).width; x.font = rFont; refOwn = w1 + 18 + x.measureText(ref).width > TW; }
   const qH2 = qH + (refOwn ? 52 : 0);
   const sl = String(o.srcLine || o.srcName || ''), sm = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = sm ? sm[1].trim() : '', l2 = sm ? sm[2] : sl, SRH = l2 ? 40 : 0;
-  /* o.noQr: تذييل بلا باركود، الموقع وحده بالوسط (بطاقات أذكار الصباح والمساء، أيوب 2026-12-10) */
+  /* o.noQr: تذييل بلا باركود، الموقع وحده بالوسط (بطاقات أذكار الصباح والمساء، 2026-12-10) */
   const LH = 132, QS = 112, FH = o.noQr ? 96 : 168;
   const SA = o.siteAt || '', ST = 0, top = M + 44, yTitle = top + LH + 54 + ST, AT = (o.attTop && o.att) || o.pre ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = SA ? yFoot + M + 10 : yFoot + 34 + FH + 30 + M;
   cv.width = W; cv.height = H;
@@ -38,13 +38,13 @@ window.trShareCard = async function (o) {
   rr(M, M, W - 2 * M, H - 2 * M, 40); x.fillStyle = C.panel; x.fill(); x.lineWidth = 3; x.strokeStyle = C.gold; x.stroke();
   if (logo) { const w = LH * logo.width / logo.height; x.drawImage(logo, (W - w) / 2, top, w, LH); }
   x.textBaseline = 'alphabetic'; x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr';
-  /* o.siteAt: الموقع في زاوية بلا تذييل؛ 'tl' أعلى اليسار، 'br' أسفل في الجهة المقابلة للمصدر (تجربة، أيوب 2026-12-10) */
+  /* o.siteAt: الموقع في زاوية بلا تذييل؛ 'tl' أعلى اليسار، 'br' أسفل في الجهة المقابلة للمصدر (تجربة، 2026-12-10) */
   const SF = "600 26px 'Segoe UI','Helvetica Neue',Arial,sans-serif";
   if (SA === 'tl') { x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = C.mut; x.font = SF; x.fillText(o.siteLabel, P - 10, top + 22); x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr'; }
   x.fillStyle = acc; x.font = '700 34px ' + BODY; x.fillText(o.title, W / 2, yTitle);
   const hr = y => { x.strokeStyle = C.line; x.lineWidth = 2; x.beginPath(); x.moveTo(P, y); x.lineTo(W - P, y); x.stroke(); };
   hr(yTitle + 22);
-  /* «تدبر»: اسم السورة والآيات فوق تحت العنوان (أيوب 2026-12-04) */
+  /* «تدبر»: اسم السورة والآيات فوق تحت العنوان (2026-12-04) */
   if (AT) { x.direction = rtl ? 'rtl' : 'ltr'; x.fillStyle = o.pre ? C.mut : acc; x.font = o.pre ? '400 34px ' + DISP : mFont; x.fillText(o.pre || o.att, W / 2, yTitle + 76); }
   if (qlines.length) { x.direction = 'rtl'; x.fillStyle = C.ink; const n1 = qlines.length - 1, yl = i => yQt + (i + 1) * qlh - Math.round(qlh * .3);
     qlines.forEach((l, i) => { x.font = QF; if (i < n1 || !ref || refOwn) return x.fillText(l, W / 2, yl(i));
@@ -55,7 +55,7 @@ window.trShareCard = async function (o) {
   x.direction = o.dir; x.fillStyle = C.ink; x.font = tFont;
   lines.forEach((l, i) => x.fillText(l, W / 2, yText + (i + 1) * lh - Math.round(lh * .3)));
   x.fillStyle = acc; x.font = mFont; meta.forEach((l, i) => x.fillText(l, W / 2, yMeta + (i + 1) * 44 - 10));
-  /* المصدر بخط صغير في نهاية النص على الطرف المقابل لبداية السطر (أيوب 2026-12-04) */
+  /* المصدر بخط صغير في نهاية النص على الطرف المقابل لبداية السطر (2026-12-04) */
   if (l2) { const yS = ySrc + 30, lab = l1 ? l1 + ':' : ''; x.direction = rtl ? 'rtl' : 'ltr';
     let fz = 22; x.font = '600 ' + fz + 'px ' + BODY; while (fz > 15 && x.measureText(lab + ' ' + l2).width > TW * .7) { fz--; x.font = '600 ' + fz + 'px ' + BODY; }
     const w2 = x.measureText(l2).width; x.textAlign = rtl ? 'left' : 'right';
@@ -65,7 +65,7 @@ window.trShareCard = async function (o) {
   if (SA === 'br') { x.direction = 'ltr'; x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = C.ink; x.font = SF; x.fillText(o.siteLabel, rtl ? W - P : P, ySrc + 30); x.textAlign = 'center'; }
   if (SA) return new Promise(r => cv.toBlob(r, 'image/png'));
   hr(yFoot);
-  /* التذييل (اعتمده أيوب 2026-12-04، مستوحى من شريط الإذاعة في المونتاج الزجاجي): باركود الموقع على مربع بلوري بالوسط،
+  /* التذييل (اعتمده 2026-12-04، مستوحى من شريط الإذاعة في المونتاج الزجاجي): باركود الموقع على مربع بلوري بالوسط،
      «إذاعة مباشرة 24/7» في جهة البداية والرابط في الجهة الأخرى، كلها في شريط زجاجي واحد */
   const y0 = yFoot + 30, url = o.siteUrl || 'https://trtel.vip', GAP = 64;
   const qr = (X, Y, sz) => { const q = qrcode(0, 'M'); q.addData(url); q.make(); const c = q.getModuleCount(), pd = 12, s = (sz - 2 * pd) / c;

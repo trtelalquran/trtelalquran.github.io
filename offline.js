@@ -99,7 +99,7 @@
   let bc = null; try { bc = new BroadcastChannel('trtel-off'); bc.onmessage = e => onChange(e.data); } catch (e) {}
   const listeners = [];
   function onChange(m) { paintAll(); listeners.forEach(f => { try { f(m || {}); } catch (e) {} }); }
-  /* التقدّم يصل لصفحة «تحميلاتي» في نفس الإطار أيضًا (كانت تبقى على «في انتظار الحفظ» أثناء التنزيل، أيوب 2026-12-08) */
+  /* التقدّم يصل لصفحة «تحميلاتي» في نفس الإطار أيضًا (كانت تبقى على «في انتظار الحفظ» أثناء التنزيل، 2026-12-08) */
   const pTell = u => listeners.forEach(f => { try { f({ k: 'p', u, p: prog[u] }); } catch (e) {} });
   const changed = m => { onChange(m); if (bc) try { bc.postMessage(m || {}); } catch (e) {} };
 
@@ -312,7 +312,7 @@
     lis.forEach((li, i) => {
       li.dataset.n = i + 1;
       const box = document.createElement('span'); box.className = 'oact';
-      /* كلمة «تحميل» تحفظ التلاوة في الموقع أو التطبيق، وزر السهم يحمّل الملف من الأرشيف (أيوب 2026-12-08؛ كانا بالعكس).
+      /* كلمة «تحميل» تحفظ التلاوة في الموقع أو التطبيق، وزر السهم يحمّل الملف من الأرشيف (2026-12-08؛ كانا بالعكس).
          بلا قدرة حفظ يبقى «تحميل» رابط الأرشيف كما هو */
       const dl = li.querySelector('.dl');
       if (canSave && dl) {
