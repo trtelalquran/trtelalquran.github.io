@@ -54,6 +54,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .gcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;min-height:74px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
 .gcard b{font:700 14.5px/1.5 var(--body);color:var(--ink)}
 .gcard i{font-style:normal;color:var(--mut);font:500 12px var(--body)}
+.gall{grid-column:span 2;background:color-mix(in srgb,var(--gold) 18%,var(--panel));border-color:color-mix(in srgb,var(--gold) 40%,var(--panel))}
 .gcard[aria-pressed="true"]{background:var(--on);border-color:var(--on)}
 .gcard[aria-pressed="true"] b,.gcard[aria-pressed="true"] i{color:var(--on-ink)}
 .gt{margin:16px 6px 8px;color:var(--ink);font:700 15px var(--body)}
@@ -234,14 +235,14 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
     const f = el('button', 'free'); f.type = 'button'; f.innerHTML = ICN; f.append(T('adFree')); f.onclick = () => counter(null);
     const fr = el('div', 'frow'); fr.append(hfT(), f); L.append(smHead(), fr);
     /* التصنيفات العشرة فوق أبواب الحصن (2026-12-12): للتنقل فقط، والأبواب ونصوصها كما في المصدر. ما لم يُصنَّف يدخل «مع الناس والأحوال العارضة» */
-    /* بطاقات التصنيفات مغلقة افتراضيًا: لمس بطاقة يعرض أبوابها تحت البطاقات، ولمسها ثانيةً يغلقها، و«الكل» آخرها يعرض الأبواب كلها */
+    /* بطاقات التصنيفات مغلقة افتراضيًا: لمس بطاقة يعرض أبوابها تحت البطاقات، ولمسها ثانيةً يغلقها، و«الكل» أولها بعرض بطاقتين ولون أخف يعرض الأبواب كلها */
     const gc = el('div', 'gcards'), lst = el('div');
     const show = k => { GSel = GSel === k ? null : k; lst.textContent = '';
       gc.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.g === GSel));
       if (GSel == null) return;
       (GSel < 0 ? GRP.map((g, j) => j) : [GSel]).forEach(j => { if (GSel < 0) lst.append(el('h3', 'gt', T('adG' + (j + 1))));
         const bx = el('div', 'box g2'); GRP[j].forEach(c => bx.append(row(c))); lst.append(bx); }); };
-    [...GRP.map((_, j) => j), -1].forEach(j => { const b = el('button', 'gcard'); b.type = 'button'; b.dataset.g = j;
+    [-1, ...GRP.map((_, j) => j)].forEach(j => { const b = el('button', 'gcard' + (j < 0 ? ' gall' : '')); b.type = 'button'; b.dataset.g = j;
       b.append(el('b', '', T(j < 0 ? 'adAll' : 'adG' + (j + 1))), el('i', '', String(j < 0 ? CH.length : GRP[j].length))); b.onclick = () => show(j); gc.append(b); });
     L.append(gc, lst); const k0 = GSel; GSel = null; if (k0 != null) show(k0);
     const s = $('src'); s.textContent = T('adSrc') + ' · '; const a = el('a', '', 'HadeethEnc.com'); a.href = 'https://hadeethenc.com/' + (UL || 'ar') + '/'; a.target = '_blank'; a.rel = 'noopener'; s.append(a);
