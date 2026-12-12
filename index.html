@@ -139,7 +139,7 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--re
 .big.long{font-size:25px;line-height:1.5}
 /* أيقونة المصحف بجانب اسم السورة (2026-11-24): تفتح mushaf.html على موضع التلاوة في تبويب مستقل */
 /* اسم السورة في المنتصف تمامًا، وزر المصحف بعده بمسافة (2026-11-24) */
-.hrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;margin:8px 0 0}
+.hrow{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;margin:8px 0 0}
 .hrow .big{margin:0;min-width:0;grid-column:2}
 .hrow .mus{grid-column:3;justify-self:start;margin-inline-start:22px}
 .hrow .shr{grid-column:1;grid-row:1;justify-self:end;margin-inline-end:22px;cursor:pointer;font-family:var(--body)}
@@ -1285,7 +1285,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const blue = theme() === 'blue';
     if (!cur) { $('lv').hidden = true; $('big').textContent = '…'; $('ay').textContent = $('rc').textContent = $('nxt').textContent = $('tm').textContent = ''; $('hint').textContent = ''; return; }
     const n = cur.items.length, it = cur.items[cur.idx], x = info(it), nx = info(cur.items[(cur.idx + 1) % n]);
-    $('big').textContent = x.big; $('big').classList.toggle('long', !!x.long); $('ay').textContent = x.ay; $('rc').textContent = x.rc;
+    $('big').textContent = String(x.big).replace(/(\d)-(\d)/g, '$1\u2011$2'); $('big').classList.toggle('long', !!x.long); $('ay').textContent = x.ay; $('rc').textContent = x.rc;
     $('nxt').textContent = (nx.long ? nx.big : sW(nx.big)) + (nx.rc ? ' · ' + nx.rc : '');
     $('ticks').style.transform = 'translateX(' + it.s * STEP + 'px)';
     if (it.s !== lastS) { [...$('ticks').children].forEach((e, i) => e.classList.toggle('p', i <= it.s)); lastS = it.s; }
