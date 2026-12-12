@@ -85,6 +85,7 @@
   "soonT": "Tartil segera hadir, insya Allah, di Google Play dan Android Auto",
   "altD": "Jika trtel.vip tidak dapat dibuka di perangkat Anda, situs yang sama beserta seluruh isinya dapat diakses melalui dua tautan ini:",
   "helpH": "Bantu sebarkan situs ini",
+  "fullScr": "Layar penuh",
   "pr_h": "Waktu salat", "pr_show": "Tampilkan waktu salat", "pr_city": "Kota", "pr_here": "Lokasi saya saat ini", "pr_search": "Cari kota Anda", "pr_none": "Tidak ada hasil",
   "pr_asr": "Waktu Asar", "pr_asrStd": "Umum (Syafii, Maliki, Hambali)", "pr_asrHan": "Hanafi", "pr_method": "Metode perhitungan", "pr_auto": "Otomatis menurut negara", "pr_fajr": "Subuh",
   "pr_sunrise": "Terbit", "pr_dhuhr": "Zuhur", "pr_asrN": "Asar", "pr_maghrib": "Magrib", "pr_isha": "Isya", "pr_left": "{t} lagi",

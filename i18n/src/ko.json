@@ -85,6 +85,7 @@
   "soonT": "타르틸, 인샤알라 곧 Google Play와 Android Auto에서 만나요",
   "altD": "trtel.vip가 열리지 않는 경우, 아래 두 링크에서도 동일한 사이트의 모든 기능을 이용할 수 있습니다:",
   "helpH": "사이트 알리기에 동참하세요",
+  "fullScr": "전체 화면",
   "pr_h": "예배 시간", "pr_show": "예배 시간 표시", "pr_city": "도시", "pr_here": "현재 위치", "pr_search": "도시 검색", "pr_none": "결과 없음",
   "pr_asr": "아스르 시간", "pr_asrStd": "표준 (샤피이, 말리키, 한발리)", "pr_asrHan": "하나피", "pr_method": "계산 방식", "pr_auto": "국가에 따라 자동", "pr_fajr": "파즈르",
   "pr_sunrise": "일출", "pr_dhuhr": "주흐르", "pr_asrN": "아스르", "pr_maghrib": "마그립", "pr_isha": "이샤", "pr_left": "{t} 남음",

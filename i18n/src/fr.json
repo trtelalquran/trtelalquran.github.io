@@ -165,6 +165,7 @@
    "soonT": "Tartil bientôt, in cha Allah, sur Google Play et Android Auto",
   "altD": "Si trtel.vip ne s’ouvre pas chez vous, le même site, avec tout son contenu, est accessible via ces deux liens :",
   "helpH": "Contribuez à faire connaître le site",
+  "fullScr": "Plein écran",
     "pr_h": "Heures de prière", "pr_show": "Afficher les heures de prière", "pr_city": "Ville", "pr_here": "Ma position actuelle", "pr_search": "Recherchez votre ville", "pr_none": "Aucun résultat",
     "pr_asr": "Heure de l’Asr", "pr_asrStd": "Standard (chafiite, malikite, hanbalite)", "pr_asrHan": "Hanafite", "pr_method": "Méthode de calcul", "pr_auto": "Automatique selon le pays", "pr_fajr": "Fajr",
     "pr_sunrise": "Lever du soleil", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "dans {t}",
