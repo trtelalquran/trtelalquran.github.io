@@ -86,6 +86,7 @@
   "altD": "Ako vam se trtel.vip ne otvara, ista stranica sa svim sadržajem radi i preko ova dva linka:",
   "helpH": "Pomozite proširiti glas o stranici",
   "fullScr": "Cijeli zaslon",
+  "shareMsg": "Tartil – učenje Časnog Kur'ana\nRadio uživo · Mushaf · Zikrovi · Vremena molitve",
   "pr_h": "Vremena molitve", "pr_show": "Prikaži vremena molitve", "pr_city": "Grad", "pr_here": "Moja trenutna lokacija", "pr_search": "Potražite svoj grad", "pr_none": "Nema rezultata",
   "pr_asr": "Vrijeme ikindije", "pr_asrStd": "Standardno (šafijski, malikijski, hanbelijski)", "pr_asrHan": "Hanefijski", "pr_method": "Metoda izračuna", "pr_auto": "Automatski prema državi", "pr_fajr": "Sabah",
   "pr_sunrise": "Izlazak sunca", "pr_dhuhr": "Podne", "pr_asrN": "Ikindija", "pr_maghrib": "Akšam", "pr_isha": "Jacija", "pr_left": "još {t}",

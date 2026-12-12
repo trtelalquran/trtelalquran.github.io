@@ -85,6 +85,7 @@
   "altD": "trtel.vip sizde açılmıyorsa, aynı site tüm içeriğiyle şu iki bağlantıdan da çalışır:",
   "helpH": "Sitenin duyurulmasına katkıda bulunun",
   "fullScr": "Tam ekran",
+  "shareMsg": "Tartil - Kur’an-ı Kerim’den Tilavetler\nCanlı radyo · Mushaf · Zikirler · Namaz vakitleri",
   "pr_h": "Namaz vakitleri", "pr_show": "Namaz vakitlerini göster", "pr_city": "Şehir", "pr_here": "Mevcut konumum", "pr_search": "Şehrinizi arayın", "pr_none": "Sonuç yok",
   "pr_asr": "İkindi vakti", "pr_asrStd": "Standart (Şafii, Maliki, Hanbeli)", "pr_asrHan": "Hanefi", "pr_method": "Hesaplama yöntemi", "pr_auto": "Ülkeye göre otomatik", "pr_fajr": "İmsak",
   "pr_sunrise": "Güneş", "pr_dhuhr": "Öğle", "pr_asrN": "İkindi", "pr_maghrib": "Akşam", "pr_isha": "Yatsı", "pr_left": "{t} kaldı",

@@ -163,6 +163,7 @@
   "altD": "Falls sich trtel.vip bei dir nicht öffnen lässt, funktioniert dieselbe Website mit allen Inhalten auch über diese zwei Links:",
   "helpH": "Hilf mit, die Website bekannt zu machen",
   "fullScr": "Vollbild",
+  "shareMsg": "Tartil – Rezitationen des Heiligen Koran\nLive-Radio · Mushaf · Adhkar · Gebetszeiten",
     "pr_h": "Gebetszeiten", "pr_show": "Gebetszeiten anzeigen", "pr_city": "Stadt", "pr_here": "Mein aktueller Standort", "pr_search": "Stadt suchen", "pr_none": "Keine Ergebnisse",
     "pr_asr": "Asr-Zeit", "pr_asrStd": "Standard (Schafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Berechnungsmethode", "pr_auto": "Automatisch nach Land", "pr_fajr": "Fadschr",
     "pr_sunrise": "Sonnenaufgang", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Ischa", "pr_left": "noch {t}",

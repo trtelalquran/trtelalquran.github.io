@@ -165,6 +165,7 @@
   "altD": "Lukt het niet om trtel.vip te openen? Dezelfde website, met alles erop, werkt ook via deze twee links:",
   "helpH": "Help de site bekender te maken",
   "fullScr": "Volledig scherm",
+  "shareMsg": "Tartil - Recitaties uit de Heilige Koran\nLive radio · Mushaf · Adhkar · Gebedstijden",
   "pr_h": "Gebedstijden", "pr_show": "Gebedstijden tonen", "pr_city": "Stad", "pr_here": "Mijn huidige locatie", "pr_search": "Zoek je stad", "pr_none": "Geen resultaten",
   "pr_asr": "Asr-tijd", "pr_asrStd": "Standaard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Berekeningsmethode", "pr_auto": "Automatisch per land", "pr_fajr": "Fajr",
   "pr_sunrise": "Zonsopkomst", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "nog {t}",
