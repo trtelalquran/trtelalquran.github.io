@@ -155,6 +155,28 @@ def save(name, data, count, floor=0.8):
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 
 
+# ترتيب القسم (أيوب 2026-12-12): بلا تقسيم بين الحصن والموسوعة. ما في الموسوعة ويقابل بابًا في الحصن يوضع داخله تحت أذكاره،
+# ولا يتكرر حديث طابق ذكرًا في الحصن. الأبواب تنازليًا بعدد الأذكار (المتساوية بترتيب الكتاب)، ثم أبواب الأحكام والآداب والفضائل،
+# ثم «الأدعية المأثورة» آخر شيء.
+INTO = {'e301': '27', 'e302': '130', 'e303': '10', 'e305': '6', 'e306': '13', 'e307': '35'}   # باب الموسوعة → باب الحصن
+TAIL = ['e299', 'e300', 'e309', 'e310', 'e311', 'e312']     # أحكام الدعاء وآدابه وفضائل الذكر: آخر القائمة
+LAST = 'e313'                                               # الأدعية المأثورة
+
+
+def arrange(ch):
+    hids = {str(r[3]) for c in ch if c[0][0] != 'e' for r in c[2] if r[3]}
+    ch = [[c[0], c[1], [r for r in c[2] if c[0][0] != 'e' or str(r[3]) not in hids]] for c in ch]
+    by = {c[0]: c for c in ch}
+    for e, h in INTO.items():
+        if e in by and h in by: by[h][2] += by.pop(e)[2]
+    ch = [c for c in ch if c[0] in by and c[2]]
+    pos = {c[0]: i for i, c in enumerate(ch)}
+    key = lambda c: (-len(c[2]), pos[c[0]])
+    main = sorted([c for c in ch if c[0] not in TAIL and c[0] != LAST], key=key)
+    tail = sorted([c for c in ch if c[0] in TAIL], key=key)
+    return main + tail + [c for c in ch if c[0] == LAST]
+
+
 def main():
     stamp = time.strftime('%Y-%m-%d')
     # ---- الموسوعة: فروع التصنيف 268 بترتيبها ----
@@ -211,6 +233,7 @@ def main():
     for c in subs:
         rows = [['e' + i, ar[i].get('hadeeth'), 1, i, ar[i].get('attribution'), ar[i].get('grade'), 1 if 'en' in (ar[i].get('translations') or []) else 0] for i in cat_ids[c['id']] if i in ar]
         if rows: ch.append(['e' + c['id'], c['title'], rows])
+    ch = arrange(ch)
     total = sum(len(c[2]) for c in ch)
     save('ar.json', {'src': ['حصن المسلم', 'HadeethEnc.com'], 'fetched': stamp, 'n': total, 'ch': ch}, total)
     used = [i for i in ar if i in order or i in match.values()]

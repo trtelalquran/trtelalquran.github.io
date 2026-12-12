@@ -888,7 +888,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="soonT">Tartil së shpejti, në dashtë Zoti, në Google Play dhe Android Auto</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
-    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Vlerat e Kuranit</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Ajeti</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>Meditim</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Një vështrim nga Suneti i Profetit tonë Muhamed ﷺ</button><button type="button" class="dgo" data-go="adh" data-i18n="adT">Lutje dhe dhikre</button></div>
+    <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>Vlerat e Kuranit</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>Ajeti</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>Meditim</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>Një vështrim nga Suneti i Profetit tonë Muhamed ﷺ</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">Ajeti dhe shpjegimi i tij</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">Lexoje në Mushaf</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="Shpërndaje ajetin"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
@@ -1525,7 +1525,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const tabs = $('dtabs'); if (!tabs) return;
     let open = '';   // قرار أيوب 2026-12-04: كل التبويبات مطوية افتراضيًا، ولا يُحفظ آخر تبويب مفتوح
     const show = id => { tabs.querySelectorAll('button[data-d]').forEach(b => { const on = b.dataset.d === id && !b.hidden; b.setAttribute('aria-selected', on); $(b.dataset.d).hidden = !on; }); };
-    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.go) { window.TrNav && window.TrNav(b.dataset.go); return; }   // «الأدعية والأذكار»: يفتح قسمه لا بطاقة
+    tabs.onclick = e => { const b = e.target.closest('button'); if (!b) return; 
       open = open === b.dataset.d ? '' : b.dataset.d; show(open); };
     const js = src => new Promise((ok, no) => { if (document.querySelector('script[data-s="' + src + '"]')) return ok(); const s = document.createElement('script'); s.src = B + src; s.dataset.s = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     /* الفترة الحالية: رقم يزيد واحدًا مع كل صلاة، ووقت بدايتها ونهايتها واسم الصلاة القادمة */
