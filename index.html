@@ -537,6 +537,7 @@ html[data-v="adh"] .clk{display:none}html[data-v="adh"] .top{grid-template-colum
 .shf[aria-pressed="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}
 :root[data-theme="dark"] .shf{border-color:var(--line);background:var(--bg2)}
 :root[data-theme="dark"] .shf[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+html.cmp .rcw{grid-area:rc;justify-content:flex-start;min-width:0}html.cnar .rcw{justify-content:center}
 html.mcomp .fvb,html.cmp .fvb,html.embed .fvb,html.mcomp .shf,html.cmp .shf,html.embed .shf{display:none}
 .rshade{padding:14px}
 .rbox{width:min(460px,100%);height:min(680px,88vh);display:flex;flex-direction:column;background:var(--bg2);color:var(--ink);border-radius:22px;box-shadow:0 20px 60px #0006;overflow:hidden;animation:fpop .16s ease-out}
@@ -1115,7 +1116,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const AR = {}; // يُملأ من النصوص الأصلية في الصفحة
   const ARX = { pr_prs: 'إعداد مواقيت الصلوات', pr_dt: 'الوقت والتاريخ', pr_ntPr: 'مواقيت الصلوات', pr_ntGen: 'الإشعارات العامة',
     title: 'تلاوات من القرآن الكريم', stNab: 'تلاوات المسجد النبوي', stTrt: 'إذاعة ترتيل', stTar: 'تراويح المسجد النبوي',
-    backLive: 'العودة للبث المباشر', favH: 'المفضلة', favDel: 'احذف من المفضلة', recQ: 'ابحث باسم القارئ', favShuf: 'تشغيل عشوائي من المفضلة', shufOn: 'التشغيل العشوائي مفعّل', shufOff: 'التشغيل العشوائي متوقف', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
+    backLive: 'العودة للبث المباشر', favH: 'المفضلة', adNone: 'لا نتائج', favDel: 'احذف من المفضلة', recQ: 'ابحث باسم القارئ', favShuf: 'تشغيل عشوائي من المفضلة', shufOn: 'التشغيل العشوائي مفعّل', shufOff: 'التشغيل العشوائي متوقف', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
     allImams: 'إذاعة لكل الأئمة', allImamsSub: 'كل سورة بقراءة إمام مختلف',
     allTar: 'إذاعة التراويح', allTarSub: 'كل سورة من سنة مختلفة', hintTar: 'كل سورة من سنة مختلفة',
     hintDragDial: 'اسحب المؤشر لاختيار السورة', hintDragBar: 'اسحب الشريط لاختيار السورة',
@@ -1261,6 +1262,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (s === 'fav') {   // المفضلة: تلاوات القرّاء المفضّلين ثم التلاوات المفضّلة المفردة (2026-12-13)
       if (!PLAY || !STN || !LISTS) return null;
       items = favItems(); if (!items.length) return null; radio = false; epoch = 0;
+      // فهرس المفضلة يتغيّر بإضافة قارئ أو حذفه، فيُثبَّت الموضع المحفوظ على رابط آخر تلاوة سُمعت
+      const fu = store.get('favu'), old = parseInt(store.get('pos:fav'), 10) || 0, i = fu ? items.findIndex(it => it.u === fu) : -1;
+      if (i !== old) { const pt = (store.get('pt:fav') || '').split(':');
+        store.set('pos:fav', i > 0 ? String(i) : null); store.set('pt:fav', i >= 0 && +pt[0] === old && +pt[1] > 0 ? i + ':' + pt[1] : null); raK = null; }
     } else if (s === 'trtel' || s === 'list') {   // list: قائمة تشغيل (قارئ أو مصحف غير مكتمل) = تلاوات مجموعته في الأرشيف مرتبة
       if (!PLAY) return null;
       epoch = Date.parse(PLAY.epoch) / 1000;
@@ -1422,6 +1427,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     relayCheck();
     cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
+    if (cur.key === 'fav') store.set('favu', cur.items[i].u);
     saveLast();
     lastOff = offset || 0; audio.src = srvUrl(cur.items[i].u);
     const seek = () => { try { if (offset > 1) audio.currentTime = offset; } catch (e) {} switching = false; if (wantPlay) audio.play().catch(() => {}); };
@@ -1432,7 +1438,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   }
   function goLive() { cur.live = true; const [i, off] = livePos(cur); load(i, off); }
   function next(e, d) { if (!cur) return; if (cur.radio) cur.live = false; const i = step(d || 1);
-    if (wantPlay) load(i, 0); else { cur.idx = i; loaded = null; if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null); render(); paint(0); } }
+    if (wantPlay) load(i, 0); else { cur.idx = i; loaded = null; if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null); render(); paint(resumeAt()); } }
   function setPlaying(p) { document.documentElement.classList.toggle('playing', !!p);   // يقرؤه قسم الأدعية لزر الإيقاف في بطاقات الأذكار
     const d = p ? 'M7 5h4v14H7zm6 0h4v14h-4z' : 'M8 5v14l11-7z', l = p ? T('pause') : T('play'); $('playIc').setAttribute('d', d); $('mIc').setAttribute('d', d); $('playBtn').setAttribute('aria-label', l); $('mPlay').setAttribute('aria-label', l); }
 
@@ -1541,7 +1547,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   /* ---------- سحب المؤشر أو الشريط لاختيار السورة (عند اختيار مصحف أو سنة) ---------- */
   function seekS(s) { // أقرب تلاوة موجودة للسورة s
     let best = 0, bd = 1e9; cur.items.forEach((it, i) => { const d = Math.abs(it.s - s); if (d < bd) { bd = d; best = i; } });
-    if (best !== cur.idx) { cur.idx = best; render(); paint(0); }
+    if (best !== cur.idx) { cur.idx = best; render(); paint(resumeAt()); }
   }
   function commit() { if (!cur || cur.radio || isLoaded()) return; if (wantPlay) load(cur.idx, 0); else { store.set('pos:' + cur.key, cur.idx ? String(cur.idx) : null); } }
   const noDrag = k => { if (st.station !== 'trtel') toast(T(k)); };
@@ -2220,10 +2226,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if ((s === 'nabawi' || s === 'tarawih') && st.choice[s] > 0 && STN) { const m = (s === 'nabawi' ? STN.mushaf : STN.tarawih)[st.choice[s] - 1]; return (m && RBY[m.id]) || null; }
     const c = uColl(cur.items[cur.idx].u); return RBY[c] || RCOL[c] || null;
   }
+  const favT = () => { const a = jget('fav', []); return Array.isArray(a) ? a : []; };   // التلاوات المفضّلة المفردة (يكتبها offline.js)
   const favR = () => { const a = jget('favr', []); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; };
   function toggleFavR(sl) {
     const a = favR(), i = a.indexOf(sl); if (i >= 0) a.splice(i, 1); else a.unshift(sl);
-    store.set('favr', a.length ? JSON.stringify(a.slice(0, 200)) : null); delete SRC.fav; paintFav();
+    store.set('favr', a.length ? JSON.stringify(a.slice(0, 200)) : null);
+    delete SRC.fav; raK = null;   // ترتيب المفضلة تغيّر؛ موضعها المحفوظ يُصحَّح برابط التلاوة (favu) عند إعادة بنائها
+    paintFav();
   }
   function paintFav() {
     const b = $('favBtn'), e = curEntry(); b.hidden = !e;
@@ -2243,14 +2252,12 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function favItems() {
     const out = [], seen = new Set(), add = it => { const k = ukey(it.u); if (!seen.has(k)) { seen.add(k); out.push(it); } };
     favR().forEach(sl => { const e = RBY[sl], S = e && entrySrc(e); if (S) S.items.forEach(add); });
-    let tr = []; try { tr = (window.TrtelOff && TrtelOff.favs()) || []; } catch (e) {}
-    if (tr.length) { let map = null;
+    const tr = favT();
+    if (tr.length) { let map = null;   // روابط المحطات كلها موجودة في playlist.json، فالمطابقة منه تكفي
       tr.forEach(f => { const k = ukey(f && f.u); if (!k || seen.has(k)) return;
         if (!map) { map = new Map(); PLAY.items.forEach(it => { const kk = ukey(it.u); if (!map.has(kk)) map.set(kk, it); }); }
-        let it = null; const c = uColl(k), e = RBY[c];
-        if (e && STN && (STN.mushaf.some(m => m.id === c) || STN.tarawih.some(m => m.id === c))) { const S = entrySrc(e); it = S && S.items.find(x => ukey(x.u) === k); }
-        if (!it && map.has(k)) { const p = map.get(k); let n = 1; try { n = parseInt(decodeURIComponent(p.u.split('/').pop()).slice(0, 3), 10) || 1; } catch (e2) {} it = { t: p.t, r: p.r, u: p.u, d: p.d, s: Math.min(113, Math.max(0, n - 1)) }; }
-        if (it) add(it); }); }
+        const p = map.get(k); if (!p) return; let n = 1; try { n = parseInt(decodeURIComponent(p.u.split('/').pop()).slice(0, 3), 10) || 1; } catch (e2) {}
+        add({ t: p.t, r: p.r, u: p.u, d: p.d, s: Math.min(113, Math.max(0, n - 1)) }); }); }
     return out;
   }
   // العشوائي: ترتيب بلا تكرار يبدأ بالتلاوة الحالية ويُعاد عند تغيير القائمة. داخل التطبيق يظهر حين يدعمه مشغّله (TrtelNative.queueNext):
@@ -2272,8 +2279,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     try { NB.queueNext(u); } catch (e) {} }
   $('shufBtn').onclick = () => { setShuf(!shuf); toast(T(shuf ? 'shufOn' : 'shufOff')); };
   function playFav() {   // «تشغيل عشوائي من المفضلة»
+    const was = wantPlay, ws = st.station, wl = st.list, wn = st.listName;
     delete SRC.fav; wantPlay = false; go('fav');
-    if (!cur) { go('trtel'); return; }
+    if (!cur) { wantPlay = was; st.list = wl; st.listName = wn; go(ws); return; }   // المفضلة فارغة: نبقى على ما كان يُسمع
     if (!shuf) setShuf(true);
     cur.ord = null; wantPlay = true; load(Math.floor(Math.random() * cur.items.length), 0);
   }
@@ -2291,7 +2299,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const row = (e, i, fav, on) => `<div class="rrow"><button type="button" class="rpl${on ? ' on' : ''}" data-r="${i}"><i>${PL}</i><span><b>${esc(e.nm)}</b><small>${esc(e.sub)}</small></span></button><button type="button" class="rfv" data-f="${i}" aria-pressed="${fav}" aria-label="${esc(T(fav ? 'favDel' : 'favAdd'))}">${HEART_IC}</button></div>`;
     const draw = () => {
       const f = favR(), v = fold(q.value), ce = !cur || cur.radio ? null : curEntry(); let h = '', any = false;
-      let trN = 0; try { trN = ((window.TrtelOff && TrtelOff.favs()) || []).length; } catch (e) {}
+      const trN = favT().length;
       if (!v && (f.length || trN)) {
         h += `<div class="rgh">${esc(T('favH'))}</div>`;
         if (canShuf && PLAY && STN) h += `<button type="button" class="rsa">${SH}<span>${esc(T('favShuf'))}</span></button>`;
@@ -2305,7 +2313,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     q.oninput = () => { ls.scrollTop = 0; draw(); };
     sh.onclick = e => {
       if (e.target === sh || e.target.closest('.rx')) return close();
-      const fv = e.target.closest('.rfv'); if (fv) { toggleFavR(RL[+fv.dataset.f].sl); return draw(); }
+      const fv = e.target.closest('.rfv'); if (fv) { const i = fv.dataset.f; toggleFavR(RL[+i].sl); draw(); const b = [...ls.querySelectorAll('.rfv')].filter(x => x.dataset.f === i).pop(); if (b) try { b.focus({ preventScroll: true }); } catch (e2) {} return; }
       if (e.target.closest('.rsa')) { close(); return playFav(); }
       const r = e.target.closest('.rpl'); if (r) { const en = RL[+r.dataset.r]; close(); playList({ x: en.x, t: en.t }); }
     };
@@ -2321,7 +2329,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   upCmp();
 })();
 </script>
-<script src="offline.js?v=998245ff" defer></script>
+<script src="offline.js?v=ee49168e" defer></script>
 <script src="prayer/core.js?v=1" defer></script>
 <script src="prayer/prayer.js?v=25" defer></script>
 </body>

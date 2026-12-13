@@ -389,7 +389,7 @@
      داخل التطبيق يتولاها مشغّله. */
   if (bau && 'mediaSession' in navigator && window.MediaMetadata && !window.TrtelNative) {
     const MS = navigator.mediaSession, act = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
-    const sib = d => { const li = document.querySelector('li.on[data-u]'), n = li && (d > 0 ? li.nextElementSibling : li.previousElementSibling), b = n && n.querySelector('.pl'); if (b) b.click(); };
+    const sib = d => { const li = [...document.querySelectorAll('li[data-u]')].find(x => x.dataset.u === bau.dataset.u), n = li && (d > 0 ? li.nextElementSibling : li.previousElementSibling), b = n && n.querySelector('.pl'); if (b) b.click(); };
     const ok = () => isFinite(bau.duration) && bau.duration > 0;
     const posS = () => { if (!MS.setPositionState) return;
       try { if (ok()) MS.setPositionState({ duration: bau.duration, playbackRate: bau.playbackRate || 1, position: Math.min(bau.duration, Math.max(0, bau.currentTime || 0)) }); else MS.setPositionState(); } catch (e) {} };
