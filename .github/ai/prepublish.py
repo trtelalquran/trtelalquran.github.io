@@ -92,6 +92,8 @@ def check_url(u):
     u = u.rstrip('.,;:')
     if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
+    if u.endswith('-'):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)
+        return u, None
     for method in ('HEAD', 'GET'):
         try:
             r = urllib.request.Request(u, method=method, headers={'User-Agent': UA, 'Range': 'bytes=0-1023'})
