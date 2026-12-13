@@ -2270,7 +2270,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function setShuf(v) { shuf = !!v; store.set('shuf', shuf ? '1' : null); Object.keys(SRC).forEach(k => { if (SRC[k]) SRC[k].ord = null; }); if (cur) render(); tellNext(); }
   function tellNext() { const NB = window.TrtelNative; if (!NB || typeof NB.queueNext !== 'function' || !cur) return;
     let u = ''; if (!cur.radio && isLoaded() && (shufOn() || st.station === 'fav')) u = srvUrl(cur.items[step(1)].u);
-    try { NB.queueNext(u); } catch (e) {} }
+    try { NB.queueNext(u, isLoaded() ? srvUrl(cur.items[cur.idx].u) : ''); } catch (e) {} }
   $('shufBtn').onclick = () => { setShuf(!shuf); toast(T(shuf ? 'shufOn' : 'shufOff')); };
   function playFav() {   // «تشغيل عشوائي من المفضلة»
     const was = wantPlay, ws = st.station, wl = st.list, wn = st.listName;
