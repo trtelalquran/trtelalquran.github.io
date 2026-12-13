@@ -2191,10 +2191,35 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (pendId != null && STN) { const a = st.station === 'nabawi' ? STN.mushaf : st.station === 'tarawih' ? STN.tarawih : null, id = pendId; pendId = null;
       if (a) { const i = id ? a.findIndex(m => m.id === id) : -1; if (id && i < 0) { st.station = 'trtel'; markTabs(); } else st.choice[st.station] = i + 1; } }
     if (LISTS && st.station === 'list') { const e = RCOL[st.list]; if (e && st.listName !== e.t) { st.listName = e.t; if (cur) render(); } }
-    if (cur || pendId != null) return;
+    if (cur || pendId != null) { adoptNative(); return; }
     use();
     const s = st.station, need = s === 'trtel' ? 0 : s === 'list' ? (PLAY || jsonBad.p) : s === 'fav' ? ((PLAY || jsonBad.p) && (STN || jsonBad.s) && (LISTS || jsonBad.l)) : (STN || jsonBad.s);
     if (!cur && need) { st.station = 'trtel'; markTabs(); use(); }   // المحفوظ لم يعد متاحًا (قائمة حُذفت أو مفضلة فرغت أو ملف لم يصل)
+
+    adoptNative();
+  }
+  /* داخل التطبيق: إن أُغلق التطبيق من الخلفية وبقي مشغّله يعمل ثم فُتح من جديد، تتبع الصفحة ما يُسمع الآن
+     (المحفوظ أو القارئ صاحب التلاوة) بدل آخر محفوظ متوقف، فيظهر زر الإيقاف والموضع الصحيح ولا يقفز التشغيل لتلاوة أخرى (2026-12-13) */
+  let natDone = !(window.TrtelApp && typeof TrtelApp.native === 'function');
+  function adoptNative() {
+    if (natDone || !cur) return;
+    if (wantPlay || !audio.paused) { natDone = true; return; }   // الزائر شغّل شيئًا بنفسه
+    const N = TrtelApp.native() || {};
+    if (!N.pw || !N.k || N.k === 'radio') { natDone = true; return; }
+    if ((!PLAY && !jsonBad.p) || (!STN && !jsonBad.s) || (!LISTS && !jsonBad.l)) return;   // ننتظر بقية البيانات
+    natDone = true;
+    const K = TrtelApp.keyOf, find = c => c ? c.items.findIndex(it => K(it.u) === N.k) : -1;
+    let i = find(cur);
+    if (i < 0) { const col = N.k.split('/')[0], cand = [];
+      if (STN) [['nabawi', STN.mushaf], ['tarawih', STN.tarawih]].forEach(([s, a]) => a.forEach((m, j) => { if (uColl(STN.base + m.id + '/x') === col) cand.push([s, j + 1]); }));
+      if (RCOL[col]) cand.push(['list', col]);
+      for (const [s, c] of cand) { const k = s === 'list' ? 'list:' + c : s + ':' + c; if (!SRC[k]) SRC[k] = mkSrc(k); const j = find(SRC[k]); if (j < 0) continue;
+        st.station = s; if (s === 'list') { st.list = c; st.listName = RCOL[c].t; } else st.choice[s] = c;
+        pendId = null; markTabs(); cur = SRC[k]; lastS = -1; fillPick(); i = j; break; }
+      if (i < 0) return; }
+    const t = Math.max(0, (N.t || 0) + (N.playing ? (Date.now() - (N.at || Date.now())) / 1000 : 0));
+    if (cur.radio) cur.live = i === livePos(cur)[0];
+    wantPlay = true; load(i, t);
   }
   // موضع الاستماع داخل التلاوة: يُحفظ كل 5 ثوانٍ أثناء التشغيل، وعند التوقف ومغادرة الصفحة (مكالمة، قفل الشاشة، إغلاق المتصفح)
   function savePt() {
