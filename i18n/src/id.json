@@ -97,6 +97,15 @@
   "adG8": "Sakit & kematian",
   "adG9": "Pergaulan & berbagai keadaan",
   "adG10": "Hujan & fenomena alam",
+  "favH": "Favorit",
+  "favAdd": "Tambah ke favorit",
+  "favDel": "Hapus dari favorit",
+  "tabRec": "Qari<small>& favorit</small>",
+  "recQ": "Cari nama qari",
+  "shuf": "Putar acak",
+  "favShuf": "Putar acak dari favorit",
+  "shufOn": "Putar acak aktif",
+  "shufOff": "Putar acak nonaktif",
   "pr_h": "Waktu salat", "pr_show": "Tampilkan waktu salat", "pr_city": "Kota", "pr_here": "Lokasi saya saat ini", "pr_search": "Cari kota Anda", "pr_none": "Tidak ada hasil",
   "pr_asr": "Waktu Asar", "pr_asrStd": "Umum (Syafii, Maliki, Hambali)", "pr_asrHan": "Hanafi", "pr_method": "Metode perhitungan", "pr_auto": "Otomatis menurut negara", "pr_fajr": "Subuh",
   "pr_sunrise": "Terbit", "pr_dhuhr": "Zuhur", "pr_asrN": "Asar", "pr_maghrib": "Magrib", "pr_isha": "Isya", "pr_left": "{t} lagi",
@@ -109,10 +118,7 @@
   "pr_nowT": "Waktunya salat {p}", "pr_ntWeb": "Notifikasi saat azan selama situs terbuka", "pr_ntBlk": "Notifikasi diblokir untuk situs ini. Anda dapat mengizinkannya di pengaturan browser.", "pr_wp": "Bahkan saat situs ditutup", "pr_wpD": "Notifikasi azan tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkan opsi ini.", "pr_wpIos": "Di iPhone, tambahkan Tartil ke Layar Utama terlebih dahulu:\n1. Ketuk tombol Bagikan ⬆️ di bagian bawah Safari\n2. Pilih “Tambah ke Layar Utama”\n3. Buka Tartil dari ikon barunya dan aktifkan notifikasi",
   "pr_wpFail": "Gagal mengaktifkan. Silakan coba lagi.", "pr_ntAdh": "Zikir pagi dan petang", "pr_ntAdhD": "Pengingat setengah jam sebelum terbit matahari dan sebelum Magrib; hilang setelah satu setengah jam.", "pr_dt": "Waktu dan tanggal", "pr_dk": "Sejenak Berzikir", "pr_dkD": "Zikir singkat yang muncul sepanjang hari dan hilang dengan sendirinya",
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab saja", "pr_dkTrBoth": "Arab dengan arti", "pr_rm1": "Pengingat pertama sebelum salat", "pr_rm2": "Pengingat kedua sebelum salat",
-  "pr_rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Salat", "pr_rmT": "Bersiaplah untuk salat {p}", "pr_rmL": "{t} lagi menuju azan {p}",
-  "favH": "Favorit",
-  "favAdd": "Tambah ke favorit",
-  "favDel": "Hapus dari favorit"
+  "pr_rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Salat", "pr_rmT": "Bersiaplah untuk salat {p}", "pr_rmL": "{t} lagi menuju azan {p}"
  },
  "m": {
     "zm": "Ukuran teks", "zmOut": "Perkecil", "zmIn": "Perbesar", "barShow": "Tampilkan bilah",
