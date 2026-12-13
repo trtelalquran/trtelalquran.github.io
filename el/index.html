@@ -2219,7 +2219,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     adoptNative();
   }
   /* داخل التطبيق: إن أُغلق التطبيق من الخلفية وبقي مشغّله يعمل ثم فُتح من جديد، تتبع الصفحة ما يُسمع الآن
-     (المحفوظ أو القارئ صاحب التلاوة) بدل آخر محفوظ متوقف، فيظهر زر الإيقاف والموضع الصحيح ولا يقفز التشغيل لتلاوة أخرى (2026-12-13) */
+     بدل آخر محفوظ متوقف، فيظهر زر الإيقاف والموضع الصحيح ولا يقفز التشغيل لتلاوة أخرى (2026-12-13) */
   let natDone = !(window.TrtelApp && typeof TrtelApp.native === 'function');
   function adoptNative() {
     if (natDone || !cur) return;
@@ -2228,19 +2228,15 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (!N.pw || !N.k || N.k === 'radio') { natDone = true; return; }
     if ((!PLAY && !jsonBad.p) || (!STN && !jsonBad.s) || (!LISTS && !jsonBad.l)) return;   // ننتظر بقية البيانات
     natDone = true;
-    const K = TrtelApp.keyOf, find = c => c ? c.items.findIndex(it => K(it.u) === N.k) : -1;
-    let i = find(cur);
-    if (i < 0) { const col = N.k.split('/')[0], cand = [];
-      if (STN) [['nabawi', STN.mushaf], ['tarawih', STN.tarawih]].forEach(([s, a]) => a.forEach((m, j) => { if (uColl(STN.base + m.id + '/x') === col) cand.push([s, j + 1, s + ':' + (j + 1)]); }));
-      if (STN) PART().forEach((x, j) => { if (colOf(x) === col) cand.push(['nabawi', STN.mushaf.length + 1 + j, 'list:' + col]); });
-      if (RCOL[col]) cand.push(['list', col, 'list:' + col]);
-      for (const [s, c, k] of cand) { if (!SRC[k]) SRC[k] = mkSrc(k); const j = find(SRC[k]); if (j < 0) continue;
-        st.station = s; if (s === 'list') { st.list = c; st.listName = RCOL[c].t; } else st.choice[s] = c;
-        pendId = null; markTabs(); cur = SRC[k]; lastS = -1; fillPick(); i = j; break; }
-      if (i < 0) return; }
-    const t = Math.max(0, (N.t || 0) + (N.playing ? (Date.now() - (N.at || Date.now())) / 1000 : 0));
+    // يتبعه فقط إن كانت التلاوة الجارية من المصدر المحفوظ نفسه (طابور المشغّل بُني منه)، وفي الإذاعة إن كانت هي الجارية الآن؛
+    // وإلا (تشغيل من السيارة أو من صفحة قارئ) تبقى الصفحة على المحفوظ ولا تتولى الطابور فلا تغيّر ما يُسمع عند نهاية التلاوة
+    const K = TrtelApp.keyOf, at = j => j >= 0 && j < cur.items.length && K(cur.items[j].u) === N.k;
+    let i = -1;
+    if (cur.radio) { const L = livePos(cur)[0]; i = at(L) ? L : at(L - 1) ? L - 1 : at(L + 1) ? L + 1 : -1; }
+    else i = cur.items.findIndex(it => K(it.u) === N.k);
+    if (i < 0) return;
     if (cur.radio) cur.live = i === livePos(cur)[0];
-    wantPlay = true; load(i, t);
+    wantPlay = true; load(i, 0);   // الموضع من حالة المشغّل نفسه (بلا تقديم ولا إرجاع)
   }
   // موضع الاستماع داخل التلاوة: يُحفظ كل 5 ثوانٍ أثناء التشغيل، وعند التوقف ومغادرة الصفحة (مكالمة، قفل الشاشة، إغلاق المتصفح)
   function savePt() {
