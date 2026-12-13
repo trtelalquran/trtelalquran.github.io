@@ -11,3 +11,5 @@ _config.yml
 README.md
 node_modules
 .wrangler
+.claude
+CLAUDE.md
