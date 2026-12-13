@@ -385,6 +385,23 @@
   }
   const bar = document.getElementById('bar'), bau = bar && bar.querySelector('audio');
   if (bau) trackPos(bau, () => bau.dataset.u);
+  /* شاشة القفل لمشغّل صفحات القرّاء والسور (2026-12-13): العنوان والحالة والموضع وأزرار السابق والتالي.
+     داخل التطبيق يتولاها مشغّله. */
+  if (bau && 'mediaSession' in navigator && window.MediaMetadata && !window.TrtelNative) {
+    const MS = navigator.mediaSession, act = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
+    const sib = d => { const li = document.querySelector('li.on[data-u]'), n = li && (d > 0 ? li.nextElementSibling : li.previousElementSibling), b = n && n.querySelector('.pl'); if (b) b.click(); };
+    const ok = () => isFinite(bau.duration) && bau.duration > 0;
+    const posS = () => { if (!MS.setPositionState) return;
+      try { if (ok()) MS.setPositionState({ duration: bau.duration, playbackRate: bau.playbackRate || 1, position: Math.min(bau.duration, Math.max(0, bau.currentTime || 0)) }); else MS.setPositionState(); } catch (e) {} };
+    const meta = () => { const b = bar.querySelector('b'), h = document.querySelector('h1'), t = (b && b.textContent) || document.title;
+      try { MS.metadata = new MediaMetadata({ title: t, artist: (h && h.textContent.trim()) || '', album: T('brand'), artwork: [{ src: BASE + 'logo512.jpg', sizes: '512x512', type: 'image/jpeg' }] }); } catch (e) {} };
+    const stt = () => { try { MS.playbackState = bau.paused ? 'paused' : 'playing'; } catch (e) {} posS(); };
+    act('play', () => { bau.play().catch(() => {}); }); act('pause', () => bau.pause());
+    act('nexttrack', () => sib(1)); act('previoustrack', () => sib(-1));
+    act('seekto', d => { if (d && d.seekTime != null && ok()) { try { bau.currentTime = Math.max(0, Math.min(bau.duration - 1, d.seekTime)); } catch (e) {} posS(); } });
+    bau.addEventListener('play', () => { meta(); stt(); });
+    ['playing', 'pause', 'loadedmetadata', 'durationchange', 'seeked', 'ratechange', 'emptied'].forEach(ev => bau.addEventListener(ev, stt));
+  }
 
   /* ---------- شريط «غير متصل» ---------- */
   function banner() {
