@@ -118,6 +118,12 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--re
 .tabs small{display:block;font:400 11px var(--body)}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 /* قائمة الاختيار (مخصصة لتتبع اتجاه الصفحة) */
+.seg{display:flex;gap:6px;margin-top:10px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.seg[hidden]{display:none}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:600 15px var(--body);padding:7px 4px;border-radius:999px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--on,var(--gold));color:var(--on-ink,var(--bg))}
+html.mcomp .seg button{padding-block:4px}
+html.cmp .seg{display:none}
 .pick{margin-top:10px;border:1px solid var(--gold);border-radius:4px;background:var(--panel);position:relative}
 .pickbtn{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:9px 12px;text-align:start}
 .picklab{font-size:13px;color:var(--mut);white-space:nowrap}
@@ -148,7 +154,7 @@ button:focus-visible,a:focus-visible,li:focus-visible{outline:2px solid var(--re
 html.embed .top,html.embed .side,html.embed footer,html.embed .ibar,html.embed .logo{display:none!important}
 html.embed .wrap{zoom:1!important;padding-top:6px}
 html.embed .grid{display:block}
-html.embed .player .tabs,html.embed .player .pick{margin-inline:0}html.embed .player{padding-inline:6px!important}
+html.embed .player .tabs,html.embed .player .seg,html.embed .player .pick{margin-inline:0}html.embed .player{padding-inline:6px!important}
 /* قراءة المصحف داخل الصفحة نفسها (2026-11-24): مشغّل واحد فقط. المصحف يملأ الشاشة، والمشغّل يطفو فوق العمود الذي يتركه له المصحف
    (موضعه ومقاسه يرسلهما mushaf.html برسالة mlay بحسب عرض الشاشة: عمود كامل في الشاشات الواسعة، ومصغّر فوق لوحة التفسير في التابلت) */
 #musFrame{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg);z-index:5}
@@ -157,7 +163,7 @@ html.mread .top,html.mread .side,html.mread footer,html.mread .ibar,html.mread .
 html.mread .wrap{position:fixed;z-index:6;top:var(--my,0);left:var(--mx,0);width:var(--mw,440px);max-height:var(--mh,100%);max-width:none;margin:0;overflow:auto;zoom:1!important;padding:6px 14px 10px;scrollbar-width:thin}
 html.mread .grid{display:block}
 html.mread .player{padding:0!important;min-width:0;margin:0!important}
-html.mread .player .tabs,html.mread .player .pick{margin-inline:0}
+html.mread .player .tabs,html.mread .player .seg,html.mread .player .pick{margin-inline:0}
 html.mread .player{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html.mread.mtwo .wrap{display:none}
 /* المشغّل المصغّر فوق لوحة التفسير: خطوط ومسافات أصغر ليبقى مكان للتفسير */
@@ -330,7 +336,7 @@ html:not([lang="ar"]) .tabs button{font-size:14.5px;font-weight:600}
   .wrap{max-width:1160px}
   .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0 44px;align-items:start}
   .player{min-width:0;padding:0 8px}
-  .player .tabs,.player .pick{margin-inline:48px}
+  .player .tabs,.player .seg,.player .pick{margin-inline:48px}
   .side{min-width:0;padding-block:26px 0;padding-inline:44px 0;border-inline-start:1px solid var(--gold);min-height:560px}
   .two{margin-top:0}
   :root[data-theme="dark"] .side{border-inline-start-color:var(--line)}
@@ -899,9 +905,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <div class="tabs" role="tablist" id="tabs">
         <button role="tab" type="button" data-st="nabawi" aria-selected="false" data-i18n-html="tabNab">تلاوات<small>المسجد النبوي</small></button>
         <button role="tab" type="button" data-st="trtel" aria-selected="true" data-i18n-html="tabTrt">إذاعة<small>ترتيل</small></button>
-        <button role="tab" type="button" data-st="tarawih" aria-selected="false" data-i18n-html="tabTar">تراويح<small>المسجد النبوي</small></button>
         <button role="tab" type="button" data-st="rec" aria-selected="false" aria-haspopup="dialog" data-i18n-html="tabRec">القرّاء<small>والمفضلة</small></button>
       </div>
+      <div class="seg" id="seg" role="tablist" hidden><button type="button" role="tab" data-sg="nabawi" aria-selected="false"></button><button type="button" role="tab" data-sg="tarawih" aria-selected="false"></button></div>
       <div class="pick" id="pickBox" hidden>
         <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><b class="pickval"></b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <ul class="picklist" role="listbox" hidden></ul>
@@ -1110,7 +1116,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const AR = {}; // يُملأ من النصوص الأصلية في الصفحة
   const ARX = { pr_prs: 'إعداد مواقيت الصلوات', pr_dt: 'الوقت والتاريخ', pr_ntPr: 'مواقيت الصلوات', pr_ntGen: 'الإشعارات العامة',
     title: 'تلاوات من القرآن الكريم', stNab: 'تلاوات المسجد النبوي', stTrt: 'إذاعة ترتيل', stTar: 'تراويح المسجد النبوي',
-    backLive: 'العودة للبث المباشر', favH: 'المفضلة', adNone: 'لا نتائج', favDel: 'احذف من المفضلة', recQ: 'ابحث باسم القارئ', favShuf: 'تشغيل عشوائي من المفضلة', shufOn: 'التشغيل العشوائي مفعّل', shufOff: 'التشغيل العشوائي متوقف', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
+    backLive: 'العودة للبث المباشر', tabTar: 'تراويح<small>المسجد النبوي</small>', favH: 'المفضلة', adNone: 'لا نتائج', favDel: 'احذف من المفضلة', recQ: 'ابحث باسم القارئ', favShuf: 'تشغيل عشوائي من المفضلة', shufOn: 'التشغيل العشوائي مفعّل', shufOff: 'التشغيل العشوائي متوقف', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
     allImams: 'إذاعة لكل الأئمة', allImamsSub: 'كل سورة بقراءة إمام مختلف',
     allTar: 'إذاعة التراويح', allTarSub: 'كل سورة من سنة مختلفة', hintTar: 'كل سورة من سنة مختلفة',
     hintDragDial: 'اسحب المؤشر لاختيار السورة', hintDragBar: 'اسحب الشريط لاختيار السورة',
@@ -1247,7 +1253,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const SRC = {};
   let cur = null, wantPlay = false, switching = false, loaded = null;
   const jsonBad = {}; let pendId = null, shuf = false;   // المحطة المحفوظة التي تنتظر stations.json، والتشغيل العشوائي (2026-12-13)
-  const key = () => st.station === 'trtel' ? 'trtel' : st.station === 'fav' ? 'fav' : st.station === 'list' ? 'list:' + st.list : st.station + ':' + st.choice[st.station];
+  // المصاحف غير المكتملة داخل «تلاوات المسجد النبوي» بعد المصاحف الكاملة، ومصدرها وموضعها نفس قائمتها في تبويب القرّاء (2026-12-13)
+  const PART = () => LISTS ? (LISTS.partial || []).filter(x => x && x.m3u) : [];
+  const nabP = () => st.station === 'nabawi' && STN && st.choice.nabawi > STN.mushaf.length ? PART()[st.choice.nabawi - STN.mushaf.length - 1] || null : null;
+  const key = () => { const p = nabP(); return p ? 'list:' + colOf(p) : st.station === 'trtel' ? 'trtel' : st.station === 'fav' ? 'fav' : st.station === 'list' ? 'list:' + st.list : st.station + ':' + st.choice[st.station]; };
   const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0');
     return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 
@@ -1263,7 +1272,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     } else if (s === 'trtel' || s === 'list') {   // list: قائمة تشغيل (قارئ أو مصحف غير مكتمل) = تلاوات مجموعته في الأرشيف مرتبة
       if (!PLAY) return null;
       epoch = Date.parse(PLAY.epoch) / 1000;
-      const src = s === 'list' ? PLAY.items.filter(it => it.u.indexOf('/' + c + '/') > 0).sort((a, b) => a.u < b.u ? -1 : 1) : PLAY.items;
+      const src = s === 'list' ? PLAY.items.filter((it, i, a) => it.u.indexOf('/' + c + '/') > 0 && a.findIndex(x => x.u === it.u) === i).sort((a, b) => a.u < b.u ? -1 : 1) : PLAY.items;
       if (s === 'list') { if (!src.length) return null; radio = false; }
       items = src.map(it => { let n = 1; try { n = parseInt(decodeURIComponent(it.u.split('/').pop()).slice(0, 3), 10) || 1; } catch (e) {}
         return { t: it.t, r: it.r, u: it.u, d: it.d, s: Math.min(113, Math.max(0, n - 1)) }; });
@@ -1276,9 +1285,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
             r: tar ? 'تراويح المسجد النبوي ' + m.y + 'هـ' : m.r, a: tar ? '' : m.t }); }
         return a; };
       const M = STN.mushaf, Y = STN.tarawih;
-      if (s === 'nabawi' && c === '0') { items = []; const all = M.map(m => one(m)); // ختمة k: السورة s يقرؤها المصحف (s+k) mod N
-        for (let kh = 0; kh < M.length; kh++) for (let n = 0; n < 114; n++) { const it = all[(n + kh) % M.length].find(x => x.s === n); if (it) items.push(it); } }
-      else if (s === 'nabawi') { items = one(M[+c - 1]); radio = false; }
+      if (s === 'nabawi' && c === '0') { // ختمة k: السورة n يقرؤها المصدر (n+k) mod N: المصاحف الكاملة ثم غير المكتملة (STN.partial، 2026-12-13)؛
+        // وإن لم تكن عنده فأول مصدر بعده عنده، والسورة المقسّمة على ملفات تُذاع كلها بالترتيب. نفس build_stations_m3u.py وStations.kt
+        const src = [...M.map(m => { const by = []; one(m).forEach(it => { by[it.s] = [it]; }); return by; }),
+          ...(STN.partial || []).map(p => { const by = []; p.f.forEach(([n, f, d, t]) => (by[n - 1] = by[n - 1] || []).push({ s: n - 1, d, t, r: p.r, u: STN.base + p.id + '/' + encodeURIComponent(f) })); return by; })];
+        const NS = src.length; items = [];
+        for (let kh = 0; kh < NS; kh++) for (let n = 0; n < 114; n++) for (let q = 0; q < NS; q++) { const g = src[(n + kh + q) % NS][n]; if (g) { items.push(...g); break; } } }
+      else if (s === 'nabawi') { if (!M[+c - 1]) return null; items = one(M[+c - 1]); radio = false; }
       else if (c === '0') { // ختمات من الفاتحة إلى الناس: كل سورة من سنة غير التي قبلها (قديمة ثم جديدة)، وكل ليلة تُذاع مرة في الدورة
         const ys = Y.slice().sort((a, b) => a.y - b.y), h = Math.ceil(ys.length / 2), o = ys.slice(0, h), w = ys.slice(h), A = [];
         const g = (a, b) => b ? g(b, a % b) : a, mix = (L, m) => { while (g(m, L.length) > 1) m++; return L.map((_, i) => L[i * m % L.length]); };
@@ -1287,7 +1300,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
         items = []; // الختمة k: السورة n من السنة A[(n + stp*k) mod N]؛ والسورة الناقصة من سنة تؤخذ من سنة أخرى
         for (let kh = 0; kh < N; kh++) for (let n = 0; n < 114; n++) { const j = (n + stp * kh) % N;
           const it = all[j].find(x => x.s === n) || all[(j + 17) % N].find(x => x.s === n); if (it) items.push(it); } }
-      else { items = one(Y[+c - 1], true); radio = false; }
+      else { if (!Y[+c - 1]) return null; items = one(Y[+c - 1], true); radio = false; }
     }
     let sum = 0; const cum = items.map(it => { const x = sum; sum += it.d; return x; });
     const S = { key: k, radio, live: radio, items, cum, total: sum, epoch, idx: 0 };
@@ -1445,15 +1458,24 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (wantPlay) { if (cur.radio) goLive(); else load(cur.idx, resumeAt()); }
     else { if (!audio.paused) audio.pause(); render(); paint(cur.radio ? livePos(cur)[1] : resumeAt()); }
   }
-  const markTabs = () => [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.st === st.station || (b.dataset.st === 'rec' && (st.station === 'list' || st.station === 'fav'))));
+  // «تلاوات المسجد النبوي» تبويب واحد بزرّين: تلاوات وتراويح، وكل زر يفتح على إذاعته أو اختياره الأخير (2026-12-13)
+  const mosq = () => st.station === 'nabawi' || st.station === 'tarawih';
+  let lastMosq = 'nabawi';
+  const markTabs = () => { if (mosq()) lastMosq = st.station;
+    [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.dataset.st === st.station || (b.dataset.st === 'nabawi' && st.station === 'tarawih') || (b.dataset.st === 'rec' && (st.station === 'list' || st.station === 'fav'))));
+    $('seg').hidden = !mosq(); [...$('seg').children].forEach(b => b.setAttribute('aria-selected', b.dataset.sg === st.station)); };
+  { const lb = k => String(T(k)).split('<')[0].trim(); $('seg').children[0].textContent = lb('tabNab'); $('seg').children[1].textContent = lb('tabTar'); }
+  $('seg').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.sg !== st.station) go(b.dataset.sg); };
   function go(s) { pendId = null; st.station = s; markTabs(); drops.forEach(d => d.close()); use(); }
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.st === 'rec') openRec(b); else go(b.dataset.st); };
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.st === 'rec') openRec(b); else if (b.dataset.st === 'nabawi') { if (!mosq()) go(lastMosq); else if (document.documentElement.classList.contains('cmp')) go(st.station === 'nabawi' ? 'tarawih' : 'nabawi'); } else go(b.dataset.st); };   // في الوضع المصغّر بلا زرّين يبدّل الضغط بين التلاوات والتراويح
 
   const pick = dropdown($('pickBox'), i => { pendId = null; st.choice[st.station] = i; use(); });
   function fillPick() {
     if (st.station === 'trtel' || st.station === 'list' || st.station === 'fav' || !STN) return;
     const nab = st.station === 'nabawi';
-    const opts = nab ? [{ label: T('allImams'), sub: T('allImamsSub') }, ...STN.mushaf.map(m => ({ label: trRec(m.r), sub: trTitle(m.t), val: trRec(m.r) + (m.t === 'المصحف المرتل' ? '' : ' · ' + trTitle(m.t)) }))]
+    const pn = x => { const m = /^(.+?) - (.+)$/.exec(x.name); return m ? trRec(m[2]) : trAny(x.name); }, P = nab ? PART() : [];
+    const opts = nab ? [{ label: T('allImams'), sub: T('allImamsSub') }, ...STN.mushaf.map(m => ({ label: trRec(m.r), sub: trTitle(m.t), val: trRec(m.r) + (m.t === 'المصحف المرتل' ? '' : ' · ' + trTitle(m.t)) })),
+                        ...P.map(x => ({ label: pn(x) }))]
                      : [{ label: T('allTar'), sub: T('allTarSub') }, ...STN.tarawih.map(y => ({ label: T('tarY').replace('{y}', y.y) }))];
     pick.fill(T(nab ? 'lblMus' : 'lblYear'), opts, st.choice[st.station]);
   }
@@ -2168,7 +2190,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // آخر ما سُمع
   function saveLast() {
     if (!cur) return; const s = st.station; let v = null;
-    if (s === 'nabawi' || s === 'tarawih') { const c = st.choice[s], m = STN && c > 0 ? (s === 'nabawi' ? STN.mushaf : STN.tarawih)[c - 1] : null; v = { s, id: m ? m.id : '' }; }
+    if (s === 'nabawi' && nabP()) v = { s, id: 'p:' + colOf(nabP()) };
+    else if (s === 'nabawi' || s === 'tarawih') { const c = st.choice[s], m = STN && c > 0 ? (s === 'nabawi' ? STN.mushaf : STN.tarawih)[c - 1] : null; v = { s, id: m ? m.id : '' }; }
     else if (s === 'list') v = { s, l: st.list, n: st.listName };
     else if (s === 'fav') v = { s };
     store.set('last', v ? JSON.stringify(v) : null);
@@ -2182,12 +2205,15 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // يُستدعى بعد وصول كل ملف بيانات: يثبّت المحطة المحفوظة، وإن لم تعد موجودة يرجع لإذاعة ترتيل
   function boot() {
     if (pendId != null && !STN && jsonBad.s) { pendId = null; st.station = 'trtel'; markTabs(); }   // stations.json لم يصل
-    if (pendId != null && STN) { const a = st.station === 'nabawi' ? STN.mushaf : st.station === 'tarawih' ? STN.tarawih : null, id = pendId; pendId = null;
+    if (pendId != null && STN && /^p:/.test(pendId)) { if (LISTS || jsonBad.l) { const c = pendId.slice(2), j = PART().findIndex(x => colOf(x) === c); pendId = null;
+      if (j < 0 || st.station !== 'nabawi') { st.station = 'trtel'; markTabs(); } else st.choice.nabawi = STN.mushaf.length + 1 + j; } }
+    else if (pendId != null && STN) { const a = st.station === 'nabawi' ? STN.mushaf : st.station === 'tarawih' ? STN.tarawih : null, id = pendId; pendId = null;
       if (a) { const i = id ? a.findIndex(m => m.id === id) : -1; if (id && i < 0) { st.station = 'trtel'; markTabs(); } else st.choice[st.station] = i + 1; } }
+    if (LISTS && STN && cur && st.station === 'nabawi') fillPick();   // المصاحف غير المكتملة تظهر في القائمة حين تصل lists.json
     if (LISTS && st.station === 'list') { const e = RCOL[st.list]; if (e && st.listName !== e.t) { st.listName = e.t; if (cur) render(); } }
     if (cur || pendId != null) { adoptNative(); return; }
     use();
-    const s = st.station, need = s === 'trtel' ? 0 : s === 'list' ? (PLAY || jsonBad.p) : s === 'fav' ? ((PLAY || jsonBad.p) && (STN || jsonBad.s) && (LISTS || jsonBad.l)) : (STN || jsonBad.s);
+    const s = st.station, need = nabP() ? (PLAY || jsonBad.p) : s === 'trtel' ? 0 : s === 'list' ? (PLAY || jsonBad.p) : s === 'fav' ? ((PLAY || jsonBad.p) && (STN || jsonBad.s) && (LISTS || jsonBad.l)) : (STN || jsonBad.s);
     if (!cur && need) { st.station = 'trtel'; markTabs(); use(); }   // المحفوظ لم يعد متاحًا (قائمة حُذفت أو مفضلة فرغت أو ملف لم يصل)
 
     adoptNative();
@@ -2205,9 +2231,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const K = TrtelApp.keyOf, find = c => c ? c.items.findIndex(it => K(it.u) === N.k) : -1;
     let i = find(cur);
     if (i < 0) { const col = N.k.split('/')[0], cand = [];
-      if (STN) [['nabawi', STN.mushaf], ['tarawih', STN.tarawih]].forEach(([s, a]) => a.forEach((m, j) => { if (uColl(STN.base + m.id + '/x') === col) cand.push([s, j + 1]); }));
-      if (RCOL[col]) cand.push(['list', col]);
-      for (const [s, c] of cand) { const k = s === 'list' ? 'list:' + c : s + ':' + c; if (!SRC[k]) SRC[k] = mkSrc(k); const j = find(SRC[k]); if (j < 0) continue;
+      if (STN) [['nabawi', STN.mushaf], ['tarawih', STN.tarawih]].forEach(([s, a]) => a.forEach((m, j) => { if (uColl(STN.base + m.id + '/x') === col) cand.push([s, j + 1, s + ':' + (j + 1)]); }));
+      if (STN) PART().forEach((x, j) => { if (colOf(x) === col) cand.push(['nabawi', STN.mushaf.length + 1 + j, 'list:' + col]); });
+      if (RCOL[col]) cand.push(['list', col, 'list:' + col]);
+      for (const [s, c, k] of cand) { if (!SRC[k]) SRC[k] = mkSrc(k); const j = find(SRC[k]); if (j < 0) continue;
         st.station = s; if (s === 'list') { st.list = c; st.listName = RCOL[c].t; } else st.choice[s] = c;
         pendId = null; markTabs(); cur = SRC[k]; lastS = -1; fillPick(); i = j; break; }
       if (i < 0) return; }
@@ -2242,6 +2269,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function curEntry() {
     if (!cur || !RL.length) return null; const s = st.station;
     if (s === 'list') return RCOL[st.list] || null;
+    if (nabP()) return RCOL[colOf(nabP())] || null;
     if ((s === 'nabawi' || s === 'tarawih') && st.choice[s] > 0 && STN) { const m = (s === 'nabawi' ? STN.mushaf : STN.tarawih)[st.choice[s] - 1]; return (m && RBY[m.id]) || null; }
     const c = uColl(cur.items[cur.idx].u); return RBY[c] || RCOL[c] || null;
   }

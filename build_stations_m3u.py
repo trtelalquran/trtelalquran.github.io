@@ -29,8 +29,19 @@ def write(path, title, items, label):
     open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(L) + '\n')
     print(path, len(items), 'items', round(sum(x[1] for x in items) / 86400, 1), 'days')
 
-M = [one(m) for m in S['mushaf']]; N = len(M)
-items = [M[(n - 1 + k) % N][n] for k in range(N) for n in range(1, 115) if n in M[(n - 1 + k) % N]]
+# المصاحف الكاملة ثم غير المكتملة (partial، 2026-12-13): السورة الناقصة من أول مصدر بعده عنده، والمقسّمة تُذاع ملفاتها كلها
+M = [{n: [v] for n, v in one(m).items()} for m in S['mushaf']]
+for p in S.get('partial', []):
+    g = {}
+    for n, f, d, t in p['f']: g.setdefault(n, []).append((p, d, S['base'] + p['id'] + '/' + urllib.parse.quote(f)))
+    M.append(g)
+N = len(M)
+items = []
+for k in range(N):
+    for n in range(1, 115):
+        for q in range(N):
+            g = M[(n - 1 + k + q) % N].get(n)
+            if g: items += g; break
 write('lists/radio-mushaf.m3u', 'إذاعة المصاحف: كل سورة بقراءة إمام مختلف', items, lambda m: m['r'])
 
 ys = sorted(S['tarawih'], key=lambda y: y['y']); h = -(-len(ys) // 2); o, w = ys[:h], ys[h:]
