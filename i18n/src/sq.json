@@ -192,7 +192,21 @@
   "qListen": "Dëgjoni recitimet e saj",
   "qText": "Teksti dhe përkthimi i kuptimeve",
   "qSrc": "Përkthimi i kuptimeve: {t}, versioni {v}, botuar pa ndryshime nga QuranEnc.com.",
-  "qNote": "Përkthimi përcjell kuptimet e Kur'anit; ai nuk është vetë Kur'ani, i cili është teksti arab më sipër."
+  "qNote": "Përkthimi përcjell kuptimet e Kur'anit; ai nuk është vetë Kur'ani, i cili është teksti arab më sipër.",
+  "ab1h": "Tartil: recitime nga Kur'ani Fisnik",
+  "ab1": "Tartil është një faqe falas dhe e vakëfuar për të dëgjuar Kur'anin Fisnik. Ajo bashkon recitime nga Kur'ani Fisnik të një numri hoxhallarësh, si dhe teravitë e Xhamisë së Pejgamberit me imamët e saj të nderuar, të gjitha në një vend, pa reklama dhe pa regjistrim.",
+  "ab2h": "Radio e Kur'anit drejtpërdrejt, ditë e natë",
+  "ab2": "Radio Tartil transmeton recitime pa ndërprerje natë e ditë, duke kaluar mes hatmeve të plota dhe sureve pa u ndalur. Mund ta dëgjoni në faqe, ta luani në çdo luajtës audio me lidhjen e transmetimit të drejtpërdrejtë ose me listën M3U, ta ndiqni si podkast, ose t'ia kërkoni me zë Alexa-s.",
+  "ab3h": "Mus'hafët dhe teravitë e imamëve të Xhamisë së Pejgamberit",
+  "ab3": "Në bibliotekë ka Mus'hafë të plotë të renditur sipas sureve, namazet e teravisë në Xhaminë e Pejgamberit ndër vite dhe recitime të përzgjedhura të çdo lexuesi. Çdo Mus'haf, lexues dhe vit teravie ka faqen e vet, ku mund të dëgjoni çdo sure ose ta shkarkoni në formatin mp3 për ta dëgjuar pa internet.",
+  "ab4h": "Mus'hafi, tefsiri dhe përkthimi i kuptimeve",
+  "ab4": "Lexoni Kur'anin Fisnik në Mus'hafin e faqes me tefsirin e shkurtër dhe përkthimet e miratuara të kuptimeve të Kur'anit në dhjetëra gjuhë. Në faqen kryesore çdo ditë ka edhe një ajet me tefsirin e tij, mësime për meditim dhe një hadith të saktë profetik me shpjegimin e tij.",
+  "ab5h": "Kohët e namazit dhe dhikret",
+  "ab5": "Kohët e namazit për qytetin tuaj, me numërim mbrapsht deri te namazi i ardhshëm dhe njoftim për ezanin, si dhe dhikret e mëngjesit e të mbrëmjes dhe lutjet në një skedë të veçantë.",
+  "ab6h": "Në më shumë se 40 gjuhë",
+  "ab6": "Ndërfaqja e Tartilit është përkthyer në 44 gjuhë dhe çdo gjuhë ka faqet e veta, që Kur'ani Fisnik të arrijë te muslimanët kudo.",
+  "ab7h": "Aplikacioni Tartil",
+  "ab7": "Së shpejti, inshallah, aplikacioni Tartil në Google Play, Android Auto dhe Huawei AppGallery, me radion, Mus'hafët dhe kohët e namazit."
  },
  "o": {
   "brand": "Tartil",

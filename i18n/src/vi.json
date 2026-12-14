@@ -191,7 +191,21 @@
   "qListen": "Nghe các bài xướng đọc",
   "qText": "Văn bản và bản dịch ý nghĩa",
   "qSrc": "Bản dịch ý nghĩa: {t}, phiên bản {v}, được đăng nguyên vẹn từ QuranEnc.com.",
-  "qNote": "Bản dịch chỉ truyền đạt ý nghĩa của Qur'an, không phải chính Qur'an; Qur'an là văn bản tiếng Ả Rập ở trên."
+  "qNote": "Bản dịch chỉ truyền đạt ý nghĩa của Qur'an, không phải chính Qur'an; Qur'an là văn bản tiếng Ả Rập ở trên.",
+  "ab1h": "Tartil: Xướng đọc Thiên Kinh Qur'an",
+  "ab1": "Tartil là trang web waqf (hiến tặng vì Allah) miễn phí để nghe Thiên Kinh Qur'an. Trang tập hợp các bài xướng đọc Thiên Kinh Qur'an của nhiều Sheikh, cùng với các buổi Tarawih tại Thánh đường Nabawi do các vị imam đáng kính của thánh đường dẫn lễ, tất cả ở một nơi, không quảng cáo và không cần đăng ký.",
+  "ab2h": "Radio Qur'an trực tiếp suốt ngày đêm",
+  "ab2": "Radio Tartil phát các bài xướng đọc liên tục cả ngày lẫn đêm, chuyển qua lại giữa các lần đọc trọn bộ Qur'an và từng surah mà không ngừng nghỉ. Bạn có thể nghe trên trang web, phát trong bất kỳ trình phát âm thanh nào bằng đường dẫn phát trực tiếp hoặc danh sách M3U, theo dõi dưới dạng podcast, hoặc chỉ cần yêu cầu Alexa bằng giọng nói.",
+  "ab3h": "Mushaf và Tarawih của các imam Thánh đường Nabawi",
+  "ab3": "Thư viện có các Mushaf trọn bộ sắp xếp theo surah, các buổi lễ nguyện Tarawih tại Thánh đường Nabawi qua nhiều năm, và các bài xướng đọc chọn lọc của từng qari. Mỗi Mushaf, qari và năm Tarawih đều có trang riêng, nơi bạn có thể nghe bất kỳ surah nào hoặc tải về dạng mp3 để nghe ngoại tuyến.",
+  "ab4h": "Mushaf, tafsir và bản dịch ý nghĩa",
+  "ab4": "Đọc Thiên Kinh Qur'an trong Mushaf của trang web cùng tafsir tóm lược và các bản dịch ý nghĩa Qur'an đã được phê duyệt bằng hàng chục ngôn ngữ. Mỗi ngày, trang chủ còn có một câu kinh kèm tafsir, những bài học để suy ngẫm, và một hadith Nabi xác thực (sahih) kèm lời giải thích.",
+  "ab5h": "Giờ lễ nguyện và zikir",
+  "ab5": "Giờ lễ nguyện cho thành phố của bạn, kèm đếm ngược đến lần lễ nguyện kế tiếp và nhắc giờ Azan, cùng các lời zikir buổi sáng, buổi chiều và lời du‘a trong một thẻ riêng.",
+  "ab6h": "Hơn 40 ngôn ngữ",
+  "ab6": "Giao diện Tartil được dịch sang 44 ngôn ngữ, mỗi ngôn ngữ có các trang riêng, để Thiên Kinh Qur'an đến với người Muslim ở khắp mọi nơi.",
+  "ab7h": "Ứng dụng Tartil",
+  "ab7": "Sắp ra mắt, In sha Allah: ứng dụng Tartil trên Google Play, Android Auto và Huawei AppGallery, với radio, các Mushaf và giờ lễ nguyện."
  },
  "o": {
   "brand": "Tartil",

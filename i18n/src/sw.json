@@ -192,7 +192,21 @@
   "qListen": "Sikiliza visomo vyake",
   "qText": "Maandishi na tafsiri ya maana",
   "qSrc": "Tafsiri ya maana: {t}, toleo la {v}, imechapishwa bila mabadiliko kutoka QuranEnc.com.",
-  "qNote": "Tafsiri huwasilisha maana za Qur'ani tu; si Qur'ani yenyewe. Qur'ani ni maandishi ya Kiarabu yaliyo hapo juu."
+  "qNote": "Tafsiri huwasilisha maana za Qur'ani tu; si Qur'ani yenyewe. Qur'ani ni maandishi ya Kiarabu yaliyo hapo juu.",
+  "ab1h": "Tartil: Visomo vya Qur'ani Tukufu",
+  "ab1": "Tartil ni tovuti ya wakfu na ya bure kwa ajili ya kusikiliza Qur'ani Tukufu. Inakusanya visomo vya Qur'ani Tukufu vya masheikh kadhaa, pamoja na swala za Tarawehe za Msikiti wa Mtume kwa sauti za maimamu wake waheshimiwa, mahali pamoja, bila matangazo na bila kujisajili.",
+  "ab2h": "Redio ya Qur'ani mubashara saa 24",
+  "ab2": "Redio ya Tartil inarusha visomo mfululizo usiku na mchana, ikihama kati ya hitima kamili na sura moja moja bila kusimama. Unaweza kuisikiliza kwenye tovuti, kuicheza katika kicheza sauti chochote kwa kiungo cha matangazo mubashara au orodha ya M3U, kuifuatilia kama podikasti, au kuiomba kwa Alexa kwa sauti yako.",
+  "ab3h": "Misahafu na Tarawehe za maimamu wa Msikiti wa Mtume",
+  "ab3": "Maktaba ina Misahafu kamili iliyopangwa kwa sura, swala za Tarawehe katika Msikiti wa Mtume kwa miaka mbalimbali, na visomo teule vya kila msomaji. Kila Msahafu, msomaji na mwaka wa Tarawehe una ukurasa wake, ambapo unaweza kusikiliza sura yoyote au kuipakua kama mp3 ili uisikilize bila intaneti.",
+  "ab4h": "Msahafu, tafsir na tafsiri ya maana",
+  "ab4": "Soma Qur'ani Tukufu katika Msahafu wa tovuti pamoja na tafsir fupi na tafsiri zilizoidhinishwa za maana za Qur'ani kwa makumi ya lugha. Pia kila siku ukurasa wa mwanzo una aya pamoja na tafsir yake, mafunzo ya kutafakari, na hadithi sahihi ya Mtume pamoja na maelezo yake.",
+  "ab5h": "Nyakati za swala na adhkari",
+  "ab5": "Nyakati za swala za mji wako, pamoja na hesabu ya muda uliobaki hadi swala inayofuata na tahadhari ya adhana, pamoja na adhkari za asubuhi na jioni na dua katika kichupo maalumu.",
+  "ab6h": "Kwa zaidi ya lugha 40",
+  "ab6": "Kiolesura cha Tartil kimetafsiriwa kwa lugha 44, na kila lugha ina kurasa zake, ili Qur'ani Tukufu iwafikie Waislamu kila mahali.",
+  "ab7h": "Programu ya Tartil",
+  "ab7": "Hivi karibuni, In shaa Allah, programu ya Tartil kwenye Google Play, Android Auto na Huawei AppGallery, ikiwa na redio, Misahafu na nyakati za swala."
  },
  "o": {
   "brand": "Tartil",

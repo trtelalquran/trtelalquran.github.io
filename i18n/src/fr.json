@@ -345,7 +345,21 @@
     "qListen": "Écouter ses récitations",
     "qText": "Texte et traduction des sens",
     "qSrc": "Traduction des sens : {t}, version {v}, publiée sans modification depuis QuranEnc.com.",
-    "qNote": "Une traduction rend les sens du Coran ; elle n’est pas le Coran lui-même, qui est le texte arabe ci-dessus."
+    "qNote": "Une traduction rend les sens du Coran ; elle n’est pas le Coran lui-même, qui est le texte arabe ci-dessus.",
+  "ab1h": "Tartil : récitations du Saint Coran",
+  "ab1": "Tartil est un site gratuit, constitué en waqf, pour écouter le Saint Coran. Il réunit en un seul endroit des récitations du Coran par plusieurs cheikhs, ainsi que les Tarawih de la Mosquée du Prophète dirigées par ses honorables imams, sans publicité et sans inscription.",
+  "ab2h": "Radio du Coran en direct 24 h/24",
+  "ab2": "La radio Tartil diffuse des récitations en continu, jour et nuit, en passant sans interruption des récitations complètes du Coran aux sourates isolées. Écoutez-la sur le site, lancez-la dans n’importe quel lecteur audio avec le lien du direct ou la liste M3U, suivez-la comme podcast, ou demandez-la simplement à Alexa de vive voix.",
+  "ab3h": "Mushafs et Tarawih des imams de la Mosquée du Prophète",
+  "ab3": "La bibliothèque propose des Mushafs complets classés par sourate, les prières de Tarawih de la Mosquée du Prophète au fil des années et des récitations choisies de chaque récitateur. Chaque Mushaf, récitateur et année de Tarawih a sa propre page, où vous pouvez écouter n’importe quelle sourate ou la télécharger en mp3 pour l’écouter hors ligne.",
+  "ab4h": "Le Mushaf, le tafsir et les traductions des sens",
+  "ab4": "Lisez le Saint Coran dans le Mushaf du site avec le tafsir abrégé et des traductions approuvées des sens du Coran dans des dizaines de langues. Chaque jour, la page d’accueil présente aussi un verset avec son tafsir, des enseignements pour la méditation et un hadith prophétique authentique avec son explication.",
+  "ab5h": "Heures de prière et adhkar",
+  "ab5": "Les heures de prière de votre ville, avec un compte à rebours jusqu’à la prochaine prière et une alerte pour l’adhan, ainsi que les adhkar du matin et du soir et les invocations dans un onglet dédié.",
+  "ab6h": "En plus de 40 langues",
+  "ab6": "L’interface de Tartil est traduite en 44 langues, chacune avec ses propres pages, afin que le Saint Coran parvienne aux musulmans partout dans le monde.",
+  "ab7h": "L’application Tartil",
+  "ab7": "Bientôt, in sha Allah : l’application Tartil sur Google Play, Android Auto et Huawei AppGallery, avec la radio, les Mushafs et les heures de prière."
   },
  "o": {
   "brand": "Tartil",

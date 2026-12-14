@@ -343,7 +343,21 @@
     "qListen": "Ouvir suas recitações",
     "qText": "Texto e tradução dos significados",
     "qSrc": "Tradução dos significados: {t}, versão {v}, publicada sem alterações a partir do QuranEnc.com.",
-    "qNote": "Uma tradução transmite os significados do Alcorão; não é o próprio Alcorão, que é o texto árabe acima."
+    "qNote": "Uma tradução transmite os significados do Alcorão; não é o próprio Alcorão, que é o texto árabe acima.",
+  "ab1h": "Tartil: recitações do Alcorão Sagrado",
+  "ab1": "Tartil é um site gratuito, instituído como waqf (doação perpétua), para ouvir o Alcorão Sagrado. Reúne recitações do Alcorão Sagrado de vários xeiques, além das Tarawih da Mesquita do Profeta conduzidas pelos seus honrados imames, tudo num só lugar, sem anúncios e sem necessidade de criar conta.",
+  "ab2h": "Rádio do Alcorão ao vivo 24 horas por dia",
+  "ab2": "A Rádio Tartil transmite recitações sem interrupção, dia e noite, passando de recitações completas do Alcorão a suratas avulsas sem pausa. Ouça no site, reproduza-a em qualquer leitor de áudio com o link da transmissão ao vivo ou a playlist M3U, acompanhe-a como podcast ou peça-a à Alexa com a sua voz.",
+  "ab3h": "Mushafs e Tarawih dos imames da Mesquita do Profeta",
+  "ab3": "A biblioteca reúne Mushafs completos organizados por surata, as orações de Tarawih da Mesquita do Profeta ao longo dos anos e recitações selecionadas de cada recitador. Cada Mushaf, recitador e ano de Tarawih tem a sua própria página, onde pode ouvir qualquer surata ou baixá-la em mp3 para ouvir sem internet.",
+  "ab4h": "O Mushaf, o tafsir e a tradução dos significados",
+  "ab4": "Leia o Alcorão Sagrado no Mushaf do site, com o tafsir resumido e traduções reconhecidas dos significados do Alcorão em dezenas de línguas. Além disso, a página inicial apresenta todos os dias um versículo com o seu tafsir, lições para reflexão e um hadith autêntico do Profeta com a sua explicação.",
+  "ab5h": "Horários de oração e adhkar",
+  "ab5": "Os horários de oração da sua cidade, com contagem regressiva para a próxima oração e alerta do adhan, além dos adhkar da manhã e da tarde e das súplicas numa aba própria.",
+  "ab6h": "Em mais de 40 línguas",
+  "ab6": "A interface do Tartil está traduzida para 44 línguas, cada uma com as suas próprias páginas, para que o Alcorão Sagrado chegue aos muçulmanos em toda a parte.",
+  "ab7h": "O aplicativo Tartil",
+  "ab7": "Em breve, se Allah quiser, o aplicativo Tartil no Google Play, Android Auto e Huawei AppGallery, com a rádio, os Mushafs e os horários de oração."
   },
  "o": {
   "brand": "Tartil",

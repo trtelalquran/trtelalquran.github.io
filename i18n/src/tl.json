@@ -191,7 +191,21 @@
   "qListen": "Pakinggan ang mga pagbigkas nito",
   "qText": "Teksto at salin ng kahulugan",
   "qSrc": "Salin ng kahulugan: {t}, bersiyon {v}, inilathala nang walang pagbabago mula sa QuranEnc.com.",
-  "qNote": "Ang salin ay naghahatid ng kahulugan ng Qur'an; hindi ito ang Qur'an mismo, na siyang tekstong Arabe sa itaas."
+  "qNote": "Ang salin ay naghahatid ng kahulugan ng Qur'an; hindi ito ang Qur'an mismo, na siyang tekstong Arabe sa itaas.",
+  "ab1h": "Tartil: Mga Pagbigkas ng Banal na Qur'an",
+  "ab1": "Ang Tartil ay isang libreng website na waqf (kaloob para sa kapakanang panrelihiyon) para sa pakikinig sa Banal na Qur'an. Tinitipon nito ang mga pagbigkas ng Banal na Qur'an ng ilang shaykh, pati ang Tarawih sa Masjid an-Nabawi na pinangunahan ng mga kagalang-galang na imam nito, sa iisang lugar, walang patalastas at walang pagpaparehistro.",
+  "ab2h": "Live na radyo ng Qur'an araw at gabi",
+  "ab2": "Ang Tartil Radio ay tuloy-tuloy na nagsasahimpapawid ng mga pagbigkas araw at gabi, lumilipat sa pagitan ng buong khatm at mga surah nang walang tigil. Mapakikinggan mo ito sa website, mapapatugtog sa anumang audio player gamit ang link ng live stream o ang M3U playlist, masusubaybayan bilang podcast, o mahihiling kay Alexa gamit ang iyong boses.",
+  "ab3h": "Mga Mushaf at Tarawih ng mga imam ng Masjid an-Nabawi",
+  "ab3": "Nasa aklatan ang mga kumpletong Mushaf na nakaayos ayon sa surah, ang mga salah ng Tarawih sa Masjid an-Nabawi sa paglipas ng mga taon, at mga piling pagbigkas ng bawat qari. Bawat Mushaf, qari at taon ng Tarawih ay may sariling pahina kung saan mapakikinggan mo ang anumang surah o mada-download ito bilang mp3 upang mapakinggan offline.",
+  "ab4h": "Ang Mushaf, tafsir at salin ng kahulugan",
+  "ab4": "Basahin ang Banal na Qur'an sa Mushaf ng website kasama ang maikling tafsir at mga aprubadong salin ng kahulugan ng Qur'an sa dose-dosenang wika. Araw-araw din sa home page ay may isang ayah kasama ang tafsir nito, mga aral para sa pagninilay, at isang sahih na hadith ng Propeta kasama ang paliwanag nito.",
+  "ab5h": "Mga oras ng salah at dhikr",
+  "ab5": "Mga oras ng salah para sa iyong lungsod, may countdown hanggang sa susunod na salah at paalala ng adhan, pati ang mga dhikr sa umaga at gabi at mga dua sa sariling tab.",
+  "ab6h": "Sa mahigit 40 wika",
+  "ab6": "Ang interface ng Tartil ay isinalin sa 44 na wika, at bawat wika ay may sariling mga pahina, upang maabot ng Banal na Qur'an ang mga Muslim saanman.",
+  "ab7h": "Ang Tartil app",
+  "ab7": "Malapit na, in sha Allah, ang Tartil app sa Google Play, Android Auto at Huawei AppGallery, kasama ang radyo, mga Mushaf at mga oras ng salah."
  },
  "o": {
   "brand": "Tartil",
