@@ -486,9 +486,9 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;
 .hd{flex:none;padding:10px max(16px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px))}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:0}
 .vt{display:flex;align-items:center;gap:4px;min-width:0;color:var(--ink)}
-.vt b{font:700 21px/1.4 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vt b.lg{font-size:15px!important}
-:root[data-skin="blue"] .vt b,:root[data-theme="dark"] .vt b,html:not([lang="ar"]) .vt b{font:700 18px/1.5 var(--body)}
+.vt #vt{margin:0;font:700 21px/1.4 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt #vt.lg{font-size:15px!important}
+:root[data-skin="blue"] .vt #vt,:root[data-theme="dark"] .vt #vt,html:not([lang="ar"]) .vt #vt{font:700 18px/1.5 var(--body)}
 .bk{flex:none;background:none;border:0;padding:4px;margin-inline-start:-6px;display:grid;place-items:center;color:var(--ink)}
 .bk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html[dir="ltr"] .bk svg{transform:scaleX(-1)}
@@ -790,8 +790,8 @@ html.mread .soon,html.embed .soon,html.cmp .soon{display:none!important}
 /* مؤقت واحد لكل البطاقات: تتجدد مع كل صلاة (طلب 2026-11-29) */
 .dnext{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 6px;font:600 12.5px/1.6 var(--body);color:var(--mut)}
 .dnext svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dnext b{font:700 13.5px/1.6 var(--body);font-variant-numeric:tabular-nums;color:var(--rec)}
-:root[data-theme="dark"] .dnext b{color:var(--gold)}
+.dnext b,.dnext .b{font:700 13.5px/1.6 var(--body);font-variant-numeric:tabular-nums;color:var(--rec)}
+:root[data-theme="dark"] .dnext b,:root[data-theme="dark"] .dnext .b{color:var(--gold)}
 .dnext i{flex:1;height:4px;border-radius:99px;background:var(--soft);overflow:hidden}
 .dnext u{display:block;height:100%;width:0;border-radius:99px;background:var(--gold);transition:width 1s linear}
 html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs,html.mread .dnext,html.embed .dnext,html.cmp .dnext{display:none!important}
@@ -807,7 +807,7 @@ html.mread .dtabs,html.embed .dtabs,html.cmp .dtabs,html.mread .dnext,html.embed
 .hdx{margin:8px 0 6px;font:400 19px/1.85 var(--display);color:var(--ink);white-space:pre-line;text-align:center}
 .hdx:not(:lang(ar)){font:400 15.5px/1.7 var(--body)}
 .hdm{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;align-items:center;margin:0 0 6px;font-size:13px;color:var(--mut)}
-.hdm b{padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
+.hdm b,.hdm .b{padding:1px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
 .hds{display:block;width:fit-content;margin-inline-start:auto;line-height:1.6;font-size:12px;color:var(--mut);text-decoration:none}
 .hds:hover{text-decoration:underline}
 /* خط نص الأحاديث باختيار المستخدم (2026-12-08): trtel:hf، n الأميري (الافتراضي) و s خط الواجهة؛ الزران في قبس فقط ولا يظهران في صورة المشاركة */
@@ -886,7 +886,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 <div class="wrap">
   <div class="hd">
     <div class="top">
-      <span class="vt"><button class="bk" id="bk" type="button" data-i18n-aria="back" aria-label="뒤로" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><b id="vt">ترتيل</b></span>
+      <div class="vt"><button class="bk" id="bk" type="button" data-i18n-aria="back" aria-label="뒤로" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><h1 id="vt">타르틸</h1></div>
       <span class="clk" id="clk">--:--</span>
       <span class="tools">
       <button class="tool glb" id="thBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria="themeGroup" aria-label="테마"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><div class="lmenu thm" id="thMenu" hidden><span class="sws lg" role="group"><button class="sw" type="button" data-t="paper" data-x="thPaper" aria-label="الورق"></button><button class="sw" type="button" data-t="blue" data-x="thBlue" aria-label="الأزرق"></button><button class="sw" type="button" data-t="dark" data-x="thDark" aria-label="الداكن"></button><button class="sw" type="button" data-t="black" data-x="thBlack" aria-label="أسود وأبيض"></button></span></div><button class="tool glb" id="fsBtn" type="button" data-i18n-aria="fullScr" aria-label="전체 화면" hidden><svg viewBox="0 0 24 24"><path class="fs1" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs2" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
@@ -909,12 +909,12 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       </div>
       <div class="seg" id="seg" role="tablist" hidden><button type="button" role="tab" data-sg="nabawi" aria-selected="false"></button><button type="button" role="tab" data-sg="tarawih" aria-selected="false"></button></div>
       <div class="pick" id="pickBox" hidden>
-        <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><b class="pickval"></b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><span class="pickval"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
         <ul class="picklist" role="listbox" hidden></ul>
       </div>
       <div class="hint" id="hint"></div>
       <div class="lv" id="lv" hidden><i></i><span data-i18n="live">생방송</span></div>
-      <div class="hrow"><button class="mus shr" id="shrBtn" type="button" data-i18n-aria="shareTrL" aria-label="이 낭송 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="shareTr">공유</span></button><h1 class="big" id="big">타르틸 — 성 꾸란 낭송</h1><a class="mus" id="musBtn" href="mushaf.html" target="trtelMushaf" data-i18n-aria="musL" aria-label="이 수라를 무스하프에서 열기"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span data-i18n="mus">무스하프</span></a></div>
+      <div class="hrow"><button class="mus shr" id="shrBtn" type="button" data-i18n-aria="shareTrL" aria-label="이 낭송 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="shareTr">공유</span></button><h2 class="big" id="big">타르틸 — 성 꾸란 낭송</h2><a class="mus" id="musBtn" href="mushaf.html" target="trtelMushaf" data-i18n-aria="musL" aria-label="이 수라를 무스하프에서 열기"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span data-i18n="mus">무스하프</span></a></div>
       <div class="ay" id="ay"></div>
       <div class="rcw"><div class="rc" id="rc"></div><button class="fvb" id="favBtn" type="button" hidden aria-pressed="false" data-i18n-aria="favAdd" aria-label="즐겨찾기에 추가"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
       <div class="dial" id="dial">
@@ -937,11 +937,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <div class="cd" id="cd" role="timer"></div>
     </aside>
     <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>꾸란의 덕목</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>구절</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>묵상</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>우리 예언자 무함마드 ﷺ 의 순나에서 한 줄기 빛</button></div>
-    <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><b id="dnC" dir="ltr"></b><i><u id="dnB"></u></i></div>
+    <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><span class="b" id="dnC" dir="ltr"></span><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="ayT">구절과 그 해설</h2><a class="aymu" id="ayu" href="mushaf.html" data-i18n="ayMu">무스하프에서 읽기</a><button class="hdb" id="ayShr" type="button" data-i18n-aria="ayShL" aria-label="구절 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="ayq" id="ayq" dir="rtl" lang="ar"></p>
-      <p class="hdm"><b id="ayn"></b><span id="ayG"></span></p>
+      <p class="hdm"><span class="b" id="ayn"></span><span id="ayG"></span></p>
       <div class="ayv"><button class="hdb" id="ayP" type="button" data-i18n-aria="ayPrev" aria-label="이전 구절"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button><span id="ayI" dir="ltr"></span><button class="hdb" id="ayX" type="button" data-i18n-aria="ayNext" aria-label="다음 구절"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button></div>
       <p class="ayr" id="ayr" hidden></p>
       <div class="ayc" id="ayc"><span class="ayl" id="ayl"></span><p class="ayt" id="ayt"></p><p class="ayt ayfn" id="ayfn" hidden></p></div>
@@ -950,7 +950,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     </aside>
     <aside class="hdy ayh tdb" id="tdb" role="tabpanel" hidden>
       <div class="hdh"><h2 data-i18n="tdT">묵상</h2><a class="aymu" id="tdu" href="mushaf.html" data-i18n="ayMu">무스하프에서 읽기</a><button class="hdb" id="tdShr" type="button" data-i18n-aria="tdShL" aria-label="교훈 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
-      <p class="hdm"><b id="tdn"></b><span id="tdG"></span></p>
+      <p class="hdm"><span class="b" id="tdn"></span><span id="tdG"></span></p>
       <span class="ayl" id="tdh" data-i18n="tdH">이 페이지 구절들의 교훈</span>
       <ul class="tdl" id="tdl"></ul>
       <p class="hds" id="tds"></p>
@@ -959,7 +959,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <div class="hdh"><h2 data-i18n="hdT">우리 예언자 무함마드 ﷺ 의 순나에서 한 줄기 빛</h2><a class="aymu" data-h="mu" href="mushaf.html" data-i18n="ayMu" hidden>무스하프에서 읽기</a><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="하디스 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="ayq" data-h="q" dir="rtl" lang="ar" hidden></p>
       <p class="hdx" data-h="x"></p>
-      <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
+      <p class="hdm"><span data-h="a"></span><span class="b" data-h="g"></span></p>
       <div class="hdf"><span class="hft" role="group"><button type="button" data-hf="n" data-i18n-aria="hfN" aria-label="나스흐 글꼴" aria-pressed="true">أ</button><button type="button" data-hf="s" data-i18n-aria="hfS" aria-label="기본 글꼴" aria-pressed="false">أ</button></span><a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">출처: 번역된 예언자 하디스 백과사전</span> · <span data-i18n="hdMore">해설</span></a></div>
       <p class="hds" data-h="vs" hidden></p>
     </aside>
@@ -967,7 +967,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <div class="hdh"><h2 data-i18n="fqT">꾸란의 덕목</h2><a class="aymu" data-h="mu" href="mushaf.html" data-i18n="ayMu" hidden>무스하프에서 읽기</a><button class="hdb" data-h="Shr" type="button" data-i18n-aria="hdShL" aria-label="하디스 공유"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div>
       <p class="ayq" data-h="q" dir="rtl" lang="ar" hidden></p>
       <p class="hdx" data-h="x"></p>
-      <p class="hdm"><span data-h="a"></span><b data-h="g"></b></p>
+      <p class="hdm"><span data-h="a"></span><span class="b" data-h="g"></span></p>
       <a class="hds" data-h="s" target="_blank" rel="noopener"><span data-i18n="hdSrc">출처: 번역된 예언자 하디스 백과사전</span> · <span data-i18n="hdMore">해설</span></a>
       <p class="hds" data-h="vs" hidden></p>
     </aside>
@@ -1001,7 +1001,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
         </div>
         <div class="it"><b data-i18n-html="m3uH"><span>2. قائمة التشغيل M3U <i class="hx">(والتحميل)</i></span></b>
           <div class="pick" id="plBox">
-            <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><b class="pickval"></b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><span class="pickval"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
             <ul class="picklist" role="listbox" hidden></ul>
           </div>
           <div class="url" id="plRow"><code id="plUrl">https://archive.org/download/trtel-alquran-feed/radio.m3u</code><button class="cp" type="button" id="plCopy" data-i18n="copy">복사</button></div>
@@ -1016,7 +1016,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
         </div>
         <div class="it"><b data-i18n="rssH">3. 팟캐스트 RSS 피드</b>
           <div class="pick" id="rssBox">
-            <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><b class="pickval"></b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <button type="button" class="pickbtn" aria-haspopup="listbox" aria-expanded="false"><span class="picklab"></span><span class="pickval"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
             <ul class="picklist" role="listbox" hidden></ul>
           </div>
           <p class="sm" id="rssSub"></p>
