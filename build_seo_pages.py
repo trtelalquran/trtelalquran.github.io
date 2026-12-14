@@ -669,7 +669,8 @@ for code in ALL:
             out = localize(src, C, fname, *a)
             if fname == 'index.html':
                 out = set_block(out, 'SEOLINKS', seo_block(C, P['homeDesc']), '<p class="idx">')
-                out = out.replace('<h1 class="big" id="big">تلاوات من القرآن الكريم</h1>', f'<h1 class="big" id="big">{E(P["siteName"])}</h1>', 1)   # يطابق كلمات عنوان الصفحة
+                out = out.replace('<h2 class="big" id="big">تلاوات من القرآن الكريم</h2>', f'<h2 class="big" id="big">{E(P["siteName"])}</h2>', 1)   # يطابق كلمات عنوان الصفحة
+                out = out.replace('<h1 id="vt">ترتيل</h1>', f'<h1 id="vt">{E(P["brand"])}</h1>', 1)   # 2026-12-14: العنوان الرئيسي الثابت باسم ترتيل بلغة الصفحة
             open(os.path.join(ROOT, code, fname), 'w', encoding='utf-8').write(out)
     urls = fixed + [(w, '0.7', 'monthly') for w in written if w not in ('reciters.html', 'surahs.html')]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
