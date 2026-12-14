@@ -345,7 +345,21 @@
   "qListen": "Lyssna på dess recitationer",
   "qText": "Text och översättning av betydelserna",
   "qSrc": "Översättning av betydelserna: {t}, version {v}, publicerad oförändrad från QuranEnc.com.",
-  "qNote": "En översättning förmedlar Koranens betydelser; den är inte själva Koranen, som är den arabiska texten ovan."
+  "qNote": "En översättning förmedlar Koranens betydelser; den är inte själva Koranen, som är den arabiska texten ovan.",
+  "ab1h": "Tartil: Recitationer ur den heliga Koranen",
+  "ab1": "Tartil är en kostnadsfri webbplats, instiftad som waqf (fromt donation), för att lyssna på den heliga Koranen. Den samlar koranrecitationer av ett antal shejker samt tarawih-bönerna i Profetens moské med dess ärade imamer, allt på ett ställe, utan reklam och utan registrering.",
+  "ab2h": "Direktsänd koranradio dygnet runt",
+  "ab2": "Tartil-radion sänder recitationer oavbrutet dag och natt och växlar mellan hela koranrecitationer och enskilda suror utan uppehåll. Lyssna på webbplatsen, spela den i valfri ljudspelare med länken till direktsändningen eller M3U-spellistan, följ den som podd, eller be Alexa om den med rösten.",
+  "ab3h": "Mushafer och tarawih med imamerna i Profetens moské",
+  "ab3": "I biblioteket finns kompletta Mushafer ordnade efter sura, tarawih-bönerna i Profetens moské genom åren och utvalda recitationer av varje recitatör. Varje Mushaf, recitatör och tarawih-år har en egen sida där du kan lyssna på valfri sura eller ladda ner den som mp3 för att lyssna offline.",
+  "ab4h": "Mushafen, tafsir och översättning av betydelserna",
+  "ab4": "Läs den heliga Koranen i webbplatsens Mushaf med kortfattad tafsir och godkända översättningar av Koranens betydelser på dussintals språk. På startsidan finns dessutom varje dag en vers med dess tafsir, lärdomar för eftertanke och en autentisk profetisk hadith med förklaring.",
+  "ab5h": "Bönetider och adhkar",
+  "ab5": "Bönetider för din stad med nedräkning till nästa bön och påminnelse vid adhan, samt morgonens och kvällens adhkar och åkallelser i en egen flik.",
+  "ab6h": "På mer än 40 språk",
+  "ab6": "Tartils gränssnitt finns på 44 språk, och varje språk har sina egna sidor, så att den heliga Koranen når muslimer överallt.",
+  "ab7h": "Tartil-appen",
+  "ab7": "Snart, om Allah vill: Tartil-appen på Google Play, Android Auto och Huawei AppGallery, med radion, Mushaferna och bönetiderna."
  },
  "o": {
   "brand": "Tartil",

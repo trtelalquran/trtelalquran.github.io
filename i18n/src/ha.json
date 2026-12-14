@@ -192,7 +192,21 @@
   "qListen": "Saurari karatuttukanta",
   "qText": "Rubutu da fassarar ma'anoni",
   "qSrc": "Fassarar ma'anoni: {t}, bugu na {v}, an wallafa ta daga QuranEnc.com ba tare da wani canji ba.",
-  "qNote": "Fassara tana isar da ma'anonin Alƙur'ani ne kawai; ba ita ce Alƙur'ani kansa ba. Alƙur'ani shi ne rubutun Larabci da ke sama."
+  "qNote": "Fassara tana isar da ma'anonin Alƙur'ani ne kawai; ba ita ce Alƙur'ani kansa ba. Alƙur'ani shi ne rubutun Larabci da ke sama.",
+  "ab1h": "Tartil: Karatun Alƙur'ani Mai Girma",
+  "ab1": "Tartil shafin yanar gizo ne na waƙafi kyauta don sauraron Alƙur'ani Mai Girma. Yana tattara karatun Alƙur'ani na malamai da dama, tare da Tarawihin Masallacin Annabi da limamansa masu daraja, a wuri ɗaya, ba talla kuma ba rajista.",
+  "ab2h": "Rediyon Alƙur'ani kai tsaye dare da rana",
+  "ab2": "Rediyon Tartil yana watsa karatu ba tsayawa dare da rana, yana sauyawa tsakanin cikakkun saukar Alƙur'ani da surori ba tare da hutu ba. Kana iya saurarensa a shafin, ko ka kunna shi a kowace na'urar sauti ta hanyar mahaɗin watsa kai tsaye ko jerin M3U, ko ka bi shi a matsayin podcast, ko kawai ka nemi Alexa da muryarka.",
+  "ab3h": "Mushafai da Tarawihin limaman Masallacin Annabi",
+  "ab3": "A ɗakin karatun akwai cikakkun Mushafai da aka jera bisa surori, sallolin Tarawih a Masallacin Annabi a tsawon shekaru, da zaɓaɓɓun karatuttukan kowane mai karatu. Kowane Mushafi da mai karatu da shekarar Tarawih yana da shafinsa na musamman, inda za ka saurari kowace sura ko ka sauke ta a mp3 don saurare ba tare da intanet ba.",
+  "ab4h": "Mushafi, tafsiri da fassarar ma'anoni",
+  "ab4": "Karanta Alƙur'ani Mai Girma a cikin Mushafin shafin tare da taƙaitaccen tafsiri da ingantattun fassarorin ma'anonin Alƙur'ani cikin harsuna da dama. Kuma kowace rana a shafin farko akwai aya tare da tafsirinta, darussa don tadabburi, da ingantaccen Hadisin Annabi tare da sharhinsa.",
+  "ab5h": "Lokutan sallah da Zikirai",
+  "ab5": "Lokutan sallah na garinku tare da ƙirgar lokacin da ya rage zuwa sallah ta gaba da faɗakarwar kiran sallah, da Zikiran safe da yamma da addu'o'i a wani shafi na musamman.",
+  "ab6h": "Cikin harsuna fiye da 40",
+  "ab6": "An fassara fuskar Tartil zuwa harsuna 44, kowane harshe yana da shafukansa, domin Alƙur'ani Mai Girma ya isa ga Musulmi a ko'ina.",
+  "ab7h": "Manhajar Tartil",
+  "ab7": "Nan ba da jimawa ba, in sha Allahu, manhajar Tartil a Google Play, Android Auto da Huawei AppGallery, tare da rediyo, Mushafai da lokutan sallah."
  },
  "o": {
   "brand": "Tartil",

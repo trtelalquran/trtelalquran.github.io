@@ -191,7 +191,21 @@
   "qListen": "Ascultă recitările ei",
   "qText": "Textul și traducerea sensurilor",
   "qSrc": "Traducerea sensurilor: {t}, versiunea {v}, publicată fără modificări de pe QuranEnc.com.",
-  "qNote": "O traducere redă sensurile Coranului; ea nu este Coranul însuși, care este textul arab de mai sus."
+  "qNote": "O traducere redă sensurile Coranului; ea nu este Coranul însuși, care este textul arab de mai sus.",
+  "ab1h": "Tartil: recitări din Sfântul Coran",
+  "ab1": "Tartil este un site gratuit, constituit ca waqf (danie permanentă), pentru ascultarea Sfântului Coran. Reunește recitări din Sfântul Coran ale mai multor șeici, precum și rugăciunile Tarawih din Moscheea Profetului conduse de onorabilii săi imami, într-un singur loc, fără reclame și fără înregistrare.",
+  "ab2h": "Radio cu Coran live, non-stop",
+  "ab2": "Radio Tartil difuzează recitări fără întrerupere, zi și noapte, trecând de la recitări complete ale Coranului la sure separate fără pauză. Îl poți asculta pe site, îl poți reda în orice player audio cu linkul transmisiunii live sau cu playlistul M3U, îl poți urmări ca podcast sau îl poți cere de la Alexa, cu vocea ta.",
+  "ab3h": "Mushafurile și rugăciunile Tarawih ale imamilor Moscheii Profetului",
+  "ab3": "Biblioteca cuprinde Mushafuri complete ordonate pe sure, rugăciunile Tarawih din Moscheea Profetului de-a lungul anilor și recitări alese ale fiecărui recitator. Fiecare Mushaf, recitator și an de Tarawih are propria pagină, de unde poți asculta orice sură sau o poți descărca în format mp3 pentru a o asculta fără internet.",
+  "ab4h": "Mushaful, tafsirul și traducerea sensurilor",
+  "ab4": "Citește Sfântul Coran în Mushaful de pe site, cu tafsirul pe scurt și traduceri recunoscute ale sensurilor Coranului în zeci de limbi. În plus, pagina principală prezintă în fiecare zi un verset cu tafsirul său, învățăminte pentru meditație și un hadis profetic autentic cu explicația sa.",
+  "ab5h": "Timpii de rugăciune și adhkar",
+  "ab5": "Timpii de rugăciune pentru orașul tău, cu numărătoare inversă până la următoarea rugăciune și notificare la adhan, precum și pomenirile (adhkar) de dimineață și de seară și rugile, într-o filă separată.",
+  "ab6h": "În peste 40 de limbi",
+  "ab6": "Interfața Tartil este tradusă în 44 de limbi, fiecare cu paginile ei, pentru ca Sfântul Coran să ajungă la musulmanii de pretutindeni.",
+  "ab7h": "Aplicația Tartil",
+  "ab7": "În curând, cu voia lui Allah, aplicația Tartil pe Google Play, Android Auto și Huawei AppGallery, cu radioul, Mushafurile și timpii de rugăciune."
  },
  "o": {
   "brand": "Tartil",

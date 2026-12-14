@@ -192,7 +192,21 @@
   "qListen": "Dhageyso tilaawadaheeda",
   "qText": "Qoraalka iyo turjumaadda macnayaasha",
   "qSrc": "Turjumaadda macnayaasha: {t}, nuqulka {v}, laga soo daabacay QuranEnc.com iyadoon wax laga beddelin.",
-  "qNote": "Turjumaaddu waxay gudbisaa macnayaasha Qur'aanka; ma aha Qur'aanka laftiisa. Qur'aanku waa qoraalka Carabiga ee kor ku yaal."
+  "qNote": "Turjumaaddu waxay gudbisaa macnayaasha Qur'aanka; ma aha Qur'aanka laftiisa. Qur'aanku waa qoraalka Carabiga ee kor ku yaal.",
+  "ab1h": "Tartil: Tilaawadaha Qur'aanka Kariimka",
+  "ab1": "Tartil waa bog waqf ah oo bilaash ah oo loogu talagalay dhageysiga Qur'aanka Kariimka. Wuxuu hal meel isugu keenaa tilaawado Qur'aanka Kariimka ah oo ay akhriyeen sheekhyo dhowr ah, iyo weliba Taraawiixda Masjidka Nabiga ee ay tujiyaan imaamyadiisa sharafta leh, iyadoo aan lahayn xayeysiis iyo is-diiwaangelin midna.",
+  "ab2h": "Raadiyaha Qur'aanka ee tooska ah, habeen iyo maalin",
+  "ab2": "Raadiyaha Tartil wuxuu habeen iyo maalin si joogto ah u baahiyaa tilaawado, isagoo joogsi la'aan ugu kala gudba khatmiyada iyo suuradaha. Waxaad ka dhageysan kartaa bogga, waxaad ku shidi kartaa barnaamij kasta oo maqal ah adigoo adeegsanaya xiriirka baahinta tooska ah ama liiska M3U, waxaad u raaci kartaa sidii podcast, ama waxaad codkaaga kaga codsan kartaa Alexa.",
+  "ab3h": "Masxafyada iyo Taraawiixda imaamyada Masjidka Nabiga",
+  "ab3": "Maktabadda waxaa ku jira masxafyo dhammaystiran oo loo kala horreysiiyey suuradaha, salaadaha Taraawiixda Masjidka Nabiga sannadihii kala duwanaa, iyo tilaawado la soo xulay oo qaari kasta. Masxaf kasta, qaari kasta iyo sannad kasta oo Taraawiix ah waxay leeyihiin bog gaar ah, oo aad ka dhageysan karto suurad kasta ama aad kaga soo dejisan karto qaab mp3 ah si aad u dhageysato adigoo aan internet haysan.",
+  "ab4h": "Masxafka, tafsiirka iyo turjumaadda macnayaasha",
+  "ab4": "Ku akhriso Qur'aanka Kariimka masxafka bogga dhexdiisa, oo ay la socdaan tafsiir kooban iyo turjumaadaha la aqoonsan yahay ee macnayaasha Qur'aanka oo ku qoran tobanaan luqadood. Bogga hore waxaa maalin kasta ku soo baxa aayad iyo tafsiirkeeda, faa'iidooyin lagu fiirsado, iyo xadiis Nabawi ah oo saxiix ah iyo sharraxaaddiisa.",
+  "ab5h": "Waqtiyada salaadda iyo adkaarta",
+  "ab5": "Waqtiyada salaadda ee magaaladaada, oo ay la socdaan tirin-dhimis ilaa salaadda xigta iyo ogeysiis aadaan, iyo sidoo kale adkaarta subaxda iyo galabta iyo ducooyinka oo qayb gaar ah ku jira.",
+  "ab6h": "In ka badan 40 luqadood",
+  "ab6": "Shaashadda Tartil waxaa loo turjumay 44 luqadood, luqad kastana waxay leedahay boggeeda, si Qur'aanka Kariimku u gaaro Muslimiinta meel kasta oo ay joogaan.",
+  "ab7h": "App-ka Tartil",
+  "ab7": "Dhawaan, haddii Alle idmo, app-ka Tartil wuxuu ka soo bixi doonaa Google Play, Android Auto iyo Huawei AppGallery, isagoo wata raadiyaha, masxafyada iyo waqtiyada salaadda."
  },
  "o": {
   "brand": "Tartil",

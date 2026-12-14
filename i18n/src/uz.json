@@ -193,7 +193,21 @@
   "qListen": "Tilovatlarini tinglang",
   "qText": "Matn va maʼnolar tarjimasi",
   "qSrc": "Maʼnolar tarjimasi: {t}, {v}-versiya, QuranEnc.com saytidan oʻzgarishsiz eʼlon qilingan.",
-  "qNote": "Tarjima Qurʼon maʼnolarini yetkazadi, lekin Qurʼonning oʻzi emas; Qurʼon yuqoridagi arabcha matndir."
+  "qNote": "Tarjima Qurʼon maʼnolarini yetkazadi, lekin Qurʼonning oʻzi emas; Qurʼon yuqoridagi arabcha matndir.",
+  "ab1h": "Tartil: Qurʼoni karim tilovatlari",
+  "ab1": "Tartil — Qurʼoni karimni tinglash uchun bepul vaqf sayti. U bir qancha shayxlarning Qurʼoni karim tilovatlarini, shuningdek, Masjidi Nabaviyning muhtaram imomlari oʻqigan taroveh namozlarini bir joyda, reklamasiz va roʻyxatdan oʻtmasdan jamlaydi.",
+  "ab2h": "Kecha-kunduz jonli Qurʼon radiosi",
+  "ab2": "Tartil radiosi kechayu kunduz uzluksiz tilovatlarni efirga uzatadi, xatmlar va suralar orasida toʻxtovsiz oʻtib boradi. Uni saytda tinglashingiz, jonli efir havolasi yoki M3U roʻyxati orqali istalgan audio pleyerda ijro etishingiz, podkast sifatida kuzatib borishingiz yoki ovozingiz bilan Alexadan soʻrashingiz mumkin.",
+  "ab3h": "Masjidi Nabaviy imomlarining musʼhaflari va tarovehlari",
+  "ab3": "Kutubxonada suralar boʻyicha tartiblangan toʻliq musʼhaflar, yillar davomida Masjidi Nabaviyda oʻqilgan taroveh namozlari va har bir qorining tanlangan tilovatlari bor. Har bir musʼhaf, qori va taroveh yilining alohida sahifasi bor; u yerda istalgan surani tinglashingiz yoki internetsiz tinglash uchun mp3 formatida yuklab olishingiz mumkin.",
+  "ab4h": "Musʼhaf, tafsir va maʼnolar tarjimasi",
+  "ab4": "Qurʼoni karimni saytdagi Musʼhafda qisqa tafsir hamda oʻnlab tillardagi tasdiqlangan Qurʼon maʼnolari tarjimalari bilan oʻqing. Bosh sahifada esa har kuni bir oyat va uning tafsiri, tadabbur uchun foydalar hamda sharhi bilan sahih nabaviy hadis beriladi.",
+  "ab5h": "Namoz vaqtlari va zikrlar",
+  "ab5": "Shahringiz uchun namoz vaqtlari, keyingi namozgacha teskari sanoq va azon bildirishnomasi bilan; shuningdek, tonggi va kechki zikrlar hamda duolar alohida boʻlimda.",
+  "ab6h": "40 dan ortiq tilda",
+  "ab6": "Qurʼoni karim har yerdagi musulmonlarga yetib borishi uchun Tartil interfeysi 44 tilga tarjima qilingan va har bir tilning oʻz sahifalari bor.",
+  "ab7h": "Tartil ilovasi",
+  "ab7": "Yaqinda, inshaalloh, Tartil ilovasi Google Play, Android Auto va Huawei AppGalleryda — radio, musʼhaflar va namoz vaqtlari bilan."
  },
  "o": {
   "brand": "Tartil",

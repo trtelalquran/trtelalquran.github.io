@@ -345,7 +345,21 @@
   "qListen": "Beluister de recitaties",
   "qText": "Tekst en vertaling van de betekenissen",
   "qSrc": "Vertaling van de betekenissen: {t}, versie {v}, ongewijzigd overgenomen van QuranEnc.com.",
-  "qNote": "Een vertaling geeft de betekenissen van de Koran weer; zij is niet de Koran zelf, die de Arabische tekst hierboven is."
+  "qNote": "Een vertaling geeft de betekenissen van de Koran weer; zij is niet de Koran zelf, die de Arabische tekst hierboven is.",
+  "ab1h": "Tartil: recitaties uit de Heilige Koran",
+  "ab1": "Tartil is een gratis website, opgezet als waqf (blijvende schenking), om naar de Heilige Koran te luisteren. De site brengt recitaties uit de Heilige Koran van een aantal sjeiks samen, met daarbij de Tarawih in de Moskee van de Profeet onder leiding van haar eerbiedwaardige imams, op één plek, zonder advertenties en zonder registratie.",
+  "ab2h": "Live Koranradio, de klok rond",
+  "ab2": "Tartil Radio zendt dag en nacht onafgebroken recitaties uit en gaat zonder onderbreking over van volledige Koranrecitaties naar afzonderlijke soera's. Luister op de website, speel de radio af in elke audiospeler via de livestreamlink of de M3U-afspeellijst, volg hem als podcast of vraag er met je stem om bij Alexa.",
+  "ab3h": "Mushafs en Tarawih van de imams van de Moskee van de Profeet",
+  "ab3": "De bibliotheek bevat volledige Mushafs, geordend per soera, de Tarawih-gebeden in de Moskee van de Profeet door de jaren heen en geselecteerde recitaties van elke reciteur. Elke Mushaf, reciteur en elk Tarawih-jaar heeft een eigen pagina, waar je naar elke soera kunt luisteren of hem als mp3 kunt downloaden om offline te beluisteren.",
+  "ab4h": "De Mushaf, tafsir en vertaling van de betekenissen",
+  "ab4": "Lees de Heilige Koran in de Mushaf op de website, met de beknopte tafsir en erkende vertalingen van de betekenissen van de Koran in tientallen talen. Daarnaast toont de startpagina elke dag een vers met de tafsir ervan, lessen ter overpeinzing en een authentieke hadith van de Profeet met uitleg.",
+  "ab5h": "Gebedstijden en adhkar",
+  "ab5": "De gebedstijden voor jouw stad, met een aftelling naar het volgende gebed en een melding bij de adhan, plus de ochtend- en avondgedenkingen (adhkar) en smeekbeden in een eigen tabblad.",
+  "ab6h": "In meer dan 40 talen",
+  "ab6": "De interface van Tartil is vertaald in 44 talen, elk met eigen pagina's, zodat de Heilige Koran moslims overal ter wereld bereikt.",
+  "ab7h": "De Tartil-app",
+  "ab7": "Binnenkort, als Allah het wil: de Tartil-app op Google Play, Android Auto en Huawei AppGallery, met de radio, de Mushafs en de gebedstijden."
  },
  "o": {
   "brand": "Tartil",

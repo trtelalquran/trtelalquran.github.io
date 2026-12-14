@@ -192,7 +192,21 @@
   "qListen": "Poslušajte njezina učenja",
   "qText": "Tekst i prijevod značenja",
   "qSrc": "Prijevod značenja: {t}, verzija {v}, objavljen bez izmjena sa stranice QuranEnc.com.",
-  "qNote": "Prijevod prenosi značenja Kur'ana, ali nije sam Kur'an; Kur'an je arapski tekst iznad."
+  "qNote": "Prijevod prenosi značenja Kur'ana, ali nije sam Kur'an; Kur'an je arapski tekst iznad.",
+  "ab1h": "Tartil: učenje Časnog Kur'ana",
+  "ab1": "Tartil je besplatna vakufska mrežna stranica za slušanje Časnog Kur'ana. Na jednom mjestu okuplja učenja Kur'ana brojnih šejhova, kao i teravije u Poslanikovoj džamiji s njezinim uvaženim imamima, bez oglasa i bez registracije.",
+  "ab2h": "Kur'anski radio uživo, danonoćno",
+  "ab2": "Radio Tartil emitira učenje neprekidno, danju i noću, prelazeći između hatmi i sura bez prekida. Možete ga slušati na stranici, pokrenuti u bilo kojem audio playeru putem poveznice za prijenos uživo ili M3U popisa, pratiti kao podcast ili ga glasom zatražiti od Alexe.",
+  "ab3h": "Mushafi i teravije imama Poslanikove džamije",
+  "ab3": "U knjižnici su cjeloviti mushafi poredani po surama, teravih-namazi u Poslanikovoj džamiji kroz godine i odabrana učenja svakog učača. Svaki mushaf, učač i godina teravija ima svoju stranicu, na kojoj možete slušati bilo koju suru ili je preuzeti u mp3 formatu da je slušate bez interneta.",
+  "ab4h": "Mushaf, tefsir i prijevodi značenja",
+  "ab4": "Čitajte Časni Kur'an u mushafu na stranici uz kratki tefsir i odobrene prijevode značenja Kur'ana na desetcima jezika. Na početnoj stranici svaki je dan i jedan ajet s tefsirom, pouke za razmišljanje i vjerodostojan poslanički hadis s objašnjenjem.",
+  "ab5h": "Vremena molitve i zikrovi",
+  "ab5": "Vremena molitve za vaš grad s odbrojavanjem do sljedeće molitve i obavijesti za ezan, a jutarnji i večernji zikrovi i dove u posebnoj kartici.",
+  "ab6h": "Na više od 40 jezika",
+  "ab6": "Sučelje Tartila prevedeno je na 44 jezika i svaki jezik ima svoje stranice, kako bi Časni Kur'an stigao do muslimana posvuda.",
+  "ab7h": "Aplikacija Tartil",
+  "ab7": "Uskoro, ako Bog da, aplikacija Tartil na Google Playu, Android Autu i Huawei AppGalleryju, s radijom, mushafima i vremenima molitve."
  },
  "o": {
   "brand": "Tartil",

@@ -343,7 +343,21 @@
     "qListen": "Ihre Rezitationen anhören",
     "qText": "Text und Übersetzung der Bedeutungen",
     "qSrc": "Übersetzung der Bedeutungen: {t}, Version {v}, unverändert von QuranEnc.com übernommen.",
-    "qNote": "Eine Übersetzung gibt die Bedeutungen des Korans wieder; sie ist nicht der Koran selbst – der Koran ist der arabische Text oben."
+    "qNote": "Eine Übersetzung gibt die Bedeutungen des Korans wieder; sie ist nicht der Koran selbst – der Koran ist der arabische Text oben.",
+  "ab1h": "Tartil: Rezitationen des Heiligen Koran",
+  "ab1": "Tartil ist eine kostenlose, als Waqf gestiftete Website zum Anhören des Heiligen Koran. Sie vereint Koranrezitationen zahlreicher Scheichs sowie die Tarawih der Prophetenmoschee mit ihren ehrwürdigen Imamen an einem Ort – ohne Werbung und ohne Anmeldung.",
+  "ab2h": "Koran-Radio live rund um die Uhr",
+  "ab2": "Das Tartil-Radio sendet Tag und Nacht ununterbrochen Rezitationen und wechselt ohne Pause zwischen vollständigen Koranrezitationen und einzelnen Suren. Hören Sie es auf der Website, spielen Sie es mit dem Live-Stream-Link oder der M3U-Playlist in jedem Audioplayer ab, folgen Sie ihm als Podcast oder bitten Sie einfach Alexa per Stimme darum.",
+  "ab3h": "Mushafs und Tarawih der Imame der Prophetenmoschee",
+  "ab3": "Die Bibliothek enthält vollständige, nach Suren geordnete Mushafs, die Tarawih-Gebete der Prophetenmoschee über die Jahre und ausgewählte Rezitationen jedes Rezitators. Jeder Mushaf, jeder Rezitator und jedes Tarawih-Jahr hat eine eigene Seite, auf der Sie jede Sure anhören oder als mp3 herunterladen können, um sie offline zu hören.",
+  "ab4h": "Mushaf, Tafsir und Übersetzungen der Bedeutungen",
+  "ab4": "Lesen Sie den Heiligen Koran im Mushaf der Website mit dem kurzen Tafsir und anerkannten Übersetzungen der Bedeutungen des Koran in Dutzenden Sprachen. Auf der Startseite finden Sie zudem täglich einen Vers mit seinem Tafsir, Gedanken zum Nachsinnen und einen authentischen prophetischen Hadith mit Erläuterung.",
+  "ab5h": "Gebetszeiten und Adhkar",
+  "ab5": "Gebetszeiten für Ihre Stadt mit Countdown bis zum nächsten Gebet und Adhan-Hinweis, dazu die Morgen- und Abend-Adhkar und Bittgebete in einem eigenen Tab.",
+  "ab6h": "In mehr als 40 Sprachen",
+  "ab6": "Die Oberfläche von Tartil ist in 44 Sprachen übersetzt, jede mit eigenen Seiten, damit der Heilige Koran Muslime überall erreicht.",
+  "ab7h": "Die Tartil-App",
+  "ab7": "Demnächst, so Allah will: die Tartil-App bei Google Play, Android Auto und Huawei AppGallery – mit Radio, Mushafs und Gebetszeiten."
   },
  "o": {
   "brand": "Tartil",

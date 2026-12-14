@@ -191,7 +191,21 @@
   "qListen": "Tilavetlerini dinleyin",
   "qText": "Metin ve meal",
   "qSrc": "Meal: {t}, sürüm {v}; QuranEnc.com’dan değiştirilmeden yayımlanmıştır.",
-  "qNote": "Meal, Kur’an’ın anlamlarını aktarır; Kur’an’ın kendisi değildir. Kur’an, yukarıdaki Arapça metindir."
+  "qNote": "Meal, Kur’an’ın anlamlarını aktarır; Kur’an’ın kendisi değildir. Kur’an, yukarıdaki Arapça metindir.",
+  "ab1h": "Tartil: Kur’an-ı Kerim Tilavetleri",
+  "ab1": "Tartil, Kur’an-ı Kerim dinlemek için ücretsiz bir vakıf sitesidir. Birçok hocanın Kur’an-ı Kerim tilavetlerini ve Mescid-i Nebevî’nin muhterem imamlarının kıldırdığı teravih namazlarını reklamsız ve üyelik gerektirmeden tek bir yerde toplar.",
+  "ab2h": "Gece gündüz canlı Kur’an radyosu",
+  "ab2": "Tartil Radyo gece gündüz kesintisiz tilavet yayını yapar; hatimler ve sureler arasında ara vermeden geçer. Sitede dinleyebilir, canlı yayın bağlantısı veya M3U listesiyle herhangi bir ses oynatıcıda açabilir, podcast olarak takip edebilir ya da sesinizle Alexa’dan isteyebilirsiniz.",
+  "ab3h": "Mescid-i Nebevî imamlarının mushafları ve teravihleri",
+  "ab3": "Kütüphanede surelere göre düzenlenmiş eksiksiz mushaflar, yıllar boyunca Mescid-i Nebevî’de kılınan teravih namazları ve her kârinin seçme tilavetleri bulunur. Her mushafın, kârinin ve teravih yılının ayrı bir sayfası vardır; buradan istediğiniz sureyi dinleyebilir veya internetsiz dinlemek için mp3 olarak indirebilirsiniz.",
+  "ab4h": "Mushaf, tefsir ve meal",
+  "ab4": "Kur’an-ı Kerim’i sitedeki Mushaf’ta muhtasar tefsir ve onlarca dilde onaylı Kur’an mealleriyle okuyun. Ana sayfada ayrıca her gün bir ayet ve tefsiri, tefekküre dair faydalar ve şerhiyle birlikte sahih bir hadis-i şerif yer alır.",
+  "ab5h": "Namaz vakitleri ve zikirler",
+  "ab5": "Şehrinize göre namaz vakitleri, bir sonraki namaza geri sayım ve ezan bildirimiyle; ayrıca sabah ve akşam zikirleri ile dualar ayrı bir sekmede.",
+  "ab6h": "40’tan fazla dilde",
+  "ab6": "Kur’an-ı Kerim her yerdeki Müslümanlara ulaşsın diye Tartil’in arayüzü 44 dile çevrilmiştir ve her dilin kendi sayfaları vardır.",
+  "ab7h": "Tartil uygulaması",
+  "ab7": "İnşallah yakında Tartil uygulaması Google Play, Android Auto ve Huawei AppGallery’de; radyo, mushaflar ve namaz vakitleriyle."
  },
  "o": {
   "brand": "Tartil",

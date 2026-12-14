@@ -191,7 +191,21 @@
   "qListen": "Dengar tilawahnya",
   "qText": "Teks dan terjemahan makna",
   "qSrc": "Terjemahan makna: {t}, versi {v}, diterbitkan tanpa sebarang perubahan daripada QuranEnc.com.",
-  "qNote": "Terjemahan menyampaikan makna Al-Quran; ia bukan Al-Quran itu sendiri, iaitu teks Arab di atas."
+  "qNote": "Terjemahan menyampaikan makna Al-Quran; ia bukan Al-Quran itu sendiri, iaitu teks Arab di atas.",
+  "ab1h": "Tartil: Tilawah Al-Quran Al-Karim",
+  "ab1": "Tartil ialah laman web wakaf percuma untuk mendengar Al-Quran Al-Karim. Ia menghimpunkan tilawah Al-Quran Al-Karim oleh beberapa orang syeikh, serta Tarawih Masjid Nabawi yang diimamkan oleh para imamnya yang mulia, di satu tempat tanpa iklan dan tanpa pendaftaran.",
+  "ab2h": "Radio Al-Quran langsung 24 jam",
+  "ab2": "Radio Tartil menyiarkan tilawah tanpa henti siang dan malam, beralih antara khatam dan surah tanpa berhenti. Anda boleh mendengarnya di laman web, memainkannya dalam mana-mana pemain audio melalui pautan siaran langsung atau senarai main M3U, mengikutinya sebagai podcast, atau memintanya daripada Alexa dengan suara anda.",
+  "ab3h": "Mushaf dan Tarawih para imam Masjid Nabawi",
+  "ab3": "Pustaka ini mengandungi mushaf lengkap yang disusun mengikut surah, solat Tarawih di Masjid Nabawi dari tahun ke tahun, dan tilawah pilihan bagi setiap qari. Setiap mushaf, qari dan tahun Tarawih mempunyai halamannya sendiri; di situ anda boleh mendengar mana-mana surah atau memuat turunnya dalam format mp3 untuk didengar tanpa internet.",
+  "ab4h": "Mushaf, tafsir dan terjemahan makna",
+  "ab4": "Bacalah Al-Quran Al-Karim dalam mushaf di laman web bersama tafsir ringkas, serta terjemahan makna Al-Quran yang muktabar dalam puluhan bahasa. Di halaman utama pula, setiap hari ada sepotong ayat bersama tafsirnya, faedah untuk tadabbur, dan hadis Nabi yang sahih beserta syarahnya.",
+  "ab5h": "Waktu solat dan zikir",
+  "ab5": "Waktu solat bagi bandar anda dengan kiraan detik ke solat seterusnya dan peringatan azan, serta zikir pagi dan petang dan doa-doa dalam tab khas.",
+  "ab6h": "Dalam lebih 40 bahasa",
+  "ab6": "Antara muka Tartil telah diterjemahkan ke dalam 44 bahasa, dan setiap bahasa mempunyai halamannya sendiri, agar Al-Quran Al-Karim sampai kepada umat Islam di mana-mana jua.",
+  "ab7h": "Aplikasi Tartil",
+  "ab7": "Insya-Allah, aplikasi Tartil akan hadir tidak lama lagi di Google Play, Android Auto dan Huawei AppGallery, bersama radio, mushaf dan waktu solat."
  },
  "o": {
   "brand": "Tartil",

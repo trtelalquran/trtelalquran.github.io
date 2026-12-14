@@ -191,7 +191,21 @@
   "qListen": "Dengarkan tilawahnya",
   "qText": "Teks dan terjemahan makna",
   "qSrc": "Terjemahan makna: {t}, versi {v}, diterbitkan tanpa perubahan dari QuranEnc.com.",
-  "qNote": "Terjemahan menyampaikan makna Al-Qur’an; terjemahan bukanlah Al-Qur’an itu sendiri, yaitu teks Arab di atas."
+  "qNote": "Terjemahan menyampaikan makna Al-Qur’an; terjemahan bukanlah Al-Qur’an itu sendiri, yaitu teks Arab di atas.",
+  "ab1h": "Tartil: Tilawah Al-Qur’an Al-Karim",
+  "ab1": "Tartil adalah situs wakaf gratis untuk mendengarkan Al-Qur’an Al-Karim. Situs ini menghimpun tilawah Al-Qur’an Al-Karim dari sejumlah syekh, beserta Tarawih Masjid Nabawi yang dipimpin para imamnya yang mulia, dalam satu tempat tanpa iklan dan tanpa pendaftaran.",
+  "ab2h": "Radio Al-Qur’an langsung 24 jam",
+  "ab2": "Radio Tartil menyiarkan tilawah tanpa henti siang dan malam, berpindah antara khataman dan surah-surah tanpa jeda. Anda dapat mendengarkannya di situs, memutarnya di pemutar audio mana pun melalui tautan siaran langsung atau daftar putar M3U, mengikutinya sebagai podcast, atau memintanya kepada Alexa dengan suara Anda.",
+  "ab3h": "Mushaf dan Tarawih para imam Masjid Nabawi",
+  "ab3": "Di pustaka terdapat mushaf lengkap yang tersusun per surah, salat Tarawih di Masjid Nabawi dari tahun ke tahun, serta tilawah pilihan setiap qari. Setiap mushaf, qari, dan tahun Tarawih memiliki halaman sendiri; dari sana Anda bisa mendengarkan surah apa pun atau mengunduhnya dalam format mp3 untuk didengarkan tanpa internet.",
+  "ab4h": "Mushaf, tafsir, dan terjemahan makna",
+  "ab4": "Bacalah Al-Qur’an Al-Karim pada mushaf di dalam situs beserta tafsir ringkas, serta terjemahan makna Al-Qur’an yang terpercaya dalam puluhan bahasa. Di halaman utama, setiap hari ada satu ayat beserta tafsirnya, faedah untuk tadabur, dan hadis Nabi yang sahih beserta penjelasannya.",
+  "ab5h": "Waktu salat dan zikir",
+  "ab5": "Waktu salat untuk kota Anda dengan hitung mundur menuju salat berikutnya dan pengingat azan, serta zikir pagi dan petang dan doa-doa dalam tab tersendiri.",
+  "ab6h": "Dalam lebih dari 40 bahasa",
+  "ab6": "Antarmuka Tartil telah diterjemahkan ke dalam 44 bahasa, dan setiap bahasa memiliki halamannya sendiri, agar Al-Qur’an Al-Karim sampai kepada kaum muslimin di mana pun.",
+  "ab7h": "Aplikasi Tartil",
+  "ab7": "Insya Allah, aplikasi Tartil segera hadir di Google Play, Android Auto, dan Huawei AppGallery, lengkap dengan radio, mushaf, dan waktu salat."
  },
  "o": {
   "brand": "Tartil",
