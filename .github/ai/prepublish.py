@@ -78,10 +78,14 @@ def changed_files(base):
     return [f for f in out.split() if f]
 
 
-def added_lines(base):
+def diff_lines(base, sign):
     out = subprocess.run(['git', 'diff', '-U0', base + '...HEAD'], capture_output=True, text=True).stdout or \
         subprocess.run(['git', 'diff', '-U0', base], capture_output=True, text=True).stdout
-    return [l[1:] for l in out.splitlines() if l.startswith('+') and not l.startswith('+++')]
+    return [l[1:] for l in out.splitlines() if l.startswith(sign) and not l.startswith(sign * 3)]
+
+
+def added_lines(base):
+    return diff_lines(base, '+')
 
 
 URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`]+')
@@ -145,7 +149,10 @@ def main():
     # 2) الروابط المضافة
     if not a.no_links:
         lines = [] if a.all else added_lines(a.base)
-        urls = sorted(set(u.rstrip('.,;:') for l in lines for u in URL_RE.findall(l)))
+        urls = set(u.rstrip('.,;:') for l in lines for u in URL_RE.findall(l))
+        if not a.all:  # ملف من سطر واحد (مثل app/catalog.json) يظهر كله مضافًا: ما كان في السطر المحذوف ليس جديدًا (2026-12-15)
+            urls -= set(u.rstrip('.,;:') for l in diff_lines(a.base, '-') for u in URL_RE.findall(l))
+        urls = sorted(urls)
         with ThreadPoolExecutor(8) as ex:
             for u, err in ex.map(check_url, urls):
                 if err:

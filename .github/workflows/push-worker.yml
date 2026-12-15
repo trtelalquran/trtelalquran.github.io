@@ -3,6 +3,8 @@ name: Push worker deploy
 on:
   workflow_dispatch:
   push:
+    # من main فقط: فرع تجربة لا ينشر خادم الإشعار الحي
+    branches: [main]
     paths: ['push/**', 'prayer/core.js', '.github/workflows/push-worker.yml']
 permissions:
   contents: read
