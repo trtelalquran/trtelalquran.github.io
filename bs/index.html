@@ -701,13 +701,13 @@ html.embed .views{padding-inline:0}
   .nvic .nb{flex:1;min-width:0;flex-direction:column;gap:5px;padding:11px 4px 9px;font-size:13px;background:var(--soft);border:1px solid var(--line);text-align:center;justify-content:center}
   .nvic .nb[aria-current="page"]{border-color:var(--gold)}
   html.mread .nvic{flex-direction:column;margin:2px 0;gap:2px}html.mread .nvic .nb{background:none;border:0}
-  .nvsub h3.chh{display:flex;align-items:center;gap:12px;font:600 15.5px var(--body);color:var(--rec);margin:0 0 2px;padding:4px 14px 6px}
+  .nvsub .chh{display:flex;align-items:center;gap:12px;font:600 15.5px var(--body);color:var(--rec);margin:0 0 2px;padding:4px 14px 6px}
   .nvsub .chd{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  :root[data-theme="dark"] .nvsub h3.chh{color:var(--gold)}
-  .nvsub h3.chh svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  :root[data-theme="dark"] .nvsub .chh{color:var(--gold)}
+  .nvsub .chh svg{flex:none;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
   .nvsub .chg summary{color:var(--mut);font-size:13.5px;padding-inline-start:20px}
   .lact{display:none}
-  html.mread .nvsub h3.chh{display:none}
+  html.mread .nvsub .chh{display:none}
   .nvsub .folds{gap:18px}.nvsub .fi{width:66px;height:66px;border-radius:21px;padding:9px;gap:5px}.nvsub .fold{font-size:12px}
   .player .logo{display:none!important}
   .hd{padding:14px 30px 6px}.top .clk{font-size:19px}.dline{font-size:14px}
@@ -845,7 +845,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 /* المصحف في العرض الواسع: القائمة الجانبية تنكمش إلى أيقونات ليتسع المكان للمصحف والإذاعة والأدوات */
 @media (min-width:920px) and (orientation:landscape) and (min-height:431px){
   html.mread .nav{width:68px;padding-inline:8px}
-  html.mread .nvlogo,html.mread .nb span,html.mread .nvsub h3,html.mread .chd{display:none}
+  html.mread .nvlogo,html.mread .nb span,html.mread .nvsub .chh,html.mread .chd{display:none}
   html.mread .nb{justify-content:center;padding:11px 0}html.mread .nvsub .nb{padding:9px 0}
 }
 </style>
@@ -870,7 +870,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="nb mob" type="button" data-v="more"><svg viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="1.8"/><circle class="f" cx="12" cy="12" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/></svg><span data-i18n="nvMore">Više</span></button>
   </div>
   <div class="nvsub">
-    <h3 class="chh"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span data-i18n="linksH">Kanali</span></h3>
+    <p class="chh"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span data-i18n="linksH">Kanali</span></p>
     <div class="chd" data-chl></div>
     <button class="nb" type="button" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Biblioteka</span></button>
     <button class="nb" type="button" data-v="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Načini slušanja</span></button>
