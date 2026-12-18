@@ -1,0 +1,49 @@
+Tartil: recitări din Coran și radio în direct non-stop, cu Mushaf, dua și adhkar și orele de rugăciune. Fără reclame, fără înregistrare.
+
+◆ Ascultare
+• Radio Tartil în direct, 24 de ore din 24, care se reia singur dacă rețeaua se întrerupe
+• Mushafuri recitate integral de imamii Moscheii Profetului
+• Rugăciunile Tarawih din Moscheea Profetului, de-a lungul a 35 de ani, din 1411 până în 1447 H
+• Recitări alese ale mai multor recitatori, în ordinea Mushafului
+• Redare în fundal, trecere automată la sura următoare, continuare de unde ai rămas și descărcare pentru ascultare fără internet
+
+◆ Mushaf
+• Mushaful de la Medina în scriere uthmanică, cu tafsir concis, învățăminte din versete și traduceri ale sensurilor
+• Copiază și distribuie versete: alege de la un verset la altul și distribuie-le ca imagine a paginii din Mushaf sau ca text, cu sau fără vocalizare
+
+◆ Orele de rugăciune
+• Orele pentru orașul tău, cu numărătoare inversă până la adhan, plus răsăritul, miezul nopții și ultima treime a nopții
+• Alertă la adhan și două mementouri înainte de rugăciune, la momentele și pentru rugăciunile alese de tine
+• Notificare live înainte de adhan: „Au mai rămas 20 de minute până la Asr”
+• Data Hijri, ajustabilă cu una sau două zile
+
+◆ Adhkar de dimineață și de seară
+Afișate card cu card, cu un cerc care numără pentru tine acolo unde se cere un anumit număr. Butoanele lor apar pe pagina rugăciunii cu puțin înainte de răsărit și de maghrib, și poți activa un memento cu o jumătate de oră înainte de fiecare.
+
+◆ Dua și adhkar
+• Adhkar din „Hisn al-Muslim” și dua din Enciclopedia Hadithului, pe capitole
+• Căutare după cuvânt sau după sens
+• Contor de tasbih prin atingere sau cu butoanele de volum
+• Distribuie un dhikr ca imagine, în tema ta
+
+◆ Clipă de dhikr (opțional)
+Un dhikr scurt din Sunnah sau o dua din Coran apare câteva secunde pe un rând în partea de sus a ecranului, apoi dispare, de câteva ori pe zi. Rămâne oprit până îl activezi și alegi cum apare: notificare pop-up sau peste alte aplicații, cu permisiunea ta. Este silențios și nu apare când ecranul e blocat sau în modul Nu deranja.
+
+◆ Widgeturi
+• Widgeturi pentru ecranul de pornire: timpul rămas până la rugăciune, în secunde, orele de rugăciune, ceasul și data, un verset care se schimbă la fiecare rugăciune și playerul
+• Fiecare widget se adaptează la dimensiunea aleasă, iar tu îi alegi fundalul și tema
+
+◆ Ceas inteligent (Wear OS)
+Următoarea rugăciune și timpul rămas, radioul pornit de la încheietură, un cadran de ceas, comenzi rapide pentru orele de rugăciune și timpul rămas, plus o notificare live. Setările sunt preluate de pe telefon.
+
+◆ Tabletă
+Afișare mai largă, potrivită pentru ecrane mari: Mushaful lângă player și o filă pentru dua și adhkar.
+
+◆ Android Auto
+Răsfoiește radioul, mushafurile, Tarawih și recitatorii de pe ecranul mașinii sau prin voce.
+
+◆ 44 de limbi și patru teme
+Interfață în limba ta, traduceri ale sensurilor în multe limbi și patru teme: hârtie, albastru, întunecat și negru.
+
+Această bibliotecă este un waqf (fundație caritabilă) închinat lui Allah; te rugăm să ajuți la răspândirea ei.
+Pentru feedback, sugestii și cereri de eliminare din partea deținătorilor de drepturi: info@trtel.vip

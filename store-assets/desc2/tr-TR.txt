@@ -1,0 +1,49 @@
+Tartil: 7/24 Kur'an tilavetleri ve canlı radyo; Mushaf, dualar ve zikirler, namaz vakitleriyle birlikte. Reklamsız, üyeliksiz.
+
+◆ Dinle
+• 24 saat canlı Tartil radyosu; bağlantı kesilirse kendiliğinden devam eder
+• Mescid-i Nebevi imamlarından baştan sona okunmuş tam Mushaflar
+• Mescid-i Nebevi'nin 35 yıllık teravih namazları, Hicri 1411'den 1447'ye kadar
+• Pek çok kâriden seçme tilavetler, Mushaf sırasına göre
+• Arka planda çalma, sonraki sureye otomatik geçiş, kaldığın yerden devam ve internetsiz dinlemek için indirme
+
+◆ Mushaf
+• Osmanlı hattıyla Medine Mushafı; muhtasar tefsir, ayetlerden çıkarılan dersler ve meal tercümeleriyle
+• Ayetleri kopyala ve paylaş: bir ayetten diğerine seç, Mushaf sayfasından görsel olarak ya da harekeli veya harekesiz metin olarak paylaş
+
+◆ Namaz vakitleri
+• Şehrine göre vakitler; ezana geri sayım, ayrıca güneşin doğuşu, gece yarısı ve gecenin son üçte biri
+• Ezan bildirimi ve vaktini ve namazlarını senin seçtiğin iki hatırlatma
+• Ezandan önce canlı bildirim: "İkindi ezanına 20 dakika kaldı"
+• Bir veya iki gün ayarlanabilen Hicri tarih
+
+◆ Sabah ve akşam zikirleri
+Kart kart gösterilir; sayısı olan zikirleri senin için sayan bir daire ile. Düğmeleri, güneşin doğuşundan ve akşamdan kısa süre önce namaz sayfasında görünür; yarım saat önce hatırlatan bir bildirimi de açabilirsin.
+
+◆ Dualar ve zikirler
+• "Hısnu'l-Müslim" zikirleri ve Hadis Ansiklopedisi'nin duaları, bablarına göre
+• Kelimeye veya anlama göre arama
+• Dokunarak ya da ses tuşlarıyla tesbih sayacı
+• Zikri kendi temanla görsel olarak paylaş
+
+◆ Zikir Anı (isteğe bağlı)
+Sünnetten kısa bir zikir ya da Kur'an'dan bir dua, ekranın üstünde tek satırda birkaç saniye görünüp kaybolur; gün içinde birkaç kez. Sen açana kadar kapalıdır ve nasıl görüneceğini sen seçersin: açılır bildirim ya da iznini vererek diğer uygulamaların üzerinde. Sessizdir; ekran kilitliyken ve "Rahatsız Etmeyin" modunda görünmez.
+
+◆ Widget'lar
+• Ana ekran widget'ları: namaza kalan süre saniyesiyle, namaz vakitleri, saat ve tarih, her namazda değişen bir ayet ve oynatıcı
+• Her widget verdiğin boyuta göre şekillenir; arka planını ve temasını sen seçersin
+
+◆ Akıllı saat (Wear OS)
+Sıradaki namaz ve kalan süre, bileğinden radyo; saat kadranı, vakitler ve kalan süre için kısayollar ve canlı bildirimle. Ayarları telefondan aktarılır.
+
+◆ Tablet
+Büyük ekrana uygun daha geniş görünüm: oynatıcının yanında Mushaf ve dualar ile zikirler için bir sekme.
+
+◆ Android Auto
+Radyoya, Mushaflara, teravihlere ve kârilere arabanın ekranından ya da sesle göz at.
+
+◆ 44 dil ve dört tema
+Kendi dilinde arayüz, birçok dilde meal tercümeleri ve dört tema: kâğıt, mavi, koyu ve siyah.
+
+Bu kütüphane Allah rızası için bir vakıftır; yayılmasına katkıda bulun.
+Görüş, öneri ve hak sahiplerinin kaldırma talepleri: info@trtel.vip

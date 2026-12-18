@@ -1,0 +1,49 @@
+Tartil: recitações do Alcorão e uma rádio ao vivo 24 horas, com o Mushaf, duas e adhkar, e horários de oração. Sem anúncios e sem cadastro.
+
+◆ Ouvir
+• Rádio Tartil ao vivo, 24 horas por dia, que retoma sozinha se a conexão cair
+• Mushafs recitados completos pelos imames da Mesquita do Profeta
+• Orações de Tarawih da Mesquita do Profeta ao longo de 35 anos, de 1411 a 1447 H
+• Recitações selecionadas de vários recitadores, na ordem do Mushaf
+• Reprodução em segundo plano, próxima surata automática, retomada de onde você parou e downloads para ouvir sem internet
+
+◆ Mushaf
+• O Mushaf de Medina na escrita otomana, com tafsir resumido, lições dos versículos e traduções dos significados
+• Copie e compartilhe versículos: escolha de um versículo a outro e compartilhe como imagem da página do Mushaf ou como texto com ou sem sinais vocálicos
+
+◆ Horários de oração
+• Horários da sua cidade, com contagem regressiva para o adhan, além do nascer do sol, da meia-noite e do último terço da noite
+• Alerta do adhan e dois lembretes antes da oração, com o tempo e as orações que você escolher
+• Uma notificação ao vivo antes do adhan: "Faltam 20 minutos para o adhan do Asr"
+• Data da Hégira, ajustável em um ou dois dias
+
+◆ Adhkar da manhã e da tarde
+Exibidos cartão por cartão, com um círculo que conta para você quando há um número de repetições. Seus botões aparecem na página de oração pouco antes do nascer do sol e do Maghrib, e você pode ativar um lembrete meia hora antes de cada um.
+
+◆ Duas e adhkar
+• Os adhkar do "Hisn al-Muslim" e as duas da Enciclopédia de Hadith, por capítulos
+• Busca por palavra ou por significado
+• Contador de tasbih pelo toque ou pelos botões de volume
+• Compartilhe um dhikr como imagem no seu tema
+
+◆ Momento de Dhikr (opcional)
+Um breve dhikr da Sunnah ou uma dua do Alcorão aparece por alguns segundos em uma linha no topo da tela e depois some, várias vezes ao dia. Fica desativado até você ativar, e você escolhe como aparece: notificação pop-up ou sobre outros apps com a sua permissão. Sem som, e nunca aparece com a tela bloqueada nem no modo "Não perturbe".
+
+◆ Widgets
+• Widgets para a tela inicial: tempo restante até a oração em segundos, horários de oração, relógio e data, um versículo que muda a cada oração e o player
+• Cada widget se adapta ao tamanho que você definir, e você escolhe o fundo e o tema
+
+◆ Smartwatch (Wear OS)
+A próxima oração e o tempo restante, e a rádio no seu pulso, com mostrador, atalhos para os horários e a contagem regressiva, e notificação ao vivo. As configurações vêm do celular.
+
+◆ Tablet
+Uma visualização mais ampla para telas grandes: o Mushaf ao lado do player e uma aba para duas e adhkar.
+
+◆ Android Auto
+Navegue pela rádio, pelos Mushafs, pelo Tarawih e pelos recitadores na tela do carro ou por voz.
+
+◆ 44 idiomas e quatro temas
+Interface no seu idioma, traduções dos significados em muitos idiomas e quatro temas: papel, azul, escuro e preto.
+
+Esta biblioteca é uma doação beneficente (waqf) pelo agrado de Allah; ajude a divulgá-la.
+Comentários, sugestões e pedidos de remoção por titulares de direitos: info@trtel.vip
