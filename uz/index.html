@@ -2,6 +2,7 @@
 <html lang="uz" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="yandex-verification" content="cba6eb0d35d4e47e" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Qurʼoni karimni tinglang — jonli Qurʼon radiosi | Tartil</title>
 <meta name="description" content="Qurʼoni karimni onlayn bepul tinglang: Haramayn imomlarining kecha-kunduz jonli islomiy Qurʼon radiosi, Masjidi Nabaviy imomlari musʼhaflari, tarovehlari va mp3.">
@@ -26,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tartil">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/uz.js?v=98ee90d9"></script>
+<script src="../i18n/uz.js?v=efe29976"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -1433,7 +1434,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
     if (cur.key === 'fav') store.set('favu', cur.items[i].u);
-    saveLast();
+    saveLast(); khSave();
     lastOff = offset || 0; audio.src = srvUrl(cur.items[i].u);
     const seek = () => { try { if (offset > 1) audio.currentTime = offset; } catch (e) {} switching = false; if (wantPlay) audio.play().catch(() => {}); };
     audio.addEventListener('loadedmetadata', seek, { once: true });
@@ -2194,6 +2195,15 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     else if (s === 'fav') v = { s };
     store.set('last', v ? JSON.stringify(v) : null);
   }
+  /* تذكير الختمة (2026-12-20): مصحف كامل لقارئ (لا إذاعة ولا مفضلة) بدأه المستخدم ولم يكمله يُحفظ في trtel:kh (السورة والقارئ بلغة الواجهة)،
+     ويبقى إن انتقل للإذاعة. إشعاره الأسبوعي من prayer.js (TrtelPrayer.kh) إن فعّله المستخدم */
+  function khSave() {
+    if (!cur || cur.radio || cur.key === 'fav' || cur.items.length < 100) return;
+    const n = cur.items.length, i = cur.idx, x = i >= 1 && i < n - 1 ? info(cur.items[i]) : null;
+    store.set('trtel:kh', x ? JSON.stringify({ s: x.big, r: x.rc || '' }) : null);
+    if (window.TrtelPrayer && TrtelPrayer.kh) TrtelPrayer.kh();
+  }
+  window.TrtelKh = () => jget('trtel:kh', null);
   { const L = jget('last', null);
     if (L && typeof L === 'object') {
       if (L.s === 'nabawi' || L.s === 'tarawih') { st.station = L.s; pendId = String(L.id || ''); }
@@ -2372,6 +2382,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=ee49168e" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=25" defer></script>
+<script src="../prayer/prayer.js?v=26" defer></script>
 </body>
 </html>
