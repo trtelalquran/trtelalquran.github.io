@@ -1,4 +1,5 @@
 {
+ "s_fix": {"22": "Al-xajj", "23": "Al-mu'minuun", "25": "Al-furqaan", "48": "Al-fatx", "56": "Al-waaqicah", "57": "Al-xadiid", "60": "Al-mumtaxinah", "104": "Al-humazah"},
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
     "adT": "Ducooyin iyo Adkaar", "adPh": "Ku raadi eray ama macne", "adNone": "Natiijo ma jirto", "adCnt": "Tiriye", "adFree": "Tiriye xor ah", "adTarget": "Tirada", "adReset": "Dib u bilow", "adNoLim": "Xad la’aan", "adTap": "Taabo meel kasta si aad u tiriso", "adSnd": "Cod marka tirada la gaaro", "adSrc": "Ilaha: «Xisnul Muslim» ee Sheekh Saciid bin Cali bin Wahf al-Qaxdaani, iyo Mawsuucada Axaadiista Nabiga", "adHisn": "Isha: Xisnul Muslim", "adEnc": "Laga soo qaaday Mawsuucada Axaadiista Nabiga", "adShL": "La wadaag dikriga", "adTop": "Ku noqo xagga sare", "hfN": "Far naskh", "hfS": "Far caadi ah", "adMean": "Wuxuu u dhigmaa macnaha", "adMor": "Adkaarta subaxda", "adEve": "Adkaarta galabta", "adNow": "Hadda", "adOk": "Dhammee", "adSkip": "Ka bood", "adTapR": "Taabo goobada mar kasta", "adFin": "Alle ha kaa aqbalo", "adAgain": "Dib u bilow",
@@ -51,7 +52,7 @@
   "dlAnd": "<b>Android:</b> app-ka ADM → liiska linkiyada ka soo geli faylka.",
   "linksH": "Kanaalada", "moreH": "Kuwo kale", "shareH": "La wadaag raadiyaha",
   "waqf": "Raadiyahan waa waqf loo sameeyey Alle Kor ahaaye dartiis. Ka qayb qaado faafintiisa, waayo kii khayr ku tilmaama wuxuu la mid yahay kii sameeya.",
-  "idxS": "Suuradaha", "idxR": "Akhristayaasha, Masxafyada iyo Taraawiixda",
+  "idxS": "Suuradaha", "idxR": "Akhristayaasha, Masxafyada iyo Taraawiixda", "idxT": "Kalsoonida iyo xaaladda",
   "mailL": "Faallooyinka iyo soo jeedinta, iyo qof kasta oo xuquuq ku leh maaddo halkan ku jirta, waan ka saaraynaa isla marka uu codsado:",
   "altL": "Xiriirro beddel ah:",
   "play": "Daar", "pause": "Jooji", "copied": "Linkiga waa la koobiyeeyey",

@@ -1,4 +1,5 @@
 {
+ "s_fix": {"15": "Al'hijr", "22": "Al'hajj", "23": "Al'mu'aminoun", "45": "Al'jathiyah", "57": "Al'hadid", "62": "Al'jumu'a", "75": "Al'kiyama", "83": "Al'mudaffifeen", "88": "Al'gashiyah", "109": "Al'kafiroun"},
  "name": "Hausa", "dir": "ltr", "loc": "ha-NG", "script": "latin",
  "t": {
     "adT": "Addu’o’i da Zikirai", "adPh": "Bincika da kalma ko ma’ana", "adNone": "Babu sakamako", "adCnt": "Mai ƙirga", "adFree": "Buɗaɗɗen ƙirga", "adTarget": "Adadi", "adReset": "Sake farawa", "adNoLim": "Babu iyaka", "adTap": "Taɓa ko’ina don ƙirgawa", "adSnd": "Sauti idan adadin ya cika", "adSrc": "Tushe: «Hisnul Muslim» na Sheikh Sa’id bn Ali bn Wahf al-Qahtani, da Kundin Hadisan Annabi", "adHisn": "Tushe: Hisnul Muslim", "adEnc": "Daga Kundin Hadisan Annabi", "adShL": "Raba zikirin", "adTop": "Koma sama", "hfN": "Rubutun Naskh", "hfS": "Rubutu mai sauƙi", "adMean": "Ya dace da ma’anar", "adMor": "Zikiran safiya", "adEve": "Zikiran maraice", "adNow": "Yanzu", "adOk": "An gama", "adSkip": "Tsallake", "adTapR": "Taɓa da’irar a kowane lokaci", "adFin": "Allah Ya karɓa", "adAgain": "Daga farko",
@@ -51,7 +52,7 @@
   "dlAnd": "<b>Android:</b> manhajar ADM → shigo da jerin mahaɗai daga fayil ɗin.",
   "linksH": "Tashoshi", "moreH": "Sauran", "shareH": "Raba rediyon",
   "waqf": "Wannan rediyo waƙafi ne saboda Allah Maɗaukaki. Ka taimaka wajen yaɗa shi, domin wanda ya nuna hanyar alheri kamar wanda ya aikata shi ne.",
-  "idxS": "Surori", "idxR": "Masu karatu, Mushafai da Tarawihi",
+  "idxS": "Surori", "idxR": "Masu karatu, Mushafai da Tarawihi", "idxT": "Amana da yanayin ayyuka",
   "mailL": "Don ra'ayoyi da shawarwari, kuma duk wanda yake da haƙƙi a kan wani abu da ke nan, za mu cire shi da zarar ya nema:",
   "altL": "Madadin hanyoyi:",
   "play": "Kunna", "pause": "Dakata", "copied": "An kwafi mahaɗin",

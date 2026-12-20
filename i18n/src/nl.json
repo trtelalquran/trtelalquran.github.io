@@ -1,4 +1,5 @@
 {
+ "s_fix": {"1": "Al-Faatiha", "2": "Al-Baqarah", "4": "An-Nisa", "9": "At-Tauba", "13": "Ar-Rad", "15": "Al-Hidjr", "17": "Al-Israa", "18": "Al-Kahf"},
  "name": "Nederlands",
  "dir": "ltr",
  "loc": "nl-NL",
@@ -102,7 +103,7 @@
   "shareH": "Deel de radio",
   "waqf": "Deze radio is een waqf (blijvende schenking) omwille van Allah. Help hem te verspreiden: wie naar het goede wijst, is als degene die het doet.",
   "idxS": "Soera's",
-  "idxR": "Reciteurs, Mushafs en Tarawih",
+  "idxR": "Reciteurs, Mushafs en Tarawih", "idxT": "Betrouwbaarheid en status",
   "mailL": "Voor opmerkingen en suggesties; en heb je rechten op bepaald materiaal, dan verwijderen we het zodra je erom vraagt:",
   "altL": "Alternatieve links:",
   "play": "Afspelen",

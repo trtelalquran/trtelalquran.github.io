@@ -1,4 +1,5 @@
 {
+ "s_fix": {"42": "Ash-Shûrâ"},
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
     "adT": "Invocazioni e adhkar", "adPh": "Cerca per parola o significato", "adNone": "Nessun risultato", "adCnt": "Contatore", "adFree": "Contatore libero", "adTarget": "Numero", "adReset": "Azzera", "adNoLim": "Senza limite", "adTap": "Tocca ovunque per contare", "adSnd": "Suono al raggiungimento del numero", "adSrc": "Fonti: «Hisn al-Muslim» (La fortezza del musulmano) dello sceicco Sa‘id ibn Ali ibn Wahf al-Qahtani e l’Enciclopedia degli hadith profetici", "adHisn": "Fonte: Hisn al-Muslim", "adEnc": "Dall’Enciclopedia degli hadith profetici", "adShL": "Condividi il dhikr", "adTop": "Torna su", "hfN": "Carattere naskh", "hfS": "Carattere semplice", "adMean": "Corrisponde al significato", "adMor": "Ricordi del mattino", "adEve": "Ricordi della sera", "adNow": "Ora", "adOk": "Fatto", "adSkip": "Salta", "adTapR": "Tocca il cerchio ogni volta", "adFin": "Che Allah lo accetti da te", "adAgain": "Dall’inizio",
@@ -50,7 +51,7 @@
   "dlAnd": "<b>Android:</b> app ADM → importa l’elenco dei link dal file.",
   "linksH": "Canali", "moreH": "Altro", "shareH": "Condividi la radio",
   "waqf": "Questa radio è un waqf (dono perpetuo) per amore di Allah. Aiuta a diffonderla: chi indica il bene è come chi lo compie.",
-  "idxS": "Sure", "idxR": "Recitatori, Mushaf e Tarawih",
+  "idxS": "Sure", "idxR": "Recitatori, Mushaf e Tarawih", "idxT": "Affidabilità e stato del servizio",
   "mailL": "Per osservazioni e suggerimenti; e se detieni diritti su un contenuto, lo rimuoviamo appena lo chiedi:",
   "altL": "Link alternativi:",
   "play": "Riproduci", "pause": "Pausa", "copied": "Link copiato",

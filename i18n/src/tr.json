@@ -1,4 +1,5 @@
 {
+ "s_fix": {"2": "Bakara", "26": "Şuarâ", "39": "Zümer", "58": "Mücâdele", "60": "Mümtehine", "62": "Cuma", "67": "Mülk", "69": "Hâkka", "73": "Müzzemmil", "74": "Müddessir", "75": "Kıyâme", "104": "Hümeze", "106": "Kureyş"},
  "name": "Türkçe", "dir": "ltr", "loc": "tr-TR", "script": "latin",
  "t": {
     "adT": "Dualar ve Zikirler", "adPh": "Kelime veya anlamla ara", "adNone": "Sonuç yok", "adCnt": "Sayaç", "adFree": "Serbest sayaç", "adTarget": "Sayı", "adReset": "Sıfırla", "adNoLim": "Sınırsız", "adTap": "Saymak için herhangi bir yere dokunun", "adSnd": "Sayıya ulaşınca ses", "adSrc": "Kaynaklar: Şeyh Saîd b. Ali b. Vehf el-Kahtânî’nin “Hısnü’l-Müslim” adlı eseri ve Nebevî Hadisler Ansiklopedisi", "adHisn": "Kaynak: Hısnü’l-Müslim", "adEnc": "Nebevî Hadisler Ansiklopedisi’nden", "adShL": "Zikri paylaş", "adTop": "Başa dön", "hfN": "Nesih yazı", "hfS": "Sade yazı", "adMean": "Anlamla eşleşiyor", "adMor": "Sabah zikirleri", "adEve": "Akşam zikirleri", "adNow": "Şimdi", "adOk": "Tamamla", "adSkip": "Atla", "adTapR": "Her seferinde daireye dokunun", "adFin": "Allah kabul etsin", "adAgain": "Baştan",
@@ -50,7 +51,7 @@
   "dlAnd": "<b>Android:</b> ADM uygulaması → bağlantı listesini dosyadan içe aktarın.",
   "linksH": "Kanallar", "moreH": "Diğer", "shareH": "Radyoyu paylaşın",
   "waqf": "Bu radyo, Allah rızası için bir vakıftır. Yayılmasına katkıda bulunun; zira hayra vesile olan, onu yapan gibidir.",
-  "idxS": "Sureler", "idxR": "Kariler, mushaflar ve teravihler",
+  "idxS": "Sureler", "idxR": "Kariler, mushaflar ve teravihler", "idxT": "Güven ve durum",
   "mailL": "Görüş ve önerileriniz için; ayrıca bir içerik üzerinde hakkınız varsa talebiniz üzerine hemen kaldırırız:",
   "altL": "Alternatif bağlantılar:",
   "play": "Oynat", "pause": "Durdur", "copied": "Bağlantı kopyalandı",

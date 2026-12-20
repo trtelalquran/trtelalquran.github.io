@@ -1,4 +1,5 @@
 {
+ "s_fix": {"48": "Al Fath"},
   "name": "Français",
   "dir": "ltr",
   "loc": "fr-FR",
@@ -102,7 +103,7 @@
     "shareH": "Partager la radio",
     "waqf": "Cette radio est un waqf (œuvre pieuse perpétuelle) consacré à Allah le Très-Haut. Aidez à la faire connaître, car celui qui indique un bien est comme celui qui l’accomplit.",
     "idxS": "Sourates",
-    "idxR": "Récitateurs, Mushafs et Tarawih",
+    "idxR": "Récitateurs, Mushafs et Tarawih", "idxT": "Confiance et état des services",
     "mailL": "Pour vos remarques et suggestions, et si vous détenez des droits sur un contenu, nous le retirons dès votre demande :",
     "altL": "Liens alternatifs :",
     "play": "Lecture",

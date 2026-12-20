@@ -1,4 +1,5 @@
 {
+ "s_fix": {"15": "Al-Hijr", "49": "Al-Hujurat"},
  "name": "Kiswahili", "dir": "ltr", "loc": "sw-KE", "script": "latin",
  "t": {
     "adT": "Dua na Adhkari", "adPh": "Tafuta kwa neno au maana", "adNone": "Hakuna matokeo", "adCnt": "Kihesabio", "adFree": "Kihesabio huru", "adTarget": "Idadi", "adReset": "Anza upya", "adNoLim": "Bila kikomo", "adTap": "Gusa popote ili kuhesabu", "adSnd": "Sauti idadi inapofikiwa", "adSrc": "Vyanzo: “Hisnul Muslim” cha Sheikh Said bin Ali bin Wahf al-Qahtani, na Ensaiklopidia ya Hadithi za Mtume", "adHisn": "Chanzo: Hisnul Muslim", "adEnc": "Kutoka Ensaiklopidia ya Hadithi za Mtume", "adShL": "Shiriki dhikri", "adTop": "Rudi juu", "hfN": "Hati ya naskh", "hfS": "Hati ya kawaida", "adMean": "Inalingana na maana", "adMor": "Adhkari za asubuhi", "adEve": "Adhkari za jioni", "adNow": "Sasa", "adOk": "Kamilisha", "adSkip": "Ruka", "adTapR": "Gusa duara kila mara", "adFin": "Allah akukubalie", "adAgain": "Kuanzia mwanzo",
@@ -51,7 +52,7 @@
   "dlAnd": "<b>Android:</b> programu ya ADM → ingiza orodha ya viungo kutoka kwenye faili.",
   "linksH": "Chaneli", "moreH": "Mengineyo", "shareH": "Shiriki redio",
   "waqf": "Redio hii ni wakfu kwa ajili ya Allah Mtukufu. Saidia kuieneza, kwani anayeelekeza kwenye kheri ni kama aliyeitenda.",
-  "idxS": "Sura", "idxR": "Wasomaji, Misahafu na Tarawehe",
+  "idxS": "Sura", "idxR": "Wasomaji, Misahafu na Tarawehe", "idxT": "Uaminifu na hali",
   "mailL": "Kwa maoni na mapendekezo, na mwenye haki juu ya maudhui yoyote, tutayaondoa mara tu atakapoomba:",
   "altL": "Viungo mbadala:",
   "play": "Cheza", "pause": "Sitisha", "copied": "Kiungo kimenakiliwa",
