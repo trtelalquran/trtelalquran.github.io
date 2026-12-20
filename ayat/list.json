@@ -1,0 +1,1105 @@
+{
+ "_": "قائمة صفحات الآيات المشهورة (2026-12-20). r: [سورة، من، إلى]، h: أرقام أحاديث HadeethEnc الموجودة في hadith/*.json (صحيح أو حسن). الأسماء في ayat/i18n.json.",
+ "items": [
+  {
+   "slug": "ayat-al-kursi",
+   "cat": "fadl",
+   "r": [
+    [
+     2,
+     255,
+     255
+    ]
+   ],
+   "h": [
+    "65059"
+   ]
+  },
+  {
+   "slug": "khawatim-al-baqarah",
+   "cat": "fadl",
+   "r": [
+    [
+     2,
+     285,
+     286
+    ]
+   ],
+   "h": [
+    "6274",
+    "5775",
+    "65285"
+   ]
+  },
+  {
+   "slug": "al-fatiha",
+   "cat": "fadl",
+   "r": [
+    [
+     1,
+     1,
+     7
+    ]
+   ],
+   "h": [
+    "10112",
+    "65267",
+    "65245"
+   ]
+  },
+  {
+   "slug": "al-ikhlas",
+   "cat": "fadl",
+   "r": [
+    [
+     112,
+     1,
+     4
+    ]
+   ],
+   "h": [
+    "65262",
+    "65261",
+    "65263",
+    "5213"
+   ]
+  },
+  {
+   "slug": "al-muawwidhatayn",
+   "cat": "fadl",
+   "r": [
+    [
+     113,
+     1,
+     5
+    ],
+    [
+     114,
+     1,
+     6
+    ]
+   ],
+   "h": [
+    "10114",
+    "65448",
+    "65103",
+    "65060"
+   ]
+  },
+  {
+   "slug": "al-mulk",
+   "cat": "fadl",
+   "r": [
+    [
+     67,
+     1,
+     30
+    ]
+   ],
+   "h": [
+    "6260",
+    "65260"
+   ]
+  },
+  {
+   "slug": "as-sajdah",
+   "cat": "fadl",
+   "r": [
+    [
+     32,
+     1,
+     30
+    ]
+   ],
+   "h": [
+    "65260"
+   ]
+  },
+  {
+   "slug": "awail-al-kahf",
+   "cat": "fadl",
+   "r": [
+    [
+     18,
+     1,
+     10
+    ]
+   ],
+   "h": [
+    "6265",
+    "6178"
+   ]
+  },
+  {
+   "slug": "khawatim-al-kahf",
+   "cat": "fadl",
+   "r": [
+    [
+     18,
+     101,
+     110
+    ]
+   ],
+   "h": [
+    "6265"
+   ]
+  },
+  {
+   "slug": "ikmal-al-din",
+   "cat": "fadl",
+   "r": [
+    [
+     5,
+     3,
+     3
+    ]
+   ],
+   "h": [
+    "65298"
+   ]
+  },
+  {
+   "slug": "awwal-al-fath",
+   "cat": "fadl",
+   "r": [
+    [
+     48,
+     1,
+     5
+    ]
+   ],
+   "h": [
+    "65787",
+    "65244"
+   ]
+  },
+  {
+   "slug": "al-qadr",
+   "cat": "fadl",
+   "r": [
+    [
+     97,
+     1,
+     5
+    ]
+   ],
+   "h": [
+    "65232"
+   ]
+  },
+  {
+   "slug": "al-nisa-41",
+   "cat": "fadl",
+   "r": [
+    [
+     4,
+     41,
+     41
+    ]
+   ],
+   "h": [
+    "3571"
+   ]
+  },
+  {
+   "slug": "dua-dhi-al-nun",
+   "cat": "dua",
+   "r": [
+    [
+     21,
+     87,
+     88
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-adam",
+   "cat": "dua",
+   "r": [
+    [
+     7,
+     23,
+     23
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-musa-sharh-al-sadr",
+   "cat": "dua",
+   "r": [
+    [
+     20,
+     25,
+     28
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-musa-madyan",
+   "cat": "dua",
+   "r": [
+    [
+     28,
+     24,
+     24
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-ibrahim-kaaba",
+   "cat": "dua",
+   "r": [
+    [
+     2,
+     127,
+     128
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-ibrahim-makkah",
+   "cat": "dua",
+   "r": [
+    [
+     14,
+     35,
+     37
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-ibrahim-salah",
+   "cat": "dua",
+   "r": [
+    [
+     14,
+     40,
+     41
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-ayyub",
+   "cat": "dua",
+   "r": [
+    [
+     21,
+     83,
+     84
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-zakariya",
+   "cat": "dua",
+   "r": [
+    [
+     21,
+     89,
+     90
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-yusuf",
+   "cat": "dua",
+   "r": [
+    [
+     12,
+     101,
+     101
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-nuh",
+   "cat": "dua",
+   "r": [
+    [
+     71,
+     28,
+     28
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-khayr-al-dunya-wal-akhirah",
+   "cat": "dua",
+   "r": [
+    [
+     2,
+     201,
+     201
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-al-thabat",
+   "cat": "dua",
+   "r": [
+    [
+     3,
+     8,
+     8
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-talab-al-ilm",
+   "cat": "dua",
+   "r": [
+    [
+     20,
+     114,
+     114
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-al-azwaj-wal-dhurriyah",
+   "cat": "dua",
+   "r": [
+    [
+     25,
+     74,
+     74
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-shukr-al-nimah",
+   "cat": "dua",
+   "r": [
+    [
+     46,
+     15,
+     15
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-lil-ikhwan",
+   "cat": "dua",
+   "r": [
+    [
+     59,
+     10,
+     10
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-al-maghfirah-wal-rahmah",
+   "cat": "dua",
+   "r": [
+    [
+     23,
+     118,
+     118
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-mudkhal-sidq",
+   "cat": "dua",
+   "r": [
+    [
+     17,
+     80,
+     80
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "dua-al-walidayn",
+   "cat": "dua",
+   "r": [
+    [
+     17,
+     23,
+     24
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "wasaya-luqman",
+   "cat": "akhlaq",
+   "r": [
+    [
+     31,
+     12,
+     19
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-wasaya-al-ashr",
+   "cat": "akhlaq",
+   "r": [
+    [
+     6,
+     151,
+     153
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ibad-al-rahman",
+   "cat": "akhlaq",
+   "r": [
+    [
+     25,
+     63,
+     77
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "sifat-al-muminin",
+   "cat": "akhlaq",
+   "r": [
+    [
+     23,
+     1,
+     11
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "adab-al-hujurat",
+   "cat": "akhlaq",
+   "r": [
+    [
+     49,
+     10,
+     13
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-adl-wal-ihsan",
+   "cat": "akhlaq",
+   "r": [
+    [
+     16,
+     90,
+     90
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ada-al-amanat",
+   "cat": "akhlaq",
+   "r": [
+    [
+     4,
+     58,
+     58
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "hurmat-al-nafs",
+   "cat": "akhlaq",
+   "r": [
+    [
+     5,
+     32,
+     32
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-mawaddah-wal-rahmah",
+   "cat": "akhlaq",
+   "r": [
+    [
+     30,
+     21,
+     21
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-sabr-ind-al-musibah",
+   "cat": "akhlaq",
+   "r": [
+    [
+     2,
+     155,
+     157
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-istianah-bil-sabr-wal-salah",
+   "cat": "akhlaq",
+   "r": [
+    [
+     2,
+     45,
+     46
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-tawakkul",
+   "cat": "akhlaq",
+   "r": [
+    [
+     3,
+     173,
+     174
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-mashiah",
+   "cat": "akhlaq",
+   "r": [
+    [
+     18,
+     23,
+     24
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayat-al-dayn",
+   "cat": "mashhura",
+   "r": [
+    [
+     2,
+     282,
+     282
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayat-al-nur",
+   "cat": "mashhura",
+   "r": [
+    [
+     24,
+     35,
+     35
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayat-al-siyam",
+   "cat": "mashhura",
+   "r": [
+    [
+     2,
+     183,
+     187
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayat-al-wudu",
+   "cat": "mashhura",
+   "r": [
+    [
+     5,
+     6,
+     6
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayatay-al-mawarith",
+   "cat": "mashhura",
+   "r": [
+    [
+     4,
+     11,
+     12
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-salah-ala-al-nabi",
+   "cat": "mashhura",
+   "r": [
+    [
+     33,
+     56,
+     56
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "sa-at-rahmat-allah",
+   "cat": "mashhura",
+   "r": [
+    [
+     39,
+     53,
+     53
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "qurb-allah",
+   "cat": "mashhura",
+   "r": [
+    [
+     2,
+     186,
+     186
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-amr-bil-dua",
+   "cat": "mashhura",
+   "r": [
+    [
+     40,
+     60,
+     60
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ijabat-al-mudtar",
+   "cat": "mashhura",
+   "r": [
+    [
+     27,
+     62,
+     62
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-taqwa-wal-rizq",
+   "cat": "mashhura",
+   "r": [
+    [
+     65,
+     2,
+     3
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-yusr-bad-al-usr",
+   "cat": "mashhura",
+   "r": [
+    [
+     94,
+     5,
+     6
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "la-ikraha-fi-al-din",
+   "cat": "mashhura",
+   "r": [
+    [
+     2,
+     256,
+     256
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-itisam",
+   "cat": "mashhura",
+   "r": [
+    [
+     3,
+     103,
+     103
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "kull-nafs",
+   "cat": "mashhura",
+   "r": [
+    [
+     3,
+     185,
+     185
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "tamaninat-al-qulub",
+   "cat": "mashhura",
+   "r": [
+    [
+     13,
+     28,
+     28
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "fadhkuruni",
+   "cat": "mashhura",
+   "r": [
+    [
+     2,
+     152,
+     152
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-dhikr-al-kathir",
+   "cat": "mashhura",
+   "r": [
+    [
+     33,
+     41,
+     43
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-khayr-fima-takrahun",
+   "cat": "mashhura",
+   "r": [
+    [
+     2,
+     216,
+     216
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "malik-al-mulk",
+   "cat": "mashhura",
+   "r": [
+    [
+     3,
+     26,
+     27
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "khawatim-al-imran",
+   "cat": "mashhura",
+   "r": [
+    [
+     3,
+     190,
+     200
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "khawatim-al-hashr",
+   "cat": "mashhura",
+   "r": [
+    [
+     59,
+     22,
+     24
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "khatimat-al-saffat",
+   "cat": "mashhura",
+   "r": [
+    [
+     37,
+     180,
+     182
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayat-al-isra",
+   "cat": "mashhura",
+   "r": [
+    [
+     17,
+     1,
+     1
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "ayat-al-ghar",
+   "cat": "mashhura",
+   "r": [
+    [
+     9,
+     40,
+     40
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "rahmah-lil-alamin",
+   "cat": "mashhura",
+   "r": [
+    [
+     21,
+     107,
+     107
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "khuluq-al-nabi",
+   "cat": "mashhura",
+   "r": [
+    [
+     68,
+     4,
+     4
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-uswah-al-hasanah",
+   "cat": "mashhura",
+   "r": [
+    [
+     33,
+     21,
+     21
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-ghayah-min-al-khalq",
+   "cat": "mashhura",
+   "r": [
+    [
+     51,
+     56,
+     56
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "mithqal-dharrah",
+   "cat": "mashhura",
+   "r": [
+    [
+     99,
+     7,
+     8
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-amr-bil-tartil",
+   "cat": "quran",
+   "r": [
+    [
+     73,
+     4,
+     4
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-insat-lil-quran",
+   "cat": "quran",
+   "r": [
+    [
+     7,
+     204,
+     204
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "hifz-al-quran",
+   "cat": "quran",
+   "r": [
+    [
+     15,
+     9,
+     9
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "taysir-al-quran",
+   "cat": "quran",
+   "r": [
+    [
+     54,
+     17,
+     17
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "tadabbur-al-quran",
+   "cat": "quran",
+   "r": [
+    [
+     38,
+     29,
+     29
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-quran-shifa",
+   "cat": "quran",
+   "r": [
+    [
+     17,
+     82,
+     82
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "awwal-bayt",
+   "cat": "haram",
+   "r": [
+    [
+     3,
+     96,
+     97
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "maqam-ibrahim",
+   "cat": "haram",
+   "r": [
+    [
+     2,
+     125,
+     125
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-safa-wal-marwah",
+   "cat": "haram",
+   "r": [
+    [
+     2,
+     158,
+     158
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-adhan-bil-hajj",
+   "cat": "haram",
+   "r": [
+    [
+     22,
+     27,
+     27
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "al-hajj-wal-umrah",
+   "cat": "haram",
+   "r": [
+    [
+     2,
+     196,
+     197
+    ]
+   ],
+   "h": []
+  },
+  {
+   "slug": "tahwil-al-qiblah",
+   "cat": "haram",
+   "r": [
+    [
+     2,
+     144,
+     144
+    ]
+   ],
+   "h": []
+  }
+ ]
+}
