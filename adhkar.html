@@ -376,7 +376,7 @@ html[data-hf="s"] .tx[lang="ar"]{font:500 18.5px/1.95 var(--body)}
   }
   function shareImg(o, name, plain) {
     const W = top_, N = W.navigator, dk = root.dataset.theme === 'dark', title = o.title;
-    Promise.all([js(W, 'hadith/qr.js'), js(W, 'hadith/share.js?v=5')]).then(() => W.trShareCard(Object.assign({
+    Promise.all([js(W, 'hadith/qr.js'), js(W, 'hadith/share.js?v=6')]).then(() => W.trShareCard(Object.assign({
       logo: new URL(dk ? 'logo-dark.png?v=2' : 'logo-light.png?v=2', location.href).href, siteName: ui === 'ar' ? 'ترتيل' : 'Trtel', tagline: ui === 'ar' ? 'تلاوات من القرآن · إذاعة مباشرة' : T('title'),
       siteLabel: 'www.Trtel.Vip', radio: TRL && TRL.o && TRL.o.live }, o))).then(blob => {
       if (!blob) return plain();
