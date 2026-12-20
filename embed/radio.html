@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إذاعة ترتيل للقرآن الكريم</title><meta name="robots" content="noindex"><link rel="canonical" href="https://trtel.vip/embed.html">
+<!-- مشغّل الإذاعة للتضمين في مواقع الآخرين (2026-12-20). شرحه وكوده في embed.html.
+     مسار /embed/ مستثنى من X-Frame-Options في قاعدة Cloudflare، وما سواه من الموقع لا يُضمَّن.
+     الخيارات: ?theme=light|dark (الافتراضي حسب الجهاز) و?lang=<رمز لغة الموقع> (النصوص من ../i18n/trust/<code>.json).
+     لا يبدأ الصوت وحده، والإيقاف يقطع التحميل كليًا (قاعدة الخفة). بلا خطوط ولا سكربتات خارجية ولا تخزين. -->
+<style>:root{--bg:#fbf8f1;--fg:#1f2d3d;--mut:#6b7785;--ac:#a7822f;--btn:#1f4f7d;--on:#fff;--line:#e8e0cf}
+:root.dark{--bg:#13202c;--fg:#e8f0f9;--mut:#9fb2c6;--ac:#d6b46a;--btn:#d6b46a;--on:#13202c;--line:#26384a}
+@media (prefers-color-scheme:dark){:root:not(.light){--bg:#13202c;--fg:#e8f0f9;--mut:#9fb2c6;--ac:#d6b46a;--btn:#d6b46a;--on:#13202c;--line:#26384a}}
+html,body{margin:0;height:100%;background:transparent}
+body{font:15px/1.4 system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--fg)}
+.p{box-sizing:border-box;height:100%;min-height:72px;display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.lg{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover}
+.tx{flex:1;min-width:0}.tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.3}
+.sub{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden}
+.dot{width:8px;height:8px;border-radius:50%;background:#d33;flex:none}.on .dot{animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.25}}
+.sub a{color:var(--ac);text-decoration:none;direction:ltr;unicode-bidi:isolate}.sub a:hover{text-decoration:underline}
+button{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--btn);color:var(--on);font:600 14px system-ui,'Segoe UI',Tahoma,sans-serif;padding:10px 16px;cursor:pointer;min-height:44px}
+button svg{width:18px;height:18px;fill:currentColor}button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media (max-width:300px){.lg{display:none}button span{display:none}button{padding:10px 13px}}</style></head><body>
+<div class="p" id="p">
+ <img class="lg" src="../icon-192.png" alt="" width="48" height="48">
+ <div class="tx"><b data-t="eTitle">إذاعة ترتيل للقرآن الكريم</b>
+  <div class="sub"><span class="dot"></span><span id="st" data-t="eLive">بث مباشر</span> · <a href="https://trtel.vip/" target="_blank" rel="noopener">trtel.vip</a></div></div>
+ <button id="b" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" id="ic"><path d="M8 5v14l11-7z"/></svg><span id="bl" data-t="ePlay">استمع</span></button>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), H = document.documentElement;
+  const th = q.get('theme'); if (th === 'dark' || th === 'light') H.classList.add(th);
+  let L = (q.get('lang') || 'ar').replace(/[^a-z]/g, '') || 'ar', T = {};
+  const AR = { eTitle: 'إذاعة ترتيل للقرآن الكريم', ePlay: 'استمع', ePause: 'إيقاف', eLive: 'بث مباشر', eWait: 'جارٍ التشغيل…', eErr: 'تعذّر التشغيل، اضغط للمحاولة مرة أخرى' };
+  const t = k => T[k] || AR[k] || '';
+  const RTL = /^(ar|fa|ur|ps|he)$/, PLAY = 'M8 5v14l11-7z', STOP = 'M7 7h10v10H7z';
+  const SRC = 'https://radio.trtel.vip/aac';
+  let a = null, state = 'idle', stall = 0;
+  function ui() {
+    $('ic').firstChild.setAttribute('d', state === 'idle' || state === 'err' ? PLAY : STOP);
+    $('bl').textContent = t(state === 'idle' ? 'ePlay' : state === 'err' ? 'ePlay' : 'ePause');
+    $('st').textContent = t(state === 'wait' ? 'eWait' : state === 'err' ? 'eErr' : 'eLive');
+    $('b').setAttribute('aria-pressed', state === 'play' || state === 'wait');
+    $('p').classList.toggle('on', state === 'play');
+  }
+  function stop(s) {
+    clearTimeout(stall);
+    if (a) { a.pause(); a.removeAttribute('src'); a.load(); }   // يقطع تحميل البث فلا يستهلك شيئًا وهو متوقف
+    state = s || 'idle'; ui();
+  }
+  function play() {
+    if (!a) {
+      a = new Audio(); a.preload = 'none';
+      a.addEventListener('playing', () => { clearTimeout(stall); state = 'play'; ui(); });
+      a.addEventListener('waiting', () => { if (state !== 'play') return; clearTimeout(stall); stall = setTimeout(() => { if (state === 'play') { a.src = SRC + '?r=' + Date.now(); a.play().catch(() => stop('err')); } }, 20000); });
+      a.addEventListener('error', () => { if (state !== 'idle') stop('err'); });
+    }
+    state = 'wait'; ui();
+    a.src = SRC + '?r=' + Date.now();
+    a.play().catch(() => stop('err'));
+    clearTimeout(stall); stall = setTimeout(() => { if (state === 'wait') stop('err'); }, 25000);
+    if ('mediaSession' in navigator) try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t('eTitle'), artist: 'trtel.vip', artwork: [{ src: new URL('../icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' }] });
+      navigator.mediaSession.setActionHandler('pause', () => stop()); navigator.mediaSession.setActionHandler('play', play);
+    } catch (e) {}
+  }
+  $('b').addEventListener('click', () => state === 'play' || state === 'wait' ? stop() : play());
+  if (L !== 'ar') fetch('../i18n/trust/' + L + '.json').then(r => r.ok ? r.json() : (L = 'en', fetch('../i18n/trust/en.json').then(r => r.json())))
+    .then(d => { T = d; H.lang = L; H.dir = RTL.test(L) ? 'rtl' : 'ltr'; document.title = t('eTitle'); document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; }); ui(); }).catch(() => {});
+})();
+</script>
+</body></html>
