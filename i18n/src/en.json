@@ -203,7 +203,7 @@
   "pr_dkRate": "Times per day", "pr_dkTr": "Dhikr text", "pr_dkTrAr": "Arabic only", "pr_dkTrBoth": "Arabic with meaning", "pr_rm1": "First prayer reminder", "pr_rm2": "Second prayer reminder",
   "pr_rmD": "Get ready for prayer, before the adhan by the time you choose", "pr_rmB": "Before the adhan by", "pr_rmP": "Prayers", "pr_rmT": "Get ready for {p} prayer", "pr_rmL": "{t} left until {p}", "pr_kh": "Khatmah reminder",
   "pr_khD": "Once a week (Monday, 8 PM): where you stopped in a full recitation you started listening to and have not finished.", "pr_khT": "Continue your khatmah", "pr_khL": "You reached Surah {s}", "pr_wpA": "These notifications reach you even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send them, and deleted when you turn them off.", "pr_ncat": "Notification type", "pr_ncatD": "Reminders show even in Do Not Disturb if your phone allows reminders; regular notifications don’t.",
-  "pr_ncatR": "Reminders", "pr_ncatN": "Regular notifications", "pr_sndTone": "Sound without vibration"
+  "pr_ncatR": "Reminders", "pr_ncatN": "Regular notifications", "pr_sndTone": "Sound without vibration", "pr_ntDuck": "Lower recitation volume for notifications", "pr_ntDuckD": "When a notification arrives, the recitation gets quieter for a moment, then returns. When off, the volume stays as it is."
  },
  "m": {
     "zm": "Text size", "zmOut": "Smaller", "zmIn": "Larger", "barShow": "Show toolbar",

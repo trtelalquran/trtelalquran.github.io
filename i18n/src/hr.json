@@ -121,7 +121,7 @@
   "pr_dkRate": "Koliko puta dnevno", "pr_dkTr": "Tekst zikra", "pr_dkTrAr": "Samo arapski", "pr_dkTrBoth": "Arapski sa značenjem", "pr_rm1": "Prvi podsjetnik prije molitve", "pr_rm2": "Drugi podsjetnik prije molitve",
   "pr_rmD": "Pripremite se za molitvu, prije ezana u vrijeme koje odaberete", "pr_rmB": "Prije ezana za", "pr_rmP": "Molitve", "pr_rmT": "Pripremite se za {p} namaz", "pr_rmL": "Još {t} do ezana: {p}", "pr_kh": "Podsjetnik na hatmu",
   "pr_khD": "Jednom tjedno (ponedjeljak, 20:00): dokle ste stigli u cjelovitom učenju koje ste počeli slušati, a niste završili.", "pr_khT": "Nastavite svoju hatmu", "pr_khL": "Stigli ste do sure {s}", "pr_wpA": "Ove obavijesti stižu vam i nakon što zatvorite stranicu i preglednik. Kako bi bile poslane, adresa za obavijesti vašeg preglednika i vaš grad čuvaju se na poslužitelju Tartila i brišu se kada ih isključite.", "pr_ncat": "Vrsta obavijesti", "pr_ncatD": "Podsjetnici se prikazuju i u načinu „Ne uznemiravaj“ ako telefon dopušta podsjetnike; obične obavijesti ne.",
-  "pr_ncatR": "Podsjetnici", "pr_ncatN": "Obične obavijesti", "pr_sndTone": "Zvuk bez vibracije"
+  "pr_ncatR": "Podsjetnici", "pr_ncatN": "Obične obavijesti", "pr_sndTone": "Zvuk bez vibracije", "pr_ntDuck": "Stišaj učenje kod obavijesti", "pr_ntDuckD": "Kad stigne obavijest, učenje se na trenutak stiša, a zatim se vrati. Kad je isključeno, glasnoća ostaje ista."
  },
  "m": {
     "zm": "Veličina teksta", "zmOut": "Manje", "zmIn": "Veće", "barShow": "Prikaži traku",

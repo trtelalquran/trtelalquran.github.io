@@ -121,7 +121,7 @@
   "pr_dkRate": "Sau nawa a rana", "pr_dkTr": "Rubutun zikiri", "pr_dkTrAr": "Larabci kawai", "pr_dkTrBoth": "Larabci tare da ma’ana", "pr_rm1": "Tunatarwa ta farko kafin sallah", "pr_rm2": "Tunatarwa ta biyu kafin sallah",
   "pr_rmD": "Shirya don sallah, kafin kiran sallah da lokacin da ka zaɓa", "pr_rmB": "Kafin kiran sallah da", "pr_rmP": "Salloli", "pr_rmT": "Shirya don sallar {p}", "pr_rmL": "Saura {t} zuwa kiran sallar {p}", "pr_kh": "Tunatarwar sauka",
   "pr_khD": "Sau ɗaya a mako (Litinin, ƙarfe 8 na dare): inda kuka kai a cikakken karatun da kuka fara saurara ba ku gama ba.", "pr_khT": "Ci gaba da saukarku", "pr_khL": "Kun kai Suratu {s}", "pr_wpA": "Waɗannan sanarwoyin za su riske ku ko da kun rufe shafin da burauzar. Don aiko su, ana adana adireshin sanarwar burauzarku da garinku a sabar Tartil, kuma ana goge su idan kun kashe su.", "pr_ncat": "Nau’in sanarwa", "pr_ncatD": "Tunatarwa na bayyana ko a yanayin «Kada a dame ni» idan wayarku ta ba da izinin tunatarwa; sanarwa ta yau da kullum ba ta bayyana.",
-  "pr_ncatR": "Tunatarwa", "pr_ncatN": "Sanarwa ta yau da kullum", "pr_sndTone": "Sauti ba tare da girgiza ba"
+  "pr_ncatR": "Tunatarwa", "pr_ncatN": "Sanarwa ta yau da kullum", "pr_sndTone": "Sauti ba tare da girgiza ba", "pr_ntDuck": "Rage sautin karatu idan sanarwa ta zo", "pr_ntDuckD": "Idan sanarwa ta zo, sautin karatu zai ragu na ɗan lokaci sannan ya dawo. Idan a kashe yake, sautin zai kasance yadda yake."
  },
  "m": {
     "zm": "Girman rubutu", "zmOut": "Ƙarami", "zmIn": "Babba", "barShow": "Nuna sandar kayan aiki",

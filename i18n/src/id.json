@@ -120,7 +120,7 @@
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab saja", "pr_dkTrBoth": "Arab dengan arti", "pr_rm1": "Pengingat pertama sebelum salat", "pr_rm2": "Pengingat kedua sebelum salat",
   "pr_rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Salat", "pr_rmT": "Bersiaplah untuk salat {p}", "pr_rmL": "{t} lagi menuju azan {p}", "pr_kh": "Pengingat khatam",
   "pr_khD": "Seminggu sekali (Senin, pukul 20.00): sampai mana Anda dalam tilawah lengkap yang mulai Anda dengarkan dan belum selesai.", "pr_khT": "Lanjutkan khatam Anda", "pr_khL": "Anda sudah sampai di Surah {s}", "pr_wpA": "Notifikasi ini tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkannya.", "pr_ncat": "Jenis notifikasi", "pr_ncatD": "Pengingat tetap muncul saat mode Jangan Ganggu jika ponsel Anda mengizinkan pengingat; notifikasi biasa tidak.",
-  "pr_ncatR": "Pengingat", "pr_ncatN": "Notifikasi biasa", "pr_sndTone": "Suara tanpa getar"
+  "pr_ncatR": "Pengingat", "pr_ncatN": "Notifikasi biasa", "pr_sndTone": "Suara tanpa getar", "pr_ntDuck": "Kecilkan suara tilawah saat ada notifikasi", "pr_ntDuckD": "Saat notifikasi masuk, suara tilawah mengecil sesaat lalu kembali. Jika dimatikan, volume tetap seperti semula."
  },
  "m": {
     "zm": "Ukuran teks", "zmOut": "Perkecil", "zmIn": "Perbesar", "barShow": "Tampilkan bilah",

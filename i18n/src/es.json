@@ -199,7 +199,7 @@
     "pr_dkRate": "Veces al día", "pr_dkTr": "Texto del dhikr", "pr_dkTrAr": "Solo árabe", "pr_dkTrBoth": "Árabe con significado", "pr_rm1": "Primer recordatorio antes de la oración", "pr_rm2": "Segundo recordatorio antes de la oración",
     "pr_rmD": "Prepárate para la oración, antes del adhan con la antelación que elijas", "pr_rmB": "Antes del adhan:", "pr_rmP": "Oraciones", "pr_rmT": "Prepárate para la oración de {p}", "pr_rmL": "Faltan {t} para {p}", "pr_kh": "Recordatorio del jatm",
     "pr_khD": "Una vez por semana (lunes, 20:00): por dónde vas en una recitación completa que empezaste a escuchar y no has terminado.", "pr_khT": "Continúa tu jatm", "pr_khL": "Has llegado a la sura {s}", "pr_wpA": "Estas notificaciones te llegan aunque cierres el sitio y el navegador. Para enviarlas, la dirección de notificaciones de tu navegador y tu ciudad se guardan en el servidor de Tartil y se borran cuando las desactivas.", "pr_ncat": "Tipo de notificación", "pr_ncatD": "Los recordatorios se muestran incluso en «No molestar» si tu teléfono permite recordatorios; las notificaciones normales, no.",
-    "pr_ncatR": "Recordatorios", "pr_ncatN": "Notificaciones normales", "pr_sndTone": "Sonido sin vibración"
+    "pr_ncatR": "Recordatorios", "pr_ncatN": "Notificaciones normales", "pr_sndTone": "Sonido sin vibración", "pr_ntDuck": "Bajar la recitación con las notificaciones", "pr_ntDuckD": "Cuando llega una notificación, la recitación baja un momento y luego vuelve. Si está desactivado, el volumen no cambia."
   },
   "m": {
     "zm": "Tamaño del texto", "zmOut": "Más pequeño", "zmIn": "Más grande", "barShow": "Mostrar barra",

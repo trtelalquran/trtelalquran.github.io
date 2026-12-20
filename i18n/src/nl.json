@@ -200,7 +200,7 @@
   "pr_dkRate": "Aantal keer per dag", "pr_dkTr": "Dhikr-tekst", "pr_dkTrAr": "Alleen Arabisch", "pr_dkTrBoth": "Arabisch met betekenis", "pr_rm1": "Eerste gebedsherinnering", "pr_rm2": "Tweede gebedsherinnering",
   "pr_rmD": "Maak je klaar voor het gebed, vóór de adhan op het gekozen tijdstip", "pr_rmB": "Vóór de adhan met", "pr_rmP": "Gebeden", "pr_rmT": "Maak je klaar voor het {p}-gebed", "pr_rmL": "Nog {t} tot de adhan van {p}", "pr_kh": "Khatma-herinnering",
   "pr_khD": "Eén keer per week (maandag, 20.00 uur): waar je bent in een volledige recitatie die je bent gaan beluisteren en nog niet hebt afgemaakt.", "pr_khT": "Ga verder met je khatma", "pr_khL": "Je bent bij soera {s} aangekomen", "pr_wpA": "Deze meldingen bereiken je ook nadat je de site en de browser hebt gesloten. Om ze te versturen worden het meldingsadres van je browser en je stad bewaard op de server van Tartil, en verwijderd wanneer je ze uitzet.", "pr_ncat": "Soort melding", "pr_ncatD": "Herinneringen verschijnen ook bij Niet storen als je telefoon herinneringen toestaat; gewone meldingen niet.",
-  "pr_ncatR": "Herinneringen", "pr_ncatN": "Gewone meldingen", "pr_sndTone": "Geluid zonder trillen"
+  "pr_ncatR": "Herinneringen", "pr_ncatN": "Gewone meldingen", "pr_sndTone": "Geluid zonder trillen", "pr_ntDuck": "Recitatie zachter bij meldingen", "pr_ntDuckD": "Als er een melding binnenkomt, wordt de recitatie even zachter en daarna weer normaal. Als dit uit staat, blijft het volume gelijk."
  },
  "m": {
     "zm": "Tekstgrootte", "zmOut": "Kleiner", "zmIn": "Groter", "barShow": "Balk tonen",

@@ -122,7 +122,7 @@
   "pr_dkRate": "Kuniga necha marta", "pr_dkTr": "Zikr matni", "pr_dkTrAr": "Faqat arabcha", "pr_dkTrBoth": "Arabcha va ma’nosi", "pr_rm1": "Namozdan oldingi birinchi eslatma", "pr_rm2": "Namozdan oldingi ikkinchi eslatma",
   "pr_rmD": "Namozga tayyorlaning, azondan oldin siz tanlagan vaqtda", "pr_rmB": "Azondan oldin", "pr_rmP": "Namozlar", "pr_rmT": "{p} namoziga tayyorlaning", "pr_rmL": "{p} azonigacha {t} qoldi", "pr_kh": "Xatm eslatmasi",
   "pr_khD": "Haftada bir marta (dushanba, soat 20:00): tinglashni boshlab, tugatmagan to‘liq qiroatingizda qayergacha yetganingiz.", "pr_khT": "Xatmingizni davom ettiring", "pr_khL": "{s} surasiga yetdingiz", "pr_wpA": "Sayt va brauzerni yopsangiz ham bu bildirishnomalar sizga yetib boradi. Ularni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Tartil serverida saqlanadi va ularni o‘chirganingizda o‘chiriladi.", "pr_ncat": "Bildirishnoma turi", "pr_ncatD": "Telefoningiz eslatmalarga ruxsat bersa, eslatmalar «Bezovta qilinmasin» rejimida ham ko‘rinadi; oddiy bildirishnomalar ko‘rinmaydi.",
-  "pr_ncatR": "Eslatmalar", "pr_ncatN": "Oddiy bildirishnomalar", "pr_sndTone": "Tebranishsiz ovoz"
+  "pr_ncatR": "Eslatmalar", "pr_ncatN": "Oddiy bildirishnomalar", "pr_sndTone": "Tebranishsiz ovoz", "pr_ntDuck": "Bildirishnomalarda tilovat ovozini pasaytirish", "pr_ntDuckD": "Bildirishnoma kelganda tilovat ovozi bir lahzaga pasayadi, keyin qaytadi. O‘chiq bo‘lsa, ovoz o‘zgarmaydi."
  },
  "m": {
     "zm": "Matn oʻlchami", "zmOut": "Kichraytirish", "zmIn": "Kattalashtirish", "barShow": "Panelni koʻrsatish",

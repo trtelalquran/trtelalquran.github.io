@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="タルティール">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/ja.js?v=5354e0d6"></script>
+<script src="../i18n/ja.js?v=3854b307"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -1250,7 +1250,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let PLAY = null, STN = null, LISTS = null;
   const st = { station: 'trtel', choice: { nabawi: 0, tarawih: 0 }, list: '', listName: '' };
   const SRC = {};
-  let cur = null, wantPlay = false, switching = false, loaded = null;
+  let cur = null, wantPlay = false, switching = false, loaded = null, loadAt = 0;
   const jsonBad = {}; let pendId = null, shuf = false;   // المحطة المحفوظة التي تنتظر stations.json، والتشغيل العشوائي (2026-12-13)
   // المصاحف غير المكتملة داخل «تلاوات المسجد النبوي» بعد المصاحف الكاملة، ومصدرها وموضعها نفس قائمتها في تبويب القرّاء (2026-12-13)
   const PART = () => LISTS ? (LISTS.partial || []).filter(x => x && x.m3u) : [];
@@ -1431,7 +1431,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   }
   function load(i, offset) {
     relayCheck();
-    cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
+    cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true; loadAt = Date.now();
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
     if (cur.key === 'fav') store.set('favu', cur.items[i].u);
     saveLast(); khSave();
@@ -2120,7 +2120,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     audio.addEventListener('play', () => { shellPl = Date.now(); });
     window.__trtelN = n => { oN(n); eachF(w => { if (w.__trtelN) w.__trtelN(Object.assign({}, n)); });
       if (!n || !n.pw || !n.k) return;
-      if (!audio.paused && old(shellPl) && K(audio.src) !== n.k) { wantPlay = false; audio.pause(); }
+      // بعد «التالية» تصل حالة المشغّل القديمة قبل أن يبدأ الجديدة: لا تُعدّ تلاوة أخرى، وإلا توقف العنصر وعلق زر التالية (2026-12-20)
+      if (!audio.paused && old(shellPl) && old(loadAt) && K(audio.src) !== n.k) { wantPlay = false; audio.pause(); }
       eachF((w, d) => { if (old(d.__pl)) d.querySelectorAll('audio').forEach(a => { if (!a.paused && w.TrtelApp && w.TrtelApp.keyOf(a.src) !== n.k) a.pause(); }); }); };
     if (oD) window.__trtelD = x => { oD(x); eachF(w => { if (w.__trtelD) w.__trtelD(x); }); }; }
   Object.keys(FR).forEach(k => { const f = $(FR[k][0]); f.addEventListener('load', () => {
@@ -2382,6 +2383,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=ee49168e" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=28" defer></script>
+<script src="../prayer/prayer.js?v=29" defer></script>
 </body>
 </html>

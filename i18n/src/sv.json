@@ -200,7 +200,7 @@
   "pr_dkRate": "Antal gånger per dag", "pr_dkTr": "Dhikr-text", "pr_dkTrAr": "Endast arabiska", "pr_dkTrBoth": "Arabiska med betydelse", "pr_rm1": "Första bönepåminnelsen", "pr_rm2": "Andra bönepåminnelsen",
   "pr_rmD": "Gör dig redo för bönen, före adhan vid den tid du väljer", "pr_rmB": "Före adhan med", "pr_rmP": "Böner", "pr_rmT": "Gör dig redo för {p}-bönen", "pr_rmL": "{t} kvar till adhan för {p}", "pr_kh": "Påminnelse om khatm",
   "pr_khD": "En gång i veckan (måndag kl. 20): var du är i en hel recitation som du har börjat lyssna på och inte avslutat.", "pr_khT": "Fortsätt din khatm", "pr_khL": "Du har kommit till sura {s}", "pr_wpA": "De här aviseringarna når dig även efter att du har stängt webbplatsen och webbläsaren. För att skicka dem sparas webbläsarens aviseringsadress och din stad på Tartils server, och raderas när du stänger av dem.", "pr_ncat": "Typ av avisering", "pr_ncatD": "Påminnelser visas även i Stör ej om telefonen tillåter påminnelser; vanliga aviseringar gör det inte.",
-  "pr_ncatR": "Påminnelser", "pr_ncatN": "Vanliga aviseringar", "pr_sndTone": "Ljud utan vibration"
+  "pr_ncatR": "Påminnelser", "pr_ncatN": "Vanliga aviseringar", "pr_sndTone": "Ljud utan vibration", "pr_ntDuck": "Sänk reciteringen vid aviseringar", "pr_ntDuckD": "När en avisering kommer blir reciteringen tystare en kort stund och återgår sedan. När det är av är volymen oförändrad."
  },
  "m": {
     "zm": "Textstorlek", "zmOut": "Mindre", "zmIn": "Större", "barShow": "Visa verktygsfältet",

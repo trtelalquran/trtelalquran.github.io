@@ -117,7 +117,7 @@ T12 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i
 K13 = ['kh', 'khD', 'khT', 'khL', 'wpA']
 T13 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_kh.json'), encoding='utf-8'))
 # نوع إشعارات الصلاة: تذكيرات أو عادية (2026-12-20، ترجمة ثم مراجعة ثانية مستقلة): من i18n_ncat.json
-K14 = ['ncat', 'ncatD', 'ncatR', 'ncatN', 'sndTone']   # sndTone: نغمة بلا اهتزاز (2026-12-20)
+K14 = ['ncat', 'ncatD', 'ncatR', 'ncatN', 'sndTone', 'ntDuck', 'ntDuckD']   # sndTone: نغمة بلا اهتزاز (2026-12-20)
 T14 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_ncat.json'), encoding='utf-8'))
 import re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')

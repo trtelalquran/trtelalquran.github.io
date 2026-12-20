@@ -120,7 +120,7 @@
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab sahaja", "pr_dkTrBoth": "Arab dengan makna", "pr_rm1": "Peringatan pertama sebelum solat", "pr_rm2": "Peringatan kedua sebelum solat",
   "pr_rmD": "Bersedia untuk solat, sebelum azan pada masa yang anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Solat", "pr_rmT": "Bersedia untuk solat {p}", "pr_rmL": "{t} lagi sebelum azan {p}", "pr_kh": "Peringatan khatam",
   "pr_khD": "Seminggu sekali (Isnin, 8 malam): di mana anda berada dalam bacaan penuh yang anda mula dengar dan belum selesai.", "pr_khT": "Teruskan khatam anda", "pr_khL": "Anda telah sampai ke Surah {s}", "pr_wpA": "Pemberitahuan ini tetap sampai kepada anda walaupun laman dan pelayar telah ditutup. Untuk menghantarnya, alamat pemberitahuan pelayar anda dan bandar anda disimpan di pelayan Tartil, dan dipadam apabila anda mematikannya.", "pr_ncat": "Jenis pemberitahuan", "pr_ncatD": "Peringatan tetap muncul dalam mod Jangan Ganggu jika telefon anda membenarkan peringatan; pemberitahuan biasa tidak.",
-  "pr_ncatR": "Peringatan", "pr_ncatN": "Pemberitahuan biasa", "pr_sndTone": "Bunyi tanpa getaran"
+  "pr_ncatR": "Peringatan", "pr_ncatN": "Pemberitahuan biasa", "pr_sndTone": "Bunyi tanpa getaran", "pr_ntDuck": "Kecilkan bunyi bacaan semasa pemberitahuan", "pr_ntDuckD": "Apabila pemberitahuan tiba, bunyi bacaan dikecilkan seketika lalu kembali seperti biasa. Jika dimatikan, kelantangan kekal seperti biasa."
  },
  "m": {
     "zm": "Saiz teks", "zmOut": "Kecilkan", "zmIn": "Besarkan", "barShow": "Tunjukkan bar",

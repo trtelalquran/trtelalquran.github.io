@@ -200,7 +200,7 @@
     "pr_dkRate": "Nombre de fois par jour", "pr_dkTr": "Texte du dhikr", "pr_dkTrAr": "Arabe uniquement", "pr_dkTrBoth": "Arabe avec le sens", "pr_rm1": "Premier rappel avant la prière", "pr_rm2": "Deuxième rappel avant la prière",
     "pr_rmD": "Préparez-vous à la prière, avant l’adhan selon le délai que vous choisissez", "pr_rmB": "Avant l’adhan :", "pr_rmP": "Prières", "pr_rmT": "Préparez-vous pour la prière : {p}", "pr_rmL": "Encore {t} avant {p}", "pr_kh": "Rappel de la khatma",
     "pr_khD": "Une fois par semaine (lundi, 20 h) : où vous en êtes dans une récitation complète que vous avez commencé à écouter sans la terminer.", "pr_khT": "Poursuivez votre khatma", "pr_khL": "Vous êtes arrivé à la sourate {s}", "pr_wpA": "Ces notifications vous parviennent même après la fermeture du site et du navigateur. Pour les envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Tartil, puis supprimées lorsque vous les désactivez.", "pr_ncat": "Type de notification", "pr_ncatD": "Les rappels s’affichent même en mode « Ne pas déranger » si votre téléphone autorise les rappels ; les notifications normales, non.",
-    "pr_ncatR": "Rappels", "pr_ncatN": "Notifications normales", "pr_sndTone": "Son sans vibration"
+    "pr_ncatR": "Rappels", "pr_ncatN": "Notifications normales", "pr_sndTone": "Son sans vibration", "pr_ntDuck": "Baisser la récitation lors des notifications", "pr_ntDuckD": "À l’arrivée d’une notification, la récitation baisse un instant, puis revient. Désactivé, le volume reste inchangé."
   },
   "m": {
     "zm": "Taille du texte", "zmOut": "Plus petit", "zmIn": "Plus grand", "barShow": "Afficher la barre",
