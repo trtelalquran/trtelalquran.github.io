@@ -2,11 +2,16 @@
 <title>إذاعة ترتيل للقرآن الكريم</title><meta name="robots" content="noindex"><link rel="canonical" href="https://trtel.vip/embed.html">
 <!-- مشغّل الإذاعة للتضمين في مواقع الآخرين (2026-12-20). شرحه وكوده في embed.html.
      مسار /embed/ مستثنى من X-Frame-Options في قاعدة Cloudflare، وما سواه من الموقع لا يُضمَّن.
-     الخيارات: ?theme=light|dark (الافتراضي حسب الجهاز) و?lang=<رمز لغة الموقع> (النصوص من ../i18n/trust/<code>.json).
+     الخيارات: ?theme=paper|blue|dark|black|clear|clearl (الافتراضي ورقي أو داكن حسب الجهاز؛ clear شفاف بنص داكن وclearl بنص فاتح، بلا شعار ولا ألوان) و?lang=<رمز لغة الموقع> (النصوص من ../i18n/trust/<code>.json).
      لا يبدأ الصوت وحده، والإيقاف يقطع التحميل كليًا (قاعدة الخفة). بلا خطوط ولا سكربتات خارجية ولا تخزين. -->
-<style>:root{--bg:#fbf8f1;--fg:#1f2d3d;--mut:#6b7785;--ac:#a7822f;--btn:#1f4f7d;--on:#fff;--line:#e8e0cf}
-:root.dark{--bg:#13202c;--fg:#e8f0f9;--mut:#9fb2c6;--ac:#d6b46a;--btn:#d6b46a;--on:#13202c;--line:#26384a}
-@media (prefers-color-scheme:dark){:root:not(.light){--bg:#13202c;--fg:#e8f0f9;--mut:#9fb2c6;--ac:#d6b46a;--btn:#d6b46a;--on:#13202c;--line:#26384a}}
+<style>:root{--bg:#f5efe2;--fg:#22303f;--mut:#7d6f52;--ac:#a8873a;--btn:#22303f;--on:#f5efe2;--line:#dccfae}
+:root.dark{--bg:#0f1a26;--fg:#e9e2d0;--mut:#8fa3b8;--ac:#c9a35a;--btn:#c9a35a;--on:#0f1a26;--line:#23344a}
+@media (prefers-color-scheme:dark){:root:not([class]){--bg:#0f1a26;--fg:#e9e2d0;--mut:#8fa3b8;--ac:#c9a35a;--btn:#c9a35a;--on:#0f1a26;--line:#23344a}}
+:root.blue{--bg:#eef3f8;--fg:#13243a;--mut:#56677c;--ac:#2f5f8f;--btn:#2f5f8f;--on:#fff;--line:#c5d6e8}
+:root.black{--bg:#000;--fg:#e2e2e2;--mut:#8f8f8f;--ac:#cfcfcf;--btn:#e2e2e2;--on:#000;--line:#262626}
+:root.clear{--bg:transparent;--fg:#1a1a1a;--mut:#555;--ac:#1a1a1a;--btn:#1a1a1a;--on:#fff;--line:rgba(0,0,0,.18)}
+:root.clearl{--bg:transparent;--fg:#fff;--mut:rgba(255,255,255,.78);--ac:#fff;--btn:#fff;--on:#111;--line:rgba(255,255,255,.3)}
+:root.clear .lg,:root.clearl .lg{display:none}:root.clear .dot,:root.clearl .dot{background:currentColor}
 html,body{margin:0;height:100%;background:transparent}
 body{font:15px/1.4 system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--fg)}
 .p{box-sizing:border-box;height:100%;min-height:72px;display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -28,7 +33,8 @@ button svg{width:18px;height:18px;fill:currentColor}button:focus-visible{outline
 <script>
 (() => {
   const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), H = document.documentElement;
-  const th = q.get('theme'); if (th === 'dark' || th === 'light') H.classList.add(th);
+  // paper|blue|dark|black مظاهر الموقع، وclear|clearl شفاف بلا ألوان ترتيل (نص داكن|فاتح) ليأخذ هوية الموقع المضيف؛ light اسم قديم لـpaper
+  const th = q.get('theme'); if (/^(paper|light|blue|dark|black|clear|clearl)$/.test(th)) H.classList.add(th === 'light' ? 'paper' : th);
   let L = (q.get('lang') || 'ar').replace(/[^a-z]/g, '') || 'ar', T = {};
   const AR = { eTitle: 'إذاعة ترتيل للقرآن الكريم', ePlay: 'استمع', ePause: 'إيقاف', eLive: 'بث مباشر', eWait: 'جارٍ التشغيل…', eErr: 'تعذّر التشغيل، اضغط للمحاولة مرة أخرى' };
   const t = k => T[k] || AR[k] || '';
