@@ -6,10 +6,10 @@ name: AI translate
 # يحتاج سرّ ANTHROPIC_API_KEY (سرّ المنظمة)؛ بدونه يكتفي بعرض الناقص. سقف الجولة 3$.
 on:
   pull_request:
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json']
   push:
     branches: [main]
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json']
   workflow_dispatch:
 permissions:
   contents: write

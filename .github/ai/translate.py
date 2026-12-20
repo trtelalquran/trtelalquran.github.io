@@ -23,7 +23,8 @@ ROOT = os.getcwd()
 LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif.json', 'prayer/i18n_rem.json',
             'prayer/i18n_dk.json', 'adhkar/i18n_sm.json',
             'i18n/clip_meta.json',  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
-            'i18n/trust.json']  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
+            'i18n/trust.json',  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
+            'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
 # مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
 # اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا
 ANDROID_SKIP = {'app_name'}
@@ -226,6 +227,10 @@ Rules:
 
 Placeholders in the clip-publishing templates (cm*): {s} = surah name, {v} = one verse number or a range such as 1-7,
 {r} = the reciter's name, always a male reciter, inserted as-is (nominative). Word the sentence so it stays correct with these.
+Famous-verses pages (ayat/i18n.json): "n.*" items are descriptive page titles for a verse or passage (e.g. "The verse of light"),
+not Quranic wording, so translate them; use the established name in that language where one exists (Ayat al-Kursi...).
+There {n} = that title, {ref} = a reference such as "Surah Al-Baqarah, verse 255", {s} = the surah name already including the
+word for "Surah", {v} = a verse number or range.
 """
 
 SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Tartil" (ترتيل), a Quran recitation
@@ -238,6 +243,10 @@ A wording choice you have already resolved yourself goes in "items", not in "uns
 
 Placeholders in the clip-publishing templates (cm*): {s} = surah name, {v} = one verse number or a range such as 1-7,
 {r} = the reciter's name, always a male reciter, inserted as-is (nominative). Word the sentence so it stays correct with these.
+Famous-verses pages (ayat/i18n.json): "n.*" items are descriptive page titles for a verse or passage (e.g. "The verse of light"),
+not Quranic wording, so translate them; use the established name in that language where one exists (Ayat al-Kursi...).
+There {n} = that title, {ref} = a reference such as "Surah Al-Baqarah, verse 255", {s} = the surah name already including the
+word for "Surah", {v} = a verse number or range.
 """
 
 SCHEMA = {
