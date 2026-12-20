@@ -1,5 +1,5 @@
 {
- "s_fix": {"7": "Al-A'raf", "13": "Al-Ra'd", "21": "Al-Anbiya'", "32": "Al-Sajdah", "37": "Al-Saffat", "61": "Al-Saff", "69": "Al-Haqqah", "97": "Al-Qadr", "98": "Al-Bayyinah"},
+ "s_fix": {"7": "Al-A'raf", "13": "Al-Ra'd", "69": "Al-Haqqah", "97": "Al-Qadr"},
  "name": "Tiếng Việt", "dir": "ltr", "loc": "vi-VN", "script": "latin",
  "t": {
     "adT": "Du‘a và Zikir", "adPh": "Tìm theo từ hoặc theo nghĩa", "adNone": "Không có kết quả", "adCnt": "Bộ đếm", "adFree": "Bộ đếm tự do", "adTarget": "Số lần", "adReset": "Đặt lại", "adNoLim": "Không giới hạn", "adTap": "Chạm vào bất kỳ đâu để đếm", "adSnd": "Âm báo khi đủ số lần", "adSrc": "Nguồn: “Hisn al-Muslim” của Sheikh Sa‘id ibn Ali ibn Wahf al-Qahtani, và Bách khoa toàn thư Hadith của Nabi", "adHisn": "Nguồn: Hisn al-Muslim", "adEnc": "Từ Bách khoa toàn thư Hadith của Nabi", "adShL": "Chia sẻ lời zikir", "adTop": "Lên đầu trang", "hfN": "Phông naskh", "hfS": "Phông thường", "adMean": "Khớp theo nghĩa", "adMor": "Lời tụng niệm buổi sáng", "adEve": "Lời tụng niệm buổi chiều", "adNow": "Bây giờ", "adOk": "Xong", "adSkip": "Bỏ qua", "adTapR": "Chạm vào vòng tròn mỗi lần", "adFin": "Cầu xin Allah chấp nhận từ bạn", "adAgain": "Từ đầu",

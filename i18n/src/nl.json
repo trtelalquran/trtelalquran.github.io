@@ -1,5 +1,5 @@
 {
- "s_fix": {"1": "Al-Faatiha", "2": "Al-Baqarah", "4": "An-Nisa", "5": "Al-Maidah", "6": "Al-Anaam", "7": "Al-Araf", "8": "Al-Anfaal", "9": "At-Tauba", "13": "Ar-Rad", "15": "Al-Hidjr", "16": "An-Nahl", "17": "Al-Israa", "18": "Al-Kahf", "21": "Al-Anbi'jaa", "83": "Al-Motaffifien", "110": "An-Nasr", "114": "An-Naas"},
+ "s_fix": {"1": "Al-Faatiha", "2": "Al-Baqarah", "4": "An-Nisa", "9": "At-Tauba", "13": "Ar-Rad", "15": "Al-Hidjr", "17": "Al-Israa", "18": "Al-Kahf"},
  "name": "Nederlands",
  "dir": "ltr",
  "loc": "nl-NL",

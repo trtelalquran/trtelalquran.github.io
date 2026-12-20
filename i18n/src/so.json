@@ -1,5 +1,5 @@
 {
- "s_fix": {"15": "Al-xijr", "22": "Al-xajj", "23": "Al-mu'minuun", "25": "Al-furqaan", "28": "Al-qasas", "42": "Ash-shuura", "48": "Al-fatx", "49": "Al-xujuraat", "56": "Al-waaqicah", "57": "Al-xadiid", "60": "Al-mumtaxinah", "104": "Al-humazah"},
+ "s_fix": {"22": "Al-xajj", "23": "Al-mu'minuun", "25": "Al-furqaan", "48": "Al-fatx", "56": "Al-waaqicah", "57": "Al-xadiid", "60": "Al-mumtaxinah", "104": "Al-humazah"},
  "name": "Soomaali", "dir": "ltr", "loc": "so-SO", "script": "latin",
  "t": {
     "adT": "Ducooyin iyo Adkaar", "adPh": "Ku raadi eray ama macne", "adNone": "Natiijo ma jirto", "adCnt": "Tiriye", "adFree": "Tiriye xor ah", "adTarget": "Tirada", "adReset": "Dib u bilow", "adNoLim": "Xad la’aan", "adTap": "Taabo meel kasta si aad u tiriso", "adSnd": "Cod marka tirada la gaaro", "adSrc": "Ilaha: «Xisnul Muslim» ee Sheekh Saciid bin Cali bin Wahf al-Qaxdaani, iyo Mawsuucada Axaadiista Nabiga", "adHisn": "Isha: Xisnul Muslim", "adEnc": "Laga soo qaaday Mawsuucada Axaadiista Nabiga", "adShL": "La wadaag dikriga", "adTop": "Ku noqo xagga sare", "hfN": "Far naskh", "hfS": "Far caadi ah", "adMean": "Wuxuu u dhigmaa macnaha", "adMor": "Adkaarta subaxda", "adEve": "Adkaarta galabta", "adNow": "Hadda", "adOk": "Dhammee", "adSkip": "Ka bood", "adTapR": "Taabo goobada mar kasta", "adFin": "Alle ha kaa aqbalo", "adAgain": "Dib u bilow",

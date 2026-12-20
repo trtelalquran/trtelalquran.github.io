@@ -1,5 +1,4 @@
 {
- "s_fix": {"39": "Ez Zumer", "69": "El Hakka", "74": "El Muddethir"},
  "name": "Shqip", "dir": "ltr", "loc": "sq-AL", "script": "latin",
  "t": {
     "adT": "Lutje dhe dhikre", "adPh": "Kërko me fjalë ose kuptim", "adNone": "Nuk ka rezultate", "adCnt": "Numërues", "adFree": "Numërues i lirë", "adTarget": "Numri", "adReset": "Rivendos", "adNoLim": "Pa kufi", "adTap": "Prek kudo për të numëruar", "adSnd": "Tingull kur arrihet numri", "adSrc": "Burimet: “Hisnul-Muslim” i shejh Seid ibn Ali ibn Vehf el-Kahtanit dhe Enciklopedia e haditheve profetike", "adHisn": "Burimi: Hisnul-Muslim", "adEnc": "Nga Enciklopedia e haditheve profetike", "adShL": "Shpërndaje dhikrin", "adTop": "Kthehu në krye", "hfN": "Shkronja nesh", "hfS": "Shkronja e thjeshtë", "adMean": "Përputhet me kuptimin", "adMor": "Dhikret e mëngjesit", "adEve": "Dhikret e mbrëmjes", "adNow": "Tani", "adOk": "U krye", "adSkip": "Kapërce", "adTapR": "Prekni rrethin çdo herë", "adFin": "Allahu jua pranoftë", "adAgain": "Nga fillimi",
