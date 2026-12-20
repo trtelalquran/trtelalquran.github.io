@@ -5,7 +5,7 @@
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
 const V = 'v11';
-try { importScripts('prayer/core.js?v=1'); } catch (e) {}   // لحساب الصلاة عند وصول إشعار الخادم
+try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=1'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
 const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
@@ -116,33 +116,92 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(swr(e));
 });
 
-/* إشعار الأذان من الموقع (2026-12-04): الضغط عليه يفتح الموقع أو يعيد تبويبه المفتوح */
+/* إشعار الأذان من الموقع (2026-12-04): الضغط عليه يفتح الموقع أو يعيد تبويبه المفتوح؛
+   وإشعار فيه رابط (أذكار الصباح والمساء، آية الجمعة في المصحف) يفتح الرابط (2026-12-20) */
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const url = e.notification.data && e.notification.data.url;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
     const w = l.find(c => c.url.startsWith(BASE));
-    return w ? w.focus() : self.clients.openWindow(BASE);
+    if (!url) return w ? w.focus() : self.clients.openWindow(BASE);
+    return w && w.navigate ? w.focus().then(c => c.navigate(url)).catch(() => self.clients.openWindow(url)) : self.clients.openWindow(url);
   }));
 });
 
-/* إشعار الأذان من خادم ترتيل والموقع مغلق (2026-12-04): الرسالة بلا محتوى، والنص يُبنى هنا بلغة المستخدم من إعداده المحفوظ */
-self.addEventListener('push', e => {
-  e.waitUntil(caches.open(KEEP).then(c => c.match('/__prayer_push.json')).then(r => r ? r.json() : null).catch(() => null).then(cfg => {
-    const now = Date.now(), FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
-    let k = null, at = now;
-    if (cfg && self.TrtelPrayerCore) {
-      try {
-        const p = new Intl.DateTimeFormat('en-US-u-ca-gregory-nu-latn', { timeZone: cfg.tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(now));
-        const g = x => +p.find(y => y.type === x).value;
-        const ram = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: cfg.tz, month: 'numeric' }).format(new Date(now)) === '9';
-        const T = self.TrtelPrayerCore.times({ lat: cfg.lat, lng: cfg.lng, method: cfg.method, hanafi: cfg.hanafi, ramadan: ram }, g('year'), g('month'), g('day'));
-        for (const x of FIVE) if (Math.abs(T[x] - now) < 15 * 60000) { k = x; at = T[x]; }
-      } catch (err) {}
-    }
-    if (cfg && !cfg.on) return;   // أوقفه المستخدم وما زال الاشتراك قائمًا لحظة الإيقاف
+/* إشعارات خادم ترتيل والموقع مغلق: الرسالة بلا محتوى، فيحسب عامل الخدمة ما حان الآن من الأنواع التي فعّلها المستخدم
+   (prayer/events.js، المواعيد نفسها التي يرسل بها الخادم) ويبني النص بلغة المستخدم من إعداده المحفوظ في /__prayer_push.json.
+   الأذان (2026-12-04)، ومنذ 2026-12-20 أنواع التطبيق: أذكار الصباح والمساء، وفضائل القرآن، والمناسبات، وتذكير الختمة.
+   الآيات بالرسم الإملائي (prayer/notif_web.json) لأنها خارج المصحف، والنصوص والترجمات من app/notif نفسها التي في التطبيق. */
+const getJ = u => fetch(abs(u)).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => caches.match(abs(u), { ignoreSearch: true }).then(r => r ? r.json() : null)).catch(() => null);
+const SURAH = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+async function pushNote(cfg, ev, now) {
+  const ar = cfg.lang === 'ar', icon = { icon: 'icon-192.png', badge: 'icon-192.png', lang: cfg.lang || 'ar', dir: cfg.dir || 'rtl' };
+  if (ev.k === 'p') {
     let time = '';
-    try { time = new Intl.DateTimeFormat(cfg.loc, { timeZone: cfg.tz, hour: cfg.h24 ? '2-digit' : 'numeric', minute: '2-digit', hour12: !cfg.h24 }).format(new Date(at)); } catch (err) {}
-    const title = cfg && k ? cfg.title.replace('{p}', cfg.names[k]) : 'ترتيل';
-    return self.registration.showNotification(title, { body: [time, cfg && cfg.city].filter(Boolean).join(' · '), tag: 'trtel-prayer', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', lang: cfg ? cfg.lang : 'ar', dir: cfg ? cfg.dir : 'rtl' });
+    try { time = new Intl.DateTimeFormat(cfg.loc, { timeZone: cfg.tz, hour: cfg.h24 ? '2-digit' : 'numeric', minute: '2-digit', hour12: !cfg.h24 }).format(new Date(ev.at)); } catch (err) {}
+    return [cfg.title.replace('{p}', cfg.names[ev.p]), { body: [time, cfg.city].filter(Boolean).join(' · '), tag: 'trtel-prayer', renotify: true, ...icon }];
+  }
+  if (ev.k === 'k') {
+    if (!cfg.kh || !cfg.khT) return null;
+    return [cfg.khT, { body: cfg.khL.replace('{s}', cfg.kh.s) + (cfg.kh.r ? '\n' + cfg.kh.r : ''), tag: 'trtel-khatma', data: { url: cfg.home }, ...icon }];
+  }
+  const [L, X, W] = await Promise.all([getJ('app/notif/' + (cfg.code || 'ar') + '.json'), getJ('app/notif/index.json'), getJ('prayer/notif_web.json')]);
+  if (!L || !X || !W) return null;
+  const range = e => e[1] === e[2] ? '' + e[1] : e[1] + '-' + e[2];
+  // الآية بالرسم الإملائي، ثم مرجعها بالعربية، أو ترجمة معناها ثم المرجع والمصدر لغير العربية
+  const verse = (text, s, rg, tr) => '﴿' + text + '﴾\n' + (ar ? '[' + SURAH[s - 1] + ': ' + rg + ']'
+    : (tr ? tr + '\n' : '') + '[' + ((cfg.sn && cfg.sn[s - 1]) || '') + ' ' + s + ':' + rg + ']' + (tr && L.qsrc ? ' · ' + L.qsrc : ''));
+  const brand = cfg.brand || 'ترتيل';
+  if (ev.k === 'a') {
+    const k = ev.w === 'm' ? 0 : 1, pool = X.adh.map((e, i) => i).filter(i => ar || (!X.adh[i][4] && L.adhq && L.adhq[i]));
+    if (!pool.length) return null;
+    const i = pool[((ev.d * 2 + k) % pool.length + pool.length) % pool.length], e = X.adh[i];
+    return [(L.adh && L.adh[k]) || (k ? 'أذكار المساء' : 'أذكار الصباح'), { body: verse(W.adh[i], e[0], range(e), L.adhq && L.adhq[i]), tag: 'trtel-adh', data: { url: cfg.home + '?adh=' + ev.w }, ...icon }];
+  }
+  if (ev.k === 'g' && ev.w === 'fri') {
+    let i = Math.floor(ev.d / 7) % X.qv.length; const h = self.TrtelEvents.hijriOf(ev.d);
+    if (h[1] === 9 && h[2] <= 7) X.qv.forEach((e, j) => { if (e[0] === 2 && e[1] === 185) i = j; });   // أول جمعة من رمضان: آية شهر رمضان
+    const e = X.qv[i];
+    return [brand, { body: verse(W.qv[i], e[0], range(e), L.q && L.q[i]), tag: 'trtel-weekly', data: { url: BASE + 'mushaf.html#s=' + e[0] + '&a=' + e[1] }, ...icon }];
+  }
+  if (ev.k === 'g') return [brand, { body: verse(W.salah, 33, '56', L.salah), tag: 'trtel-weekly', data: { url: BASE + 'mushaf.html#s=33&a=56' }, ...icon }];
+  // المناسبات: نفس نصوص التطبيق، و<b> حول «حسب تقويم أم القرى» يُزال (الإشعار نص بلا تنسيق)
+  const x = ev.x || {}, loc = cfg.loc || 'ar-u-nu-latn';
+  const wd = d => { try { return new Intl.DateTimeFormat(loc, { weekday: 'long', timeZone: 'UTC' }).format(new Date(d * 86400000 + 43200000)); } catch (err) { return ''; } };
+  const dd = (d, n) => ar ? wd(d) + ' ' + n + ' ذي الحجة' : (() => { try { return new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d * 86400000 + 43200000)); } catch (err) { return wd(d); } })();
+  const t = (k, o) => { let s = (L.t[k] || ''); Object.keys(o || {}).forEach(n => { s = s.split('{' + n + '}').join(o[n]); }); return s.replace(/<\/?b>/g, ''); };
+  const hd = k => { const a = L.h && L.h[k]; return a ? a[0] + (a[1] ? ' ' + a[1] : '') : ''; };
+  const y = String(x.hy || ''), day = x.start != null ? wd(x.start) : '';
+  let parts;
+  switch (x.w) {
+    case 'ramSeen': parts = [t('nRamSeen', { day, year: y }), t('nRamDua')]; break;
+    case 'shaban': parts = [t('nShaban', { day, year: y }), hd('shaban')]; break;
+    case 'ramUQ': parts = [t('nRamUQ', { year: y })]; break;
+    case 'ashr': { const A = ar ? L : await getJ('app/notif/ar.json'); parts = [A && A.t.nAfw, ar ? '' : t('nAfw'), hd('ashr')]; break; }
+    case 'fitrSeen': parts = [t('nFitrSeen', { day, year: y }), t('nEid')]; break;
+    case 'fitrNot': parts = [t('nFitrNot', { day, year: y }), hd('fitr')]; break;
+    case 'eid': parts = [t('nEid')]; break;
+    case 'fitrUQ': parts = [t('nFitrUQ')]; break;
+    case 'adhaUQ': parts = [t('nAdhaUQ')]; break;
+    case 'hijja': parts = [t('nHijja', { arafah: dd(x.start + 8, 9), adha: dd(x.start + 9, 10) }), ar ? '﴿' + W.fajr + '﴾ [الفجر: 1-2]' : (L.fajr ? '﴿' + W.fajr + '﴾\n' + L.fajr + ' [89:1-2]' + (L.qsrc ? ' · ' + L.qsrc : '') : '')]; break;
+    case 'arafah': parts = [hd('arafah')]; break;
+    default: return null;
+  }
+  const body = parts.filter(Boolean).join('\n');
+  return body ? [brand, { body, tag: 'trtel-' + ev.id, data: { url: cfg.home }, ...icon }] : null;
+}
+self.addEventListener('push', e => {
+  e.waitUntil(caches.open(KEEP).then(c => c.match('/__prayer_push.json')).then(r => r ? r.json() : null).catch(() => null).then(async cfg => {
+    const now = Date.now(), show = n => n && self.registration.showNotification(n[0], n[1]);
+    if (!cfg) return show(['ترتيل', { icon: 'icon-192.png', badge: 'icon-192.png' }]);
+    // الإعداد القديم (قبل 2026-12-20) فيه on للأذان فقط
+    const kinds = typeof cfg.k === 'string' ? cfg.k : (cfg.on ? 'p' : '');
+    if (!kinds || !self.TrtelEvents) return;   // أوقفه المستخدم وما زال الاشتراك قائمًا لحظة الإيقاف
+    const moon = kinds.includes('e') ? ((await getJ('app/moon.json')) || {}).m || {} : {};
+    let evs = [];
+    try { evs = self.TrtelEvents.list({ place: cfg, now, kinds, hj: cfg.hj, moon }).filter(v => Math.abs(v.at - now) < 15 * 60000); } catch (err) {}
+    const notes = (await Promise.all(evs.map(v => pushNote(cfg, v, now).catch(() => null)))).filter(Boolean);
+    // لا بد من إشعار ظاهر لكل رسالة (وإلا أظهر المتصفح إشعارًا عامًا): إن لم يُطابق شيء (ساعة الجهاز مختلفة) فإشعار باسم ترتيل كما كان
+    return notes.length ? Promise.all(notes.map(show)) : show([cfg.brand || 'ترتيل', { icon: 'icon-192.png', badge: 'icon-192.png' }]);
   }));
 });

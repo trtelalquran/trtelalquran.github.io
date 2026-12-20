@@ -3,13 +3,16 @@
      ويضبط منبّهًا عند الأذان القادم بالضبط (لا تشغيل كل دقيقة)، فيرسل لهم ثم يضبط التالي.
    - الرسالة بلا محتوى (لا نحتاج تشفير المحتوى): عامل الخدمة في المتصفح يحسب الصلاة ويعرض الإشعار بلغة المستخدم.
    - المحفوظ: عنوان الاشتراك ومفاتيحه والمكان فقط، ويُحذف عند الإيقاف أو إذا رفضه مزوّد الإشعارات (404/410).
-   - مفاتيح VAPID تُولَّد أول مرة داخل الخادم وتبقى فيه (لا أسرار في المستودع). */
+   - مفاتيح VAPID تُولَّد أول مرة داخل الخادم وتبقى فيه (لا أسرار في المستودع).
+   - (2026-12-20) أنواع إشعارات التطبيق نفسها للموقع: لكل اشتراك أنواعه k (p الأذان، a الأذكار، g فضائل القرآن، e المناسبات، k الختمة)
+     وتعديل التاريخ الهجري hj، والمواعيد من prayer/events.js الذي يقرؤه عامل الخدمة أيضًا فيعرض ما حان. الاشتراك القديم بلا k = الأذان. */
 import '../prayer/core.js';
-const C = globalThis.TrtelPrayerCore;
+import '../prayer/events.js';
+const C = globalThis.TrtelPrayerCore, E = globalThis.TrtelEvents;
+const MOON = 'https://trtel.vip/app/moon.json';
 
 const ORIGINS = ['https://trtel.vip', 'https://www.trtel.vip', 'https://trtel.pages.dev', 'https://trtelalquran.netlify.app', 'https://trtelalquran.github.io'];
 const PUSH_HOSTS = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9.-]+\.push\.apple\.com)$/;
-const FIVE = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
 const MAX_SUBS = 50000;
 
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -30,22 +33,17 @@ function place(b) {
 }
 const placeId = p => [p.lat.toFixed(2), p.lng.toFixed(2), p.method, p.hanafi ? 1 : 0, p.tz].join('|');
 
-function ymd(ms, tz) {
-  const p = new Intl.DateTimeFormat('en-US-u-ca-gregory-nu-latn', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(ms));
-  const g = k => +p.find(x => x.type === k).value; return [g('year'), g('month'), g('day')];
+const kindsOf = s => (s && typeof s.k === 'string' ? s.k : 'p');
+const hjOf = s => (s && s.hj) || 0;
+/* المواعيد القادمة لمشتركي هذا المكان: اتحاد أنواعهم، والمناسبات لكل تعديل هجري عندهم */
+function events(p, subs, now, moon) {
+  const kinds = [...new Set(subs.map(kindsOf).join(''))].join('');
+  const hjs = [...new Set(subs.filter(s => kindsOf(s).includes('e')).map(hjOf))];
+  const out = [];
+  (hjs.length ? hjs : [0]).forEach(hj => out.push(...E.list({ place: p, now, kinds, hj, moon })));
+  return out;
 }
-function ramadan(ms, tz) {
-  try { return new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: tz, month: 'numeric' }).format(new Date(ms)) === '9'; } catch (e) { return false; }
-}
-/* أقرب أذان بعد now (اليوم أو غدًا أو بعده) */
-function nextAdhan(p, now) {
-  for (let d = 0; d < 3; d++) {
-    const ms = now + d * 86400000, [y, m, dd] = ymd(ms, p.tz);
-    const T = C.times({ lat: p.lat, lng: p.lng, method: p.method, hanafi: p.hanafi, ramadan: ramadan(ms, p.tz) }, y, m, dd);
-    for (const k of FIVE) if (T[k] > now + 1000) return T[k];
-  }
-  return now + 3600000;
-}
+const nextAt = (list, now) => list.reduce((m, e) => (e.at > now + 30000 && e.at < m ? e.at : m), now + 6 * 3600000);
 
 /* توقيع VAPID (ES256) */
 async function vapidHeader(keys, endpoint) {
@@ -80,9 +78,11 @@ export class Place {
       const n = (await this.ctx.storage.get('n')) || 0;
       const had = await this.ctx.storage.get('s:' + b.sub.endpoint);
       if (!had && n >= MAX_SUBS) return new Response('full', { status: 507 });
-      await this.ctx.storage.put('s:' + b.sub.endpoint, { endpoint: b.sub.endpoint });
+      await this.ctx.storage.put('s:' + b.sub.endpoint, { endpoint: b.sub.endpoint, k: b.k, hj: b.hj });
       if (!had) await this.ctx.storage.put('n', n + 1);
-      if (!(await this.ctx.storage.getAlarm())) await this.ctx.storage.setAlarm(nextAdhan(b.place, Date.now()));
+      // المنبّه لأقرب موعد بعد إضافة أنواع هذا الاشتراك (ولا يؤخّر منبّهًا أقرب)
+      const now = Date.now(), at = nextAt(events(b.place, [{ k: b.k, hj: b.hj }], now, await this.moon()), now), cur = await this.ctx.storage.getAlarm();
+      if (!cur || at < cur) await this.ctx.storage.setAlarm(at);
     } else if (b.op === 'test') {
       /* تجربة: إرسال فوري لاشتراك موجود فقط، بعد ثوانٍ يحددها (حتى 120) ليغلق المستخدم المتصفح */
       const s = await this.ctx.storage.get('s:' + b.endpoint);
@@ -94,6 +94,13 @@ export class Place {
     }
     return new Response('ok');
   }
+  /* ملف الرؤية (app/moon.json في الموقع): يُقرأ كل ساعة على الأكثر، ويبقى آخر ما قُرئ إن تعذّر */
+  async moon() {
+    const c = await this.ctx.storage.get('moon');
+    if (c && Date.now() - c.at < 3600000) return c.m;
+    try { const r = await fetch(MOON, { cf: { cacheTtl: 600 } }); if (r.ok) { const m = (await r.json()).m || {}; await this.ctx.storage.put('moon', { at: Date.now(), m }); return m; } } catch (e) {}
+    return c ? c.m : {};
+  }
   async alarm() {
     const p = await this.ctx.storage.get('place');
     const test = await this.ctx.storage.get('test');
@@ -102,14 +109,19 @@ export class Place {
       const keys = await (await this.env.KEYS.get(this.env.KEYS.idFromName('vapid')).fetch('https://k/')).json();
       const r = await fetch(test, { method: 'POST', headers: { Authorization: await vapidHeader(keys, test), TTL: '900', Urgency: 'high', 'Content-Length': '0' } }).catch(e => ({ status: 'err ' + e }));
       console.log('test push', r.status);
-      if (p) await this.ctx.storage.setAlarm(nextAdhan(p, Date.now()));
+      if (p) { const now = Date.now(); await this.ctx.storage.setAlarm(nextAt(events(p, [...(await this.ctx.storage.list({ prefix: 's:' })).values()], now, await this.moon()), now)); }
       return;
     }
     const subs = await this.ctx.storage.list({ prefix: 's:' });
     if (!p || !subs.size) { await this.ctx.storage.deleteAll(); return; }   // لا مشتركين: لا منبّه ولا بيانات
-    const keys = await (await this.env.KEYS.get(this.env.KEYS.idFromName('vapid')).fetch('https://k/')).json();
+    const all = [...subs.values()], now = Date.now(), moon = await this.moon(), evs = events(p, all, now, moon);
+    // ما حان الآن ولم يُرسل: من آخر إرسال (وحتى 20 دقيقة للخلف إن تأخر المنبّه) إلى 30 ثانية قادمة
+    const last = Math.max((await this.ctx.storage.get('last')) || 0, now - 20 * 60000);
+    const due = evs.filter(e => e.at > last && e.at <= now + 30000);
+    const list = all.filter(s => due.some(e => kindsOf(s).includes(e.k) && (e.k !== 'e' || e.hj === hjOf(s))));
+    if (due.length) await this.ctx.storage.put('last', Math.max(...due.map(e => e.at)));
+    const keys = list.length ? await (await this.env.KEYS.get(this.env.KEYS.idFromName('vapid')).fetch('https://k/')).json() : null;
     const dead = [];
-    const list = [...subs.values()];
     for (let i = 0; i < list.length; i += 50) {
       await Promise.all(list.slice(i, i + 50).map(async s => {
         try {
@@ -120,7 +132,7 @@ export class Place {
       }));
     }
     if (dead.length) { await this.ctx.storage.delete(dead); await this.ctx.storage.put('n', Math.max(0, subs.size - dead.length)); }
-    if (subs.size > dead.length) await this.ctx.storage.setAlarm(nextAdhan(p, Date.now()));
+    if (subs.size > dead.length) await this.ctx.storage.setAlarm(nextAt(dead.length ? events(p, all.filter(s => !dead.includes('s:' + s.endpoint)), now, moon) : evs, now));
     else await this.ctx.storage.deleteAll();
   }
 }
@@ -139,7 +151,8 @@ export default {
       let host = ''; try { const u = new URL(ep); host = u.protocol === 'https:' ? u.hostname : ''; } catch (e) {}
       if (!p || !PUSH_HOSTS.test(host)) return json(req, { ok: false }, 400);
       const stub = env.PLACE.get(env.PLACE.idFromName(placeId(p)));
-      const r = await stub.fetch('https://p/', { method: 'POST', body: JSON.stringify(url.pathname === '/sub' ? { op: 'sub', place: p, sub: { endpoint: ep } } : url.pathname === '/test' ? { op: 'test', endpoint: ep, delay: b.delay } : { op: 'unsub', endpoint: ep }) });
+      const k = typeof b.k === 'string' ? [...new Set(b.k.replace(/[^pgeak]/g, ''))].join('') : 'p', hj = Math.max(-2, Math.min(2, Math.round(+b.hj || 0)));
+      const r = await stub.fetch('https://p/', { method: 'POST', body: JSON.stringify(url.pathname === '/sub' ? { op: 'sub', place: p, sub: { endpoint: ep }, k, hj } : url.pathname === '/test' ? { op: 'test', endpoint: ep, delay: b.delay } : { op: 'unsub', endpoint: ep }) });
       return json(req, { ok: r.ok }, r.ok ? 200 : 503);
     }
     return new Response('ترتيل', { headers: cors(req) });
