@@ -1,0 +1,266 @@
+{
+ "ar": {
+  "ncat": "نوع الإشعارات",
+  "ncatD": "التذكيرات تظهر حتى في وضع «عدم الإزعاج» إذا كان الجوال يسمح بالتذكيرات، والإشعارات العادية لا تظهر فيه.",
+  "ncatR": "تذكيرات",
+  "ncatN": "إشعارات عادية"
+ },
+ "en": {
+  "ncat": "Notification type",
+  "ncatD": "Reminders show even in Do Not Disturb if your phone allows reminders; regular notifications don’t.",
+  "ncatR": "Reminders",
+  "ncatN": "Regular notifications"
+ },
+ "am": {
+  "ncat": "የማሳወቂያ ዓይነት",
+  "ncatD": "ስልክዎ አስታዋሾችን ከፈቀደ አስታዋሾች «አትረብሽ» ሁነታ ላይም ይታያሉ፤ መደበኛ ማሳወቂያዎች ግን አይታዩም።",
+  "ncatR": "አስታዋሾች",
+  "ncatN": "መደበኛ ማሳወቂያዎች"
+ },
+ "az": {
+  "ncat": "Bildiriş növü",
+  "ncatD": "Telefonunuz xatırlatmalara icazə verirsə, xatırlatmalar «Narahat etməyin» rejimində də görünür; adi bildirişlər görünmür.",
+  "ncatR": "Xatırlatmalar",
+  "ncatN": "Adi bildirişlər"
+ },
+ "bg": {
+  "ncat": "Вид известия",
+  "ncatD": "Напомнянията се показват дори в режим „Не безпокойте“, ако телефонът ви разрешава напомняния; обикновените известия – не.",
+  "ncatR": "Напомняния",
+  "ncatN": "Обикновени известия"
+ },
+ "bn": {
+  "ncat": "নোটিফিকেশনের ধরন",
+  "ncatD": "আপনার ফোন রিমাইন্ডারের অনুমতি দিলে “বিরক্ত করবেন না” মোডেও রিমাইন্ডার দেখা যাবে; সাধারণ নোটিফিকেশন দেখা যাবে না।",
+  "ncatR": "রিমাইন্ডার",
+  "ncatN": "সাধারণ নোটিফিকেশন"
+ },
+ "bs": {
+  "ncat": "Vrsta obavijesti",
+  "ncatD": "Podsjetnici se prikazuju i u načinu „Ne ometaj“ ako telefon dozvoljava podsjetnike; obične obavijesti ne.",
+  "ncatR": "Podsjetnici",
+  "ncatN": "Obične obavijesti"
+ },
+ "de": {
+  "ncat": "Art der Benachrichtigung",
+  "ncatD": "Erinnerungen erscheinen auch bei „Bitte nicht stören“, wenn Ihr Telefon Erinnerungen zulässt; normale Benachrichtigungen nicht.",
+  "ncatR": "Erinnerungen",
+  "ncatN": "Normale Benachrichtigungen"
+ },
+ "el": {
+  "ncat": "Τύπος ειδοποιήσεων",
+  "ncatD": "Οι υπενθυμίσεις εμφανίζονται ακόμη και στη λειτουργία «Μην ενοχλείτε», αν το τηλέφωνό σας επιτρέπει τις υπενθυμίσεις· οι κανονικές ειδοποιήσεις όχι.",
+  "ncatR": "Υπενθυμίσεις",
+  "ncatN": "Κανονικές ειδοποιήσεις"
+ },
+ "es": {
+  "ncat": "Tipo de notificación",
+  "ncatD": "Los recordatorios se muestran incluso en «No molestar» si tu teléfono permite recordatorios; las notificaciones normales, no.",
+  "ncatR": "Recordatorios",
+  "ncatN": "Notificaciones normales"
+ },
+ "fa": {
+  "ncat": "نوع اعلان‌ها",
+  "ncatD": "یادآورها حتی در حالت «مزاحم نشوید» نمایش داده می‌شوند، اگر گوشی شما یادآورها را مجاز کرده باشد؛ اعلان‌های عادی نمایش داده نمی‌شوند.",
+  "ncatR": "یادآورها",
+  "ncatN": "اعلان‌های عادی"
+ },
+ "fr": {
+  "ncat": "Type de notification",
+  "ncatD": "Les rappels s’affichent même en mode « Ne pas déranger » si votre téléphone autorise les rappels ; les notifications normales, non.",
+  "ncatR": "Rappels",
+  "ncatN": "Notifications normales"
+ },
+ "ha": {
+  "ncat": "Nau’in sanarwa",
+  "ncatD": "Tunatarwa na bayyana ko a yanayin «Kada a dame ni» idan wayarku ta ba da izinin tunatarwa; sanarwa ta yau da kullum ba ta bayyana.",
+  "ncatR": "Tunatarwa",
+  "ncatN": "Sanarwa ta yau da kullum"
+ },
+ "he": {
+  "ncat": "סוג ההתראות",
+  "ncatD": "תזכורות מוצגות גם במצב \"נא לא להפריע\" אם הטלפון מאפשר תזכורות; התראות רגילות לא.",
+  "ncatR": "תזכורות",
+  "ncatN": "התראות רגילות"
+ },
+ "hi": {
+  "ncat": "सूचना का प्रकार",
+  "ncatD": "अगर आपका फ़ोन रिमाइंडर की अनुमति देता है तो रिमाइंडर “परेशान न करें” मोड में भी दिखते हैं; सामान्य सूचनाएँ नहीं दिखतीं।",
+  "ncatR": "रिमाइंडर",
+  "ncatN": "सामान्य सूचनाएँ"
+ },
+ "hr": {
+  "ncat": "Vrsta obavijesti",
+  "ncatD": "Podsjetnici se prikazuju i u načinu „Ne uznemiravaj“ ako telefon dopušta podsjetnike; obične obavijesti ne.",
+  "ncatR": "Podsjetnici",
+  "ncatN": "Obične obavijesti"
+ },
+ "id": {
+  "ncat": "Jenis notifikasi",
+  "ncatD": "Pengingat tetap muncul saat mode Jangan Ganggu jika ponsel Anda mengizinkan pengingat; notifikasi biasa tidak.",
+  "ncatR": "Pengingat",
+  "ncatN": "Notifikasi biasa"
+ },
+ "it": {
+  "ncat": "Tipo di notifica",
+  "ncatD": "I promemoria compaiono anche in «Non disturbare» se il telefono consente i promemoria; le notifiche normali no.",
+  "ncatR": "Promemoria",
+  "ncatN": "Notifiche normali"
+ },
+ "ja": {
+  "ncat": "通知の種類",
+  "ncatD": "端末でリマインダーが許可されていれば、リマインダーは「サイレントモード」中でも表示されます。通常の通知は表示されません。",
+  "ncatR": "リマインダー",
+  "ncatN": "通常の通知"
+ },
+ "kk": {
+  "ncat": "Хабарландыру түрі",
+  "ncatD": "Телефоныңыз еске салғыштарға рұқсат берсе, еске салғыштар «Мазаламау» режимінде де көрінеді; қарапайым хабарландырулар көрінбейді.",
+  "ncatR": "Еске салғыштар",
+  "ncatN": "Қарапайым хабарландырулар"
+ },
+ "ko": {
+  "ncat": "알림 유형",
+  "ncatD": "휴대전화에서 리마인더를 허용하면 리마인더는 방해 금지 모드에서도 표시되며, 일반 알림은 표시되지 않습니다.",
+  "ncatR": "리마인더",
+  "ncatN": "일반 알림"
+ },
+ "mk": {
+  "ncat": "Вид известувања",
+  "ncatD": "Потсетниците се прикажуваат дури и во режимот „Не вознемирувај“ ако телефонот дозволува потсетници; обичните известувања не.",
+  "ncatR": "Потсетници",
+  "ncatN": "Обични известувања"
+ },
+ "ml": {
+  "ncat": "അറിയിപ്പിന്റെ തരം",
+  "ncatD": "നിങ്ങളുടെ ഫോൺ ഓർമ്മപ്പെടുത്തലുകൾ അനുവദിക്കുന്നുവെങ്കിൽ “ശല്യപ്പെടുത്തരുത്” മോഡിലും ഓർമ്മപ്പെടുത്തലുകൾ കാണിക്കും; സാധാരണ അറിയിപ്പുകൾ കാണിക്കില്ല.",
+  "ncatR": "ഓർമ്മപ്പെടുത്തലുകൾ",
+  "ncatN": "സാധാരണ അറിയിപ്പുകൾ"
+ },
+ "ms": {
+  "ncat": "Jenis pemberitahuan",
+  "ncatD": "Peringatan tetap muncul dalam mod Jangan Ganggu jika telefon anda membenarkan peringatan; pemberitahuan biasa tidak.",
+  "ncatR": "Peringatan",
+  "ncatN": "Pemberitahuan biasa"
+ },
+ "nl": {
+  "ncat": "Soort melding",
+  "ncatD": "Herinneringen verschijnen ook bij Niet storen als je telefoon herinneringen toestaat; gewone meldingen niet.",
+  "ncatR": "Herinneringen",
+  "ncatN": "Gewone meldingen"
+ },
+ "ps": {
+  "ncat": "د خبرتیا ډول",
+  "ncatD": "که ستاسو ټیلیفون یادونو ته اجازه ورکړې وي، یادونې د «مه ځوروئ» په حالت کې هم ښکاري؛ عادي خبرتیاوې نه ښکاري.",
+  "ncatR": "یادونې",
+  "ncatN": "عادي خبرتیاوې"
+ },
+ "pt": {
+  "ncat": "Tipo de notificação",
+  "ncatD": "Os lembretes aparecem mesmo no modo “Não perturbe” se o celular permitir lembretes; as notificações normais, não.",
+  "ncatR": "Lembretes",
+  "ncatN": "Notificações normais"
+ },
+ "ro": {
+  "ncat": "Tipul notificărilor",
+  "ncatD": "Mementourile apar chiar și în modul „Nu deranja” dacă telefonul permite mementouri; notificările obișnuite nu.",
+  "ncatR": "Mementouri",
+  "ncatN": "Notificări obișnuite"
+ },
+ "ru": {
+  "ncat": "Тип уведомлений",
+  "ncatD": "Напоминания показываются даже в режиме «Не беспокоить», если телефон разрешает напоминания; обычные уведомления — нет.",
+  "ncatR": "Напоминания",
+  "ncatN": "Обычные уведомления"
+ },
+ "so": {
+  "ncat": "Nooca ogeysiisyada",
+  "ncatD": "Xusuusiyeyaashu waxay soo baxaan xataa marka «Ha i dhibin» shidan yahay haddii taleefankaagu oggol yahay xusuusiyeyaasha; ogeysiisyada caadiga ah ma soo baxaan.",
+  "ncatR": "Xusuusiyeyaal",
+  "ncatN": "Ogeysiisyo caadi ah"
+ },
+ "sq": {
+  "ncat": "Lloji i njoftimeve",
+  "ncatD": "Përkujtuesit shfaqen edhe në modalitetin «Mos shqetëso» nëse telefoni i lejon përkujtuesit; njoftimet e zakonshme jo.",
+  "ncatR": "Përkujtues",
+  "ncatN": "Njoftime të zakonshme"
+ },
+ "sr": {
+  "ncat": "Врста обавештења",
+  "ncatD": "Подсетници се приказују и у режиму „Не узнемиравај“ ако телефон дозвољава подсетнике; обична обавештења не.",
+  "ncatR": "Подсетници",
+  "ncatN": "Обична обавештења"
+ },
+ "sv": {
+  "ncat": "Typ av avisering",
+  "ncatD": "Påminnelser visas även i Stör ej om telefonen tillåter påminnelser; vanliga aviseringar gör det inte.",
+  "ncatR": "Påminnelser",
+  "ncatN": "Vanliga aviseringar"
+ },
+ "sw": {
+  "ncat": "Aina ya arifa",
+  "ncatD": "Vikumbusho huonekana hata katika hali ya “Usinisumbue” ikiwa simu yako inaruhusu vikumbusho; arifa za kawaida hazionekani.",
+  "ncatR": "Vikumbusho",
+  "ncatN": "Arifa za kawaida"
+ },
+ "ta": {
+  "ncat": "அறிவிப்பு வகை",
+  "ncatD": "உங்கள் ஃபோன் நினைவூட்டல்களை அனுமதித்தால், “தொந்தரவு செய்ய வேண்டாம்” பயன்முறையிலும் நினைவூட்டல்கள் தோன்றும்; வழக்கமான அறிவிப்புகள் தோன்றாது.",
+  "ncatR": "நினைவூட்டல்கள்",
+  "ncatN": "வழக்கமான அறிவிப்புகள்"
+ },
+ "te": {
+  "ncat": "నోటిఫికేషన్ రకం",
+  "ncatD": "మీ ఫోన్ రిమైండర్‌లను అనుమతిస్తే “అంతరాయం కలిగించవద్దు” మోడ్‌లోనూ రిమైండర్‌లు కనిపిస్తాయి; సాధారణ నోటిఫికేషన్‌లు కనిపించవు.",
+  "ncatR": "రిమైండర్‌లు",
+  "ncatN": "సాధారణ నోటిఫికేషన్‌లు"
+ },
+ "th": {
+  "ncat": "ประเภทการแจ้งเตือน",
+  "ncatD": "การช่วยเตือนจะแสดงแม้ในโหมดห้ามรบกวน หากโทรศัพท์อนุญาตการช่วยเตือน ส่วนการแจ้งเตือนปกติจะไม่แสดง",
+  "ncatR": "การช่วยเตือน",
+  "ncatN": "การแจ้งเตือนปกติ"
+ },
+ "tl": {
+  "ncat": "Uri ng notification",
+  "ncatD": "Lumalabas ang mga paalala kahit naka-Do Not Disturb kung pinapayagan ng telepono mo ang mga paalala; hindi lumalabas ang mga karaniwang notification.",
+  "ncatR": "Mga paalala",
+  "ncatN": "Mga karaniwang notification"
+ },
+ "tr": {
+  "ncat": "Bildirim türü",
+  "ncatD": "Telefonunuz hatırlatıcılara izin veriyorsa hatırlatıcılar Rahatsız Etmeyin modunda da görünür; normal bildirimler görünmez.",
+  "ncatR": "Hatırlatıcılar",
+  "ncatN": "Normal bildirimler"
+ },
+ "uk": {
+  "ncat": "Тип сповіщень",
+  "ncatD": "Нагадування показуються навіть у режимі «Не турбувати», якщо телефон дозволяє нагадування; звичайні сповіщення — ні.",
+  "ncatR": "Нагадування",
+  "ncatN": "Звичайні сповіщення"
+ },
+ "ur": {
+  "ncat": "اطلاعات کی قسم",
+  "ncatD": "اگر آپ کا فون یاد دہانیوں کی اجازت دیتا ہے تو یاد دہانیاں «ڈسٹرب نہ کریں» موڈ میں بھی نظر آتی ہیں؛ عام اطلاعات نظر نہیں آتیں۔",
+  "ncatR": "یاد دہانیاں",
+  "ncatN": "عام اطلاعات"
+ },
+ "uz": {
+  "ncat": "Bildirishnoma turi",
+  "ncatD": "Telefoningiz eslatmalarga ruxsat bersa, eslatmalar «Bezovta qilinmasin» rejimida ham ko‘rinadi; oddiy bildirishnomalar ko‘rinmaydi.",
+  "ncatR": "Eslatmalar",
+  "ncatN": "Oddiy bildirishnomalar"
+ },
+ "vi": {
+  "ncat": "Loại thông báo",
+  "ncatD": "Lời nhắc vẫn hiện ngay cả ở chế độ Không làm phiền nếu điện thoại cho phép lời nhắc; thông báo thông thường thì không.",
+  "ncatR": "Lời nhắc",
+  "ncatN": "Thông báo thông thường"
+ },
+ "zh": {
+  "ncat": "通知类型",
+  "ncatD": "如果手机允许提醒，提醒在“勿扰模式”下也会显示；普通通知则不会显示。",
+  "ncatR": "提醒",
+  "ncatN": "普通通知"
+ }
+}
