@@ -337,20 +337,24 @@ def lang_redirect_js():
     return 'window.TRLANGS=' + json.dumps(LANG_LIST, ensure_ascii=False, separators=(',', ':')) + ';' + s[i:j].replace('\n', '')
 
 
-def alternates(path):
-    """روابط hreflang المتبادلة لصفحة مسارها بالعربية path."""
+def alternates(path, langs=None):
+    """روابط hreflang المتبادلة لصفحة مسارها بالعربية path (langs: اللغات التي لها الصفحة، والافتراضي كلها)."""
     out = [f'<link rel="alternate" hreflang="ar" href="{SITE}{path}">']
-    out += [f'<link rel="alternate" hreflang="{c}" href="{SITE}{c}/{path}">' for c in LANGS]
+    out += [f'<link rel="alternate" hreflang="{c}" href="{SITE}{c}/{path}">' for c in LANGS if langs is None or c in langs]
     out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">')
     return ''.join(out)
 
 
-def lang_links(C, path, up):
+def lang_links(C, path, up, langs=None):
     if not LANGS: return ''
     items = [['ar', 'العربية', 'rtl']] + LANG_LIST
+    if langs is not None:   # صفحة ليست بكل اللغات: لا روابط إلى لغة بلا صفحة (ولا للغات الاحتياط التي تفتح بلغة غيرها)
+        items = [x for x in items if (x[3] if len(x) > 3 else x[0]) in langs or x[0] == 'ar']
+    full = [['ar', 'العربية', 'rtl']] + LANG_LIST
+    items = [(full.index(x), x) for x in items]
     a = ''.join(f'<a href="{up}{"" if (x[3] if len(x) > 3 else x[0]) == "ar" else (x[3] if len(x) > 3 else x[0]) + "/"}{path}" lang="{x[0]}"'
                 f'{"" if len(x) > 3 else f" hreflang=\"{x[0]}\""} data-i="{i}"{" aria-current=\"true\"" if x[0] == C.code else ""}>{E(x[1])}</a>'
-                for i, x in enumerate(items))
+                for i, x in items)
     return f'<details class="lg"><summary>{GLOBE}{E(C.P["langs"])}</summary><div>{a}</div></details><script src="{up}lg.js?v={SHARED["lg.js"]}" defer></script>'
 
 
@@ -368,7 +372,7 @@ def shared_files():
     return out
 
 
-def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False):
+def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None):
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
@@ -387,7 +391,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-{alternates(path)}
+{alternates(path, langs)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{E(P['siteName'])}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}logo1200.jpg?v=2"><meta property="og:locale" content="{'ar_AR' if C.ar else C.L['loc'].replace('-', '_')}">
@@ -409,10 +413,10 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 {body}
 {'<div id="bar"><b></b><audio controls preload="none"></audio></div>' if player else ''}
 <footer><p>{E(P['waqf'])}</p>
-<p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a> · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
-{lang_links(C, path, rup)}</footer>
+<p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
+{lang_links(C, path, rup, langs)}</footer>
 </div>
-{f'<script>{PLAY_JS}</script>' if player else ''}
+{f'<script>{AY_PLAY_JS if player == "ay" else PLAY_JS}</script>' if player else ''}
 <script src="{rup}offline.js?v={OFFV}" defer></script>
 </body>
 </html>
@@ -467,7 +471,7 @@ def build_pages(C):
         for p, it in lst: groups.setdefault(p['kind'], []).append((p, it))
         body = [f'<div class="chips"><a href="../quran/{n}.html">{E(P["qText"])}</a><a href="../mushaf.html#s={n}&amp;a=1">{E(P["readMushaf"])}</a>'
                 + (f'<a href="{n - 1}.html">‹ {E(C.surah(n - 1))}</a>' if n > 1 else '')
-                + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>']
+                + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>' + ay_surah_chips(C, n)]
         for k in ['mushaf', 'tarawih', 'partial', 'reciter']:
             g = groups.get(k)
             if not g: continue
@@ -532,6 +536,163 @@ def build_pages(C):
     written.append(page(C, 'reciters.html', P['recsTitle'], P['recsDesc'], P['recsH1'], [(P['navRec'], 'reciters.html')], ''.join(secs), E(P['recsLead'])))
     cols = ''.join(f'<a href="surah/{n}.html">{n}. {E(C.surah(n))} <small>· {E(C.t("nTil", n=len(by_surah[n])))}</small></a>' for n in range(1, 115))
     written.append(page(C, 'surahs.html', P['sursTitle'], P['sursDesc'], P['sursH1'], [(P['navSur'], 'surahs.html')], f'<div class="cols">{cols}</div>', E(P['sursLead'])))
+    written += build_ayat(C)
+    return written
+
+
+# ---------- صفحات الآيات المشهورة (2026-12-20) ----------
+# صفحة لكل آية أو مقطع مشهور (ayat/list.json) ونصوصها وأسماؤها في ayat/i18n.json بكل لغة مترجمة.
+# المصادر حرفيًا: نص الآيات بالرسم الإملائي من Tanzil (mushaf/i)، والتفسير المختصر بالعربية (mushaf/t) وترجمة المعاني المعتمدة
+# لكل لغة من QuranEnc (quran-tr)، والفضل من أحاديث الموسوعة المحفوظة في hadith/ (صحيح أو حسن فقط) بلفظها وتخريجها ودرجتها،
+# والتلاوة من المصاحف المرتلة لأئمة المسجد النبوي في المكتبة. الصفحة تُبنى للغة فقط إذا ترجمت كل نصوصها.
+AYAT = J('ayat/list.json')['items']
+AYI = J('ayat/i18n.json')
+AY_KEYS = list(AYI['ar'])
+AYLANGS = {'ar'} | {c for c in LANGS if all((AYI.get(c) or {}).get(k, '').strip() for k in AY_KEYS)}
+AY_CATS = ['fadl', 'dua', 'akhlaq', 'mashhura', 'quran', 'haram']
+IMLAEI = {}
+def imlaei(n):
+    if n not in IMLAEI: IMLAEI[n] = J(f'mushaf/i/{n}.json')['v']
+    return IMLAEI[n]
+HAD = {}
+def hadith_rows(code):
+    """أحاديث الموسوعة المحفوظة بلغة code: {رقم: [رقم، النص، التخريج، الدرجة]}."""
+    if code not in HAD:
+        d = {}
+        for f in (f'hadith/{code}.json', f'hadith/kanz/{code}.json', f'hadith/notif/{code}.json'):
+            if os.path.exists(os.path.join(ROOT, f)):
+                for r in J(f)['h']: d.setdefault(r[0], r)
+        HAD[code] = d
+    return HAD[code]
+# التلاوة: المصاحف المرتلة لأئمة المسجد النبوي، وتوقيت الآيات داخل ملف السورة إن وُجد (ayat/times.json: {مصحف: {"سورة:من-إلى": [بداية، نهاية]}})
+AY_MUSHAF = [p for p in pages if p['kind'] == 'mushaf' and p['kindw'] == 'المصحف المرتل']
+try: AY_TIMES = J('ayat/times.json')
+except Exception: AY_TIMES = {}
+AY_PLAY_JS = PLAY_JS.replace("au.play().catch(function(){});}\n", "var a=+li.dataset.a||0;if(a)au.currentTime=a;au.play().catch(function(){});}\n", 1).replace(
+    "au.addEventListener('ended'", "au.addEventListener('loadedmetadata',function(){var a=cur&&+cur.dataset.a;if(a&&au.currentTime<a)au.currentTime=a;});"
+    "au.addEventListener('timeupdate',function(){var b=cur&&+cur.dataset.b;if(b&&au.currentTime>=b){au.pause();au.currentTime=+cur.dataset.a||0;}});\nau.addEventListener('ended'", 1)
+assert AY_PLAY_JS.count('dataset.a') >= 3
+AY_CSS = ('<style>.qi{font:26px/2.05 Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;margin:0 0 4px}.qi .vn{font-size:.7em;color:var(--gold)}'
+          '.hd{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px 14px;margin:10px 0}.hd p{margin:0 0 6px}.hd small{color:var(--mut)}'
+          '@media(max-width:480px){.qi{font-size:22px}}</style>')
+
+
+def ay_t(C, k, **kw):
+    s = AYI['ar' if C.ar else C.code][k]
+    for a, b in kw.items(): s = s.replace('{' + a + '}', str(b))
+    return s
+
+
+def ay_nav(C, up):
+    return f' · <a href="{up}ayat.html">{E(ay_t(C, "nav"))}</a>' if C.code in AYLANGS else ''
+
+
+def ay_ref(C, r):
+    out = []
+    for s, a, b in r:
+        v = str(a) if a == b else f'{a}-{b}'
+        if C.ar: v = v.translate(AR_DIG)
+        out.append(ay_t(C, 'ref1' if a == b else 'refN', s=C.surah(s), v=v))
+    return ' · '.join(out)
+
+
+def ay_whole(s, a, b): return a == 1 and b == META[s - 1][2]
+
+
+def ay_surah_chips(C, n):
+    """روابط الآيات المشهورة من السورة n في صفحة السورة."""
+    if C.code not in AYLANGS: return ''
+    its = sorted((it for it in AYAT if any(r[0] == n for r in it['r'])), key=lambda it: next(r[1] for r in it['r'] if r[0] == n))
+    if not its: return ''
+    return f'<h2>{E(ay_t(C, "inSurah"))}</h2><div class="chips">' + ''.join(f'<a href="../ayat/{it["slug"]}.html">{E(ay_t(C, "n." + it["slug"]))}</a>' for it in its) + '</div>'
+
+
+def build_ayat(C):
+    if C.code not in AYLANGS: return []
+    P, written = C.P, []
+    key = None if C.ar else (C.L['tr'] or C.L['tf'])
+    meta = {} if C.ar or not key else TRIDX[key]
+    tdir, tlang = ('rtl', 'ar') if C.ar else (meta.get('direction', C.dir), meta.get('language_iso_code', C.code))
+    if C.ar: msrc = E(P['qSrc']) + ' (<a href="https://tafsir.net" rel="noopener">tafsir.net</a>)'
+    elif key and meta.get('src'): msrc = f'{E(meta["title"])} (<a href="{E(meta["src"])}" rel="noopener">{E(meta.get("src_name") or meta["src"])}</a>)'
+    elif key: msrc = E(C.t('qSrc', t=meta['title'], v=meta['version'])) + f' (<a href="https://quranenc.com/{C.L["qe"]}/browse/{key}" rel="noopener">QuranEnc.com</a>)'
+    chain = [c for c in dict.fromkeys([C.code, 'en', 'ar'])]
+    crumbs0 = [(ay_t(C, 'nav'), 'ayat.html')]
+    for it in AYAT:
+        slug, name = it['slug'], ay_t(C, 'n.' + it['slug'])
+        ref = ay_ref(C, it['r'])
+        body = [AY_CSS]
+        # نص الآيات بالرسم الإملائي (Tanzil حرفيًا) ثم التفسير أو ترجمة المعاني
+        txt, mean = [], []
+        for s, a, b in it['r']:
+            v = imlaei(s)
+            if len(it['r']) > 1:
+                txt.append(f'<h3>{E(C.surah(s))}</h3>'); mean.append(f'<h3>{E(C.surah(s))}</h3>')
+            if a == 1 and s not in (1, 9): txt.append(f'<p class="qi bsm">{E(imlaei(1)[0])}</p>')
+            txt.append('<p class="qi">' + ' '.join(f'﴿{E(v[k - 1])}﴾ <span class="vn">({ind(k)})</span>' for k in range(a, b + 1)) + '</p>')
+            if C.ar:
+                t, seen = J(f'mushaf/t/{s}.json'), set()
+                for k in range(a, b + 1):
+                    x = t[k - 1]
+                    a0, a1, x = (x[0], x[1], x[2]) if isinstance(x, list) else (k, k, x)
+                    if (a0, a1) in seen: continue
+                    seen.add((a0, a1))
+                    mean.append(f'<p class="tx"><b>{ind(a0) if a0 == a1 else ind(a0) + "–" + ind(a1)}.</b> '
+                                + re.sub(r'_([^_\n]+)_', r'<span class="qw">\1</span>', E(x)).replace('_', '') + '</p>')
+            elif key:
+                tr = TRF(key, s)
+                for k in range(a, b + 1):
+                    x = tr[k - 1]
+                    if isinstance(x, int): x = tr[x - 1]          # «نفس تفسير الآية رقم كذا»
+                    x, fn = (x[0], x[1]) if isinstance(x, list) else (x, '')
+                    mean.append(f'<p class="tx">{"" if re.match(r"^\W{0,2}" + str(k) + r"\b", x) else f"<b>{k}.</b> "}{E(x)}</p>' + (f'<p class="fn">{E(fn)}</p>' if fn else ''))
+        s0, a0 = it['r'][0][0], it['r'][0][1]
+        body.append(f'<div class="chips"><a href="../mushaf.html#s={s0}&amp;a={a0}">{E(P["readMushaf"])}</a>'
+                    + ''.join(f'<a href="../quran/{s}.html">{E(C.surah(s) if len(it["r"]) > 1 else P["qText"])}</a>' for s in dict.fromkeys(r[0] for r in it['r'])) + '</div>')
+        body.append(f'<h2>{E(ay_t(C, "hText"))}</h2><div lang="ar" dir="rtl">' + ''.join(txt) + f'</div><p class="src">{E(ay_t(C, "textSrc"))}</p>')
+        if mean:
+            body.append(f'<h2>{E(ay_t(C, "hMean"))}</h2><div class="qs" lang="{tlang}" dir="{tdir}">' + ''.join(mean) + f'</div><p class="src">{msrc}</p>')
+        # الفضل: أحاديث الموسوعة بلغة الصفحة، وإن لم تُترجم فبالإنجليزية ثم بالعربية، بلا أي تعديل
+        hs = []
+        for hid in it['h']:
+            for hl in chain:
+                r = hadith_rows(hl).get(hid)
+                if r:
+                    hd = 'rtl' if hl in ('ar', 'fa', 'ur', 'ps', 'he', 'ug', 'ku', 'prs') else 'ltr'
+                    hs.append(f'<div class="hd" lang="{hl}" dir="{hd}"><p>{E(r[1])}</p><small>{E(" · ".join(x for x in (r[2], r[3]) if x))} · '
+                              f'<a href="https://hadeethenc.com/{hl}/browse/hadith/{hid}" rel="noopener">HadeethEnc.com</a></small></div>')
+                    break
+        if hs:
+            body.append(f'<h2>{E(ay_t(C, "hFadl"))}</h2>' + ''.join(hs) + f'<p class="src">{E(ay_t(C, "fadlSrc"))}</p>')
+        # التلاوة
+        rows = []
+        for p in AY_MUSHAF:          # القارئ ثم سوره بالترتيب، فتتوالى سور المقطع الواحد بصوته
+            for s, a, b in it['r']:
+                tm = (AY_TIMES.get(p['slug']) or {}).get(f'{s}:{a}-{b}')
+                u = next((x['u'] for x in p['items'] if x['t'] == 'سورة ' + SURAH_AR[s - 1]), None)
+                if not u or (not ay_whole(s, a, b) and not tm): continue
+                at = f' data-a="{tm[0]}" data-b="{tm[1]}"' if tm and not ay_whole(s, a, b) else ''
+                rows.append(f'<li data-u="{E(u)}"{at}><button class="pl" type="button" aria-label="{E(P["play"])}">{ICON}</button>'
+                            f'<span class="t"><b>{E(C.who(p["who"]))}</b><small>{E(C.surah(s))}{"" if ay_whole(s, a, b) else " · " + E(ay_ref(C, [[s, a, b]]))}</small></span></li>')
+        body.append(f'<h2>{E(ay_t(C, "hListen"))}</h2>')
+        if rows: body.append(f'<ul class="tr">{"".join(rows)}</ul>')
+        body.append('<div class="chips">' + ''.join(f'<a href="../surah/{s}.html">{E(ay_t(C, "listenSurah", s=C.surah(s)))}</a>' for s in dict.fromkeys(r[0] for r in it['r'])) + '</div>')
+        same = [x for x in AYAT if x['cat'] == it['cat'] and x is not it][:10]
+        body.append(f'<h2>{E(ay_t(C, "more"))}</h2><div class="chips">' + ''.join(f'<a href="{x["slug"]}.html">{E(ay_t(C, "n." + x["slug"]))}</a>' for x in same)
+                    + f'<a href="../ayat.html">{E(ay_t(C, "idxH1"))}</a></div>')
+        path = f'ayat/{slug}.html'
+        whole = all(ay_whole(*r) for r in it['r'])
+        written.append(page(C, path, ay_t(C, 'titleS', n=name) if whole else ay_t(C, 'title', n=name, ref=ref), ay_t(C, 'descF' if hs else 'desc', n=name, ref=ref), name,
+                            crumbs0 + [(name, path)], ''.join(body), E(ref), player='ay' if rows else False, langs=AYLANGS))
+    # الفهرس
+    secs = []
+    for c in AY_CATS:
+        its = [x for x in AYAT if x['cat'] == c]
+        if not its: continue
+        a = ''.join(f'<a href="ayat/{x["slug"]}.html">{E(ay_t(C, "n." + x["slug"]))}<small>{E(ay_ref(C, x["r"]))}</small></a>' for x in its)
+        secs.append(f'<h2>{E(ay_t(C, "c." + c))} ({len(its)})</h2><div class="grid">{a}</div>')
+    written.append(page(C, 'ayat.html', ay_t(C, 'idxTitle'), ay_t(C, 'idxDesc', n=len(AYAT)), ay_t(C, 'idxH1'), crumbs0, ''.join(secs),
+                        E(ay_t(C, 'idxLead')), langs=AYLANGS))
     return written
 
 
