@@ -1,0 +1,398 @@
+{
+ "ar": {
+  "ncat": "نوع الإشعارات",
+  "ncatD": "التذكيرات تظهر حتى في وضع «عدم الإزعاج» إذا كان الجوال يسمح بالتذكيرات، والإشعارات العادية لا تظهر فيه.",
+  "ncatR": "تذكيرات",
+  "ncatN": "إشعارات عادية",
+  "sndTone": "نغمة بلا اهتزاز",
+  "ntDuck": "خفض صوت التلاوة عند الإشعارات",
+  "ntDuckD": "عند وصول إشعار ينخفض صوت التلاوة لحظتها ثم يرجع. وبدونه يبقى الصوت كما هو."
+ },
+ "en": {
+  "ncat": "Notification type",
+  "ncatD": "Reminders show even in Do Not Disturb if your phone allows reminders; regular notifications don’t.",
+  "ncatR": "Reminders",
+  "ncatN": "Regular notifications",
+  "sndTone": "Sound without vibration",
+  "ntDuck": "Lower recitation volume for notifications",
+  "ntDuckD": "When a notification arrives, the recitation gets quieter for a moment, then returns. When off, the volume stays as it is."
+ },
+ "am": {
+  "ncat": "የማሳወቂያ ዓይነት",
+  "ncatD": "ስልክዎ አስታዋሾችን ከፈቀደ አስታዋሾች «አትረብሽ» ሁነታ ላይም ይታያሉ፤ መደበኛ ማሳወቂያዎች ግን አይታዩም።",
+  "ncatR": "አስታዋሾች",
+  "ncatN": "መደበኛ ማሳወቂያዎች",
+  "sndTone": "ድምፅ ያለ ንዝረት",
+  "ntDuck": "ለማሳወቂያዎች የቂርኣቱን ድምፅ ቀንስ",
+  "ntDuckD": "ማሳወቂያ ሲመጣ የቂርኣቱ ድምፅ ለአፍታ ይቀንሳል ከዚያም ይመለሳል። ሲጠፋ ድምፁ እንዳለ ይቆያል።"
+ },
+ "az": {
+  "ncat": "Bildiriş növü",
+  "ncatD": "Telefonunuz xatırlatmalara icazə verirsə, xatırlatmalar «Narahat etməyin» rejimində də görünür; adi bildirişlər görünmür.",
+  "ncatR": "Xatırlatmalar",
+  "ncatN": "Adi bildirişlər",
+  "sndTone": "Titrəməsiz səs",
+  "ntDuck": "Bildirişlər zamanı tilavətin səsini azalt",
+  "ntDuckD": "Bildiriş gələndə tilavətin səsi bir anlıq azalır, sonra qayıdır. Söndürüləndə səs olduğu kimi qalır."
+ },
+ "bg": {
+  "ncat": "Вид известия",
+  "ncatD": "Напомнянията се показват дори в режим „Не безпокойте“, ако телефонът ви разрешава напомняния; обикновените известия – не.",
+  "ncatR": "Напомняния",
+  "ncatN": "Обикновени известия",
+  "sndTone": "Звук без вибрация",
+  "ntDuck": "По-тихо рецитиране при известия",
+  "ntDuckD": "При известие рецитирането става по-тихо за момент, след което се връща. Когато е изключено, силата на звука остава същата."
+ },
+ "bn": {
+  "ncat": "নোটিফিকেশনের ধরন",
+  "ncatD": "আপনার ফোন রিমাইন্ডারের অনুমতি দিলে “বিরক্ত করবেন না” মোডেও রিমাইন্ডার দেখা যাবে; সাধারণ নোটিফিকেশন দেখা যাবে না।",
+  "ncatR": "রিমাইন্ডার",
+  "ncatN": "সাধারণ নোটিফিকেশন",
+  "sndTone": "কম্পন ছাড়া শব্দ",
+  "ntDuck": "নোটিফিকেশনের সময় তিলাওয়াতের শব্দ কমান",
+  "ntDuckD": "নোটিফিকেশন এলে তিলাওয়াতের শব্দ ক্ষণিকের জন্য কমে, তারপর আগের মতো হয়। বন্ধ থাকলে শব্দ যেমন আছে তেমনই থাকে।"
+ },
+ "bs": {
+  "ncat": "Vrsta obavijesti",
+  "ncatD": "Podsjetnici se prikazuju i u načinu „Ne ometaj“ ako telefon dozvoljava podsjetnike; obične obavijesti ne.",
+  "ncatR": "Podsjetnici",
+  "ncatN": "Obične obavijesti",
+  "sndTone": "Zvuk bez vibracije",
+  "ntDuck": "Utišaj učenje kod obavijesti",
+  "ntDuckD": "Kad stigne obavijest, učenje se na trenutak utiša, pa se vrati. Kad je isključeno, jačina ostaje ista."
+ },
+ "de": {
+  "ncat": "Art der Benachrichtigung",
+  "ncatD": "Erinnerungen erscheinen auch bei „Bitte nicht stören“, wenn Ihr Telefon Erinnerungen zulässt; normale Benachrichtigungen nicht.",
+  "ncatR": "Erinnerungen",
+  "ncatN": "Normale Benachrichtigungen",
+  "sndTone": "Ton ohne Vibration",
+  "ntDuck": "Rezitation bei Benachrichtigungen leiser stellen",
+  "ntDuckD": "Bei einer Benachrichtigung wird die Rezitation kurz leiser und dann wieder normal. Wenn aus, bleibt die Lautstärke unverändert."
+ },
+ "el": {
+  "ncat": "Τύπος ειδοποιήσεων",
+  "ncatD": "Οι υπενθυμίσεις εμφανίζονται ακόμη και στη λειτουργία «Μην ενοχλείτε», αν το τηλέφωνό σας επιτρέπει τις υπενθυμίσεις· οι κανονικές ειδοποιήσεις όχι.",
+  "ncatR": "Υπενθυμίσεις",
+  "ncatN": "Κανονικές ειδοποιήσεις",
+  "sndTone": "Ήχος χωρίς δόνηση",
+  "ntDuck": "Χαμήλωμα της απαγγελίας στις ειδοποιήσεις",
+  "ntDuckD": "Όταν φτάνει ειδοποίηση, η απαγγελία χαμηλώνει για λίγο και μετά επανέρχεται. Όταν είναι ανενεργό, η ένταση μένει ίδια."
+ },
+ "es": {
+  "ncat": "Tipo de notificación",
+  "ncatD": "Los recordatorios se muestran incluso en «No molestar» si tu teléfono permite recordatorios; las notificaciones normales, no.",
+  "ncatR": "Recordatorios",
+  "ncatN": "Notificaciones normales",
+  "sndTone": "Sonido sin vibración",
+  "ntDuck": "Bajar la recitación con las notificaciones",
+  "ntDuckD": "Cuando llega una notificación, la recitación baja un momento y luego vuelve. Si está desactivado, el volumen no cambia."
+ },
+ "fa": {
+  "ncat": "نوع اعلان‌ها",
+  "ncatD": "یادآورها حتی در حالت «مزاحم نشوید» نمایش داده می‌شوند، اگر گوشی شما یادآورها را مجاز کرده باشد؛ اعلان‌های عادی نمایش داده نمی‌شوند.",
+  "ncatR": "یادآورها",
+  "ncatN": "اعلان‌های عادی",
+  "sndTone": "صدا بدون لرزش",
+  "ntDuck": "کم کردن صدای تلاوت هنگام اعلان‌ها",
+  "ntDuckD": "وقتی اعلانی می‌رسد، صدای تلاوت لحظه‌ای کم می‌شود و سپس برمی‌گردد. اگر خاموش باشد، صدا همان‌طور می‌ماند."
+ },
+ "fr": {
+  "ncat": "Type de notification",
+  "ncatD": "Les rappels s’affichent même en mode « Ne pas déranger » si votre téléphone autorise les rappels ; les notifications normales, non.",
+  "ncatR": "Rappels",
+  "ncatN": "Notifications normales",
+  "sndTone": "Son sans vibration",
+  "ntDuck": "Baisser la récitation lors des notifications",
+  "ntDuckD": "À l’arrivée d’une notification, la récitation baisse un instant, puis revient. Désactivé, le volume reste inchangé."
+ },
+ "ha": {
+  "ncat": "Nau’in sanarwa",
+  "ncatD": "Tunatarwa na bayyana ko a yanayin «Kada a dame ni» idan wayarku ta ba da izinin tunatarwa; sanarwa ta yau da kullum ba ta bayyana.",
+  "ncatR": "Tunatarwa",
+  "ncatN": "Sanarwa ta yau da kullum",
+  "sndTone": "Sauti ba tare da girgiza ba",
+  "ntDuck": "Rage sautin karatu idan sanarwa ta zo",
+  "ntDuckD": "Idan sanarwa ta zo, sautin karatu zai ragu na ɗan lokaci sannan ya dawo. Idan a kashe yake, sautin zai kasance yadda yake."
+ },
+ "he": {
+  "ncat": "סוג ההתראות",
+  "ncatD": "תזכורות מוצגות גם במצב \"נא לא להפריע\" אם הטלפון מאפשר תזכורות; התראות רגילות לא.",
+  "ncatR": "תזכורות",
+  "ncatN": "התראות רגילות",
+  "sndTone": "צליל ללא רטט",
+  "ntDuck": "הנמכת הקריאה בעת התראות",
+  "ntDuckD": "כשמגיעה התראה, הקריאה נהיית שקטה לרגע ואז חוזרת. כשהאפשרות כבויה, עוצמת הקול נשארת כמו שהיא."
+ },
+ "hi": {
+  "ncat": "सूचना का प्रकार",
+  "ncatD": "अगर आपका फ़ोन रिमाइंडर की अनुमति देता है तो रिमाइंडर “परेशान न करें” मोड में भी दिखते हैं; सामान्य सूचनाएँ नहीं दिखतीं।",
+  "ncatR": "रिमाइंडर",
+  "ncatN": "सामान्य सूचनाएँ",
+  "sndTone": "कंपन के बिना ध्वनि",
+  "ntDuck": "सूचनाओं पर तिलावत की आवाज़ कम करें",
+  "ntDuckD": "सूचना आने पर तिलावत की आवाज़ पल भर के लिए कम होती है, फिर लौट आती है। बंद होने पर आवाज़ जैसी है वैसी रहती है।"
+ },
+ "hr": {
+  "ncat": "Vrsta obavijesti",
+  "ncatD": "Podsjetnici se prikazuju i u načinu „Ne uznemiravaj“ ako telefon dopušta podsjetnike; obične obavijesti ne.",
+  "ncatR": "Podsjetnici",
+  "ncatN": "Obične obavijesti",
+  "sndTone": "Zvuk bez vibracije",
+  "ntDuck": "Stišaj učenje kod obavijesti",
+  "ntDuckD": "Kad stigne obavijest, učenje se na trenutak stiša, a zatim se vrati. Kad je isključeno, glasnoća ostaje ista."
+ },
+ "id": {
+  "ncat": "Jenis notifikasi",
+  "ncatD": "Pengingat tetap muncul saat mode Jangan Ganggu jika ponsel Anda mengizinkan pengingat; notifikasi biasa tidak.",
+  "ncatR": "Pengingat",
+  "ncatN": "Notifikasi biasa",
+  "sndTone": "Suara tanpa getar",
+  "ntDuck": "Kecilkan suara tilawah saat ada notifikasi",
+  "ntDuckD": "Saat notifikasi masuk, suara tilawah mengecil sesaat lalu kembali. Jika dimatikan, volume tetap seperti semula."
+ },
+ "it": {
+  "ncat": "Tipo di notifica",
+  "ncatD": "I promemoria compaiono anche in «Non disturbare» se il telefono consente i promemoria; le notifiche normali no.",
+  "ncatR": "Promemoria",
+  "ncatN": "Notifiche normali",
+  "sndTone": "Suono senza vibrazione",
+  "ntDuck": "Abbassa la recitazione con le notifiche",
+  "ntDuckD": "Quando arriva una notifica, la recitazione si abbassa per un momento e poi torna normale. Se disattivato, il volume resta invariato."
+ },
+ "ja": {
+  "ncat": "通知の種類",
+  "ncatD": "端末でリマインダーが許可されていれば、リマインダーは「サイレントモード」中でも表示されます。通常の通知は表示されません。",
+  "ncatR": "リマインダー",
+  "ncatN": "通常の通知",
+  "sndTone": "音のみ（バイブレーションなし）",
+  "ntDuck": "通知時に読誦の音量を下げる",
+  "ntDuckD": "通知が届くと読誦の音量が一時的に下がり、その後元に戻ります。オフの場合、音量はそのままです。"
+ },
+ "kk": {
+  "ncat": "Хабарландыру түрі",
+  "ncatD": "Телефоныңыз еске салғыштарға рұқсат берсе, еске салғыштар «Мазаламау» режимінде де көрінеді; қарапайым хабарландырулар көрінбейді.",
+  "ncatR": "Еске салғыштар",
+  "ncatN": "Қарапайым хабарландырулар",
+  "sndTone": "Дірілсіз дыбыс",
+  "ntDuck": "Хабарландыру кезінде қырағаттың дыбысын азайту",
+  "ntDuckD": "Хабарландыру келгенде қырағаттың дыбысы бір сәтке азаяды, сосын қайта қалпына келеді. Өшірулі болса, дыбыс өзгермейді."
+ },
+ "ko": {
+  "ncat": "알림 유형",
+  "ncatD": "휴대전화에서 리마인더를 허용하면 리마인더는 방해 금지 모드에서도 표시되며, 일반 알림은 표시되지 않습니다.",
+  "ncatR": "리마인더",
+  "ncatN": "일반 알림",
+  "sndTone": "진동 없이 소리만",
+  "ntDuck": "알림이 오면 낭송 소리 줄이기",
+  "ntDuckD": "알림이 오면 낭송 소리가 잠시 작아졌다가 다시 돌아옵니다. 끄면 음량이 그대로 유지됩니다."
+ },
+ "mk": {
+  "ncat": "Вид известувања",
+  "ncatD": "Потсетниците се прикажуваат дури и во режимот „Не вознемирувај“ ако телефонот дозволува потсетници; обичните известувања не.",
+  "ncatR": "Потсетници",
+  "ncatN": "Обични известувања",
+  "sndTone": "Звук без вибрација",
+  "ntDuck": "Стишај го рецитирањето при известувања",
+  "ntDuckD": "Кога ќе пристигне известување, рецитирањето за момент се стишува, а потоа се враќа. Кога е исклучено, јачината на звукот останува иста."
+ },
+ "ml": {
+  "ncat": "അറിയിപ്പിന്റെ തരം",
+  "ncatD": "നിങ്ങളുടെ ഫോൺ ഓർമ്മപ്പെടുത്തലുകൾ അനുവദിക്കുന്നുവെങ്കിൽ “ശല്യപ്പെടുത്തരുത്” മോഡിലും ഓർമ്മപ്പെടുത്തലുകൾ കാണിക്കും; സാധാരണ അറിയിപ്പുകൾ കാണിക്കില്ല.",
+  "ncatR": "ഓർമ്മപ്പെടുത്തലുകൾ",
+  "ncatN": "സാധാരണ അറിയിപ്പുകൾ",
+  "sndTone": "വൈബ്രേഷൻ ഇല്ലാതെ ശബ്ദം",
+  "ntDuck": "അറിയിപ്പുകൾ വരുമ്പോൾ പാരായണത്തിന്റെ ശബ്ദം കുറയ്ക്കുക",
+  "ntDuckD": "അറിയിപ്പ് വരുമ്പോൾ പാരായണത്തിന്റെ ശബ്ദം ഒരു നിമിഷം കുറയുകയും പിന്നീട് പഴയപടിയാവുകയും ചെയ്യും. ഓഫാണെങ്കിൽ ശബ്ദം അതേപടി തുടരും."
+ },
+ "ms": {
+  "ncat": "Jenis pemberitahuan",
+  "ncatD": "Peringatan tetap muncul dalam mod Jangan Ganggu jika telefon anda membenarkan peringatan; pemberitahuan biasa tidak.",
+  "ncatR": "Peringatan",
+  "ncatN": "Pemberitahuan biasa",
+  "sndTone": "Bunyi tanpa getaran",
+  "ntDuck": "Kecilkan bunyi bacaan semasa pemberitahuan",
+  "ntDuckD": "Apabila pemberitahuan tiba, bunyi bacaan dikecilkan seketika lalu kembali seperti biasa. Jika dimatikan, kelantangan kekal seperti biasa."
+ },
+ "nl": {
+  "ncat": "Soort melding",
+  "ncatD": "Herinneringen verschijnen ook bij Niet storen als je telefoon herinneringen toestaat; gewone meldingen niet.",
+  "ncatR": "Herinneringen",
+  "ncatN": "Gewone meldingen",
+  "sndTone": "Geluid zonder trillen",
+  "ntDuck": "Recitatie zachter bij meldingen",
+  "ntDuckD": "Als er een melding binnenkomt, wordt de recitatie even zachter en daarna weer normaal. Als dit uit staat, blijft het volume gelijk."
+ },
+ "ps": {
+  "ncat": "د خبرتیا ډول",
+  "ncatD": "که ستاسو ټیلیفون یادونو ته اجازه ورکړې وي، یادونې د «مه ځوروئ» په حالت کې هم ښکاري؛ عادي خبرتیاوې نه ښکاري.",
+  "ncatR": "یادونې",
+  "ncatN": "عادي خبرتیاوې",
+  "sndTone": "غږ پرته له لړزې",
+  "ntDuck": "د خبرتیاوو پر مهال د تلاوت غږ ټیټول",
+  "ntDuckD": "کله چې خبرتیا راشي، د تلاوت غږ یوه شېبه ټیټېږي او بیا بېرته راځي. که بند وي، غږ همداسې پاتې کېږي."
+ },
+ "pt": {
+  "ncat": "Tipo de notificação",
+  "ncatD": "Os lembretes aparecem mesmo no modo “Não perturbe” se o celular permitir lembretes; as notificações normais, não.",
+  "ncatR": "Lembretes",
+  "ncatN": "Notificações normais",
+  "sndTone": "Som sem vibração",
+  "ntDuck": "Baixar a recitação nas notificações",
+  "ntDuckD": "Quando chega uma notificação, a recitação fica mais baixa por um momento e depois volta. Desativado, o volume não muda."
+ },
+ "ro": {
+  "ncat": "Tipul notificărilor",
+  "ncatD": "Mementourile apar chiar și în modul „Nu deranja” dacă telefonul permite mementouri; notificările obișnuite nu.",
+  "ncatR": "Mementouri",
+  "ncatN": "Notificări obișnuite",
+  "sndTone": "Sunet fără vibrație",
+  "ntDuck": "Reduce volumul recitării la notificări",
+  "ntDuckD": "Când sosește o notificare, volumul recitării scade pentru o clipă, apoi revine. Dezactivat, volumul rămâne la fel."
+ },
+ "ru": {
+  "ncat": "Тип уведомлений",
+  "ncatD": "Напоминания показываются даже в режиме «Не беспокоить», если телефон разрешает напоминания; обычные уведомления — нет.",
+  "ncatR": "Напоминания",
+  "ncatN": "Обычные уведомления",
+  "sndTone": "Звук без вибрации",
+  "ntDuck": "Приглушать чтение при уведомлениях",
+  "ntDuckD": "При уведомлении чтение на мгновение становится тише, затем громкость возвращается. Если выключено, громкость не меняется."
+ },
+ "so": {
+  "ncat": "Nooca ogeysiisyada",
+  "ncatD": "Xusuusiyeyaashu waxay soo baxaan xataa marka «Ha i dhibin» shidan yahay haddii taleefankaagu oggol yahay xusuusiyeyaasha; ogeysiisyada caadiga ah ma soo baxaan.",
+  "ncatR": "Xusuusiyeyaal",
+  "ncatN": "Ogeysiisyo caadi ah",
+  "sndTone": "Cod aan gariir lahayn",
+  "ntDuck": "Hoos u dhig codka akhriska marka ogeysiis yimaado",
+  "ntDuckD": "Marka ogeysiis yimaado, codka akhrisku wax yar ayuu hoos u dhacaa kadibna wuu soo noqdaa. Haddii la damiyo, codku sidiisa ayuu ahaanayaa."
+ },
+ "sq": {
+  "ncat": "Lloji i njoftimeve",
+  "ncatD": "Përkujtuesit shfaqen edhe në modalitetin «Mos shqetëso» nëse telefoni i lejon përkujtuesit; njoftimet e zakonshme jo.",
+  "ncatR": "Përkujtues",
+  "ncatN": "Njoftime të zakonshme",
+  "sndTone": "Tingull pa dridhje",
+  "ntDuck": "Ul zërin e leximit gjatë njoftimeve",
+  "ntDuckD": "Kur vjen një njoftim, leximi ulet për një çast dhe pastaj kthehet. Kur është joaktiv, volumi mbetet i njëjtë."
+ },
+ "sr": {
+  "ncat": "Врста обавештења",
+  "ncatD": "Подсетници се приказују и у режиму „Не узнемиравај“ ако телефон дозвољава подсетнике; обична обавештења не.",
+  "ncatR": "Подсетници",
+  "ncatN": "Обична обавештења",
+  "sndTone": "Звук без вибрације",
+  "ntDuck": "Утишај учење код обавештења",
+  "ntDuckD": "Када стигне обавештење, учење се на тренутак утиша, па се врати. Када је искључено, јачина остаје иста."
+ },
+ "sv": {
+  "ncat": "Typ av avisering",
+  "ncatD": "Påminnelser visas även i Stör ej om telefonen tillåter påminnelser; vanliga aviseringar gör det inte.",
+  "ncatR": "Påminnelser",
+  "ncatN": "Vanliga aviseringar",
+  "sndTone": "Ljud utan vibration",
+  "ntDuck": "Sänk reciteringen vid aviseringar",
+  "ntDuckD": "När en avisering kommer blir reciteringen tystare en kort stund och återgår sedan. När det är av är volymen oförändrad."
+ },
+ "sw": {
+  "ncat": "Aina ya arifa",
+  "ncatD": "Vikumbusho huonekana hata katika hali ya “Usinisumbue” ikiwa simu yako inaruhusu vikumbusho; arifa za kawaida hazionekani.",
+  "ncatR": "Vikumbusho",
+  "ncatN": "Arifa za kawaida",
+  "sndTone": "Sauti bila mtetemo",
+  "ntDuck": "Punguza sauti ya kisomo arifa zinapoingia",
+  "ntDuckD": "Arifa inapoingia, sauti ya kisomo hupungua kwa muda mfupi kisha hurudi. Ikizimwa, sauti hubaki kama ilivyo."
+ },
+ "ta": {
+  "ncat": "அறிவிப்பு வகை",
+  "ncatD": "உங்கள் ஃபோன் நினைவூட்டல்களை அனுமதித்தால், “தொந்தரவு செய்ய வேண்டாம்” பயன்முறையிலும் நினைவூட்டல்கள் தோன்றும்; வழக்கமான அறிவிப்புகள் தோன்றாது.",
+  "ncatR": "நினைவூட்டல்கள்",
+  "ncatN": "வழக்கமான அறிவிப்புகள்",
+  "sndTone": "அதிர்வு இல்லாமல் ஒலி",
+  "ntDuck": "அறிவிப்புகளின்போது ஓதலின் ஒலியைக் குறை",
+  "ntDuckD": "அறிவிப்பு வரும்போது ஓதலின் ஒலி சிறிது நேரம் குறைந்து பின் பழைய நிலைக்குத் திரும்பும். அணைத்திருந்தால் ஒலி அப்படியே இருக்கும்."
+ },
+ "te": {
+  "ncat": "నోటిఫికేషన్ రకం",
+  "ncatD": "మీ ఫోన్ రిమైండర్‌లను అనుమతిస్తే “అంతరాయం కలిగించవద్దు” మోడ్‌లోనూ రిమైండర్‌లు కనిపిస్తాయి; సాధారణ నోటిఫికేషన్‌లు కనిపించవు.",
+  "ncatR": "రిమైండర్‌లు",
+  "ncatN": "సాధారణ నోటిఫికేషన్‌లు",
+  "sndTone": "వైబ్రేషన్ లేకుండా శబ్దం",
+  "ntDuck": "నోటిఫికేషన్‌లు వచ్చినప్పుడు పఠన శబ్దాన్ని తగ్గించు",
+  "ntDuckD": "నోటిఫికేషన్ వచ్చినప్పుడు పఠన శబ్దం క్షణకాలం తగ్గి, తర్వాత మళ్లీ మామూలుగా అవుతుంది. ఆఫ్‌లో ఉంటే శబ్దం అలాగే ఉంటుంది."
+ },
+ "th": {
+  "ncat": "ประเภทการแจ้งเตือน",
+  "ncatD": "การช่วยเตือนจะแสดงแม้ในโหมดห้ามรบกวน หากโทรศัพท์อนุญาตการช่วยเตือน ส่วนการแจ้งเตือนปกติจะไม่แสดง",
+  "ncatR": "การช่วยเตือน",
+  "ncatN": "การแจ้งเตือนปกติ",
+  "sndTone": "เสียงอย่างเดียว ไม่สั่น",
+  "ntDuck": "ลดเสียงการอ่านเมื่อมีการแจ้งเตือน",
+  "ntDuckD": "เมื่อมีการแจ้งเตือน เสียงการอ่านจะเบาลงชั่วครู่แล้วกลับมาเหมือนเดิม หากปิดไว้ ระดับเสียงจะคงเดิม"
+ },
+ "tl": {
+  "ncat": "Uri ng notification",
+  "ncatD": "Lumalabas ang mga paalala kahit naka-Do Not Disturb kung pinapayagan ng telepono mo ang mga paalala; hindi lumalabas ang mga karaniwang notification.",
+  "ncatR": "Mga paalala",
+  "ncatN": "Mga karaniwang notification",
+  "sndTone": "Tunog na walang vibration",
+  "ntDuck": "Hinaan ang pagbasa ng Qur'an kapag may notification",
+  "ntDuckD": "Kapag may dumating na notification, hihina sandali ang pagbasa ng Qur'an at saka babalik sa dati. Kapag naka-off, mananatili ang lakas ng tunog."
+ },
+ "tr": {
+  "ncat": "Bildirim türü",
+  "ncatD": "Telefonunuz hatırlatıcılara izin veriyorsa hatırlatıcılar Rahatsız Etmeyin modunda da görünür; normal bildirimler görünmez.",
+  "ncatR": "Hatırlatıcılar",
+  "ncatN": "Normal bildirimler",
+  "sndTone": "Titreşimsiz ses",
+  "ntDuck": "Bildirimlerde tilavetin sesini kıs",
+  "ntDuckD": "Bildirim geldiğinde tilavetin sesi kısa bir an kısılır, sonra eski haline döner. Kapalıyken ses olduğu gibi kalır."
+ },
+ "uk": {
+  "ncat": "Тип сповіщень",
+  "ncatD": "Нагадування показуються навіть у режимі «Не турбувати», якщо телефон дозволяє нагадування; звичайні сповіщення — ні.",
+  "ncatR": "Нагадування",
+  "ncatN": "Звичайні сповіщення",
+  "sndTone": "Звук без вібрації",
+  "ntDuck": "Приглушувати читання під час сповіщень",
+  "ntDuckD": "Коли надходить сповіщення, читання на мить стає тихішим, а потім гучність повертається. Якщо вимкнено, гучність не змінюється."
+ },
+ "ur": {
+  "ncat": "اطلاعات کی قسم",
+  "ncatD": "اگر آپ کا فون یاد دہانیوں کی اجازت دیتا ہے تو یاد دہانیاں «ڈسٹرب نہ کریں» موڈ میں بھی نظر آتی ہیں؛ عام اطلاعات نظر نہیں آتیں۔",
+  "ncatR": "یاد دہانیاں",
+  "ncatN": "عام اطلاعات",
+  "sndTone": "ارتعاش کے بغیر آواز",
+  "ntDuck": "اطلاعات پر تلاوت کی آواز کم کریں",
+  "ntDuckD": "اطلاع آنے پر تلاوت کی آواز لمحہ بھر کے لیے کم ہو جاتی ہے، پھر واپس آ جاتی ہے۔ بند ہو تو آواز ویسی ہی رہتی ہے۔"
+ },
+ "uz": {
+  "ncat": "Bildirishnoma turi",
+  "ncatD": "Telefoningiz eslatmalarga ruxsat bersa, eslatmalar «Bezovta qilinmasin» rejimida ham ko‘rinadi; oddiy bildirishnomalar ko‘rinmaydi.",
+  "ncatR": "Eslatmalar",
+  "ncatN": "Oddiy bildirishnomalar",
+  "sndTone": "Tebranishsiz ovoz",
+  "ntDuck": "Bildirishnomalarda tilovat ovozini pasaytirish",
+  "ntDuckD": "Bildirishnoma kelganda tilovat ovozi bir lahzaga pasayadi, keyin qaytadi. O‘chiq bo‘lsa, ovoz o‘zgarmaydi."
+ },
+ "vi": {
+  "ncat": "Loại thông báo",
+  "ncatD": "Lời nhắc vẫn hiện ngay cả ở chế độ Không làm phiền nếu điện thoại cho phép lời nhắc; thông báo thông thường thì không.",
+  "ncatR": "Lời nhắc",
+  "ncatN": "Thông báo thông thường",
+  "sndTone": "Âm thanh không rung",
+  "ntDuck": "Giảm tiếng đọc khi có thông báo",
+  "ntDuckD": "Khi có thông báo, tiếng đọc Quran nhỏ lại trong giây lát rồi trở lại. Khi tắt, âm lượng giữ nguyên."
+ },
+ "zh": {
+  "ncat": "通知类型",
+  "ncatD": "如果手机允许提醒，提醒在“勿扰模式”下也会显示；普通通知则不会显示。",
+  "ncatR": "提醒",
+  "ncatN": "普通通知",
+  "sndTone": "仅声音，不振动",
+  "ntDuck": "通知时降低诵读音量",
+  "ntDuckD": "收到通知时，诵读音量会短暂降低，然后恢复。关闭时，音量保持不变。"
+ }
+}
