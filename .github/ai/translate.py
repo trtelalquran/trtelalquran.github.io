@@ -22,7 +22,8 @@ ROOT = os.getcwd()
 # خرائط لغوية في الموقع: {code: {key: text}}. أي ملف جديد من هذا النوع يُضاف هنا.
 LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif.json', 'prayer/i18n_rem.json',
             'prayer/i18n_dk.json', 'adhkar/i18n_sm.json',
-            'i18n/clip_meta.json']  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
+            'i18n/clip_meta.json',  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
+            'i18n/trust.json']  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
 # مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
 # اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا
 ANDROID_SKIP = {'app_name'}
