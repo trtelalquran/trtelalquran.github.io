@@ -25,9 +25,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tartil">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
 <script src="../i18n/sq.js?v=2551578d"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
@@ -2106,7 +2104,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // الصفحات داخل الإطار: بلا ترويستها وتذييلها، ومشغّل واحد يعمل، وروابط الرئيسية والمصحف تفتح تبويبيهما
   const home = location.pathname.replace(/index\.html$/, '');
   // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
-  const FBLUE = "@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&display=swap');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
+  const FBLUE = "@import url('/fonts/fonts.css?v=20261220');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
   const FBLACK = ":root{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--on:#e2e2e2;--on-ink:#000;--rec:#d8d8d8;--panel:#070707;--page:#000;--hl:rgba(255,255,255,.12)}body{background:#000!important}";
   function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head) return; const t = theme(), r = d.documentElement;
     r.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light');
