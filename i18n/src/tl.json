@@ -119,7 +119,7 @@
   "pr_wpFail": "Hindi ito ma-on. Pakisubukang muli.", "pr_ntAdh": "Mga dhikr sa umaga at gabi", "pr_ntAdhD": "Paalala kalahating oras bago sumikat ang araw at bago ang Maghrib; nawawala pagkalipas ng isa’t kalahating oras.", "pr_dt": "Oras at petsa", "pr_dk": "Sandali ng Dhikr", "pr_dkD": "Maiikling dhikr na lumalabas sa maghapon at kusang nawawala",
   "pr_dkRate": "Ilang beses bawat araw", "pr_dkTr": "Teksto ng dhikr", "pr_dkTrAr": "Arabic lamang", "pr_dkTrBoth": "Arabic na may kahulugan", "pr_rm1": "Unang paalala bago ang salah", "pr_rm2": "Pangalawang paalala bago ang salah",
   "pr_rmD": "Maghanda para sa salah, bago ang adhan sa oras na pipiliin mo", "pr_rmB": "Bago ang adhan nang", "pr_rmP": "Mga salah", "pr_rmT": "Maghanda para sa salah ng {p}", "pr_rmL": "{t} na lang bago ang adhan ng {p}", "pr_ncat": "Uri ng notification",
-  "pr_ncatD": "Lumalabas ang mga paalala kahit naka-Do Not Disturb kung pinapayagan ng telepono mo ang mga paalala; hindi lumalabas ang mga karaniwang notification.", "pr_ncatR": "Mga paalala", "pr_ncatN": "Mga karaniwang notification"
+  "pr_ncatD": "Lumalabas ang mga paalala kahit naka-Do Not Disturb kung pinapayagan ng telepono mo ang mga paalala; hindi lumalabas ang mga karaniwang notification.", "pr_ncatR": "Mga paalala", "pr_ncatN": "Mga karaniwang notification", "pr_sndTone": "Tunog na walang vibration"
  },
  "m": {
     "zm": "Laki ng teksto", "zmOut": "Paliitin", "zmIn": "Palakihin", "barShow": "Ipakita ang toolbar",

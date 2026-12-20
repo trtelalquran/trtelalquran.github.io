@@ -119,7 +119,7 @@
   "pr_wpFail": "Activarea nu a reușit. Încearcă din nou.", "pr_ntAdh": "Pomenirile de dimineață și de seară", "pr_ntAdhD": "Un memento cu o jumătate de oră înainte de răsărit și de maghrib; dispare după o oră și jumătate.", "pr_dt": "Ora și data", "pr_dk": "Un moment de dhikr", "pr_dkD": "Dhikr scurte care apar în timpul zilei și dispar singure",
   "pr_dkRate": "De câte ori pe zi", "pr_dkTr": "Textul dhikr-ului", "pr_dkTrAr": "Doar arabă", "pr_dkTrBoth": "Arabă cu traducere", "pr_rm1": "Prima reamintire înainte de rugăciune", "pr_rm2": "A doua reamintire înainte de rugăciune",
   "pr_rmD": "Pregătește-te pentru rugăciune, înainte de adhan, la momentul ales", "pr_rmB": "Înainte de adhan cu", "pr_rmP": "Rugăciuni", "pr_rmT": "Pregătește-te pentru rugăciunea {p}", "pr_rmL": "Mai sunt {t} până la adhanul de {p}", "pr_ncat": "Tipul notificărilor",
-  "pr_ncatD": "Mementourile apar chiar și în modul „Nu deranja” dacă telefonul permite mementouri; notificările obișnuite nu.", "pr_ncatR": "Mementouri", "pr_ncatN": "Notificări obișnuite"
+  "pr_ncatD": "Mementourile apar chiar și în modul „Nu deranja” dacă telefonul permite mementouri; notificările obișnuite nu.", "pr_ncatR": "Mementouri", "pr_ncatN": "Notificări obișnuite", "pr_sndTone": "Sunet fără vibrație"
  },
  "m": {
     "zm": "Dimensiunea textului", "zmOut": "Mai mic", "zmIn": "Mai mare", "barShow": "Afișează bara",

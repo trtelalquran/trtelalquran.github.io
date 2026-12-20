@@ -119,7 +119,7 @@
   "pr_wpFail": "Etkinleştirilemedi. Lütfen tekrar deneyin.", "pr_ntAdh": "Sabah ve akşam zikirleri", "pr_ntAdhD": "Güneş doğmadan ve akşam namazından yarım saat önce hatırlatır; bir buçuk saat sonra kaybolur.", "pr_dt": "Saat ve tarih", "pr_dk": "Bir Anlık Zikir", "pr_dkD": "Gün içinde görünen ve kendiliğinden kaybolan kısa zikirler",
   "pr_dkRate": "Günde kaç kez", "pr_dkTr": "Zikir metni", "pr_dkTrAr": "Yalnızca Arapça", "pr_dkTrBoth": "Arapça ve anlamı", "pr_rm1": "Namazdan önce birinci hatırlatma", "pr_rm2": "Namazdan önce ikinci hatırlatma",
   "pr_rmD": "Namaza hazırlanın, ezandan önce seçtiğiniz sürede", "pr_rmB": "Ezandan önce", "pr_rmP": "Namazlar", "pr_rmT": "{p} namazına hazırlanın", "pr_rmL": "{p} vaktine {t} kaldı", "pr_ncat": "Bildirim türü",
-  "pr_ncatD": "Telefonunuz hatırlatıcılara izin veriyorsa hatırlatıcılar Rahatsız Etmeyin modunda da görünür; normal bildirimler görünmez.", "pr_ncatR": "Hatırlatıcılar", "pr_ncatN": "Normal bildirimler"
+  "pr_ncatD": "Telefonunuz hatırlatıcılara izin veriyorsa hatırlatıcılar Rahatsız Etmeyin modunda da görünür; normal bildirimler görünmez.", "pr_ncatR": "Hatırlatıcılar", "pr_ncatN": "Normal bildirimler", "pr_sndTone": "Titreşimsiz ses"
  },
  "m": {
     "zm": "Yazı boyutu", "zmOut": "Küçült", "zmIn": "Büyüt", "barShow": "Araç çubuğunu göster",

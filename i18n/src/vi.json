@@ -119,7 +119,7 @@
   "pr_wpFail": "Không thể bật. Vui lòng thử lại.", "pr_ntAdh": "Lời tụng niệm sáng và chiều", "pr_ntAdhD": "Nhắc nhở nửa giờ trước khi mặt trời mọc và trước Maghrib; biến mất sau một tiếng rưỡi.", "pr_dt": "Giờ và ngày", "pr_dk": "Khoảnh khắc dhikr", "pr_dkD": "Những câu dhikr ngắn hiện lên trong ngày rồi tự biến mất",
   "pr_dkRate": "Số lần mỗi ngày", "pr_dkTr": "Văn bản dhikr", "pr_dkTrAr": "Chỉ tiếng Ả Rập", "pr_dkTrBoth": "Tiếng Ả Rập kèm ý nghĩa", "pr_rm1": "Nhắc nhở thứ nhất trước giờ salah", "pr_rm2": "Nhắc nhở thứ hai trước giờ salah",
   "pr_rmD": "Hãy chuẩn bị cho salah, nhắc trước Adhan theo thời gian bạn chọn", "pr_rmB": "Trước Adhan", "pr_rmP": "Các buổi salah", "pr_rmT": "Hãy chuẩn bị cho salah {p}", "pr_rmL": "Còn {t} đến Adhan {p}", "pr_ncat": "Loại thông báo",
-  "pr_ncatD": "Lời nhắc vẫn hiện ngay cả ở chế độ Không làm phiền nếu điện thoại cho phép lời nhắc; thông báo thông thường thì không.", "pr_ncatR": "Lời nhắc", "pr_ncatN": "Thông báo thông thường"
+  "pr_ncatD": "Lời nhắc vẫn hiện ngay cả ở chế độ Không làm phiền nếu điện thoại cho phép lời nhắc; thông báo thông thường thì không.", "pr_ncatR": "Lời nhắc", "pr_ncatN": "Thông báo thông thường", "pr_sndTone": "Âm thanh không rung"
  },
  "m": {
     "zm": "Cỡ chữ", "zmOut": "Nhỏ hơn", "zmIn": "Lớn hơn", "barShow": "Hiện thanh công cụ",

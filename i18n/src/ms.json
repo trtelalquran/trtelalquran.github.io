@@ -119,7 +119,7 @@
   "pr_wpFail": "Tidak dapat dihidupkan. Sila cuba lagi.", "pr_ntAdh": "Zikir pagi dan petang", "pr_ntAdhD": "Peringatan setengah jam sebelum matahari terbit dan sebelum Maghrib; hilang selepas satu jam setengah.", "pr_dt": "Masa dan tarikh", "pr_dk": "Seketika Berzikir", "pr_dkD": "Zikir ringkas yang muncul sepanjang hari dan hilang dengan sendirinya",
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab sahaja", "pr_dkTrBoth": "Arab dengan makna", "pr_rm1": "Peringatan pertama sebelum solat", "pr_rm2": "Peringatan kedua sebelum solat",
   "pr_rmD": "Bersedia untuk solat, sebelum azan pada masa yang anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Solat", "pr_rmT": "Bersedia untuk solat {p}", "pr_rmL": "{t} lagi sebelum azan {p}", "pr_ncat": "Jenis pemberitahuan",
-  "pr_ncatD": "Peringatan tetap muncul dalam mod Jangan Ganggu jika telefon anda membenarkan peringatan; pemberitahuan biasa tidak.", "pr_ncatR": "Peringatan", "pr_ncatN": "Pemberitahuan biasa"
+  "pr_ncatD": "Peringatan tetap muncul dalam mod Jangan Ganggu jika telefon anda membenarkan peringatan; pemberitahuan biasa tidak.", "pr_ncatR": "Peringatan", "pr_ncatN": "Pemberitahuan biasa", "pr_sndTone": "Bunyi tanpa getaran"
  },
  "m": {
     "zm": "Saiz teks", "zmOut": "Kecilkan", "zmIn": "Besarkan", "barShow": "Tunjukkan bar",

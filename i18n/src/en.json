@@ -202,7 +202,7 @@
   "pr_wpFail": "Could not turn it on. Please try again.", "pr_ntAdh": "Morning and evening adhkar", "pr_ntAdhD": "A reminder half an hour before sunrise and before Maghrib; it disappears after an hour and a half.", "pr_dt": "Time and date", "pr_dk": "A Moment of Dhikr", "pr_dkD": "Short dhikr that appears during the day and disappears by itself",
   "pr_dkRate": "Times per day", "pr_dkTr": "Dhikr text", "pr_dkTrAr": "Arabic only", "pr_dkTrBoth": "Arabic with meaning", "pr_rm1": "First prayer reminder", "pr_rm2": "Second prayer reminder",
   "pr_rmD": "Get ready for prayer, before the adhan by the time you choose", "pr_rmB": "Before the adhan by", "pr_rmP": "Prayers", "pr_rmT": "Get ready for {p} prayer", "pr_rmL": "{t} left until {p}", "pr_ncat": "Notification type",
-  "pr_ncatD": "Reminders show even in Do Not Disturb if your phone allows reminders; regular notifications don’t.", "pr_ncatR": "Reminders", "pr_ncatN": "Regular notifications"
+  "pr_ncatD": "Reminders show even in Do Not Disturb if your phone allows reminders; regular notifications don’t.", "pr_ncatR": "Reminders", "pr_ncatN": "Regular notifications", "pr_sndTone": "Sound without vibration"
  },
  "m": {
     "zm": "Text size", "zmOut": "Smaller", "zmIn": "Larger", "barShow": "Show toolbar",

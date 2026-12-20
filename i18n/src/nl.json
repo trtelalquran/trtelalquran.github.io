@@ -199,7 +199,7 @@
   "pr_wpFail": "Inschakelen is niet gelukt. Probeer het opnieuw.", "pr_ntAdh": "Gedenkingen in de ochtend en de avond", "pr_ntAdhD": "Een herinnering een halfuur voor zonsopkomst en voor maghrib; verdwijnt na anderhalf uur.", "pr_dt": "Tijd en datum", "pr_dk": "Een moment van dhikr", "pr_dkD": "Korte dhikr die overdag verschijnen en vanzelf verdwijnen",
   "pr_dkRate": "Aantal keer per dag", "pr_dkTr": "Dhikr-tekst", "pr_dkTrAr": "Alleen Arabisch", "pr_dkTrBoth": "Arabisch met betekenis", "pr_rm1": "Eerste gebedsherinnering", "pr_rm2": "Tweede gebedsherinnering",
   "pr_rmD": "Maak je klaar voor het gebed, vóór de adhan op het gekozen tijdstip", "pr_rmB": "Vóór de adhan met", "pr_rmP": "Gebeden", "pr_rmT": "Maak je klaar voor het {p}-gebed", "pr_rmL": "Nog {t} tot de adhan van {p}", "pr_ncat": "Soort melding",
-  "pr_ncatD": "Herinneringen verschijnen ook bij Niet storen als je telefoon herinneringen toestaat; gewone meldingen niet.", "pr_ncatR": "Herinneringen", "pr_ncatN": "Gewone meldingen"
+  "pr_ncatD": "Herinneringen verschijnen ook bij Niet storen als je telefoon herinneringen toestaat; gewone meldingen niet.", "pr_ncatR": "Herinneringen", "pr_ncatN": "Gewone meldingen", "pr_sndTone": "Geluid zonder trillen"
  },
  "m": {
     "zm": "Tekstgrootte", "zmOut": "Kleiner", "zmIn": "Groter", "barShow": "Balk tonen",

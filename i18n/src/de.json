@@ -197,7 +197,7 @@
     "pr_wpFail": "Aktivierung fehlgeschlagen. Bitte versuchen Sie es erneut.", "pr_ntAdh": "Gedenkworte am Morgen und am Abend", "pr_ntAdhD": "Erinnerung eine halbe Stunde vor Sonnenaufgang und vor Maghrib; verschwindet nach anderthalb Stunden.", "pr_dt": "Uhrzeit und Datum", "pr_dk": "Ein Moment des Dhikr", "pr_dkD": "Kurze Dhikr, die tagsüber erscheinen und von selbst verschwinden",
     "pr_dkRate": "Häufigkeit pro Tag", "pr_dkTr": "Dhikr-Text", "pr_dkTrAr": "Nur Arabisch", "pr_dkTrBoth": "Arabisch mit Bedeutung", "pr_rm1": "Erste Gebetserinnerung", "pr_rm2": "Zweite Gebetserinnerung",
     "pr_rmD": "Bereite dich auf das Gebet vor, vor dem Adhan zur gewählten Zeit", "pr_rmB": "Vor dem Adhan um", "pr_rmP": "Gebete", "pr_rmT": "Mach dich bereit für das {p}-Gebet", "pr_rmL": "Noch {t} bis {p}", "pr_ncat": "Art der Benachrichtigung",
-    "pr_ncatD": "Erinnerungen erscheinen auch bei „Bitte nicht stören“, wenn Ihr Telefon Erinnerungen zulässt; normale Benachrichtigungen nicht.", "pr_ncatR": "Erinnerungen", "pr_ncatN": "Normale Benachrichtigungen"
+    "pr_ncatD": "Erinnerungen erscheinen auch bei „Bitte nicht stören“, wenn Ihr Telefon Erinnerungen zulässt; normale Benachrichtigungen nicht.", "pr_ncatR": "Erinnerungen", "pr_ncatN": "Normale Benachrichtigungen", "pr_sndTone": "Ton ohne Vibration"
   },
   "m": {
     "zm": "Schriftgröße", "zmOut": "Kleiner", "zmIn": "Größer", "barShow": "Leiste anzeigen",

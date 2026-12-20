@@ -121,7 +121,7 @@
   "pr_wpFail": "Yoqib bo'lmadi. Qaytadan urinib ko'ring.", "pr_ntAdh": "Tonggi va kechki zikrlar", "pr_ntAdhD": "Quyosh chiqishi va shomdan yarim soat oldin eslatadi; bir yarim soatdan keyin yo‘qoladi.", "pr_dt": "Vaqt va sana", "pr_dk": "Zikr lahzasi", "pr_dkD": "Kun davomida ko‘rinib, o‘z-o‘zidan yo‘qoladigan qisqa zikrlar",
   "pr_dkRate": "Kuniga necha marta", "pr_dkTr": "Zikr matni", "pr_dkTrAr": "Faqat arabcha", "pr_dkTrBoth": "Arabcha va ma’nosi", "pr_rm1": "Namozdan oldingi birinchi eslatma", "pr_rm2": "Namozdan oldingi ikkinchi eslatma",
   "pr_rmD": "Namozga tayyorlaning, azondan oldin siz tanlagan vaqtda", "pr_rmB": "Azondan oldin", "pr_rmP": "Namozlar", "pr_rmT": "{p} namoziga tayyorlaning", "pr_rmL": "{p} azonigacha {t} qoldi", "pr_ncat": "Bildirishnoma turi",
-  "pr_ncatD": "Telefoningiz eslatmalarga ruxsat bersa, eslatmalar «Bezovta qilinmasin» rejimida ham ko‘rinadi; oddiy bildirishnomalar ko‘rinmaydi.", "pr_ncatR": "Eslatmalar", "pr_ncatN": "Oddiy bildirishnomalar"
+  "pr_ncatD": "Telefoningiz eslatmalarga ruxsat bersa, eslatmalar «Bezovta qilinmasin» rejimida ham ko‘rinadi; oddiy bildirishnomalar ko‘rinmaydi.", "pr_ncatR": "Eslatmalar", "pr_ncatN": "Oddiy bildirishnomalar", "pr_sndTone": "Tebranishsiz ovoz"
  },
  "m": {
     "zm": "Matn oʻlchami", "zmOut": "Kichraytirish", "zmIn": "Kattalashtirish", "barShow": "Panelni koʻrsatish",

@@ -120,7 +120,7 @@
   "pr_wpFail": "Aktivizimi nuk u arrit. Provoni përsëri.", "pr_ntAdh": "Dhikret e mëngjesit dhe të mbrëmjes", "pr_ntAdhD": "Kujtesë gjysmë ore para lindjes së diellit dhe para akshamit; zhduket pas një ore e gjysmë.", "pr_dt": "Ora dhe data", "pr_dk": "Një çast dhikri", "pr_dkD": "Dhikre të shkurtra që shfaqen gjatë ditës dhe zhduken vetë",
   "pr_dkRate": "Sa herë në ditë", "pr_dkTr": "Teksti i dhikrit", "pr_dkTrAr": "Vetëm arabisht", "pr_dkTrBoth": "Arabisht me kuptimin", "pr_rm1": "Kujtesa e parë para namazit", "pr_rm2": "Kujtesa e dytë para namazit",
   "pr_rmD": "Përgatituni për namazin, para ezanit në kohën që zgjidhni", "pr_rmB": "Para ezanit me", "pr_rmP": "Namazet", "pr_rmT": "Përgatituni për namazin e {p}", "pr_rmL": "{p}: edhe {t}", "pr_ncat": "Lloji i njoftimeve",
-  "pr_ncatD": "Përkujtuesit shfaqen edhe në modalitetin «Mos shqetëso» nëse telefoni i lejon përkujtuesit; njoftimet e zakonshme jo.", "pr_ncatR": "Përkujtues", "pr_ncatN": "Njoftime të zakonshme"
+  "pr_ncatD": "Përkujtuesit shfaqen edhe në modalitetin «Mos shqetëso» nëse telefoni i lejon përkujtuesit; njoftimet e zakonshme jo.", "pr_ncatR": "Përkujtues", "pr_ncatN": "Njoftime të zakonshme", "pr_sndTone": "Tingull pa dridhje"
  },
  "m": {
     "zm": "Madhësia e tekstit", "zmOut": "Më i vogël", "zmIn": "Më i madh", "barShow": "Shfaq shiritin",

@@ -120,7 +120,7 @@
   "pr_wpFail": "Uključivanje nije uspjelo. Pokušajte ponovno.", "pr_ntAdh": "Jutarnji i večernji zikrovi", "pr_ntAdhD": "Podsjetnik pola sata prije izlaska sunca i prije magriba; nestaje nakon sat i pol.", "pr_dt": "Vrijeme i datum", "pr_dk": "Trenutak zikra", "pr_dkD": "Kratki zikrovi koji se pojavljuju tijekom dana i sami nestaju",
   "pr_dkRate": "Koliko puta dnevno", "pr_dkTr": "Tekst zikra", "pr_dkTrAr": "Samo arapski", "pr_dkTrBoth": "Arapski sa značenjem", "pr_rm1": "Prvi podsjetnik prije molitve", "pr_rm2": "Drugi podsjetnik prije molitve",
   "pr_rmD": "Pripremite se za molitvu, prije ezana u vrijeme koje odaberete", "pr_rmB": "Prije ezana za", "pr_rmP": "Molitve", "pr_rmT": "Pripremite se za {p} namaz", "pr_rmL": "Još {t} do ezana: {p}", "pr_ncat": "Vrsta obavijesti",
-  "pr_ncatD": "Podsjetnici se prikazuju i u načinu „Ne uznemiravaj“ ako telefon dopušta podsjetnike; obične obavijesti ne.", "pr_ncatR": "Podsjetnici", "pr_ncatN": "Obične obavijesti"
+  "pr_ncatD": "Podsjetnici se prikazuju i u načinu „Ne uznemiravaj“ ako telefon dopušta podsjetnike; obične obavijesti ne.", "pr_ncatR": "Podsjetnici", "pr_ncatN": "Obične obavijesti", "pr_sndTone": "Zvuk bez vibracije"
  },
  "m": {
     "zm": "Veličina teksta", "zmOut": "Manje", "zmIn": "Veće", "barShow": "Prikaži traku",

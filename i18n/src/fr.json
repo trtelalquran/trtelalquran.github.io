@@ -199,7 +199,7 @@
     "pr_wpFail": "Impossible d’activer cette option. Veuillez réessayer.", "pr_ntAdh": "Invocations du matin et du soir", "pr_ntAdhD": "Un rappel une demi-heure avant le lever du soleil et avant le maghrib ; il disparaît après une heure et demie.", "pr_dt": "Heure et date", "pr_dk": "Un instant de dhikr", "pr_dkD": "De courts dhikr qui apparaissent dans la journée et disparaissent d’eux-mêmes",
     "pr_dkRate": "Nombre de fois par jour", "pr_dkTr": "Texte du dhikr", "pr_dkTrAr": "Arabe uniquement", "pr_dkTrBoth": "Arabe avec le sens", "pr_rm1": "Premier rappel avant la prière", "pr_rm2": "Deuxième rappel avant la prière",
     "pr_rmD": "Préparez-vous à la prière, avant l’adhan selon le délai que vous choisissez", "pr_rmB": "Avant l’adhan :", "pr_rmP": "Prières", "pr_rmT": "Préparez-vous pour la prière : {p}", "pr_rmL": "Encore {t} avant {p}", "pr_ncat": "Type de notification",
-    "pr_ncatD": "Les rappels s’affichent même en mode « Ne pas déranger » si votre téléphone autorise les rappels ; les notifications normales, non.", "pr_ncatR": "Rappels", "pr_ncatN": "Notifications normales"
+    "pr_ncatD": "Les rappels s’affichent même en mode « Ne pas déranger » si votre téléphone autorise les rappels ; les notifications normales, non.", "pr_ncatR": "Rappels", "pr_ncatN": "Notifications normales", "pr_sndTone": "Son sans vibration"
   },
   "m": {
     "zm": "Taille du texte", "zmOut": "Plus petit", "zmIn": "Plus grand", "barShow": "Afficher la barre",

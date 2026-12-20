@@ -199,7 +199,7 @@
   "pr_wpFail": "Det gick inte att slå på. Försök igen.", "pr_ntAdh": "Åminnelser morgon och kväll", "pr_ntAdhD": "En påminnelse en halvtimme före soluppgången och före maghrib; försvinner efter en och en halv timme.", "pr_dt": "Tid och datum", "pr_dk": "En stund av dhikr", "pr_dkD": "Korta dhikr som visas under dagen och försvinner av sig själva",
   "pr_dkRate": "Antal gånger per dag", "pr_dkTr": "Dhikr-text", "pr_dkTrAr": "Endast arabiska", "pr_dkTrBoth": "Arabiska med betydelse", "pr_rm1": "Första bönepåminnelsen", "pr_rm2": "Andra bönepåminnelsen",
   "pr_rmD": "Gör dig redo för bönen, före adhan vid den tid du väljer", "pr_rmB": "Före adhan med", "pr_rmP": "Böner", "pr_rmT": "Gör dig redo för {p}-bönen", "pr_rmL": "{t} kvar till adhan för {p}", "pr_ncat": "Typ av avisering",
-  "pr_ncatD": "Påminnelser visas även i Stör ej om telefonen tillåter påminnelser; vanliga aviseringar gör det inte.", "pr_ncatR": "Påminnelser", "pr_ncatN": "Vanliga aviseringar"
+  "pr_ncatD": "Påminnelser visas även i Stör ej om telefonen tillåter påminnelser; vanliga aviseringar gör det inte.", "pr_ncatR": "Påminnelser", "pr_ncatN": "Vanliga aviseringar", "pr_sndTone": "Ljud utan vibration"
  },
  "m": {
     "zm": "Textstorlek", "zmOut": "Mindre", "zmIn": "Större", "barShow": "Visa verktygsfältet",

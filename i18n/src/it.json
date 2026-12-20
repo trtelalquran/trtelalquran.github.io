@@ -119,7 +119,7 @@
   "pr_wpFail": "Impossibile attivarla. Riprova.", "pr_ntAdh": "Ricordi del mattino e della sera", "pr_ntAdhD": "Un promemoria mezz’ora prima del sorgere del sole e prima del maghrib; scompare dopo un’ora e mezza.", "pr_dt": "Ora e data", "pr_dk": "Un momento di dhikr", "pr_dkD": "Brevi dhikr che compaiono durante il giorno e scompaiono da soli",
   "pr_dkRate": "Volte al giorno", "pr_dkTr": "Testo del dhikr", "pr_dkTrAr": "Solo arabo", "pr_dkTrBoth": "Arabo con significato", "pr_rm1": "Primo promemoria prima della preghiera", "pr_rm2": "Secondo promemoria prima della preghiera",
   "pr_rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli", "pr_rmB": "Prima dell’adhan:", "pr_rmP": "Preghiere", "pr_rmT": "Preparati alla preghiera di {p}", "pr_rmL": "Mancano {t} all’adhan di {p}", "pr_ncat": "Tipo di notifica",
-  "pr_ncatD": "I promemoria compaiono anche in «Non disturbare» se il telefono consente i promemoria; le notifiche normali no.", "pr_ncatR": "Promemoria", "pr_ncatN": "Notifiche normali"
+  "pr_ncatD": "I promemoria compaiono anche in «Non disturbare» se il telefono consente i promemoria; le notifiche normali no.", "pr_ncatR": "Promemoria", "pr_ncatN": "Notifiche normali", "pr_sndTone": "Suono senza vibrazione"
  },
  "m": {
     "zm": "Dimensione testo", "zmOut": "Più piccolo", "zmIn": "Più grande", "barShow": "Mostra barra",

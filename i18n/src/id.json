@@ -119,7 +119,7 @@
   "pr_wpFail": "Gagal mengaktifkan. Silakan coba lagi.", "pr_ntAdh": "Zikir pagi dan petang", "pr_ntAdhD": "Pengingat setengah jam sebelum terbit matahari dan sebelum Magrib; hilang setelah satu setengah jam.", "pr_dt": "Waktu dan tanggal", "pr_dk": "Sejenak Berzikir", "pr_dkD": "Zikir singkat yang muncul sepanjang hari dan hilang dengan sendirinya",
   "pr_dkRate": "Berapa kali sehari", "pr_dkTr": "Teks zikir", "pr_dkTrAr": "Arab saja", "pr_dkTrBoth": "Arab dengan arti", "pr_rm1": "Pengingat pertama sebelum salat", "pr_rm2": "Pengingat kedua sebelum salat",
   "pr_rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih", "pr_rmB": "Sebelum azan selama", "pr_rmP": "Salat", "pr_rmT": "Bersiaplah untuk salat {p}", "pr_rmL": "{t} lagi menuju azan {p}", "pr_ncat": "Jenis notifikasi",
-  "pr_ncatD": "Pengingat tetap muncul saat mode Jangan Ganggu jika ponsel Anda mengizinkan pengingat; notifikasi biasa tidak.", "pr_ncatR": "Pengingat", "pr_ncatN": "Notifikasi biasa"
+  "pr_ncatD": "Pengingat tetap muncul saat mode Jangan Ganggu jika ponsel Anda mengizinkan pengingat; notifikasi biasa tidak.", "pr_ncatR": "Pengingat", "pr_ncatN": "Notifikasi biasa", "pr_sndTone": "Suara tanpa getar"
  },
  "m": {
     "zm": "Ukuran teks", "zmOut": "Perkecil", "zmIn": "Perbesar", "barShow": "Tampilkan bilah",
