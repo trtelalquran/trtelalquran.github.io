@@ -1,4 +1,5 @@
 {
+ "s_fix": {"42": "Ash-Shûrâ", "94": "Ash-Sharh", "99": "Az-Zalzalah"},
  "name": "Italiano", "dir": "ltr", "loc": "it-IT", "script": "latin",
  "t": {
     "adT": "Invocazioni e adhkar", "adPh": "Cerca per parola o significato", "adNone": "Nessun risultato", "adCnt": "Contatore", "adFree": "Contatore libero", "adTarget": "Numero", "adReset": "Azzera", "adNoLim": "Senza limite", "adTap": "Tocca ovunque per contare", "adSnd": "Suono al raggiungimento del numero", "adSrc": "Fonti: «Hisn al-Muslim» (La fortezza del musulmano) dello sceicco Sa‘id ibn Ali ibn Wahf al-Qahtani e l’Enciclopedia degli hadith profetici", "adHisn": "Fonte: Hisn al-Muslim", "adEnc": "Dall’Enciclopedia degli hadith profetici", "adShL": "Condividi il dhikr", "adTop": "Torna su", "hfN": "Carattere naskh", "hfS": "Carattere semplice", "adMean": "Corrisponde al significato", "adMor": "Ricordi del mattino", "adEve": "Ricordi della sera", "adNow": "Ora", "adOk": "Fatto", "adSkip": "Salta", "adTapR": "Tocca il cerchio ogni volta", "adFin": "Che Allah lo accetti da te", "adAgain": "Dall’inizio",

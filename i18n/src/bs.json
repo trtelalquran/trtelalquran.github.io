@@ -1,4 +1,5 @@
 {
+ "s_fix": {"7": "El-A'raf"},
  "name": "Bosanski", "dir": "ltr", "loc": "bs-BA", "script": "latin",
  "t": {
     "adT": "Dove i zikrovi", "adPh": "Pretraži po riječi ili značenju", "adNone": "Nema rezultata", "adCnt": "Brojač", "adFree": "Slobodni brojač", "adTarget": "Broj", "adReset": "Poništi", "adNoLim": "Bez ograničenja", "adTap": "Dodirnite bilo gdje za brojanje", "adSnd": "Zvuk kad se dostigne broj", "adSrc": "Izvori: „Hisnul-muslim“ šejha Seida ibn Alija ibn Vehfa el-Kahtanija i Enciklopedija Poslanikovih hadisa", "adHisn": "Izvor: Hisnul-muslim", "adEnc": "Iz Enciklopedije Poslanikovih hadisa", "adShL": "Podijeli zikr", "adTop": "Na vrh", "hfN": "Nesh pismo", "hfS": "Obično pismo", "adMean": "Odgovara značenju", "adMor": "Jutarnji zikrovi", "adEve": "Večernji zikrovi", "adNow": "Sada", "adOk": "Završi", "adSkip": "Preskoči", "adTapR": "Dodirnite krug pri svakom ponavljanju", "adFin": "Neka Allah primi od vas", "adAgain": "Ispočetka",
