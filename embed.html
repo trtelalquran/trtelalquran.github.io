@@ -1,0 +1,78 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشغّل إذاعة ترتيل لموقعك — ترتيل</title><meta name="description" content="أضف إذاعة القرآن الكريم إلى موقع مسجدك أو جمعيتك أو مدونتك بنسخ كود قصير. مجاني، بلا إعلانات ولا تتبع."><link rel="canonical" href="https://trtel.vip/embed.html"><link rel="icon" href="logo512.jpg">
+<!-- شرح مشغّل التضمين وكوده (2026-12-20). المشغّل نفسه embed/radio.html. النصوص: العربية هنا، وبقية اللغات من i18n/trust/<code>.json. -->
+<style>:root{--bg:#f6f8fb;--fg:#1f2d3d;--mut:#5a6b7d;--card:#fff;--ac:#1f4f7d;--line:#e3e8ef;--code:#f1f4f8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e8f0f9;--mut:#9fb2c6;--card:#17222e;--ac:#a4c8ec;--line:#24323f;--code:#0f1a24}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,'Segoe UI',Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}section{background:var(--card);border-radius:14px;padding:18px 20px;margin:16px 0}
+h1{color:var(--ac);font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;color:var(--ac);margin:0 0 .5em}a{color:var(--ac)}p.m{color:var(--mut);font-size:.9rem}
+ol,ul{padding-inline-start:1.3em;margin:.4em 0}li{margin:.35em 0}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:.3em 0 1em}.opts label{display:flex;gap:6px;align-items:center;font-weight:600}
+select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.pv{max-width:480px}.pv iframe{display:block;width:100%;height:96px;border:0;border-radius:14px}
+pre{direction:ltr;text-align:left;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all;font:13px/1.6 ui-monospace,Consolas,monospace;margin:0 0 10px}
+button{font:600 15px system-ui,'Segoe UI',Tahoma,sans-serif;border:0;border-radius:999px;background:var(--ac);color:var(--card);padding:9px 18px;cursor:pointer}
+nav.top{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}</style></head><body><main>
+<nav class="top"><a href="./" data-t="tHome">الصفحة الرئيسية</a><a href="trust.html" data-t="tTitle">الثقة والحالة</a></nav>
+<h1 data-t="hTitle">مشغّل إذاعة ترتيل لموقعك</h1>
+<p data-t="hLead">أضف إذاعة القرآن الكريم إلى موقع مسجدك أو جمعيتك أو مدونتك بنسخ كود قصير. مجاني، بلا إعلانات ولا تتبع، ويعمل على الجوال والحاسب.</p>
+<section><h2 data-t="hPrev">المعاينة</h2>
+<div class="opts">
+ <label><span data-t="hTheme">المظهر</span> <select id="th"><option value="" data-t="hAuto">تلقائي</option><option value="light" data-t="hLight">فاتح</option><option value="dark" data-t="hDark">داكن</option></select></label>
+ <label><span data-t="hLang">لغة المشغّل</span> <select id="lg"></select></label>
+</div>
+<div class="pv"><iframe id="pv" src="embed/radio.html" title="إذاعة ترتيل للقرآن الكريم" loading="lazy"></iframe></div></section>
+<section><h2 data-t="hCode">الكود</h2>
+<pre id="code"></pre><button id="cp" type="button" data-t="hCopy">نسخ الكود</button></section>
+<section><h2 data-t="hStepsH">طريقة الإضافة</h2><ol>
+<li data-t="hS1">اختر المظهر واللغة، ثم اضغط «نسخ الكود».</li>
+<li data-t="hS2">ووردبريس: أضف مكوّن «HTML مخصص» (Custom HTML) في الصفحة أو الشريط الجانبي، والصق الكود.</li>
+<li data-t="hS3">بلوقر: التخطيط، ثم إضافة أداة، ثم HTML/JavaScript، والصق الكود.</li>
+<li data-t="hS4">Wix وSquarespace وأمثالها: أضف عنصر تضمين الكود (Embed أو HTML)، والصق الكود.</li>
+<li data-t="hS5">موقع تكتبه بنفسك: الصق الكود في ملف HTML في المكان الذي تريد أن يظهر فيه المشغّل.</li>
+</ol><p data-t="hNote">المشغّل لا يبدأ الصوت وحده، بل حين يضغط الزائر زر التشغيل، ويتوقف التحميل كليًا عند الإيقاف. لا يضع كوكيز ولا يتتبع زوار موقعك.</p>
+<p class="m" data-t="hLink">الرابط النصي تحت المشغّل يعرّف زوارك بالإذاعة، ويُستحسن إبقاؤه.</p></section>
+<p><span data-t="tContact">للملاحظات، ومن له حق في مادة نحذفها فور طلبه:</span> <a href="mailto:info@trtel.vip" dir="ltr">info@trtel.vip</a></p>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), RTL = /^(ar|fa|ur|ps|he|ku|ug|prs)$/, H = document.documentElement;
+  // لغات الموقع ذات الواجهة المترجمة بأسمائها (بترتيب قائمة اللغات)
+  const LANGS = [['ar','العربية'],['en','English'],['id','Bahasa Indonesia'],['ur','اردو'],['bn','বাংলা'],['hi','हिन्दी'],['tr','Türkçe'],['ha','Hausa'],['ms','Bahasa Melayu'],['uz','Oʻzbekcha'],['ps','پښتو'],['sw','Kiswahili'],['so','Soomaali'],['am','አማርኛ'],['az','Azərbaycanca'],['kk','Қазақ тілі'],['fr','Français'],['ru','Русский'],['ta','தமிழ்'],['ml','മലയാളം'],['te','తెలుగు'],['zh','中文'],['sq','Shqip'],['bs','Bosanski'],['tl','Filipino'],['th','ไทย'],['bg','Български'],['de','Deutsch'],['el','Ελληνικά'],['es','Español'],['he','עברית'],['hr','Hrvatski'],['it','Italiano'],['ja','日本語'],['ko','한국어'],['mk','Македонски'],['nl','Nederlands'],['pt','Português'],['ro','Română'],['sr','Српски'],['sv','Svenska'],['uk','Українська'],['vi','Tiếng Việt'],['fa','فارسی']];
+  let L = 'ar', T = {};
+  try { L = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || ((document.referrer.match(/^https?:\/\/[^/]+\/([a-z]{2,3})\//) || [])[1]) || 'ar').replace(/[^a-z]/g, '') || 'ar'; } catch (e) {}
+  if (!LANGS.some(x => x[0] === L)) L = 'en';
+  document.querySelectorAll('[data-t]').forEach(e => { e.dataset.ar = e.textContent; });
+  const t = k => T[k] || document.querySelector('[data-t="' + k + '"]')?.dataset.ar || ({ hCopied: 'نُسخ ✓' })[k] || '';
+  $('lg').innerHTML = LANGS.map(x => '<option value="' + x[0] + '">' + x[1] + '</option>').join('');
+  $('lg').value = L;
+  const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  let names = { ar: 'إذاعة ترتيل للقرآن الكريم' };
+  function code() {
+    const th = $('th').value, lg = $('lg').value, p = [th && 'theme=' + th, lg !== 'ar' && 'lang=' + lg].filter(Boolean).join('&');
+    const src = 'embed/radio.html' + (p ? '?' + p : ''), name = names[lg] || names.ar;
+    if ($('pv').getAttribute('src') !== src) $('pv').src = src;
+    $('code').textContent = '<iframe src="https://trtel.vip/' + src + '" title="' + esc(name) + '" width="100%" height="96" style="border:0;max-width:480px;border-radius:14px" loading="lazy"></iframe>\n'
+      + '<p style="margin:4px 0;font-size:13px"><a href="https://trtel.vip/">' + esc(name) + '</a></p>';
+  }
+  function getName(lg) {
+    if (names[lg]) return Promise.resolve();
+    return fetch('i18n/trust/' + lg + '.json').then(r => r.json()).then(d => { names[lg] = d.eTitle; }).catch(() => {});
+  }
+  $('th').addEventListener('change', code);
+  $('lg').addEventListener('change', () => getName($('lg').value).then(code));
+  $('cp').addEventListener('click', () => {
+    const s = $('code').textContent, done = () => { $('cp').textContent = t('hCopied'); setTimeout(() => { $('cp').textContent = t('hCopy'); }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(done).catch(() => {});
+    else { const r = document.createRange(); r.selectNodeContents($('code')); const g = getSelection(); g.removeAllRanges(); g.addRange(r); document.execCommand('copy'); done(); }
+  });
+  code();
+  if (L !== 'ar') fetch('i18n/trust/' + L + '.json').then(r => r.json()).then(d => {
+    T = d; names[L] = d.eTitle; H.lang = L; H.dir = RTL.test(L) ? 'rtl' : 'ltr';
+    document.title = t('hTitle') + ' — Tartil';
+    document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
+    code();
+  }).catch(() => {});
+})();
+</script>
+</body></html>

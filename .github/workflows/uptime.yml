@@ -6,12 +6,14 @@ name: Uptime watch
 # إصلاح ذاتي: إن بقي السيرفر كله لا يرد (النبضة والملفات معًا) في فحصين متتاليين (20 دقيقة فأكثر)، يُعاد تشغيل
 # الـVPS من لوحة RackNerd (SolusVM API) مرة كل 3 ساعات على الأكثر. يحتاج أسرار SOLUS_KEY وSOLUS_HASH (وSOLUS_URL اختياري)،
 # وبدونها يكتفي بالتنبيه. ما دون ذلك (خدمة متوقفة داخل السيرفر) يصلحه trtel-watch على السيرفر نفسه.
+# صفحة الثقة (2026-12-20): كل تشغيل يحدّث status.json في إصدار «status» (لا commit ولا بناء)، ويخدمه الموقع على /status.json:
+# الحالة الآن، وعدد الفحوص والإخفاقات لكل يوم (آخر 30 يومًا)، والأعطال ببدايتها ونهايتها (آخر 90 يومًا).
 on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write   # لتحديث ملف إصدار «status» فقط
   issues: write
 concurrency: { group: uptime, cancel-in-progress: false }
 jobs:
@@ -92,3 +94,46 @@ jobs:
                 await github.rest.issues.update({ owner, repo, issue_number: i.number, state: 'closed' });
               }
             }
+      - name: Publish status
+        if: always() && steps.c.outcome == 'success'
+        uses: actions/github-script@v7
+        env:
+          BAD: '${{ steps.c.outputs.bad }}'
+        with:
+          script: |
+            // الفحوص المعروضة في صفحة الثقة: الإذاعة = وصول الصوت فعلًا (يشمل البث الاحتياطي)، والنبضة والتحويل داخليان
+            const SHOW = { site: 'site', mirror: 'mirror', audio: 'radio', files: 'files' };
+            const bad = new Set((process.env.BAD || '').trim().split(/\s+/).filter(Boolean));
+            const { owner, repo } = context.repo, TAG = 'status', NAME = 'status.json';
+            let rel;
+            try { rel = (await github.rest.repos.getReleaseByTag({ owner, repo, tag: TAG })).data; }
+            catch (e) {
+              rel = (await github.rest.repos.createRelease({ owner, repo, tag_name: TAG, name: 'حالة ترتيل (تُحدَّث تلقائيًا)', prerelease: true,
+                body: 'ملف status.json يحدّثه مراقب uptime.yml كل 15 دقيقة لصفحة https://trtel.vip/trust.html. لا تحذفه.' })).data;
+            }
+            const asset = rel.assets.find(a => a.name === NAME);
+            let S = { v: 1, days: {}, ev: [], open: {} };
+            if (asset) {
+              try {
+                const r = await github.request('GET /repos/{owner}/{repo}/releases/assets/{id}', { owner, repo, id: asset.id, headers: { accept: 'application/octet-stream' } });
+                S = Object.assign(S, JSON.parse(Buffer.from(r.data).toString('utf8')));
+              } catch (e) { core.warning('قراءة الحالة السابقة: ' + e.message); }
+            }
+            const t = Math.floor(Date.now() / 1000), day = new Date((t + 3 * 3600) * 1000).toISOString().slice(0, 10);  // اليوم بتوقيت الرياض
+            S.t = t; S.now = {};
+            const D = S.days[day] || (S.days[day] = { n: 0, f: {} });
+            D.n++;
+            for (const [k, c] of Object.entries(SHOW)) {
+              const ok = !bad.has(k);
+              S.now[c] = ok ? 1 : 0;
+              if (!ok) D.f[c] = (D.f[c] || 0) + 1;
+              if (!ok && !S.open[c]) S.open[c] = t;
+              if (ok && S.open[c]) { S.ev.push({ c, s: S.open[c], e: t }); delete S.open[c]; }
+            }
+            for (const d of Object.keys(S.days).sort().slice(0, -30)) delete S.days[d];
+            S.ev = S.ev.filter(x => x.e > t - 90 * 86400).slice(-200);
+            const body = JSON.stringify(S);
+            if (asset) await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: asset.id });
+            await github.rest.repos.uploadReleaseAsset({ owner, repo, release_id: rel.id, name: NAME, data: body,
+              headers: { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) } });
+            core.info('status: ' + JSON.stringify(S.now) + ' · ' + day + ' n=' + D.n);

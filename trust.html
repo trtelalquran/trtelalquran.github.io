@@ -1,0 +1,105 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الثقة والحالة — ترتيل</title><meta name="description" content="حالة موقع ترتيل وإذاعته الآن كما يقيسها مراقب مستقل كل 15 دقيقة، ونسبة التشغيل، والتزاماتنا في الخصوصية، ومصادر المحتوى."><link rel="canonical" href="https://trtel.vip/trust.html"><link rel="icon" href="logo512.jpg">
+<!-- صفحة الثقة (2026-12-20): الأعلى حي من /status.json (يكتبه مراقب uptime.yml ويخدمه worker/index.js)، والأسفل وعود ومصادر ثابتة.
+     النصوص: العربية هنا، وبقية اللغات من i18n/trust/<code>.json (المصدر i18n/trust.json وbuild_trust.py). بلا خطوط ولا سكربتات خارجية. -->
+<style>:root{--bg:#f6f8fb;--fg:#1f2d3d;--mut:#5a6b7d;--card:#fff;--ac:#1f4f7d;--ok:#1d8a4e;--bad:#c0392b;--line:#e3e8ef}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e8f0f9;--mut:#9fb2c6;--card:#17222e;--ac:#a4c8ec;--ok:#4cc38a;--bad:#ff7b6b;--line:#24323f}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,'Segoe UI',Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}section{background:var(--card);border-radius:14px;padding:18px 20px;margin:16px 0}
+h1{color:var(--ac);font-size:1.5rem;margin:.2em 0}h2{font-size:1.15rem;color:var(--ac);margin:0 0 .5em}a{color:var(--ac)}p.m{color:var(--mut);font-size:.9rem}
+ul{padding-inline-start:1.3em;margin:.4em 0}li{margin:.35em 0}
+.st{display:grid;gap:10px}.row{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hd b{flex:1;min-width:10em}.dot{width:10px;height:10px;border-radius:50%;background:var(--mut);flex:none}
+.up .dot{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}.down .dot{background:var(--bad)}
+.lab{font-size:.9rem;font-weight:600}.up .lab{color:var(--ok)}.down .lab{color:var(--bad)}
+.bars{display:flex;gap:2px;height:22px;margin:8px 0 2px;direction:ltr}.bars i{flex:1;border-radius:2px;background:var(--line)}.bars i.g{background:var(--ok)}.bars i.y{background:#d9a21b}.bars i.r{background:var(--bad)}
+.pct{color:var(--mut);font-size:.85rem}.inc li{color:var(--mut);font-size:.92rem}.ltr{direction:ltr;unicode-bidi:isolate}
+nav.top{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}</style></head><body><main>
+<nav class="top"><a href="./" data-t="tHome">الصفحة الرئيسية</a><a href="privacy.html" data-t="tPrivL">سياسة الخصوصية كاملة</a></nav>
+<h1 data-t="tTitle">الثقة والحالة</h1>
+<p data-t="tLead">ترتيل وقف لله تعالى: مجاني بالكامل، بلا إعلانات ولا حسابات. هنا حالة خدماته الآن كما يقيسها مراقب مستقل، والتزاماتنا، ومصادر المحتوى.</p>
+
+<section id="live"><h2 data-t="tLiveH">الحالة الآن</h2>
+<p class="m" id="stMsg" data-t="tLoad">جارٍ جلب الحالة…</p>
+<div class="st" id="st"></div>
+<p class="m" id="stLast"></p>
+<p data-t="tHow">يفحص مراقب مستقل خارج خوادمنا كل 15 دقيقة: فتح الموقع ورابطه البديل، ووصول صوت البث فعلًا، وتحميل ملف تلاوة. كل فحص فاشل يُعاد بعد دقيقة قبل أن يُحسب عطلًا.</p>
+<p data-t="tHeal">وعند العطل يعمل الإصلاح وحده: إن توقف خادم الإذاعة يبث جهاز احتياطي، وتنتقل الإذاعة والتطبيق إلى البدائل تلقائيًا، ويُعاد تشغيل الخادم إن لم يرد.</p>
+<h2 data-t="tIncH">الأعطال في آخر 30 يومًا</h2>
+<ul class="inc" id="inc"><li data-t="tIncNone">لا أعطال مسجّلة.</li></ul></section>
+
+<section><h2 data-t="tPromH">التزاماتنا</h2><ul>
+<li data-t="tP1">بلا إعلانات، وبلا اشتراكات ولا مدفوعات.</li>
+<li data-t="tP2">بلا حسابات ولا تسجيل دخول. لا نجمع بيانات شخصية، ولا نبيع ولا نشارك بيانات مع أحد.</li>
+<li data-t="tP3">بلا كوكيز ولا أدوات تتبع. عدّاد الزيارات (Cloudflare Web Analytics) يعطي أعدادًا مجمّعة فقط، ولا يتعرّف على الزائر.</li>
+<li data-t="tP4">أوقات الصلاة تُحسب على جهازك، وموقعك لا يُرسل إلينا.</li>
+<li data-t="tP5">لا يُحفظ على جهازك من التلاوات إلا ما تنزّله بنفسك.</li>
+<li><span data-t="tP6">إن تعذّر الرابط الأساسي فالموقع والتطبيق يعملان من روابط بديلة.</span> <a class="ltr" href="https://trtel.pages.dev/">trtel.pages.dev</a> · <a class="ltr" href="https://trtelalquran.netlify.app/">trtelalquran.netlify.app</a></li>
+</ul><p><a href="privacy.html" data-t="tPrivL">سياسة الخصوصية كاملة</a></p></section>
+
+<section><h2 data-t="tSrcH">مصادر المحتوى</h2>
+<p data-t="tSrcLead">كل نص ديني يُنقل حرفيًا من مصدر معتمد مفتوح، ومعه اسم مصدره، ولا نضيف من عندنا. الآيات والأحاديث والأذكار لا تُترجم آليًا أبدًا.</p><ul>
+<li data-t="tS1">نص المصحف: مجمع الملك فهد لطباعة المصحف الشريف (رواية حفص).</li>
+<li data-t="tS2">نص الآيات المنسوخ بالرسم الإملائي: Tanzil.net (رخصة CC BY 3.0).</li>
+<li data-t="tS3">التفسير: المختصر في تفسير القرآن الكريم، مركز تفسير للدراسات القرآنية.</li>
+<li data-t="tS4">ترجمات معاني القرآن: QuranEnc.com (موسوعة القرآن الكريم) كما هي، مع اسم الترجمة وإصدارها.</li>
+<li data-t="tS5">الأحاديث: HadeethEnc.com (موسوعة الأحاديث النبوية المترجمة)، الصحيح والحسن فقط، بنصه وتخريجه ودرجته.</li>
+<li data-t="tS6">الأذكار: «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، وموسوعة الأحاديث النبوية.</li>
+<li data-t="tS7">واجهة الموقع وحدها تُترجم إلى اللغات، ثم يراجعها مراجع ثانٍ.</li>
+</ul></section>
+
+<section><p><span data-t="tContact">للملاحظات، ومن له حق في مادة نحذفها فور طلبه:</span> <a class="ltr" href="mailto:info@trtel.vip">info@trtel.vip</a></p>
+<p><a href="embed.html" data-t="tEmbedL">ضع مشغّل إذاعة ترتيل في موقعك</a></p></section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), RTL = /^(ar|fa|ur|ps|he|ku|ug|prs)$/;
+  let L = 'ar', T = {};
+  try { L = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || ((document.referrer.match(/^https?:\/\/[^/]+\/([a-z]{2,3})\//) || [])[1]) || 'ar').replace(/[^a-z]/g, '') || 'ar'; } catch (e) {}
+  const t = (k, v) => { let s = T[k] || document.querySelector('[data-t="' + k + '"]')?.dataset.ar || ''; for (const x in v || {}) s = s.replace('{' + x + '}', v[x]); return s; };
+  document.querySelectorAll('[data-t]').forEach(e => { e.dataset.ar = e.textContent; });
+  const NAMES = { site: ['tSite', 'trtel.vip'], radio: ['tRadio', 'radio.trtel.vip'], files: ['tFiles', 'files.trtel.vip'], mirror: ['tMirror', 'trtel.pages.dev'] };
+  const fmtN = n => n.toLocaleString(L === 'ar' ? 'ar-u-nu-latn' : L);
+  const ago = s => { try { const f = new Intl.RelativeTimeFormat(L === 'ar' ? 'ar-u-nu-latn' : L, { numeric: 'auto' }), m = Math.round(s / 60);
+      return Math.abs(m) < 60 ? f.format(-m, 'minute') : Math.abs(m) < 2880 ? f.format(-Math.round(m / 60), 'hour') : f.format(-Math.round(m / 1440), 'day'); } catch (e) { return new Date(Date.now() - s * 1000).toLocaleString(); } };
+  const when = ts => { try { return new Date(ts * 1000).toLocaleString(L === 'ar' ? 'ar-u-nu-latn' : L, { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return new Date(ts * 1000).toISOString(); } };
+  let S = null;
+  function render() {
+    if (!S) return;
+    const now = Date.now() / 1000, days = Object.keys(S.days || {}).sort().slice(-30);
+    $('stMsg').hidden = true;
+    $('st').innerHTML = '';
+    for (const k of ['site', 'radio', 'files', 'mirror']) {
+      if (!(k in (S.now || {}))) continue;
+      let n = 0, f = 0;
+      const bars = days.map(d => { const x = S.days[d], b = (x.f || {})[k] || 0; n += x.n; f += b; const r = x.n ? b / x.n : 0; return '<i class="' + (!x.n ? '' : r === 0 ? 'g' : r < .05 ? 'y' : 'r') + '" title="' + d + '"></i>'; }).join('');
+      const row = document.createElement('div'), up = !!S.now[k];
+      row.className = 'row ' + (up ? 'up' : 'down');
+      row.innerHTML = '<div class="hd"><span class="dot"></span><b></b><span class="lab"></span></div><div class="bars"></div><div class="pct"></div>';
+      row.querySelector('b').textContent = t(NAMES[k][0]) + ' · ';
+      const dom = document.createElement('span'); dom.className = 'ltr'; dom.textContent = NAMES[k][1]; row.querySelector('b').append(dom);
+      row.querySelector('.lab').textContent = t(up ? 'tUp' : 'tDown');
+      row.querySelector('.bars').innerHTML = bars;
+      row.querySelector('.pct').textContent = n ? t('tPct', { p: fmtN(Math.floor((1 - f / n) * 10000) / 100) + '%', d: fmtN(days.length) }) : '';
+      $('st').append(row);
+    }
+    $('stLast').textContent = t('tLast', { t: ago(now - S.t) }) + (now - S.t > 3600 ? ' · ' + t('tLate') : '');
+    const ev = (S.ev || []).concat(Object.entries(S.open || {}).map(([c, s]) => ({ c, s, e: 0 }))).filter(x => (x.e || now) > now - 30 * 86400).sort((a, b) => b.s - a.s);
+    if (ev.length) $('inc').innerHTML = '';
+    ev.slice(0, 30).forEach(x => { const li = document.createElement('li');
+      li.textContent = when(x.s) + ' · ' + t(NAMES[x.c] ? NAMES[x.c][0] : 'tSite') + ' · ' + (x.e ? t('tDur', { m: fmtN(Math.max(1, Math.round((x.e - x.s) / 60))) }) : t('tIncOpen'));
+      $('inc').append(li); });
+  }
+  function apply() {
+    document.documentElement.lang = L; document.documentElement.dir = RTL.test(L) ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
+    if (T.tTitle) document.title = T.tTitle + ' — Tartil';
+    render();
+  }
+  // العربية تُجلب أيضًا: نصوص الحالة الحية (أسماء الخدمات ونسبة التشغيل) تُبنى بالسكربت
+  fetch('i18n/trust/' + L + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : (L = 'en', fetch('i18n/trust/en.json').then(r => r.json()))).then(d => { T = d; apply(); }).catch(() => {});
+  fetch('/status.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => { S = d; render(); }).catch(() => { $('stMsg').dataset.t = 'tNoData'; $('stMsg').textContent = t('tNoData'); });
+})();
+</script>
+</body></html>
