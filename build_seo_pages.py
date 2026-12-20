@@ -564,7 +564,7 @@ def hadith_rows(code):
         HAD[code] = d
     return HAD[code]
 # التلاوة: المصاحف المرتلة لأئمة المسجد النبوي، وتوقيت الآيات داخل ملف السورة إن وُجد (ayat/times.json: {مصحف: {"سورة:من-إلى": [بداية، نهاية]}})
-AY_MUSHAF = [p for p in pages if p['kind'] == 'mushaf' and p['kindw'] == 'المصحف المرتل']
+AY_MUSHAF = [p for p in pages if p['kind'] == 'mushaf']   # المصاحف المرتلة ومصحف الحرمين (2026-12-20)
 try: AY_TIMES = J('ayat/times.json')
 except Exception: AY_TIMES = {}
 AY_PLAY_JS = PLAY_JS.replace("au.play().catch(function(){});}\n", "var a=+li.dataset.a||0;if(a)au.currentTime=a;au.play().catch(function(){});}\n", 1).replace(
@@ -593,6 +593,9 @@ def ay_ref(C, r):
         if C.ar: v = v.translate(AR_DIG)
         out.append(ay_t(C, 'ref1' if a == b else 'refN', s=C.surah(s), v=v))
     return ' · '.join(out)
+
+
+def AY_TAG(C, p): return f' ({C.kindw(p["tag"])})' if p.get('tag') else ''
 
 
 def ay_whole(s, a, b): return a == 1 and b == META[s - 1][2]
@@ -672,7 +675,7 @@ def build_ayat(C):
                 if not u or (not ay_whole(s, a, b) and not tm): continue
                 at = f' data-a="{tm[0]}" data-b="{tm[1]}"' if tm and not ay_whole(s, a, b) else ''
                 rows.append(f'<li data-u="{E(u)}"{at}><button class="pl" type="button" aria-label="{E(P["play"])}">{ICON}</button>'
-                            f'<span class="t"><b>{E(C.who(p["who"]))}</b><small>{E(C.surah(s))}{"" if ay_whole(s, a, b) else " · " + E(ay_ref(C, [[s, a, b]]))}</small></span></li>')
+                            f'<span class="t"><b>{E(C.who(p["who"]) + AY_TAG(C, p))}</b><small>{E(C.surah(s))}{"" if ay_whole(s, a, b) else " · " + E(ay_ref(C, [[s, a, b]]))}</small></span></li>')
         body.append(f'<h2>{E(ay_t(C, "hListen"))}</h2>')
         if rows: body.append(f'<ul class="tr">{"".join(rows)}</ul>')
         body.append('<div class="chips">' + ''.join(f'<a href="../surah/{s}.html">{E(ay_t(C, "listenSurah", s=C.surah(s)))}</a>' for s in dict.fromkeys(r[0] for r in it['r'])) + '</div>')
