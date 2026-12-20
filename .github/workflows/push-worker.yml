@@ -21,8 +21,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::warning::لم يُضف سرّا Cloudflare بعد؛ لا نشر"; exit 0; fi
-          cd push && rc=0; npx --yes wrangler@4 deploy > deploy.log 2>&1 || rc=$?
-          U=$(grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1)
+          # --config صريح: بدونه كان wrangler يقرأ wrangler.jsonc في جذر المستودع فينشر trtel-site بدل trtel-push (اكتُشف 2026-12-20)
+          cd push && rc=0; npx --yes wrangler@4 deploy --config wrangler.toml > deploy.log 2>&1 || rc=$?
+          U=$(grep -o 'https://trtel-push[a-z0-9.-]*workers.dev' deploy.log | head -1)
+          grep -q 'trtel-push' deploy.log || { tail -15 deploy.log | sed 's/^/::error::/'; echo '::error::لم يُنشر trtel-push'; exit 1; }
           echo "::notice::deploy rc=$rc url=$U"
           [ $rc -ne 0 ] && { tail -15 deploy.log | sed 's/^/::error::/'; exit 1; }
           for i in 1 2 3 4 5 6 7 8 9 10; do R=$(curl -sS "$U/key" -H 'Origin: https://trtel.vip' -w ' HTTP%{http_code}' 2>&1); case "$R" in *HTTP200*) break;; esac; sleep 15; done
