@@ -10,6 +10,8 @@
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
     fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'باقي {t}', ago: 'مضى {t}', hjNote: 'اليوم {d} بتقويم أم القرى، وتعديلك للتاريخ الهجري {n}', hjKeep: 'إبقاء', hjReset: 'إرجاع للصفر', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
     dk: 'ومضة ذكر', dkD: 'أذكار قصيرة تظهر خلال اليوم وتختفي من نفسها', dkRate: 'عدد المرات في اليوم', dkTr: 'نص الذكر', dkTrAr: 'عربي فقط', dkTrBoth: 'عربي مع المعنى',
+    kh: 'تذكير الختمة', khD: 'مرة في الأسبوع (الاثنين 8 مساءً): أين وصلت في مصحف بدأت الاستماع إليه ولم تكمله.', khT: 'أكمل ختمتك', khL: 'وصلت إلى سورة {s}',
+    wpA: 'تصلك هذه الإشعارات ولو أغلقت الموقع والمتصفح. يُحفظ عنوان إشعارات متصفحك ومدينتك في خادم ترتيل لإرسالها، ويُحذف عند إيقافها.',
     rm1: 'التذكير الأول قبل الصلاة', rm2: 'التذكير الثاني قبل الصلاة', rmD: 'استعد للصلاة، قبل الأذان بالوقت الذي تختاره', rmB: 'قبل الأذان بـ', rmP: 'الصلوات', rmT: 'استعد لصلاة {p}', rmL: 'بقي على {p} {t}',
     ntf: 'تنبيه وقت الصلاة', ntfOn: 'إشعار عند الأذان', nt: 'الإشعارات', ntPr: 'مواقيت الصلوات', nowT: 'حان وقت صلاة {p}', ntWeb: 'إشعار عند الأذان ما دام الموقع مفتوحًا', wp: 'حتى لو كان الموقع مغلقًا', wpD: 'يصلك إشعار الأذان ولو أغلقت الموقع والمتصفح. يُحفظ عنوان إشعارات متصفحك ومدينتك في خادم ترتيل لإرسال الإشعار، ويُحذف عند الإيقاف.', wpIos: 'في الآيفون تحتاج أولًا تثبيت ترتيل على شاشتك:\n1. اضغط زر المشاركة ⬆️ أسفل سفاري\n2. اختر «إضافة إلى الشاشة الرئيسية»\n3. افتح ترتيل من أيقونته الجديدة وفعّل الإشعار', wpFail: 'تعذّر التفعيل، حاول مرة أخرى.', ntBlk: 'الإشعارات محظورة لهذا الموقع، ويمكن السماح بها من إعدادات المتصفح.', ntLive: 'الإشعار الحي قبل الصلاة', preW: 'يبدأ قبل الأذان بـ', ntEv: 'المناسبات', ntEvD: 'تذكير بدخول رمضان، والعشر الأواخر منه، وعيد الفطر، وعشر ذي الحجة، ويوم عرفة، وعيد الأضحى، حسب رؤية الهلال أو تقويم أم القرى، مع تعديل التاريخ الهجري في إعداداتك.', ntGen: 'الإشعارات العامة', ntGenD: 'آية من فضائل القرآن كل جمعة قبل الصلاة بساعة، وليلة الجمعة بعد العشاء تذكير بالصلاة على النبي ﷺ.', ntOnN: '{n} من 5 مفعّلة', adMor: 'أذكار الصباح', adEve: 'أذكار المساء', ntAdh: 'أذكار الصباح والمساء', ntAdhD: 'تذكير قبل الشروق وقبل المغرب بنصف ساعة، ويختفي بعد ساعة ونصف.', prs: 'إعداد مواقيت الصلوات', snd: 'التنبيه', sndSound: 'نغمة واهتزاز', sndVib: 'اهتزاز فقط', sndSil: 'صامت', nh: 'إشعارات فضائل القرآن ورمضان والعيدين',
     pre: 'إشعار حيّ قبل الصلاة', off: 'بدون', min: '{n} دقيقة', dis: 'يختفي الإشعار بعد', note: 'الحساب فلكي على جهازك، وقد يفرق دقيقة أو دقيقتين عن تقويم مسجدك.',
@@ -21,6 +23,8 @@
     h: 'Prayer times', hIn: 'Prayer times in {c}', show: 'Show prayer times', city: 'City', change: 'Change', here: 'My current location', search: 'Search for your city', none: 'No results',
     asr: 'Asr time', asrStd: 'Standard (Shafi, Maliki, Hanbali)', asrHan: 'Hanafi', method: 'Calculation method', auto: 'Automatic by country',
     fajr: 'Fajr', sunrise: 'Sunrise', dhuhr: 'Dhuhr', asrN: 'Asr', maghrib: 'Maghrib', isha: 'Isha', left: '{t} left', ago: '{t} ago', hjNote: 'Today is {d} by Umm al-Qura, and your Hijri adjustment is {n}.', hjKeep: 'Keep', hjReset: 'Reset to 0', fmtL: 'Time format', hjL: 'Hijri date adjustment (days)', fmtAuto: 'Automatic (device)', h12: '12-hour (AM/PM)', h24: '24-hour', locFail: 'Could not get your location',
+    kh: 'Khatmah reminder', khD: 'Once a week (Monday, 8 PM): where you stopped in a full recitation you started listening to and have not finished.', khT: 'Continue your khatmah', khL: 'You reached Surah {s}',
+    wpA: 'These notifications reach you even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send them, and deleted when you turn them off.',
     dk: 'A Moment of Dhikr', dkD: 'Short dhikr that appears during the day and disappears by itself', dkRate: 'Times per day', dkTr: 'Dhikr text', dkTrAr: 'Arabic only', dkTrBoth: 'Arabic with meaning',
     ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', nt: 'Notifications', ntPr: 'Prayer times', nowT: 'Time for {p} prayer', ntWeb: 'Notify at the adhan while the site is open', wp: 'Even when the site is closed', wpD: 'Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.', wpIos: 'On iPhone, first add Tartil to your Home Screen:\n1. Tap the Share button ⬆️ at the bottom of Safari\n2. Choose “Add to Home Screen”\n3. Open Tartil from its new icon and turn on the notification', wpFail: 'Could not turn it on. Please try again.', ntBlk: 'Notifications are blocked for this site. You can allow them in your browser settings.', ntLive: 'Live notification before prayer', preW: 'Starts before the adhan by', ntEv: 'Occasions', ntEvD: 'Reminders for the start of Ramadan and its last ten nights, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha, by moon sighting or the Umm al-Qura calendar, with the Hijri date adjustment in your settings.', ntGen: 'General notifications', ntGenD: 'A verse on the virtues of the Quran every Friday, an hour before the prayer, and on Thursday night after Isha a reminder to send blessings upon the Prophet ﷺ.', ntOnN: '{n} of 5 on', adMor: 'Morning adhkar', adEve: 'Evening adhkar', ntAdh: 'Morning and evening adhkar', ntAdhD: 'A reminder half an hour before sunrise and before Maghrib, removed after an hour and a half.', prs: 'Prayer time settings', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent', nh: 'Virtues of the Quran, Ramadan and Eid notifications', rm1: 'First prayer reminder', rm2: 'Second prayer reminder', rmD: 'Get ready for prayer, before the adhan by the time you choose', rmB: 'Before the adhan by', rmP: 'Prayers', rmT: 'Get ready for {p} prayer', rmL: '{t} left until {p}',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
@@ -568,9 +572,10 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         if (k === 'hijri') P.hijri = Math.max(-2, Math.min(2, Math.round(+e.target.value || 0)));
         if (['notify', 'live', 'ev', 'gen', 'adh', 'r1', 'r2'].includes(k) && e.target.checked && NATIVE && NATIVE.prayerAsk) { try { NATIVE.prayerAsk(); } catch (x) {} }
         if (k === 'notify' && e.target.checked && WN && Notification.permission !== 'granted') { save(); return webAsk(); }
-        if (k === 'adh' && e.target.checked && !NATIVE && WN && Notification.permission !== 'granted') { save(); return webAsk('adh'); }
+        if (['adh', 'we', 'wg', 'wk'].includes(k) && e.target.checked && !NATIVE && WN && Notification.permission !== 'granted') { save(); return webAsk(k); }
         if (k === 'dk' && e.target.checked && !NATIVE) setTimeout(dkShow, 400);   // معاينة فورية عند التفعيل
-        if (k === 'wp') { delete P.wpErr; save(); return wpSync(); }
+        if (['wp', 'we', 'wg', 'wk'].includes(k)) delete P.wpErr;
+        if (k === 'wp') { save(); return wpSync(); }
         save();
       };
       [setBox, genBox, ntBox, prsBox, document.getElementById('nqBox'), document.getElementById('ngBox')].forEach(b => b && b.addEventListener('change', onChg));
@@ -653,16 +658,25 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       const on = !!P.notify && Notification.permission === 'granted', blk = Notification.permission === 'denied' || (P.wnBlk && Notification.permission !== 'granted');
       let g = '<label class="row it"><span>' + esc(t('ntPr')) + '<small>' + esc(t('ntWeb')) + '</small></span><input class="tg" type="checkbox" data-k="notify"' + (on ? ' checked' : '') + '></label>';
       if (on) g += '<label class="row sub"><span>' + esc(t('dis')) + '</span><select data-k="dismiss">' + [5, 10, 15, 20, 30, 45, 60].map(n => opt(n, t('min').replace('{n}', n), +P.dismiss || 30)).join('') + '</select></label>';
-      if (on) g += remRows(false, (list, sel) => list.map(n => opt(n, t('min').replace('{n}', n), sel)).join(''), null,
-        (k, v, name, desc) => '<label class="row it"><span>' + esc(name) + (desc ? '<small>' + esc(desc) + '</small>' : '') + '</span><input class="tg" type="checkbox" data-k="' + k + '"' + (v ? ' checked' : '') + '></label>');
-      /* «حتى لو كان الموقع مغلقًا» (2026-12-04): إشعار من خادم ترتيل؛ في الآيفون بعد إضافة الموقع للشاشة الرئيسية فقط */
-      if (on && WP) g += IOS_TAB ? '<div class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpIos')).replace(/\n/g, '<br>') + '</small></span></div>'
-        : '<label class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpD')) + (P.wpErr ? ' ' + esc(t('wpFail')) : '') + '</small></span><input class="tg" type="checkbox" data-k="wp"' + (P.wp ? ' checked' : '') + '></label>';
+      const item = (k, v, name, desc) => '<label class="row it"><span>' + esc(name) + (desc ? '<small>' + esc(desc) + '</small>' : '') + '</span><input class="tg" type="checkbox" data-k="' + k + '"' + (v ? ' checked' : '') + '></label>';
+      const gr = Notification.permission === 'granted', adh = !!P.adh && gr;
+      if (on) g += remRows(false, (list, sel) => list.map(n => opt(n, t('min').replace('{n}', n), sel)).join(''), null, item);
+      /* أذكار الصباح والمساء (2026-12-11)، وتحتها «حتى لو كان الموقع مغلقًا» للأذان والأذكار */
+      g += item('adh', adh, t('ntAdh'), t('ntAdhD'));
+      /* «حتى لو كان الموقع مغلقًا» (2026-12-04، ومعه الأذكار 2026-12-20): إشعار من خادم ترتيل؛ في الآيفون بعد إضافة الموقع للشاشة الرئيسية فقط */
+      if ((on || adh) && WP) g += IOS_TAB ? '<div class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpIos')).replace(/\n/g, '<br>') + '</small></span></div>'
+        : '<label class="row it"><span>' + esc(t('wp')) + '<small>' + esc(t('wpA')) + (P.wpErr ? ' ' + esc(t('wpFail')) : '') + '</small></span><input class="tg" type="checkbox" data-k="wp"' + (P.wp ? ' checked' : '') + '></label>';
       /* تشخيص مؤقت (?pushtest): يرسل إشعارًا من الخادم بعد 60 ثانية ليغلق المستخدم المتصفح قبله */
-      if (on && WP && P.wp && P.wpAt && /[?&]pushtest/.test(location.search)) g += '<div class="row sub"><button type="button" class="cbtn" id="wpTest">إرسال تجربة بعد دقيقة</button></div>';
-      /* ومضة ذكر ثم أذكار الصباح والمساء: والموقع مفتوح فقط، مغلقتان افتراضيًا (2026-12-11) */
+      if (WP && P.wpAt && /[?&]pushtest/.test(location.search)) g += '<div class="row sub"><button type="button" class="cbtn" id="wpTest">إرسال تجربة بعد دقيقة</button></div>';
+      /* ومضة ذكر: والموقع مفتوح فقط، مغلقة افتراضيًا (2026-12-11) */
       g += webDk();
-      g += '<label class="row it"><span>' + esc(t('ntAdh')) + '<small>' + esc(t('ntAdhD')) + '</small></span><input class="tg" type="checkbox" data-k="adh"' + (P.adh && Notification.permission === 'granted' ? ' checked' : '') + '></label>';
+      /* أنواع التطبيق نفسها (2026-12-20): المناسبات وفضائل القرآن، وتذكير الختمة؛ من خادم ترتيل فتصل والموقع مغلق، ومغلقة افتراضيًا.
+         مفاتيحها we وwg وwk غير ev وgen في التطبيق (هناك مفعّلة افتراضيًا) */
+      if (WP && !IOS_TAB) {
+        const wv = k => !!P[k] && gr;
+        g += item('we', wv('we'), t('ntEv'), t('ntEvD')) + item('wg', wv('wg'), t('ntGen'), t('ntGenD')) + item('wk', wv('wk'), t('kh'), t('khD'));
+        if (wv('we') || wv('wg') || wv('wk')) g += '<p class="nt">' + esc(t('wpA')) + (P.wpErr ? ' ' + esc(t('wpFail')) : '') + '</p>';
+      }
       if (blk && !on) g += '<p class="nt">' + esc(t('ntBlk')) + '</p>';
       if (ntBox) ntBox.innerHTML = g;
       const go = document.getElementById('goNtf'), cnt = document.getElementById('ntCnt');
@@ -786,7 +800,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     clearTimeout(wnT); wnT = 0;
     webRemind();
     wpCfg();
-    if (!WN || !P.on || !P.notify || Notification.permission !== 'granted' || (P.wp && P.wpAt)) return;   // مع إشعار الخادم لا مؤقت في الصفحة
+    if (!WN || !P.on || !P.notify || Notification.permission !== 'granted' || (P.wpAt && (P.wpK || 'p').includes('p'))) return;   // مع إشعار الخادم لا مؤقت في الصفحة
     const n = next(Date.now());
     if (!n || isNaN(n.at)) return;
     wnT = setTimeout(() => { webFire(n.k, n.at); wnT = setTimeout(webNotify, 2000); }, Math.min(2147000000, Math.max(0, n.at - Date.now())));
@@ -809,6 +823,10 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   const wpKey = pl => [(+pl.lat).toFixed(2), (+pl.lng).toFixed(2), pl.method, pl.hanafi ? 1 : 0, pl.tz].join('|');
   const post = (path, body) => fetch(PUSH + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => { if (!r.ok) throw 0; });
   const b64 = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+  /* الختمة الجارية من المشغّل (index.html): {s: اسم السورة بلغة الواجهة، r: القارئ} أو null */
+  const khNow = () => { try { return window.TrtelKh ? TrtelKh() : null; } catch (e) { return null; } };
+  /* أنواع إشعار الخادم المفعّلة (2026-12-20): p الأذان وa الأذكار (مع «حتى لو كان الموقع مغلقًا»)، وe المناسبات وg فضائل القرآن وk الختمة (من الخادم دائمًا) */
+  const wpKinds = () => (P.on && P.notify && P.wp ? 'p' : '') + (P.adh && P.wp ? 'a' : '') + (P.we ? 'e' : '') + (P.wg ? 'g' : '') + (P.wk && khNow() ? 'k' : '');
   /* ما يحتاجه عامل الخدمة ليعرض الإشعار بلغة المستخدم (يُحفظ في التخزين المؤقت لا في الخادم) */
   function wpCfg() {
     if (!WP || !window.caches) return;
@@ -816,26 +834,29 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     let pref = null; try { pref = localStorage.getItem('lang'); } catch (e) {}
     if (pref && pref !== (AR ? 'ar' : TRL.code)) return;
     const c = city(), n = {}; FIVE.forEach(k => { n[k] = t(NAMES[k]); });
-    const cfg = { on: !!(P.on && P.notify && P.wp), ...wpPlace(), city: cname(c), title: t('nowT'), names: n, loc: AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', h24: is24(), lang: AR ? 'ar' : TRL.loc, dir: AR ? 'rtl' : 'auto' };
+    const cfg = { on: !!(P.on && P.notify && P.wp), ...wpPlace(), city: cname(c), title: t('nowT'), names: n, loc: AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', h24: is24(), lang: AR ? 'ar' : TRL.loc, dir: AR ? 'rtl' : 'auto',
+      k: wpKinds(), hj: hj(), code: AR ? 'ar' : TRL.code, brand: AR ? 'ترتيل' : (TRL.brand || 'Tartil'), sn: AR ? null : TRL.s, home: new URL('./', location.href).href,
+      kh: khNow(), khT: t('khT'), khL: t('khL') };
     caches.open('trtel-keep-v1').then(k => k.put('/__prayer_push.json', new Response(JSON.stringify(cfg), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
   /* يطابق الاشتراك في الخادم مع الإعداد: اشتراك، أو نقل لمدينة أخرى، أو إلغاء */
   let wpBusy = false, wpHold = false;   // wpHold: الحفظ بعد المحاولة لا يعيد المحاولة نفسها (لا دوران عند فشل متكرر)
   function wpSync() {
     if (!WP || wpBusy || wpHold) return;
-    const want = !!(P.on && P.notify && P.wp) && Notification.permission === 'granted', pl = wpPlace(), key = wpKey(pl);
-    if (want === !!P.wpAt && (!want || P.wpPlace === key)) return;
+    const kinds = wpKinds(), hjv = kinds.includes('e') ? hj() : 0;
+    const want = !!kinds && Notification.permission === 'granted', pl = wpPlace(), key = wpKey(pl);
+    if (want === !!P.wpAt && (!want || (P.wpPlace === key && (P.wpK || 'p') === kinds && (+P.wpHj || 0) === hjv))) return;
     wpBusy = true;
     navigator.serviceWorker.ready.then(async reg => {
       let sub = await reg.pushManager.getSubscription();
       if (P.wpAt && P.wpPlace && sub) { const old = P.wpPlace.split('|'); await post('/unsub', { endpoint: sub.endpoint, lat: +old[0], lng: +old[1], method: old[2], hanafi: old[3] === '1', tz: old[4] }).catch(() => {}); }
-      delete P.wpAt; delete P.wpPlace;
+      delete P.wpAt; delete P.wpPlace; delete P.wpK; delete P.wpHj;
       if (want) {
         if (!sub) { const k = await (await fetch(PUSH + '/key')).json(); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) }); }
-        await post('/sub', { sub: { endpoint: sub.endpoint }, ...pl });
-        P.wpAt = Date.now(); P.wpPlace = key;
+        await post('/sub', { sub: { endpoint: sub.endpoint }, ...pl, k: kinds, hj: hjv });
+        P.wpAt = Date.now(); P.wpPlace = key; P.wpK = kinds; P.wpHj = hjv;
       } else if (sub) await sub.unsubscribe().catch(() => {});
-    }).catch(() => { if (P.wp && !P.wpAt) { P.wp = false; P.wpErr = 1; } }).finally(() => { wpBusy = false; wpHold = true; save(); wpHold = false; });
+    }).catch(() => { if (!P.wpAt) { if (P.wp) P.wp = false; P.wpErr = 1; } }).finally(() => { wpBusy = false; wpHold = true; save(); wpHold = false; });
   }
   function webAsk(k) {
     Notification.requestPermission().then(p => { if (p !== 'granted') { P[k || 'notify'] = false; P.wnBlk = 1; } else delete P.wnBlk; save(); }).catch(() => {});
@@ -845,7 +866,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   let waT = 0;
   function webAdh() {
     clearTimeout(waT); waT = 0;
-    if (NATIVE || !WN || !P.adh || Notification.permission !== 'granted') return;
+    if (NATIVE || !WN || !P.adh || Notification.permission !== 'granted' || (P.wpAt && (P.wpK || '').includes('a'))) return;   // الخادم يرسله (2026-12-20)
     const now = Date.now(), w = adhWin(now);
     if (w.k) {
       const id = w.k + Math.round(w.nx / 60000); let seen = '';
@@ -908,6 +929,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); tickCard(); } }); relocate();
     /* من أغلق التطبيق أو الموقع وهو على تبويب الصلاة يفتح عليه (2026-12-01)، إلا إن فُتح برابط لشيء بعينه */
     try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {} }
-  window.TrtelPrayer = { next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn };
+  window.TrtelPrayer = { next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn,
+    kh: () => { if (!WP || !P.wk) return; wpCfg(); if (!!khNow() !== (P.wpK || '').includes('k')) wpSync(); } };   // يستدعيه المشغّل عند تغيّر السورة: يحدّث نص التذكير، ويشترك أو يلغي إن بدأت الختمة أو انتهت
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();

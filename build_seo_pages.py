@@ -398,8 +398,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{rup}logo512.jpg?v=2"><link rel="manifest" href="{rup}manifest.webmanifest">
 <meta name="theme-color" content="#f5efe2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
 <script>{HEAD_JS}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR else ''}</script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="{rup}seo.css?v={SHARED['seo.css']}">

@@ -5,7 +5,7 @@ on:
   push:
     # من main فقط: فرع تجربة لا ينشر خادم الإشعار الحي
     branches: [main]
-    paths: ['push/**', 'prayer/core.js', '.github/workflows/push-worker.yml']
+    paths: ['push/**', 'prayer/core.js', 'prayer/events.js', '.github/workflows/push-worker.yml']
 permissions:
   contents: read
 concurrency: { group: push-worker, cancel-in-progress: false }
