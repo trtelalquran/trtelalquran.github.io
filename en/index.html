@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tartil">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/en.js?v=cbf8842c"></script>
+<script src="../i18n/en.js?v=a10d7cf1"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -656,6 +656,8 @@ html[dir="ltr"] .mlist button::after{transform:rotate(-135deg)}
 /* المشغّل المصغّر في غير تبويب «استمع» */
 .mini{flex:none;display:flex;align-items:center;gap:8px;margin:0 10px 8px;padding:7px 10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 4px 16px var(--shadow)}
 :root[data-skin="blue"] .mini{background:var(--card);border:0}
+/* تلاوة من «تحميلاتي» في المشغّل الكبير: لا قرص ولا شريط سور ولا خيارات محطة (2026-12-20) */
+html.ext #dial,html.ext #bar,html.ext #hint,html.ext #pickBox,html.ext #seg,html.ext #lv,html.ext #favBtn,html.ext #shufBtn,html.ext #shrBtn,html.ext #nxt,html.ext #ay,html.ext #musBtn{visibility:hidden}
 html[data-v="listen"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (2026-12-10) */
 .mini button{background:none;border:0;padding:0}
 .mini .mp{flex:none;width:40px;height:40px;border-radius:50%;background:var(--on);color:var(--on-ink);display:grid;place-items:center}
@@ -1250,7 +1252,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let PLAY = null, STN = null, LISTS = null;
   const st = { station: 'trtel', choice: { nabawi: 0, tarawih: 0 }, list: '', listName: '' };
   const SRC = {};
-  let cur = null, wantPlay = false, switching = false, loaded = null;
+  let cur = null, wantPlay = false, switching = false, loaded = null, loadAt = 0;
   const jsonBad = {}; let pendId = null, shuf = false;   // المحطة المحفوظة التي تنتظر stations.json، والتشغيل العشوائي (2026-12-13)
   // المصاحف غير المكتملة داخل «تلاوات المسجد النبوي» بعد المصاحف الكاملة، ومصدرها وموضعها نفس قائمتها في تبويب القرّاء (2026-12-13)
   const PART = () => LISTS ? (LISTS.partial || []).filter(x => x && x.m3u) : [];
@@ -1336,7 +1338,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const STEP = 7; // عرض الشرطة 1 + الفراغ 6
   (function () { const t = $('ticks'); for (let k = 1; k <= 114; k++) { const i = document.createElement('i'); if (k % 10 === 0) i.className = 'l'; t.appendChild(i); } })();
   let lastS = -1;
+  let ext = null;   // ما يُسمع من «تحميلاتي» بعنصرها الخاص: { w, a } (2026-12-20)
   function render() {
+    if (ext) { showExt(); return; }
     $('pickBox').hidden = st.station === 'trtel' || st.station === 'list' || st.station === 'fav';
     const blue = theme() === 'blue';
     if (!cur) { $('lv').hidden = true; $('favBtn').hidden = $('shufBtn').hidden = true; $('big').textContent = '…'; $('ay').textContent = $('rc').textContent = $('nxt').textContent = $('tm').textContent = ''; $('hint').textContent = ''; return; }
@@ -1413,7 +1417,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   addEventListener('message', e => { if (e.origin !== location.origin || !e.data) return;
     if (e.data.k === 'mlay') { mlay = e.data; readerLayout(); }
     else if (e.data.k === 'mclose') nav('listen'); });
-  function paint(t) { if (!cur) return; const it = cur.items[cur.idx]; $('tm').textContent = fmt(Math.min(t, it.d)) + ' / ' + fmt(it.d); }
+  function paint(t) { if (!cur || ext) return; const it = cur.items[cur.idx]; $('tm').textContent = fmt(Math.min(t, it.d)) + ' / ' + fmt(it.d); }
   const isLoaded = () => !!loaded && cur && loaded.key === cur.key && loaded.idx === cur.idx;
 
   // التشغيل من سيرفر ترتيل أولًا؛ إن تعثّر ننتقل إلى الأرشيف عشر دقائق ثم نرجع لسيرفر ترتيل
@@ -1431,7 +1435,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   }
   function load(i, offset) {
     relayCheck();
-    cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true;
+    if (ext) dropExt();
+    cur.idx = i; loaded = { key: cur.key, idx: i }; render(); paint(offset || 0); switching = true; loadAt = Date.now();
     if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null);
     if (cur.key === 'fav') store.set('favu', cur.items[i].u);
     saveLast(); khSave();
@@ -1443,10 +1448,25 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     tellNext();
   }
   function goLive() { cur.live = true; const [i, off] = livePos(cur); load(i, off); }
-  function next(e, d) { if (!cur) return; if (cur.radio) cur.live = false; const i = step(d || 1);
+  function next(e, d) { if (ext) { const b = ext.w.document.getElementById((d || 1) < 0 ? 'pv' : 'nx'); if (b) b.click(); return; }
+    if (!cur) return; if (cur.radio) cur.live = false; const i = step(d || 1);
     if (wantPlay) load(i, 0); else { cur.idx = i; loaded = null; if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null); render(); paint(resumeAt()); } }
-  function setPlaying(p) { document.documentElement.classList.toggle('playing', !!p);   // يقرؤه قسم الأدعية لزر الإيقاف في بطاقات الأذكار
+  function setPlaying(p) { if (ext) p = !ext.a.paused;
+    document.documentElement.classList.toggle('playing', !!p);   // يقرؤه قسم الأدعية لزر الإيقاف في بطاقات الأذكار
     const d = p ? 'M7 5h4v14H7zm6 0h4v14h-4z' : 'M8 5v14l11-7z', l = p ? T('pause') : T('play'); $('playIc').setAttribute('d', d); $('mIc').setAttribute('d', d); $('playBtn').setAttribute('aria-label', l); $('mPlay').setAttribute('aria-label', l); }
+  /* «تحميلاتي» تشغّل بعنصرها الخاص (يعمل بلا إنترنت): ما يُسمع منها يظهر في المشغّل الكبير والشريط السفلي،
+     وأزرار التشغيل والتالية والسابقة تتحكم فيه، حتى يختار الزائر محطة أو تلاوة من المشغّل نفسه (2026-12-20) */
+  function showExt() { const now = (ext.w.document.getElementById('now') || {}).textContent || '', k = now.indexOf(' · ');
+    const t = k < 0 ? now : now.slice(0, k), r = k < 0 ? '' : now.slice(k + 3);
+    document.documentElement.classList.add('ext');
+    $('big').textContent = t || '…'; $('big').classList.toggle('long', t.length > 14); $('rc').textContent = r; $('mT').textContent = t || '…'; $('mR').textContent = r || T('nvMy');
+    [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', false));   // لا محطة مختارة
+    extTime(); setPlaying(); }
+  function extTime() { const a = ext.a, d = a.duration; $('tm').textContent = fmt(a.currentTime || 0) + (isFinite(d) && d > 0 ? ' / ' + fmt(d) : ''); }
+  // الزائر اختار محطة أو تلاوة من المشغّل: يترك «تحميلاتي»، وإن كانت تُسمع تبدأ المحطة مكانها
+  function leaveExt() { if (!ext) return; const a = ext.a; dropExt(); if (!a.paused) { a.pause(); wantPlay = true; } }
+  function dropExt() { ext = null; document.documentElement.classList.remove('ext'); markTabs(); }
+  function setExt(w, a) { ext = { w, a }; showExt(); }   // توقف عنصر المشغّل الكبير يتولاه مستمع play أدناه، وفي التطبيق __trtelN
 
   // تبديل المحطة أو الاختيار
   function use() {
@@ -1465,10 +1485,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     $('seg').hidden = !mosq(); [...$('seg').children].forEach(b => b.setAttribute('aria-selected', b.dataset.sg === st.station)); };
   { const lb = k => String(T(k)).split('<')[0].trim(); $('seg').children[0].textContent = lb('tabNab'); $('seg').children[1].textContent = lb('tabTar'); }
   $('seg').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.sg !== st.station) go(b.dataset.sg); };
-  function go(s) { pendId = null; st.station = s; markTabs(); drops.forEach(d => d.close()); use(); }
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.st === 'rec') openRec(b); else if (b.dataset.st === 'nabawi') { if (!mosq()) go(lastMosq); else if (document.documentElement.classList.contains('cmp')) go(st.station === 'nabawi' ? 'tarawih' : 'nabawi'); } else go(b.dataset.st); };   // في الوضع المصغّر بلا زرّين يبدّل الضغط بين التلاوات والتراويح
+  function go(s, keep) { if (!keep) leaveExt(); pendId = null; st.station = s; markTabs(); drops.forEach(d => d.close()); use(); }
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.st === 'rec') openRec(b); else if (b.dataset.st === 'nabawi') { if (!mosq() || ext) go(lastMosq); else if (document.documentElement.classList.contains('cmp')) go(st.station === 'nabawi' ? 'tarawih' : 'nabawi'); } else go(b.dataset.st); };   // في الوضع المصغّر بلا زرّين يبدّل الضغط بين التلاوات والتراويح
 
-  const pick = dropdown($('pickBox'), i => { pendId = null; st.choice[st.station] = i; use(); });
+  const pick = dropdown($('pickBox'), i => { leaveExt(); pendId = null; st.choice[st.station] = i; use(); });
   function fillPick() {
     if (st.station === 'trtel' || st.station === 'list' || st.station === 'fav' || !STN) return;
     const nab = st.station === 'nabawi';
@@ -1480,6 +1500,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   }
 
   $('playBtn').onclick = () => {
+    if (ext) { if (ext.a.paused) ext.a.play().catch(() => {}); else ext.a.pause(); return; }
     if (!cur) return;
     if (audio.paused) { wantPlay = true; if (cur.radio && cur.live) goLive(); else if (!isLoaded()) load(cur.idx, resumeAt()); else audio.play().catch(() => {}); }
     else { wantPlay = false; audio.pause(); }
@@ -1494,7 +1515,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const v = (store.get('pt:' + cur.key) || '').split(':'); raK = k;
     return raV = +v[0] === cur.idx && +v[1] > 15 ? +v[1] : 0; };
 
-  audio.onplay = () => { setPlaying(true); quietFrames(); if (bc) try { bc.postMessage({ k: 'playing', id: tabId }); } catch (e) {} tellNow(); };
+  // ما يُسمع من «تحميلاتي» يوقفه quietFrames، وفي التطبيق المشغّل واحد (2026-12-20)
+  audio.onplay = () => { if (ext) { dropExt(); render(); paint(audio.currentTime || 0); } setPlaying(true); quietFrames(); if (bc) try { bc.postMessage({ k: 'playing', id: tabId }); } catch (e) {} tellNow(); };
   audio.onpause = () => { setPlaying(false); tellNow(); };
   audio.onended = () => {
     if (!cur) return; const n = cur.items.length;
@@ -2120,7 +2142,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     audio.addEventListener('play', () => { shellPl = Date.now(); });
     window.__trtelN = n => { oN(n); eachF(w => { if (w.__trtelN) w.__trtelN(Object.assign({}, n)); });
       if (!n || !n.pw || !n.k) return;
-      if (!audio.paused && old(shellPl) && K(audio.src) !== n.k) { wantPlay = false; audio.pause(); }
+      // بعد «التالية» تصل حالة المشغّل القديمة قبل أن يبدأ الجديدة: لا تُعدّ تلاوة أخرى، وإلا توقف العنصر وعلق زر التالية (2026-12-20)
+      if (!audio.paused && old(shellPl) && old(loadAt) && K(audio.src) !== n.k) { wantPlay = false; audio.pause(); }
       eachF((w, d) => { if (old(d.__pl)) d.querySelectorAll('audio').forEach(a => { if (!a.paused && w.TrtelApp && w.TrtelApp.keyOf(a.src) !== n.k) a.pause(); }); }); };
     if (oD) window.__trtelD = x => { oD(x); eachF(w => { if (w.__trtelD) w.__trtelD(x); }); }; }
   Object.keys(FR).forEach(k => { const f = $(FR[k][0]); f.addEventListener('load', () => {
@@ -2131,6 +2154,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
     themeFrame(f);
+    if (k === 'my') { if (ext) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
+      const mine = e => e.target && e.target.id === 'au';
+      // في التطبيق يتبع عنصرها المشغّل الواحد إذا انتقل لمحطة المشغّل الكبير: ذاك ليس تشغيلًا منها
+      const follows = a => !audio.paused && window.TrtelApp && TrtelApp.keyOf(a.src) === TrtelApp.keyOf(audio.src);
+      d.addEventListener('play', e => { if (mine(e) && !follows(e.target)) setExt(w, e.target); }, true);
+      ['pause', 'durationchange', 'loadedmetadata'].forEach(t => d.addEventListener(t, e => { if (mine(e) && ext && ext.a === e.target) showExt(); }, true));
+      d.addEventListener('timeupdate', e => { if (mine(e) && ext && ext.a === e.target) extTime(); }, true); }
     d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } }, true);
     // الروابط الخارجية (الأرشيف، ملفات التحميل) تفتح خارج الإطار فلا يعلق الزائر داخله
     d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.origin && a.origin !== location.origin && /^https?:$/.test(a.protocol)) a.target = '_blank'; }, true);
@@ -2331,8 +2361,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   $('shufBtn').onclick = () => { setShuf(!shuf); toast(T(shuf ? 'shufOn' : 'shufOff')); };
   function playFav() {   // «تشغيل عشوائي من المفضلة»
     const was = wantPlay, ws = st.station, wl = st.list, wn = st.listName;
-    delete SRC.fav; wantPlay = false; go('fav');
-    if (!cur) { wantPlay = was; st.list = wl; st.listName = wn; go(ws); return; }   // المفضلة فارغة: نبقى على ما كان يُسمع
+    const ex = !!ext; delete SRC.fav; wantPlay = false; go('fav', true);
+    if (!cur) { wantPlay = was; st.list = wl; st.listName = wn; go(ws, true); return; }
+    if (ex) leaveExt();   // المفضلة فارغة: نبقى على ما كان يُسمع
     if (!shuf) setShuf(true);
     cur.ord = null; wantPlay = true; load(Math.floor(Math.random() * cur.items.length), 0);
   }
@@ -2382,6 +2413,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=ee49168e" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=26" defer></script>
+<script src="../prayer/prayer.js?v=29" defer></script>
 </body>
 </html>
