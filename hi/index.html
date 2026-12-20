@@ -1463,12 +1463,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', false));   // لا محطة مختارة
     extTime(); setPlaying(); }
   function extTime() { const a = ext.a, d = a.duration; $('tm').textContent = fmt(a.currentTime || 0) + (isFinite(d) && d > 0 ? ' / ' + fmt(d) : ''); }
+  // الزائر اختار محطة أو تلاوة من المشغّل: يترك «تحميلاتي»، وإن كانت تُسمع تبدأ المحطة مكانها
+  function leaveExt() { if (!ext) return; const a = ext.a; dropExt(); if (!a.paused) { a.pause(); wantPlay = true; } }
   function dropExt() { ext = null; document.documentElement.classList.remove('ext'); markTabs(); }
   function setExt(w, a) { ext = { w, a }; showExt(); }   // توقف عنصر المشغّل الكبير يتولاه مستمع play أدناه، وفي التطبيق __trtelN
 
   // تبديل المحطة أو الاختيار
   function use() {
-    if (ext) { const a = ext.a; dropExt(); if (!a.paused) { a.pause(); wantPlay = true; } }
     const k = key(); if (!SRC[k]) SRC[k] = mkSrc(k); cur = SRC[k] || null; lastS = -1;
     fillPick();
     if (!cur) { render(); return; }
@@ -1484,10 +1485,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     $('seg').hidden = !mosq(); [...$('seg').children].forEach(b => b.setAttribute('aria-selected', b.dataset.sg === st.station)); };
   { const lb = k => String(T(k)).split('<')[0].trim(); $('seg').children[0].textContent = lb('tabNab'); $('seg').children[1].textContent = lb('tabTar'); }
   $('seg').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.sg !== st.station) go(b.dataset.sg); };
-  function go(s) { pendId = null; st.station = s; markTabs(); drops.forEach(d => d.close()); use(); }
-  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.st === 'rec') openRec(b); else if (b.dataset.st === 'nabawi') { if (!mosq()) go(lastMosq); else if (document.documentElement.classList.contains('cmp')) go(st.station === 'nabawi' ? 'tarawih' : 'nabawi'); } else go(b.dataset.st); };   // في الوضع المصغّر بلا زرّين يبدّل الضغط بين التلاوات والتراويح
+  function go(s, keep) { if (!keep) leaveExt(); pendId = null; st.station = s; markTabs(); drops.forEach(d => d.close()); use(); }
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.st === 'rec') openRec(b); else if (b.dataset.st === 'nabawi') { if (!mosq() || ext) go(lastMosq); else if (document.documentElement.classList.contains('cmp')) go(st.station === 'nabawi' ? 'tarawih' : 'nabawi'); } else go(b.dataset.st); };   // في الوضع المصغّر بلا زرّين يبدّل الضغط بين التلاوات والتراويح
 
-  const pick = dropdown($('pickBox'), i => { pendId = null; st.choice[st.station] = i; use(); });
+  const pick = dropdown($('pickBox'), i => { leaveExt(); pendId = null; st.choice[st.station] = i; use(); });
   function fillPick() {
     if (st.station === 'trtel' || st.station === 'list' || st.station === 'fav' || !STN) return;
     const nab = st.station === 'nabawi';
@@ -2153,9 +2154,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
     themeFrame(f);
-    if (k === 'my') { if (ext && ext.w !== w) { dropExt(); render(); }
+    if (k === 'my') { if (ext) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
       const mine = e => e.target && e.target.id === 'au';
-      d.addEventListener('play', e => { if (mine(e)) setExt(w, e.target); }, true);
+      // في التطبيق يتبع عنصرها المشغّل الواحد إذا انتقل لمحطة المشغّل الكبير: ذاك ليس تشغيلًا منها
+      const follows = a => !audio.paused && window.TrtelApp && TrtelApp.keyOf(a.src) === TrtelApp.keyOf(audio.src);
+      d.addEventListener('play', e => { if (mine(e) && !follows(e.target)) setExt(w, e.target); }, true);
       ['pause', 'durationchange', 'loadedmetadata'].forEach(t => d.addEventListener(t, e => { if (mine(e) && ext && ext.a === e.target) showExt(); }, true));
       d.addEventListener('timeupdate', e => { if (mine(e) && ext && ext.a === e.target) extTime(); }, true); }
     d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } }, true);
@@ -2358,8 +2361,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   $('shufBtn').onclick = () => { setShuf(!shuf); toast(T(shuf ? 'shufOn' : 'shufOff')); };
   function playFav() {   // «تشغيل عشوائي من المفضلة»
     const was = wantPlay, ws = st.station, wl = st.list, wn = st.listName;
-    delete SRC.fav; wantPlay = false; go('fav');
-    if (!cur) { wantPlay = was; st.list = wl; st.listName = wn; go(ws); return; }   // المفضلة فارغة: نبقى على ما كان يُسمع
+    const ex = !!ext; delete SRC.fav; wantPlay = false; go('fav', true);
+    if (!cur) { wantPlay = was; st.list = wl; st.listName = wn; go(ws, true); return; }
+    if (ex) leaveExt();   // المفضلة فارغة: نبقى على ما كان يُسمع
     if (!shuf) setShuf(true);
     cur.ord = null; wantPlay = true; load(Math.floor(Math.random() * cur.items.length), 0);
   }
