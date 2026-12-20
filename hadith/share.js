@@ -3,6 +3,17 @@
    يُحمَّل عند أول ضغطة مشاركة فقط. يعتمد على hadith/qr.js (qrcode-generator، MIT).
    o: {title, text, att, grade, dir, lang, uiDir, logo, siteName, tagline, siteLabel, srcUrl, srcLine, more}
    واختياريًا o.ayah: نص آية بالرسم العثماني يُرسم فوق النص (بطاقة «آية وتفسير»). srcName/srcLabel بديلان قديمان عن srcLine/more. */
+/* صورة طولية بمقاس شاشة الجوال (9:19.5) بنفس عرض البطاقة (طلب المالك 2026-12-21): البطاقة تبدأ من فوق بمسافة نصف ما كان فوقها
+   لو توسطت، وما تحتها خلفية بلون طرفها ليقصه المستخدم إن أراد. يمتد السطر الأول للأعلى والأخير للأسفل فلا يظهر فاصل.
+   البطاقة الأطول من الشاشة تبقى كما هي. يستعملها المصحف أيضًا بنسخة داخلية مطابقة. */
+window.trTall = function (cv) {
+  const w = cv.width, h = cv.height, H = Math.round(w * 19.5 / 9);
+  if (h >= H) return cv;
+  const t = Math.round((H - h) / 4), o = document.createElement('canvas'), x = o.getContext('2d');
+  o.width = w; o.height = H;
+  x.drawImage(cv, 0, 0, w, 1, 0, 0, w, t + 1); x.drawImage(cv, 0, h - 1, w, 1, 0, t + h - 1, w, H - t - h + 1); x.drawImage(cv, 0, t);
+  return o;
+};
 window.trShareCard = async function (o) {
   const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
   /* البطاقة بألوان الثيم المختار، والأسود والأبيض يأخذ ألوان الداكن (2026-12-04) */
@@ -63,7 +74,7 @@ window.trShareCard = async function (o) {
     if (lab) { x.fillStyle = C.mut; x.font = '500 ' + fz + 'px ' + BODY; x.fillText(lab, rtl ? P + w2 + 8 : W - P - w2 - 8, yS); }
     x.textAlign = 'center'; }
   if (SA === 'br') { x.direction = 'ltr'; x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = C.ink; x.font = SF; x.fillText(o.siteLabel, rtl ? W - P : P, ySrc + 30); x.textAlign = 'center'; }
-  if (SA) return new Promise(r => cv.toBlob(r, 'image/png'));
+  if (SA) return new Promise(r => trTall(cv).toBlob(r, 'image/png'));
   hr(yFoot);
   /* التذييل (اعتمده 2026-12-04، مستوحى من شريط الإذاعة في المونتاج الزجاجي): باركود الموقع على مربع بلوري بالوسط،
      «إذاعة مباشرة 24/7» في جهة البداية والرابط في الجهة الأخرى، كلها في شريط زجاجي واحد */
@@ -74,7 +85,7 @@ window.trShareCard = async function (o) {
     x.fillStyle = C.ink; for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) if (q.isDark(r, k)) x.fillRect(X + pd + k * s, Y + pd + r * s, s + .4, s + .4); };
   if (o.noQr) { const cy = y0 + FH / 2; x.direction = 'ltr'; x.font = "700 34px 'Segoe UI','Helvetica Neue',Arial,sans-serif"; const w = x.measureText(o.siteLabel).width + 120, bx = (W - w) / 2;
     rr(bx, y0, w, FH, 30); x.fillStyle = dark ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.45)'; x.fill(); x.lineWidth = 2; x.strokeStyle = dark ? 'rgba(255,255,255,.14)' : 'rgba(20,40,70,.12)'; x.stroke();
-    x.textAlign = 'center'; x.fillStyle = C.ink; x.fillText(o.siteLabel, W / 2, cy + 12); return new Promise(r => cv.toBlob(r, 'image/png')); }
+    x.textAlign = 'center'; x.fillStyle = C.ink; x.fillText(o.siteLabel, W / 2, cy + 12); return new Promise(r => trTall(cv).toBlob(r, 'image/png')); }
   const RF = '700 26px ' + BODY, UF = "700 30px 'Segoe UI','Helvetica Neue',Arial,sans-serif", radio = '● ' + (o.radio || (ar ? 'إذاعة مباشرة' : 'Live radio'));
   x.direction = rtl ? 'rtl' : 'ltr'; x.font = RF; const wR = Math.max(x.measureText(radio).width, 80); x.direction = 'ltr'; x.font = UF; const wU = x.measureText(o.siteLabel).width;
   const side = Math.max(wR, wU), bw = Math.min(W - 2 * P + 40, QS + 2 * (GAP + side) + 80), bx = (W - bw) / 2, cx = W / 2, cy = y0 + FH / 2;
@@ -84,5 +95,5 @@ window.trShareCard = async function (o) {
   x.textAlign = 'center'; x.direction = rtl ? 'rtl' : 'ltr'; x.fillStyle = acc; x.font = RF; x.fillText(radio, cS, cy - 4);
   x.direction = 'ltr'; x.fillStyle = C.mut; x.font = '600 22px ' + BODY; x.fillText('24/7', cS, cy + 32);
   x.fillStyle = C.ink; x.font = UF; x.fillText(o.siteLabel, cE, cy + 10);
-  return new Promise(r => cv.toBlob(r, 'image/png'));
+  return new Promise(r => trTall(cv).toBlob(r, 'image/png'));
 };

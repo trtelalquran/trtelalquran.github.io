@@ -777,7 +777,12 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
       let X = L.last ? W / 2 + L.cw / 2 : W - P; x.textAlign = 'right';
       L.w.forEach((w, i) => { x.fillText(w, X, y + lh / 2); X -= ws[i] + gap; }); y += lh; });
     if (by) { x.textAlign = 'center'; x.fillStyle = v('--mut'); x.font = "600 26px 'Segoe UI','Helvetica Neue',Arial,sans-serif"; x.direction = 'ltr'; x.fillText('www.Trtel.Vip', W / 2, y + 40); }
-    return new Promise(r => cv.toBlob(r, 'image/png'));
+    /* صورة طولية بمقاس شاشة الجوال (9:19.5) مثل trTall في hadith/share.js (طلب المالك 2026-12-21): البطاقة من فوق بنصف مسافة التوسيط،
+       وتحتها خلفية الصفحة ليقصها المستخدم إن أراد؛ الأطول من الشاشة تبقى كما هي */
+    const HT = Math.round(W * 19.5 / 9); if (H >= HT) return new Promise(r => cv.toBlob(r, 'image/png'));
+    const t = Math.round((HT - H) / 4), o = document.createElement('canvas'), ox = o.getContext('2d'); o.width = W; o.height = HT;
+    ox.fillStyle = v('--page') || v('--bg2'); ox.fillRect(0, 0, W, HT); ox.drawImage(cv, 0, t);
+    return new Promise(r => o.toBlob(r, 'image/png'));
   }
   const jsL = src => new Promise((ok, no) => { if (document.querySelector('script[data-s="' + src + '"]')) return ok(); const x = document.createElement('script'); x.src = B + src; x.dataset.s = src; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
   $('shGo').onclick = async () => { const s = SH.s, a = +$('shA').value, b = +$('shB').value, k = shK();
