@@ -1,4 +1,5 @@
 {
+ "s_fix": {"6": "El-En'am", "7": "El-A'raf", "13": "Er-Ra'd", "26": "Eš-Šu'ara", "56": "El-Vaki'a", "62": "El-Džumu'a", "70": "El-Me'aridž", "79": "En-Nazi'at", "87": "El-A'la", "101": "El-Kari'a", "107": "El-Ma'un"},
  "name": "Hrvatski", "dir": "ltr", "loc": "hr-HR", "script": "latin",
  "t": {
     "adT": "Dove i zikrovi", "adPh": "Pretraži po riječi ili značenju", "adNone": "Nema rezultata", "adCnt": "Brojač", "adFree": "Slobodni brojač", "adTarget": "Broj", "adReset": "Poništi", "adNoLim": "Bez ograničenja", "adTap": "Dodirnite bilo gdje za brojanje", "adSnd": "Zvuk kad se dosegne broj", "adSrc": "Izvori: „Hisnul-muslim“ šejha Seida ibn Alija ibn Vehfa el-Kahtanija i Enciklopedija Poslanikovih hadisa", "adHisn": "Izvor: Hisnul-muslim", "adEnc": "Iz Enciklopedije Poslanikovih hadisa", "adShL": "Podijeli zikr", "adTop": "Na vrh", "hfN": "Nesh pismo", "hfS": "Obično pismo", "adMean": "Odgovara značenju", "adMor": "Jutarnji zikrovi", "adEve": "Večernji zikrovi", "adNow": "Sada", "adOk": "Završi", "adSkip": "Preskoči", "adTapR": "Dodirnite krug pri svakom ponavljanju", "adFin": "Neka Allah primi od vas", "adAgain": "Ispočetka",
