@@ -13,3 +13,7 @@ node_modules
 .wrangler
 .claude
 CLAUDE.md
+wrangler.b.jsonc
+wrangler.c.jsonc
+package.json
+_routes.json
