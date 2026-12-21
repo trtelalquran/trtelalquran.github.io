@@ -586,7 +586,7 @@ AY_SHARE_JS = ("(function(){var b=document.getElementById('ayShr'),D=JSON.parse(
   "secs.push({h:i?'':D.hf,t:p?p.textContent.trim():'',m:m?m.textContent.replace(/\\s*·\\s*HadeethEnc\\.com\\s*$/,'').trim():'',dir:h.dir,ar:h.lang==='ar'});});"
   "var done=function(){Object.keys(V).forEach(function(k){st.removeProperty(k);});b.disabled=false;};"
   "Promise.all([js('/hadith/qr.js'),js('/hadith/share.js?v='+D.v)]).then(function(){var dk=d.getAttribute('data-theme')==='dark';"
-  "return window.trShareCard({title:D.t,ayah:D.q,text:'',att:D.r,grade:'',secs:secs,dir:D.dir,lang:D.l,uiDir:d.dir||'rtl',"
+  "return window.trShareCard({title:D.t,ayah:'\ufd3f'+D.q+'\ufd3e',text:'',att:D.r,grade:'',secs:secs,dir:D.dir,lang:D.l,uiDir:d.dir||'rtl',"
   "logo:'/'+(dk?'logo-dark.png?v=2':'logo-light.png?v=2'),siteName:D.l==='ar'?'ترتيل':'Trtel',siteLabel:'www.Trtel.Vip',srcUrl:D.u,srcLine:D.s});})"
   ".then(function(blob){done();if(!blob)return;var f=new File([blob],'trtel-'+D.k+'.png',{type:'image/png'});"
   "if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:D.t,text:D.u}).catch(function(){});"
@@ -677,7 +677,7 @@ def build_ayat(C):
         uq = ' '.join(' '.join(J(f'mushaf/q/{s}.json')[k - 1] + ' ' + ind(k) for k in range(a, b + 1)) for s, a, b in it['r'])
         att = ' · '.join((C.snames[s - 1] + ': ' if C.ar else C.surah(s) + ' ') + (str(a) if a == b else f'{a}-{b}') for s, a, b in it['r'])
         srcs = ['tafsir.net' if C.ar else 'QuranEnc.com'] + (['HadeethEnc.com'] if it['h'] else [])
-        AYD = {'t': name, 'q': '﴿' + uq + '﴾', 'r': att, 'u': SITE + C.pre + f'ayat/{slug}.html', 'hm': ay_t(C, 'hMean'), 'hf': ay_t(C, 'hFadl'),
+        AYD = {'t': name, 'q': uq, 'r': att, 'u': SITE + C.pre + f'ayat/{slug}.html', 'hm': ay_t(C, 'hMean'), 'hf': ay_t(C, 'hFadl'),
                'dir': tdir, 'l': tlang if not C.ar else 'ar', 's': ' · '.join(srcs), 'k': slug, 'v': SHAREV}
         shl = 'شارك الآية' if C.ar else C.L['t']['ayShL']
         body.append('<script type="application/json" id="ayD">' + json.dumps(AYD, ensure_ascii=False).replace('</', '<\\/') + '</script>')
