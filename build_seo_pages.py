@@ -9,6 +9,7 @@
   sitemap.xml (فهرس) و sitemap-<code>.xml لكل لغة
 إضافة لغة: ضع i18n/src/<code>.json (انسخ en.json وترجمه بالمعنى) ثم أعد التشغيل. لا يُترجم القرآن ولا التفسير هنا: ترجمات المعاني من QuranEnc في mushaf/tr/.
 """
+import sys
 import json, os, re, html, datetime, glob, hashlib
 from urllib.parse import quote, unquote
 
@@ -377,7 +378,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
-    base = SITE + C.pre; url = base + path
+    base = SITE + C.pre; url = base + (path[:-10] if path.endswith('/index.html') else path)   # فهرس مجلد: رابطه بلا index.html (2026-12-22)
     ld = [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': base + h}
                                                           for i, (n, h) in enumerate([(P['brand'], '')] + crumbs)]}]
     ld.append({'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': url, 'inLanguage': C.code,
@@ -392,7 +393,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-{alternates(path, langs)}
+{alternates(path[:-10] if path.endswith('/index.html') else path, langs)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{E(P['siteName'])}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}logo1200.jpg?v=2"><meta property="og:locale" content="{'ar_AR' if C.ar else C.L['loc'].replace('-', '_')}">
@@ -400,7 +401,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <link rel="icon" href="{rup}logo512.jpg?v=2"><link rel="manifest" href="{rup}manifest.webmanifest">
 <meta name="theme-color" content="#f5efe2">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script>{HEAD_JS}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR else ''}</script>
+<script>{HEAD_JS}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR and (langs is None or all(c in langs for c in LANGS)) else ''}</script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="{rup}seo.css?v={SHARED['seo.css']}">
 </head>
@@ -413,8 +414,8 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 {body}
 {'<div id="bar"><b></b><audio controls preload="none"></audio></div>' if player else ''}
 <footer><p>{E(P['waqf'])}</p>
-<p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
-{lang_links(C, path, rup, langs)}</footer>
+<p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)}{ad_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
+{lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
 </div>
 {f'<script>{AY_PLAY_JS if player == "ay" else PLAY_JS}</script>' if player else ''}
 <script src="{rup}offline.js?v={OFFV}" defer></script>
@@ -424,7 +425,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
     full = os.path.join(ROOT, C.pre + path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
     open(full, 'w', encoding='utf-8').write(out)
-    return path
+    return path[:-10] if path.endswith('/index.html') else path
 
 
 def build_pages(C):
@@ -537,6 +538,8 @@ def build_pages(C):
     cols = ''.join(f'<a href="surah/{n}.html">{n}. {E(C.surah(n))} <small>· {E(C.t("nTil", n=len(by_surah[n])))}</small></a>' for n in range(1, 115))
     written.append(page(C, 'surahs.html', P['sursTitle'], P['sursDesc'], P['sursH1'], [(P['navSur'], 'surahs.html')], f'<div class="cols">{cols}</div>', E(P['sursLead'])))
     written += build_ayat(C)
+    written += build_adhkar(C)
+    written += build_prayer(C)
     return written
 
 
@@ -742,6 +745,162 @@ def build_ayat(C):
     return written
 
 
+# ---------- الأدعية والأذكار ومواقيت الصلاة: صفحات ثابتة للبحث (2026-12-22) ----------
+# النص من adhkar/ar.json كما في مصدره (حصن المسلم وموسوعة الأحاديث النبوية) بلا تعديل، والترجمة من adhkar/<لغة>.json إن وُجدت وإلا فالإنجليزية.
+# الآيات داخل الأذكار تُكتب بالرسم الإملائي من Tanzil حرفيًا. نصوص العناوين والأوصاف في adhkar/i18n_seo.json، وتُبنى اللغة إذا اكتملت مفاتيحها.
+ADH = J('adhkar/ar.json')
+ADI = J('adhkar/i18n_seo.json')
+AD_KEYS = list(ADI['ar'])
+ADLANGS = {'ar'} | {c for c in LANGS if all((ADI.get(c) or {}).get(k, '').strip() for k in AD_KEYS) and os.path.exists(os.path.join(ROOT, f'adhkar/{c}.json'))}
+AD_SLUG = J('adhkar/slugs.json')
+# صفحات الأبواب للعربية فقط الآن: خطة Cloudflare المجانية تقف عند 20,000 ملف للموقع كله، وصفحات كل اللغات (نحو 6,000) تتجاوزها.
+# عند رفع الحد تُضاف اللغات هنا (نصوصها جاهزة في i18n_seo.json). باقي اللغات تُحال إلى adhkar.html?l=<لغة>.
+AD_FULL = {'ar'}
+# صفحة أوقات الصلاة: للغات الأوسع انتشارًا فقط حتى يبقى هامش تحت حد الملفات (نسخة Cloudflare Pages الاحتياطية تعدّ كل ملفات المستودع)
+PR_LANGS = {'ar', 'en', 'id', 'ur', 'bn', 'hi', 'tr', 'fr', 'ru', 'fa', 'ms', 'ha', 'sw', 'de', 'es'}
+AD_T = {}
+def ad_data(code):
+    if code not in AD_T:
+        try: AD_T[code] = J(f'adhkar/{code}.json')
+        except OSError: AD_T[code] = {'ch': {}, 'it': {}}
+    return AD_T[code]
+_m = re.search(r"let GRP = \[(.*?)\]\.map", open(os.path.join(ROOT, 'adhkar.html'), encoding='utf-8').read())
+AD_GRP = [g.split(' ') for g in re.findall(r"'([^']*)'", _m.group(1))]      # التصنيفات العشرة كما في adhkar.html
+AD_GOF = {i: j for j, g in enumerate(AD_GRP) for i in g}
+AD_CH = [c for c in ADH['ch'] if c[0] in AD_SLUG and c[2]]
+def ad_langs(c):
+    """اللغات التي لها صفحة هذا الباب: ما لعنوانه ترجمة فيها."""
+    return {'ar'} | {l for l in ADLANGS & AD_FULL if l != 'ar' and (ad_data(l).get('ch') or {}).get(c[0])}
+def ad_home(C, up, rup=None):
+    """رابط قسم الأذكار: الفهرس الثابت إن كان للغة صفحات، وإلا صفحة القسم نفسها بلغة الزائر."""
+    return f'{up}adhkar/' if C.code in AD_FULL else f'{up if rup is None else rup}adhkar.html?l={C.code}'
+def ad_t(C, k, **kw):
+    s = ADI['ar' if C.ar else C.code][k]
+    for a, b in kw.items(): s = s.replace('{' + a + '}', str(b))
+    return s
+AD_GAR = dict(re.findall(r"(adG\d+): '([^']*)'", open(os.path.join(ROOT, 'adhkar.html'), encoding='utf-8').read()))   # أسماء التصنيفات بالعربية من adhkar.html
+def ad_ui(C, k, ar): return (ar or AD_GAR.get(k, '')) if C.ar else C.L['t'][k]
+def ad_nav(C, up):
+    if C.code not in ADLANGS: return ''
+    return (f' · <a href="{ad_home(C, up, up + ("" if C.ar else "../"))}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a>'
+            + (f' · <a href="{up}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>' if C.code in PR_LANGS else ''))
+
+_sq = lambda x: re.sub(r'(.)\1+', r'\1', x)
+def _skel(x):
+    x = re.sub('[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]', '', x)
+    x = x.translate(str.maketrans({'ٱ': 'ا', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ى': 'ي', 'ة': 'ه', 'ؤ': '', 'ئ': ''}))
+    return _sq(re.sub('[اء]', '', re.sub('[^ء-ي]', '', x)))
+_TZ = None
+def tanzil_quote(seg):
+    """نص الآيات المقتبسة داخل الذكر بالرسم الإملائي من Tanzil حرفيًا، أو None إن لم يطابق موضعًا واحدًا كلمةً كلمة."""
+    global _TZ
+    if _TZ is None:
+        _TZ = []
+        for n in range(1, 115):
+            v = imlaei(n); _TZ.append([(k, w, _skel(w)) for k, a in enumerate(v) for w in a.split()])
+    k = _skel(seg)
+    if len(k) < 2: return None
+    for W in _TZ:
+        full = ''.join(x[2] for x in W)
+        if k not in _sq(full): continue
+        for a in range(len(W)):
+            acc = ''
+            for b in range(a, len(W)):
+                acc = _sq(acc + W[b][2])
+                if acc == k:
+                    out, last = [], W[a][0]
+                    for vi, w, _ in W[a:b + 1]:
+                        if vi != last: out.append('*'); last = vi
+                        out.append(w)
+                    return ' '.join(out)
+                if not k.startswith(acc): break
+    return None
+def ad_text(t):
+    return re.sub('﴿([^﴾]*)﴾', lambda m: '﴿' + (tanzil_quote(m.group(1)) or m.group(1).strip()) + '﴾', t)
+
+AD_CSS = ('<style>.dk{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:14px 16px;margin:12px 0}'
+          '.dk .a{font:22px/2 Amiri,"Traditional Arabic",serif;margin:0 0 6px;text-align:right}.dk .m{margin:6px 0;line-height:1.8}'
+          '.dk small{color:var(--mut);display:block;margin-top:6px}.dk .n{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 9px;font-weight:700;color:var(--gold);margin-inline-end:6px}'
+          '@media(max-width:480px){.dk .a{font-size:20px}}</style>')
+RTL_L = ('ar', 'fa', 'ur', 'ps', 'he', 'ug', 'ku', 'prs')
+
+def build_adhkar(C):
+    if C.code not in ADLANGS & AD_FULL: return []
+    U = {} if C.ar else ad_data(C.code)
+    EN = ad_data('en')
+    name_of = lambda c: c[1] if C.ar else (U.get('ch') or {}).get(c[0])
+    chs = [c for c in AD_CH if name_of(c)]
+    hT = ad_ui(C, 'adT', 'الأدعية والأذكار')
+    src = ad_ui(C, 'adSrc', 'المصادر: «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني، وموسوعة الأحاديث النبوية')
+    hisn = ad_ui(C, 'adHisn', 'المصدر: حصن المسلم')
+    crumbs0 = [(hT, 'adhkar/')]
+    written = []
+    for c in chs:
+        cid, name, slug = c[0], name_of(c), AD_SLUG[c[0]]
+        body = [AD_CSS]
+        for it in c[2]:
+            iid, ar, n, h, att, gr = it[0], it[1], it[2] or 1, it[3] or 0, it[4] or '', it[5] or ''
+            tr, tl = None, None
+            if not C.ar:
+                for l, D in ((C.code, U), ('en', EN)):
+                    r = (D.get('it') or {}).get(iid)
+                    if r and r[0]: tr, tl = r, l; break
+            rows = [f'<p class="a" lang="ar" dir="rtl">{E(ad_text(ar))}</p>']
+            if tr: rows.append(f'<p class="m" lang="{tl}" dir="{"rtl" if tl in RTL_L else "ltr"}">{E(tr[0])}</p>')
+            if h:
+                a2, g2, ml = (tr[1], tr[2], tl) if tr and (tr[1] or tr[2]) else (att, gr, 'ar')
+                meta = ' · '.join(x for x in (a2, g2) if x)
+                rows.append(f'<small lang="{ml}" dir="{"rtl" if ml in RTL_L else "ltr"}">{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(meta)}{" · " if meta else ""}'
+                            f'<a href="https://hadeethenc.com/{ml if ml != "prs" else "fa"}/browse/hadith/{h}" rel="noopener">HadeethEnc.com</a></small>')
+            else:
+                rows.append(f'<small>{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(hisn)}</small>')
+            body.append(f'<article class="dk" id="d{E(iid)}">{"".join(rows)}</article>')
+        body.append(f'<p class="src">{E(src)}</p>')
+        body.append(f'<div class="chips"><a href="../adhkar.html?l={C.code}#c{cid}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+        g = AD_GOF.get(cid, 8)
+        same = [x for x in chs if AD_GOF.get(x[0], 8) == g and x is not c][:12]
+        if same:
+            body.append(f'<h2>{E(ad_ui(C, "adG" + str(g + 1), ""))}</h2><div class="chips">' + ''.join(f'<a href="{AD_SLUG[x[0]]}.html">{E(name_of(x))}</a>' for x in same) + '</div>')
+        path = f'adhkar/{slug}.html'
+        lg = ad_langs(c)
+        ld = [{'@type': 'Article', 'headline': name, 'inLanguage': C.code, 'url': SITE + C.pre + path,
+               'isBasedOn': ['حصن المسلم', 'https://hadeethenc.com'], 'publisher': {'@type': 'Organization', 'name': C.P['brand'], 'url': SITE}}]
+        written.append(page(C, path, f'{name} | {hT} | {C.P["brand"]}', ad_t(C, 'desc', n=name), name, crumbs0 + [(name, path)], ''.join(body), langs=lg, extra_ld=ld))
+    # الفهرس: التصنيفات العشرة بترتيب القسم
+    secs = []
+    for j in range(len(AD_GRP)):
+        its = [x for x in chs if AD_GOF.get(x[0], 8) == j]
+        its.sort(key=lambda x: AD_GRP[j].index(x[0]) if x[0] in AD_GRP[j] else 999)
+        if not its: continue
+        a = ''.join(f'<a href="{AD_SLUG[x[0]]}.html">{E(name_of(x))}</a>' for x in its)
+        secs.append(f'<h2>{E(ad_ui(C, "adG" + str(j + 1), ""))} ({len(its)})</h2><div class="grid">{a}</div>')
+    secs.append(f'<div class="chips"><a href="../adhkar.html?l={C.code}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+    written.append(page(C, 'adhkar/index.html', f'{ad_t(C, "idxTitle")} | {C.P["brand"]}', ad_t(C, 'idxDesc', n=len(chs)), hT, crumbs0, ''.join(secs), E(src), langs=ADLANGS & AD_FULL))
+    return written
+
+
+def build_prayer(C):
+    """صفحة تعريفية واحدة لمواقيت الصلاة بكل لغة؛ كل نصوصها من مفاتيح الواجهة القائمة عدا العنوان والوصف."""
+    if C.code not in ADLANGS & PR_LANGS: return []
+    AR_T = {'pr_h': 'أوقات الصلاة', 'pr_show': 'عرض أوقات الصلاة', 'pr_fajr': 'الفجر', 'pr_sunrise': 'الشروق', 'pr_dhuhr': 'الظهر', 'pr_asrN': 'العصر', 'pr_maghrib': 'المغرب', 'pr_isha': 'العشاء',
+            'pr_here': 'موقعي الحالي', 'pr_search': 'ابحث عن مدينتك', 'pr_method': 'طريقة الحساب', 'pr_asr': 'وقت العصر', 'pr_hjL': 'تعديل التاريخ الهجري (أيام)', 'pr_ntf': 'تنبيه وقت الصلاة',
+            'pr_pre': 'إشعار حي قبل الصلاة', 'pr_note': 'تُحسب الأوقات على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم مسجدك.', 'adMor': 'أذكار الصباح', 'adEve': 'أذكار المساء'}
+    T = (lambda k: AR_T[k]) if C.ar else (lambda k: C.L['t'].get(k) or '')
+    h1 = T('pr_h')
+    lead = C.P.get('ab5') or ''
+    times = ' · '.join(E(T(k)) for k in ('pr_fajr', 'pr_sunrise', 'pr_dhuhr', 'pr_asrN', 'pr_maghrib', 'pr_isha') if T(k))
+    feats = ''.join(f'<li>{E(T(k))}</li>' for k in ('pr_here', 'pr_search', 'pr_method', 'pr_asr', 'pr_hjL', 'pr_ntf', 'pr_pre') if T(k))
+    body = (f'<div class="chips"><a href="./?pt=1">{E(T("pr_show"))}</a></div>'
+            f'<p>{times}</p>'
+            f'<ul>{feats}</ul><p class="src">{E(T("pr_note"))}</p>'
+            f'<h2>{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</h2><div class="chips">'
+            + (f'<a href="adhkar/{AD_SLUG["27"]}.html">{E(T("adMor"))} · {E(T("adEve"))}</a>' if C.code in AD_FULL else '')
+            + f'<a href="{ad_home(C, "", "" if C.ar else "../")}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a></div>')
+    ld = [{'@type': 'WebApplication', 'name': ad_t(C, 'prTitle'), 'url': SITE + C.pre + 'prayer-times.html', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any',
+           'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'inLanguage': C.code}]
+    return [page(C, 'prayer-times.html', f'{ad_t(C, "prTitle")} | {C.P["brand"]}', ad_t(C, 'prDesc'), h1, [(h1, 'prayer-times.html')], body, E(lead), langs=ADLANGS & PR_LANGS, extra_ld=ld)]
+
+
 # ---------- نسخة الموقع والمصحف لكل لغة (من index.html و mushaf.html في الجذر) ----------
 LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'index.html', './'}
 
@@ -773,8 +932,14 @@ def seo_block(C, home_desc):
     lg = ' · '.join(f'<a href="{SITE}{"" if c == "ar" else c + "/"}" hreflang="{c}" lang="{c}">{E(n)}</a>' for c, n in langs)
     about = ''.join(f'<h3>{E(P[f"ab{i}h"])}</h3><p>{E(P[f"ab{i}"])}</p>' for i in range(1, 8) if P.get(f'ab{i}'))   # 2026-12-14
     if about: about += f'<p>{E(P["waqf"])}</p>'
+    more = ''
+    if C.code in ADLANGS:   # 2026-12-22: روابط الأذكار والمواقيت والآيات المشهورة
+        more = f'<p><a href="{ad_home(C, pre, SITE)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a>'
+        if C.code in PR_LANGS: more += f' · <a href="{pre}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
+        if C.code in AYLANGS: more += f' · <a href="{pre}ayat.html">{E(ay_t(C, "nav"))}</a>'
+        more += '</p>'
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
-    return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
+    return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
 
 
@@ -887,7 +1052,8 @@ for code in ALL:
     fixed = list(FIXED)
     if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly')]
     else:
-        write_lang_js(C); P = C.L['p']
+        write_lang_js(C); P = dict(C.L['p'])
+        if code in ADLANGS: P['homeDesc'] = P['homeDesc'].rstrip() + ' ' + ADI[code]['homeX']   # 2026-12-22
         for fname, src, a in (('index.html', ROOT_INDEX, (P['homeTitle'], P['homeDesc'], P['homeOgTitle'], P['homeOgDesc'], P['homeKeywords'])),
                               ('mushaf.html', ROOT_MUSHAF, (P['musTitle'], P['musDesc']))):
             out = localize(src, C, fname, *a)
@@ -911,4 +1077,11 @@ idx += [f'  <sitemap><loc>{SITE}{m}</loc><lastmod>{d}</lastmod></sitemap>' for m
 idx.append('</sitemapindex>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
 json.dump(LM_NEW, open(LM_FILE, 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
+# حد Cloudflare المجاني 20,000 ملف: نسخة Pages الاحتياطية تعدّ كل ملفات المستودع، فنتوقف قبل تجاوزه حتى لا يفشل النشر (2026-12-22)
+_n = 0
+for _d, _ds, _fs in os.walk(ROOT):
+    _ds[:] = [x for x in _ds if x not in ('.git', '__pycache__', 'node_modules', '.wrangler')]
+    _n += len(_fs)
+print('site files:', _n, 'of 20000')
+if _n > 20000: sys.exit('ERROR: site files exceed the 20,000 Cloudflare limit; reduce generated pages before merging')
 print(len(ALL), 'languages;', total, 'urls in', len(maps), 'sitemaps;', sum(len(v) for v in by_surah.values()), 'surah entries')

@@ -935,7 +935,9 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   function start() { dimSw(); if (window.TrCmp) TrCmp(); draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); webNotify(); webAdh(); webDhikr(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); tickCard(); } }); relocate();
     /* من أغلق التطبيق أو الموقع وهو على تبويب الصلاة يفتح عليه (2026-12-01)، إلا إن فُتح برابط لشيء بعينه */
-    try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {} }
+    try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {}
+    /* رابط صفحة «أوقات الصلاة» التعريفية (?pt=1، 2026-12-22): يفتح التبويب إن كانت المدينة محددة، وإلا اختيار المدينة */
+    try { if (/[?&]pt=1\b/.test(location.search)) { if (P.on && window.TrNav) TrNav('prayer'); else openCity(); } } catch (e) {} }
   window.TrtelPrayer = { next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn,
     kh: () => { if (!WP || !P.wk) return; wpCfg(); if (!!khNow() !== (P.wpK || '').includes('k')) wpSync(); } };   // يستدعيه المشغّل عند تغيّر السورة: يحدّث نص التذكير، ويشترك أو يلغي إن بدأت الختمة أو انتهت
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
