@@ -8,6 +8,9 @@ export async function onRequest({ request, next }) {
   if (!part) return next();
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
   if (url.pathname.split('/').length === 2) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
-  const r = await fetch('https://' + HOSTS[part] + url.pathname + url.search, { method: request.method, redirect: 'manual', headers: { accept: request.headers.get('accept') || '*/*' } });
-  return new Response(r.body, { status: r.status, headers: r.headers });
+  try {
+    const r = await fetch('https://' + HOSTS[part] + url.pathname + url.search, { method: request.method, redirect: 'manual', headers: { accept: request.headers.get('accept') || '*/*' } });
+    if (r.status === 200) return new Response(r.body, { status: 200, headers: r.headers });
+  } catch (e) { /* ملفات المشروع نفسه */ }
+  return next();   // تعذّر الجزء أو لا ملف فيه: ما في هذا المشروع إن وُجد، وإلا 404
 }
