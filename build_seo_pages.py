@@ -9,7 +9,7 @@
   sitemap.xml (فهرس) و sitemap-<code>.xml لكل لغة
 إضافة لغة: ضع i18n/src/<code>.json (انسخ en.json وترجمه بالمعنى) ثم أعد التشغيل. لا يُترجم القرآن ولا التفسير هنا: ترجمات المعاني من QuranEnc في mushaf/tr/.
 """
-import fnmatch, sys
+import sys
 import json, os, re, html, datetime, glob, hashlib
 from urllib.parse import quote, unquote
 
@@ -755,6 +755,8 @@ AD_SLUG = J('adhkar/slugs.json')
 # صفحات الأبواب للعربية فقط الآن: خطة Cloudflare المجانية تقف عند 20,000 ملف للموقع كله، وصفحات كل اللغات (نحو 6,000) تتجاوزها.
 # عند رفع الحد تُضاف اللغات هنا (نصوصها جاهزة في i18n_seo.json). باقي اللغات تُحال إلى adhkar.html?l=<لغة>.
 AD_FULL = {'ar'}
+# صفحة أوقات الصلاة: للغات الأوسع انتشارًا فقط حتى يبقى هامش تحت حد الملفات (نسخة Cloudflare Pages الاحتياطية تعدّ كل ملفات المستودع)
+PR_LANGS = {'ar', 'en', 'id', 'ur', 'bn', 'hi', 'tr', 'fr', 'ru', 'fa', 'ms', 'ha', 'sw', 'de', 'es'}
 AD_T = {}
 def ad_data(code):
     if code not in AD_T:
@@ -779,7 +781,8 @@ AD_GAR = dict(re.findall(r"(adG\d+): '([^']*)'", open(os.path.join(ROOT, 'adhkar
 def ad_ui(C, k, ar): return (ar or AD_GAR.get(k, '')) if C.ar else C.L['t'][k]
 def ad_nav(C, up):
     if C.code not in ADLANGS: return ''
-    return f' · <a href="{ad_home(C, up, up + ("" if C.ar else "../"))}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a> · <a href="{up}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
+    return (f' · <a href="{ad_home(C, up, up + ("" if C.ar else "../"))}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a>'
+            + (f' · <a href="{up}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>' if C.code in PR_LANGS else ''))
 
 _sq = lambda x: re.sub(r'(.)\1+', r'\1', x)
 def _skel(x):
@@ -877,7 +880,7 @@ def build_adhkar(C):
 
 def build_prayer(C):
     """صفحة تعريفية واحدة لمواقيت الصلاة بكل لغة؛ كل نصوصها من مفاتيح الواجهة القائمة عدا العنوان والوصف."""
-    if C.code not in ADLANGS: return []
+    if C.code not in ADLANGS & PR_LANGS: return []
     AR_T = {'pr_h': 'أوقات الصلاة', 'pr_show': 'عرض أوقات الصلاة', 'pr_fajr': 'الفجر', 'pr_sunrise': 'الشروق', 'pr_dhuhr': 'الظهر', 'pr_asrN': 'العصر', 'pr_maghrib': 'المغرب', 'pr_isha': 'العشاء',
             'pr_here': 'موقعي الحالي', 'pr_search': 'ابحث عن مدينتك', 'pr_method': 'طريقة الحساب', 'pr_asr': 'وقت العصر', 'pr_hjL': 'تعديل التاريخ الهجري (أيام)', 'pr_ntf': 'تنبيه وقت الصلاة',
             'pr_pre': 'إشعار حي قبل الصلاة', 'pr_note': 'تُحسب الأوقات على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم مسجدك.', 'adMor': 'أذكار الصباح', 'adEve': 'أذكار المساء'}
@@ -894,7 +897,7 @@ def build_prayer(C):
             + f'<a href="{ad_home(C, "", "" if C.ar else "../")}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a></div>')
     ld = [{'@type': 'WebApplication', 'name': ad_t(C, 'prTitle'), 'url': SITE + C.pre + 'prayer-times.html', 'applicationCategory': 'LifestyleApplication', 'operatingSystem': 'Any',
            'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'inLanguage': C.code}]
-    return [page(C, 'prayer-times.html', f'{ad_t(C, "prTitle")} | {C.P["brand"]}', ad_t(C, 'prDesc'), h1, [(h1, 'prayer-times.html')], body, E(lead), langs=ADLANGS, extra_ld=ld)]
+    return [page(C, 'prayer-times.html', f'{ad_t(C, "prTitle")} | {C.P["brand"]}', ad_t(C, 'prDesc'), h1, [(h1, 'prayer-times.html')], body, E(lead), langs=ADLANGS & PR_LANGS, extra_ld=ld)]
 
 
 # ---------- نسخة الموقع والمصحف لكل لغة (من index.html و mushaf.html في الجذر) ----------
@@ -930,7 +933,8 @@ def seo_block(C, home_desc):
     if about: about += f'<p>{E(P["waqf"])}</p>'
     more = ''
     if C.code in ADLANGS:   # 2026-12-22: روابط الأذكار والمواقيت والآيات المشهورة
-        more = f'<p><a href="{ad_home(C, pre, SITE)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a> · <a href="{pre}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
+        more = f'<p><a href="{ad_home(C, pre, SITE)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a>'
+        if C.code in PR_LANGS: more += f' · <a href="{pre}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
         if C.code in AYLANGS: more += f' · <a href="{pre}ayat.html">{E(ay_t(C, "nav"))}</a>'
         more += '</p>'
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
@@ -1072,12 +1076,11 @@ idx += [f'  <sitemap><loc>{SITE}{m}</loc><lastmod>{d}</lastmod></sitemap>' for m
 idx.append('</sitemapindex>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
 json.dump(LM_NEW, open(LM_FILE, 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
-# حد Cloudflare المجاني: 20,000 ملف في النسخة؛ نتوقف قبل تجاوزه حتى لا يفشل النشر (2026-12-22)
-_ig = [l.strip() for l in open(os.path.join(ROOT, '.assetsignore'), encoding='utf-8') if l.strip() and not l.startswith('#')]
+# حد Cloudflare المجاني 20,000 ملف: نسخة Pages الاحتياطية تعدّ كل ملفات المستودع، فنتوقف قبل تجاوزه حتى لا يفشل النشر (2026-12-22)
 _n = 0
 for _d, _ds, _fs in os.walk(ROOT):
-    _ds[:] = [x for x in _ds if not any(fnmatch.fnmatch(x, p) for p in _ig)]
-    _n += sum(1 for f in _fs if not any(fnmatch.fnmatch(f, p) for p in _ig))
+    _ds[:] = [x for x in _ds if x not in ('.git', '__pycache__', 'node_modules', '.wrangler')]
+    _n += len(_fs)
 print('site files:', _n, 'of 20000')
 if _n > 20000: sys.exit('ERROR: site files exceed the 20,000 Cloudflare limit; reduce generated pages before merging')
 print(len(ALL), 'languages;', total, 'urls in', len(maps), 'sitemaps;', sum(len(v) for v in by_surah.values()), 'surah entries')
