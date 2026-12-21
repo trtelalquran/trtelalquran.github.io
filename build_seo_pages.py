@@ -571,7 +571,31 @@ AY_PLAY_JS = PLAY_JS.replace("au.play().catch(function(){});}\n", "var a=+li.dat
     "au.addEventListener('ended'", "au.addEventListener('loadedmetadata',function(){var a=cur&&+cur.dataset.a;if(a&&au.currentTime<a)au.currentTime=a;});"
     "au.addEventListener('timeupdate',function(){var b=cur&&+cur.dataset.b;if(b&&au.currentTime>=b){au.pause();au.currentTime=+cur.dataset.a||0;}});\nau.addEventListener('ended'", 1)
 assert AY_PLAY_JS.count('dataset.a') >= 3
-AY_CSS = ('<style>.qi{font:26px/2.05 Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;margin:0 0 4px}.qi .vn{font-size:.7em;color:var(--gold)}'
+# مشاركة صفحة الآية صورة بثيم المستخدم: الآيات بالعثماني ثم التفسير ثم ما صح في الفضل (hadith/share.js، 2026-12-21)
+SHAREV = hashlib.md5(open(os.path.join(ROOT, 'hadith/share.js'), 'rb').read()).hexdigest()[:8]
+AY_SHARE_JS = ("(function(){var b=document.getElementById('ayShr'),D=JSON.parse(document.getElementById('ayD').textContent);if(!b)return;"
+  "function js(u){return new Promise(function(r,j){var s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s);});}"
+  "function tx(q){return [].map.call(document.querySelectorAll(q),function(e){return e.textContent.trim();}).filter(Boolean);}"
+  "b.onclick=function(){if(b.disabled)return;b.disabled=true;var d=document.documentElement,st=d.style,blue=false;"
+  "try{blue=localStorage.getItem('theme')==='blue';}catch(e){}"
+  "var V={'--panel':'#fbf6ea','--rec':'#2f5f8f'};if(d.getAttribute('data-theme')==='dark')V={'--panel':'#0c1520','--rec':'#c9a35a'};"
+  "if(blue)V={'--bg':'#e4edf6','--bg2':'#fbfdff','--ink':'#13243a','--mut':'#56677c','--gold':'#2f5f8f','--line':'#c5d6e8','--rec':'#2f5f8f','--panel':'#f4f8fc'};"
+  "Object.keys(V).forEach(function(k){st.setProperty(k,V[k]);});"
+  "var M=document.querySelector('.qs'),secs=[{h:D.hm,t:tx('.qs .tx').join('\\n'),dir:M?M.dir:D.dir}];"
+  "[].forEach.call(document.querySelectorAll('.hd'),function(h,i){var p=h.querySelector('p'),m=h.querySelector('small');"
+  "secs.push({h:i?'':D.hf,t:p?p.textContent.trim():'',m:m?m.textContent.replace(/\\s*·\\s*HadeethEnc\\.com\\s*$/,'').trim():'',dir:h.dir,ar:h.lang==='ar'});});"
+  "var done=function(){Object.keys(V).forEach(function(k){st.removeProperty(k);});b.disabled=false;};"
+  "Promise.all([js('/hadith/qr.js'),js('/hadith/share.js?v='+D.v)]).then(function(){var dk=d.getAttribute('data-theme')==='dark';"
+  "return window.trShareCard({title:D.t,ayah:D.q,text:'',att:D.r,grade:'',secs:secs,dir:D.dir,lang:D.l,uiDir:d.dir||'rtl',"
+  "logo:'/'+(dk?'logo-dark.png?v=2':'logo-light.png?v=2'),siteName:D.l==='ar'?'ترتيل':'Trtel',siteLabel:'www.Trtel.Vip',srcUrl:D.u,srcLine:D.s});})"
+  ".then(function(blob){done();if(!blob)return;var f=new File([blob],'trtel-'+D.k+'.png',{type:'image/png'});"
+  "if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:D.t,text:D.u}).catch(function(){});"
+  "var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href);},4e3);})"
+  ".catch(done);};})();")
+AY_CSS = ('<style>@font-face{font-family:Hafs;src:url(/mushaf/uthmanic_hafs_v22.ttf) format("truetype");font-display:swap}'
+          '.chips .shb{border:1px solid var(--gold);background:var(--bg2);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}'
+          '.chips .shb svg{width:15px;height:15px;vertical-align:-2px;margin-inline-end:5px;fill:none;stroke:currentColor;stroke-width:2}.chips .shb:disabled{opacity:.6}'
+          '.qi{font:26px/2.05 Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;margin:0 0 4px}.qi .vn{font-size:.7em;color:var(--gold)}'
           '.hd{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px 14px;margin:10px 0}.hd p{margin:0 0 6px}.hd small{color:var(--mut)}'
           '@media(max-width:480px){.qi{font-size:22px}}</style>')
 
@@ -649,7 +673,16 @@ def build_ayat(C):
                     x, fn = (x[0], x[1]) if isinstance(x, list) else (x, '')
                     mean.append(f'<p class="tx">{"" if re.match(r"^\W{0,2}" + str(k) + r"\b", x) else f"<b>{k}.</b> "}{E(x)}</p>' + (f'<p class="fn">{E(fn)}</p>' if fn else ''))
         s0, a0 = it['r'][0][0], it['r'][0][1]
-        body.append(f'<div class="chips"><a href="../mushaf.html#s={s0}&amp;a={a0}">{E(P["readMushaf"])}</a>'
+        # بيانات صورة المشاركة: الآيات بالعثماني (رقم الآية يرسمه خط حفص علامةً) ومرجعها [السورة: الآيات]
+        uq = ' '.join(' '.join(J(f'mushaf/q/{s}.json')[k - 1] + ' ' + ind(k) for k in range(a, b + 1)) for s, a, b in it['r'])
+        att = ' · '.join((C.snames[s - 1] + ': ' if C.ar else C.surah(s) + ' ') + (str(a) if a == b else f'{a}-{b}') for s, a, b in it['r'])
+        srcs = ['tafsir.net' if C.ar else 'QuranEnc.com'] + (['HadeethEnc.com'] if it['h'] else [])
+        AYD = {'t': name, 'q': '﴿' + uq + '﴾', 'r': att, 'u': SITE + C.pre + f'ayat/{slug}.html', 'hm': ay_t(C, 'hMean'), 'hf': ay_t(C, 'hFadl'),
+               'dir': tdir, 'l': tlang if not C.ar else 'ar', 's': ' · '.join(srcs), 'k': slug, 'v': SHAREV}
+        shl = 'شارك الآية' if C.ar else C.L['t']['ayShL']
+        body.append('<script type="application/json" id="ayD">' + json.dumps(AYD, ensure_ascii=False).replace('</', '<\\/') + '</script>')
+        body.append(f'<div class="chips"><button class="shb" type="button" id="ayShr"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>{E(shl)}</button>'
+                    + f'<a href="../mushaf.html#s={s0}&amp;a={a0}">{E(P["readMushaf"])}</a>'
                     + ''.join(f'<a href="../quran/{s}.html">{E(C.surah(s) if len(it["r"]) > 1 else P["qText"])}</a>' for s in dict.fromkeys(r[0] for r in it['r'])) + '</div>')
         body.append(f'<h2>{E(ay_t(C, "hText"))}</h2><div lang="ar" dir="rtl">' + ''.join(txt) + f'</div><p class="src">{E(ay_t(C, "textSrc"))}</p>')
         if mean:
@@ -682,6 +715,7 @@ def build_ayat(C):
         same = [x for x in AYAT if x['cat'] == it['cat'] and x is not it][:10]
         body.append(f'<h2>{E(ay_t(C, "more"))}</h2><div class="chips">' + ''.join(f'<a href="{x["slug"]}.html">{E(ay_t(C, "n." + x["slug"]))}</a>' for x in same)
                     + f'<a href="../ayat.html">{E(ay_t(C, "idxH1"))}</a></div>')
+        body.append('<script>' + AY_SHARE_JS + '</script>')
         path = f'ayat/{slug}.html'
         whole = all(ay_whole(*r) for r in it['r'])
         written.append(page(C, path, ay_t(C, 'titleS', n=name) if whole else ay_t(C, 'title', n=name, ref=ref), ay_t(C, 'descF' if hs else 'desc', n=name, ref=ref), name,
