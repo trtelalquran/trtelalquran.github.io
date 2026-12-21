@@ -1,0 +1,354 @@
+{
+ "ar": {
+  "idxTitle": "الأدعية والأذكار من الكتاب والسنة",
+  "idxDesc": "{n} بابًا من الأدعية والأذكار من الكتاب والسنة: أذكار الصباح والمساء والنوم والصلاة والسفر وغيرها، بنصها العربي ومعناها ومصدرها ودرجة الحديث.",
+  "desc": "{n}: الأدعية والأذكار الواردة بنصها العربي ومعناها، مع المصدر ودرجة الحديث، من «حصن المسلم» وموسوعة الأحاديث النبوية.",
+  "prTitle": "أوقات الصلاة في مدينتك مع تنبيه الأذان",
+  "prDesc": "أوقات الصلاة لمدينتك مجانًا: الفجر والشروق والظهر والعصر والمغرب والعشاء، مع العدّ التنازلي للصلاة القادمة وتنبيه الأذان والتاريخ الهجري.",
+  "homeX": "ومعه أوقات الصلاة، والأدعية والأذكار، وآيات مشهورة مع تفسيرها."
+ },
+ "am": {
+  "idxTitle": "ከቁርኣንና ከሱና የተወሰዱ ዱዓዎችና ዚክሮች",
+  "idxDesc": "ከቁርኣንና ከሱና የተወሰዱ {n} የዱዓና የዚክር ምዕራፎች፦ የጠዋትና የማታ ዚክሮች፣ የእንቅልፍ፣ የሶላት፣ የጉዞ እና ሌሎችም፤ ከዐረብኛ ጽሑፉ፣ ከትርጉሙ፣ ከምንጩ እና ከሐዲሱ ደረጃ ጋር።",
+  "desc": "{n}፦ የተዘገቡ ዱዓዎችና ዚክሮች በዐረብኛ ከትርጉማቸው፣ ከምንጫቸው እና ከሐዲሱ ደረጃ ጋር፤ ከ«ሒስኑል ሙስሊም» እና ከነቢያዊ ሐዲሶች ኢንሳይክሎፒዲያ።",
+  "prTitle": "በከተማዎ የሶላት ጊዜያት ከአዛን ማሳሰቢያ ጋር",
+  "prDesc": "ለከተማዎ የሶላት ጊዜያት በነፃ፦ ፈጅር፣ ፀሐይ መውጫ፣ ዙህር፣ ዐስር፣ መግሪብ እና ዒሻ፤ እስከሚቀጥለው ሶላት ከሚቆጥር ሰዓት፣ ከአዛን ማሳሰቢያ እና ከሂጅራ አቆጣጠር ቀን ጋር።",
+  "homeX": "የሶላት ጊዜያት፣ ዱዓዎችና ዚክሮች እንዲሁም ታዋቂ አንቀጾች ከተፍሲራቸው ጋር እዚህ ይገኛሉ።"
+ },
+ "az": {
+  "idxTitle": "Quran və Sünnədən dualar və zikrlər",
+  "idxDesc": "Quran və Sünnədən {n} fəsil dua və zikr: səhər və axşam zikrləri, yuxu, namaz, səfər və daha çoxu; ərəbcə mətni, mənası, mənbəyi və hədisin dərəcəsi ilə.",
+  "desc": "{n}: rəvayət olunan dua və zikrlər; ərəbcə mətni, mənası, mənbəyi və hədisin dərəcəsi ilə, «Hisnul-Muslim» və Peyğəmbər hədisləri ensiklopediyasından.",
+  "prTitle": "Şəhərinizdə namaz vaxtları və azan xəbərdarlığı",
+  "prDesc": "Şəhəriniz üçün pulsuz namaz vaxtları: Sübh, Günəş, Zöhr, Əsr, Məğrib və İşa; növbəti namaza geri sayım, azan xəbərdarlığı və hicri tarixlə.",
+  "homeX": "Burada həmçinin namaz vaxtları, dualar və zikrlər, təfsiri ilə birlikdə məşhur ayələr var."
+ },
+ "bg": {
+  "idxTitle": "Дуи и зикрове от Корана и Суннета",
+  "idxDesc": "{n} глави с дуи и зикрове от Корана и Суннета: сутрешни и вечерни зикрове, преди сън, при молитва, на път и други — с арабския текст, значението, източника и степента на хадиса.",
+  "desc": "{n}: предадените дуи и зикрове на арабски със значение, източник и степен на хадиса, от „Хисн ал-Муслим“ и Енциклопедията на пророческите хадиси.",
+  "prTitle": "Времена за молитва във вашия град с известие за езан",
+  "prDesc": "Безплатни времена за молитва за вашия град: Фаджр, Изгрев, Зухр, Аср, Магриб и Иша, с обратно броене до следващата молитва, известие за езан и дата по хиджра.",
+  "homeX": "Тук има още времена за молитва, дуи и зикрове и известни айети с тяхното тълкуване."
+ },
+ "bn": {
+  "idxTitle": "কুরআন ও সুন্নাহ থেকে দোয়া ও যিকির",
+  "idxDesc": "কুরআন ও সুন্নাহ থেকে দোয়া ও যিকিরের {n}টি অধ্যায়: সকাল-সন্ধ্যার যিকির, ঘুম, নামাজ, সফর ও অন্যান্য, আরবি পাঠ, অর্থ, উৎস ও হাদিসের মানসহ।",
+  "desc": "{n}: বর্ণিত দোয়া ও যিকির আরবি পাঠ, অর্থ, উৎস ও হাদিসের মানসহ, «হিসনুল মুসলিম» ও নবীজির হাদিস বিশ্বকোষ থেকে।",
+  "prTitle": "আপনার শহরের নামাজের সময়, আযানের সতর্কবার্তাসহ",
+  "prDesc": "আপনার শহরের জন্য বিনামূল্যে নামাজের সময়: ফজর, সূর্যোদয়, যোহর, আসর, মাগরিব ও ইশা, পরবর্তী নামাজ পর্যন্ত কাউন্টডাউন, আযানের সতর্কবার্তা ও হিজরি তারিখসহ।",
+  "homeX": "এখানে নামাজের সময়, দোয়া ও যিকির এবং তাফসিরসহ প্রসিদ্ধ আয়াতও রয়েছে।"
+ },
+ "bs": {
+  "idxTitle": "Dove i zikrovi iz Kur’ana i sunneta",
+  "idxDesc": "{n} poglavlja dova i zikrova iz Kur’ana i sunneta: jutarnji i večernji zikrovi, pred spavanje, u namazu, na putovanju i drugo, s arapskim tekstom, značenjem, izvorom i stepenom hadisa.",
+  "desc": "{n}: prenesene dove i zikrovi na arapskom sa značenjem, izvorom i stepenom hadisa, iz djela Hisnul-muslim i Enciklopedije Vjerovjesnikovih hadisa.",
+  "prTitle": "Namaska vremena u vašem gradu uz obavijest o ezanu",
+  "prDesc": "Besplatna namaska vremena za vaš grad: sabah, izlazak sunca, podne, ikindija, akšam i jacija, uz odbrojavanje do sljedećeg namaza, obavijest o ezanu i hidžretski datum.",
+  "homeX": "Tu su i namaska vremena, dove i zikrovi te poznati ajeti s tefsirom."
+ },
+ "de": {
+  "idxTitle": "Bittgebete und Adhkar aus Koran und Sunna",
+  "idxDesc": "{n} Kapitel mit Bittgebeten und Adhkar aus Koran und Sunna: Adhkar am Morgen und Abend, vor dem Schlafen, zum Gebet, auf Reisen und mehr, mit arabischem Text, Bedeutung, Quelle und Einstufung des Hadith.",
+  "desc": "{n}: die überlieferten Bittgebete und Adhkar auf Arabisch mit Bedeutung, Quelle und Einstufung des Hadith, aus Hisn al-Muslim und der Enzyklopädie der prophetischen Hadithe.",
+  "prTitle": "Gebetszeiten in deiner Stadt mit Adhan-Hinweis",
+  "prDesc": "Kostenlose Gebetszeiten für deine Stadt: Fadschr, Sonnenaufgang, Dhuhr, Asr, Maghrib und Ischa, mit Countdown bis zum nächsten Gebet, Adhan-Hinweis und Hidschri-Datum.",
+  "homeX": "Dazu gibt es Gebetszeiten, Bittgebete und Adhkar sowie bekannte Verse mit ihrer Auslegung."
+ },
+ "el": {
+  "idxTitle": "Επικλήσεις και ζικρ από το Κοράνιο και τη Σούννα",
+  "idxDesc": "{n} κεφάλαια με επικλήσεις και ζικρ από το Κοράνιο και τη Σούννα: μνημονεύσεις του πρωινού και της εσπέρας, πριν από τον ύπνο, στην προσευχή, στο ταξίδι και άλλα, με το αραβικό κείμενο, το νόημα, την πηγή και τον βαθμό του χαντίθ.",
+  "desc": "{n}: οι παραδεδομένες επικλήσεις και ζικρ στα αραβικά με το νόημα, την πηγή και τον βαθμό του χαντίθ, από το «Χισν αλ-Μούσλιμ» και την Εγκυκλοπαίδεια των Προφητικών Χαντίθ.",
+  "prTitle": "Ώρες προσευχής στην πόλη σας με ειδοποίηση αζάν",
+  "prDesc": "Δωρεάν ώρες προσευχής για την πόλη σας: Φατζρ, Ανατολή, Ντουχρ, Ασρ, Μαγκρίμπ και Ισά, με αντίστροφη μέτρηση έως την επόμενη προσευχή, ειδοποίηση αζάν και ημερομηνία Εγίρας.",
+  "homeX": "Εδώ θα βρείτε επίσης ώρες προσευχής, επικλήσεις και ζικρ, καθώς και γνωστά εδάφια με την ερμηνεία τους."
+ },
+ "en": {
+  "idxTitle": "Duas and Adhkar from the Quran and Sunnah",
+  "idxDesc": "{n} chapters of duas and adhkar from the Quran and Sunnah: adhkar for morning and evening, sleep, prayer, travel and more, with the Arabic text, its meaning, the source and the hadith grade.",
+  "desc": "{n}: the reported duas and adhkar in Arabic with their meaning, source and hadith grade, from Hisn al-Muslim and the Encyclopedia of Prophetic Hadiths.",
+  "prTitle": "Prayer Times in Your City with Adhan Alert",
+  "prDesc": "Free prayer times for your city: Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha, with a countdown to the next prayer, an adhan alert and the Hijri date.",
+  "homeX": "It also offers prayer times, duas and adhkar, and well-known verses with their tafsir."
+ },
+ "es": {
+  "idxTitle": "Súplicas y adhkar del Corán y la Sunna",
+  "idxDesc": "{n} capítulos de súplicas y adhkar del Corán y la Sunna: adhkar de la mañana y de la tarde, del sueño, de la oración, del viaje y más, con el texto árabe, su significado, la fuente y el grado del hadiz.",
+  "desc": "{n}: las súplicas y adhkar transmitidos, en árabe con su significado, su fuente y el grado del hadiz, tomados de Hisn al-Muslim y de la Enciclopedia de los hadices proféticos.",
+  "prTitle": "Horarios de oración en tu ciudad con aviso del adhan",
+  "prDesc": "Horarios de oración gratuitos para tu ciudad: Fayr, amanecer, Dhuhr, Asr, Magrib e Isha, con cuenta atrás hasta la próxima oración, aviso del adhan y fecha de la hégira.",
+  "homeX": "También ofrece los horarios de oración, súplicas y adhkar, y aleyas conocidas con su exégesis."
+ },
+ "fa": {
+  "idxTitle": "دعاها و اذکار از قرآن و سنت",
+  "idxDesc": "{n} باب از دعاها و اذکار قرآن و سنت: اذکار صبح و شام، خواب، نماز، سفر و جز آن، همراه با متن عربی، معنا، منبع و درجهٔ حدیث.",
+  "desc": "{n}: دعاها و اذکار واردشده به عربی همراه با معنا، منبع و درجهٔ حدیث، از «حصن المسلم» و دانشنامهٔ احادیث نبوی.",
+  "prTitle": "اوقات نماز در شهر شما با هشدار اذان",
+  "prDesc": "اوقات نماز رایگان برای شهر شما: صبح، طلوع آفتاب، ظهر، عصر، مغرب و عشا، همراه با شمارش معکوس تا نماز بعدی، هشدار اذان و تاریخ هجری.",
+  "homeX": "همچنین اوقات نماز، دعاها و اذکار و آیات مشهور همراه با تفسیرشان را در اینجا می‌یابید."
+ },
+ "fr": {
+  "idxTitle": "Invocations et adhkar tirés du Coran et de la Sunna",
+  "idxDesc": "{n} chapitres d’invocations et d’adhkar tirés du Coran et de la Sunna : invocations du matin et du soir, du sommeil, de la prière, du voyage et plus encore, avec le texte arabe, son sens, la source et le degré du hadith.",
+  "desc": "{n} : les invocations et adhkar rapportés, en arabe avec leur sens, leur source et le degré du hadith, tirés de Hisn al-Muslim et de l’Encyclopédie des hadiths prophétiques.",
+  "prTitle": "Heures de prière dans votre ville avec alerte de l’adhan",
+  "prDesc": "Heures de prière gratuites pour votre ville : Fajr, lever du soleil, Dhuhr, Asr, Maghrib et Isha, avec le compte à rebours jusqu’à la prochaine prière, l’alerte de l’adhan et la date hégirienne.",
+  "homeX": "Vous y trouverez aussi les heures de prière, les invocations et adhkar, ainsi que des versets célèbres avec leur exégèse."
+ },
+ "ha": {
+  "idxTitle": "Addu’o’i da Zikirai daga Alƙur’ani da Sunnah",
+  "idxDesc": "Babi {n} na addu’o’i da zikirai daga Alƙur’ani da Sunnah: zikiran safiya da maraice, na barci, na sallah, na tafiya da sauransu, tare da rubutun Larabci, ma’anarsa, tushensa da darajar hadisin.",
+  "desc": "{n}: addu’o’i da zikiran da aka ruwaito, da Larabci tare da ma’ana, tushe da darajar hadisi, daga Hisnul Muslim da Kundin Hadisan Annabi.",
+  "prTitle": "Lokutan sallah a garinku tare da faɗakarwar kiran sallah",
+  "prDesc": "Lokutan sallah kyauta na garinku: Asuba, Fitowar rana, Azahar, La’asar, Magariba da Isha, tare da ƙirgen lokaci zuwa sallah ta gaba, faɗakarwar kiran sallah da kwanan watan Hijira.",
+  "homeX": "Akwai kuma lokutan sallah, addu’o’i da zikirai, da shahararrun ayoyi tare da tafsirinsu."
+ },
+ "he": {
+  "idxTitle": "דועאא ואד׳כאר מן הקוראן והסונה",
+  "idxDesc": "{n} פרקים של דועאא ואד׳כאר מן הקוראן והסונה: אד׳כאר הבוקר והערב, לפני השינה, בתפילה, בנסיעה ועוד, עם הנוסח הערבי, משמעותו, המקור ודרגת החדית׳.",
+  "desc": "{n}: הדועאא והאד׳כאר שנמסרו, בערבית עם המשמעות, המקור ודרגת החדית׳, מתוך ״חצן אל־מוסלם״ ואנציקלופדיית החדית׳ים הנבואיים.",
+  "prTitle": "זמני התפילה בעירך עם התראת אד׳אן",
+  "prDesc": "זמני תפילה בחינם לעירך: פג׳ר, זריחה, ט׳והר, עצר, מגריב ועשאא, עם ספירה לאחור לתפילה הבאה, התראת אד׳אן והתאריך ההג׳רי.",
+  "homeX": "יש כאן גם זמני תפילה, דועאא ואד׳כאר ופסוקים ידועים עם פירושם."
+ },
+ "hi": {
+  "idxTitle": "क़ुरआन और सुन्नत से दुआएँ और अज़कार",
+  "idxDesc": "क़ुरआन और सुन्नत से दुआओं और अज़कार के {n} अध्याय: सुबह और शाम के अज़कार, सोने, नमाज़, सफ़र और अन्य अवसरों के अज़कार, अरबी पाठ, अर्थ, स्रोत और हदीस के दर्जे के साथ।",
+  "desc": "{n}: वर्णित दुआएँ और अज़कार अरबी पाठ, अर्थ, स्रोत और हदीस के दर्जे के साथ, «हिस्नुल मुस्लिम» और नबवी हदीसों के विश्वकोश से।",
+  "prTitle": "आपके शहर में नमाज़ के समय, अज़ान की सूचना के साथ",
+  "prDesc": "आपके शहर के लिए नमाज़ के समय मुफ़्त: फ़ज्र, सूर्योदय, ज़ुहर, अस्र, मग़रिब और इशा, अगली नमाज़ तक उलटी गिनती, अज़ान की सूचना और हिजरी तारीख़ के साथ।",
+  "homeX": "यहाँ नमाज़ के समय, दुआएँ और अज़कार, और तफ़सीर के साथ प्रसिद्ध आयतें भी हैं।"
+ },
+ "hr": {
+  "idxTitle": "Dove i zikrovi iz Kur’ana i sunneta",
+  "idxDesc": "{n} poglavlja dova i zikrova iz Kur’ana i sunneta: jutarnji i večernji zikrovi, prije spavanja, u molitvi, na putovanju i drugo, s arapskim tekstom, značenjem, izvorom i stupnjem hadisa.",
+  "desc": "{n}: prenesene dove i zikrovi na arapskom sa značenjem, izvorom i stupnjem hadisa, iz djela Hisnul-muslim i Enciklopedije Poslanikovih hadisa.",
+  "prTitle": "Vremena molitve u vašem gradu uz obavijest o ezanu",
+  "prDesc": "Besplatna vremena molitve za vaš grad: sabah, izlazak sunca, podne, ikindija, akšam i jacija, uz odbrojavanje do sljedeće molitve, obavijest o ezanu i hidžretski datum.",
+  "homeX": "Tu su i vremena molitve, dove i zikrovi te poznati ajeti s tefsirom."
+ },
+ "id": {
+  "idxTitle": "Doa dan Zikir dari Al-Qur’an dan Sunnah",
+  "idxDesc": "{n} bab doa dan zikir dari Al-Qur’an dan Sunnah: zikir pagi dan petang, tidur, salat, safar, dan lainnya, dengan teks Arab, maknanya, sumbernya, dan derajat hadisnya.",
+  "desc": "{n}: doa dan zikir yang diriwayatkan, dalam teks Arab beserta makna, sumber, dan derajat hadisnya, dari Hisnul Muslim dan Ensiklopedia Hadis Nabi.",
+  "prTitle": "Waktu Salat di Kota Anda dengan Pengingat Azan",
+  "prDesc": "Waktu salat gratis untuk kota Anda: Subuh, Terbit, Zuhur, Asar, Magrib, dan Isya, dengan hitung mundur menuju salat berikutnya, pengingat azan, dan tanggal Hijriah.",
+  "homeX": "Tersedia juga waktu salat, doa dan zikir, serta ayat-ayat masyhur beserta tafsirnya."
+ },
+ "it": {
+  "idxTitle": "Invocazioni e adhkar dal Corano e dalla Sunna",
+  "idxDesc": "{n} capitoli di invocazioni e adhkar dal Corano e dalla Sunna: adhkar del mattino e della sera, del sonno, della preghiera, del viaggio e altro, con il testo arabo, il significato, la fonte e il grado dell’hadith.",
+  "desc": "{n}: le invocazioni e gli adhkar tramandati, in arabo con il significato, la fonte e il grado dell’hadith, da Hisn al-Muslim e dall’Enciclopedia degli hadith profetici.",
+  "prTitle": "Orari di preghiera nella tua città con avviso dell’adhan",
+  "prDesc": "Orari di preghiera gratuiti per la tua città: Fajr, alba, Dhuhr, Asr, Maghrib e Isha, con il conto alla rovescia per la prossima preghiera, l’avviso dell’adhan e la data dell’Egira.",
+  "homeX": "Offre anche gli orari di preghiera, invocazioni e adhkar, e versetti noti con la loro esegesi."
+ },
+ "ja": {
+  "idxTitle": "クルアーンとスンナからのドゥアーとズィクル",
+  "idxDesc": "クルアーンとスンナからのドゥアーとズィクル全{n}章：朝と夕のズィクル、就寝時、礼拝、旅行など。アラビア語原文、意味、出典、ハディースの等級付き。",
+  "desc": "{n}：伝えられたドゥアーとズィクルを、アラビア語原文・意味・出典・ハディースの等級とともに。『ヒスヌル・ムスリム』と預言者ハディース百科事典より。",
+  "prTitle": "あなたの街の礼拝時刻とアザーンのお知らせ",
+  "prDesc": "あなたの街の礼拝時刻を無料で：ファジュル、日の出、ズフル、アスル、マグリブ、イシャー。次の礼拝までのカウントダウン、アザーンのお知らせ、ヒジュラ暦の日付付き。",
+  "homeX": "礼拝時刻、ドゥアーとズィクル、タフスィール付きの有名な節もあります。"
+ },
+ "kk": {
+  "idxTitle": "Құран мен Сүннеттен дұғалар мен зікірлер",
+  "idxDesc": "Құран мен Сүннеттен {n} тарау дұға мен зікір: таңғы және кешкі зікірлер, ұйқы, намаз, сапар және басқалары; арабша мәтіні, мағынасы, дереккөзі және хадистің дәрежесімен.",
+  "desc": "{n}: риуаят етілген дұғалар мен зікірлер; арабша мәтіні, мағынасы, дереккөзі және хадистің дәрежесімен, «Хиснул-Муслим» және Пайғамбар хадистері энциклопедиясынан.",
+  "prTitle": "Қалаңыздағы намаз уақыттары және азан ескертуі",
+  "prDesc": "Қалаңыз үшін тегін намаз уақыттары: Таң, Күн шығуы, Бесін, Екінті, Ақшам және Құптан; келесі намазға дейінгі кері санақ, азан ескертуі және хижри күнімен.",
+  "homeX": "Сондай-ақ намаз уақыттары, дұғалар мен зікірлер және тәпсірімен бірге белгілі аяттар бар."
+ },
+ "ko": {
+  "idxTitle": "꾸란과 순나의 두아와 디크르",
+  "idxDesc": "꾸란과 순나의 두아와 디크르 {n}개 장: 아침과 저녁 디크르, 잠자리, 예배, 여행 등. 아랍어 원문, 의미, 출처, 하디스 등급과 함께 제공합니다.",
+  "desc": "{n}: 전해진 두아와 디크르를 아랍어 원문, 의미, 출처, 하디스 등급과 함께. 《히슨 알무슬림》과 예언자 하디스 백과사전에서.",
+  "prTitle": "내 도시의 예배 시간과 아잔 알림",
+  "prDesc": "내 도시의 예배 시간을 무료로: 파즈르, 일출, 주흐르, 아스르, 마그립, 이샤. 다음 예배까지 카운트다운, 아잔 알림, 히즈라력 날짜와 함께.",
+  "homeX": "예배 시간, 두아와 디크르, 타프시르가 있는 유명한 구절도 있습니다."
+ },
+ "mk": {
+  "idxTitle": "Дови и зикрови од Куранот и Сунетот",
+  "idxDesc": "{n} поглавја со дови и зикрови од Куранот и Сунетот: утрински и вечерни зикрови, пред спиење, во молитвата, на пат и друго, со арапскиот текст, значењето, изворот и степенот на хадисот.",
+  "desc": "{n}: пренесените дови и зикрови на арапски со значење, извор и степен на хадисот, од „Хиснул-муслим“ и Енциклопедијата на Пратениковите хадиси.",
+  "prTitle": "Времиња за молитва во вашиот град со известување за езан",
+  "prDesc": "Бесплатни времиња за молитва за вашиот град: сабах, изгрејсонце, пладне, икиндија, акшам и јација, со одбројување до следната молитва, известување за езан и хиџретски датум.",
+  "homeX": "Тука се и времињата за молитва, дови и зикрови и познати ајети со нивниот тефсир."
+ },
+ "ml": {
+  "idxTitle": "ഖുർആനിൽ നിന്നും സുന്നത്തിൽ നിന്നുമുള്ള ദുആകളും ദിക്റുകളും",
+  "idxDesc": "ഖുർആനിൽ നിന്നും സുന്നത്തിൽ നിന്നുമുള്ള ദുആകളുടെയും ദിക്റുകളുടെയും {n} അധ്യായങ്ങൾ: രാവിലെയും വൈകുന്നേരവുമുള്ള ദിക്റുകൾ, ഉറക്കം, നമസ്കാരം, യാത്ര തുടങ്ങിയവ, അറബി മൂലം, അർഥം, ഉറവിടം, ഹദീസിന്റെ പദവി എന്നിവയോടെ.",
+  "desc": "{n}: റിപ്പോർട്ട് ചെയ്യപ്പെട്ട ദുആകളും ദിക്റുകളും അറബി മൂലം, അർഥം, ഉറവിടം, ഹദീസിന്റെ പദവി എന്നിവയോടെ, «ഹിസ്നുൽ മുസ്‌ലിം», നബിവചന വിജ്ഞാനകോശം എന്നിവയിൽ നിന്ന്.",
+  "prTitle": "നിങ്ങളുടെ നഗരത്തിലെ നമസ്കാര സമയങ്ങൾ, ബാങ്ക് അറിയിപ്പോടെ",
+  "prDesc": "നിങ്ങളുടെ നഗരത്തിനുള്ള നമസ്കാര സമയങ്ങൾ സൗജന്യമായി: സുബ്ഹ്, സൂര്യോദയം, ളുഹ്ർ, അസ്വർ, മഗ്‌രിബ്, ഇശാ; അടുത്ത നമസ്കാരം വരെയുള്ള കൗണ്ട്ഡൗൺ, ബാങ്ക് അറിയിപ്പ്, ഹിജ്‌രി തീയതി എന്നിവയോടെ.",
+  "homeX": "നമസ്കാര സമയങ്ങൾ, ദുആകളും ദിക്റുകളും, തഫ്സീറോടുകൂടിയ പ്രസിദ്ധ ആയത്തുകൾ എന്നിവയും ഇവിടെയുണ്ട്."
+ },
+ "ms": {
+  "idxTitle": "Doa dan Zikir daripada Al-Quran dan Sunnah",
+  "idxDesc": "{n} bab doa dan zikir daripada Al-Quran dan Sunnah: zikir pagi dan petang, tidur, solat, musafir dan lain-lain, dengan teks Arab, maknanya, sumbernya dan darjat hadisnya.",
+  "desc": "{n}: doa dan zikir yang diriwayatkan, dalam teks Arab berserta makna, sumber dan darjat hadisnya, daripada Hisnul Muslim dan Ensiklopedia Hadis Nabi.",
+  "prTitle": "Waktu Solat di Bandar Anda dengan Peringatan Azan",
+  "prDesc": "Waktu solat percuma untuk bandar anda: Subuh, Syuruk, Zohor, Asar, Maghrib dan Isyak, dengan kiraan detik ke solat seterusnya, peringatan azan dan tarikh Hijrah.",
+  "homeX": "Turut tersedia waktu solat, doa dan zikir, serta ayat-ayat masyhur berserta tafsirnya."
+ },
+ "nl": {
+  "idxTitle": "Smeekbeden en adhkar uit de Koran en de Soenna",
+  "idxDesc": "{n} hoofdstukken met smeekbeden en adhkar uit de Koran en de Soenna: adhkar van de ochtend en de avond, voor het slapen, bij het gebed, op reis en meer, met de Arabische tekst, de betekenis, de bron en de gradatie van de hadith.",
+  "desc": "{n}: de overgeleverde smeekbeden en adhkar in het Arabisch met hun betekenis, bron en de gradatie van de hadith, uit Hisn al-Muslim en de Encyclopedie van de Profetische Hadiths.",
+  "prTitle": "Gebedstijden in jouw stad met adhan-melding",
+  "prDesc": "Gratis gebedstijden voor jouw stad: Fajr, zonsopkomst, Dhuhr, Asr, Maghrib en Isha, met aftelling tot het volgende gebed, adhan-melding en de hijri-datum.",
+  "homeX": "Je vindt er ook gebedstijden, smeekbeden en adhkar, en bekende verzen met hun uitleg."
+ },
+ "ps": {
+  "idxTitle": "له قرآن او سنت څخه دعاګانې او اذکار",
+  "idxDesc": "له قرآن او سنت څخه د دعاګانو او اذکارو {n} بابونه: د سهار او ماښام اذکار، د خوب، لمانځه، سفر او نور، له عربي متن، مانا، سرچینې او د حدیث له درجې سره.",
+  "desc": "{n}: روایت شوې دعاګانې او اذکار په عربي ژبه له مانا، سرچینې او د حدیث له درجې سره، له «حصن المسلم» او د نبوي احادیثو له موسوعې څخه.",
+  "prTitle": "ستاسو په ښار کې د لمانځه وختونه د اذان له خبرتیا سره",
+  "prDesc": "ستاسو د ښار لپاره وړیا د لمانځه وختونه: سهار، لمر ختل، ماسپښین، مازدیګر، ماښام او ماسخوتن، تر راتلونکي لمانځه پورې له معکوسې شمېرنې، د اذان له خبرتیا او هجري نېټې سره.",
+  "homeX": "دلته د لمانځه وختونه، دعاګانې او اذکار، او مشهور آیتونه له تفسیر سره هم شته."
+ },
+ "pt": {
+  "idxTitle": "Súplicas e adhkar do Alcorão e da Sunnah",
+  "idxDesc": "{n} capítulos de súplicas e adhkar do Alcorão e da Sunnah: adhkar da manhã e da tarde, do sono, da oração, da viagem e mais, com o texto árabe, o seu significado, a fonte e o grau do hadith.",
+  "desc": "{n}: as súplicas e adhkar transmitidos, em árabe com o seu significado, a fonte e o grau do hadith, de Hisn al-Muslim e da Enciclopédia dos Hadiths Proféticos.",
+  "prTitle": "Horários de oração na sua cidade com alerta do adhan",
+  "prDesc": "Horários de oração gratuitos para a sua cidade: Fajr, nascer do sol, Dhuhr, Asr, Maghrib e Isha, com contagem regressiva para a próxima oração, alerta do adhan e data hegírica.",
+  "homeX": "Oferece também os horários de oração, súplicas e adhkar, e versículos conhecidos com a sua exegese."
+ },
+ "ro": {
+  "idxTitle": "Rugi și adhkar din Coran și Sunna",
+  "idxDesc": "{n} capitole de rugi și adhkar din Coran și Sunna: adhkar de dimineață și de seară, înainte de somn, la rugăciune, în călătorie și altele, cu textul arab, sensul, sursa și gradul hadisului.",
+  "desc": "{n}: rugile și adhkar relatate, în arabă cu sensul, sursa și gradul hadisului, din Hisn al-Muslim și din Enciclopedia hadisurilor profetice.",
+  "prTitle": "Timpii de rugăciune în orașul tău, cu alertă pentru adhan",
+  "prDesc": "Timpii de rugăciune gratuit pentru orașul tău: Fajr, răsărit, Dhuhr, Asr, Maghrib și Isha, cu numărătoare inversă până la următoarea rugăciune, alertă pentru adhan și data hegiriană.",
+  "homeX": "Găsești aici și timpii de rugăciune, rugi și adhkar, precum și versete cunoscute cu tâlcuirea lor."
+ },
+ "ru": {
+  "idxTitle": "Дуа и зикры из Корана и Сунны",
+  "idxDesc": "{n} глав с дуа и зикрами из Корана и Сунны: утренние и вечерние поминания, перед сном, в намазе, в пути и другие — с арабским текстом, смыслом, источником и степенью хадиса.",
+  "desc": "{n}: переданные дуа и зикры с арабским текстом и смыслом, с источником и степенью хадиса, из «Хисн аль-Муслим» и Энциклопедии пророческих хадисов.",
+  "prTitle": "Время намаза в вашем городе с оповещением об азане",
+  "prDesc": "Время намаза для вашего города бесплатно: Фаджр, Восход, Зухр, Аср, Магриб и Иша, с обратным отсчётом до следующего намаза, оповещением об азане и датой по хиджре.",
+  "homeX": "Здесь также есть время намаза, дуа и зикры и известные аяты с их толкованием."
+ },
+ "so": {
+  "idxTitle": "Ducooyin iyo Adkaar laga soo qaatay Qur’aanka iyo Sunnada",
+  "idxDesc": "{n} cutub oo ducooyin iyo adkaar ah oo laga soo qaatay Qur’aanka iyo Sunnada: adkaarta subaxda iyo galabta, hurdada, salaadda, safarka iyo kuwo kale, oo wata qoraalka Carabiga, macnihiisa, isha iyo darajada xadiiska.",
+  "desc": "{n}: ducooyinka iyo adkaarta la soo weriyey oo Carabi ah, oo wata macnaha, isha iyo darajada xadiiska, kana yimid Xisnul Muslim iyo Mawsuucada Axaadiista Nabiga.",
+  "prTitle": "Waqtiyada salaadda ee magaaladaada oo leh digniinta aadaanka",
+  "prDesc": "Waqtiyada salaadda ee magaaladaada oo bilaash ah: Subax, Qorrax-soo-bax, Duhur, Casar, Maqrib iyo Cisho, oo leh tirinta ilaa salaadda xigta, digniinta aadaanka iyo taariikhda Hijriga.",
+  "homeX": "Waxaa sidoo kale ku jira waqtiyada salaadda, ducooyin iyo adkaar, iyo aayado caan ah oo tafsiirkooda wata."
+ },
+ "sq": {
+  "idxTitle": "Lutje dhe dhikre nga Kurani dhe Suneti",
+  "idxDesc": "{n} kapituj me lutje dhe dhikre nga Kurani dhe Suneti: dhikret e mëngjesit dhe të mbrëmjes, para gjumit, në namaz, në udhëtim e të tjera, me tekstin arabisht, kuptimin, burimin dhe gradën e hadithit.",
+  "desc": "{n}: lutjet dhe dhikret e transmetuara, në arabisht me kuptimin, burimin dhe gradën e hadithit, nga «Hisnul-Muslim» dhe Enciklopedia e haditheve profetike.",
+  "prTitle": "Kohët e namazit në qytetin tuaj me njoftim për ezanin",
+  "prDesc": "Kohët e namazit falas për qytetin tuaj: sabahu, lindja e diellit, dreka, ikindia, akshami dhe jacia, me numërim mbrapsht deri te namazi tjetër, njoftim për ezanin dhe datën hixhri.",
+  "homeX": "Këtu gjeni edhe kohët e namazit, lutje dhe dhikre, si dhe ajete të njohura me tefsirin e tyre."
+ },
+ "sr": {
+  "idxTitle": "Дове и зикрови из Кур’ана и суннета",
+  "idxDesc": "{n} поглавља дова и зикрова из Кур’ана и суннета: јутарњи и вечерњи зикрови, пред спавање, у намазу, на путовању и друго, са арапским текстом, значењем, извором и степеном хадиса.",
+  "desc": "{n}: пренесене дове и зикрови на арапском са значењем, извором и степеном хадиса, из дела Хиснул-муслим и Енциклопедије Посланикових хадиса.",
+  "prTitle": "Намаска времена у вашем граду уз обавештење о езану",
+  "prDesc": "Бесплатна намаска времена за ваш град: сабах, излазак сунца, подне, икиндија, акшам и јација, уз одбројавање до следећег намаза, обавештење о езану и хиџретски датум.",
+  "homeX": "Ту су и намаска времена, дове и зикрови и познати ајети са тефсиром."
+ },
+ "sv": {
+  "idxTitle": "Åkallelser och adhkar från Koranen och sunnan",
+  "idxDesc": "{n} kapitel med åkallelser och adhkar från Koranen och sunnan: adhkar för morgon och kväll, sömn, bön, resa med mera, med den arabiska texten, dess betydelse, källan och hadithens grad.",
+  "desc": "{n}: de återberättade åkallelserna och adhkar på arabiska med betydelse, källa och hadithens grad, från Hisn al-Muslim och Encyklopedin över profetiska hadither.",
+  "prTitle": "Bönetider i din stad med adhan-avisering",
+  "prDesc": "Kostnadsfria bönetider för din stad: Fajr, soluppgång, Dhuhr, Asr, Maghrib och Isha, med nedräkning till nästa bön, adhan-avisering och hijri-datum.",
+  "homeX": "Här finns också bönetider, åkallelser och adhkar samt välkända verser med deras tolkning."
+ },
+ "sw": {
+  "idxTitle": "Dua na Adhkari kutoka Qur’ani na Sunnah",
+  "idxDesc": "Milango {n} ya dua na adhkari kutoka Qur’ani na Sunnah: adhkari za asubuhi na jioni, za kulala, za swala, za safari na nyinginezo, pamoja na maandishi ya Kiarabu, maana yake, chanzo na daraja ya hadithi.",
+  "desc": "{n}: dua na adhkari zilizopokewa, kwa Kiarabu pamoja na maana, chanzo na daraja ya hadithi, kutoka Hisnul Muslim na Ensaiklopidia ya Hadithi za Mtume.",
+  "prTitle": "Nyakati za swala katika mji wako pamoja na kikumbusho cha adhana",
+  "prDesc": "Nyakati za swala bila malipo kwa mji wako: Alfajiri, Macheo, Adhuhuri, Alasiri, Magharibi na Isha, pamoja na hesabu ya muda hadi swala ijayo, kikumbusho cha adhana na tarehe ya Hijria.",
+  "homeX": "Pia kuna nyakati za swala, dua na adhkari, na aya mashuhuri pamoja na tafsiri yake."
+ },
+ "ta": {
+  "idxTitle": "குர்ஆன் மற்றும் சுன்னாவிலிருந்து துஆக்களும் திக்ருகளும்",
+  "idxDesc": "குர்ஆன் மற்றும் சுன்னாவிலிருந்து துஆக்கள், திக்ருகளின் {n} பாடங்கள்: காலை மாலை திக்ருகள், தூக்கம், தொழுகை, பயணம் மற்றும் பிற, அரபு மூலம், பொருள், ஆதாரம் மற்றும் ஹதீஸின் தரத்துடன்.",
+  "desc": "{n}: அறிவிக்கப்பட்ட துஆக்களும் திக்ருகளும் அரபு மூலம், பொருள், ஆதாரம் மற்றும் ஹதீஸின் தரத்துடன், «ஹிஸ்னுல் முஸ்லிம்» மற்றும் நபிமொழிக் கலைக்களஞ்சியத்திலிருந்து.",
+  "prTitle": "உங்கள் நகரின் தொழுகை நேரங்கள், அதான் அறிவிப்புடன்",
+  "prDesc": "உங்கள் நகருக்கான தொழுகை நேரங்கள் இலவசமாக: ஃபஜ்ர், சூரிய உதயம், ளுஹர், அஸ்ர், மஃக்ரிப் மற்றும் இஷா, அடுத்த தொழுகை வரையிலான நேரக் கணக்கு, அதான் அறிவிப்பு மற்றும் ஹிஜ்ரி தேதியுடன்.",
+  "homeX": "இங்கு தொழுகை நேரங்கள், துஆக்கள் மற்றும் திக்ருகள், தஃப்ஸீருடன் பிரபலமான வசனங்களும் உள்ளன."
+ },
+ "te": {
+  "idxTitle": "ఖుర్ఆన్ మరియు సున్నత్ నుండి దుఆలు మరియు జిక్ర్‌లు",
+  "idxDesc": "ఖుర్ఆన్ మరియు సున్నత్ నుండి దుఆలు, జిక్ర్‌ల {n} అధ్యాయాలు: ఉదయం సాయంత్రం జిక్ర్‌లు, నిద్ర, నమాజు, ప్రయాణం మరియు ఇతరాలు, అరబీ మూలం, అర్థం, ఆధారం మరియు హదీసు స్థాయితో.",
+  "desc": "{n}: ఉల్లేఖించబడిన దుఆలు మరియు జిక్ర్‌లు అరబీ మూలం, అర్థం, ఆధారం మరియు హదీసు స్థాయితో, «హిస్నుల్ ముస్లిం» మరియు ప్రవక్త హదీసుల విజ్ఞాన సర్వస్వం నుండి.",
+  "prTitle": "మీ నగరంలో నమాజు సమయాలు, అజాన్ హెచ్చరికతో",
+  "prDesc": "మీ నగరానికి నమాజు సమయాలు ఉచితంగా: ఫజ్ర్, సూర్యోదయం, జుహర్, అస్ర్, మగ్రిబ్ మరియు ఇషా, తదుపరి నమాజు వరకు కౌంట్‌డౌన్, అజాన్ హెచ్చరిక మరియు హిజ్రీ తేదీతో.",
+  "homeX": "ఇక్కడ నమాజు సమయాలు, దుఆలు మరియు జిక్ర్‌లు, తఫ్సీర్‌తో ప్రసిద్ధ ఆయతులు కూడా ఉన్నాయి."
+ },
+ "th": {
+  "idxTitle": "ดุอาอ์และซิกิรจากอัลกุรอานและซุนนะฮ์",
+  "idxDesc": "ดุอาอ์และซิกิรจากอัลกุรอานและซุนนะฮ์ {n} บท: ซิกิรยามเช้าและยามเย็น ก่อนนอน ในละหมาด การเดินทาง และอื่น ๆ พร้อมตัวบทภาษาอาหรับ ความหมาย แหล่งที่มา และระดับของหะดีษ",
+  "desc": "{n}: ดุอาอ์และซิกิรที่มีรายงาน เป็นภาษาอาหรับพร้อมความหมาย แหล่งที่มา และระดับของหะดีษ จาก “ฮิศนุลมุสลิม” และสารานุกรมหะดีษของท่านนบี",
+  "prTitle": "เวลาละหมาดในเมืองของคุณ พร้อมการแจ้งเตือนอะซาน",
+  "prDesc": "เวลาละหมาดสำหรับเมืองของคุณฟรี: ศุบฮิ ดวงอาทิตย์ขึ้น ซุฮ์ริ อัศริ มัฆริบ และอิชาอ์ พร้อมนับถอยหลังสู่ละหมาดถัดไป การแจ้งเตือนอะซาน และวันที่ตามปฏิทินฮิจเราะฮ์",
+  "homeX": "ที่นี่ยังมีเวลาละหมาด ดุอาอ์และซิกิร และอายะฮ์ที่เป็นที่รู้จักพร้อมตัฟซีร"
+ },
+ "tl": {
+  "idxTitle": "Mga Dua at Dhikr mula sa Quran at Sunnah",
+  "idxDesc": "{n} kabanata ng mga dua at dhikr mula sa Quran at Sunnah: mga dhikr sa umaga at gabi, sa pagtulog, sa salah, sa paglalakbay at iba pa, kasama ang tekstong Arabe, ang kahulugan nito, ang pinagmulan at ang antas ng hadith.",
+  "desc": "{n}: ang mga naiulat na dua at dhikr sa Arabe kasama ang kahulugan, pinagmulan at antas ng hadith, mula sa Hisn al-Muslim at sa Ensiklopedya ng mga Hadith ng Propeta.",
+  "prTitle": "Mga Oras ng Salah sa Iyong Lungsod na may Paalala sa Adhan",
+  "prDesc": "Libreng mga oras ng salah para sa iyong lungsod: Fajr, pagsikat ng araw, Dhuhr, Asr, Maghrib at Isha, na may countdown sa susunod na salah, paalala sa adhan at petsang Hijri.",
+  "homeX": "Narito rin ang mga oras ng salah, mga dua at dhikr, at mga kilalang talata kasama ang tafsir ng mga ito."
+ },
+ "tr": {
+  "idxTitle": "Kur’an ve Sünnet’ten Dualar ve Zikirler",
+  "idxDesc": "Kur’an ve Sünnet’ten {n} bölüm dua ve zikir: sabah ve akşam zikirleri, uyku, namaz, yolculuk ve daha fazlası; Arapça metni, anlamı, kaynağı ve hadisin derecesiyle.",
+  "desc": "{n}: rivayet edilen dua ve zikirler; Arapça metni, anlamı, kaynağı ve hadisin derecesiyle, Hısnü’l-Müslim ve Nebevî Hadisler Ansiklopedisi’nden.",
+  "prTitle": "Şehrinizin Namaz Vakitleri ve Ezan Uyarısı",
+  "prDesc": "Şehriniz için ücretsiz namaz vakitleri: İmsak, Güneş, Öğle, İkindi, Akşam ve Yatsı; sonraki namaza geri sayım, ezan uyarısı ve hicri tarihle.",
+  "homeX": "Ayrıca namaz vakitleri, dualar ve zikirler ile tefsiriyle birlikte meşhur ayetler de burada."
+ },
+ "uk": {
+  "idxTitle": "Дуа і зікри з Корану та Сунни",
+  "idxDesc": "{n} розділів із дуа та зікрами з Корану та Сунни: ранкові й вечірні поминання, перед сном, у намазі, в дорозі та інші — з арабським текстом, значенням, джерелом і ступенем хадиса.",
+  "desc": "{n}: передані дуа і зікри з арабським текстом і значенням, із джерелом і ступенем хадиса, з «Хісн аль-Муслім» та Енциклопедії пророчих хадисів.",
+  "prTitle": "Час намазу у вашому місті зі сповіщенням про азан",
+  "prDesc": "Час намазу для вашого міста безкоштовно: Фаджр, Схід сонця, Зухр, Аср, Магриб та Іша, зі зворотним відліком до наступного намазу, сповіщенням про азан і датою за хіджрою.",
+  "homeX": "Тут також є час намазу, дуа і зікри та відомі аяти з їхнім тлумаченням."
+ },
+ "ur": {
+  "idxTitle": "قرآن و سنت سے دعائیں اور اذکار",
+  "idxDesc": "قرآن و سنت سے دعاؤں اور اذکار کے {n} ابواب: صبح و شام کے اذکار، سونے، نماز، سفر اور دیگر مواقع کے اذکار، عربی متن، مفہوم، ماخذ اور حدیث کے درجے کے ساتھ۔",
+  "desc": "{n}: وارد شدہ دعائیں اور اذکار عربی متن، مفہوم، ماخذ اور حدیث کے درجے کے ساتھ، «حصن المسلم» اور موسوعہ احادیثِ نبویہ سے۔",
+  "prTitle": "آپ کے شہر میں نماز کے اوقات، اذان کی اطلاع کے ساتھ",
+  "prDesc": "آپ کے شہر کے لیے نماز کے اوقات مفت: فجر، طلوعِ آفتاب، ظہر، عصر، مغرب اور عشاء، اگلی نماز تک الٹی گنتی، اذان کی اطلاع اور ہجری تاریخ کے ساتھ۔",
+  "homeX": "یہاں نماز کے اوقات، دعائیں اور اذکار، اور مشہور آیات ان کی تفسیر کے ساتھ بھی موجود ہیں۔"
+ },
+ "uz": {
+  "idxTitle": "Qur’on va Sunnatdan duolar va zikrlar",
+  "idxDesc": "Qur’on va Sunnatdan {n} bob duo va zikr: tonggi va kechki zikrlar, uyqu, namoz, safar va boshqalar; arabcha matni, ma’nosi, manbasi va hadis darajasi bilan.",
+  "desc": "{n}: rivoyat qilingan duo va zikrlar; arabcha matni, ma’nosi, manbasi va hadis darajasi bilan, «Hisnul Muslim» va Payg‘ambar hadislari ensiklopediyasidan.",
+  "prTitle": "Shahringizdagi namoz vaqtlari va azon eslatmasi",
+  "prDesc": "Shahringiz uchun bepul namoz vaqtlari: Bomdod, Quyosh, Peshin, Asr, Shom va Xufton; keyingi namozgacha teskari sanoq, azon eslatmasi va hijriy sana bilan.",
+  "homeX": "Shuningdek, namoz vaqtlari, duolar va zikrlar hamda tafsiri bilan mashhur oyatlar ham bor."
+ },
+ "vi": {
+  "idxTitle": "Du‘a và Zikir từ Kinh Qur’an và Sunnah",
+  "idxDesc": "{n} chương du‘a và zikir từ Kinh Qur’an và Sunnah: lời tụng niệm buổi sáng và buổi chiều, khi ngủ, khi lễ nguyện, khi đi đường và những dịp khác, kèm nguyên văn Ả Rập, ý nghĩa, nguồn và cấp độ của hadith.",
+  "desc": "{n}: các du‘a và zikir được truyền lại, bằng tiếng Ả Rập kèm ý nghĩa, nguồn và cấp độ của hadith, từ Hisn al-Muslim và Bách khoa toàn thư Hadith của Nabi.",
+  "prTitle": "Giờ lễ nguyện tại thành phố của bạn kèm nhắc adhan",
+  "prDesc": "Giờ lễ nguyện miễn phí cho thành phố của bạn: Fajr, mặt trời mọc, Dhuhr, Asr, Maghrib và Isha, kèm đếm ngược đến giờ lễ nguyện kế tiếp, nhắc adhan và ngày Hijri.",
+  "homeX": "Tại đây còn có giờ lễ nguyện, du‘a và zikir, cùng những câu kinh nổi tiếng kèm phần chú giải."
+ },
+ "zh": {
+  "idxTitle": "来自《古兰经》和圣训的祈祷词与记念词",
+  "idxDesc": "来自《古兰经》和圣训的祈祷词与记念词共 {n} 章：早晚记念词、睡前、礼拜、旅行等，附阿拉伯语原文、含义、出处和圣训等级。",
+  "desc": "{n}：传述的祈祷词与记念词，附阿拉伯语原文、含义、出处和圣训等级，选自《穆斯林的堡垒》和《先知圣训百科全书》。",
+  "prTitle": "您所在城市的礼拜时间与宣礼提醒",
+  "prDesc": "免费提供您所在城市的礼拜时间：晨礼、日出、晌礼、晡礼、昏礼和宵礼，附下一次礼拜倒计时、宣礼提醒和伊斯兰历日期。",
+  "homeX": "这里还有礼拜时间、祈祷词与记念词，以及附经注的著名经文。"
+ }
+}
