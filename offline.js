@@ -18,7 +18,7 @@
 
 (function () {
   if (window.TrtelOff) return;
-  const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', AUDIO = 'trtel-audio-v1';
+  const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', CDN = 'https://cdn.trtel.vip/a/', AUDIO = 'trtel-audio-v1';
   const me = document.currentScript && document.currentScript.src;
   const BASE = me ? new URL('./', me).href : new URL('/', location.href).href;   // جذر الموقع
   const LG = (document.documentElement.lang || 'ar').split('-')[0];
@@ -90,7 +90,7 @@
   // داخل تطبيق أندرويد: التنزيل في مخزن التطبيق نفسه، فيشغّله المشغّل في الجوال والسيارة بدون إنترنت (يعرّفه app-bridge.js في التطبيق)
   const APP = window.TrtelApp && typeof TrtelApp.download === 'function' ? TrtelApp : null;
   if (APP) canSave = true;   // التطبيق يحفظ في مخزنه ولو لم يتوفر عامل الخدمة
-  const canon = u => u && u.indexOf(SRV) === 0 ? ARCH + u.slice(SRV.length) : u;
+  const canon = u => { for (const b of [SRV, CDN]) if (u && u.indexOf(b) === 0) return ARCH + u.slice(b.length); return u; };
   const items = () => ls.get('off:items', {}), groups = () => ls.get('off:groups', {});
   const setItems = v => ls.set('off:items', v), setGroups = v => ls.set('off:groups', v);
   const favs = () => ls.get('fav', []);
@@ -143,10 +143,10 @@
   /* ---------- التنزيل: واحد بعد واحد (اثنان معًا)، ويكمل عند العودة لأي صفحة من ترتيل ---------- */
   let running = false; const prog = {};
   async function fetchAudio(u, signal) {
-    const tries = [SRV + u.slice(ARCH.length), u];
+    const p = u.slice(ARCH.length), tries = [SRV + p, CDN + p, u];
     let last, gone = 0;
     for (const x of tries) { try { const r = await fetch(x, { mode: 'cors', credentials: 'omit', cache: 'no-store', signal }); if (r.ok && r.body) return r; last = new Error(r.status); if (r.status === 404 || r.status === 410) gone++; } catch (e) { last = e; if (signal && signal.aborted) break; } }
-    if (gone === tries.length && last) last.gone = true;   // غير موجود في المصدرين: لا فائدة من إعادة المحاولة تلقائيًا
+    if (gone === tries.length && last) last.gone = true;   // غير موجود في أي مصدر: لا فائدة من إعادة المحاولة تلقائيًا
     throw last || new Error('fetch');
   }
   const STALL = 45000, sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -432,7 +432,7 @@
 .obanner a{color:#fff;font-weight:600}.obanner button{background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}.otoast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#22303f;color:#fff;padding:9px 16px;border-radius:12px;z-index:100;font-size:14px;max-width:90vw}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  window.TrtelOff = { save, remove, items, groups, favs, isFav, toggleFav, share, state, canon, size, T, D: () => D, on: f => listeners.push(f), prog, run, verify, canSave, askDel, trackPos, pos, setPos, copy, toast, BASE, AUDIO, ARCH, SRV, ls };
+  window.TrtelOff = { save, remove, items, groups, favs, isFav, toggleFav, share, state, canon, size, T, D: () => D, on: f => listeners.push(f), prog, run, verify, canSave, askDel, trackPos, pos, setPos, copy, toast, BASE, AUDIO, ARCH, SRV, CDN, ls };
   const start = () => { enhance(); banner(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

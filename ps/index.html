@@ -1430,12 +1430,14 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function paint(t) { if (!cur || ext) return; const it = cur.items[cur.idx]; $('tm').textContent = fmt(Math.min(t, it.d)) + ' / ' + fmt(it.d); }
   const isLoaded = () => !!loaded && cur && loaded.key === cur.key && loaded.idx === cur.idx;
 
-  // التشغيل من سيرفر ترتيل أولًا؛ إن تعثّر ننتقل إلى الأرشيف عشر دقائق ثم نرجع لسيرفر ترتيل
-  const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
-  let srvOffUntil = 0, lastOff = 0, retry = null;
+  // المصادر بالترتيب: سيرفر ترتيل، ثم نسخة Cloudflare، ثم الأرشيف (2026-12-22). المتعثّر يُترك عشر دقائق ثم نرجع له.
+  // داخل التطبيق يتولى مشغّله الانتقال بين المصادر، ونسخه السابقة لا تعرف رابط Cloudflare، فلا نعطيه إياه
+  const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', CDN = 'https://cdn.trtel.vip/a/';
+  let srvOffUntil = 0, cdnOffUntil = window.TrtelNative ? Infinity : 0, lastOff = 0, retry = null;
   const MAX_LAG = 180;   // أقصى تأخر عن ساعة الإذاعة (ثانية) يُحتمل دون قطع التلاوة الجارية
-  const srvUrl = u => (Date.now() >= srvOffUntil && u.indexOf(ARCH) === 0) ? SRV + u.slice(ARCH.length) : u;
-  // مفتاح الطوارئ على السيرفر (يفعّله وحده عند ازدحام الطريق إليه): الملفات من الأرشيف ما دام مفعّلًا.
+  const srvUrl = u => { if (u.indexOf(ARCH) !== 0) return u; const now = Date.now(), p = u.slice(ARCH.length);
+    return now >= srvOffUntil ? SRV + p : now >= cdnOffUntil ? CDN + p : u; };
+  // مفتاح الطوارئ على السيرفر (يفعّله وحده عند ازدحام الطريق إليه): الملفات من Cloudflare ثم الأرشيف ما دام مفعّلًا.
   // يُقرأ عند التشغيل فقط، مرة في الدقيقة على الأكثر، بلا مؤقت.
   let relayAt = 0;
   function relayCheck() {
@@ -1542,7 +1544,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const k = cur.key, i = cur.idx, at = audio.currentTime || lastOff;
     if (!retry || retry.k !== k || retry.i !== i) retry = { k, i, n: 0 };
     if (retry.n < 4) {
-      srvOffUntil = audio.src.indexOf(SRV) === 0 ? Date.now() + 600000 : 0;
+      const off = Date.now() + 600000;
+      if (audio.src.indexOf(SRV) === 0) srvOffUntil = off;
+      else if (audio.src.indexOf(CDN) === 0) cdnOffUntil = off;
+      else { srvOffUntil = 0; if (cdnOffUntil !== Infinity) cdnOffUntil = 0; }   // تعثّر الأرشيف أيضًا: نعيد من أول المصادر
       setTimeout(() => { if (cur && cur.key === k && cur.idx === i && wantPlay) { if (cur.radio && cur.live) goLive(); else load(i, at); } }, retry.n++ ? 2000 : 0);
       return;
     }   // بدون إنترنت: لا نتنقل بين المقاطع بلا فائدة (التلاوات المحفوظة تعمل من «تحميلاتي»)
@@ -2344,7 +2349,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     else if (e.col) k = 'list:' + e.col; else return null;
     return SRC[k] || (SRC[k] = mkSrc(k));
   }
-  const ukey = u => { u = String(u || '').replace(SRV, ARCH); try { return decodeURIComponent(u); } catch (e) { return u; } };
+  const ukey = u => { u = String(u || '').replace(SRV, ARCH).replace(CDN, ARCH); try { return decodeURIComponent(u); } catch (e) { return u; } };
   function favItems() {
     const out = [], seen = new Set(), add = it => { const k = ukey(it.u); if (!seen.has(k)) { seen.add(k); out.push(it); } };
     favR().forEach(sl => { const e = RBY[sl], S = e && entrySrc(e); if (S) S.items.forEach(add); });
@@ -2426,7 +2431,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   upCmp();
 })();
 </script>
-<script src="../offline.js?v=ee49168e" defer></script>
+<script src="../offline.js?v=e584a28e" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
 <script src="../prayer/prayer.js?v=29" defer></script>
 </body>

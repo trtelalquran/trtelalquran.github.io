@@ -2,13 +2,13 @@
    - الصفحات وملفات البيانات: من الشبكة أولًا (فيصل أي تحديث للموقع فورًا)، والنسخة المحفوظة عند انقطاع الإنترنت.
    - الملفات الثابتة (الخطوط والصور والسكربتات والمصحف): من المحفوظ فورًا ثم تُحدَّث في الخلفية.
    - التلاوات: لا يُخزَّن منها شيء تلقائيًا. ما يحفظه المستخدم (offline.js) يُشغَّل من الجهاز، مع دعم التقديم والتأخير (Range).
-     وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم الأرشيف).
+     وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم cdn.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
-const V = 'v11';
+const V = 'v12';
 try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=1'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
-const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/';
+const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', CDN = 'https://cdn.trtel.vip/a/';
 const CORE = ['./', 'index.html', 'offline.html', 'mushaf.html', 'surahs.html', 'reciters.html', 'manifest.webmanifest', 'offline.js', 'prayer/core.js?v=1', 'prayer/prayer.js?v=5', 'prayer/cities.json',
   'icon-192.png', 'icon-512.png', 'logo512.jpg?v=2', 'playlist.json', 'stations.json', 'lists.json', 'links.json',
   'mushaf/len.json', 'mushaf/meta.json', 'mushaf/uthmanic_hafs_v22.ttf'];
@@ -35,7 +35,7 @@ self.addEventListener('message', e => {
   else if (m.k === 'warm' && Array.isArray(m.urls)) e.waitUntil(caches.open(RUN).then(c => Promise.all(m.urls.map(u => caches.match(u, { ignoreSearch: true }).then(r => r || c.add(u)).catch(() => {})))));
 });
 
-const audioKey = u => u.startsWith(SRV) ? ARCH + u.slice(SRV.length) : u.startsWith(ARCH) ? u : null;
+const audioKey = u => u.startsWith(SRV) ? ARCH + u.slice(SRV.length) : u.startsWith(CDN) ? ARCH + u.slice(CDN.length) : u.startsWith(ARCH) ? u : null;
 
 async function serveAudio(req, key) {
   const c = await caches.open(AUDIO), r = await c.match(key);
