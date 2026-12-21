@@ -1,0 +1,13 @@
+// جزء اللغات «c» من موقع trtel.vip (worker/langs.mjs). يُنشر مع كل دمج في main بعد worker/split.mjs c.
+{
+  "name": "trtel-site-c",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

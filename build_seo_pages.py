@@ -1076,11 +1076,16 @@ idx += [f'  <sitemap><loc>{SITE}{m}</loc><lastmod>{d}</lastmod></sitemap>' for m
 idx.append('</sitemapindex>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(idx) + '\n')
 json.dump(LM_NEW, open(LM_FILE, 'w', encoding='utf-8'), separators=(',', ':'), sort_keys=True)
-# حد Cloudflare المجاني 20,000 ملف: نسخة Pages الاحتياطية تعدّ كل ملفات المستودع، فنتوقف قبل تجاوزه حتى لا يفشل النشر (2026-12-22)
-_n = 0
+# حد Cloudflare المجاني 20,000 ملف لكل جزء (2026-12-22): الموقع مقسوم على ثلاثة Workers (worker/langs.mjs):
+# العربية والمشترك (وهو أيضًا نسخة Pages البديلة)، وجزءا اللغات b وc. نتوقف قبل تجاوز أي جزء حده حتى لا يفشل النشر.
+_parts = {k: re.findall(r"'([a-z]+)'", v) for k, v in re.findall(r"^\s*([bc]): \[(.*?)\]", open(os.path.join(ROOT, 'worker', 'langs.mjs'), encoding='utf-8').read(), re.M)}
+_miss = [c for c in LANGS if not any(c in v for v in _parts.values())]
+if _miss: sys.exit('ERROR: languages missing from worker/langs.mjs: ' + ' '.join(_miss))
+_cnt = {'a': 0, 'b': 0, 'c': 0}
 for _d, _ds, _fs in os.walk(ROOT):
     _ds[:] = [x for x in _ds if x not in ('.git', '__pycache__', 'node_modules', '.wrangler')]
-    _n += len(_fs)
-print('site files:', _n, 'of 20000')
-if _n > 20000: sys.exit('ERROR: site files exceed the 20,000 Cloudflare limit; reduce generated pages before merging')
+    _top = os.path.relpath(_d, ROOT).split(os.sep)[0]
+    _cnt[next((k for k, v in _parts.items() if _top in v), 'a')] += len(_fs)
+print('site files per part:', _cnt, '(limit 20000 each)')
+if max(_cnt.values()) > 19900: sys.exit('ERROR: a site part is at the 20,000-file Cloudflare limit; move languages to a new part in worker/langs.mjs before merging')
 print(len(ALL), 'languages;', total, 'urls in', len(maps), 'sitemaps;', sum(len(v) for v in by_surah.values()), 'surah entries')
