@@ -42,7 +42,11 @@ window.trShareCard = async function (o) {
   const sl = String(o.srcLine || o.srcName || ''), sm = sl.match(/^([^:：፦]{1,24})\s*[:：፦]\s*(.+)$/), l1 = sm ? sm[1].trim() : '', l2 = sm ? sm[2] : sl, SRH = l2 ? 40 : 0;
   /* o.noQr: تذييل بلا باركود، الموقع وحده بالوسط (بطاقات أذكار الصباح والمساء، 2026-12-10) */
   const LH = 132, QS = 112, FH = o.noQr ? 96 : 168;
-  const SA = o.siteAt || '', ST = 0, top = M + 44, yTitle = top + LH + 54 + ST, AT = (o.attTop && o.att) || o.pre ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = SA ? yFoot + M + 10 : yFoot + 34 + FH + 30 + M;
+  /* o.secs: أقسام إضافية تحت النص [{h: عنوان, t: نص, m: سطر صغير}] (صفحات الآيات المشهورة: التفسير ثم ما صح في الفضل، 2026-12-21) */
+  const secs = (o.secs || []).filter(z => z && z.t).map(z => { const f2 = z.ar === false ? 30 : (o.lang === 'ar' || z.ar ? 36 : 30), F = '400 ' + f2 + 'px ' + (z.ar || o.lang === 'ar' ? DISP : BODY), l2 = Math.round(f2 * (z.ar || o.lang === 'ar' ? 1.8 : 1.6));
+    return { h: z.h || '', F, l2, dir: z.dir || o.dir, L: wrap(z.t, F), M: z.m ? wrap(z.m, '600 24px ' + BODY) : [] }; });
+  const secH = secs.reduce((a, z) => a + 36 + (z.h ? 58 : 0) + z.L.length * z.l2 + (z.M.length ? z.M.length * 36 + 8 : 0), 0);
+  const SA = o.siteAt || '', ST = 0, top = M + 44, yTitle = top + LH + 54 + ST, AT = (o.attTop && o.att) || o.pre ? 56 : 0, yQt = yTitle + 58 + AT, yText = yQt + qH2, yMeta = yText + lines.length * lh + secH + 22, ySrc = meta.length ? yMeta + meta.length * 44 : yText + lines.length * lh + secH - Math.round(lh * .3) + 26, yFoot = ySrc + SRH + 30, H = SA ? yFoot + M + 10 : yFoot + 34 + FH + 30 + M;
   cv.width = W; cv.height = H;
   const rr = (X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg2); g.addColorStop(1, C.bg); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -65,6 +69,11 @@ window.trShareCard = async function (o) {
     hr(yText - 14); }
   x.direction = o.dir; x.fillStyle = C.ink; x.font = tFont;
   lines.forEach((l, i) => x.fillText(l, W / 2, yText + (i + 1) * lh - Math.round(lh * .3)));
+  { let y = yText + lines.length * lh; secs.forEach((z, i) => { y += 10; if (i || lines.length) hr(y); y += 26;
+      if (z.h) { x.direction = rtl ? 'rtl' : 'ltr'; x.fillStyle = acc; x.font = '700 32px ' + BODY; x.fillText(z.h, W / 2, y + 30); y += 58; }
+      x.direction = z.dir; x.fillStyle = C.ink; x.font = z.F; z.L.forEach(l => { x.fillText(l, W / 2, y + z.l2 - Math.round(z.l2 * .3)); y += z.l2; });
+      if (z.M.length) { y += 8; x.fillStyle = C.mut; x.font = '600 24px ' + BODY; x.direction = rtl ? 'rtl' : 'ltr'; z.M.forEach(l => { x.fillText(l, W / 2, y + 28); y += 36; }); } });
+    x.direction = o.dir; }
   x.fillStyle = acc; x.font = mFont; meta.forEach((l, i) => x.fillText(l, W / 2, yMeta + (i + 1) * 44 - 10));
   /* المصدر بخط صغير في نهاية النص على الطرف المقابل لبداية السطر (2026-12-04) */
   if (l2) { const yS = ySrc + 30, lab = l1 ? l1 + ':' : ''; x.direction = rtl ? 'rtl' : 'ltr';
