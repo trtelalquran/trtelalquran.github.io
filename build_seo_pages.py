@@ -752,11 +752,15 @@ ADI = J('adhkar/i18n_seo.json')
 AD_KEYS = list(ADI['ar'])
 ADLANGS = {'ar'} | {c for c in LANGS if all((ADI.get(c) or {}).get(k, '').strip() for k in AD_KEYS) and os.path.exists(os.path.join(ROOT, f'adhkar/{c}.json'))}
 AD_SLUG = J('adhkar/slugs.json')
-# صفحات الأبواب للعربية فقط الآن: خطة Cloudflare المجانية تقف عند 20,000 ملف للموقع كله، وصفحات كل اللغات (نحو 6,000) تتجاوزها.
-# عند رفع الحد تُضاف اللغات هنا (نصوصها جاهزة في i18n_seo.json). باقي اللغات تُحال إلى adhkar.html?l=<لغة>.
-AD_FULL = {'ar'}
-# صفحة أوقات الصلاة: للغات الأوسع انتشارًا فقط حتى يبقى هامش تحت حد الملفات (نسخة Cloudflare Pages الاحتياطية تعدّ كل ملفات المستودع)
-PR_LANGS = {'ar', 'en', 'id', 'ur', 'bn', 'hi', 'tr', 'fr', 'ru', 'fa', 'ms', 'ha', 'sw', 'de', 'es'}
+# صفحات الأبواب (2026-12-22): للعربية ولكل لغة تُرجم فيها 70% فأكثر من الأذكار في adhkar/<لغة>.json (فتدخل اللغة تلقائيًا حين تكتمل ترجمتها).
+# اللغات الأقل تُحال إلى adhkar.html?l=<لغة> حتى لا تُنشر صفحات أغلبها بالإنجليزية. صفحة أوقات الصلاة لكل اللغات.
+def _ad_cov(c):
+    try: it = J(f'adhkar/{c}.json').get('it') or {}
+    except OSError: return 0
+    ids = [x[0] for ch in ADH['ch'] for x in ch[2]]
+    return sum(1 for x in ids if (it.get(x) or [''])[0]) / max(1, len(ids))
+AD_FULL = {'ar'} | {c for c in ADLANGS if c != 'ar' and _ad_cov(c) >= 0.7}
+PR_LANGS = set(ADLANGS)
 AD_T = {}
 def ad_data(code):
     if code not in AD_T:
