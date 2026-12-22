@@ -5,6 +5,7 @@
    (حذف التشكيل وحروف المد وتوحيد الألف والتاء المربوطة)، فيكشف الكلمة الناقصة أو الزائدة أو المحرّفة.
 2. الروابط: كل رابط أُضيف في هذا التغيير يُطلب فعليًا ويجب أن يرد.
 3. الترجمات الناقصة: عبر translate.py --check.
+4. جدول الإذاعة: تغيير المدد في playlist.json لا يزيح «يُتلى الآن» عن البث (radio_epoch.py، 2026-12-22).
 
 التشغيل: python .github/ai/prepublish.py [--quran mushaf/q] [--base origin/main] [--all] [--report r.md]
   --base  يفحص ما تغيّر عن هذا الفرع فقط (الافتراضي)، و--all يفحص كل الملفات.
@@ -184,6 +185,14 @@ def main():
         c = subprocess.run([sys.executable, 'i18n/check.py'], capture_output=True, text=True, encoding='utf-8', env=env)
         if c.returncode:
             probs.append('i18n/check.py:\n' + '\n'.join('  ' + l for l in c.stdout.splitlines()[-15:]))
+
+    # 4) جدول الإذاعة
+    if not a.all and 'playlist.json' in changed_files(a.base):
+        import radio_epoch
+        p = radio_epoch.check(a.base)
+        if p:
+            probs.append(p)
+        notes.append('جدول الإذاعة: ' + ('منزاح' if p else 'متطابق'))
 
     lines = ['## فحص قبل النشر', '', ('✅ لا مشكلات' if not probs else f'❌ {len(probs)} مشكلة'), '']
     lines += ['- ' + p for p in probs]
