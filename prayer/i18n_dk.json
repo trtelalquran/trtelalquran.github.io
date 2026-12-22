@@ -169,7 +169,7 @@
  },
  "ml": {
   "dk": "ദിക്റിന്റെ ഒരു നിമിഷം",
-  "dkD": "പകൽ മുഴുവൻ തെളിഞ്ഞ് തനിയെ മായുന്ന ചെറിയ ദിക്റുകൾ",
+  "dkD": "ദിവസത്തിനിടെ ഇടയ്ക്കിടെ തെളിഞ്ഞ് തനിയെ മായുന്ന ചെറിയ ദിക്റുകൾ",
   "dkRate": "ദിവസം എത്ര തവണ",
   "dkTr": "ദിക്ർ വാചകം",
   "dkTrAr": "അറബി മാത്രം",
@@ -185,7 +185,7 @@
  },
  "nl": {
   "dk": "Een moment van dhikr",
-  "dkD": "Korte dhikr die overdag verschijnen en vanzelf verdwijnen",
+  "dkD": "Korte dhikr die overdag verschijnt en vanzelf verdwijnt",
   "dkRate": "Aantal keer per dag",
   "dkTr": "Dhikr-tekst",
   "dkTrAr": "Alleen Arabisch",
@@ -209,7 +209,7 @@
  },
  "ro": {
   "dk": "Un moment de dhikr",
-  "dkD": "Dhikr scurte care apar în timpul zilei și dispar singure",
+  "dkD": "Dhikr-uri scurte care apar în timpul zilei și dispar singure",
   "dkRate": "De câte ori pe zi",
   "dkTr": "Textul dhikr-ului",
   "dkTrAr": "Doar arabă",
@@ -221,7 +221,7 @@
   "dkRate": "Сколько раз в день",
   "dkTr": "Текст зикра",
   "dkTrAr": "Только на арабском",
-  "dkTrBoth": "На арабском со значением"
+  "dkTrBoth": "На арабском с переводом смысла"
  },
  "so": {
   "dk": "Daqiiqad dikri",

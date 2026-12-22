@@ -8,7 +8,7 @@
   "lastT": "Gecənin son üçdə biri"
  },
  "bg": {
-  "midN": "Половината на нощта",
+  "midN": "Полунощ",
   "lastT": "Последната третина на нощта"
  },
  "bn": {
@@ -28,7 +28,7 @@
   "lastT": "Τελευταίο τρίτο της νύχτας"
  },
  "es": {
-  "midN": "Media noche",
+  "midN": "Medianoche",
   "lastT": "Último tercio de la noche"
  },
  "fa": {
@@ -113,7 +113,7 @@
  },
  "sq": {
   "midN": "Mesi i natës",
-  "lastT": "Pjesa e fundit e tretë e natës"
+  "lastT": "E treta e fundit e natës"
  },
  "sr": {
   "midN": "Пола ноћи",

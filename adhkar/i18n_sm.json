@@ -2,7 +2,7 @@
  "am": {
   "adAgain": "ከመጀመሪያው",
   "adEve": "የማታ ዚክሮች",
-  "adFin": "አላህ ይቀበልዎት",
+  "adFin": "አላህ ከእርስዎ ይቀበል",
   "adMor": "የጠዋት ዚክሮች",
   "adNow": "አሁን",
   "adOk": "ተጠናቀቀ",
@@ -32,11 +32,11 @@
   "adOk": "Готово",
   "adSkip": "Пропусни",
   "adTapR": "Докосвайте кръга при всяко повторение",
-  "ntAdh": "Сутрешни и вечерни слова за споменаване",
+  "ntAdh": "Сутрешни и вечерни зикрове",
   "ntAdhD": "Напомняне половин час преди изгрев и преди магриб; изчезва след час и половина."
  },
  "bn": {
-  "adAgain": "শুরু থেকে",
+  "adAgain": "আবার শুরু করুন",
   "adEve": "সন্ধ্যার যিকির",
   "adFin": "আল্লাহ কবুল করুন",
   "adMor": "সকালের যিকির",
@@ -222,7 +222,7 @@
   "adMor": "Таңғы зікірлер",
   "adNow": "Қазір",
   "adOk": "Аяқтау",
-  "adSkip": "Өткізу",
+  "adSkip": "Өткізіп жіберу",
   "adTapR": "Әр рет шеңберді басыңыз",
   "ntAdh": "Таңғы және кешкі зікірлер",
   "ntAdhD": "Күн шығудан және ақшамнан жарты сағат бұрын еске салады; бір жарым сағаттан соң жоғалады."
@@ -242,7 +242,7 @@
  "mk": {
   "adAgain": "Од почеток",
   "adEve": "Вечерни зикрови",
-  "adFin": "Нека Аллах прими од вас",
+  "adFin": "Нека Аллах го прими од вас",
   "adMor": "Утрински зикрови",
   "adNow": "Сега",
   "adOk": "Заврши",
@@ -301,14 +301,14 @@
  },
  "pt": {
   "adAgain": "Do início",
-  "adEve": "Recordações da tarde",
+  "adEve": "Adhkar da tarde",
   "adFin": "Que Allah o aceite de si",
-  "adMor": "Recordações da manhã",
+  "adMor": "Adhkar da manhã",
   "adNow": "Agora",
   "adOk": "Concluído",
   "adSkip": "Saltar",
   "adTapR": "Toque no círculo de cada vez",
-  "ntAdh": "Recordações da manhã e da tarde",
+  "ntAdh": "Adhkar da manhã e da tarde",
   "ntAdhD": "Um lembrete meia hora antes do nascer do sol e do magrib; desaparece após hora e meia."
  },
  "ro": {
@@ -332,7 +332,7 @@
   "adOk": "Готово",
   "adSkip": "Пропустить",
   "adTapR": "Касайтесь круга каждый раз",
-  "ntAdh": "Утренние и вечерние слова поминания",
+  "ntAdh": "Утренние и вечерние поминания",
   "ntAdhD": "Напоминание за полчаса до восхода солнца и до магриба; исчезает через полтора часа."
  },
  "so": {
@@ -396,7 +396,7 @@
   "ntAdhD": "Ukumbusho nusu saa kabla ya jua kuchomoza na kabla ya Magharibi; hutoweka baada ya saa moja na nusu."
  },
  "ta": {
-  "adAgain": "தொடக்கத்திலிருந்து",
+  "adAgain": "மீண்டும் தொடங்கு",
   "adEve": "மாலை திக்ருகள்",
   "adFin": "அல்லாஹ் ஏற்றுக்கொள்வானாக",
   "adMor": "காலை திக்ருகள்",
@@ -410,7 +410,7 @@
  "te": {
   "adAgain": "మొదటి నుండి",
   "adEve": "సాయంత్రం జిక్ర్‌లు",
-  "adFin": "అల్లాహ్ స్వీకరించుగాక",
+  "adFin": "అల్లాహ్ మీ నుండి స్వీకరించుగాక",
   "adMor": "ఉదయం జిక్ర్‌లు",
   "adNow": "ఇప్పుడు",
   "adOk": "పూర్తయింది",
@@ -437,14 +437,14 @@
   "adFin": "Tanggapin nawa ito ni Allah mula sa iyo",
   "adMor": "Mga dhikr sa umaga",
   "adNow": "Ngayon",
-  "adOk": "Tapos",
+  "adOk": "Tapos na",
   "adSkip": "Laktawan",
   "adTapR": "Pindutin ang bilog sa bawat ulit",
   "ntAdh": "Mga dhikr sa umaga at gabi",
   "ntAdhD": "Paalala kalahating oras bago sumikat ang araw at bago ang Maghrib; nawawala pagkalipas ng isa’t kalahating oras."
  },
  "tr": {
-  "adAgain": "Baştan",
+  "adAgain": "Baştan başla",
   "adEve": "Akşam zikirleri",
   "adFin": "Allah kabul etsin",
   "adMor": "Sabah zikirleri",
@@ -453,7 +453,7 @@
   "adSkip": "Atla",
   "adTapR": "Her seferinde daireye dokunun",
   "ntAdh": "Sabah ve akşam zikirleri",
-  "ntAdhD": "Güneş doğmadan ve akşam namazından yarım saat önce hatırlatır; bir buçuk saat sonra kaybolur."
+  "ntAdhD": "Güneşin doğuşundan ve akşam namazından yarım saat önce bir hatırlatma; bir buçuk saat sonra kaybolur."
  },
  "uk": {
   "adAgain": "Спочатку",
@@ -464,11 +464,11 @@
   "adOk": "Готово",
   "adSkip": "Пропустити",
   "adTapR": "Торкайтеся кола щоразу",
-  "ntAdh": "Ранкові й вечірні слова поминання",
+  "ntAdh": "Ранкові й вечірні поминання",
   "ntAdhD": "Нагадування за пів години до сходу сонця і до магрибу; зникає через півтори години."
  },
  "ur": {
-  "adAgain": "شروع سے",
+  "adAgain": "دوبارہ شروع کریں",
   "adEve": "شام کے اذکار",
   "adFin": "اللہ قبول فرمائے",
   "adMor": "صبح کے اذکار",
@@ -486,7 +486,7 @@
   "adMor": "Tonggi zikrlar",
   "adNow": "Hozir",
   "adOk": "Bajarildi",
-  "adSkip": "O‘tkazish",
+  "adSkip": "O‘tkazib yuborish",
   "adTapR": "Har safar doirani bosing",
   "ntAdh": "Tonggi va kechki zikrlar",
   "ntAdhD": "Quyosh chiqishi va shomdan yarim soat oldin eslatadi; bir yarim soatdan keyin yo‘qoladi."
