@@ -890,8 +890,8 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   }
   /* ومضة ذكر: إطار صغير بسطر الذكر أعلى الصفحة يختفي بعد 15 ثانية، واللون الأحمر يتحرك على الكتابة، ولغير العربية المعنى تحته.
      إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (2026-12-11). النصوص تُجلب عند أول ظهور فقط.
-     الصلاة على النبي ﷺ خارج العشوائي (2026-12-22): مرة كل يوم، وليلة الجمعة مرتين (من مغرب الخميس)، ونهارها مرتين، وبين المرتين ساعة ونصف على الأقل. */
-  const DK_R = [[22, 30], [11, 17], [5, 8], [2, 3]], DK_MS = 15000;
+     الصلاة على النبي ﷺ خارج العشوائي (2026-12-22): مرة كل يوم، وليلة الجمعة مرتين (من مغرب الخميس)، ونهارها مرتين، وتُضرب في 2 عند 11–17 وفي 3 عند 22–30. لا تأتي مرتين متتاليتين، وبينهما ساعة ونصف (3 ساعات في غير الجمعة) على الأقل. */
+  const DK_R = [[22, 30], [11, 17], [5, 8], [2, 3]], DK_X = [3, 2, 1, 1], DK_MS = 15000;
   let dkT = 0, dkD = null, dkEl = null, dkLast = -1;
   function webDhikr() {
     clearTimeout(dkT); dkT = 0;
@@ -906,11 +906,10 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     return w === 4 && eve ? [id + 'n', 2] : w === 5 ? [id + 'd', eve ? 0 : 2] : [id + 'd', 1];
   }
   function dkSalat(now) {
-    const [k, q] = dkTurn(now); let s = {}; try { s = JSON.parse(localStorage.getItem('trtel:dkS')) || {}; } catch (e) {}
-    const n = s.k === k ? s.n : 0;
-    if (n >= q || now - (s.at || 0) < 5400000) return false;
-    try { localStorage.setItem('trtel:dkS', JSON.stringify({ k, n: n + 1, at: now })); } catch (e) { return false; }
-    return true;
+    const [k, q] = dkTurn(now), x = DK_X[+P.dkRate >= 0 && +P.dkRate < 4 ? +P.dkRate : 1]; let s = {}; try { s = JSON.parse(localStorage.getItem('trtel:dkS')) || {}; } catch (e) {}
+    const n = s.k === k ? s.n : 0, yes = !s.l && n < q * x && now - (s.at || 0) >= (q > 1 ? 5400000 : 10800000);   // s.l: الومضة السابقة كانت صلاة على النبي ﷺ
+    try { localStorage.setItem('trtel:dkS', JSON.stringify(yes ? { k, n: n + 1, at: now, l: 1 } : { ...s, l: 0 })); } catch (e) { return false; }
+    return yes;
   }
   function dkLoad() {
     if (dkD) return Promise.resolve(dkD);
