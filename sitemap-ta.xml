@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://trtel.vip/ta/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://trtel.vip/ta/mushaf.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trtel.vip/ta/mushaf.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trtel.vip/ta/reciters.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trtel.vip/ta/surahs.html</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trtel.vip/ta/reciter/mushaf-ibrahim-al-akhdar.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -78,7 +78,7 @@
   <url><loc>https://trtel.vip/ta/reciter/tarawih-1411.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/surah/1.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/surah/2.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trtel.vip/ta/surah/3.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/ta/surah/3.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/surah/4.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/surah/5.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/surah/6.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -370,7 +370,7 @@
   <url><loc>https://trtel.vip/ta/ayat/al-dhikr-al-kathir.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/al-khayr-fima-takrahun.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/malik-al-mulk.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trtel.vip/ta/ayat/khawatim-al-imran.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/ta/ayat/khawatim-al-imran.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/khawatim-al-hashr.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/khatimat-al-saffat.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/ayat-al-isra.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -392,6 +392,6 @@
   <url><loc>https://trtel.vip/ta/ayat/al-adhan-bil-hajj.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/al-hajj-wal-umrah.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/ayat/tahwil-al-qiblah.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trtel.vip/ta/ayat.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/ta/ayat.html</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/ta/prayer-times.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
