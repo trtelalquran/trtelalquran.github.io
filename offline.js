@@ -305,6 +305,23 @@
   }
   // حذف تلاوة محفوظة يحتاج تأكيدًا (ضغطة بالخطأ تمسح ملفًا قد لا يُعاد تنزيله بدون إنترنت)
   const askDel = t => confirm(T('delOne') + ' — ' + t.t + (t.r ? ' · ' + t.r : ''));
+  /* تحميل الملف: Cloudflare ثم السيرفر ثم الأرشيف (2026-12-22). الرابط في الصفحة يبقى للأرشيف فيعمل بلا جافاسكربت،
+     وعند الضغط يُفحص وجود الملف في كل مصدر بالترتيب. النافذة تُفتح لحظة الضغط حتى لا يمنعها المتصفح.
+     داخل التطبيق يبقى رابط الأرشيف لأن النسخ المثبتة لا تعرف cdn */
+  async function dlUrl(u) {
+    for (const b of [CDN, SRV]) {
+      const x = b + u.slice(ARCH.length), ac = new AbortController(), t = setTimeout(() => ac.abort(), 4000);
+      try { if ((await fetch(x, { method: 'HEAD', signal: ac.signal })).ok) return x; } catch (e) { /* المصدر التالي */ } finally { clearTimeout(t); }
+    }
+    return u;
+  }
+  function dlClick(e) {
+    const a = e.target.closest('ul.tr a.oarc, ul.tr a.dl'), u = a && a.href;
+    if (!a || APP || window.TrtelNative || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || u.indexOf(ARCH) !== 0) return;
+    const w = window.open('', '_blank'); if (!w) return;   // مُنعت النافذة: يعمل الرابط نفسه
+    e.preventDefault(); w.opener = null;
+    dlUrl(u).then(x => { if (!w.closed) w.location.replace(x); });
+  }
   let lis = [];
   function enhance() {
     lis = [...document.querySelectorAll('ul.tr li[data-u]')];
@@ -312,7 +329,7 @@
     lis.forEach((li, i) => {
       li.dataset.n = i + 1;
       const box = document.createElement('span'); box.className = 'oact';
-      /* كلمة «تحميل» تحفظ التلاوة في الموقع أو التطبيق، وزر السهم يحمّل الملف من الأرشيف (2026-12-08؛ كانا بالعكس).
+      /* كلمة «تحميل» تحفظ التلاوة في الموقع أو التطبيق، وزر السهم يحمّل الملف نفسه (2026-12-08؛ كانا بالعكس).
          بلا قدرة حفظ يبقى «تحميل» رابط الأرشيف كما هو */
       const dl = li.querySelector('.dl');
       if (canSave && dl) {
@@ -323,6 +340,7 @@
         li.insertBefore(box, dl || null);
       }
     });
+    document.addEventListener('click', dlClick);
     document.addEventListener('click', e => {
       const b = e.target.closest('.oact .ob, li > .osv'); if (!b || b.classList.contains('oarc')) return;
       const li = b.closest('li'), t = trackOf(li, +li.dataset.n - 1);
