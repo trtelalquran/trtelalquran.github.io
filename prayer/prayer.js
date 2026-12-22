@@ -532,7 +532,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   function webDk() {
     let g = '<label class="row it"><span>' + esc(t('dk')) + '<small>' + esc(t('dkD')) + '</small></span><input class="tg" type="checkbox" data-k="dk"' + (P.dk ? ' checked' : '') + '></label>';
     if (!P.dk) return g;
-    g += '<label class="row sub"><span>' + esc(t('dkRate')) + '</span><select data-k="dkRate">' + DK_R.map((x, i) => opt(i, '\u200E' + x[0] + '–' + x[1], dkR())).join('') + '</select></label>';
+    g += '<label class="row sub"><span>' + esc(t('dkRate')) + '</span><select data-k="dkRate">' + DK_O.map(i => opt(i, i === 4 ? '48' : '\u200E' + DK_R[i].join('–'), dkR())).join('') + '</select></label>';
     if (!AR) g += '<label class="row sub"><span>' + esc(t('dkTr')) + '</span><select data-k="dkTr">' + opt(1, t('dkTrBoth'), P.dkTr === 0 || P.dkTr === false ? 0 : 1) + opt(0, t('dkTrAr'), P.dkTr === 0 || P.dkTr === false ? 0 : 1) + '</select></label>';
     return g;
   }
@@ -889,16 +889,17 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   }
   /* ومضة ذكر: إطار صغير بسطر الذكر أعلى الصفحة يختفي بعد 15 ثانية، واللون الأحمر يتحرك على الكتابة، ولغير العربية المعنى تحته.
      إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (2026-12-11). النصوص تُجلب عند أول ظهور فقط.
-     الصلاة على النبي ﷺ خارج العشوائي (2026-12-22): مرة كل يوم، وليلة الجمعة مرتين (من مغرب الخميس)، ونهارها مرتين، وتُضرب في 2 عند 11–17 وفي 3 عند 22–30. لا تأتي مرتين متتاليتين، وبينهما ساعة ونصف (3 ساعات في غير الجمعة) على الأقل. */
-  const DK_R = [[22, 30], [11, 17], [5, 8]], DK_X = [3, 2, 1], DK_MS = 15000;
-  /* أُلغي 2–3 (3) في 2026-12-22، ومن كان عليه صار على 5–8 */
-  const dkR = () => +P.dkRate >= 0 && +P.dkRate < 4 ? Math.min(+P.dkRate, 2) : 1;
+     الصلاة على النبي ﷺ خارج العشوائي (2026-12-22): مرة كل يوم، وليلة الجمعة مرتين (من مغرب الخميس)، ونهارها مرتين، وتُضرب في 2 عند 11–17 وفي 3 عند 22–30 وفي 4 عند 48. لا تأتي مرتين متتاليتين، وبينهما ساعة ونصف (ساعة عند 48، و3 ساعات في غير الجمعة) على الأقل. */
+  const DK_R = [[22, 30], [11, 17], [5, 8], , [48, 48]], DK_X = [3, 2, 1, , 4], DK_MS = 15000;
+  /* P.dkRate رقم الخيار لا ترتيبه: 4 = كل نصف ساعة (2026-12-22)، و3 كان 2–3 وأُلغي فصار 5–8 */
+  const DK_O = [4, 0, 1, 2], dkR = () => { const r = P.dkRate == null ? 1 : +P.dkRate; return r === 3 ? 2 : DK_O.includes(r) ? r : 1; };
   let dkT = 0, dkD = null, dkEl = null, dkLast = -1;
   function webDhikr() {
     clearTimeout(dkT); dkT = 0;
     if (NATIVE || !P.dk) return;
     const r = DK_R[dkR()], per = r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1));
-    dkT = setTimeout(() => { dkShow(); webDhikr(); }, 18 * 3600000 / per * (0.7 + Math.random() * 0.6));
+    const half = 1800000 - Date.now() % 1800000;   // على رأس الساعة ونصفها
+    dkT = setTimeout(() => { dkShow(); webDhikr(); }, per === 48 ? (half < 60000 ? half + 1800000 : half) : 18 * 3600000 / per * (0.7 + Math.random() * 0.6));
   }
   /* فترة الآن ونصيبها من الصلاة على النبي ﷺ. اليوم من الفجر إلى الفجر */
   function dkTurn(now) {
@@ -908,7 +909,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   }
   function dkSalat(now) {
     const [k, q] = dkTurn(now), x = DK_X[dkR()]; let s = {}; try { s = JSON.parse(localStorage.getItem('trtel:dkS')) || {}; } catch (e) {}
-    const n = s.k === k ? s.n : 0, yes = !s.l && n < q * x && now - (s.at || 0) >= (q > 1 ? 5400000 : 10800000);   // s.l: الومضة السابقة كانت صلاة على النبي ﷺ
+    const n = s.k === k ? s.n : 0, yes = !s.l && n < q * x && now - (s.at || 0) >= (q < 2 ? 10800000 : x > 3 ? 3300000 : 5400000);   // s.l: الومضة السابقة كانت صلاة على النبي ﷺ
     try { localStorage.setItem('trtel:dkS', JSON.stringify(yes ? { k, n: n + 1, at: now, l: 1 } : { ...s, l: 0 })); } catch (e) { return false; }
     return yes;
   }
