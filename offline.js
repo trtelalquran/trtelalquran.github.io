@@ -306,21 +306,25 @@
   // حذف تلاوة محفوظة يحتاج تأكيدًا (ضغطة بالخطأ تمسح ملفًا قد لا يُعاد تنزيله بدون إنترنت)
   const askDel = t => confirm(T('delOne') + ' — ' + t.t + (t.r ? ' · ' + t.r : ''));
   /* تحميل الملف: Cloudflare ثم السيرفر ثم الأرشيف (2026-12-22). الرابط في الصفحة يبقى للأرشيف فيعمل بلا جافاسكربت،
-     وعند الضغط يُفحص وجود الملف في كل مصدر بالترتيب. النافذة تُفتح لحظة الضغط حتى لا يمنعها المتصفح.
+     وعند الضغط يُفحص وجود الملف في كل مصدر بالترتيب. ?dl=1 يجعل Cloudflare والسيرفر يردان Content-Disposition: attachment
+     فيُحفظ الملف مباشرة والصفحة باقية؛ الأرشيف لا يدعمه فيُفتح في نافذة.
      داخل التطبيق يبقى رابط الأرشيف لأن النسخ المثبتة لا تعرف cdn */
   async function dlUrl(u) {
     for (const b of [CDN, SRV]) {
-      const x = b + u.slice(ARCH.length), ac = new AbortController(), t = setTimeout(() => ac.abort(), 4000);
+      const x = b + u.slice(ARCH.length) + '?dl=1', ac = new AbortController(), t = setTimeout(() => ac.abort(), 4000);
       try { if ((await fetch(x, { method: 'HEAD', signal: ac.signal })).ok) return x; } catch (e) { /* المصدر التالي */ } finally { clearTimeout(t); }
     }
-    return u;
+    return '';
   }
   function dlClick(e) {
     const a = e.target.closest('ul.tr a.oarc, ul.tr a.dl'), u = a && a.href;
     if (!a || APP || window.TrtelNative || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || u.indexOf(ARCH) !== 0) return;
-    const w = window.open('', '_blank'); if (!w) return;   // مُنعت النافذة: يعمل الرابط نفسه
-    e.preventDefault(); w.opener = null;
-    dlUrl(u).then(x => { if (!w.closed) w.location.replace(x); });
+    e.preventDefault(); if (a.dataset.busy) return; a.dataset.busy = 1;
+    dlUrl(u).then(x => {
+      delete a.dataset.busy;
+      if (x) { location.assign(x); return; }
+      const w = window.open(u, '_blank'); if (w) w.opener = null; else location.assign(u);   // مُنعت النافذة بعد الانتظار
+    });
   }
   let lis = [];
   function enhance() {
