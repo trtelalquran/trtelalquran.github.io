@@ -37,6 +37,6 @@ au.dataset.u=u;au.src=at(u);au.play().catch(function(){});}
 au.addEventListener('error',function(){if(!au.dataset.u)return;if(k>=B.length-1){k=0;return;}k++;au.src=at(au.dataset.u);au.play().catch(function(){});});
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();</script>
-<script src="../../offline.js?v=e584a28e" defer></script>
+<script src="../../offline.js?v=410f3ae5" defer></script>
 </body>
 </html>
