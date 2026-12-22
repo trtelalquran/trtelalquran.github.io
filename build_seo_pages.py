@@ -1086,11 +1086,15 @@ json.dump(LM_NEW, open(LM_FILE, 'w', encoding='utf-8'), separators=(',', ':'), s
 _parts = {k: re.findall(r"'([a-z]+)'", v) for k, v in re.findall(r"^\s*([bc]): \[(.*?)\]", open(os.path.join(ROOT, 'worker', 'langs.mjs'), encoding='utf-8').read(), re.M)}
 _miss = [c for c in LANGS if not any(c in v for v in _parts.values())]
 if _miss: sys.exit('ERROR: languages missing from worker/langs.mjs: ' + ' '.join(_miss))
-_cnt = {'a': 0, 'b': 0, 'c': 0}
+_cnt = {'a': 0, 'b': 0, 'c': 0}; _size = 0
 for _d, _ds, _fs in os.walk(ROOT):
     _ds[:] = [x for x in _ds if x not in ('.git', '__pycache__', 'node_modules', '.wrangler')]
     _top = os.path.relpath(_d, ROOT).split(os.sep)[0]
     _cnt[next((k for k, v in _parts.items() if _top in v), 'a')] += len(_fs)
+    _size += sum(os.path.getsize(os.path.join(_d, f)) for f in _fs)
+# حد GitHub Pages (النسخة الاحتياطية) 1 جيجا للموقع المنشور: نتوقف عند 950 ميجا ليُختصر المكرر (قائمة اللغات في كل صفحة) قبل بلوغه
+print('site size: %d MB (GitHub Pages limit 1024)' % (_size >> 20))
+if _size > 950 << 20: sys.exit('ERROR: site size is near the 1 GB GitHub Pages limit; trim repeated markup before merging')
 print('site files per part:', _cnt, '(limit 20000 each)')
 if max(_cnt.values()) > 19900: sys.exit('ERROR: a site part is at the 20,000-file Cloudflare limit; move languages to a new part in worker/langs.mjs before merging')
 print(len(ALL), 'languages;', total, 'urls in', len(maps), 'sitemaps;', sum(len(v) for v in by_surah.values()), 'surah entries')
