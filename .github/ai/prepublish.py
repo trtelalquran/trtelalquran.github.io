@@ -94,7 +94,18 @@ URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`]+')
 UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 
+# بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
+FILE_BASES = ('https://cdn.trtel.vip/a/',)
+
+
+def file_sample(base):
+    with open('playlist.json', encoding='utf-8') as f:
+        return base + json.load(f)['items'][0]['u'].split('/download/', 1)[1]
+
+
 def check_url(u):
+    if u in FILE_BASES:
+        return u, check_url(file_sample(u))[1]
     u = u.rstrip('.,;:')
     if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None

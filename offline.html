@@ -135,7 +135,7 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     else if (a === 'savefav') O.save(O.favs(), 'fav', T('favH'), '');
   });
 
-  /* ---------- المشغّل: من الجهاز إن حُفظت، وإلا من الشبكة (سيرفر ترتيل ثم الأرشيف) ---------- */
+  /* ---------- المشغّل: من الجهاز إن حُفظت، وإلا من الشبكة (سيرفر ترتيل ثم Cloudflare ثم الأرشيف) ---------- */
   const au = $('au'); let cur = null, blobUrl = '';
   O.trackPos(au, () => cur && cur.t.u);
   function play(g, i) {
@@ -152,7 +152,8 @@ ul.tr li .st{font-size:12px;color:var(--mut)}ul.tr li.q .pl{opacity:.5}
     mark();
     if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: t.t, artist: t.r || '', album: T('brand'), artwork: [{ src: 'logo512.jpg?v=2', sizes: '512x512', type: 'image/jpeg' }] });
   }
-  au.addEventListener('error', () => { if (!cur || au.dataset.f) return; au.dataset.f = '1'; au.src = cur.t.u; au.play().catch(() => {}); });
+  au.addEventListener('error', () => { if (!cur || au.dataset.f === '1') return;
+    const cdn = !au.dataset.f && !window.TrtelNative; au.dataset.f = cdn ? 'c' : '1'; au.src = cdn ? O.CDN + cur.t.u.slice(O.ARCH.length) : cur.t.u; au.play().catch(() => {}); });
   function step(k) { if (!cur) return; const list = LISTS[cur.g] || []; let i = cur.i;
     for (let n = 0; n < list.length; n++) { i = (i + k + list.length) % list.length; if (navigator.onLine || O.state(list[i].u) === 'ok') return play(cur.g, i); } }
   au.addEventListener('ended', () => step(1)); $('nx').onclick = () => step(1); $('pv').onclick = () => step(-1);

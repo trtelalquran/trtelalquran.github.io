@@ -4,7 +4,7 @@
 المصادر: lists.json (الترتيب والأسماء)، all-urls.txt وstations.json (المصاحف الكاملة والتراويح)،
 وlists/*.m3u (المصاحف غير المكتملة والقرّاء). يُشغَّل بعد أي تحديث للقوائم:
     python3 build_app_catalog.py
-المسار p نسبي بعد download/، والتطبيق يشغّله من files.trtel.vip/a/ ثم archive.org احتياطًا.
+المسار p نسبي بعد download/، والتطبيق يشغّله من files.trtel.vip/a/ ثم cdn.trtel.vip/a/ ثم archive.org احتياطًا.
 """
 import json, os, re, urllib.parse, collections, datetime
 
@@ -112,7 +112,7 @@ def main():
                   "urls": ["https://radio.trtel.vip/aac", "https://radio.trtel.vip",
                            "https://live.trtel.vip/live-aac", "https://live.trtel.vip/live",
                            "https://usa3.fastcast4u.com/proxy/trtelalquran/stream"]},
-        "bases": ["https://files.trtel.vip/a/", "https://archive.org/download/"],
+        "bases": ["https://files.trtel.vip/a/", "https://cdn.trtel.vip/a/", "https://archive.org/download/"],
         "art": "https://trtel.vip/logo1200.jpg",
         "sections": sections,
     }

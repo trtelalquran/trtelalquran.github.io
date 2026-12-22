@@ -36,10 +36,11 @@ jobs:
               redirect) curl -fsS -m 15 https://radio.trtel.vip/status | python3 -c "import sys,json;s=json.load(sys.stdin)['source'];print('radio source',s);sys.exit(s=='')" ;;
               audio)  n=$(curl -sSL -m 12 https://radio.trtel.vip/aac 2>/dev/null | head -c 40000 | wc -c); echo "audio bytes $n"; [ "$n" -ge 30000 ] ;;
               files)  curl -fsS -o /dev/null -r 0-1023 -m 20 "$SAMPLE" ;;
+              cdn)    curl -fsS -o /dev/null -r 0-1023 -m 20 "${SAMPLE/files.trtel.vip/cdn.trtel.vip}" ;;
             esac
           }
           bad=""
-          for k in site mirror hb redirect audio files; do
+          for k in site mirror hb redirect audio files cdn; do
             one $k || { sleep 60; one $k || bad="$bad $k"; }
           done
           echo "bad=$bad" >> "$GITHUB_OUTPUT"
@@ -54,11 +55,12 @@ jobs:
         with:
           script: |
             const NAMES = { site: 'الموقع trtel.vip', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
-              redirect: 'تحويل radio.trtel.vip', audio: 'صوت البث عبر radio.trtel.vip/aac', files: 'ملفات files.trtel.vip' };
+              redirect: 'تحويل radio.trtel.vip', audio: 'صوت البث عبر radio.trtel.vip/aac', files: 'ملفات files.trtel.vip', cdn: 'نسخة الملفات cdn.trtel.vip' };
             const HINT = { site: 'GitHub Pages: التطبيق ينتقل وحده لـtrtel.pages.dev.', mirror: 'Cloudflare Pages.',
               hb: 'سيرفر RackNerd: إن كان متوقفًا كله فالجهاز الاحتياطي يبث وradio.trtel.vip يحوّل لـFreeSHOUTcast وحده.',
               redirect: 'Worker في Cloudflare.', audio: 'البث نفسه (Icecast أو FreeSHOUTcast).',
-              files: 'nginx على السيرفر: الموقع والتطبيق ينتقلان للأرشيف وحدهما.' };
+              files: 'nginx على السيرفر: الموقع والتطبيق ينتقلان لنسخة Cloudflare ثم الأرشيف وحدهما.',
+              cdn: 'مخزن Cloudflare R2 (الاحتياط الأول للملفات): راجع حالة المخزن والفوترة.' };
             const bad = (process.env.BAD || '').trim().split(/\s+/).filter(Boolean);
             const label = 'uptime';
             const { owner, repo } = context.repo;
