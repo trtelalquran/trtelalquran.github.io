@@ -1,6 +1,7 @@
 // Worker موقع trtel.vip على Cloudflare (Workers Static Assets)، بديل GitHub Pages وقت أعطاله.
 // الملفات الثابتة تُخدم مباشرة بلا تشغيل هذا الكود (html_handling: none يبقي روابط .html كما هي بلا تحويل، كما في GitHub Pages).
 // هذا الكود يعمل فقط حين لا يطابق الطلب ملفًا: المجلدات (/ و/en/)، والروابط بلا .html، وترجمات /quran-tr/، و404.
+import { partOf } from './langs.mjs';
 const QTR_TTL = 86400;
 const TYPES = { json: 'application/json; charset=utf-8', txt: 'text/plain; charset=utf-8' };
 
@@ -81,6 +82,8 @@ export default {
       const r = await asset(env, request, path + '.html');
       if (r) return r;
       if (await asset(env, request, path + '/index.html')) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
+      // /en بلا شرطة: مجلد اللغة في جزء آخر (worker/langs.mjs)، فيُحوَّل إلى /en/ ليخدمه ذلك الجزء (2026-12-22)
+      if (partOf(path.slice(1))) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
     }
     const nf = await asset(env, request, '/404.html');
     return new Response(nf ? nf.body : 'Not found', { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
