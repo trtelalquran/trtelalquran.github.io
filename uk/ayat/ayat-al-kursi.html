@@ -39,8 +39,15 @@
 <script>(function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
 function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
-au.dataset.u=u;au.src=at(u);var a=+li.dataset.a||0;if(a)au.currentTime=a;au.play().catch(function(){});}
-au.addEventListener('error',function(){if(!au.dataset.u)return;if(k>=B.length-1){k=0;return;}k++;au.src=at(au.dataset.u);au.play().catch(function(){});});
+au.dataset.u=u;pos=0;au.src=at(u);var a=+li.dataset.a||0;if(a)au.currentTime=a;au.play().catch(function(){});}
+// تعثّر المصدر: نكمل من المصدر التالي ومن الثانية نفسها. والصوت العالق بلا خطأ 15ث يُعامل كتعثّر (2026-12-22؛ في التطبيق يتولاه مشغّله)
+var pos=0,pt=-1,pa=0;
+au.addEventListener('timeupdate',function(){if(au.currentTime>0)pos=au.currentTime;});
+function nx(){if(!au.dataset.u)return;if(k>=B.length-1){k=0;return;}k++;var t=pos;au.src=at(au.dataset.u);
+if(t>1)au.addEventListener('loadedmetadata',function(){try{au.currentTime=t;}catch(e){}},{once:true});au.play().catch(function(){});}
+au.addEventListener('error',nx);
+setInterval(function(){if(window.TrtelNative||window.TrtelApp||!au.dataset.u||au.paused||au.ended||!navigator.onLine){pa=0;return;}
+var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>15000){pa=0;nx();}},3000);
 au.addEventListener('loadedmetadata',function(){var a=cur&&+cur.dataset.a;if(a&&au.currentTime<a)au.currentTime=a;});au.addEventListener('timeupdate',function(){var b=cur&&+cur.dataset.b;if(b&&au.currentTime>=b){au.pause();au.currentTime=+cur.dataset.a||0;}});
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();</script>
