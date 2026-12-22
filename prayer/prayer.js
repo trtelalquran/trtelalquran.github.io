@@ -889,7 +889,8 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     waT = setTimeout(webAdh, Math.min(2147000000, Math.max(2000, w.nx - Date.now() + 500)));
   }
   /* ومضة ذكر: إطار صغير بسطر الذكر أعلى الصفحة يختفي بعد 15 ثانية، واللون الأحمر يتحرك على الكتابة، ولغير العربية المعنى تحته.
-     إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (2026-12-11). النصوص تُجلب عند أول ظهور فقط. */
+     إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (2026-12-11). النصوص تُجلب عند أول ظهور فقط.
+     الصلاة على النبي ﷺ خارج العشوائي (2026-12-22): مرة كل يوم، وليلة الجمعة مرتين (من مغرب الخميس)، ونهارها مرتين، وبين المرتين ساعة ونصف على الأقل. */
   const DK_R = [[22, 30], [11, 17], [5, 8], [2, 3]], DK_MS = 15000;
   let dkT = 0, dkD = null, dkEl = null, dkLast = -1;
   function webDhikr() {
@@ -898,19 +899,32 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     const r = DK_R[+P.dkRate >= 0 && +P.dkRate < 4 ? +P.dkRate : 1], per = r[0] + Math.floor(Math.random() * (r[1] - r[0] + 1));
     dkT = setTimeout(() => { dkShow(); webDhikr(); }, 18 * 3600000 / per * (0.7 + Math.random() * 0.6));
   }
+  /* فترة الآن ونصيبها من الصلاة على النبي ﷺ. اليوم من الفجر إلى الفجر */
+  function dkTurn(now) {
+    const T = day(now), d = ymd(now, city().tz), early = now < T.fajr, w = (new Date(Date.UTC(d[0], d[1] - 1, d[2])).getUTCDay() + (early ? 6 : 0)) % 7, eve = early || now >= T.maghrib;
+    const id = Date.UTC(d[0], d[1] - 1, d[2]) / 86400000 - (early ? 1 : 0);
+    return w === 4 && eve ? [id + 'n', 2] : w === 5 ? [id + 'd', eve ? 0 : 2] : [id + 'd', 1];
+  }
+  function dkSalat(now) {
+    const [k, q] = dkTurn(now); let s = {}; try { s = JSON.parse(localStorage.getItem('trtel:dkS')) || {}; } catch (e) {}
+    const n = s.k === k ? s.n : 0;
+    if (n >= q || now - (s.at || 0) < 5400000) return false;
+    try { localStorage.setItem('trtel:dkS', JSON.stringify({ k, n: n + 1, at: now })); } catch (e) { return false; }
+    return true;
+  }
   function dkLoad() {
     if (dkD) return Promise.resolve(dkD);
     const j = u => fetch(B + u).then(r => { if (!r.ok) throw 0; return r.json(); });
     return Promise.all([j('adhkar/wamda.json'), AR ? null : j('adhkar/wamda/' + TRL.code + '.json').catch(() => null)])
-      .then(([a, m]) => { dkD = { t: a.d.concat(a.q), nd: a.d.length, m: m ? m.d.concat(m.q) : [] }; return dkD; });
+      .then(([a, m]) => { dkD = { t: a.d.concat(a.q), nd: a.d.length, s: a.d.findIndex(x => x.startsWith('اللَّهُمَّ صَلِّ')), m: m ? m.d.concat(m.q) : [] }; return dkD; });
   }
   function dkShow() {
     if (NATIVE || !P.dk) return;
     dkLoad().then(D => {
-      let i; do { i = Math.floor(Math.random() * D.t.length); } while (i === dkLast && D.t.length > 1); dkLast = i;
+      if (document.hidden && (!WN || Notification.permission !== 'granted')) return;
+      let i; if (D.s >= 0 && dkSalat(Date.now())) i = D.s; else do { i = Math.floor(Math.random() * D.t.length); } while (i === dkLast || i === D.s); dkLast = i;
       const text = D.t[i], mean = !AR && P.dkTr !== 0 && P.dkTr !== false ? (D.m[i] || '') : '';
       if (document.hidden) {
-        if (!WN || Notification.permission !== 'granted') return;
         try { const x = new Notification(text, { body: mean, tag: 'trtel-dhikr', silent: true, icon: B + 'icon-192.png', lang: 'ar', dir: 'rtl' }); x.onclick = () => { window.focus(); x.close(); }; setTimeout(() => x.close(), DK_MS); } catch (e) {}
         return;
       }
