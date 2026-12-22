@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="तरतील">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/hi.js?v=123639c2"></script>
+<script src="../i18n/hi.js?v=943d545a"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -775,6 +775,7 @@ html.cstrip .rc{font-size:clamp(11px,16vh,13px)!important}
 .snl svg{width:19px;height:19px;fill:currentColor}
 .soon p{margin:9px auto 11px;max-width:34ch;font:700 16.5px/1.6 var(--display);color:var(--ink);text-wrap:balance}
 :root[data-skin="blue"] .soon p,:root[data-theme="dark"] .soon p,html:not([lang="ar"]) .soon p{font:600 14.5px/1.6 var(--body)}
+#soonR{margin-bottom:0}
 .cd{display:flex;direction:ltr;justify-content:center;gap:8px}
 .cd span{flex:0 1 66px;min-width:0;padding:7px 2px 5px;border-radius:12px;background:var(--on);color:var(--on-ink)}
 :root[data-theme="dark"] .cd span{background:none;border:1px solid var(--gold);color:var(--gold)}
@@ -935,7 +936,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     </section>
     <aside class="soon" id="soon" hidden>
       <div class="snl"><i><svg viewBox="0 0 24 24"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M12 0c-.6 0-1.11.32-1.39.8L.48 18.4a1.6 1.6 0 0 0 1.39 2.4h2l7.7-13.58.43-.77 8.13 14.35h2a1.6 1.6 0 0 0 1.39-2.4L13.39.8A1.6 1.6 0 0 0 12 0zm0 7.47l-9.07 16 .54.53L12 20.8l8.53 3.2.54-.53z"/></svg></i></div>
-      <p data-i18n="soonT">तरतील जल्द ही, इंशा अल्लाह, Google Play और Android Auto पर</p>
+      <p id="soonT" data-i18n="soonT">तरतील जल्द ही, इंशा अल्लाह, Google Play और Android Auto पर</p>
+      <p id="soonR" data-i18n="soonR" hidden>तरतील की Google द्वारा समीक्षा हो रही है, इंशा अल्लाह यह जल्द ही उपलब्ध होगा</p>
       <div class="cd" id="cd" role="timer"></div>
     </aside>
     <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>क़ुरआन की फ़ज़ीलतें</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>आयत</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>तदब्बुर</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>नबी मुहम्मद ﷺ की हदीस</button></div>
@@ -1213,10 +1215,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function fitDate() { const de = $('date'); de.style.fontSize = ''; const w = de.clientWidth, sw = de.scrollWidth; if (!w || sw <= w) return;
     de.style.fontSize = Math.max(7, Math.floor(parseFloat(getComputedStyle(de).fontSize) * w / sw * 10) / 10) + 'px'; }
   addEventListener('resize', () => fitDate());
-  /* «قريبًا في المتجر»: عدّ تنازلي حتى الموعد، ثم يبقى الإعلان بلا عدّاد. لا يظهر داخل تطبيق أندرويد نفسه */
+  /* «قريبًا في المتجر»: عدّ تنازلي حتى الموعد، ثم تختفي الأرقام ويحل سطر «في مراجعة قوقل» محل العنوان (2026-12-23). لا يظهر داخل تطبيق أندرويد نفسه */
   const SOON = Date.parse('2026-12-23T15:00:00Z'), CDU = ['day', 'hour', 'minute', 'second'], CDA = ['يوم', 'ساعة', 'دقيقة', 'ثانية'];
   function tickSoon() { const el = $('soon'); if (window.TrtelApp || window.TrtelNative) return; el.hidden = false;
-    let x = Math.floor((SOON - Date.now()) / 1000); const cd = $('cd'); if (x <= 0) { cd.hidden = true; return; }
+    let x = Math.floor((SOON - Date.now()) / 1000); const cd = $('cd'), over = x <= 0; cd.hidden = $('soonT').hidden = over; $('soonR').hidden = !over; if (over) return;
     const v = [Math.floor(x / 86400), Math.floor(x % 86400 / 3600), Math.floor(x % 3600 / 60), x % 60];
     cd.innerHTML = v.map((n, i) => { let u = CDA[i];
       if (TRL) { u = CDU[i]; try { const p = new Intl.NumberFormat(TRL.loc, { style: 'unit', unit: CDU[i], unitDisplay: 'long' }).formatToParts(n).find(p => p.type === 'unit'); if (p) u = p.value; } catch (e) {} }

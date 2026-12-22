@@ -107,6 +107,7 @@
   "favShuf": "Luaj rastësisht nga të preferuarat",
   "shufOn": "Luajtja e rastësishme është aktive",
   "shufOff": "Luajtja e rastësishme është joaktive",
+  "soonR": "Tartil është në shqyrtim nga Google dhe do të publikohet së shpejti, me lejen e Allahut",
   "pr_h": "Kohët e namazit", "pr_show": "Shfaq kohët e namazit", "pr_city": "Qyteti", "pr_here": "Vendndodhja ime aktuale", "pr_search": "Kërkoni qytetin tuaj", "pr_none": "Asnjë rezultat",
   "pr_asr": "Koha e ikindisë", "pr_asrStd": "Standarde (shafi, maliki, hanbeli)", "pr_asrHan": "Hanefi", "pr_method": "Metoda e llogaritjes", "pr_auto": "Automatike sipas shtetit", "pr_fajr": "Sabahu",
   "pr_sunrise": "Lindja e diellit", "pr_dhuhr": "Dreka", "pr_asrN": "Ikindia", "pr_maghrib": "Akshami", "pr_isha": "Jacia", "pr_left": "edhe {t}",

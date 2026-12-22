@@ -185,6 +185,7 @@
   "favShuf": "Reproducción aleatoria de favoritos",
   "shufOn": "Reproducción aleatoria activada",
   "shufOff": "Reproducción aleatoria desactivada",
+  "soonR": "Tartil está en revisión en Google y se publicará pronto, in sha Allah",
     "pr_h": "Horarios de oración", "pr_show": "Mostrar los horarios de oración", "pr_city": "Ciudad", "pr_here": "Mi ubicación actual", "pr_search": "Busca tu ciudad", "pr_none": "Sin resultados",
     "pr_asr": "Hora del Asr", "pr_asrStd": "Estándar (shafií, malikí, hanbalí)", "pr_asrHan": "Hanafí", "pr_method": "Método de cálculo", "pr_auto": "Automático según el país", "pr_fajr": "Fayr",
     "pr_sunrise": "Amanecer", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Magrib", "pr_isha": "Isha", "pr_left": "faltan {t}",

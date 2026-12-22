@@ -107,6 +107,7 @@
   "favShuf": "Seçilmişlərdən təsadüfi oxut",
   "shufOn": "Təsadüfi oxutma aktivdir",
   "shufOff": "Təsadüfi oxutma deaktivdir",
+  "soonR": "Tartil Google-un yoxlamasındadır və Allahın izni ilə tezliklə yayımlanacaq",
   "pr_h": "Namaz vaxtları", "pr_show": "Namaz vaxtlarını göstər", "pr_city": "Şəhər", "pr_here": "Cari yerim", "pr_search": "Şəhərinizi axtarın", "pr_none": "Nəticə yoxdur",
   "pr_asr": "Əsr vaxtı", "pr_asrStd": "Standart (Şafei, Maliki, Hənbəli)", "pr_asrHan": "Hənəfi", "pr_method": "Hesablama üsulu", "pr_auto": "Ölkəyə görə avtomatik", "pr_fajr": "Sübh",
   "pr_sunrise": "Günəş", "pr_dhuhr": "Zöhr", "pr_asrN": "Əsr", "pr_maghrib": "Məğrib", "pr_isha": "İşa", "pr_left": "{t} qalıb",
