@@ -187,6 +187,7 @@
   "favShuf": "Favorieten willekeurig afspelen",
   "shufOn": "Willekeurig afspelen staat aan",
   "shufOff": "Willekeurig afspelen staat uit",
+  "soonR": "Tartil wordt momenteel beoordeeld door Google en verschijnt binnenkort, in sha Allah",
   "pr_h": "Gebedstijden", "pr_show": "Gebedstijden tonen", "pr_city": "Stad", "pr_here": "Mijn huidige locatie", "pr_search": "Zoek je stad", "pr_none": "Geen resultaten",
   "pr_asr": "Asr-tijd", "pr_asrStd": "Standaard (Shafi, Maliki, Hanbali)", "pr_asrHan": "Hanafi", "pr_method": "Berekeningsmethode", "pr_auto": "Automatisch per land", "pr_fajr": "Fajr",
   "pr_sunrise": "Zonsopkomst", "pr_dhuhr": "Dhuhr", "pr_asrN": "Asr", "pr_maghrib": "Maghrib", "pr_isha": "Isha", "pr_left": "nog {t}",
