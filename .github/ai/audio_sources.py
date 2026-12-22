@@ -25,7 +25,7 @@ def shape(d):
                 bad.append(f'{where}: لا روابط')
                 continue
             for u in lst:
-                have = set(re.findall(r'\{(\w+)\}', u))
+                have = {'slug' if name == 'maani' and v == 'slugdash' else v for v in re.findall(r'\{(\w+)\}', u)}  # slugdash: slug بشرطات (أسماء عناصر الأرشيف)
                 if not u.startswith('https://'):
                     bad.append(f'{where}: ليس https: {u}')
                 if have - need or (need - have - ({key} if '/' in where else set())):
@@ -42,7 +42,7 @@ def check(links=True):
     except (ValueError, KeyError, AttributeError, TypeError) as e:
         return [f'{FILE}: صيغة غير صالحة ({type(e).__name__}: {e})']
     for where, u, sample in urls if links else []:
-        u = re.sub(r'\{(\w+)\}', lambda m: sample[m[1]], u)
+        u = re.sub(r'\{(\w+)\}', lambda m: sample['slug'].replace('_', '-') if m[1] == 'slugdash' else sample[m[1]], u)
         try:
             r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 TrtelPrepublish/1.0', 'Range': 'bytes=0-1023'})
             with urllib.request.urlopen(r, timeout=25) as f:
