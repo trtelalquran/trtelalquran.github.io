@@ -6,6 +6,7 @@
 2. الروابط: كل رابط أُضيف في هذا التغيير يُطلب فعليًا ويجب أن يرد.
 3. الترجمات الناقصة: عبر translate.py --check.
 4. جدول الإذاعة: تغيير المدد في playlist.json لا يزيح «يُتلى الآن» عن البث (radio_epoch.py، 2026-12-22).
+5. مصادر الصوت للتطبيقات: صيغة app/audio-sources.json وملف فعلي من كل مصدر (audio_sources.py، 2026-12-22).
 
 التشغيل: python .github/ai/prepublish.py [--quran mushaf/q] [--base origin/main] [--all] [--report r.md]
   --base  يفحص ما تغيّر عن هذا الفرع فقط (الافتراضي)، و--all يفحص كل الملفات.
@@ -163,7 +164,7 @@ def main():
     # 2) الروابط المضافة
     if not a.no_links:
         lines = [] if a.all else added_lines(a.base)
-        urls = set(u.rstrip('.,;:') for l in lines for u in URL_RE.findall(l))
+        urls = set(u.rstrip('.,;:') for l in lines if '{folder}' not in l and '{slug}' not in l for u in URL_RE.findall(l))  # قوالب audio-sources.json تُفحص في 5
         if not a.all:  # ملف من سطر واحد (مثل app/catalog.json) يظهر كله مضافًا: ما كان في السطر المحذوف ليس جديدًا (2026-12-15)
             urls -= set(u.rstrip('.,;:') for l in diff_lines(a.base, '-') for u in URL_RE.findall(l))
         urls = sorted(urls)
@@ -193,6 +194,13 @@ def main():
         if p:
             probs.append(p)
         notes.append('جدول الإذاعة: ' + ('منزاح' if p else 'متطابق'))
+
+    # 5) مصادر الصوت للتطبيقات المستقلة
+    if a.all or 'app/audio-sources.json' in changed_files(a.base):
+        import audio_sources
+        p = audio_sources.check(links=not a.no_links)
+        probs += p
+        notes.append('مصادر الصوت: ' + ('فيها خلل' if p else 'سليمة'))
 
     lines = ['## فحص قبل النشر', '', ('✅ لا مشكلات' if not probs else f'❌ {len(probs)} مشكلة'), '']
     lines += ['- ' + p for p in probs]

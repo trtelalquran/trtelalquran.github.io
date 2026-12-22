@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "updated": "2026-12-22",
+  "_note": "مصادر الصوت لتطبيقات ترتيل المستقلة وترتيبها. تقرؤه التطبيقات كل يوم، فيتغير المصدر أو ترتيبه من هنا بلا تحديث للتطبيق. الأول هو الأساسي، والتالي احتياط عند البطء أو العطل. المتغيرات: {folder} مجلد القارئ، {slug} و{iso} الترجمة، {s} السورة و{a} الآية بثلاث خانات. only: مصادر مختلفة لمجلد أو ترجمة بعينها. sample: مثال للفحص فقط.",
+  "sets": {
+    "everyayah": {
+      "apps": ["basir", "kids"],
+      "urls": [
+        "https://everyayah.com/data/{folder}/{s}{a}.mp3",
+        "https://cdn.trtel.vip/everyayah/{folder}/{s}{a}.mp3"
+      ],
+      "only": {},
+      "sample": {"folder": "Husary_128kbps", "s": "078", "a": "001"}
+    },
+    "maani": {
+      "apps": ["maani"],
+      "urls": [
+        "https://d.quranenc.com/data/audio/{slug}_merged/{iso}-{s}.mp3",
+        "https://cdn.trtel.vip/maani/{slug}/{iso}-{s}.mp3"
+      ],
+      "only": {},
+      "sample": {"slug": "english_rwwad", "iso": "en", "s": "078"}
+    }
+  }
+}
