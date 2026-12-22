@@ -29,7 +29,7 @@
  },
  "bg": {
   "cmTitle": "Сура {s} ({v}) | {r}",
-  "cmLead": "Рецитация от сура {s} ({v}) в изпълнение на {r}.",
+  "cmLead": "Рецитация от сура {s}, аяти {v}, в изпълнение на {r}.",
   "cmMeaning": "Превод на смисъла",
   "cmRadio": "Слушайте денонощното радио „Тартил“ за Свещения Коран, както и пълни рецитирани мусхафи и таравих от Пророческата джамия:",
   "cmTags": "Свещеният Коран, рецитация, Тартил, Коран"
@@ -50,7 +50,7 @@
  },
  "de": {
   "cmTitle": "Sure {s} ({v}) | {r}",
-  "cmLead": "Rezitation aus Sure {s} ({v}), vorgetragen von {r}.",
+  "cmLead": "Rezitation aus Sure {s}, Verse {v}, vorgetragen von {r}.",
   "cmMeaning": "Übersetzung der Bedeutungen",
   "cmRadio": "Hören Sie das Tartil-Quran-Radio rund um die Uhr, dazu vollständig rezitierte Mushafs und Tarawih aus der Prophetenmoschee:",
   "cmTags": "Quran, Quran-Rezitation, Tartil, Heiliger Quran, Koran"
@@ -64,7 +64,7 @@
  },
  "es": {
   "cmTitle": "Sura {s} ({v}) | {r}",
-  "cmLead": "Recitación de la sura {s} ({v}) en la voz de {r}.",
+  "cmLead": "Recitación de la sura {s}, aleyas {v}, en la voz de {r}.",
   "cmMeaning": "Significado de las aleyas",
   "cmRadio": "Escucha la Radio Tartil del Corán las 24 horas, además de mushafs completos recitados y las oraciones de tarawih de la Mezquita del Profeta:",
   "cmTags": "Sagrado Corán, recitación, Tartil, Corán"
@@ -92,7 +92,7 @@
  },
  "he": {
   "cmTitle": "סורת {s} ({v}) | {r}",
-  "cmLead": "קריאה מסורת {s}, פס' {v}, בקולו של {r}.",
+  "cmLead": "קריאה מתוך סורת {s}, פס' {v}, בקולו של {r}.",
   "cmMeaning": "משמעות הפסוקים",
   "cmRadio": "האזינו לרדיו תרתיל לקוראן הקדוש מסביב לשעון, להקלטות מלאות של הקוראן ולתפילות התראוויח ממסגד הנביא:",
   "cmTags": "הקוראן הקדוש, קריאת קוראן, תרתיל, קוראן"
@@ -120,7 +120,7 @@
  },
  "it": {
   "cmTitle": "Sura {s} ({v}) | {r}",
-  "cmLead": "Recitazione dalla Sura {s} ({v}), con la voce di {r}.",
+  "cmLead": "Recitazione dalla Sura {s}, versetti {v}, con la voce di {r}.",
   "cmMeaning": "Significato dei versetti",
   "cmRadio": "Ascolta Radio Tartil del Sacro Corano 24 ore su 24, oltre ai Mushaf recitati integralmente e alle preghiere di Tarawih dalla Moschea del Profeta:",
   "cmTags": "Sacro Corano, recitazione, Tartil, Corano"
@@ -281,7 +281,7 @@
  },
  "ur": {
   "cmTitle": "سورۃ {s} ({v}) | {r}",
-  "cmLead": "سورۃ {s}، آیت {v} کی تلاوت، {r} کی آواز میں۔",
+  "cmLead": "سورۃ {s}، آیات {v} کی تلاوت، {r} کی آواز میں۔",
   "cmMeaning": "آیات کے معانی",
   "cmRadio": "ترتیل قرآن کریم ریڈیو چوبیس گھنٹے سنیں، نیز قرآن مجید کی مکمل تلاوتیں اور مسجد نبوی کی تراویح بھی سنیں:",
   "cmTags": "قرآن کریم، تلاوت، ترتیل، قرآن"

@@ -45,7 +45,7 @@
   "rmD": "Подгответе се за молитвата, преди езана с избраното от вас време",
   "rmB": "Преди езана с",
   "rmP": "Молитви",
-  "rmT": "Пригответе се за {p} намаз",
+  "rmT": "Пригответе се за молитвата {p}",
   "rmL": "Остават {t} до {p}",
   "rmN": "Напомняне за молитва"
  },
@@ -72,8 +72,8 @@
  "de": {
   "rm1": "Erste Gebetserinnerung",
   "rm2": "Zweite Gebetserinnerung",
-  "rmD": "Bereite dich auf das Gebet vor, vor dem Adhan zur gewählten Zeit",
-  "rmB": "Vor dem Adhan um",
+  "rmD": "Bereite dich auf das Gebet vor – in dem von dir gewählten Abstand vor dem Adhan",
+  "rmB": "Zeit vor dem Adhan",
   "rmP": "Gebete",
   "rmT": "Mach dich bereit für das {p}-Gebet",
   "rmL": "Noch {t} bis {p}",
@@ -82,7 +82,7 @@
  "el": {
   "rm1": "Πρώτη υπενθύμιση πριν από την προσευχή",
   "rm2": "Δεύτερη υπενθύμιση πριν από την προσευχή",
-  "rmD": "Ετοιμαστείτε για την προσευχή, πριν από το αζάν τον χρόνο που επιλέγετε",
+  "rmD": "Ετοιμαστείτε για την προσευχή, πριν από το αζάν κατά τον χρόνο που επιλέγετε",
   "rmB": "Πριν από το αζάν κατά",
   "rmP": "Προσευχές",
   "rmT": "Ετοιμαστείτε για την προσευχή {p}",
@@ -152,7 +152,7 @@
  "hr": {
   "rm1": "Prvi podsjetnik prije molitve",
   "rm2": "Drugi podsjetnik prije molitve",
-  "rmD": "Pripremite se za molitvu, prije ezana u vrijeme koje odaberete",
+  "rmD": "Pripremite se za molitvu, onoliko prije ezana koliko odaberete",
   "rmB": "Prije ezana za",
   "rmP": "Molitve",
   "rmT": "Pripremite se za {p} namaz",
@@ -162,7 +162,7 @@
  "id": {
   "rm1": "Pengingat pertama sebelum salat",
   "rm2": "Pengingat kedua sebelum salat",
-  "rmD": "Bersiaplah untuk salat, sebelum azan pada waktu yang Anda pilih",
+  "rmD": "Bersiaplah untuk salat, beberapa waktu sebelum azan sesuai pilihan Anda",
   "rmB": "Sebelum azan selama",
   "rmP": "Salat",
   "rmT": "Bersiaplah untuk salat {p}",
@@ -172,7 +172,7 @@
  "it": {
   "rm1": "Primo promemoria prima della preghiera",
   "rm2": "Secondo promemoria prima della preghiera",
-  "rmD": "Preparati alla preghiera, prima dell’adhan all’orario che scegli",
+  "rmD": "Preparati alla preghiera, prima dell’adhan con l’anticipo che scegli",
   "rmB": "Prima dell’adhan:",
   "rmP": "Preghiere",
   "rmT": "Preparati alla preghiera di {p}",
@@ -215,7 +215,7 @@
   "rmD": "Подгответе се за молитвата, пред езанот во време што ќе го изберете",
   "rmB": "Пред езанот за",
   "rmP": "Молитви",
-  "rmT": "Подгответе се за {p} намаз",
+  "rmT": "Подгответе се за молитвата {p}",
   "rmL": "Уште {t} до езанот: {p}",
   "rmN": "Потсетник за молитва"
  },
@@ -232,7 +232,7 @@
  "ms": {
   "rm1": "Peringatan pertama sebelum solat",
   "rm2": "Peringatan kedua sebelum solat",
-  "rmD": "Bersedia untuk solat, sebelum azan pada masa yang anda pilih",
+  "rmD": "Bersedia untuk solat, sebelum azan mengikut tempoh yang anda pilih",
   "rmB": "Sebelum azan selama",
   "rmP": "Solat",
   "rmT": "Bersedia untuk solat {p}",
@@ -242,7 +242,7 @@
  "nl": {
   "rm1": "Eerste gebedsherinnering",
   "rm2": "Tweede gebedsherinnering",
-  "rmD": "Maak je klaar voor het gebed, vóór de adhan op het gekozen tijdstip",
+  "rmD": "Maak je klaar voor het gebed: een door jou gekozen tijd vóór de adhan",
   "rmB": "Vóór de adhan met",
   "rmP": "Gebeden",
   "rmT": "Maak je klaar voor het {p}-gebed",
@@ -250,7 +250,7 @@
   "rmN": "Gebedsherinnering"
  },
  "ps": {
-  "rm1": "له لمانځه مخکې لومړی یادونه",
+  "rm1": "له لمانځه مخکې لومړۍ یادونه",
   "rm2": "له لمانځه مخکې دویمه یادونه",
   "rmD": "د لمانځه لپاره چمتو شئ، له اذان مخکې په هغه وخت چې غوره کوئ",
   "rmB": "له اذان مخکې",
@@ -272,7 +272,7 @@
  "ro": {
   "rm1": "Prima reamintire înainte de rugăciune",
   "rm2": "A doua reamintire înainte de rugăciune",
-  "rmD": "Pregătește-te pentru rugăciune, înainte de adhan, la momentul ales",
+  "rmD": "Pregătește-te pentru rugăciune, cu intervalul pe care îl alegi înainte de adhan",
   "rmB": "Înainte de adhan cu",
   "rmP": "Rugăciuni",
   "rmT": "Pregătește-te pentru rugăciunea {p}",
@@ -322,7 +322,7 @@
  "sv": {
   "rm1": "Första bönepåminnelsen",
   "rm2": "Andra bönepåminnelsen",
-  "rmD": "Gör dig redo för bönen, före adhan vid den tid du väljer",
+  "rmD": "Gör dig redo för bönen, så lång tid före adhan som du väljer",
   "rmB": "Före adhan med",
   "rmP": "Böner",
   "rmT": "Gör dig redo för {p}-bönen",
