@@ -309,9 +309,23 @@
      وعند الضغط يُفحص وجود الملف في كل مصدر بالترتيب. ?dl=1 يجعل Cloudflare والسيرفر يردان Content-Disposition: attachment
      فيُحفظ الملف مباشرة والصفحة باقية؛ الأرشيف لا يدعمه فيُفتح في نافذة.
      داخل التطبيق يبقى رابط الأرشيف لأن النسخ المثبتة لا تعرف cdn */
-  async function dlUrl(u) {
+  /* اسم الملف النازل: رقم السورة واسمها ثم القارئ أو المجموعة، حتى لا تتشابه أسماء السورة الواحدة لقارئين.
+     يُرسل مرمّزًا في n ويرده المصدر في Content-Disposition مع .mp3 */
+  function dlName(li) {
+    let f = ''; try { f = decodeURIComponent(li.dataset.u.split('/').pop()).replace(/\.mp3$/i, ''); } catch (e) { /* اسم غير مرمّز */ }
+    const no = (/^\d[\d-]*/.exec(f) || [''])[0], b = li.querySelector('.t b'), title = b ? b.textContent.trim() : '', sm = li.querySelector('.t small');
+    const txt = sm ? [...sm.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').split(' · ').slice(1).map(x => x.trim()).filter(Boolean).join(' - ') : '';
+    const lk = sm && sm.querySelector('a') ? sm.querySelector('a').textContent.trim() : '';
+    let p;
+    if (/\/surah\/\d+\.html$/.test(location.pathname)) p = [document.documentElement.lang === 'ar' && f ? f : no + ' ' + groupName(), lk.includes(title) ? '' : title, lk || title];
+    else p = [no + ' ' + title, txt || groupName()];
+    let n = p.filter(Boolean).join(' - ').replace(/[\\/:*?"<>|\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const enc = new TextEncoder(); while (enc.encode(n).length > 200) n = [...n].slice(0, -1).join('').trim();   // حد اسم الملف 255 بايت
+    return encodeURIComponent(n).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+  }
+  async function dlUrl(u, n) {
     for (const b of [CDN, SRV]) {
-      const x = b + u.slice(ARCH.length) + '?dl=1', ac = new AbortController(), t = setTimeout(() => ac.abort(), 4000);
+      const x = b + u.slice(ARCH.length) + '?dl=1' + (n ? '&n=' + n : ''), ac = new AbortController(), t = setTimeout(() => ac.abort(), 4000);
       try { if ((await fetch(x, { method: 'HEAD', signal: ac.signal })).ok) return x; } catch (e) { /* المصدر التالي */ } finally { clearTimeout(t); }
     }
     return '';
@@ -320,7 +334,7 @@
     const a = e.target.closest('ul.tr a.oarc, ul.tr a.dl'), u = a && a.href;
     if (!a || APP || window.TrtelNative || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || u.indexOf(ARCH) !== 0) return;
     e.preventDefault(); if (a.dataset.busy) return; a.dataset.busy = 1;
-    dlUrl(u).then(x => {
+    dlUrl(u, dlName(a.closest('li'))).then(x => {
       delete a.dataset.busy;
       if (x) { location.assign(x); return; }
       const w = window.open(u, '_blank'); if (w) w.opener = null; else location.assign(u);   // مُنعت النافذة بعد الانتظار
