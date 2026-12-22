@@ -1566,10 +1566,20 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   addEventListener('online', () => { if (!offStop || !cur) return; offStop = false; wantPlay = true;
     if (cur.radio && cur.live) goLive(); else load(cur.idx, audio.currentTime || lastOff); });
   audio.addEventListener('play', () => { offStop = false; });
-  const stallCheck = () => { if (window.TrtelApp || window.TrtelNative || !wantPlay || audio.paused || switching || !isLoaded()) { progAt = 0; return; }
+  const stallCheck = () => { if (window.TrtelApp || window.TrtelNative || !wantPlay || audio.paused || !isLoaded()) { progAt = 0; return; }
     const t = audio.currentTime, now = Date.now();
     if (t !== progT || !progAt) { progT = t; progAt = now; return; }
-    if (now - progAt > 25000) { progAt = 0; audio.onerror(); } };
+    if (now - progAt > (onSrv() ? 8000 : 25000)) { progAt = 0; audio.onerror(); } };
+  // بطء السيرفر (2026-12-22، قاعدة الإذاعة نفسها): انتظار متصل 8ث، أو توقفان أثناء السماع خلال 3 دقائق، ينقل إلى Cloudflare من الثانية نفسها.
+  // لا انتقال بعدها بسبب البطء (السبب عندها شبكة المستمع غالبًا)؛ التعليق 25ث والخطأ يبقيان عطلًا ينقل للمصدر التالي.
+  const onSrv = () => audio.src.indexOf(SRV) === 0 && Date.now() >= cdnOffUntil;
+  let fresh = true, stalls = [];
+  audio.addEventListener('loadstart', () => { fresh = true; });
+  audio.addEventListener('seeking', () => { fresh = true; });
+  audio.addEventListener('playing', () => { fresh = false; });
+  audio.addEventListener('waiting', () => { if (fresh || window.TrtelApp || window.TrtelNative || !wantPlay || switching || !navigator.onLine || !onSrv()) return;
+    const now = Date.now(); stalls = stalls.filter(x => now - x < 180000); stalls.push(now);
+    if (stalls.length >= 2) { stalls = []; audio.onerror(); } });
   let ptN = 0;
   setInterval(() => {
     if (!cur) return;
