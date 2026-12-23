@@ -1021,10 +1021,11 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     return s
 
 
+DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
 def write_lang_js(C):
     L = C.L
     obj = {'code': C.code, 'dir': L['dir'], 'loc': L['loc'], 'name': L['name'], 'brand': L['p']['brand'], 'qe': L.get('qe', 'en'), 'tr': L.get('tr'), 'tf': L.get('tf'),
-           't': L['t'], 'm': L['m'], 'x': L['x'], 's': L['s'], 'rec': L['rec'], 'o': L.get('o', {})}
+           't': L['t'], 'm': L['m'], 'x': L['x'], 's': L['s'], 'rec': L['rec'], 'o': L.get('o', {}), 'dt': DATES[C.code]}
     os.makedirs(os.path.join(ROOT, 'i18n'), exist_ok=True)
     open(os.path.join(ROOT, 'i18n', C.code + '.js'), 'w', encoding='utf-8').write(
         '/* يولّده build_seo_pages.py من i18n/src/' + C.code + '.json — لا تعدّله يدويًا */\nwindow.TRL=' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';\n')
