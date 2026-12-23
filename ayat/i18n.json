@@ -1,6 +1,7 @@
 {
  "ar": {
-  "nav": "آيات مشهورة", "navF": "من فضائل آيات وسور القرآن الكريم",
+  "nav": "آيات مشهورة",
+  "navF": "من فضائل آيات وسور القرآن الكريم",
   "idxTitle": "آيات وسور مشهورة من القرآن الكريم مكتوبة مع التفسير وفضلها | ترتيل",
   "idxDesc": "آية الكرسي وخواتيم البقرة والعشر الأوائل من الكهف والمعوذتان وأدعية القرآن وغيرها: {n} صفحة، في كل منها النص والتفسير، وما صح في فضلها من السنة مع درجته، وتلاوتها بأصوات أئمة المسجد النبوي.",
   "idxH1": "آيات وسور مشهورة",
@@ -116,7 +117,8 @@
   "n.tahwil-al-qiblah": "آية تحويل القبلة"
  },
  "en": {
-  "nav": "Famous verses", "navF": "Virtues of the Verses and Surahs of the Noble Quran",
+  "nav": "Famous verses",
+  "navF": "Virtues of the Verses and Surahs of the Noble Quran",
   "idxTitle": "Famous verses and surahs of the Quran with meaning and virtues | Tartil",
   "idxDesc": "Ayat al-Kursi, the last two verses of Al-Baqarah, the first ten verses of Al-Kahf, Al-Mu'awwidhatayn, supplications from the Quran and more: {n} pages, each with the Arabic text, the translation of its meanings, its virtue from authentic hadith with its grade, and recitations by the imams of the Prophet's Mosque.",
   "idxH1": "Famous verses and surahs of the Quran",
@@ -345,7 +347,8 @@
   "n.al-safa-wal-marwah": "የሶፋና የመርዋ አንቀጽ",
   "n.al-adhan-bil-hajj": "የሐጅ ጥሪ አንቀጽ",
   "n.al-hajj-wal-umrah": "የሐጅና የዑምራ አንቀጾች",
-  "n.tahwil-al-qiblah": "የቂብላ መቀየር አንቀጽ"
+  "n.tahwil-al-qiblah": "የቂብላ መቀየር አንቀጽ",
+  "navF": "የቅዱስ ቁርኣን አንቀጾችና ሱራዎች ትሩፋቶች"
  },
  "az": {
   "nav": "Məşhur ayələr",
@@ -461,7 +464,8 @@
   "n.al-safa-wal-marwah": "Səfa və Mərvə ayəsi",
   "n.al-adhan-bil-hajj": "Həccə çağırış ayəsi",
   "n.al-hajj-wal-umrah": "Həcc və ümrə ayələri",
-  "n.tahwil-al-qiblah": "Qiblənin dəyişdirilməsi ayəsi"
+  "n.tahwil-al-qiblah": "Qiblənin dəyişdirilməsi ayəsi",
+  "navF": "Qurani-Kərimin ayə və surələrinin fəzilətləri"
  },
  "bg": {
   "nav": "Известни аяти",
@@ -577,7 +581,8 @@
   "n.al-safa-wal-marwah": "Аятът за Сафа и Марва",
   "n.al-adhan-bil-hajj": "Аятът за призива към хадж",
   "n.al-hajj-wal-umrah": "Аятите за хаджа и умрата",
-  "n.tahwil-al-qiblah": "Аятът за промяната на киблата"
+  "n.tahwil-al-qiblah": "Аятът за промяната на киблата",
+  "navF": "Достойнства на аяти и сури от Благородния Коран"
  },
  "bn": {
   "nav": "প্রসিদ্ধ আয়াত",
@@ -693,7 +698,8 @@
   "n.al-safa-wal-marwah": "সাফা ও মারওয়ার আয়াত",
   "n.al-adhan-bil-hajj": "হজের আহ্বানের আয়াত",
   "n.al-hajj-wal-umrah": "হজ ও উমরার আয়াত",
-  "n.tahwil-al-qiblah": "কিবলা পরিবর্তনের আয়াত"
+  "n.tahwil-al-qiblah": "কিবলা পরিবর্তনের আয়াত",
+  "navF": "কুরআনুল কারিমের আয়াত ও সূরার ফজিলত"
  },
  "bs": {
   "nav": "Poznati ajeti",
@@ -809,7 +815,8 @@
   "n.al-safa-wal-marwah": "Ajet o Safi i Mervi",
   "n.al-adhan-bil-hajj": "Ajet o pozivu na hadž",
   "n.al-hajj-wal-umrah": "Ajeti o hadžu i umri",
-  "n.tahwil-al-qiblah": "Ajet o promjeni kible"
+  "n.tahwil-al-qiblah": "Ajet o promjeni kible",
+  "navF": "Vrijednosti ajeta i sura Časnog Kur'ana"
  },
  "de": {
   "nav": "Bekannte Verse",
@@ -925,7 +932,8 @@
   "n.al-safa-wal-marwah": "Der Vers über Safa und Marwa",
   "n.al-adhan-bil-hajj": "Der Vers über den Aufruf zum Hadsch",
   "n.al-hajj-wal-umrah": "Die Verse über Hadsch und Umra",
-  "n.tahwil-al-qiblah": "Der Vers über die Änderung der Gebetsrichtung (Qibla)"
+  "n.tahwil-al-qiblah": "Der Vers über die Änderung der Gebetsrichtung (Qibla)",
+  "navF": "Vorzüge von Versen und Suren des edlen Koran"
  },
  "el": {
   "nav": "Γνωστά εδάφια",
@@ -1041,7 +1049,8 @@
   "n.al-safa-wal-marwah": "Το εδάφιο της Σάφα και της Μάρουα",
   "n.al-adhan-bil-hajj": "Το εδάφιο του καλέσματος για το Χατζ",
   "n.al-hajj-wal-umrah": "Τα εδάφια του Χατζ και της Ούμρα",
-  "n.tahwil-al-qiblah": "Το εδάφιο της αλλαγής της Κίμπλα"
+  "n.tahwil-al-qiblah": "Το εδάφιο της αλλαγής της Κίμπλα",
+  "navF": "Αρετές των εδαφίων και των σουρών του Ιερού Κορανίου"
  },
  "es": {
   "nav": "Aleyas célebres",
@@ -1157,7 +1166,8 @@
   "n.al-safa-wal-marwah": "La aleya de Safa y Marwa",
   "n.al-adhan-bil-hajj": "La aleya del llamamiento al Hajj",
   "n.al-hajj-wal-umrah": "Las aleyas del Hajj y la Umrah",
-  "n.tahwil-al-qiblah": "La aleya del cambio de la alquibla"
+  "n.tahwil-al-qiblah": "La aleya del cambio de la alquibla",
+  "navF": "Virtudes de las aleyas y suras del Noble Corán"
  },
  "fa": {
   "nav": "آیات مشهور",
@@ -1273,7 +1283,8 @@
   "n.al-safa-wal-marwah": "آیهٔ صفا و مروه",
   "n.al-adhan-bil-hajj": "آیهٔ اعلام حج",
   "n.al-hajj-wal-umrah": "آیات حج و عمره",
-  "n.tahwil-al-qiblah": "آیهٔ تغییر قبله"
+  "n.tahwil-al-qiblah": "آیهٔ تغییر قبله",
+  "navF": "گوشه‌ای از فضیلت‌های آیات و سوره‌های قرآن کریم"
  },
  "fr": {
   "nav": "Versets célèbres",
@@ -1389,7 +1400,8 @@
   "n.al-safa-wal-marwah": "Le verset de Safa et Marwa",
   "n.al-adhan-bil-hajj": "Le verset de l’appel au Hajj",
   "n.al-hajj-wal-umrah": "Les versets du Hajj et de l’Omra",
-  "n.tahwil-al-qiblah": "Le verset du changement de la qibla"
+  "n.tahwil-al-qiblah": "Le verset du changement de la qibla",
+  "navF": "Mérites des versets et sourates du Noble Coran"
  },
  "ha": {
   "nav": "Shahararrun ayoyi",
@@ -1505,7 +1517,8 @@
   "n.al-safa-wal-marwah": "Ayar Safa da Marwa",
   "n.al-adhan-bil-hajj": "Ayar yin kira zuwa Hajji",
   "n.al-hajj-wal-umrah": "Ayoyin Hajji da Umrah",
-  "n.tahwil-al-qiblah": "Ayar canza alƙibla"
+  "n.tahwil-al-qiblah": "Ayar canza alƙibla",
+  "navF": "Daga cikin falalolin ayoyi da surori na Alƙur'ani Mai Girma"
  },
  "he": {
   "nav": "פסוקים מפורסמים",
@@ -1621,7 +1634,8 @@
   "n.al-safa-wal-marwah": "פסוק א-צפא ואל-מרווה",
   "n.al-adhan-bil-hajj": "פסוק הקריאה לחג׳",
   "n.al-hajj-wal-umrah": "פסוקי החג׳ והעומרה",
-  "n.tahwil-al-qiblah": "פסוק שינוי הקיבלה"
+  "n.tahwil-al-qiblah": "פסוק שינוי הקיבלה",
+  "navF": "ממעלות פסוקי הקוראן הנכבד וסורותיו"
  },
  "hi": {
   "nav": "प्रसिद्ध आयतें",
@@ -1737,7 +1751,8 @@
   "n.al-safa-wal-marwah": "सफ़ा और मरवा की आयत",
   "n.al-adhan-bil-hajj": "हज के ऐलान की आयत",
   "n.al-hajj-wal-umrah": "हज और उमरा की आयतें",
-  "n.tahwil-al-qiblah": "क़िबला बदलने की आयत"
+  "n.tahwil-al-qiblah": "क़िबला बदलने की आयत",
+  "navF": "क़ुरआन मजीद की आयतों और सूरतों की कुछ फ़ज़ीलतें"
  },
  "hr": {
   "nav": "Poznati ajeti",
@@ -1853,7 +1868,8 @@
   "n.al-safa-wal-marwah": "Ajet o Safi i Mervi",
   "n.al-adhan-bil-hajj": "Ajet o pozivu na hadž",
   "n.al-hajj-wal-umrah": "Ajeti o hadžu i umri",
-  "n.tahwil-al-qiblah": "Ajet o promjeni kible"
+  "n.tahwil-al-qiblah": "Ajet o promjeni kible",
+  "navF": "Vrijednosti ajeta i sura Časnog Kur'ana"
  },
  "id": {
   "nav": "Ayat-ayat masyhur",
@@ -1969,7 +1985,8 @@
   "n.al-safa-wal-marwah": "Ayat Safa dan Marwah",
   "n.al-adhan-bil-hajj": "Ayat seruan haji",
   "n.al-hajj-wal-umrah": "Dua ayat haji dan umrah",
-  "n.tahwil-al-qiblah": "Ayat perpindahan kiblat"
+  "n.tahwil-al-qiblah": "Ayat perpindahan kiblat",
+  "navF": "Keutamaan ayat dan surah Al-Qur’an"
  },
  "it": {
   "nav": "Versetti famosi",
@@ -2085,7 +2102,8 @@
   "n.al-safa-wal-marwah": "Il versetto di Safâ e Marwah",
   "n.al-adhan-bil-hajj": "Il versetto dell’appello al Hajj",
   "n.al-hajj-wal-umrah": "I versetti del Hajj e della ‘Umrah",
-  "n.tahwil-al-qiblah": "Il versetto del cambio della Qiblah"
+  "n.tahwil-al-qiblah": "Il versetto del cambio della Qiblah",
+  "navF": "Meriti dei versetti e delle sure del Nobile Corano"
  },
  "ja": {
   "nav": "有名なアーヤ",
@@ -2201,7 +2219,8 @@
   "n.al-safa-wal-marwah": "サファーとマルワのアーヤ",
   "n.al-adhan-bil-hajj": "ハッジへの呼びかけのアーヤ",
   "n.al-hajj-wal-umrah": "ハッジとウムラのアーヤ",
-  "n.tahwil-al-qiblah": "キブラ変更のアーヤ"
+  "n.tahwil-al-qiblah": "キブラ変更のアーヤ",
+  "navF": "聖クルアーンのアーヤとスーラの功徳"
  },
  "kk": {
   "nav": "Әйгілі аяттар",
@@ -2317,7 +2336,8 @@
   "n.al-safa-wal-marwah": "Сафа мен Мәруа туралы аят",
   "n.al-adhan-bil-hajj": "Қажылыққа шақыру туралы аят",
   "n.al-hajj-wal-umrah": "Қажылық пен ұмра туралы аяттар",
-  "n.tahwil-al-qiblah": "Құбыланың өзгертілуі туралы аят"
+  "n.tahwil-al-qiblah": "Құбыланың өзгертілуі туралы аят",
+  "navF": "Құран Кәрім аяттары мен сүрелерінің қасиеттері"
  },
  "ko": {
   "nav": "유명한 아야",
@@ -2433,7 +2453,8 @@
   "n.al-safa-wal-marwah": "사파와 마르와의 아야",
   "n.al-adhan-bil-hajj": "핫즈를 알리는 부름의 아야",
   "n.al-hajj-wal-umrah": "핫즈와 움라의 아야",
-  "n.tahwil-al-qiblah": "끼블라 변경의 아야"
+  "n.tahwil-al-qiblah": "끼블라 변경의 아야",
+  "navF": "고귀한 꾸란의 아야와 수라의 덕목"
  },
  "mk": {
   "nav": "Познати ајети",
@@ -2549,7 +2570,8 @@
   "n.al-safa-wal-marwah": "Ајетот за Сафа и Мерва",
   "n.al-adhan-bil-hajj": "Ајетот за повикот на Хаџ",
   "n.al-hajj-wal-umrah": "Ајетите за Хаџот и Умрата",
-  "n.tahwil-al-qiblah": "Ајетот за промената на киблата"
+  "n.tahwil-al-qiblah": "Ајетот за промената на киблата",
+  "navF": "Вредности на ајетите и сурите од Благородниот Куран"
  },
  "ml": {
   "nav": "പ്രസിദ്ധ ആയത്തുകൾ",
@@ -2665,7 +2687,8 @@
   "n.al-safa-wal-marwah": "സ്വഫാ മർവയുടെ ആയത്ത്",
   "n.al-adhan-bil-hajj": "ഹജ്ജിനായുള്ള വിളംബരത്തിന്റെ ആയത്ത്",
   "n.al-hajj-wal-umrah": "ഹജ്ജിന്റെയും ഉംറയുടെയും ആയത്തുകൾ",
-  "n.tahwil-al-qiblah": "ഖിബ്‌ല മാറ്റത്തിന്റെ ആയത്ത്"
+  "n.tahwil-al-qiblah": "ഖിബ്‌ല മാറ്റത്തിന്റെ ആയത്ത്",
+  "navF": "വിശുദ്ധ ഖുർആനിലെ ആയത്തുകളുടെയും സൂറത്തുകളുടെയും ചില ശ്രേഷ്ഠതകൾ"
  },
  "ms": {
   "nav": "Ayat-ayat masyhur",
@@ -2781,7 +2804,8 @@
   "n.al-safa-wal-marwah": "Ayat Safa dan Marwah",
   "n.al-adhan-bil-hajj": "Ayat seruan haji",
   "n.al-hajj-wal-umrah": "Ayat-ayat haji dan umrah",
-  "n.tahwil-al-qiblah": "Ayat perubahan arah kiblat"
+  "n.tahwil-al-qiblah": "Ayat perubahan arah kiblat",
+  "navF": "Antara kelebihan ayat dan surah Al-Quran Al-Karim"
  },
  "nl": {
   "nav": "Bekende verzen",
@@ -2897,7 +2921,8 @@
   "n.al-safa-wal-marwah": "Het vers van Safa en Marwa",
   "n.al-adhan-bil-hajj": "Het vers van de oproep tot de hadj",
   "n.al-hajj-wal-umrah": "De verzen over de hadj en de oemra",
-  "n.tahwil-al-qiblah": "Het vers over de wijziging van de qibla"
+  "n.tahwil-al-qiblah": "Het vers over de wijziging van de qibla",
+  "navF": "Verdiensten van verzen en soera's uit de Edele Koran"
  },
  "ps": {
   "nav": "مشهور آیتونه",
@@ -3013,7 +3038,8 @@
   "n.al-safa-wal-marwah": "د صفا او مروې آیت",
   "n.al-adhan-bil-hajj": "حج ته د بلنې آیت",
   "n.al-hajj-wal-umrah": "د حج او عمرې آیتونه",
-  "n.tahwil-al-qiblah": "د قبلې د بدلون آیت"
+  "n.tahwil-al-qiblah": "د قبلې د بدلون آیت",
+  "navF": "د قرآن کریم د آیتونو او سورتونو فضیلتونه"
  },
  "pt": {
   "nav": "Versículos famosos",
@@ -3129,7 +3155,8 @@
   "n.al-safa-wal-marwah": "O versículo de Safa e Marwa",
   "n.al-adhan-bil-hajj": "O versículo da convocação ao Hajj",
   "n.al-hajj-wal-umrah": "Os versículos do Hajj e da Umrah",
-  "n.tahwil-al-qiblah": "O versículo da mudança da Qibla"
+  "n.tahwil-al-qiblah": "O versículo da mudança da Qibla",
+  "navF": "Virtudes dos versículos e suratas do Nobre Alcorão"
  },
  "ro": {
   "nav": "Versete celebre",
@@ -3245,7 +3272,8 @@
   "n.al-safa-wal-marwah": "Versetul Safa și Marwa",
   "n.al-adhan-bil-hajj": "Versetul chemării la Hajj",
   "n.al-hajj-wal-umrah": "Versetele Hajj-ului și ale Umrei",
-  "n.tahwil-al-qiblah": "Versetul schimbării qiblei"
+  "n.tahwil-al-qiblah": "Versetul schimbării qiblei",
+  "navF": "Din virtuțile versetelor și surelor Nobilului Coran"
  },
  "ru": {
   "nav": "Известные аяты",
@@ -3361,7 +3389,8 @@
   "n.al-safa-wal-marwah": "Аят о Сафе и Марве",
   "n.al-adhan-bil-hajj": "Аят о призыве к хаджу",
   "n.al-hajj-wal-umrah": "Аяты о хадже и умре",
-  "n.tahwil-al-qiblah": "Аят о смене киблы"
+  "n.tahwil-al-qiblah": "Аят о смене киблы",
+  "navF": "О достоинствах аятов и сур Благородного Корана"
  },
  "so": {
   "nav": "Aayado caan ah",
@@ -3477,7 +3506,8 @@
   "n.al-safa-wal-marwah": "Aayadda Safaa iyo Marwa",
   "n.al-adhan-bil-hajj": "Aayadda ugu yeerista Xajka",
   "n.al-hajj-wal-umrah": "Aayadaha Xajka iyo Cumrada",
-  "n.tahwil-al-qiblah": "Aayadda beddelka Qiblada"
+  "n.tahwil-al-qiblah": "Aayadda beddelka Qiblada",
+  "navF": "Qaar ka mid ah fadliga aayadaha iyo suuradaha Qur'aanka Kariimka ah"
  },
  "sq": {
   "nav": "Ajete të njohura",
@@ -3593,7 +3623,8 @@
   "n.al-safa-wal-marwah": "Ajeti i Safasë dhe Mervesë",
   "n.al-adhan-bil-hajj": "Ajeti i thirrjes për në Haxh",
   "n.al-hajj-wal-umrah": "Ajetet e Haxhit dhe Umres",
-  "n.tahwil-al-qiblah": "Ajeti i ndryshimit të Kibles"
+  "n.tahwil-al-qiblah": "Ajeti i ndryshimit të Kibles",
+  "navF": "Nga vlerat e ajeteve dhe sureve të Kur'anit Fisnik"
  },
  "sr": {
   "nav": "Познати ајети",
@@ -3709,7 +3740,8 @@
   "n.al-safa-wal-marwah": "Ајет о Сафи и Мерви",
   "n.al-adhan-bil-hajj": "Ајет о позиву на хаџ",
   "n.al-hajj-wal-umrah": "Ајети о хаџу и умри",
-  "n.tahwil-al-qiblah": "Ајет о промени кибле"
+  "n.tahwil-al-qiblah": "Ајет о промени кибле",
+  "navF": "Вредности ајета и сура Часног Курана"
  },
  "sv": {
   "nav": "Kända verser",
@@ -3825,7 +3857,8 @@
   "n.al-safa-wal-marwah": "Versen om Safa och Marwa",
   "n.al-adhan-bil-hajj": "Versen om kallelsen till hajj",
   "n.al-hajj-wal-umrah": "Verserna om hajj och umrah",
-  "n.tahwil-al-qiblah": "Versen om ändringen av qibla"
+  "n.tahwil-al-qiblah": "Versen om ändringen av qibla",
+  "navF": "Förtjänster hos verser och suror i den ädla Koranen"
  },
  "sw": {
   "nav": "Aya maarufu",
@@ -3941,7 +3974,8 @@
   "n.al-safa-wal-marwah": "Aya ya Swafa na Marwa",
   "n.al-adhan-bil-hajj": "Aya ya kutangaza Hija",
   "n.al-hajj-wal-umrah": "Aya za Hija na Umra",
-  "n.tahwil-al-qiblah": "Aya ya kubadilishwa kwa Qibla"
+  "n.tahwil-al-qiblah": "Aya ya kubadilishwa kwa Qibla",
+  "navF": "Miongoni mwa fadhila za aya na sura za Qur'ani Tukufu"
  },
  "ta": {
   "nav": "பிரபலமான வசனங்கள்",
@@ -4057,7 +4091,8 @@
   "n.al-safa-wal-marwah": "ஸஃபா, மர்வா பற்றிய வசனம்",
   "n.al-adhan-bil-hajj": "ஹஜ்ஜுக்கான அழைப்பு பற்றிய வசனம்",
   "n.al-hajj-wal-umrah": "ஹஜ் மற்றும் உம்ரா பற்றிய வசனங்கள்",
-  "n.tahwil-al-qiblah": "கிப்லா மாற்றம் பற்றிய வசனம்"
+  "n.tahwil-al-qiblah": "கிப்லா மாற்றம் பற்றிய வசனம்",
+  "navF": "திருக்குர்ஆனின் வசனங்கள் மற்றும் சூராக்களின் சிறப்புகளில் சில"
  },
  "te": {
   "nav": "ప్రసిద్ధ ఆయతులు",
@@ -4173,7 +4208,8 @@
   "n.al-safa-wal-marwah": "సఫా, మర్వా ఆయతు",
   "n.al-adhan-bil-hajj": "హజ్ కోసం పిలుపు ఆయతు",
   "n.al-hajj-wal-umrah": "హజ్, ఉమ్రా ఆయతులు",
-  "n.tahwil-al-qiblah": "ఖిబ్లా మార్పు ఆయతు"
+  "n.tahwil-al-qiblah": "ఖిబ్లా మార్పు ఆయతు",
+  "navF": "పవిత్ర ఖురాన్ ఆయతులు, సూరాల ఘనతలు"
  },
  "th": {
   "nav": "อายะฮ์ที่มีชื่อเสียง",
@@ -4289,7 +4325,8 @@
   "n.al-safa-wal-marwah": "อายะฮ์ว่าด้วยเศาะฟาและมัรวะฮ์",
   "n.al-adhan-bil-hajj": "อายะฮ์ว่าด้วยการประกาศเชิญชวนสู่ฮัจญ์",
   "n.al-hajj-wal-umrah": "อายะฮ์ว่าด้วยฮัจญ์และอุมเราะฮ์",
-  "n.tahwil-al-qiblah": "อายะฮ์ว่าด้วยการเปลี่ยนกิบลัต"
+  "n.tahwil-al-qiblah": "อายะฮ์ว่าด้วยการเปลี่ยนกิบลัต",
+  "navF": "ความประเสริฐของอายะฮ์และซูเราะฮ์ในอัลกุรอานอันทรงเกียรติ"
  },
  "tl": {
   "nav": "Mga tanyag na ayah",
@@ -4405,7 +4442,8 @@
   "n.al-safa-wal-marwah": "Ang ayah ng Safa at Marwah",
   "n.al-adhan-bil-hajj": "Ang ayah ng panawagan sa Hajj",
   "n.al-hajj-wal-umrah": "Ang mga ayah ng Hajj at Umrah",
-  "n.tahwil-al-qiblah": "Ang ayah ng pagbabago ng Qiblah"
+  "n.tahwil-al-qiblah": "Ang ayah ng pagbabago ng Qiblah",
+  "navF": "Mga kainaman ng mga ayah at surah ng Banal na Qur'an"
  },
  "tr": {
   "nav": "Meşhur ayetler",
@@ -4521,7 +4559,8 @@
   "n.al-safa-wal-marwah": "Safâ ve Merve ayeti",
   "n.al-adhan-bil-hajj": "Hacca çağrı ayeti",
   "n.al-hajj-wal-umrah": "Hac ve umre ayetleri",
-  "n.tahwil-al-qiblah": "Kıblenin değiştirilmesi ayeti"
+  "n.tahwil-al-qiblah": "Kıblenin değiştirilmesi ayeti",
+  "navF": "Kur’an-ı Kerim’in ayet ve surelerinin faziletleri"
  },
  "uk": {
   "nav": "Відомі аяти",
@@ -4637,7 +4676,8 @@
   "n.al-safa-wal-marwah": "Аят про Сафу й Марву",
   "n.al-adhan-bil-hajj": "Аят про заклик до хаджу",
   "n.al-hajj-wal-umrah": "Аяти про хадж і умру",
-  "n.tahwil-al-qiblah": "Аят про зміну кібли"
+  "n.tahwil-al-qiblah": "Аят про зміну кібли",
+  "navF": "Чесноти аятів і сур Шляхетного Корану"
  },
  "ur": {
   "nav": "مشہور آیات",
@@ -4753,7 +4793,8 @@
   "n.al-safa-wal-marwah": "صفا و مروہ کی آیت",
   "n.al-adhan-bil-hajj": "حج کے اعلان کی آیت",
   "n.al-hajj-wal-umrah": "حج و عمرہ کی آیات",
-  "n.tahwil-al-qiblah": "تحویلِ قبلہ کی آیت"
+  "n.tahwil-al-qiblah": "تحویلِ قبلہ کی آیت",
+  "navF": "قرآنِ کریم کی آیات اور سورتوں کے فضائل"
  },
  "uz": {
   "nav": "Mashhur oyatlar",
@@ -4869,7 +4910,8 @@
   "n.al-safa-wal-marwah": "Safo va Marva oyati",
   "n.al-adhan-bil-hajj": "Hajga chorlash oyati",
   "n.al-hajj-wal-umrah": "Haj va umra oyatlari",
-  "n.tahwil-al-qiblah": "Qiblaning oʻzgartirilishi oyati"
+  "n.tahwil-al-qiblah": "Qiblaning oʻzgartirilishi oyati",
+  "navF": "Qurʼoni karim oyat va suralarining fazilatlari"
  },
  "vi": {
   "nav": "Câu kinh nổi tiếng",
@@ -4985,7 +5027,8 @@
   "n.al-safa-wal-marwah": "Câu kinh về Safa và Marwah",
   "n.al-adhan-bil-hajj": "Câu kinh về lời kêu gọi hành hương Hajj",
   "n.al-hajj-wal-umrah": "Các câu kinh về Hajj và Umrah",
-  "n.tahwil-al-qiblah": "Câu kinh về việc thay đổi hướng Qiblah"
+  "n.tahwil-al-qiblah": "Câu kinh về việc thay đổi hướng Qiblah",
+  "navF": "Ân phước của các câu kinh và surah trong Qur'an"
  },
  "zh": {
   "nav": "著名经文",
@@ -5101,6 +5144,7 @@
   "n.al-safa-wal-marwah": "索法与麦尔瓦之经文",
   "n.al-adhan-bil-hajj": "号召朝觐之经文",
   "n.al-hajj-wal-umrah": "朝觐与副朝之经文",
-  "n.tahwil-al-qiblah": "更改朝向（格布拉）之经文"
+  "n.tahwil-al-qiblah": "更改朝向（格布拉）之经文",
+  "navF": "尊贵古兰经经文与章节的优越"
  }
 }
