@@ -762,7 +762,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     let day = 0, mk = '', dt = '';
     try { const c = city(), p = new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn', { timeZone: c.tz, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
       const g = k => (p.find(x => x.type === k) || {}).value; day = +g('day'); mk = g('year') + '-' + g('month');
-      dt = new Intl.DateTimeFormat((AR ? 'ar-SA' : TRL.loc) + '-u-ca-islamic-umalqura-nu-latn', { timeZone: c.tz, day: 'numeric', month: 'long' }).format(new Date()); } catch (e) { return; }
+      dt = AR ? new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { timeZone: c.tz, day: 'numeric', month: 'long' }).format(new Date()) : TrDate(new Date(), 's', 0, c.tz); } catch (e) { return; }
     const show = n !== 0 && day >= 1 && day <= 2 && P.hjSeen !== mk;
     if (!show) { if (hjBox) hjBox.hidden = true; return; }
     if (!hjBox) { hjBox = document.createElement('div'); hjBox.className = 'hjn'; hjBox.setAttribute('role', 'status');

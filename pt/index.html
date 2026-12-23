@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tartil">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/pt.js?v=9031b330"></script>
+<script src="../i18n/pt.js?v=1974c3ba"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -1197,24 +1197,37 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (window.TrHijri == null) { try { window.TrHijri = Math.max(-2, Math.min(2, Math.round(+JSON.parse(localStorage.getItem('prayer') || '{}').hijri || 0))); } catch (e) { window.TrHijri = 0; } }
     return window.TrHijri;
   }
+  /* تاريخ بلغة الواجهة من i18n/dates.json: كروم أندرويد بلا أسماء الأشهر الهجرية لأغلب اللغات فكان يكتب «14 July 1448 BC» (2026-12-23).
+     من المتصفح الأرقام فقط. k: h هجري كامل، s يوم وشهر هجريان، g ميلادي؛ adj تعديل الهجري بالأيام، واسم اليوم الأسبوعي يبقى الحقيقي */
+  window.TrDate = (d, k, adj, tz) => {
+    const D = TRL.dt, p = {};
+    new Intl.DateTimeFormat('en-US-u-ca-' + (k === 'g' ? 'gregory' : 'islamic-umalqura') + '-nu-latn', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' })
+      .formatToParts(new Date(d.getTime() + (adj || 0) * 864e5)).forEach(x => { p[x.type] = x.value; });
+    return D[k].replace('{w}', D.w[d.getDay()]).replace('{d}', p.day).replace('{m}', (k === 'g' ? D.gm : k === 's' && D.hs || D.hm)[p.month - 1]).replace('{y}', p.year);
+  };
   function tick() {
     const d = new Date(), en = !!TRL, loc = en ? TRL.loc : '';
     let time, date, greg = '';
     try {
       time = d.toLocaleTimeString(en ? loc + '-u-nu-latn' : 'ar-u-nu-latn', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
-      const hl = en ? loc + '-u-ca-islamic-umalqura-nu-latn' : 'ar-SA-u-ca-islamic-umalqura-nu-latn', hf = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, adj = hjAdj();
-      /* تعديل الهجري (من إعدادات الصلاة): يتغيّر اليوم والشهر والسنة الهجرية فقط، واسم اليوم الأسبوعي يبقى الحقيقي */
-      date = adj ? new Intl.DateTimeFormat(hl, hf).formatToParts(new Date(d.getTime() + adj * 864e5)).map(x => x.type === 'weekday' ? d.toLocaleDateString(hl, { weekday: 'long' }) : x.value).join('') : d.toLocaleDateString(hl, hf);
-      date = en ? date : date.replace('،', '').replace(/\s*هـ/, 'هـ');
-      const g = d.toLocaleDateString(en ? loc + '-u-ca-gregory-nu-latn' : 'ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
-      greg = en ? T('corr').replace('{d}', g) : 'الموافق ' + g.replace(/\s*م$/, '') + 'م';
+      const adj = hjAdj();
+      if (en) { date = TrDate(d, 'h', adj); greg = T('corr').replace('{d}', TrDate(d, 'g')); }
+      else {
+        const hl = 'ar-SA-u-ca-islamic-umalqura-nu-latn', hf = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+        /* تعديل الهجري (من إعدادات الصلاة): يتغيّر اليوم والشهر والسنة الهجرية فقط، واسم اليوم الأسبوعي يبقى الحقيقي */
+        date = adj ? new Intl.DateTimeFormat(hl, hf).formatToParts(new Date(d.getTime() + adj * 864e5)).map(x => x.type === 'weekday' ? d.toLocaleDateString(hl, { weekday: 'long' }) : x.value).join('') : d.toLocaleDateString(hl, hf);
+        date = date.replace('،', '').replace(/\s*هـ/, 'هـ');
+        greg = 'الموافق ' + d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/\s*م$/, '') + 'م';
+      }
     } catch (e) { time = d.toLocaleTimeString(); date = d.toDateString(); }
     $('clk').textContent = time; const de = $('date'); if (de.dataset.v !== date + greg) { de.dataset.v = date + greg; de.textContent = date + (greg ? (en ? ', ' : ' ') : ''); if (greg) { const s = document.createElement('span'); s.className = 'gd'; s.textContent = greg; de.appendChild(s); } fitDate(); }
   }
   // اليوم والتاريخان في سطر واحد دائمًا: يصغر الخط بقدر ما يلزم ليبقى السطر كاملًا
   function fitDate() { const de = $('date'); de.style.fontSize = ''; const w = de.clientWidth, sw = de.scrollWidth; if (!w || sw <= w) return;
-    de.style.fontSize = Math.max(7, Math.floor(parseFloat(getComputedStyle(de).fontSize) * w / sw * 10) / 10) + 'px'; }
+    let f = Math.max(7, Math.floor(parseFloat(getComputedStyle(de).fontSize) * w / sw * 10) / 10); de.style.fontSize = f + 'px';
+    while (de.scrollWidth > w && f > 7) de.style.fontSize = (f = Math.max(7, f - .2)) + 'px'; }   // عرض الحروف لا يصغر بنسبة الخط تمامًا
   addEventListener('resize', () => fitDate());
+  try { document.fonts.addEventListener('loadingdone', () => fitDate()); } catch (e) {}   // الخط يصل بعد القياس الأول فيتغيّر العرض (2026-12-23)
   /* «قريبًا في المتجر»: عدّ تنازلي حتى الموعد، ثم تختفي الأرقام ويحل سطر «في مراجعة قوقل» محل العنوان (2026-12-23). لا يظهر داخل تطبيق أندرويد نفسه */
   const SOON = Date.parse('2026-12-23T15:00:00Z'), CDU = ['day', 'hour', 'minute', 'second'], CDA = ['يوم', 'ساعة', 'دقيقة', 'ثانية'];
   function tickSoon() { const el = $('soon'); if (window.TrtelApp || window.TrtelNative) return; el.hidden = false;
@@ -2445,6 +2458,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=d3f7f9cb" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../prayer/prayer.js?v=35" defer></script>
+<script src="../prayer/prayer.js?v=36" defer></script>
 </body>
 </html>
