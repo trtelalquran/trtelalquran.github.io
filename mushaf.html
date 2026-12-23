@@ -52,8 +52,10 @@ if(l&&l!=='ar'&&L.indexOf(l)>=0&&location.protocol!=='file:'){var g=p.split('/')
 :root[data-skin="black"] body{background:#000}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
+/* الصفحة المزاحة أثناء السحب لا توسّع المستند، وإلا انزاح أفقيًا وبقيت صفحتان متداخلتان (2026-12-23) */
+html{overflow:hidden}
 body{background:radial-gradient(900px 520px at 50% 0,var(--bg2),var(--bg) 65%) var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
-  display:flex;flex-direction:column;height:100dvh;overflow:hidden;-webkit-tap-highlight-color:transparent}
+  display:flex;flex-direction:column;height:100dvh;overflow:hidden;overflow:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--rec);outline-offset:2px}
 svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -661,7 +663,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     if (drag.side) drag.side.n.style.transform = 'translateX(' + (dx - drag.side.dir * (drag.w + GAP)) + 'px)'; }
   function dragDone(go, ms) {
     const d = drag; drag = null; if (!d) return; ms = ms || 230;
-    const end = () => { PG.style.transition = PG.style.transform = PG.style.willChange = ''; if (d.side) d.side.n.remove(); };
+    const end = () => { PG.style.transition = PG.style.transform = PG.style.willChange = ''; if (d.side) d.side.n.remove(); if (scrollX) scrollTo(0, scrollY); };
     const ease = 'cubic-bezier(.2,.7,.3,1)';
     PG.style.transition = 'transform ' + ms + 'ms ' + ease; if (d.side) d.side.n.style.transition = PG.style.transition;
     if (go && d.side) { PG.style.transform = 'translateX(' + d.side.dir * (d.w + GAP) + 'px)'; d.side.n.style.transform = 'translateX(0)';
