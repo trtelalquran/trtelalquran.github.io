@@ -1116,11 +1116,15 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     return s
 
 
+def app_names(C):
+    """أسماء المواقع بلغة الصفحة من نصوصها نفسها (مجلد «المواقع» في القنوات)."""
+    return {'kids': J(f'kids/i18n/{C.code}.json')['app'], 'maani': J(f'maani/i18n/{C.code}.json')['s']['app_name'], 'salah': salah_c(C)['ui']['app'],
+            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')}
 DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
 def write_lang_js(C):
     L = C.L
     obj = {'code': C.code, 'dir': L['dir'], 'loc': L['loc'], 'name': L['name'], 'brand': L['p']['brand'], 'qe': L.get('qe', 'en'), 'tr': L.get('tr'), 'tf': L.get('tf'),
-           't': L['t'], 'm': L['m'], 'x': L['x'], 's': L['s'], 'rec': L['rec'], 'o': L.get('o', {}), 'dt': DATES[C.code]}
+           't': L['t'], 'm': L['m'], 'x': L['x'], 's': L['s'], 'rec': L['rec'], 'o': L.get('o', {}), 'dt': DATES[C.code], 'apps': app_names(C)}
     os.makedirs(os.path.join(ROOT, 'i18n'), exist_ok=True)
     open(os.path.join(ROOT, 'i18n', C.code + '.js'), 'w', encoding='utf-8').write(
         '/* يولّده build_seo_pages.py من i18n/src/' + C.code + '.json — لا تعدّله يدويًا */\nwindow.TRL=' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';\n')
