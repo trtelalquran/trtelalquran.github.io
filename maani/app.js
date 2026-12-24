@@ -531,15 +531,20 @@
   }
 
   // ───── الأوامر ─────
-  /* كل شاشة داخلية خطوة في سجل التصفح، فزر الرجوع وسحبه يعملان */
-  const go = r => { if (r === route) return; if (r) { history.pushState('in', '', '#/' + r); onRoute(); } else if (history.state === 'in' || history.state === 'full') history.back(); else { history.replaceState(null, '', location.pathname); onRoute(); } };
+  /* كل شاشة داخلية خطوة في سجل التصفح، فالرجوع بالزر أو بالسحب يعيد إلى الشاشة التي فُتحت منها (2026-12-25).
+     الإذاعة أول السجل والرجوع منها يخرج. d عمق الشاشة فوقها */
+  const depth = () => (history.state && history.state.d) || 0;
+  const push = r => { history.pushState({ d: depth() + 1 }, '', '#/' + r); onRoute(); };
+  const top = () => { history.replaceState(null, '', location.pathname); onRoute(); };
+  const go = r => { if (r === route) return; if (r) push(r); else if (depth()) history.go(-depth()); else top(); };
+  const back = () => { if (depth()) history.back(); else top(); };
   const A = {
-    back: () => go(''), settings: () => { setY = 0; go('settings'); }, home: () => go(''), tab: v => nav(v), toggle, live: () => start('radio', cur()), seq: () => { if (P.t === cur() && !P.live && P.active) return; start('seq', cur()); },
-    surahs: () => { if (wide()) $('#suras button').focus(); else nav('surahs'); }, sura: v => { readSurah = +v; follow = true; start('sura', cur(), +v); }, book: v => { readSurah = +v; readAt = 0; page = pageOf(+v, 1); follow = false; nav('read'); },
+    back, settings: () => { setY = 0; go('settings'); }, home: () => go(''), tab: v => go(v), toggle, live: () => start('radio', cur()), seq: () => { if (P.t === cur() && !P.live && P.active) return; start('seq', cur()); },
+    surahs: () => { if (wide()) $('#suras button').focus(); else go('surahs'); }, sura: v => { readSurah = +v; follow = true; start('sura', cur(), +v); }, book: v => { readSurah = +v; readAt = 0; page = pageOf(+v, 1); follow = false; go('read'); },
     rew: () => jump(-15), fwd: () => jump(15), speed: () => { const s = [1, 1.25, 1.5, .75]; P.setRate(s[(s.indexOf(P.rate) + 1) % 4]); }, listen: pickListen, uilang: pickLang, city: pickCity, first: v => { st.set('last', v); render(); },
     shareapp: () => send({ text: T('app_name') + ' · ' + cur().native + '\n' + T('tagline'), url: HOME }),
     view: v => { if (pagesOn() === (v === '1')) return; if (v === '1') { if (!(P.active && follow)) page = pageOf(readSurah, 1); } else readSurah = P.active && follow && P.t === cur() ? P.n : D.pages[page - 1][0]; st.set('pages', v); render(); },
-    goto: () => goTo(false), fol: () => { follow = true; pagedSurah = 0; refresh(); }, full: () => route === 'full' ? go('') : openFull(), playpage: () => listen(...D.pages[page - 1]),
+    goto: () => goTo(false), fol: () => { follow = true; pagedSurah = 0; refresh(); }, full: () => route === 'full' ? back() : openFull(), playpage: () => listen(...D.pages[page - 1]),
     zoom: () => { const z = $('.zoom'); if (z) return z.remove(); const d = document.createElement('div'), a = ar() ? 'أ' : 'A'; d.className = 'zoom'; d.innerHTML = `<button data-act="zout" aria-label="${esc(T('smaller'))}">${a}−</button><span></span><button data-act="zin" aria-label="${esc(T('larger'))}">${a}+</button>`; $('#book').parentElement.append(d); setZoom(zoom()); },
     zin: () => setZoom(zoom() + .15), zout: () => setZoom(zoom() - .15),
     prev: () => { if (readSurah > 1) { follow = false; openSurah(readSurah - 1); } }, next: () => { if (readSurah < 114) { follow = false; openSurah(readSurah + 1); } },
@@ -559,10 +564,8 @@
     else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && book) { book.go(page + (e.key === 'ArrowLeft' ? 1 : -1), true); }
     else if (e.key === 'Escape' && route === 'full') A.full();
   });
-  /* التبويبات تستبدل بعضها في سجل التصفح: الرجوع من أيها يعيد إلى الإذاعة، ومن الإذاعة يخرج */
-  function nav(r) { if (r === route) return; if (!r) return go(''); if (route) { history.replaceState('in', '', '#/' + r); onRoute(); } else { history.pushState('in', '', '#/' + r); onRoute(); } }
-  function openFull() { history.pushState('full', '', '#/full'); onRoute(); const e = document.documentElement; if (e.requestFullscreen && !ios) e.requestFullscreen().catch(() => {}); }
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && route === 'full' && history.state === 'full') history.back(); });
+  function openFull() { push('full'); const e = document.documentElement; if (e.requestFullscreen && !ios) e.requestFullscreen().catch(() => {}); }
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && route === 'full') back(); });
   function onRoute() { const r = location.hash.replace(/^#\/?/, ''); route = ['surahs', 'read', 'settings', 'full'].includes(r) ? r : ''; if (wide() && (route === 'surahs' || route === 'read')) route = ''; if (route === 'full' && !pagesOn()) route = wide() ? '' : 'read'; if (route !== 'full' && document.fullscreenElement) document.exitFullscreen().catch(() => {}); $$('dialog').forEach(d => d.close()); render(); }
   addEventListener('popstate', onRoute);
   let lastW = innerWidth, rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.activeElement && document.activeElement.matches('dialog input')) return; if ((lastW >= 900) !== wide()) { lastW = innerWidth; onRoute(); } else if (book) book.fit(); }, 150); });
