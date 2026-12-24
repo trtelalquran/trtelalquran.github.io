@@ -1068,6 +1068,8 @@ for code in ALL:
     written = build_pages(C)
     fixed = list(FIXED)
     if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly')]
+    # مواقع التطبيقات وصفحتها (2026-12-24): صفحة واحدة لكل اللغات، فتُذكر في خريطة العربية وحدها
+    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in ('kids', 'maani', 'salah', 'basir')]
     else:
         write_lang_js(C); P = dict(C.L['p'])
         if code in ADLANGS: P['homeDesc'] = P['homeDesc'].rstrip() + ' ' + ADI[code]['homeX']   # 2026-12-22
