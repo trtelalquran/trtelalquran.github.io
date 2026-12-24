@@ -954,6 +954,10 @@ def seo_block(C, home_desc):
         if C.code in PR_LANGS: more += f' · <a href="{pre}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
         if C.code in AYLANGS: more += f' · <a href="{pre}ayat.html">{E(ay_t(C, "nav"))}</a>'
         more += '</p>'
+    # تطبيقات ترتيل ومواقعها (2026-12-24): من i18n/apps.json، الاسم العربي للعربية والإنجليزي لغيرها
+    AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
+    more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
+             + ' · '.join(f'<a href="{E(a["site"])}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
