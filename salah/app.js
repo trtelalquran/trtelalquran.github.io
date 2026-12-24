@@ -174,17 +174,19 @@
     const { h, u, x } = hOf(id);
     const ex = full && h.e ? `<details class="ex"><summary>${esc(u('explain'))}</summary>${h.e.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join('')}</details>` : '';
     const out = `<article class="hq">${icon('quote')}<p class="hq-t">${hq(h.t)}</p>
-      <div class="chips"><span class="chip">${esc(h.a)}</span><span class="chip ok">${esc(h.g)}</span>${shareBtn('h', id)}</div>${ex}</article>`;
+      <div class="chips"><span class="chip">${esc(h.a)}</span><span class="chip ok">${esc(h.g)}</span>${shareBtn(id === C.arkan ? 'p' : 'h', id)}</div>${ex}</article>`;
     return x ? inAlt(out) : out;
   }
   // ---------- المشاركة نصًا أو صورة (2026-12-23) ----------
   const shareBtn = (kind, id) => `<button class="share" data-share="${kind}:${id}">${icon('share')}<span>${esc(ui('share'))}</span></button>`;
   IC.share = '<circle cx="6" cy="12" r="2.4"/><circle cx="17.500" cy="6" r="2.4"/><circle cx="17.500" cy="18" r="2.4"/><path d="M8.100 10.900l7.300-3.800M8.100 13.100l7.300 3.800"/>';
+  const RUKN = [1, 2, 3, 4, 5];
   // ما يُشارك: عنوان اختياري، فقرات، بنود مرقمة، ثم سطور المصدر، كلها من النص المعروض كما هو
   function shareData(key) {
     const [kind, id] = key.split(':');
     // لغة النص المشارك كله واحدة: لغة المستخدم، أو البديلة إن كان النص منها
     if (kind === 'h') { const f = hOf(id); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('fadl'), big: 1, paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
+    if (kind === 'p') { const f = hOf(C.arkan); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('arkan'), paras: [h.t], items: RUKN.map((i) => u('rukn' + i)), text: h.s.slice(1), after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
     const f = ahk(), A = f && f.A, L = A && A.lessons[id], ui = f && f.u;
     return L && { u: ui, dir: f.x ? X.C.dir : C.dir, title: L.t, paras: [L.lead], items: L.items, after: L.more || [], src: [ui('from_book') + ': «' + A.title + '»', ui('book_by')] };
   }
@@ -192,7 +194,7 @@
     const out = [];
     if (d.title && !d.big) out.push(d.title);
     out.push(...d.paras);
-    if (d.items.length) out.push(d.items.map((x, i) => (i + 1) + '. ' + x).join('\n'));
+    if (d.items.length) out.push((d.text || d.items).map((x, i) => (i + 1) + '. ' + x).join('\n'));   // أركان الإسلام: الشرح في النص، والأسماء وحدها في الصورة
     out.push(...d.after);
     out.push(d.src.join(' · '));
     out.push(d.u('share_by') + '\nhttps://trtel.vip' + (APP_SITE ? '\n' + APP_SITE : ''));
@@ -219,9 +221,10 @@
     d.after.forEach((p) => { block(p, 36, LH, col('--ink')); y += 14; });
     y += 18; ops.push({ line: 1, y }); y += 40;
     // سطر واحد: التخريج أو اسم الكتاب ثم المصدر أو المؤلف بلونه الخفيف، ويصغر الخط حتى يتسع
-    let sp = 32, w0 = 0;
-    for (; sp >= 16; sp--) { g.font = font(sp, true); w0 = g.measureText(d.src[0] + ' · ').width; g.font = font(sp); if (w0 + g.measureText(d.src[1]).width <= TW) break; }
-    ops.push({ t: d.src[0] + ' · ', f: font(sp, true), color: col('--brand'), y: y + 32, indent: 0 }, { t: d.src[1], f: font(sp), color: col('--muted'), y: y + 32, indent: w0 }); y += 51;
+    let sp = 32, w0 = 0, fit = false;
+    for (; sp >= 22 && !fit; sp--) { g.font = font(sp, true); w0 = g.measureText(d.src[0] + ' · ').width; g.font = font(sp); fit = w0 + g.measureText(d.src[1]).width <= TW; if (fit) break; }
+    if (fit) { ops.push({ t: d.src[0] + ' · ', f: font(sp, true), color: col('--brand'), y: y + 32, indent: 0 }, { t: d.src[1], f: font(sp), color: col('--muted'), y: y + 32, indent: w0 }); y += 51; }
+    else { block(d.src[0], 26, 1.45, col('--brand'), true); block(d.src[1], 26, 1.45, col('--muted')); y += 10; }   // لغات سطرها أطول من عرض الصورة: سطران
     const cardEnd = y + P - 20; y = cardEnd + 44;
     ops.push({ t: d.u('app'), f: font(40, true), color: col('--brand'), y: y + 40, center: 1 }); y += 62;
     ops.push({ t: 'www.Trtel.Vip', f: font(30), color: col('--muted'), y: y + 30, center: 1, ltr: 1 }); y += 80;
@@ -272,7 +275,7 @@
 
   const secHead = (t, go) => `<div class="sec"><h3>${esc(t)}</h3>${go ? `<button class="link" data-go="${go}">${esc(ui('see_all'))}</button>` : ''}</div>`;
   function homeExtra() {
-    let out = '';
+    let out = secHead(ui('arkan'), '#/arkan') + `<div class="tiles scroll">${RUKN.map((i) => `<button class="tile" data-go="#/arkan/${i}"><span class="tic num">${i}</span><b>${esc(ui('rukn' + i))}</b></button>`).join('')}</div>`;
     const ids = fadlIds();
     if (ids.length) {
       const id = ids[Math.floor(Date.now() / 864e5) % ids.length];
@@ -287,6 +290,16 @@
     return out;
   }
   const tile = (id) => { const L = ahk().A.lessons[id]; return `<button class="tile" data-go="#/ahkam/${id}"><span class="tic">${icon(L.ic)}</span><b>${esc(L.t)}</b><em>${L.n}</em></button>`; };
+  // أركان الإسلام وشرحها من حديث «بني الإسلام على خمس» (طلب المالك 2026-12-24؛ tools/arkan.py). #/arkan/<رقم> يفتح على الركن
+  function arkan(n) {
+    setBar(ui('arkan'), true);
+    const f = hOf(C.arkan), u = f ? f.u : ui, dir = f && f.x ? ` lang="${X.C.lang}" dir="${X.C.dir}"` : '';
+    view.innerHTML = `<p class="lead">${esc(ui('arkan_sub'))}</p>${altBar(!(H && H[C.arkan]))}${f ? hadithCard(C.arkan, false) : ''}<div${dir}>${f ? `<p class="rule-more">${esc(f.h.s[0])}</p>` : ''}
+      <ol class="rules arkan">${RUKN.map((i) => `<li id="rukn-${i}"><i>${i}</i><span><b>${esc(u('rukn' + i))}</b>${f ? esc(f.h.s[i]) : ''}</span></li>`).join('')}</ol></div>
+      <div class="srcnote">${esc(ui('hadith_src'))}</div>`;
+    const el = n && document.getElementById('rukn-' + n);
+    if (el && f) el.scrollIntoView({ block: 'center' });
+  }
   function fadl() {
     setBar(ui('fadl'), true);
     const own = fadlIds(), rest = C.fadl.filter((id) => !own.includes(id));
@@ -364,8 +377,8 @@
   window.onAppResume = () => drawPrayer();
 
   // الساعة بالثواني واليوم والتاريخان (هجري بتقويم أم القرى)، بأرقام 0-9 دائمًا
-  // موقع التطبيق (نسخة الويب): فارغ حتى تُعتمد، وحين يُكتب يظهر تحت رابط ترتيل في كل مشاركة نصًا وصورة
-  const APP_SITE = '';
+  // موقع التطبيق (نسخة الويب): يظهر تحت رابط ترتيل في كل مشاركة نصًا وصورة
+  const APP_SITE = 'https://trtel.vip/salah/';
   let clockTimer = 0;
   // 12 أو 24 ساعة حسب إعداد جوال المستخدم (قرار المالك 2026-12-24)، وبلا الجسر 12
   let H24 = false;
@@ -559,6 +572,7 @@
     if (p[0] === 'pray') return p[1] ? pray(p[1], +p[2] || 0) : prayPick();
     if (WEB && WEB.page(p[0])) return;
     if (p[0] === 'settings') return settings();
+    if (p[0] === 'arkan') return arkan(p[1]);
     if (p[0] === 'fadl') return fadl();
     if (p[0] === 'ahkam') return ahkam(p[1]);
     keepAwake(false);
