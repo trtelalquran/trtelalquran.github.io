@@ -31,7 +31,7 @@
   const FONTS = { ar: 'arabic', fa: 'arabic', ur: 'arabic', ps: 'arabic', he: 'hebrew', hi: 'devanagari', th: 'thai', ja: 'jp', ko: 'kr', zh: 'sc' };
   const fontOf = l => FONTS[l] || (SANS.includes(l) ? 'sans' : null);
   const PRAYERS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
-  const HOME = 'https://trtel.vip/maani/', KEEP = 'maani-keep-v1';
+  const SITE = 'https://trtel.vip', HOME = SITE + '/maani/', KEEP = 'maani-keep-v1';
 
   const st = {
     get(k, d) { try { const v = localStorage.getItem('maani.' + k); return v === null ? d : v; } catch (e) { return d; } },
@@ -66,7 +66,8 @@
   const json = u => { if (!mem.has(u)) mem.set(u, fetch(u).then(r => { if (!r.ok) throw Object.assign(new Error(r.status), { reached: true }); return r.json(); }).catch(e => { mem.delete(u); throw e; })); return mem.get(u); };
   const quran = n => json('/mushaf/q/' + n + '.json');
   const plain = n => json('/mushaf/i/' + n + '.json').then(o => o.v);
-  const QTR = ['/quran-tr/', 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
+  // بادئتان تُكمَّلان باسم الملف، لا رابطان كاملان
+  const QTR = ['/quran-tr/', '//raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
   /* نص كل آية بلا أرقام الحواشي */
   async function text(key, n) {
     let reached = false;
