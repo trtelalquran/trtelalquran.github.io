@@ -8,7 +8,8 @@
   // ---------- النصوص ----------
   var T = {
     ar: {
-      title: 'بصير', doc: 'بصير: المصحف المسموع للمكفوفين', skip: 'انتقل إلى المحتوى', back: 'رجوع', home: 'الرئيسية',
+      title: 'بصير', doc: 'بصير: المصحف المسموع للمكفوفين',
+      desc: 'بصير: مصحف مسموع للمكفوفين وضعاف البصر، آية بآية بتلاوة مسجلة، يعمل مع قارئ الشاشة. مجاني بلا إعلانات ولا حسابات.', skip: 'انتقل إلى المحتوى', back: 'رجوع', home: 'الرئيسية',
       start: 'ابدأ الاستماع من أول المصحف', resume: 'متابعة الاستماع: {0}، الآية {1}',
       surahs: 'السور', juzs: 'الأجزاء', goPage: 'الانتقال إلى صفحة', pageNum: 'رقم الصفحة، من 1 إلى {0}', go: 'انتقال',
       settings: 'الإعدادات', about: 'عن بصير وطريقة الاستعمال',
@@ -39,7 +40,8 @@
       privacyPage: 'سياسة الخصوصية', contact: 'تواصل معنا', apps: 'تطبيقات ترتيل', appsOpen: 'تطبيقات ترتيل ومواقعها وروابط متاجرها', trtel: 'ترتيل: إذاعة القرآن والمصحف والتلاوات'
     },
     en: {
-      title: 'Basir', doc: 'Basir: an audio Quran for blind users', skip: 'Skip to content', back: 'Back', home: 'Home',
+      title: 'Basir', doc: 'Basir: an audio Quran for blind users',
+      desc: 'Basir: an audio Quran for blind and visually impaired people, verse by verse in a recorded recitation, made for screen readers. Free, with no ads and no accounts.', skip: 'Skip to content', back: 'Back', home: 'Home',
       start: 'Start listening from the beginning', resume: 'Continue listening: {0}, verse {1}',
       surahs: 'Surahs', juzs: 'Juz (parts)', goPage: 'Go to page', pageNum: 'Page number, 1 to {0}', go: 'Go',
       settings: 'Settings', about: 'About Basir and how to use it',
@@ -91,7 +93,13 @@
   try { var saved = JSON.parse(localStorage.getItem('basir') || '{}'); for (var k in P) if (typeof saved[k] === typeof P[k]) P[k] = saved[k]; } catch (e) {}
   function save() { try { localStorage.setItem('basir', JSON.stringify(P)); } catch (e) {} }
 
-  var lang = P.lang || ((navigator.language || 'ar').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+  // اللغة: ‎?lang=xx في الرابط أولًا، ثم اختيار المستخدم المحفوظ، ثم لغة المتصفح.
+  // الزواحف تبقى على العربية (لغة الرابط الأساسي) فلا تُبدَّل لها اللغة تلقائيًا، كما في الصفحة الرئيسية.
+  var BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);
+  var qLang = (/[?&]lang=([a-zA-Z-]+)/.exec(location.search) || [])[1];
+  if (qLang) { qLang = qLang.toLowerCase().split('-')[0]; qLang = T[qLang] ? qLang : 'en'; }
+  var lang = qLang || P.lang || (BOT || (navigator.language || 'ar').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+  function setMeta(sel, v) { var e = document.querySelector(sel); if (e) e.setAttribute('content', v); }
   function t(key) {
     var s = T[lang][key], a = arguments;
     return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; });
@@ -329,6 +337,8 @@
         link('#settings', t('settings')) + link('#about', t('about'));
     }
     document.title = title === t('title') ? t('doc') : title + ' · ' + t('title');
+    setMeta('meta[name="description"]', t('desc')); setMeta('meta[property="og:description"]', t('desc'));
+    setMeta('meta[property="og:title"]', t('doc')); setMeta('meta[property="og:locale"]', lang);
     view.innerHTML = h;
     wire();
     sync(true);
@@ -454,7 +464,10 @@
     on('cCont', 'change', function (e) { P.cont = e.target.checked; save(); });
     on('cTxt', 'change', function (e) { P.txt = e.target.checked; save(); });
     on('sTheme', 'change', function (e) { P.theme = +e.target.value; save(); document.documentElement.setAttribute('data-theme', P.theme); });
-    on('sLang', 'change', function (e) { P.lang = lang = e.target.value; save(); meta(); render(); var s = $('sLang'); if (s) s.focus(); });
+    on('sLang', 'change', function (e) { P.lang = lang = e.target.value; save();
+      // اختيار المستخدم يتقدم على ‎?lang= في الرابط: يُزال من العنوان حتى لا يعود عند إعادة التحميل
+      if (qLang) { qLang = ''; try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {} }
+      meta(); render(); var s = $('sLang'); if (s) s.focus(); });
     var size = function (d) {
       P.size = Math.max(22, Math.min(64, P.size + d)); save();
       document.documentElement.style.setProperty('--fs', P.size + 'px');
