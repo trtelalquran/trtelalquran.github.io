@@ -27,7 +27,11 @@ const json = p => fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.j
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function pickLang() {
+  // نسخة الويب: ‎?lang=xx يفتح بتلك اللغة (ثم يُزال من العنوان ليبقى اختيار الإعدادات)، والزواحف تبقى على العربية لغة الرابط الأساسي
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && LANGS.includes(q)) { history.replaceState(null, '', location.pathname + location.hash); return q; }
   if (prefs.lang && LANGS.includes(prefs.lang)) return prefs.lang;
+  if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent)) return 'ar';
   for (const l of (navigator.languages || [navigator.language || 'en'])) {
     const b = String(l).slice(0, 2).toLowerCase();
     if (LANGS.includes(b)) return b;
