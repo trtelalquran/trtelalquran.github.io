@@ -39,15 +39,17 @@
 
   // ما لا يتوفر بلغة المستخدم (الكتاب والأحاديث والأحكام ومعاني الأذكار): سطر ينبّه، والنص الرسمي بالعربية أو الإنجليزية
   // باختياره هو، ويُحفظ لبقية المواضع، والضغط على المختار يلغيه (طلب المالك 2026-12-24)
+  // لغة بلا ترجمة رسمية للأحاديث تبدأ بأقرب لغة لأهلها بدل العربية والإنجليزية (طلب المالك 2026-12-24)
+  const NEAR = { hr: 'bs', kk: 'ru', he: 'ar' };
   let X = null;
   async function loadAlt() {
-    const l = store.get('alt', '');
+    const l = store.get('alt', NEAR[C.lang] || '');
     X = null;
     if (!l || l === C.lang || C.lang === 'ar' || C.lang === 'en') return;
     try { const [c, b, h] = await Promise.all(['', 'book/', 'hadith/'].map((d) => getJSON('content/' + d + l + '.json'))); X = { C: c, B: b, H: h }; } catch (e) { X = null; }
   }
-  const altBar = (on, langs) => (on ? `<div class="alt"><span>${esc(ui('no_lang'))}</span><div class="seg">${(langs || ['ar', 'en']).map((l) =>
-    `<button data-alt="${l}" lang="${l}" class="${X && X.C.lang === l ? 'on' : ''}" aria-pressed="${!!(X && X.C.lang === l)}">${l === 'ar' ? 'العربية' : 'English'}</button>`).join('')}</div></div>` : '');
+  const altBar = (on, langs) => (on ? `<div class="alt"><span>${esc(ui('no_lang'))}</span><div class="seg">${(langs || [...new Set([NEAR[C.lang] || 'ar', 'ar', 'en'])]).map((l) =>
+    `<button data-alt="${l}" lang="${l}" class="${X && X.C.lang === l ? 'on' : ''}" aria-pressed="${!!(X && X.C.lang === l)}">${esc((window.__langNames || {})[l] || l)}</button>`).join('')}</div></div>` : '');
   const inAlt = (html) => (html ? `<div class="altx" lang="${X.C.lang}" dir="${X.C.dir}">${html}</div>` : '');
   // نص من لغة المستخدم، وإلا فمن اللغة المختارة
   const hOf = (id) => (H && H[id] ? { h: H[id], u: ui } : X && X.H[id] ? { h: X.H[id], u: xui, x: 1 } : null);
@@ -180,13 +182,13 @@
   // ---------- المشاركة نصًا أو صورة (2026-12-23) ----------
   const shareBtn = (kind, id) => `<button class="share" data-share="${kind}:${id}">${icon('share')}<span>${esc(ui('share'))}</span></button>`;
   IC.share = '<circle cx="6" cy="12" r="2.4"/><circle cx="17.500" cy="6" r="2.4"/><circle cx="17.500" cy="18" r="2.4"/><path d="M8.100 10.900l7.300-3.800M8.100 13.100l7.300 3.800"/>';
-  const RUKN = [1, 2, 3, 4, 5];
+  const RUKN = [1, 2, 3, 4, 5], IMAN = [1, 2, 3, 4, 5, 6];
   // ما يُشارك: عنوان اختياري، فقرات، بنود مرقمة، ثم سطور المصدر، كلها من النص المعروض كما هو
   function shareData(key) {
     const [kind, id] = key.split(':');
     // لغة النص المشارك كله واحدة: لغة المستخدم، أو البديلة إن كان النص منها
     if (kind === 'h') { const f = hOf(id); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('fadl'), big: 1, paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
-    if (kind === 'p') { const f = hOf(C.arkan); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('arkan'), paras: [h.t], items: RUKN.map((i) => u('rukn' + i)), text: h.s.slice(1), after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
+    if (kind === 'p') { const f = hOf(C.arkan); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('arkan'), paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
     const f = ahk(), A = f && f.A, L = A && A.lessons[id], ui = f && f.u;
     return L && { u: ui, dir: f.x ? X.C.dir : C.dir, title: L.t, paras: [L.lead], items: L.items, after: L.more || [], src: [ui('from_book') + ': «' + A.title + '»', ui('book_by')] };
   }
@@ -194,7 +196,7 @@
     const out = [];
     if (d.title && !d.big) out.push(d.title);
     out.push(...d.paras);
-    if (d.items.length) out.push((d.text || d.items).map((x, i) => (i + 1) + '. ' + x).join('\n'));   // أركان الإسلام: الشرح في النص، والأسماء وحدها في الصورة
+    if (d.items.length) out.push(d.items.map((x, i) => (i + 1) + '. ' + x).join('\n'));
     out.push(...d.after);
     out.push(d.src.join(' · '));
     out.push(d.u('share_by') + '\nhttps://trtel.vip' + (APP_SITE ? '\n' + APP_SITE : ''));
@@ -275,7 +277,7 @@
 
   const secHead = (t, go) => `<div class="sec"><h3>${esc(t)}</h3>${go ? `<button class="link" data-go="${go}">${esc(ui('see_all'))}</button>` : ''}</div>`;
   function homeExtra() {
-    let out = secHead(ui('arkan'), '#/arkan') + `<div class="tiles scroll">${RUKN.map((i) => `<button class="tile" data-go="#/arkan/${i}"><span class="tic num">${i}</span><b>${esc(ui('rukn' + i))}</b></button>`).join('')}</div>`;
+    let out = secHead(ui('arkan'), '#/arkan') + `<div class="tiles">${[['islam', 'pillars', 5], ['iman', 'star', 6]].map(([k, ic, n]) => `<button class="tile" data-go="#/arkan/${k}"><span class="tic">${icon(ic)}</span><b>${esc(ui('arkan_' + k))}</b><em>${n}</em></button>`).join('')}</div>`;
     const ids = fadlIds();
     if (ids.length) {
       const id = ids[Math.floor(Date.now() / 864e5) % ids.length];
@@ -290,15 +292,17 @@
     return out;
   }
   const tile = (id) => { const L = ahk().A.lessons[id]; return `<button class="tile" data-go="#/ahkam/${id}"><span class="tic">${icon(L.ic)}</span><b>${esc(L.t)}</b><em>${L.n}</em></button>`; };
-  // أركان الإسلام وشرحها من حديث «بني الإسلام على خمس» (طلب المالك 2026-12-24؛ tools/arkan.py). #/arkan/<رقم> يفتح على الركن
-  function arkan(n) {
+  // أركان الإسلام وأركان الإيمان والإحسان من حديث جبريل عليه السلام وشرحه في HadeethEnc كما هو (طلب المالك 2026-12-24).
+  // ترتيب الأركان وعبارة الحج على لفظ الحديث: الصوم قبل الحج، والحج لمن استطاع إليه سبيلًا. #/arkan/islam أو iman يفتح على قسمه
+  function arkan(g) {
     setBar(ui('arkan'), true);
-    const f = hOf(C.arkan), u = f ? f.u : ui, dir = f && f.x ? ` lang="${X.C.lang}" dir="${X.C.dir}"` : '';
-    view.innerHTML = `<p class="lead">${esc(ui('arkan_sub'))}</p>${altBar(!(H && H[C.arkan]))}${f ? hadithCard(C.arkan, false) : ''}<div${dir}>${f ? `<p class="rule-more">${esc(f.h.s[0])}</p>` : ''}
-      <ol class="rules arkan">${RUKN.map((i) => `<li id="rukn-${i}"><i>${i}</i><span><b>${esc(u('rukn' + i))}</b>${f ? esc(f.h.s[i]) : ''}</span></li>`).join('')}</ol></div>
+    const f = hOf(C.arkan), dir = f && f.x ? ` lang="${X.C.lang}" dir="${X.C.dir}"` : '';
+    const list = (k, ids, pre) => `<div id="g-${k}">${secHead(ui('arkan_' + k))}<ol class="rules arkan">${ids.map((i) => `<li><i>${i}</i><span><b>${esc(ui(pre + i))}</b></span></li>`).join('')}</ol></div>`;
+    view.innerHTML = `${list('islam', RUKN, 'rukn')}${list('iman', IMAN, 'iman')}<div class="sec"></div>${altBar(!(H && H[C.arkan]))}${f ? hadithCard(C.arkan, false) : ''}
+      ${f ? `${secHead(f.u('explain'))}<div${dir}>${f.h.e.split(/\n+/).filter((p) => p.trim()).map((p) => `<p class="rule-more">${esc(p.trim())}</p>`).join('')}</div>` : ''}
       <div class="srcnote">${esc(ui('hadith_src'))}</div>`;
-    const el = n && document.getElementById('rukn-' + n);
-    if (el && f) el.scrollIntoView({ block: 'center' });
+    const el = g && document.getElementById('g-' + g);
+    if (el) el.scrollIntoView({ block: 'start' });
   }
   function fadl() {
     setBar(ui('fadl'), true);
