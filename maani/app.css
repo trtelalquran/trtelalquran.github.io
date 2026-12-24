@@ -176,3 +176,5 @@ dialog.sheet{margin-bottom:0;border-radius:20px 20px 0 0;width:min(640px,100vw);
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* الجوال بالعرض: الساعة سطر واحد بلا أوقات اليوم، ليبقى المكان للمحتوى */
 @media (max-height:480px){.strip .times{display:none}.head{padding-top:2px;padding-bottom:2px}.tabs button{flex-direction:row;gap:8px;padding:6px 4px}.off{gap:20px}.off .q{font-size:20px}.off img{width:52px;height:52px}}
+/* عنوان طويل وقيمة طويلة: تلتف القيمة ولا يتداخلان */
+.it>span:first-child{min-width:min-content;overflow-wrap:normal}.it .v{flex:0 1 auto;min-width:0;text-align:end;white-space:normal;overflow-wrap:break-word;hyphens:auto}

@@ -31,7 +31,7 @@
   const FONTS = { ar: 'arabic', fa: 'arabic', ur: 'arabic', ps: 'arabic', he: 'hebrew', hi: 'devanagari', th: 'thai', ja: 'jp', ko: 'kr', zh: 'sc' };
   const fontOf = l => FONTS[l] || (SANS.includes(l) ? 'sans' : null);
   const PRAYERS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
-  const SITE = 'https://trtel.vip', HOME = SITE + '/maani/', KEEP = 'maani-keep-v1';
+  const HOME = 'https://trtel.vip/maani/', KEEP = 'maani-keep-v1';
 
   const st = {
     get(k, d) { try { const v = localStorage.getItem('maani.' + k); return v === null ? d : v; } catch (e) { return d; } },
@@ -66,8 +66,7 @@
   const json = u => { if (!mem.has(u)) mem.set(u, fetch(u).then(r => { if (!r.ok) throw Object.assign(new Error(r.status), { reached: true }); return r.json(); }).catch(e => { mem.delete(u); throw e; })); return mem.get(u); };
   const quran = n => json('/mushaf/q/' + n + '.json');
   const plain = n => json('/mushaf/i/' + n + '.json').then(o => o.v);
-  // بادئتان تُكمَّلان باسم الملف، لا رابطان كاملان
-  const QTR = ['/quran-tr/', '//raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
+  const QTR = ['/quran-tr/', 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
   /* نص كل آية بلا أرقام الحواشي */
   async function text(key, n) {
     let reached = false;
@@ -504,7 +503,7 @@
       ${it('uilang', T('app_lang'), NAMES[st.get('ui', '')] || T('lang_auto'))}<div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" data-theme="${k}" class="${k === th ? 'cur' : ''}" aria-pressed="${k === th}"><i></i>${esc(T('th_' + k))}</button>`).join('')}</div>
       ${fontOf(lang) ? it('font', T('font'), T(st.get('font', '1') === '1' ? 'font_app' : 'font_phone')) : ''}${it('strip', T('prayer_strip'), on ? '✓' : '—')}
       ${on ? `<div class="shape">${[0, 1].map(l => `<button data-act="shape" data-v="${l}" class="${l ? 'l' : ''} ${ln === !!l ? 'cur' : ''}" aria-label="${esc(T('prayer_strip'))} ${l + 1}" aria-pressed="${ln === !!l}">${[0, 1, 2, 3].map(i => `<span class="${l ? i === 1 ? 'on' : i ? '' : 'past' : ''}">${l ? '<span class="dot"></span>' : ''}</span>`).join('')}</button>`).join('')}</div>
-      ${it('city', T('city'), cities ? city().name : '')}${it('method', T('calc_method'), (methods().find(x => x[0] === M) || [])[1])}${it('hijri', T('hijri_adjust'), signed(+st.get('hijri', 0) || 0))}` : ''}${it('about', T('about'))}${it('privacy', T('privacy'))}</div>`;
+      ${it('city', T('city'), cities ? city().name : '')}${it('method', T('calc_method'), (methods().find(x => x[0] === M) || [])[1])}${it('hijri', T('hijri_adjust'), signed(+st.get('hijri', 0) || 0))}` : ''}${it('apps', T('apps'))}${it('about', T('about'))}${it('privacy', T('privacy'))}</div>`;
   }
   const files = t => [...Array(114).keys()].flatMap(i => ['/mushaf/q/' + (i + 1) + '.json', '/mushaf/i/' + (i + 1) + '.json', '/quran-tr/' + t.slug + '/' + (i + 1) + '.json', ...(D.tafsir[t.slug] ? ['/quran-tr/' + D.tafsir[t.slug] + '/' + (i + 1) + '.json'] : [])])
     .concat('/maani/data/t/' + t.slug + '.json?v=1', '/mushaf/uthmanic_hafs_v22.ttf', '/prayer/cities.json');
@@ -550,6 +549,7 @@
     strip: () => { st.set('strip', st.get('strip', '1') === '1' ? '0' : '1'); render(); }, shape: v => { st.set('line', v); render(); },
     method: () => { const m = methods(); choose(T('calc_method'), m.map(x => [x[1]]), m.findIndex(x => x[0] === st.get('method', 'auto')), i => { st.set('method', m[i][0]); render(); }); },
     hijri: () => choose(T('hijri_adjust'), [-2, -1, 0, 1, 2].map(d => [signed(d)]), (+st.get('hijri', 0) || 0) + 2, i => { st.set('hijri', i - 2); render(); }), install,
+    apps: () => { open('/apps.html?l=' + (['as', 'si'].includes(lang) ? 'en' : lang), '_blank'); }, // صفحة الموقع بـ44 لغة، وليست فيها الآسامية والسنهالية
     about: () => { const d = dialog(`<h3><span>${esc(T('about'))}</span>${X}</h3><div class="tx2">${esc(T('about_body'))}</div>`); return d; }, privacy: () => { open('/privacy.html#maani' + (ar() ? '' : '-' + lang), '_blank'); }
   };
   app.addEventListener('click', e => { if (!e.target.closest('.zoom') && !e.target.closest('[data-act=zoom]')) $$('.zoom').forEach(x => x.remove()); const b = e.target.closest('[data-act]'); if (b && A[b.dataset.act] && b.dataset.act !== 'retry') A[b.dataset.act](b.dataset.v); });
@@ -574,7 +574,7 @@
   async function setLang() {
     const alias = { iw: 'he', in: 'id', fil: 'tl' }, fix = x => { x = x.toLowerCase().split('-')[0]; return alias[x] || x; };
     const l = NAMES[st.get('ui', '')] ? st.get('ui') : (navigator.languages || [navigator.language || 'en']).map(fix).find(x => NAMES[x]) || 'en';
-    const o = await json('/maani/i18n/' + l + '.json?v=1'); if (!ARN) ARN = l === 'ar' ? o.n : null;
+    const o = await json('/maani/i18n/' + l + '.json?v=2'); if (!ARN) ARN = l === 'ar' ? o.n : null;
     lang = l; L = o.s; SN = o.n; loc = [l === 'ar' ? 'ar-u-nu-latn' : l === 'tl' ? 'fil' : l, 'en']; num = new Intl.NumberFormat(loc, { useGrouping: false });
     const h = document.documentElement; h.lang = l; h.dir = RTL.includes(l) ? 'rtl' : 'ltr'; face(); document.title = L.app_name;
     $('meta[name=apple-mobile-web-app-title]').content = L.app_name; $('meta[name=description]').content = L.tagline;
@@ -591,7 +591,14 @@
     P = new window.MaaniPlayer({ epoch: Date.parse(D.epoch), sources, onState: () => { refresh(); state(); }, onLost: () => offA.failed(), onOk: () => offA.clear(),
       onEnd: (t, n, full) => { if (full) { const h = heard(t.slug); st.set('heard.' + t.slug, h.slice(0, n - 1) + '1' + h.slice(n)); const x = $(`.sura[data-n="${n}"] .go`); if (x && cur() === t && !$('.ok', x)) x.insertAdjacentHTML('beforeend', `<span class="ok">${icon('check')}</span>`); } savePos(); media(); } });
     P.setRate(1); onRoute();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/maani/sw.js', { scope: '/maani/' }).catch(() => {});
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/maani/sw.js', { scope: '/maani/' }).catch(() => {});
+      // أول زيارة: ما حُمّل قبل أن يعمل عامل الخدمة (لغة الواجهة وخطها) يُحفظ الآن، فتفتح الصفحة بلا إنترنت من الزيارة الثانية
+      if (!navigator.serviceWorker.controller && window.caches) navigator.serviceWorker.ready.then(async () => {
+        const c = await caches.open('maani-run-v1');
+        for (const { name: u } of performance.getEntriesByType('resource')) if (u.startsWith(location.origin) && /\/(maani|mushaf|quran-tr|fonts)\//.test(u) && !await caches.match(u)) await c.add(u).catch(() => {});
+      }).catch(() => {});
+    }
     if (cities === null && route !== '') json('/prayer/cities.json').then(o => { cities = o; if (route === 'settings') render(); }).catch(() => {});
     window.maani = { P, D };
   }

@@ -45,10 +45,11 @@ def install(l):
     return {k: t[k] for k in INST}
 
 
+apps = load(A, 'apps.json')['title']
 RTL = ('ar', 'fa', 'he', 'ps', 'ur')
 for l, v in S.items():
     assert len(v) == len(keys) and len(names[l]) == 114, l
-    s = dict(zip(keys, v)); s.update(install(l))
+    s = dict(zip(keys, v)); s.update(install(l)); s['apps'] = apps.get(l, apps['en'])  # عنوان «تطبيقات ترتيل» كما في التطبيق
     save('i18n/%s.json' % l, {'s': s, 'n': names[l]})
     save('i18n/%s.webmanifest' % l, {
         'id': '/maani/', 'name': s['app_name'], 'short_name': s['app_name'], 'description': s['tagline'], 'lang': l, 'dir': 'rtl' if l in RTL else 'ltr',

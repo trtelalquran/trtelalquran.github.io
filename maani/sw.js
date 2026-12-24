@@ -3,7 +3,7 @@
    - المصحف والمعاني والخطوط والتوقيت: من المحفوظ أولًا. وما حفظه المستخدم بطلبه (maani-keep) لا يُمس.
    - الصوت لا يمر من هنا أبدًا. أسماء المخازن بلا البادئة trtel- لأن عامل الموقع ينظّف ما يبدأ بها. */
 const RUN = 'maani-run-v1', KEEP = 'maani-keep-v1';
-const CORE = ['/maani/', '/maani/app.css?v=1', '/maani/app.js?v=1', '/maani/player.js?v=1', '/maani/data/app.json?v=1', '/maani/icons/192.png', '/prayer/core.js?v=1', '/prayer/cities.json',
+const CORE = ['/maani/', '/maani/app.css?v=2', '/maani/app.js?v=2', '/maani/player.js?v=1', '/maani/data/app.json?v=1', '/maani/icons/192.png', '/prayer/core.js?v=1', '/prayer/cities.json',
   '/fonts/fonts.css?v=20261220', '/mushaf/meta.json', '/mushaf/uthmanic_hafs_v22.ttf', '/mushaf/q/50.json', '/mushaf/i/50.json', '/mushaf/q/17.json', '/mushaf/i/17.json', '/app/audio-sources.json']; // سورتا ق والإسراء: لتجد شاشة الانقطاع آية
 self.addEventListener('install', e => e.waitUntil(caches.open(RUN).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('maani-') && k !== RUN && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())));
