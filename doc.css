@@ -6,6 +6,12 @@
 :root[data-theme="dark"]{--bg:#0f1a26;--bg2:#17283b;--ink:#e9e2d0;--mut:#8fa3b8;--gold:#c9a35a;--line:#23344a;--rec:#c9a35a;--panel:#0c1520;--on:#c9a35a;--on-ink:#0f1a26;--ok:#5cc38a;--bad:#ff8a73;color-scheme:dark}
 :root[data-skin="blue"]{--bg:#e4edf6;--bg2:#f3f7fb;--ink:#13243a;--mut:#56677c;--gold:#4a86b8;--line:#c5d6e8;--rec:#2f5f8f;--panel:#f4f8fc;--on:#2f5f8f;--on-ink:#fff;--ok:#2e7d4f;--bad:#b3412f}
 :root[data-skin="black"]{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--rec:#d8d8d8;--panel:#070707;--on:#e2e2e2;--on-ink:#000;--ok:#9ad3b0;--bad:#f0a08f}
+/* مظاهر التطبيقات الأخرى: ?t=<المظهر> في رابط apps.html وprivacy.html، فتفتح الصفحة بمظهر التطبيق الذي فُتحت منه (2026-12-25) */
+:root[data-app]{--display:var(--body)}
+:root[data-app="light"]{--bg:#F6F1E6;--bg2:#EFE8D8;--ink:#1C2536;--mut:#5F6B7E;--gold:#8A6A1F;--line:#CDBB8C;--rec:#8A6A1F;--panel:#fff;--on:#8A6A1F;--on-ink:#fff}
+:root[data-app="navy"]{--bg:#0F1F36;--bg2:#132540;--ink:#F5EFE2;--mut:#A9B4C6;--gold:#D4B26A;--line:#6B5A35;--rec:#D4B26A;--panel:#182B4A;--on:#D4B26A;--on-ink:#0F1F36}
+:root[data-app="black"]{--bg:#000;--bg2:#0A0A0A;--ink:#EDE7DA;--mut:#9A9A9A;--gold:#D4B26A;--line:#5A4B2A;--rec:#D4B26A;--panel:#121212;--on:#D4B26A;--on-ink:#000}
+:root[data-app="green"]{--bg:#0E2A22;--bg2:#123128;--ink:#F2EFE4;--mut:#A8BCB2;--gold:#D4B26A;--line:#6B5A35;--rec:#D4B26A;--panel:#17392F;--on:#D4B26A;--on-ink:#0E2A22}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 var(--body);-webkit-text-size-adjust:100%}
 :root[data-skin="blue"] body{background:linear-gradient(160deg,#d6e4f2,#eef3f8) fixed}

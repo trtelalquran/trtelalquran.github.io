@@ -501,7 +501,8 @@
     const th = st.get('theme', 'light'), on = st.get('strip', '1') === '1', ln = st.get('line', '0') === '1', M = st.get('method', 'auto');
     return `<div class="set">${(prompt || ios) && !alone() ? it('install', T('instIosA')) : ''}${it('listen', T('listen_lang'), t.native)}<p class="cr">${esc(credit(t))}</p>${window.caches ? it('save', T('save_offline'), '', [t.native, T('meanings'), D.tafsir[t.slug] && T('tafsir')].filter(Boolean).join(' · ')) : ''}
       ${it('uilang', T('app_lang'), NAMES[visit || st.get('ui', '')] || T('lang_auto'))}<div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" data-theme="${k}" class="${k === th ? 'cur' : ''}" aria-pressed="${k === th}"><i></i>${esc(T('th_' + k))}</button>`).join('')}</div>
-      ${fontOf(lang) ? it('font', T('font'), T(st.get('font', '1') === '1' ? 'font_app' : 'font_phone')) : ''}${it('strip', T('prayer_strip'), on ? '✓' : '—')}
+      ${fontOf(lang) ? `<div class="lb">${esc(T('font'))}</div><div class="fo">${[['1', 'font_app', fontOf(lang)], ['0', 'font_phone', 'sys']].map(([v, k, f]) => `<button data-act="font" data-v="${v}" data-f="${f}" class="${st.get('font', '1') === v ? 'cur' : ''}" aria-pressed="${st.get('font', '1') === v}">${esc(T(k))}</button>`).join('')}</div>` : ''}
+      <button class="it" data-act="strip" role="switch" aria-checked="${on}"><span>${esc(T('prayer_strip'))}</span><i class="sw"></i></button>
       ${on ? `<div class="shape">${[0, 1].map(l => `<button data-act="shape" data-v="${l}" class="${l ? 'l' : ''} ${ln === !!l ? 'cur' : ''}" aria-label="${esc(T('prayer_strip'))} ${l + 1}" aria-pressed="${ln === !!l}">${[0, 1, 2, 3].map(i => `<span class="${l ? i === 1 ? 'on' : i ? '' : 'past' : ''}">${l ? '<span class="dot"></span>' : ''}</span>`).join('')}</button>`).join('')}</div>
       ${it('city', T('city'), cities ? city().name : '')}${it('method', T('calc_method'), (methods().find(x => x[0] === M) || [])[1])}${it('hijri', T('hijri_adjust'), signed(+st.get('hijri', 0) || 0))}` : ''}${it('apps', T('apps'))}${it('about', T('about'))}${it('privacy', T('privacy'))}</div>`;
   }
@@ -550,12 +551,12 @@
     prev: () => { if (readSurah > 1) { follow = false; openSurah(readSurah - 1); } }, next: () => { if (readSurah < 114) { follow = false; openSurah(readSurah + 1); } },
     tafsir: () => { st.set('tafsir', st.get('tafsir', '1') === '1' ? '0' : '1'); const b = $('.tf'), on = st.get('tafsir') === '1'; b.classList.toggle('cur', on); b.setAttribute('aria-pressed', on); drawAyat(); follower(); }, playsura: () => { follow = true; start('sura', cur(), readSurah); },
     sharesura: () => { const t = cur(), n = String(readSurah).padStart(3, '0'); send({ text: name(readSurah) + ' · ' + t.native + '\n' + sources(t)[0].replace('{slug}', t.slug).replace('{iso}', t.iso).replace(/\{[sn]\}/, n) + '\n' + T('source_line') }); },
-    ayah: v => ayahMenu(+v), save: () => save(cur()), theme: v => { st.set('theme', v); theme(); render(); }, font: () => { st.set('font', st.get('font', '1') === '1' ? '0' : '1'); face(); render(); },
+    ayah: v => ayahMenu(+v), save: () => save(cur()), theme: v => { st.set('theme', v); theme(); render(); }, font: v => { st.set('font', v); face(); render(); },
     strip: () => { st.set('strip', st.get('strip', '1') === '1' ? '0' : '1'); render(); }, shape: v => { st.set('line', v); render(); },
     method: () => { const m = methods(); choose(T('calc_method'), m.map(x => [x[1]]), m.findIndex(x => x[0] === st.get('method', 'auto')), i => { st.set('method', m[i][0]); render(); }); },
     hijri: () => choose(T('hijri_adjust'), [-2, -1, 0, 1, 2].map(d => [signed(d)]), (+st.get('hijri', 0) || 0) + 2, i => { st.set('hijri', i - 2); render(); }), install,
-    apps: () => { open('/apps.html?l=' + (['as', 'si'].includes(lang) ? 'en' : lang), '_blank'); }, // صفحة الموقع بـ44 لغة، وليست فيها الآسامية والسنهالية
-    about: () => { const d = dialog(`<h3><span>${esc(T('about'))}</span>${X}</h3><div class="tx2">${esc(T('about_body'))}</div>`); return d; }, privacy: () => { open('/privacy.html#maani' + (ar() ? '' : '-' + lang), '_blank'); }
+    apps: () => { open('/apps.html?t=' + skin() + '&l=' + (['as', 'si'].includes(lang) ? 'en' : lang), '_blank'); }, // صفحة الموقع بـ44 لغة، وليست فيها الآسامية والسنهالية
+    about: () => { const d = dialog(`<h3><span>${esc(T('about'))}</span>${X}</h3><div class="tx2">${esc(T('about_body'))}</div>`); return d; }, privacy: () => { open('/privacy.html?t=' + skin() + '#maani' + (ar() ? '' : '-' + lang), '_blank'); }
   };
   app.addEventListener('click', e => { if (!e.target.closest('.zoom') && !e.target.closest('[data-act=zoom]')) $$('.zoom').forEach(x => x.remove()); const b = e.target.closest('[data-act]'); if (b && A[b.dataset.act] && b.dataset.act !== 'retry') A[b.dataset.act](b.dataset.v); });
   addEventListener('keydown', e => {
@@ -571,7 +572,9 @@
   let lastW = innerWidth, rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.activeElement && document.activeElement.matches('dialog input')) return; if ((lastW >= 900) !== wide()) { lastW = innerWidth; onRoute(); } else if (book) book.fit(); }, 150); });
 
   // ───── اللغة والمظهر والبداية ─────
-  function theme() { const k = THEMES[st.get('theme')] ? st.get('theme') : 'light'; document.documentElement.dataset.theme = k; $('meta[name=theme-color]').content = THEMES[k]; }
+  /* صفحتا التطبيقات والخصوصية تأخذان المظهر من ?t= (ألوانه في doc.css) */
+  function skin() { return THEMES[st.get('theme')] ? st.get('theme') : 'light'; }
+  function theme() { const k = skin(); document.documentElement.dataset.theme = k; $('meta[name=theme-color]').content = THEMES[k]; }
   function face() { document.documentElement.dataset.f = st.get('font', '1') === '1' && fontOf(lang) || 'sys'; }
   const BOT = /bot|crawl|spider|slurp|google-|preview|lighthouse/i.test(navigator.userAgent);
   let ARN, linked = false, visit = null; try { visit = sessionStorage.getItem('maani.lang'); } catch (e) {}
