@@ -200,7 +200,10 @@
     }
   };
 
+  // النص العربي الثابت في الصفحة (يكتبه build_web.py في index.html)، يُقرأ منها حتى لا يتكرر
+  const TITLE_AR = document.title, DESC_AR = (document.querySelector('meta[name=description]') || {}).content || '';
   window.SalahWeb = {
+    bot: /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent),
     init(api) { A = api; },
     async lang(l) {
       if (!STR) {
@@ -210,6 +213,13 @@
       L = l; S = STR[l] || STR.en; digits = null;
       const link = document.querySelector('link[rel=manifest]'); if (link) link.href = l === 'ar' ? 'manifest.webmanifest' : 'manifest.en.webmanifest';
       const m = document.querySelector('meta[name=apple-mobile-web-app-title]'); if (m) m.content = document.title;
+      // العنوان والوصف بلغة الواجهة، من نصوصها نفسها (2026-12-24)
+      const u = A.ui, set = (q, v) => { const e = document.querySelector(q); if (e) e.content = v; };
+      const title = l === 'ar' ? TITLE_AR : u('app') + ': ' + u('tagline');
+      const desc = l === 'ar' ? DESC_AR : [u('tagline'), u('wudu_sub'), u('salah_sub'), u('rakat_sub')].join(' · ');
+      document.title = title;
+      set('meta[name=description]', desc); set('meta[property="og:title"]', title); set('meta[property="og:description"]', desc);
+      set('meta[name="twitter:title"]', title); set('meta[name="twitter:description"]', desc);
       keep(l);
     },
     page(p) { if (p === 'prayer') { prayer(); return true; } clearInterval(timer); if (p === 'city') { pickCity(); return true; } return false; },

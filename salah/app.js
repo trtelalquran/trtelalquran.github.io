@@ -19,6 +19,8 @@
   function pickLang() {
     const saved = store.get('lang', null);
     if (saved && LANGS.includes(saved)) return saved;
+    // نسخة الويب: محركات البحث ترى العربية على الرابط الأساسي، ولا تتبدل اللغة لها تلقائيًا (كموقع ترتيل)
+    if (WEB && WEB.bot && !qs.get('lang')) return 'ar';
     const sys = (qs.get('lang') || navigator.language || 'ar').toLowerCase();
     // رموز النظام القديمة والبديلة
     const b0 = sys.split('-')[0], base = { iw: 'he', in: 'id', fil: 'tl' }[b0] || b0;
