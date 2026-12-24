@@ -4,7 +4,7 @@
    - الصفحة تُحفظ بعنوان المجلد لا index.html، وبلا أثر التحويل (بعض المضيفين يحوّل index.html إلى المجلد،
      والمتصفح يرفض فتح صفحة من رد محفوظ جاء بعد تحويل).
    الاسم لا يبدأ بـtrtel- حتى لا يحذفه عامل خدمة موقع ترتيل. */
-const CACHE = 'basir-v1';
+const CACHE = 'basir-v2';
 const BASE = new URL('./', self.location).href, SITE = new URL('../', self.location).href;
 const CORE = ['', 'basir.css', 'basir.js', 'manifest.webmanifest', 'icon-192.png', '../mushaf/meta.json', '../app/audio-sources.json'];
 const KEEP = [BASE, SITE + 'mushaf/meta.json', SITE + 'mushaf/i/', SITE + 'mushaf/t/', SITE + 'quran-tr/', SITE + 'app/audio-sources.json'];
