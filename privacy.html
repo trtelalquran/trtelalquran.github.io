@@ -3,7 +3,7 @@
 <script>/* ثيم الموقع (2026-12-21): من الصفحة الأم داخل التبويب، أو من التطبيق الذي فتحها (?t=)، أو من اختيار الزائر */
 (function(){var d=document.documentElement,t;try{var p=parent!==window&&parent.document.documentElement;
   if(p){d.classList.add('inf');if(p.dataset.theme)d.dataset.theme=p.dataset.theme;if(p.dataset.skin)d.dataset.skin=p.dataset.skin;return;}
-  var q=/[?&]t=(light|navy|black|green)(&|$)/.exec(location.search);if(q){d.dataset.theme=q[1]==='light'?'light':'dark';d.dataset.app=q[1];return;}
+  var q=/[?&]t=(light|navy|black|green|kids|dream|salah(?:-kid)?(?:-dark)?|basir-[012]|wamda-[1-6])(&|$)/.exec(location.search);if(q){d.dataset.theme=/^(light|kids|salah|salah-kid|basir-2|wamda-[134])$/.test(q[1])?'light':'dark';d.dataset.app=q[1];return;}
   t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':'dark');}catch(e){t='dark';}
   d.dataset.theme=t==='dark'||t==='black'?'dark':'light';if(t==='blue'||t==='black')d.dataset.skin=t;})();
 </script>

@@ -28,8 +28,8 @@ page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta property="og:title" content="{e(ar["title"])}"><meta property="og:description" content="{e(desc("ar"))}"><meta property="og:image" content="https://trtel.vip/logo1200.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <script>(function(){{var d=document.documentElement,t;try{{t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}}catch(e){{t='dark';}}
-  d.dataset.theme=t==='dark'||t==='black'?'dark':'light';var q=/[?&]t=(light|navy|black|green)(&|$)/.exec(location.search);
-  if(q){{d.dataset.theme=q[1]==='light'?'light':'dark';d.dataset.app=q[1];}}else if(t==='blue'||t==='black')d.dataset.skin=t;
+  d.dataset.theme=t==='dark'||t==='black'?'dark':'light';var q=/[?&]t=(light|navy|black|green|kids|dream|salah(?:-kid)?(?:-dark)?|basir-[012]|wamda-[1-6])(&|$)/.exec(location.search);
+  if(q){{d.dataset.theme=/^(light|kids|salah|salah-kid|basir-2|wamda-[134])$/.test(q[1])?'light':'dark';d.dataset.app=q[1];}}else if(t==='blue'||t==='black')d.dataset.skin=t;
   if(/[?&]s=hw(&|$)/.test(location.search))d.classList.add('hw');}})();</script>
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet"><link href="doc.css?v=2" rel="stylesheet">
 <style>
