@@ -563,7 +563,25 @@
 
   // ---------- البداية ----------
   // عامل الخدمة: ليفتح الموقع بلا إنترنت بعد زيارة واحدة (التلاوات تبقى من الإنترنت)
-  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+  // ما جُلب قبل أن يتسلّم العامل الصفحة (ملف اللغة وبيانات المصحف في الزيارة الأولى) لا يمر منه، فتُرسل له عناوينه ليحفظها
+  function warm() {
+    try {
+      var sw = navigator.serviceWorker.controller, urls = Object.keys(jsonCache).map(function (u) { return new URL(u, location.href).href; });
+      if (!sw) return;
+      if (!T[lang]) urls.push(new URL('i18n/' + lang + '.json', location.href).href);
+      sw.postMessage({ keep: urls });
+    } catch (e) {}
+  }
+  if ('serviceWorker' in navigator) {
+    try {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (navigator.serviceWorker.controller) warm();
+        else if (reg.active) { try { reg.active.postMessage({ keep: Object.keys(jsonCache).concat(T[lang] ? [] : ['i18n/' + lang + '.json']).map(function (u) { return new URL(u, location.href).href; }) }); } catch (e) {} }
+      }).catch(function () {});
+      navigator.serviceWorker.addEventListener('controllerchange', warm);
+    } catch (e) {}
+  }
   Promise.all([getJSON('../mushaf/meta.json'), loadSources(), loadLang()]).then(function (res) {
     M = res[0];
     if (!(P.s >= 1 && P.s <= 114 && P.a >= 1 && P.a <= count(P.s))) { P.s = 1; P.a = 1; }

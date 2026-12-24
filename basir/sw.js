@@ -34,3 +34,15 @@ self.addEventListener('fetch', e => {
       return res;
     }).catch(() => c.match(key).then(hit => hit || Response.error()))));
 });
+
+// الصفحة ترسل عناوين ما جلبته قبل تسلّم العامل (الزيارة الأولى) ليُحفظ: ملف اللغة وبيانات المصحف
+self.addEventListener('message', e => {
+  const list = e.data && e.data.keep;
+  if (!Array.isArray(list)) return;
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(list.slice(0, 40).map(u => {
+    let url; try { url = new URL(u); } catch (x) { return null; }
+    const key = url.origin + url.pathname;
+    if (url.origin !== self.location.origin || !KEEP.some(p => key.startsWith(p))) return null;
+    return c.match(key).then(hit => hit || fetch(key).then(r => r.status === 200 && r.type === 'basic' ? c.put(key, plain(r)) : null)).catch(() => {});
+  }))));
+});
