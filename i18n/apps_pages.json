@@ -1,0 +1,304 @@
+{
+ "_note": "نصوص الصفحات التعريفية لمواقع التطبيقات (2026-12-24): open زر الفتح، والبقية لبصير. بقية نصوص الصفحات من ملفات التطبيقات المعتمدة. ترجمة ثم مراجع ثانٍ.",
+ "en": {
+  "open": "Open",
+  "b1": "Works with the VoiceOver and TalkBack screen readers. Every verse is a recorded recitation, never a synthetic voice.",
+  "b2": "Choose a surah, juz or page, repeat each verse to memorize it, and slow the recitation down. It remembers where you stopped.",
+  "b3": "Basir's interface is currently in Arabic and English.",
+  "free": "Free, with no ads, no accounts and no data collection."
+ },
+ "am": {
+  "open": "ክፈት",
+  "b1": "ከVoiceOver እና TalkBack የስክሪን አንባቢዎች ጋር ይሠራል። እያንዳንዱ አንቀጽ በተቀዳ የሰው ቂርአት ይሰማል፤ በፍጹም በሰው ሠራሽ ድምፅ አይደለም።",
+  "b2": "ሱራ፣ ጁዝ ወይም ገጽ ይምረጡ፤ በቃል ለመያዝ እያንዳንዱን አንቀጽ ይድገሙ፤ የቂርአቱንም ፍጥነት ይቀንሱ። ያቆሙበትን ቦታ ያስታውሳል።",
+  "b3": "የBasir በይነገጽ በአሁኑ ጊዜ በዓረብኛ እና በእንግሊዝኛ ነው።",
+  "free": "ነጻ ነው፤ ማስታወቂያ፣ መለያና መረጃ መሰብሰብ የለውም።"
+ },
+ "az": {
+  "open": "Aç",
+  "b1": "VoiceOver və TalkBack ekran oxuyucuları ilə işləyir. Hər ayə süni səslə deyil, səsi yazılmış tilavətlə səslənir.",
+  "b2": "Surə, cüz və ya səhifə seçin, əzbərləmək üçün hər ayəni təkrarlayın və tilavəti yavaşladın. Dayandığınız yer yadda saxlanılır.",
+  "b3": "Basir interfeysi hazırda ərəb və ingilis dillərindədir.",
+  "free": "Pulsuzdur: reklamsız, hesabsız və məlumat toplamadan."
+ },
+ "bg": {
+  "open": "Отваряне",
+  "b1": "Работи с екранните четци VoiceOver и TalkBack. Всеки аят е записана рецитация, никога синтетичен глас.",
+  "b2": "Изберете сура, джуз или страница, повтаряйте всеки аят, за да го наизустите, и забавяйте рецитацията. Запомня се докъде сте стигнали.",
+  "b3": "Интерфейсът на Basir засега е на арабски и английски.",
+  "free": "Безплатно, без реклами, без профили и без събиране на данни."
+ },
+ "bn": {
+  "open": "খুলুন",
+  "b1": "VoiceOver ও TalkBack স্ক্রিন রিডারের সাথে কাজ করে। প্রতিটি আয়াত রেকর্ড করা তিলাওয়াতে শোনা যায়, কখনোই কৃত্রিম কণ্ঠে নয়।",
+  "b2": "সূরা, পারা বা পৃষ্ঠা বেছে নিন, মুখস্থ করতে প্রতিটি আয়াত বারবার শুনুন এবং তিলাওয়াতের গতি কমান। কোথায় থেমেছিলেন তা মনে রাখে।",
+  "b3": "Basir-এর ইন্টারফেস আপাতত আরবি ও ইংরেজিতে।",
+  "free": "বিনামূল্যে; বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, তথ্য সংগ্রহ নেই।"
+ },
+ "bs": {
+  "open": "Otvori",
+  "b1": "Radi s čitačima ekrana VoiceOver i TalkBack. Svaki ajet je snimljeno učenje, nikada sintetički glas.",
+  "b2": "Izaberite suru, džuz ili stranicu, ponavljajte svaki ajet kako biste ga zapamtili i usporite učenje. Pamti se gdje ste stali.",
+  "b3": "Interfejs aplikacije Basir trenutno je na arapskom i engleskom.",
+  "free": "Besplatno, bez reklama, bez korisničkih računa i bez prikupljanja podataka."
+ },
+ "de": {
+  "open": "Öffnen",
+  "b1": "Funktioniert mit den Screenreadern VoiceOver und TalkBack. Jeder Vers ist eine aufgenommene Rezitation, nie eine synthetische Stimme.",
+  "b2": "Wählen Sie Sure, Dschuz oder Seite, wiederholen Sie jeden Vers zum Auswendiglernen und verlangsamen Sie die Rezitation. Die Stelle, an der Sie aufgehört haben, bleibt gespeichert.",
+  "b3": "Die Oberfläche von Basir gibt es derzeit auf Arabisch und Englisch.",
+  "free": "Kostenlos, ohne Werbung, ohne Konten und ohne Datenerfassung."
+ },
+ "el": {
+  "open": "Άνοιγμα",
+  "b1": "Λειτουργεί με τους αναγνώστες οθόνης VoiceOver και TalkBack. Κάθε στίχος είναι ηχογραφημένη απαγγελία, ποτέ συνθετική φωνή.",
+  "b2": "Επιλέξτε σούρα, τζουζ ή σελίδα, επαναλάβετε κάθε στίχο για απομνημόνευση και επιβραδύνετε την απαγγελία. Θυμάται πού σταματήσατε.",
+  "b3": "Το περιβάλλον του Basir είναι προς το παρόν στα αραβικά και στα αγγλικά.",
+  "free": "Δωρεάν, χωρίς διαφημίσεις, χωρίς λογαριασμούς και χωρίς συλλογή δεδομένων."
+ },
+ "es": {
+  "open": "Abrir",
+  "b1": "Funciona con los lectores de pantalla VoiceOver y TalkBack. Cada aleya es una recitación grabada, nunca una voz sintética.",
+  "b2": "Elija una sura, un juz o una página, repita cada aleya para memorizarla y ralentice la recitación. Recuerda dónde se detuvo.",
+  "b3": "Por ahora, la interfaz de Basir está en árabe e inglés.",
+  "free": "Gratis, sin anuncios, sin cuentas y sin recopilación de datos."
+ },
+ "fa": {
+  "open": "باز کردن",
+  "b1": "با صفحه‌خوان‌های VoiceOver و TalkBack کار می‌کند. هر آیه با تلاوت ضبط‌شده پخش می‌شود، نه با صدای مصنوعی.",
+  "b2": "سوره، جزء یا صفحه را انتخاب کنید، هر آیه را برای حفظ تکرار کنید و سرعت تلاوت را کم کنید. جایی که متوقف شده‌اید به خاطر سپرده می‌شود.",
+  "b3": "رابط کاربری Basir فعلاً به عربی و انگلیسی است.",
+  "free": "رایگان، بدون تبلیغات، بدون حساب کاربری و بدون جمع‌آوری داده."
+ },
+ "fr": {
+  "open": "Ouvrir",
+  "b1": "Fonctionne avec les lecteurs d'écran VoiceOver et TalkBack. Chaque verset est une récitation enregistrée, jamais une voix de synthèse.",
+  "b2": "Choisissez une sourate, un juz ou une page, répétez chaque verset pour le mémoriser et ralentissez la récitation. L'endroit où vous vous êtes arrêté est mémorisé.",
+  "b3": "L'interface de Basir est pour l'instant en arabe et en anglais.",
+  "free": "Gratuit, sans publicité, sans compte et sans collecte de données."
+ },
+ "ha": {
+  "open": "Buɗe",
+  "b1": "Yana aiki da masu karanta allo na VoiceOver da TalkBack. Kowace aya karatu ne da aka naɗa, ba muryar na'ura ba.",
+  "b2": "Zaɓi sura, juz'i ko shafi, maimaita kowace aya don haddacewa, kuma ka rage saurin karatun. Yana tuna inda ka tsaya.",
+  "b3": "A yanzu fuskar Basir tana cikin Larabci da Turanci ne.",
+  "free": "Kyauta ne, babu tallace-tallace, babu asusu, babu tattara bayanai."
+ },
+ "he": {
+  "open": "פתיחה",
+  "b1": "פועל עם קוראי המסך VoiceOver ו-TalkBack. כל פסוק הוא קריאה מוקלטת, לעולם לא קול סינתטי.",
+  "b2": "בחרו סורה, ג'וזא או עמוד, חזרו על כל פסוק כדי לשנן אותו והאטו את הקריאה. המקום שבו עצרתם נשמר.",
+  "b3": "הממשק של Basir זמין כרגע בערבית ובאנגלית.",
+  "free": "חינם, ללא פרסומות, ללא חשבונות וללא איסוף נתונים."
+ },
+ "hi": {
+  "open": "खोलें",
+  "b1": "VoiceOver और TalkBack स्क्रीन रीडर के साथ काम करता है। हर आयत रिकॉर्ड की हुई तिलावत में सुनाई देती है, कभी कृत्रिम आवाज़ में नहीं।",
+  "b2": "सूरत, पारा या पृष्ठ चुनें, याद करने के लिए हर आयत दोहराएँ और तिलावत की गति धीमी करें। आप जहाँ रुके थे, वह जगह याद रहती है।",
+  "b3": "Basir का इंटरफ़ेस फ़िलहाल अरबी और अंग्रेज़ी में है।",
+  "free": "मुफ़्त: न विज्ञापन, न खाता, न डेटा संग्रह।"
+ },
+ "hr": {
+  "open": "Otvori",
+  "b1": "Radi s čitačima zaslona VoiceOver i TalkBack. Svaki ajet je snimljeno učenje, nikada sintetički glas.",
+  "b2": "Odaberite suru, džuz ili stranicu, ponavljajte svaki ajet kako biste ga zapamtili i usporite učenje. Pamti se gdje ste stali.",
+  "b3": "Sučelje aplikacije Basir trenutačno je na arapskom i engleskom.",
+  "free": "Besplatno, bez oglasa, bez korisničkih računa i bez prikupljanja podataka."
+ },
+ "id": {
+  "open": "Buka",
+  "b1": "Bekerja dengan pembaca layar VoiceOver dan TalkBack. Setiap ayat adalah rekaman bacaan qari, bukan suara sintetis.",
+  "b2": "Pilih surah, juz, atau halaman, ulangi setiap ayat untuk menghafalnya, dan perlambat bacaan. Posisi terakhir Anda tersimpan.",
+  "b3": "Antarmuka Basir saat ini tersedia dalam bahasa Arab dan Inggris.",
+  "free": "Gratis, tanpa iklan, tanpa akun, dan tanpa pengumpulan data."
+ },
+ "it": {
+  "open": "Apri",
+  "b1": "Funziona con gli screen reader VoiceOver e TalkBack. Ogni versetto è una recitazione registrata, mai una voce sintetica.",
+  "b2": "Scegli una sura, un juz o una pagina, ripeti ogni versetto per memorizzarlo e rallenta la recitazione. Ricorda il punto in cui ti sei fermato.",
+  "b3": "Per ora l'interfaccia di Basir è in arabo e in inglese.",
+  "free": "Gratis, senza pubblicità, senza account e senza raccolta di dati."
+ },
+ "ja": {
+  "open": "開く",
+  "b1": "スクリーンリーダーの VoiceOver と TalkBack に対応しています。どのアーヤも録音された読誦で、合成音声は使いません。",
+  "b2": "章、ジュズ、ページを選び、暗記のために各アーヤをくり返したり、読誦をゆっくりにしたりできます。前回止めた場所も記憶されます。",
+  "b3": "Basir の画面は現在、アラビア語と英語に対応しています。",
+  "free": "無料。広告なし、アカウントなし、データ収集なし。"
+ },
+ "kk": {
+  "open": "Ашу",
+  "b1": "VoiceOver және TalkBack экран оқу құралдарымен жұмыс істейді. Әр аят жасанды дауыспен емес, жазып алынған қырағатпен естіледі.",
+  "b2": "Сүрені, пәраны немесе бетті таңдаңыз, жаттау үшін әр аятты қайталаңыз және қырағатты баяулатыңыз. Тоқтаған жеріңіз сақталады.",
+  "b3": "Basir интерфейсі қазір араб және ағылшын тілдерінде.",
+  "free": "Тегін: жарнамасыз, тіркелгісіз және дерек жинамайды."
+ },
+ "ko": {
+  "open": "열기",
+  "b1": "VoiceOver와 TalkBack 화면 낭독기에서 작동합니다. 모든 구절은 합성 음성이 아니라 녹음된 낭송으로 들려줍니다.",
+  "b2": "수라, 주즈 또는 페이지를 고르고, 암기를 위해 구절마다 반복하고, 낭송 속도를 늦출 수 있습니다. 멈춘 위치도 기억합니다.",
+  "b3": "Basir의 화면은 현재 아랍어와 영어로 제공됩니다.",
+  "free": "무료이며 광고, 계정, 데이터 수집이 없습니다."
+ },
+ "mk": {
+  "open": "Отвори",
+  "b1": "Работи со читачите на екран VoiceOver и TalkBack. Секој ајет е снимено учење, никогаш синтетички глас.",
+  "b2": "Изберете сура, џуз или страница, повторувајте го секој ајет за да го запаметите и забавете го учењето. Се памети каде сте застанале.",
+  "b3": "Интерфејсот на Basir засега е на арапски и англиски.",
+  "free": "Бесплатно, без реклами, без кориснички сметки и без собирање податоци."
+ },
+ "ml": {
+  "open": "തുറക്കുക",
+  "b1": "VoiceOver, TalkBack എന്നീ സ്ക്രീൻ റീഡറുകൾക്കൊപ്പം പ്രവർത്തിക്കും. ഓരോ ആയത്തും റെക്കോർഡ് ചെയ്ത പാരായണമാണ്; കൃത്രിമ ശബ്ദമല്ല.",
+  "b2": "സൂറത്തോ ജുസ്ഓ പേജോ തിരഞ്ഞെടുക്കുക, മനഃപാഠമാക്കാൻ ഓരോ ആയത്തും ആവർത്തിക്കുക, പാരായണത്തിന്റെ വേഗം കുറയ്ക്കുക. നിർത്തിയ സ്ഥലം ഓർത്തുവയ്ക്കും.",
+  "b3": "Basir-ന്റെ ഇന്റർഫേസ് ഇപ്പോൾ അറബിയിലും ഇംഗ്ലീഷിലുമാണ്.",
+  "free": "സൗജന്യം; പരസ്യങ്ങളില്ല, അക്കൗണ്ടുകളില്ല, വിവരശേഖരണമില്ല."
+ },
+ "ms": {
+  "open": "Buka",
+  "b1": "Berfungsi dengan pembaca skrin VoiceOver dan TalkBack. Setiap ayat ialah rakaman bacaan qari, bukan suara sintetik.",
+  "b2": "Pilih surah, juzuk atau halaman, ulang setiap ayat untuk menghafalnya, dan perlahankan bacaan. Tempat anda berhenti akan diingati.",
+  "b3": "Antara muka Basir kini dalam bahasa Arab dan Inggeris.",
+  "free": "Percuma, tanpa iklan, tanpa akaun dan tanpa pengumpulan data."
+ },
+ "nl": {
+  "open": "Openen",
+  "b1": "Werkt met de schermlezers VoiceOver en TalkBack. Elk vers is een opgenomen recitatie, nooit een synthetische stem.",
+  "b2": "Kies een soera, juz of pagina, herhaal elk vers om het uit het hoofd te leren en vertraag de recitatie. Er wordt onthouden waar u gestopt bent.",
+  "b3": "De interface van Basir is voorlopig in het Arabisch en Engels.",
+  "free": "Gratis, zonder advertenties, zonder accounts en zonder gegevensverzameling."
+ },
+ "ps": {
+  "open": "پرانیستل",
+  "b1": "د VoiceOver او TalkBack سکرین لوستونکو سره کار کوي. هر آیت په ثبت شوي تلاوت اورېدل کېږي، نه په مصنوعي غږ.",
+  "b2": "سورت، سپاره یا پاڼه وټاکئ، د يادولو لپاره هر آیت تکرار کړئ او تلاوت ورو کړئ. هغه ځای چې تلاوت مو پکې درولی، په یاد ساتل کېږي.",
+  "b3": "د Basir انټرفېس اوس مهال په عربي او انګلیسي دی.",
+  "free": "وړیا، بې اعلانونو، بې حسابونو او بې د معلوماتو راټولولو."
+ },
+ "pt": {
+  "open": "Abrir",
+  "b1": "Funciona com os leitores de tela VoiceOver e TalkBack. Cada versículo é uma recitação gravada, nunca uma voz sintética.",
+  "b2": "Escolha uma surata, um juz ou uma página, repita cada versículo para memorizá-lo e deixe a recitação mais lenta. O ponto em que você parou fica salvo.",
+  "b3": "Por enquanto, a interface do Basir está em árabe e inglês.",
+  "free": "Grátis, sem anúncios, sem contas e sem coleta de dados."
+ },
+ "ro": {
+  "open": "Deschide",
+  "b1": "Funcționează cu cititoarele de ecran VoiceOver și TalkBack. Fiecare verset este o recitare înregistrată, niciodată o voce sintetică.",
+  "b2": "Alegeți o sură, un juz sau o pagină, repetați fiecare verset pentru a-l memora și încetiniți recitarea. Se reține locul în care v-ați oprit.",
+  "b3": "Interfața Basir este deocamdată în arabă și engleză.",
+  "free": "Gratuit, fără reclame, fără conturi și fără colectare de date."
+ },
+ "ru": {
+  "open": "Открыть",
+  "b1": "Работает с программами экранного доступа VoiceOver и TalkBack. Каждый аят звучит в записи чтеца, а не синтетическим голосом.",
+  "b2": "Выберите суру, джуз или страницу, повторяйте каждый аят для заучивания и замедляйте чтение. Место, где вы остановились, сохраняется.",
+  "b3": "Интерфейс Basir пока на арабском и английском языках.",
+  "free": "Бесплатно, без рекламы, без учётных записей и без сбора данных."
+ },
+ "so": {
+  "open": "Fur",
+  "b1": "Waxay la shaqaysaa shaashad-akhriyayaasha VoiceOver iyo TalkBack. Aayad kasta waa tilaawo la duubay, marnaba ma aha cod macmal ah.",
+  "b2": "Dooro suurad, juz' ama bog, ku celi aayad kasta si aad u xafiddo, oo yaree xawaaraha tilaawada. Waxay xasuusataa meesha aad joogsatay.",
+  "b3": "Interface-ka Basir wuxuu hadda ku qoran yahay Carabi iyo Ingiriisi.",
+  "free": "Waa bilaash, ma laha xayeysiis, ma laha akoonno, xogna ma ururiyo."
+ },
+ "sq": {
+  "open": "Hap",
+  "b1": "Punon me lexuesit e ekranit VoiceOver dhe TalkBack. Çdo ajet është recitim i regjistruar, asnjëherë zë sintetik.",
+  "b2": "Zgjidhni një sure, xhuz ose faqe, përsëritni çdo ajet për ta mësuar përmendsh dhe ngadalësoni recitimin. Mbahet mend vendi ku keni ndaluar.",
+  "b3": "Ndërfaqja e Basir është për momentin në arabisht dhe anglisht.",
+  "free": "Falas, pa reklama, pa llogari dhe pa mbledhje të dhënash."
+ },
+ "sr": {
+  "open": "Отвори",
+  "b1": "Ради са читачима екрана VoiceOver и TalkBack. Сваки ајет је снимљено учење, никада синтетички глас.",
+  "b2": "Изаберите суру, џуз или страницу, понављајте сваки ајет како бисте га запамтили и успорите учење. Памти се где сте стали.",
+  "b3": "Интерфејс апликације Basir тренутно је на арапском и енглеском.",
+  "free": "Бесплатно, без реклама, без налога и без прикупљања података."
+ },
+ "sv": {
+  "open": "Öppna",
+  "b1": "Fungerar med skärmläsarna VoiceOver och TalkBack. Varje vers är en inspelad recitation, aldrig en syntetisk röst.",
+  "b2": "Välj en sura, juz eller sida, upprepa varje vers för att lära dig den utantill och sakta ner recitationen. Platsen där du slutade sparas.",
+  "b3": "Basirs gränssnitt finns för närvarande på arabiska och engelska.",
+  "free": "Gratis, utan annonser, utan konton och utan datainsamling."
+ },
+ "sw": {
+  "open": "Fungua",
+  "b1": "Inafanya kazi na visoma skrini VoiceOver na TalkBack. Kila aya ni kisomo kilichorekodiwa, kamwe si sauti ya kompyuta.",
+  "b2": "Chagua sura, juzuu au ukurasa, rudia kila aya ili kuihifadhi, na punguza kasi ya kisomo. Inakumbuka uliposimama.",
+  "b3": "Kwa sasa kiolesura cha Basir kiko kwa Kiarabu na Kiingereza.",
+  "free": "Bure, bila matangazo, bila akaunti na bila ukusanyaji wa data."
+ },
+ "ta": {
+  "open": "திற",
+  "b1": "VoiceOver, TalkBack திரை வாசிப்பான்களுடன் இயங்கும். ஒவ்வொரு வசனமும் பதிவு செய்யப்பட்ட ஓதலாகவே ஒலிக்கும்; செயற்கைக் குரல் அல்ல.",
+  "b2": "அத்தியாயம், ஜுஸ்உ அல்லது பக்கத்தைத் தேர்ந்தெடுங்கள்; மனனம் செய்ய ஒவ்வொரு வசனத்தையும் திரும்பக் கேளுங்கள்; ஓதலின் வேகத்தைக் குறையுங்கள். நீங்கள் நிறுத்திய இடம் நினைவில் வைக்கப்படும்.",
+  "b3": "Basir-இன் இடைமுகம் தற்போது அரபியிலும் ஆங்கிலத்திலும் உள்ளது.",
+  "free": "இலவசம்; விளம்பரங்கள் இல்லை, கணக்குகள் இல்லை, தரவு சேகரிப்பு இல்லை."
+ },
+ "te": {
+  "open": "తెరవండి",
+  "b1": "VoiceOver, TalkBack స్క్రీన్ రీడర్లతో పనిచేస్తుంది. ప్రతి ఆయత్ రికార్డు చేసిన పఠనమే; కృత్రిమ స్వరం కాదు.",
+  "b2": "సూరా, పారా లేదా పేజీని ఎంచుకోండి, కంఠస్థం చేయడానికి ప్రతి ఆయత్‌ను మళ్లీ మళ్లీ వినండి, పఠన వేగాన్ని తగ్గించండి. మీరు ఆపిన చోటు గుర్తుంటుంది.",
+  "b3": "Basir ఇంటర్‌ఫేస్ ప్రస్తుతం అరబిక్, ఇంగ్లీషులో ఉంది.",
+  "free": "ఉచితం; ప్రకటనలు లేవు, ఖాతాలు లేవు, డేటా సేకరణ లేదు."
+ },
+ "th": {
+  "open": "เปิด",
+  "b1": "ใช้งานร่วมกับโปรแกรมอ่านหน้าจอ VoiceOver และ TalkBack ได้ ทุกอายะฮ์เป็นเสียงอ่านที่บันทึกไว้ ไม่ใช่เสียงสังเคราะห์",
+  "b2": "เลือกซูเราะฮ์ ญุซอ์ หรือหน้า เล่นซ้ำแต่ละอายะฮ์เพื่อท่องจำ และปรับเสียงอ่านให้ช้าลง ระบบจะจำตำแหน่งที่คุณหยุดไว้",
+  "b3": "ขณะนี้หน้าจอของ Basir มีภาษาอาหรับและภาษาอังกฤษ",
+  "free": "ฟรี ไม่มีโฆษณา ไม่ต้องมีบัญชี และไม่เก็บข้อมูล"
+ },
+ "tl": {
+  "open": "Buksan",
+  "b1": "Gumagana sa mga screen reader na VoiceOver at TalkBack. Ang bawat ayah ay naka-record na pagbigkas, hindi kailanman sintetikong boses.",
+  "b2": "Pumili ng surah, juz, o pahina, ulitin ang bawat ayah upang maisaulo ito, at pabagalin ang pagbigkas. Natatandaan nito kung saan ka huminto.",
+  "b3": "Sa ngayon, nasa Arabic at English ang interface ng Basir.",
+  "free": "Libre, walang patalastas, walang account, at walang pangongolekta ng datos."
+ },
+ "tr": {
+  "open": "Aç",
+  "b1": "VoiceOver ve TalkBack ekran okuyucularıyla çalışır. Her ayet kaydedilmiş tilavettir, asla yapay ses değildir.",
+  "b2": "Sure, cüz veya sayfa seçin, ezberlemek için her ayeti tekrarlayın ve tilaveti yavaşlatın. Kaldığınız yer hatırlanır.",
+  "b3": "Basir'in arayüzü şimdilik Arapça ve İngilizcedir.",
+  "free": "Ücretsiz; reklam yok, hesap yok, veri toplama yok."
+ },
+ "uk": {
+  "open": "Відкрити",
+  "b1": "Працює з програмами читання з екрана VoiceOver і TalkBack. Кожен аят звучить у записі читця, а не синтетичним голосом.",
+  "b2": "Виберіть суру, джуз або сторінку, повторюйте кожен аят, щоб вивчити його напам’ять, і сповільнюйте читання. Місце, де ви зупинилися, зберігається.",
+  "b3": "Інтерфейс Basir наразі арабською та англійською мовами.",
+  "free": "Безкоштовно, без реклами, без облікових записів і без збирання даних."
+ },
+ "ur": {
+  "open": "کھولیں",
+  "b1": "VoiceOver اور TalkBack اسکرین ریڈرز کے ساتھ کام کرتا ہے۔ ہر آیت ریکارڈ شدہ تلاوت میں سنائی دیتی ہے، کبھی مصنوعی آواز میں نہیں۔",
+  "b2": "سورت، پارہ یا صفحہ منتخب کریں، حفظ کے لیے ہر آیت دہرائیں اور تلاوت کی رفتار کم کریں۔ جہاں آپ رکے تھے وہ جگہ یاد رہتی ہے۔",
+  "b3": "Basir کا انٹرفیس فی الحال عربی اور انگریزی میں ہے۔",
+  "free": "مفت، نہ اشتہارات، نہ اکاؤنٹ، نہ ڈیٹا جمع کرنا۔"
+ },
+ "uz": {
+  "open": "Ochish",
+  "b1": "VoiceOver va TalkBack ekran oʻqish dasturlari bilan ishlaydi. Har bir oyat sunʼiy ovozda emas, yozib olingan qiroatda eshitiladi.",
+  "b2": "Sura, pora yoki sahifani tanlang, yod olish uchun har bir oyatni takrorlang va qiroatni sekinlashtiring. Toʻxtagan joyingiz eslab qolinadi.",
+  "b3": "Basir interfeysi hozircha arab va ingliz tillarida.",
+  "free": "Bepul: reklamasiz, hisob ochmasdan va maʼlumot yigʻmasdan."
+ },
+ "vi": {
+  "open": "Mở",
+  "b1": "Hoạt động với các trình đọc màn hình VoiceOver và TalkBack. Mỗi câu đều là bản ghi âm giọng người đọc, không bao giờ là giọng tổng hợp.",
+  "b2": "Chọn chương, juz hoặc trang, lặp lại từng câu để học thuộc và giảm tốc độ đọc. Vị trí bạn dừng lại sẽ được ghi nhớ.",
+  "b3": "Giao diện của Basir hiện có tiếng Ả Rập và tiếng Anh.",
+  "free": "Miễn phí, không quảng cáo, không tài khoản và không thu thập dữ liệu."
+ },
+ "zh": {
+  "open": "打开",
+  "b1": "支持 VoiceOver 和 TalkBack 读屏软件。每一节都是真人诵读录音，绝不使用合成语音。",
+  "b2": "可选择章节、卷或页，重复每一节以便背诵，还可放慢诵读速度。它会记住您上次停下的位置。",
+  "b3": "Basir 的界面目前提供阿拉伯语和英语。",
+  "free": "免费，无广告、无账户、不收集数据。"
+ }
+}

@@ -386,7 +386,7 @@ def shared_files():
     return out
 
 
-def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None):
+def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None):
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
@@ -408,8 +408,8 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 {alternates(path[:-10] if path.endswith('/index.html') else path, langs)}
 <meta property="og:type" content="website"><meta property="og:site_name" content="{E(P['siteName'])}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}logo1200.jpg?v=2"><meta property="og:locale" content="{'ar_AR' if C.ar else C.L['loc'].replace('-', '_')}">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{img or "logo1200.jpg?v=2"}"><meta property="og:locale" content="{'ar_AR' if C.ar else C.L['loc'].replace('-', '_')}">
+<meta name="twitter:card" content="{"summary_large_image" if img else "summary"}">
 <link rel="icon" href="{rup}logo512.jpg?v=2"><link rel="manifest" href="{rup}manifest.webmanifest">
 <meta name="theme-color" content="#f5efe2">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
@@ -552,6 +552,8 @@ def build_pages(C):
     written += build_ayat(C)
     written += build_adhkar(C)
     written += build_prayer(C)
+    written += build_app_sites(C)
+    written += build_learn(C)
     return written
 
 
@@ -917,6 +919,95 @@ def build_prayer(C):
     return [page(C, 'prayer-times.html', f'{ad_t(C, "prTitle")} | {C.P["brand"]}', ad_t(C, 'prDesc'), h1, [(h1, 'prayer-times.html')], body, E(lead), langs=ADLANGS & PR_LANGS, extra_ld=ld)]
 
 
+# ---------- صفحات تعريفية لمواقع التطبيقات ودروس الوضوء والصلاة (2026-12-24) ----------
+# كل النصوص من ملفات التطبيقات المعتمدة نفسها (kids/i18n وsalah/content وmaani/i18n وi18n/apps.json)، وما زاد عليها في i18n/apps_pages.json.
+APPS_J = J('i18n/apps.json')
+APP_TX = J('i18n/apps_pages.json')
+APP_SITES = ('kids', 'maani', 'salah', 'basir')
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg'}
+SALAH_DH = J('salah/content/dhikr.json')
+LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
+APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
+           '.ap a{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--gold);color:#fff;font-weight:600;text-decoration:none}'
+           '.st{list-style:none;padding:0;margin:0}.st li{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:14px;margin:12px 0}'
+           '.st img{flex:none;width:92px;height:92px}.st li>div{min-width:0;flex:1}.st h2{margin:0 0 4px;font-size:1.05rem}.st p{margin:4px 0}'
+           '.st .z{font-size:1.25rem;line-height:2;margin:8px 0}.st .t{font-style:italic}.st small{color:var(--mut)}@media(max-width:480px){.st img{width:64px;height:64px}}</style>')
+def salah_c(C): return J(f'salah/content/{C.code}.json')
+
+
+def learn_links(C, up=''):
+    U = salah_c(C)['ui']
+    return ''.join(f'<a href="{up}{LEARN[k]}">{E(U[k + "_sub"])}</a>' for k in ('wudu', 'salah'))
+
+
+def build_app_sites(C):
+    """صفحة تعريفية ثابتة لكل موقع بكل لغة (/en/kids/)، ومقابلها العربي هو الموقع نفسه (/kids/)."""
+    if C.ar: return []
+    A, X, out = APPS_J['t'][C.code], APP_TX[C.code], []
+    K, S, M = J(f'kids/i18n/{C.code}.json'), salah_c(C), J(f'maani/i18n/{C.code}.json')['s']
+    U = S['ui']
+    ul = lambda xs: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs if x) + '</ul>'
+    basir = next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')
+    sur = ''.join(f'<a href="../surah/{n}.html">{E(C.surah(n))}</a>' for n in [1] + list(range(78, 115)))
+    langs = ' · '.join(E(t['native']) for t in J('maani/data/app.json')['translations'])
+    D = {
+        'kids': (K['app'], K['app'], A['kids'], K['about_text'],
+                 ul([K['listen'], K['repeat'], K['recite'], K['show_meaning'], K['download']]) + f'<h2>{E(K["back_home"])}</h2><div class="chips">{sur}</div><p class="src">{E(K["src_text"])}</p>'),
+        'salah': (U['app'], f'{U["app"]}: {U["tagline"]}', A['salah'], U['about_text'],
+                  f'<h2>{E(U["wudu_sub"])}</h2><ol>' + ''.join(f'<li>{E(x["t"])}</li>' for x in S['wudu']) + '</ol>'
+                  f'<h2>{E(U["salah_sub"])}</h2><ol>' + ''.join(f'<li>{E(x["t"])}</li>' for x in S['salah']) + '</ol>'
+                  f'<div class="chips">{learn_links(C, "../")}</div>' + ul([f'{U["pray"]}: {U["pray_sub"]}', f'{U["rakat"]}: {U["rakat_sub"]}', U['fadl'], U['ahkam']])),
+        'maani': (M['app_name'], M['app_name'], A['maani'], M['tagline'],
+                  f'<h2>{E(M["listen_lang"])}</h2><p>{langs}</p>' + ul([M['radio_live'], M['tab_read'], M['tafsir'], M['save_offline'], M['prayer_strip']])
+                  + ''.join(f'<p>{E(x)}</p>' for x in M['about_body'].split('\n\n')[:3])),
+        'basir': (basir, f'{basir}: {A["basir"]}', A['basir'], X['b1'],
+                  f'<p>{E(X["b2"])}</p>' + (f'<p>{E(X["b3"])}</p>' if C.code != 'en' else '') + f'<p>{E(X["free"])}</p>'),
+    }
+    for k in APP_SITES:
+        name, title, lead, about, body = D[k]
+        url = f'{SITE}{k}/?lang={C.code}'
+        ld = [{'@type': 'WebApplication', 'name': name, 'url': f'{SITE}{C.pre}{k}/', 'description': lead, 'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any',
+               'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'inLanguage': C.code}]
+        html_ = (APP_CSS + f'<div class="ap"><img src="/app/logos/{k}.png" width="80" height="80" alt=""><a href="{E(url)}">{E(X["open"])}</a></div><p>{E(about)}</p>{body}'
+                 f'<h2>{E(A["title"])}</h2><div class="chips">' + ''.join(f'<a href="../{o}/">{E(D[o][0])}</a>' for o in APP_SITES if o != k) + '</div>')
+        img = APP_IMG.get(k) if os.path.exists(os.path.join(ROOT, APP_IMG.get(k, '-'))) else None
+        out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
+    return out
+
+
+def build_learn(C):
+    """درسا الوضوء والصلاة صفحتين ثابتتين بكل لغة: نص «أول خطوة» كما هو. معاني الأذكار لا تُعرض إلا حيث لها نص معتمد في التطبيق."""
+    S, out = salah_c(C), []
+    U = S['ui']
+    hp = os.path.join(ROOT, f'salah/content/hadith/{C.code}.json'); H = json.load(open(hp, encoding='utf-8')) if os.path.exists(hp) else {}
+    bp = os.path.join(ROOT, f'salah/content/book/{C.code}.json'); B = json.load(open(bp if os.path.exists(bp) else os.path.join(ROOT, 'salah/content/book/ar.json'), encoding='utf-8'))
+    def say(k):
+        a, t = SALAH_DH[k], S['dhikr'].get(k) or {}
+        if a.get('quran'):      # آيات: النص وحده مع رابط السورة ومعناها في صفحتها
+            n = int(a['quran'].split(':')[0])
+            txt = ' '.join(([a['basmala']] if a.get('basmala') else []) + [f'{v} ({i})' for i, v in enumerate(a['ar'], 1)])
+            return f'<p class="z" lang="ar" dir="rtl">{E(txt)}</p><p><a href="surah/{n}.html">{E(C.surah(n))}</a></p>'
+        src = ' · '.join(f'{U["b_" + x[0]]} {x[1]}' for x in a.get('src', []))
+        return (f'<p class="z" lang="ar" dir="rtl">{E(a["ar"])}</p>' + (f'<p class="t" lang="ar-Latn" dir="ltr">{E(t["tr"])}</p>' if t.get('tr') and not C.ar else '')
+                + (f'<p>{E(t["m"])}</p>' if t.get('m') and not C.ar else '') + (f'<small>{E(src)}</small>' if src else ''))
+    book = E(B['title']) if C.ar or os.path.exists(bp) else f'<bdi lang="ar">{E(B["title"])}</bdi>'
+    for k, path in LEARN.items():
+        o = 'salah' if k == 'wudu' else 'wudu'
+        steps = ''.join(f'<li><img src="/img/learn/{x["img"]}.svg" width="92" height="92" loading="lazy" alt="{E(x["t"])}"><div><h2>{i}. {E(x["t"])}</h2><p>{E(x["d"])}</p>'
+                        + ''.join(say(d) for d in x.get('say', [])) + '</div></li>' for i, x in enumerate(S[k], 1))
+        body = APP_CSS + f'<ol class="st">{steps}</ol>'
+        h = H.get('3313') if k == 'wudu' else None
+        if h: body += f'<h2>{E(U["from_hadith"])}</h2><p>{E(h["t"])}</p><p class="src">{E(h["a"])} · {E(h["g"])} · {E(U["hadith_src"])}</p>'
+        if k == 'salah':
+            body += f'<h2>{E(U["rakat"])}</h2><ul>' + ''.join(f'<li>{E(U[r["k"]])}: {r["n"]}<br><small>{E(r["time"])}</small></li>' for r in S['rakat']) + '</ul>'
+        body += (f'<p class="src">{E(U["from_book"])}: «{book}» · {E(U["book_by"])}</p>'
+                 f'<div class="ap"><img src="/app/logos/salah.png" width="64" height="64" alt=""><a href="{SITE}salah/{"" if C.ar else "?lang=" + C.code}">{E(U["app"])}</a></div>'
+                 f'<div class="chips"><a href="{LEARN[o]}">{E(U[o + "_sub"])}</a><a href="prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+        desc = f'{U[k + "_sub"]}: ' + ('، ' if C.dir == 'rtl' and C.code != 'he' else ', ').join(x['t'] for x in S[k])
+        out.append(page(C, path, f'{U[k]}: {U[k + "_sub"]} | {C.P["brand"]}', desc[:300], U[k + '_sub'], [(U[k], path)], body, E(U['tagline'])))
+    return out
+
+
 # ---------- نسخة الموقع والمصحف لكل لغة (من index.html و mushaf.html في الجذر) ----------
 LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'index.html', './'}
 
@@ -957,7 +1048,7 @@ def seo_block(C, home_desc):
     # تطبيقات ترتيل ومواقعها (2026-12-24): من i18n/apps.json، الاسم العربي للعربية والإنجليزي لغيرها
     AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
     more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
-             + ' · '.join(f'<a href="{E(a["site"])}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel') + '</p>')
+             + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel') + '</p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
@@ -1086,11 +1177,15 @@ for code in ALL:
                 out = out.replace('<h1 id="vt">ترتيل</h1>', f'<h1 id="vt">{E(P["brand"])}</h1>', 1)   # 2026-12-14: العنوان الرئيسي الثابت باسم ترتيل بلغة الصفحة
             open(os.path.join(ROOT, code, fname), 'w', encoding='utf-8').write(out)
     urls = fixed + [(w, '0.7', 'monthly') for w in written if w not in ('reciters.html', 'surahs.html')]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"' + (' xmlns:xhtml="http://www.w3.org/1999/xhtml">' if C.ar else '>')]
     lms = []
     for u, pr, cf in urls:
         lm = lastmod(C.pre + u); lms.append(lm)
-        sm.append(f'  <url><loc>{SITE}{C.pre}{u}</loc><lastmod>{lm}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
+        app = u.split('/')[0] if u.split('/')[0] in APP_SITES and '/' in u else ''
+        # المقابل العربي للصفحات التعريفية هو الموقع نفسه، فروابط لغاته تُعلن هنا بدل تعديل ملفات التطبيق
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{p}{app}/"/>' for h, p in [('ar', ''), ('x-default', '')] + [(l, l + '/') for l in LANGS]) if app and C.ar else ''
+        if app: u = app + '/'
+        sm.append(f'  <url><loc>{SITE}{C.pre}{u}</loc>{alt}<lastmod>{lm}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>')
     sm.append('</urlset>')
     name = f'sitemap-{code}.xml'
     open(os.path.join(ROOT, name), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
