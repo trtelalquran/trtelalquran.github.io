@@ -97,8 +97,21 @@ UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 
 def found(line):
-    """روابط السطر، عدا ما يليه «{»: قالب يُكمَّل في الكود (…/{s}{a}.mp3) لا رابط كامل (2026-12-24)."""
-    return [m.group() for m in URL_RE.finditer(line) if line[m.end():m.end() + 1] != '{']
+    """روابط السطر، عدا ما يليه «{» (قالب يُكمَّل في الكود: …/{s}{a}.mp3)، وعدا بادئة تنتهي بـ«/» ويليها «+» (2026-12-24)."""
+    return [m.group() for m in URL_RE.finditer(line)
+            if line[m.end():m.end() + 1] != '{' and not (m.group().endswith('/') and PREFIX_RE.match(line[m.end():]))]
+
+
+PREFIX_RE = re.compile(r"""['"`]\s*\+""")
+
+
+def own_page(u):
+    """صفحة من الموقع نفسه أُضيفت في هذا الطلب ولم تُنشر بعد: يكفي وجود ملفها في المستودع (2026-12-24)."""
+    m = re.match(r'https://trtel\.vip/([^?#]*)', u)
+    if not m or '..' in m.group(1) or '%' in m.group(1):
+        return False
+    p = m.group(1)
+    return os.path.isfile(p + 'index.html' if p == '' or p.endswith('/') else p)
 
 
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
@@ -116,7 +129,9 @@ def check_url(u):
     u = u.rstrip('.,;:')
     if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
-    if u.endswith('-'):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)
+    if u.endswith('-') or re.match(r'https://raw\.githubusercontent\.com/.*/$', u):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)؛ ومثلها مجلد في raw.githubusercontent
+        return u, None
+    if own_page(u):
         return u, None
     for method in ('HEAD', 'GET'):
         try:
