@@ -1,0 +1,30 @@
+{
+  "_note": "التلاوات آية بآية (2026-12-21، اختيار المالك: الاثنان). {s} و{a} بثلاث خانات. التحقق: Minshawy_Teacher فيه صوت الشيخ ثم ترديد الأطفال، وHusary_Muallim فيه الآية ثم صمت بطولها للترديد. الاحتياط (قرار المالك 2026-12-21: لا مصدر واحد): نسخة ترتيل على Cloudflare R2 (cdn.trtel.vip) تُجرَّب إذا فشل الأساسي، في التشغيل والحفظ. وروابط urls هنا احتياط مضمّن: تتقدم عليها قائمة trtel.vip/app/audio-sources.json إن قُرئت (2026-12-22).",
+  "default": "minshawi",
+  "reciters": [
+    {
+      "id": "minshawi",
+      "folder": "Minshawy_Teacher_128kbps",
+      "name_ar": "محمد صديق المنشاوي (المعلم مع ترديد الأطفال)",
+      "name_en": "Al-Minshawi (teacher with children)",
+      "urls": [
+        "https://everyayah.com/data/Minshawy_Teacher_128kbps/{s}{a}.mp3",
+        "https://cdn.trtel.vip/everyayah/Minshawy_Teacher_128kbps/{s}{a}.mp3"
+      ],
+      "short_ar": "المنشاوي مع الأطفال",
+      "short_en": "Al-Minshawi with kids"
+    },
+    {
+      "id": "husary",
+      "folder": "Husary_Muallim_128kbps",
+      "name_ar": "محمود خليل الحصري (المصحف المعلم)",
+      "name_en": "Al-Husary (teacher)",
+      "urls": [
+        "https://everyayah.com/data/Husary_Muallim_128kbps/{s}{a}.mp3",
+        "https://cdn.trtel.vip/everyayah/Husary_Muallim_128kbps/{s}{a}.mp3"
+      ],
+      "short_ar": "الحصري المعلم",
+      "short_en": "Al-Husary teacher"
+    }
+  ]
+}
