@@ -203,7 +203,7 @@
   // النص العربي الثابت في الصفحة (يكتبه build_web.py في index.html)، يُقرأ منها حتى لا يتكرر
   const TITLE_AR = document.title, DESC_AR = (document.querySelector('meta[name=description]') || {}).content || '';
   window.SalahWeb = {
-    bot: /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent),
+    bot: /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent),
     init(api) { A = api; },
     async lang(l) {
       if (!STR) {
