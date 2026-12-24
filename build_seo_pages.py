@@ -961,7 +961,7 @@ def build_app_sites(C):
                   f'<h2>{E(M["listen_lang"])}</h2><p>{langs}</p>' + ul([M['radio_live'], M['tab_read'], M['tafsir'], M['save_offline'], M['prayer_strip']])
                   + ''.join(f'<p>{E(x)}</p>' for x in M['about_body'].split('\n\n')[:3])),
         'basir': (basir, f'{basir}: {A["basir"]}', A['basir'], X['b1'],
-                  f'<p>{E(X["b2"])}</p>' + (f'<p>{E(X["b3"])}</p>' if C.code != 'en' else '') + f'<p>{E(X["free"])}</p>'),
+                  f'<p>{E(X["b2"])}</p>' + f'<p>{E(X["free"])}</p>'),
     }
     for k in APP_SITES:
         name, title, lead, about, body = D[k]
