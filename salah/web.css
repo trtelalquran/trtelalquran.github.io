@@ -27,3 +27,8 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
 .inst { margin-top: 18px; } .inst ol { margin: 0 0 10px; padding-inline-start: 1.4em; } .inst li { margin: 6px 0; }
 .key { display: inline-flex; vertical-align: middle; align-items: center; background: var(--soft); border-radius: 8px; padding: 1px 8px; } .key svg { width: 1.1em; height: 1.1em; }
 .pw-ok { position: fixed; inset-inline: 0; bottom: 40px; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 26px; z-index: 50; }
+
+/* النص الثابت قبل تشغيل التطبيق (للبحث ولمن عطّل الجافاسكربت) */
+.seo { padding: 8px 4px; }
+.seo h2 { font-size: 1.2em; margin: 8px 0; }
+.seo ul { padding-inline-start: 20px; line-height: 1.9; }
