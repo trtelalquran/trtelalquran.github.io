@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""يبني apps.html من i18n/apps.json (2026-12-24): تطبيقات ترتيل وروابطها، وتفتحها التطبيقات نفسها.
+#<المعرّف> يبرز تطبيقًا، و?s=hw لنسخ هواوي: موقع التطبيق ومتجر هواوي فقط بلا روابط قوقل.
+لا يظهر من التطبيقات إلا ما له رابط يعمل في الوضع نفسه. العربية مكتوبة في الصفحة، وبقية اللغات حسب لغة الجهاز."""
+import html, json, os
+ROOT = os.path.dirname(os.path.abspath(__file__))
+D = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
+e = html.escape
+RTL = ['ar', 'fa', 'he', 'ps', 'ur']
+def link(kind, url):
+    text = {'site': url.replace('https://', '').rstrip('/') if url else '', 'play': 'Google Play', 'hw': 'AppGallery'}[kind]
+    return f'<a class="{kind}" dir="ltr" href="{e(url)}">{e(text)}</a>' if url else ''
+ar = D['t']['ar']
+cards = ''.join(
+    f'<li id="{a["id"]}"{"" if a["site"] or a["play"] or a["hw"] else " hidden"}><img src="app/logos/{a["id"]}.png" width="64" height="64" alt="">'
+    f'<div><h2>{e(a["ar"])}</h2><p>{e(ar[a["id"]])}</p><div class="ln">{link("site", a["site"])}{link("play", a["play"])}{link("hw", a["hw"])}</div></div></li>\n'
+    for a in D['apps'])
+data = json.dumps({'n': {a['id']: a['en'] for a in D['apps']}, 't': {k: v for k, v in D['t'].items() if k != 'ar'}}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(ar["title"])}</title><meta name="robots" content="noindex">
+<script>(function(){{var d=document.documentElement,t;try{{t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}}catch(e){{t='dark';}}
+  d.dataset.theme=t==='dark'||t==='black'?'dark':'light';if(t==='blue'||t==='black')d.dataset.skin=t;
+  if(/[?&]s=hw(&|$)/.test(location.search))d.classList.add('hw');}})();</script>
+<link href="/fonts/fonts.css?v=20261220" rel="stylesheet"><link href="doc.css?v=1" rel="stylesheet">
+<style>
+.apps{{list-style:none;padding:0;margin:20px 0;display:grid;gap:14px}}
+.apps li{{display:flex;gap:16px;align-items:flex-start;padding:16px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:16px}}
+.apps li[hidden],.hw .play{{display:none!important}}
+.apps li.on{{outline:3px solid currentColor;outline-offset:2px}}
+.apps img{{border-radius:14px;flex:none}}
+.apps li>div{{min-width:0;flex:1}}
+.apps h2{{margin:0 0 4px;font-size:1.15rem}}
+.apps p{{margin:0 0 10px}}
+.ln{{display:flex;flex-wrap:wrap;gap:8px}}
+.ln a{{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:999px;text-decoration:none}}
+</style></head><body><main>
+<h1 id="title">{e(ar["title"])}</h1>
+<ul class="apps">
+{cards}</ul>
+</main>
+<script>(function(){{
+var D={data},R={json.dumps(RTL)},d=document,hw=d.documentElement.classList.contains('hw'),A={{iw:'he','in':'id',fil:'tl'}};
+var q=/[?&]l=([a-z]+)/.exec(location.search),L=(q?[q[1]]:navigator.languages||[navigator.language||'ar']).map(function(x){{x=x.toLowerCase().split('-')[0];return A[x]||x;}});
+var l='en',i;for(i=0;i<L.length;i++)if(L[i]==='ar'||D.t[L[i]]){{l=L[i];break;}}
+if(l!=='ar'){{var T=D.t[l];d.documentElement.lang=l;d.documentElement.dir=R.indexOf(l)<0?'ltr':'rtl';d.title=d.getElementById('title').textContent=T.title;}}
+d.querySelectorAll('.apps li').forEach(function(x){{
+  if(l!=='ar'){{var h=x.querySelector('h2');h.textContent=D.n[x.id];x.querySelector('p').textContent=T[x.id];}}
+  x.hidden=!x.querySelector(hw?'.ln a:not(.play)':'.ln a');}});
+function go(){{var x=d.getElementById(location.hash.slice(1)),o=d.querySelector('.apps .on');if(o)o.classList.remove('on');if(x&&!x.hidden&&x.tagName==='LI'){{x.classList.add('on');x.scrollIntoView({{block:'center'}});}}}}
+addEventListener('hashchange',go);go();
+}})();</script></body></html>
+'''
+open(os.path.join(ROOT, 'apps.html'), 'w', encoding='utf-8').write(page)
+print('apps.html:', len(D['apps']), 'تطبيقات،', len(D['t']), 'لغة،', len(page.encode()), 'بايت')
