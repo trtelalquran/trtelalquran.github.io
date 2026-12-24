@@ -924,7 +924,7 @@ def build_prayer(C):
 APPS_J = J('i18n/apps.json')
 APP_TX = J('i18n/apps_pages.json')
 APP_SITES = ('kids', 'maani', 'salah', 'basir')
-APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg'}
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png'}
 SALAH_DH = J('salah/content/dhikr.json')
 LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
 APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
