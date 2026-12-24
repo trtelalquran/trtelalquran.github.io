@@ -1,0 +1,29 @@
+/* إضافات نسخة الويب (2026-12-24): هوامش الآيفون، وشاشتا المواقيت والمدينة */
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); -webkit-text-size-adjust: 100%; }
+.bar { top: 0; padding-top: 10px; }
+button { -webkit-appearance: none; appearance: none; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pw-city { text-align: center; color: var(--muted); margin: 0 0 10px; }
+.pw { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 18px 16px 12px; }
+.pw-t { text-align: center; color: var(--muted); }
+.pw-c { text-align: center; font-size: 2.7em; font-weight: 700; line-height: 1.25; color: var(--brand); font-variant-numeric: tabular-nums; min-height: 1.25em; }
+.pw-d { display: flex; align-items: center; margin: 10px 0; color: var(--brand); }
+.pw-n { flex: 1; border: 0; background: none; font: inherit; color: var(--muted); display: grid; text-align: center; cursor: pointer; font-size: .92em; }
+.pw-n b { color: var(--ink); font-size: 1.12em; }
+[dir=rtl] .flip svg { transform: scaleX(-1); }
+.pw-r { display: flex; justify-content: space-between; width: 100%; padding: 10px 14px; margin-top: 2px; border: 1px solid transparent; border-radius: 14px; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.pw-r b { font-variant-numeric: tabular-nums; } .pw-r.sun { color: var(--muted); } .pw-r.tap { border-color: var(--brand); }
+.pw-r.on { background: var(--brand); color: #fff; font-weight: 700; } .dark .pw-r.on, .dark .pw-tb .on { color: #06201a; }
+.pw-note { color: var(--muted); font-size: .85em; }
+.btn.pw-m { width: 100%; display: block; }
+.pw-k { margin: 12px 0; } .pw-k button { flex: 1; color: var(--ink); font-size: .85em; }
+.pw-tb { padding: 8px 6px; } .pw-tb table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.pw-tb th, .pw-tb td { padding: 4px 0; font-weight: 400; overflow: hidden; } .pw-tb th { color: var(--muted); } .pw-tb th:first-child { width: 19%; }
+.pw-tb tr:first-child th { font-weight: 700; text-overflow: ellipsis; font-size: 11px; }
+.pw-tb .on { background: var(--brand); color: #fff; font-weight: 700; } .pw-tb .on th { color: inherit; font-weight: 700; }
+.pw-tb .on > :first-child { border-start-start-radius: 8px; border-end-start-radius: 8px; } .pw-tb .on > :last-child { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+.pw-q { width: 100%; font: inherit; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.pw-l { display: grid; gap: 6px; margin-top: 12px; } .pw-l button { text-align: start; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; cursor: pointer; } .pw-l p { color: var(--muted); }
+.inst { margin-top: 18px; } .inst ol { margin: 0 0 10px; padding-inline-start: 1.4em; } .inst li { margin: 6px 0; }
+.key { display: inline-flex; vertical-align: middle; align-items: center; background: var(--soft); border-radius: 8px; padding: 1px 8px; } .key svg { width: 1.1em; height: 1.1em; }
+.pw-ok { position: fixed; inset-inline: 0; bottom: 40px; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 26px; z-index: 50; }

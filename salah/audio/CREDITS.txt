@@ -1,0 +1,11 @@
+Recitation by Muhammad Jumah for OpenDua.
+Licence: CC BY 4.0 — https://opendua.org/licence/audio
+Source: https://audio.opendua.org/hisn/v0.0.3/OD-<n>.mp3 (unchanged, renamed od-<n>.mp3)
+OpenDua does not endorse this app.
+Al-Fatiha and Al-Ikhlas: recitation by Muhammad Ayyub, from everyayah.com (ayah files joined, re-encoded mono 64k).
+
+OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.
+https://creativecommons.org/licenses/by/4.0/
+Text used from the dataset: English meaning/transliteration of the entries listed in tools/en_dhikr.py.
+Per-ayah files ayyoub-*.mp3: same source.
+English meaning of Al-Fatiha and Al-Ikhlas: Rowwad Translation Center, QuranEnc.com, unmodified.
