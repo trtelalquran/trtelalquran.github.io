@@ -21,7 +21,7 @@
 [data-theme=green]{--bg:#0E2A22;--card:#17392F;--bar:#123128;--accent:#D4B26A;--dim:#6B5A35;--ink:#F2EFE4;--muted:#A8BCB2;--on:#0E2A22;--hero:#1F4D3F;color-scheme:dark}
 [data-f=sans]{--font:PSans,"IBM Plex Sans Arabic",var(--sys)}[data-f=hebrew]{--font:PHeb,PSans,var(--sys)}[data-f=devanagari]{--font:PDev,PSans,var(--sys)}
 [data-f=thai]{--font:PThai,PSans,var(--sys)}[data-f=jp]{--font:PJp,PSans,var(--sys)}[data-f=kr]{--font:PKr,PSans,var(--sys)}[data-f=sc]{--font:PSc,PSans,var(--sys)}
-[data-f=sys]{--font:var(--sys)}
+[data-f=arabic]{--font:"IBM Plex Sans Arabic",PSans,var(--sys)}[data-f=sys]{--font:var(--sys)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -144,6 +144,12 @@ input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:8px 0
 .th button{background:var(--bg);border:1px solid var(--dim);color:var(--ink);padding:12px 4px 10px;text-align:center;font-size:12px}
 .th i{display:block;width:24px;height:24px;border-radius:12px;background:var(--accent);margin:0 auto 6px}
 .th .cur{outline:2px solid var(--accent);outline-offset:-1px;font-weight:600}
+.fo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.fo button{font-family:var(--font);background:var(--card);border:1px solid var(--dim);padding:14px 8px;text-align:center;font-size:16px;overflow-wrap:break-word;min-width:0}
+.fo .cur{outline:2px solid var(--accent);outline-offset:-1px;color:var(--accent);font-weight:600}
+.sw{flex:none;width:46px;height:26px;border-radius:13px;background:var(--dim);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+[aria-checked=true]>.sw{background:var(--accent)}[aria-checked=true]>.sw::after{inset-inline-start:23px}
 .shape{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 .shape button{background:var(--card);border:1px solid var(--dim);padding:12px 18px;display:flex;gap:6px}.shape .cur{border:2px solid var(--accent)}
 .shape span{flex:1;height:22px;border-radius:5px;background:var(--bar);border:1px solid var(--dim)}.shape span:nth-child(2){background:var(--accent)}

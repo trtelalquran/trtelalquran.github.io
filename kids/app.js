@@ -462,9 +462,9 @@ function renderSettings() {
   $('swM').onclick = () => { prefs.meaning = !prefs.meaning; store.set('prefs', prefs); renderSettings(); };
   if ($('delA')) $('delA').onclick = () => { N.deleteAll(); toast(t('deleted')); renderSettings(); };
   const open = u => N ? N.openUrl(u) : window.open(u, '_blank');
-  document.querySelectorAll('.app-l').forEach(b => b.onclick = () => open(`https://trtel.vip/apps.html${N && N.store() === 'hw' ? '?s=hw' : ''}#${b.dataset.app}`));
+  document.querySelectorAll('.app-l').forEach(b => b.onclick = () => open(`https://trtel.vip/apps.html?${N && N.store() === 'hw' ? 's=hw&' : ''}t=kids#${b.dataset.app}`));
   $('mail').onclick = () => N ? N.openUrl('mailto:info@trtel.vip') : (location.href = 'mailto:info@trtel.vip');   // تواصل أولياء الأمور
-  $('priv').onclick = () => open('https://trtel.vip/privacy.html#kids' + (prefs.lang === 'ar' ? '' : '-' + prefs.lang));   // بلغة التطبيق
+  $('priv').onclick = () => open('https://trtel.vip/privacy.html?t=kids#kids' + (prefs.lang === 'ar' ? '' : '-' + prefs.lang));   // بلغة التطبيق
   let armed = false;
   $('reset').onclick = e => {
     if (!armed) { armed = true; e.target.textContent = t('reset_confirm'); return; }

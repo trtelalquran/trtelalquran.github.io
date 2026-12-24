@@ -422,10 +422,10 @@
       '<h2>' + esc(t('how')) + '</h2><p>' + esc(t('howText')) + '</p>' +
       '<h2>' + esc(t('sources')) + '</h2><p class="small pre">' + esc(t('sourcesText')) + '</p>' +
       '<h2>' + esc(t('privacy')) + '</h2><p>' + esc(t('privacyText')) + '</p>' +
-      link('https://trtel.vip/privacy.html#basir' + (lang === 'ar' ? '' : '-' + lang), t('privacyPage')) +
+      link('https://trtel.vip/privacy.html?t=basir-' + P.theme + '#basir' + (lang === 'ar' ? '' : '-' + lang), t('privacyPage')) +
       link('mailto:info@trtel.vip?subject=' + encodeURIComponent(t('title')), t('contact')) +
       '<h2>' + esc(t('apps')) + '</h2>' +
-      link('https://trtel.vip/apps.html', t('appsOpen')) +
+      link('https://trtel.vip/apps.html?t=basir-' + P.theme, t('appsOpen')) +
       link('https://trtel.vip/', t('trtel'));
   }
   function textView(kind, s, a) {
