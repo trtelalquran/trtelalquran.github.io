@@ -17,7 +17,7 @@ cards = ''.join(
     for a in D['apps'])
 data = json.dumps({'n': {a['id']: a['en'] for a in D['apps']}, 't': {k: v for k, v in D['t'].items() if k != 'ar'}}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(ar["title"])}</title><meta name="robots" content="noindex">
+<title>{e(ar["title"])}</title><meta name="description" content="{e(ar["trtel"])}"><link rel="canonical" href="https://trtel.vip/apps.html">
 <script>(function(){{var d=document.documentElement,t;try{{t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}}catch(e){{t='dark';}}
   d.dataset.theme=t==='dark'||t==='black'?'dark':'light';if(t==='blue'||t==='black')d.dataset.skin=t;
   if(/[?&]s=hw(&|$)/.test(location.search))d.classList.add('hw');}})();</script>
