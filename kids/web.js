@@ -2,6 +2,31 @@
 // الحفظ في تخزين المتصفح على الجهاز فقط (Cache Storage)، بلا حساب ولا إرسال لأي خادم. وعامل الخدمة sw.js يشغّل المحفوظ بلا إنترنت.
 (() => {
 'use strict';
+
+// الرجوع بالسحب أو بزر المتصفح (2026-12-25): السورة والإعدادات وبوابة الوالدين خطوة في سجل التصفح، فالرجوع منها يعيد إلى السور
+// ولا يخرج من الموقع. app.js لا يعرف السجل (في أندرويد يناديه زر الرجوع عبر ammaBack)، فنتابع من هنا ما يظهر ويختفي.
+{
+  const home = document.getElementById('home'), gate = document.getElementById('gate');
+  const inside = () => !home.classList.contains('on') || !gate.hidden;
+  let pushed = false;
+  if (history.state && history.state.amma) history.back();                 // أُعيد التحميل من شاشة داخلية: الصفحة تبدأ من السور
+  const sync = () => {
+    if (inside() === pushed) return;
+    pushed = !pushed;
+    if (pushed) history.pushState({amma: 1}, ''); else history.back();      // رجع بزر الصفحة: تُزال الخطوة
+  };
+  const mo = new MutationObserver(sync);
+  mo.observe(home, {attributes: true, attributeFilter: ['class']});
+  mo.observe(gate, {attributes: true, attributeFilter: ['hidden']});
+  addEventListener('popstate', e => {
+    const deep = !!(e.state && e.state.amma);
+    if (deep) { if (!pushed) history.back(); return; }                     // «التالي» في المتصفح: لا شاشة محفوظة تُفتح
+    if (!pushed) return;
+    pushed = false;
+    if (inside() && window.ammaBack) window.ammaBack();
+  });
+}
+
 if (!('serviceWorker' in navigator) || !('caches' in window)) return;     // بلا حفظ: يبقى الاستماع من الإنترنت
 
 const AUDIO = 'amma-audio-v1', KEY = 'amma.saved', MAX_AYAH_BYTES = 20 * 1024 * 1024;

@@ -1933,7 +1933,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const sh = document.createElement('div'); sh.className = 'ishade';
     sh.innerHTML = '<div class="isheet" role="dialog" aria-modal="true" aria-labelledby="instTi"><h3 id="instTi"></h3><p class="sub"></p><ol>' + steps.map(s => '<li><span>' + s + '</span></li>').join('') + '</ol>' + (note ? '<p class="arrow">⬇ ' + note + '</p>' : '') + '<button class="ok" type="button"></button></div>';
     sh.querySelector('h3').textContent = title; sh.querySelector('.sub').textContent = sub; sh.querySelector('.ok').textContent = T('instOk');
-    const close = () => { sh.remove(); removeEventListener('keydown', esc); };
+    const close = () => { off(); sh.remove(); removeEventListener('keydown', esc); }, off = TrOver(close);
     const esc = e => { if (e.key === 'Escape') close(); };
     sh.onclick = e => { if (e.target === sh || e.target.closest('.ok')) close(); };
     addEventListener('keydown', esc);
@@ -1982,7 +1982,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function openFold(g, from) {
     const sh = document.createElement('div'); sh.className = 'fshade';
     sh.innerHTML = `<div class="fbox" role="dialog" aria-modal="true" aria-label="${esc(g.t)}"><h3>${esc(g.t)}</h3><div class="fgrid">${g.html}</div></div>`;
-    const close = () => { sh.remove(); removeEventListener('keydown', key); if (from) from.focus(); };
+    const close = () => { off(); sh.remove(); removeEventListener('keydown', key); if (from) from.focus(); }, off = TrOver(close);
     const key = e => { if (e.key === 'Escape') close(); };
     sh.onclick = e => { if (e.target === sh || e.target.closest('a')) close(); };
     addEventListener('keydown', key); document.body.appendChild(sh); const a = sh.querySelector('a'); if (a) a.focus();
@@ -2108,7 +2108,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
   const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
   const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', trust: 'about', priv: 'about', emb: 'ways' };
-  const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1 };   // صفحات فرعية في الإعدادات: زر رجوع إليها في الجوال والكمبيوتر، وزر الرجوع في الجهاز يعيد إليها
+  const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1 };   // صفحات فرعية في الإعدادات: لها زر رجوع في الجوال والكمبيوتر
   const abs = u => new URL(u, location.href).href;
   const FR = { lib: ['libF', abs('reciters.html')], ayat: ['ayF', abs('ayat.html')],   // الآيات المشهورة تحت المكتبة (2026-12-21)
     my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''], adh: ['adhF', abs(B + 'adhkar.html?l=' + lang)],
@@ -2149,15 +2149,29 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (v === 'prayer' && window.TrtelPrayer && TrtelPrayer.tab) TrtelPrayer.tab();
     try { localStorage.setItem('trtel:tab', v === 'prayer' ? 'prayer' : ''); } catch (e) {}   // من أغلق التطبيق على تبويب الصلاة يفتح عليه (prayer.js)
   }
+  /* كل صفحة خطوة في سجل التصفح، فالرجوع (بالسحب أو بالزر) يعيد إلى الصفحة التي فُتحت منها (2026-12-25). «استمع» أول السجل، والرجوع منها يخرج.
+     d = عمق الصفحة فوق «استمع»، وfnav = تنقّل داخل الإطارات منذ مغادرتها (يضيف للسجل خطوات لا نعدّها) */
   function nav(v) {
-    if (SUB[v] && v !== view) { try { history.pushState({ v }, ''); } catch (e) {} show(v); return; }
     if (v === view) { const f = FR[v]; if (f && f[1]) try { $(f[0]).contentWindow.location.replace(f[1]); } catch (e) {} else viewsEl.scrollTop = 0; return; }
-    const pushed = history.state && history.state.v;
-    try { if (v === 'listen' && pushed && pushed !== 'listen' && !fnav) { history.back(); return; }   // الرجوع يعيد «استمع» (popstate)
-      if (pushed) history.replaceState({ v }, ''); else if (v !== 'listen') { history.pushState({ v }, ''); fnav = 0; } } catch (e) {}
+    const h = history.state || {}, d = h.d || 0, put = h.ov ? 'replaceState' : 'pushState';   // خطوة نافذة أُغلقت بزرها تحل الصفحة محلها
+    try { if (v === 'listen' && d && !fnav) { history.go(-d - (h.ov ? 1 : 0)); return; }   // العودة إلى أول السجل (popstate يعرض «استمع»)
+      if (v === 'listen') { if (view !== 'listen') history[put]({ v, d: 0 }, ''); fnav = 0; }   // صفحة داخل إطار (قد يكون صوتها جاريًا): لا نرجع عنها بل نضيف فوقها
+      else history[put](v === 'page' ? { v, d: d + 1, u: FR.page[1], t: pageT } : { v, d: d + 1 }, ''); ovAt = 0; } catch (e) {}
     show(v);
   }
-  addEventListener('popstate', e => show((e.state && e.state.v) || 'listen'));
+  /* نافذة فوق الصفحة (مجلد القنوات، القرّاء، المدينة، التثبيت): الرجوع يغلقها ويبقى في صفحتها. ترجع دالة تُنادى إذا أُغلقت بغير الرجوع،
+     فتبقى خطوتها في السجل ويتخطاها الرجوع التالي (ovAt = الموضع الحالي خطوة نافذة) */
+  let ovShut = null, ovAt = history.state && history.state.ov ? 1 : 0;
+  window.TrOver = shut => { if (EMBED) return () => {}; ovShut = shut;
+    if (!ovAt) try { history.pushState(Object.assign({}, history.state, { ov: 1 }), ''); ovAt = 1; } catch (e) {}
+    return () => { if (ovShut === shut) ovShut = null; }; };
+  addEventListener('popstate', e => { const s = e.state || {}, v = s.v || 'listen', was = ovAt, shut = ovShut;
+    ovAt = s.ov ? 1 : 0; ovShut = null;
+    if (shut) shut();
+    if (was && !ovAt && v === view) { if (!shut) history.back(); return; }
+    if (v === 'listen') fnav = 0;
+    if (v === 'page' && s.u && s.u !== FR.page[1]) { pageT = s.t; FR.page[1] = s.u; const f = $('pgF'); delete f.dataset.n; try { f.contentWindow.location.replace(s.u); } catch (x) { f.src = s.u; } }
+    show(v); });
   try { if (history.state && history.state.v) history.replaceState(null, ''); } catch (e) {}
   root.dataset.v = 'listen';
   window.TrNav = nav;
@@ -2176,7 +2190,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     root.dataset.hf = v0; document.querySelectorAll('.hft [data-hf]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.hf === v0); b.onclick = () => hfSet(b.dataset.hf); }); }   // لشريط أوقات الصلاة: لمسه يفتح تبويبها (prayer.js)
   $('nav').onclick = e => { const b = e.target.closest('.nb[data-v]'); if (b) nav(b.dataset.v); };
   document.querySelectorAll('.mlist,.mic').forEach(m => m.onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); });
-  $('bk').onclick = () => { if (SUB[view]) { if (history.state && history.state.v === view) history.back(); else nav('set'); return; }
+  $('bk').onclick = () => { if (history.state && history.state.v === view) { history.back(); return; }   // كالسحب: إلى الصفحة السابقة
+    if (SUB[view]) { nav('set'); return; }
     if (frDeep()) { try { $(view === 'ayat' ? 'ayF' : 'libF').contentWindow.history.back(); } catch (e) {} return; } nav(view === 'adh' ? 'listen' : UP[view] && !wide.matches ? UP[view] : 'listen'); };
   // الصفحات داخل الإطار: بلا ترويستها وتذييلها، ومشغّل واحد يعمل، وروابط الرئيسية والمصحف تفتح تبويبيهما
   const home = location.pathname.replace(/index\.html$/, '');
@@ -2200,12 +2215,15 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       if (!audio.paused && old(shellPl) && old(loadAt) && K(audio.src) !== n.k) { wantPlay = false; audio.pause(); }
       eachF((w, d) => { if (old(d.__pl)) d.querySelectorAll('audio').forEach(a => { if (!a.paused && w.TrtelApp && w.TrtelApp.keyOf(a.src) !== n.k) a.pause(); }); }); };
     if (oD) window.__trtelD = x => { oD(x); eachF(w => { if (w.__trtelD) w.__trtelD(x); }); }; }
+  let toMus = 0;
   Object.keys(FR).forEach(k => { const f = $(FR[k][0]); f.addEventListener('load', () => {
     let w, d; try { w = f.contentWindow; d = f.contentDocument; if (!d || !d.body || w.location.href === 'about:blank') return; } catch (e) { return; }
     const p = w.location.pathname.replace(/index\.html$/, '');
-    if (/\/mushaf\.html$/.test(p)) { $('musBtn').href = 'mushaf.html' + w.location.hash; try { w.history.back(); } catch (e) {} nav('mushaf'); return; }
+    if (/\/mushaf\.html$/.test(p)) { $('musBtn').href = 'mushaf.html' + w.location.hash; toMus = 1; try { w.history.back(); } catch (e) {} return; }
     if (p === home || p === home.replace(/[^/]+\/$/, '')) { try { w.location.replace(FR[k][1] || 'about:blank'); } catch (e) {} nav('listen'); return; }
     if (f.dataset.n) fnav++; f.dataset.n = 1;
+    if (toMus) { toMus = 0; setTimeout(() => nav('mushaf')); }   // بعد أن يعود الإطار إلى صفحته، حتى لا يلغي الرجوع فتح المصحف
+    w.addEventListener('hashchange', () => { fnav++; });
     const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
     themeFrame(f);
     if (k === 'my') { if (ext) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
@@ -2217,7 +2235,12 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       d.addEventListener('timeupdate', e => { if (mine(e) && ext && ext.a === e.target) extTime(); }, true); }
     d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } }, true);
     // الروابط الخارجية (الأرشيف، ملفات التحميل) تفتح خارج الإطار فلا يعلق الزائر داخله
-    d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.origin && a.origin !== location.origin && /^https?:$/.test(a.protocol)) a.target = '_blank'; }, true);
+    d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.origin && a.origin !== location.origin && /^https?:$/.test(a.protocol)) a.target = '_blank';
+      // المصحف والرئيسية يفتحان تبويبيهما مباشرة، بلا خطوة زائدة في سجل الرجوع
+      if (!a || a.origin !== location.origin || a.target === '_blank' || a.hasAttribute('download') || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      const q = a.pathname.replace(/index\.html$/, '');
+      if (/\/mushaf\.html$/.test(q)) { e.preventDefault(); $('musBtn').href = 'mushaf.html' + a.hash; nav('mushaf'); }
+      else if (q === home || q === home.replace(/[^/]+\/$/, '')) { e.preventDefault(); nav('listen'); } }, true);
     upHead();
   }); });
   /* قوائم التشغيل: ▶ يشغّل القائمة كاملة في المشغّل، والاسم يفتح صفحتها داخل التبويب مع زر رجوع */
@@ -2444,7 +2467,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       RL.forEach((e, i) => { if (v && e.q.indexOf(v) < 0) return; if (e.g !== g) { g = e.g; h += `<div class="rgh">${esc(T(g))}</div>`; } h += row(e, i, f.includes(e.sl), e === ce); any = true; });
       const top = ls.scrollTop; ls.innerHTML = any ? h : `<p class="rnone">${esc(T('adNone'))}</p>`; ls.scrollTop = top;
     };
-    const close = () => { sh.remove(); removeEventListener('keydown', key); recShut = null; if (from && from.isConnected) try { from.focus(); } catch (e) {} };
+    const close = () => { off(); sh.remove(); removeEventListener('keydown', key); recShut = null; if (from && from.isConnected) try { from.focus(); } catch (e) {} }, off = TrOver(close);
     const key = e => { if (e.key === 'Escape') close(); };
     q.oninput = () => { ls.scrollTop = 0; draw(); };
     sh.onclick = e => {
@@ -2467,6 +2490,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="offline.js?v=d3f7f9cb" defer></script>
 <script src="prayer/core.js?v=1" defer></script>
-<script src="prayer/prayer.js?v=36" defer></script>
+<script src="prayer/prayer.js?v=37" defer></script>
 </body>
 </html>

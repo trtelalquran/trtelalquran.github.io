@@ -704,6 +704,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     return fetch(B + 'prayer/cities.json').then(r => r.json()).then(d => { DATA = d; d.c.forEach(c => { c[6] = fold(c[0] + ' ' + c[1]); }); return d; });
   }
   let CN = null; const country = cc => { try { CN = CN || new Intl.DisplayNames([AR ? 'ar' : TRL.loc], { type: 'region' }); return CN.of(cc) || cc; } catch (e) { return cc; } };
+  let ovOff = null;
   function openCity() {
     if (!dlg) {
       dlg = document.createElement('div'); dlg.className = 'prdlg'; dlg.hidden = true;
@@ -719,7 +720,9 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         P.city = { ar: c[0], en: c[1], cc: c[2], lat: c[3], lng: c[4], tz: DATA.tz[c[5]] }; dlg.hidden = true; save();
       };
       addEventListener('keydown', e => { if (e.key === 'Escape' && dlg && !dlg.hidden) dlg.hidden = true; });
+      new MutationObserver(() => { if (dlg.hidden && ovOff) { ovOff(); ovOff = null; } }).observe(dlg, { attributes: true, attributeFilter: ['hidden'] });
     }
+    if (dlg.hidden && window.TrOver) ovOff = TrOver(() => { ovOff = null; dlg.hidden = true; });   // الرجوع يغلقها
     dlg.hidden = false; const i = dlg.querySelector('input'); i.value = ''; load().then(list).catch(() => {});
   }
   function list() {
