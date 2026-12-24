@@ -73,6 +73,7 @@
     document.documentElement.dir = C.dir;
     document.title = ui('app');
     if (WEB) await WEB.lang(C.lang);
+    store.set('last', C.lang);
   }
 
   // ---------- عرض ذكر: العربي ثم النطق ثم المعنى ----------
@@ -611,7 +612,8 @@
     window.__langNames = idx.names || {};
     D = await getJSON('content/dhikr.json');
     if (WEB) WEB.init({ view, setBar, go, ui });
-    await loadLang(pickLang());
+    // بلا إنترنت في الويب قد لا تكون لغة الجهاز محفوظة، فآخر لغة فُتحت
+    try { await loadLang(pickLang()); } catch (e) { await loadLang(store.get('last', 'ar')); }
     route();
   })();
 })();
