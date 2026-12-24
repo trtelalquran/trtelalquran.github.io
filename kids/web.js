@@ -25,7 +25,7 @@ window.Amma = {
     for (const r in idx) for (const s in idx[r]) b += idx[r][s][1] || 0;
     return (b / 1048576).toFixed(1) + ' MB';
   },
-  openUrl(u) { window.open(u, '_blank', 'noopener'); },
+  openUrl(u) { if (u.startsWith('mailto:')) location.href = u; else window.open(u, '_blank', 'noopener'); },
   store: () => 'web'
 };
 

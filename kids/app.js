@@ -442,7 +442,7 @@ function renderSettings() {
   <div class="group"><h3>${esc(t('about'))}</h3>
     <p class="small">${esc(t('about_text'))}</p>
     <p class="small"><b>${esc(t('sources'))}:</b><br>${esc(t('src_text'))}<br>${esc(t('src_audio'))}: ${esc(prefs.lang === 'ar' ? REC().name_ar : REC().name_en)}<br><bdi dir="ltr">quran-align, Colin Fair (CC BY 4.0)</bdi><br>${esc(t('src_meaning'))}: ${esc(src)}</p>
-    <div class="row-s"><button class="btn-s" id="priv">${esc(t('privacy'))}</button></div>
+    <div class="row-s"><button class="btn-s" id="priv">${esc(t('privacy'))}</button><button class="btn-s" id="mail" dir="ltr">✉ info@trtel.vip</button></div>
     <div class="row-s"><button class="btn-s warn" id="reset">${esc(t('reset_progress'))}</button></div>
   </div>
   <div class="group"><h3>${esc(t('apps_title'))}</h3>
@@ -459,6 +459,7 @@ function renderSettings() {
   if ($('delA')) $('delA').onclick = () => { N.deleteAll(); toast(t('deleted')); renderSettings(); };
   const open = u => N ? N.openUrl(u) : window.open(u, '_blank');
   document.querySelectorAll('.app-l').forEach(b => b.onclick = () => open(`https://trtel.vip/apps.html${N && N.store() === 'hw' ? '?s=hw' : ''}#${b.dataset.app}`));
+  $('mail').onclick = () => N ? N.openUrl('mailto:info@trtel.vip') : (location.href = 'mailto:info@trtel.vip');   // تواصل أولياء الأمور
   $('priv').onclick = () => open('https://trtel.vip/privacy.html#kids' + (prefs.lang === 'ar' ? '' : '-' + prefs.lang));   // بلغة التطبيق
   let armed = false;
   $('reset').onclick = e => {
