@@ -9,6 +9,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const DAY = 864e5, SINCE = 30 * 6e4, KEYS = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const SITE = 'https://trtel.vip/';
+  let LOOK = 'salah';   // مظهر التطبيق الظاهر، يرسله app.js
   // تقاويم ترتيل المعتمدة بترتيبها (كما في Prayer.kt)؛ غير العربية تعرض الإنجليزي
   const METHODS = [['umm', 'أم القرى (السعودية)', 'Umm al-Qura (Saudi Arabia)'], ['mwl', 'رابطة العالم الإسلامي', 'Muslim World League'], ['egypt', 'الهيئة المصرية للمساحة', 'Egyptian General Authority'],
     ['karachi', 'جامعة العلوم الإسلامية بكراتشي', 'University of Islamic Sciences, Karachi'], ['dubai', 'دبي', 'Dubai'], ['kuwait', 'الكويت', 'Kuwait'], ['qatar', 'قطر', 'Qatar'],
@@ -191,8 +192,9 @@
     openCity: () => A.go('#/city'),
     setMethod: (id) => store.set('method', id),
     setHijri: (n) => store.set('hj', n),
-    openApp: (id) => window.open(SITE + 'apps.html#' + encodeURIComponent(id), '_blank', 'noopener'),
-    openPrivacy: () => window.open(SITE + 'privacy.html#salah' + (L === 'ar' ? '' : '-' + L), '_blank', 'noopener'),
+    look: (t) => { LOOK = t; },
+    openApp: (id) => window.open(SITE + 'apps.html?t=' + LOOK + '#' + encodeURIComponent(id), '_blank', 'noopener'),
+    openPrivacy: () => window.open(SITE + 'privacy.html?t=' + LOOK + '#salah' + (L === 'ar' ? '' : '-' + L), '_blank', 'noopener'),
     shareText(x) { if (navigator.share) quiet(navigator.share({ text: x })); else if (navigator.clipboard) navigator.clipboard.writeText(x).then(done, () => {}); },
     shareImage(b64) {
       const blob = new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: 'image/png' }), files = [new File([blob], 'trtel-salah.png', { type: 'image/png' })];

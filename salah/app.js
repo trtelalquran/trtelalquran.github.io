@@ -32,6 +32,8 @@
     const dark = t === 'dark' || (t === 'auto' && (qs.get('sys') === 'dark' || matchMedia('(prefers-color-scheme: dark)').matches));
     document.documentElement.classList.toggle('dark', dark);
     try { window.SalahApp && SalahApp.theme(dark); } catch (e) {}
+    // المظهر الظاهر فعلًا مع القسم: به تُفتح «تطبيقات ترتيل» و«سياسة الخصوصية» في الموقع بألوان التطبيق (طلب المالك 2026-12-25)
+    try { window.SalahApp && SalahApp.look && SalahApp.look('salah' + (isKid() ? '-kid' : '') + (dark ? '-dark' : '')); } catch (e) {}
     document.documentElement.style.setProperty('--fs', store.get('fs', 1));
     document.documentElement.classList.toggle('kid', isKid());
     document.documentElement.classList.toggle('sysfont', store.get('font', 'app') === 'sys');
