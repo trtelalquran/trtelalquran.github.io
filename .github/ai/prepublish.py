@@ -96,6 +96,25 @@ URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`]+')
 UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 
+def found(line):
+    """روابط السطر، عدا ما يليه «{» (قالب يُكمَّل في الكود: …/{s}{a}.mp3)، وعدا بادئة تنتهي بـ«/» ويليها «+» (2026-12-24)."""
+    return [m.group() for m in URL_RE.finditer(line)
+            if line[m.end():m.end() + 1] != '{' and not (m.group().endswith('/') and PREFIX_RE.match(line[m.end():]))]
+
+
+PREFIX_RE = re.compile(r"""['"`]\s*\+""")
+
+
+def own_page(u):
+    """صفحة من الموقع نفسه أُضيفت في هذا الطلب ولم تُنشر بعد: يكفي وجود ملفها في المستودع (2026-12-24)."""
+    if not u.startswith('https://trtel.vip/'):
+        return False
+    p = re.split('[?#]', u[len('https://trtel.vip/'):])[0]
+    if '..' in p or '%' in p:
+        return False
+    return os.path.isfile(p + 'index.html' if p == '' or p.endswith('/') else p)
+
+
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
 FILE_BASES = ('https://cdn.trtel.vip/a/',)
 
@@ -109,9 +128,11 @@ def check_url(u):
     if u in FILE_BASES:
         return u, check_url(file_sample(u))[1]
     u = u.rstrip('.,;:')
-    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
+    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
-    if u.endswith('-'):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)
+    if u.endswith('-') or (u.startswith('https://raw.githubusercontent.com/') and u.endswith('/')):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)؛ ومثلها مجلد في raw.githubusercontent
+        return u, None
+    if own_page(u):
         return u, None
     for method in ('HEAD', 'GET'):
         try:
@@ -164,9 +185,9 @@ def main():
     # 2) الروابط المضافة
     if not a.no_links:
         lines = [] if a.all else added_lines(a.base)
-        urls = set(u.rstrip('.,;:') for l in lines if '{folder}' not in l and '{slug}' not in l for u in URL_RE.findall(l))  # قوالب audio-sources.json تُفحص في 5
+        urls = set(u.rstrip('.,;:') for l in lines if '{folder}' not in l and '{slug}' not in l for u in found(l))  # قوالب audio-sources.json تُفحص في 5
         if not a.all:  # ملف من سطر واحد (مثل app/catalog.json) يظهر كله مضافًا: ما كان في السطر المحذوف ليس جديدًا (2026-12-15)
-            urls -= set(u.rstrip('.,;:') for l in diff_lines(a.base, '-') for u in URL_RE.findall(l))
+            urls -= set(u.rstrip('.,;:') for l in diff_lines(a.base, '-') for u in found(l))
         urls = sorted(urls)
         with ThreadPoolExecutor(8) as ex:
             for u, err in ex.map(check_url, urls):
