@@ -96,12 +96,50 @@
   // اللغة: ‎?lang=xx في الرابط أولًا، ثم اختيار المستخدم المحفوظ، ثم لغة المتصفح.
   // الزواحف تبقى على العربية (لغة الرابط الأساسي) فلا تُبدَّل لها اللغة تلقائيًا، كما في الصفحة الرئيسية.
   var BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);
+  // اللغات المتاحة بأسمائها: العربية والإنجليزية في هذا الملف، والبقية في i18n/<اللغة>.json (ترجمة ثم مراجع ثانٍ)
+  var LANGS = {
+    ar: 'العربية', en: 'English', am: 'አማርኛ', az: 'Azərbaycanca', bg: 'Български', bn: 'বাংলা',
+    bs: 'Bosanski', de: 'Deutsch', el: 'Ελληνικά', es: 'Español', fa: 'فارسی', fr: 'Français',
+    ha: 'Hausa', he: 'עברית', hi: 'हिन्दी', hr: 'Hrvatski', id: 'Bahasa Indonesia', it: 'Italiano',
+    ja: '日本語', kk: 'Қазақша', ko: '한국어', mk: 'Македонски', ml: 'മലയാളം', ms: 'Bahasa Melayu',
+    nl: 'Nederlands', ps: 'پښتو', pt: 'Português', ro: 'Română', ru: 'Русский', so: 'Soomaali',
+    sq: 'Shqip', sr: 'Српски', sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்', te: 'తెలుగు',
+    th: 'ไทย', tl: 'Filipino', tr: 'Türkçe', uk: 'Українська', ur: 'اردو', uz: 'Oʻzbekcha',
+    vi: 'Tiếng Việt', zh: '简体中文'
+  };
+  var RTL = { ar: 1, fa: 1, ur: 1, ps: 1, he: 1 };
+  function code(l) { l = String(l || '').toLowerCase().split('-')[0]; return { 'in': 'id', iw: 'he', fil: 'tl' }[l] || l; }
   var qLang = (/[?&]lang=([a-zA-Z-]+)/.exec(location.search) || [])[1];
-  if (qLang) { qLang = qLang.toLowerCase().split('-')[0]; qLang = T[qLang] ? qLang : 'en'; }
-  var lang = qLang || P.lang || (BOT || (navigator.language || 'ar').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+  if (qLang) { qLang = code(qLang); if (!LANGS[qLang]) qLang = 'en'; }
+  function browserLang() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ar'];
+    for (var i = 0; i < list.length; i++) if (LANGS[code(list[i])]) return code(list[i]);
+    return 'en';
+  }
+  var lang = qLang || (LANGS[P.lang] ? P.lang : '') || (BOT ? 'ar' : browserLang());
+  var L = null;                                  // نصوص اللغة المحمّلة من i18n (لغير العربية والإنجليزية)
+  function loadLang() {
+    if (T[lang]) { L = null; return Promise.resolve(); }
+    var want = lang;
+    return getJSON('i18n/' + want + '.json').then(function (d) { if (lang === want) L = d; })
+      .catch(function () { if (lang === want) { lang = 'en'; L = null; } });   // تعذّر التحميل: الإنجليزية
+  }
+  // صيغ الجمع بحسب قواعد كل لغة (CLDR)
+  var PL = {
+    ar: {
+      row: { zero: '{0}. سورة {1}، {2} آية', one: '{0}. سورة {1}، آية واحدة', two: '{0}. سورة {1}، آيتان', few: '{0}. سورة {1}، {2} آيات', many: '{0}. سورة {1}، {2} آية', other: '{0}. سورة {1}، {2} آية' },
+      times: { zero: '{0} مرة', one: 'مرة واحدة', two: 'مرتان', few: '{0} مرات', many: '{0} مرة', other: '{0} مرة' }
+    },
+    en: { row: { one: '{0}. {1}, {2} verse', other: '{0}. {1}, {2} verses' }, times: { one: 'once', other: '{0} times' } }
+  };
+  function plural(name, n, args) {
+    var forms = (L ? L.p : PL[lang])[name], cat = 'other';
+    try { cat = new Intl.PluralRules(lang).select(n); } catch (e) {}
+    return (forms[cat] || forms.other).replace(/\{(\d)\}/g, function (_, i) { return args[+i]; });
+  }
   function setMeta(sel, v) { var e = document.querySelector(sel); if (e) e.setAttribute('content', v); }
   function t(key) {
-    var s = T[lang][key], a = arguments;
+    var s = (L ? L.t[key] : T[lang][key]) || T.en[key], a = arguments;
     return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -118,7 +156,8 @@
     p.catch(function () { delete jsonCache[url]; });
     return p;
   }
-  function surahName(s) { return (lang === 'ar' ? 'سورة ' : '') + M.surahs[s - 1][lang === 'ar' ? 0 : 1]; }
+  function surahName(s) { return lang === 'ar' ? 'سورة ' + M.surahs[s - 1][0] : (L && L.s[s - 1]) || M.surahs[s - 1][1]; }
+  function recName(r) { return lang === 'ar' ? r[1] : (L && L.r[RECITERS.indexOf(r)]) || r[2]; }
   function count(s) { return M.surahs[s - 1][2]; }
   function hasBasmala(s) { return s !== 1 && s !== 9; }
   function posOf(list, s, a) {                   // آخر عنصر يبدأ عند (s,a) أو قبله
@@ -129,15 +168,7 @@
   function ayahText(s, a) {
     return getJSON('../mushaf/i/' + s + '.json').then(function (d) { return d.v[a - 1] || ''; });
   }
-  function ayahsWord(n) {
-    if (lang !== 'ar') return n + (n === 1 ? ' verse' : ' verses');
-    return n === 1 ? 'آية واحدة' : n === 2 ? 'آيتان' : n <= 10 ? n + ' آيات' : n + ' آية';
-  }
-  function timesWord(n) {
-    if (n === 0) return t('forever');
-    if (lang !== 'ar') return n === 1 ? 'once' : n + ' times';
-    return n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتان' : n <= 10 ? n + ' مرات' : n + ' مرة';
-  }
+  function timesWord(n) { return n === 0 ? t('forever') : plural('times', n, [n]); }
   function speedWord(v) { return v === 1 ? t('normal') : v === 0.75 ? t('slow') : t('fast', v); }
   function reciter() { for (var i = 0; i < RECITERS.length; i++) if (RECITERS[i][0] === P.rec) return RECITERS[i]; return RECITERS[0]; }
 
@@ -275,7 +306,7 @@
   function meta() {
     if (!('mediaSession' in navigator) || !M) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: nowText(), artist: reciter()[lang === 'ar' ? 1 : 2], album: t('title') });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: nowText(), artist: recName(reciter()), album: t('title') });
     } catch (e) {}
   }
   if ('mediaSession' in navigator) {
@@ -302,13 +333,13 @@
   function render() {
     route = location.hash.replace(/^#/, '');
     var r = route.split('/'), h = '', title = t('title');
-    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang; document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-theme', P.theme);
     document.documentElement.style.setProperty('--fs', P.size + 'px');
     $('skip').textContent = t('skip');
     if (r[0] === 'surahs') {
       title = t('surahs'); h = head(title, '#') + '<ul>';
-      for (var s = 1; s <= 114; s++) h += '<li>' + playLink(s, 1, s + '. ' + surahName(s) + (lang === 'ar' ? '، ' : ', ') + ayahsWord(count(s))) + '</li>';
+      for (var s = 1; s <= 114; s++) h += '<li>' + playLink(s, 1, plural('row', count(s), [s, lang === 'ar' ? M.surahs[s - 1][0] : surahName(s), count(s)])) + '</li>';
       h += '</ul>';
     } else if (r[0] === 'juz') {
       title = t('juzs'); h = head(title, '#') + '<ul>';
@@ -372,12 +403,13 @@
     return head(t('settings'), '#') +
       '<h2>' + esc(t('listening')) + '</h2>' +
       '<label for="sRec">' + esc(t('reciter')) + '</label><select id="sRec">' +
-      RECITERS.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === P.rec ? ' selected' : '') + '>' + esc(r[lang === 'ar' ? 1 : 2]) + '</option>'; }).join('') + '</select>' +
+      RECITERS.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === P.rec ? ' selected' : '') + '>' + esc(recName(r)) + '</option>'; }).join('') + '</select>' +
       '<label for="sRep">' + esc(t('repeat')) + '</label><select id="sRep">' + options(REPEATS, P.rep, timesWord) + '</select>' +
       '<label for="sSpeed">' + esc(t('speed')) + '</label><select id="sSpeed">' + options(SPEEDS, P.speed, speedWord) + '</select>' +
       '<label class="chk"><input type="checkbox" id="cCont"' + (P.cont ? ' checked' : '') + '><span>' + esc(t('continuous')) + '</span></label>' +
       '<h2>' + esc(t('reading')) + '</h2>' +
-      '<label for="sLang">' + esc(t('language')) + '</label><select id="sLang"><option value="ar"' + (lang === 'ar' ? ' selected' : '') + ' lang="ar">العربية</option><option value="en"' + (lang === 'en' ? ' selected' : '') + ' lang="en">English</option></select>' +
+      '<label for="sLang">' + esc(t('language')) + '</label><select id="sLang">' +
+      Object.keys(LANGS).map(function (k) { return '<option value="' + k + '"' + (k === lang ? ' selected' : '') + ' lang="' + k + '">' + esc(LANGS[k]) + '</option>'; }).join('') + '</select>' +
       '<label class="chk"><input type="checkbox" id="cTxt" aria-describedby="hTxt"' + (P.txt ? ' checked' : '') + '><span>' + esc(t('reader')) + '</span></label>' +
       '<p id="hTxt" class="small">' + esc(t('readerHint')) + '</p>' +
       '<label for="sTheme">' + esc(t('theme')) + '</label><select id="sTheme">' + options([0, 1, 2], P.theme, function (v) { return t('th' + v); }) + '</select>' +
@@ -390,7 +422,7 @@
       '<h2>' + esc(t('how')) + '</h2><p>' + esc(t('howText')) + '</p>' +
       '<h2>' + esc(t('sources')) + '</h2><p class="small pre">' + esc(t('sourcesText')) + '</p>' +
       '<h2>' + esc(t('privacy')) + '</h2><p>' + esc(t('privacyText')) + '</p>' +
-      link('https://trtel.vip/privacy.html#basir' + (lang === 'ar' ? '' : '-en'), t('privacyPage')) +
+      link('https://trtel.vip/privacy.html#basir' + (lang === 'ar' ? '' : '-' + lang), t('privacyPage')) +
       link('mailto:info@trtel.vip?subject=' + encodeURIComponent(t('title')), t('contact')) +
       '<h2>' + esc(t('apps')) + '</h2>' +
       link('https://trtel.vip/apps.html', t('appsOpen')) +
@@ -414,7 +446,9 @@
       if (range) $('h').textContent = t('ayahsRange', surahName(s), range[0], range[1]);
     };
     var fail = function () { if (route === mine && $('tBody')) body.textContent = t('netError'); };
-    if (kind === 't') {
+    // ترجمة المعاني والمختصر المترجم المعتمدان للغة الواجهة (quran-tr/select.json): [المفتاح، الاسم، الإصدار، الاتجاه، اللغة]
+    var pick = kind === 't' ? (L && L.tf) : (L && L.tr) || [TR_EN];
+    if (kind === 't' && !pick) {
       // المختصر: نص، أو [من، إلى، نص] لمجموعة آيات. علامتا _ لتمييز الكلمات في صفحة المصحف تُحذفان هنا.
       getJSON('../mushaf/t/' + s + '.json').then(function (arr) {
         var v = arr[a - 1], range = null, text = '';
@@ -424,12 +458,13 @@
     } else {
       // من الموقع، وإن تعذّر فمن مستودع الترجمات نفسه
       var tr = function (f) { return getJSON('../quran-tr/' + f).catch(function () { return getJSON(TR_RAW + f); }); };
-      Promise.all([tr(TR_EN + '/' + s + '.json'), tr('index.json').catch(function () { return {}; })]).then(function (res) {
-        var v = res[0][a - 1], m = res[1][TR_EN] || {};
+      var key = pick[0];
+      Promise.all([tr(key + '/' + s + '.json'), pick[1] ? null : tr('index.json').catch(function () { return {}; })]).then(function (res) {
+        var v = res[0][a - 1], m = (res[1] && res[1][key]) || {};
         var text = Array.isArray(v) ? v[0] : (v || ''), notes = Array.isArray(v) ? (v[1] || '') : '';
-        var name = m.title || TR_EN;
-        done(text, notes, m.version ? t('srcV', name, m.version) : t('src', name), m.direction === 'rtl' ? 'rtl' : 'ltr',
-          m.language_iso_code || 'en', 'https://quranenc.com/en/browse/' + TR_EN + '/' + s);
+        var name = pick[1] || m.title || key, ver = pick[1] ? pick[2] : m.version;
+        done(text, notes, ver ? t('srcV', name, ver) : t('src', name), (pick[3] || m.direction) === 'rtl' ? 'rtl' : 'ltr',
+          pick[4] || m.language_iso_code || 'en', 'https://quranenc.com/en/browse/' + key + '/' + s);
       }).catch(fail);
     }
   }
@@ -464,10 +499,10 @@
     on('cCont', 'change', function (e) { P.cont = e.target.checked; save(); });
     on('cTxt', 'change', function (e) { P.txt = e.target.checked; save(); });
     on('sTheme', 'change', function (e) { P.theme = +e.target.value; save(); document.documentElement.setAttribute('data-theme', P.theme); });
-    on('sLang', 'change', function (e) { P.lang = lang = e.target.value; save();
+    on('sLang', 'change', function (e) { P.lang = lang = e.target.value; save(); loadLang().then(function () {
       // اختيار المستخدم يتقدم على ‎?lang= في الرابط: يُزال من العنوان حتى لا يعود عند إعادة التحميل
       if (qLang) { qLang = ''; try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {} }
-      meta(); render(); var s = $('sLang'); if (s) s.focus(); });
+      meta(); render(); var s = $('sLang'); if (s) s.focus(); }); });
     var size = function (d) {
       P.size = Math.max(22, Math.min(64, P.size + d)); save();
       document.documentElement.style.setProperty('--fs', P.size + 'px');
@@ -527,7 +562,9 @@
   window.addEventListener('hashchange', render);
 
   // ---------- البداية ----------
-  Promise.all([getJSON('../mushaf/meta.json'), loadSources()]).then(function (res) {
+  // عامل الخدمة: ليفتح الموقع بلا إنترنت بعد زيارة واحدة (التلاوات تبقى من الإنترنت)
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+  Promise.all([getJSON('../mushaf/meta.json'), loadSources(), loadLang()]).then(function (res) {
     M = res[0];
     if (!(P.s >= 1 && P.s <= 114 && P.a >= 1 && P.a <= count(P.s))) { P.s = 1; P.a = 1; }
     cur = { s: P.s, a: P.a };
