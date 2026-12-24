@@ -201,7 +201,7 @@
   const head = back => `<header class="head">${back ? `<button class="ib ac" data-act="back" aria-label="←">${icon('back').replace('<svg', '<svg class="flip"')}</button>` : ''}<h1>${esc(back || T('app_name'))}</h1>${back ? '' : ib('settings', 'settings', T('settings'), 'ac')}</header>`;
   function order() { const t = cur(), m = ALL.find(x => x.iso === lang); return [...new Set([t, m, ...ALL].filter(Boolean))]; }
   const picker = () => `<div class="scroll"><div class="pick"><div class="row"><h1>${esc(T('app_name'))}</h1>${ib('lang', 'uilang', T('app_lang'), 'ac')}</div><p>${esc(T('tagline'))}</p><div class="lb">${esc(T('choose_listen'))}</div>
-    <div class="grid">${order().map(t => `<button data-act="first" data-v="${t.slug}"><b lang="${t.iso}">${esc(t.native)}</b><small>${esc(label(t))}</small></button>`).join('')}</div><p class="src">${esc(T('source_line'))}</p></div></div>`;
+    <div class="grid">${order().map(t => `<button data-act="first" data-v="${t.slug}"><b lang="${t.iso}">${esc(t.native)}</b><small>${esc(label(t))}</small></button>`).join('')}</div><p class="src abt">${esc(T('about_body'))}</p></div></div>`;
   function strip() {
     if (st.get('strip', '1') !== '1') return '';
     const ln = st.get('line', '0') === '1';
@@ -486,7 +486,7 @@
   }
   function pickLang() {
     const c = [null, ...Object.keys(NAMES)];
-    choose(T('app_lang'), [[T('lang_auto')], ...Object.values(NAMES).map(x => [x])], Math.max(0, c.indexOf(st.get('ui', null))), async i => { st.set('ui', c[i]); try { await setLang(); } catch (e) { toast(T('offline')); } render(); media(); });
+    choose(T('app_lang'), [[T('lang_auto')], ...Object.values(NAMES).map(x => [x])], Math.max(0, c.indexOf(visit || st.get('ui', null))), async i => { st.set('ui', c[i]); visit = null; try { sessionStorage.removeItem('maani.lang'); } catch (e) {} try { await setLang(); } catch (e) { toast(T('offline')); } render(); media(); });
   }
 
   // ───── الإعدادات ─────
@@ -500,7 +500,7 @@
     const it = (act, title, v, small) => `<button class="it" data-act="${act}"><span>${esc(title)}${small ? `<small>${esc(small)}</small>` : ''}</span>${v === undefined ? '' : `<span class="v" ${act === 'save' ? 'id="sv" dir="ltr"' : ''}>${esc(v)}</span>`}${act === 'save' ? '' : icon('chev').replace('<svg', '<svg class="flip"')}</button>`;
     const th = st.get('theme', 'light'), on = st.get('strip', '1') === '1', ln = st.get('line', '0') === '1', M = st.get('method', 'auto');
     return `<div class="set">${(prompt || ios) && !alone() ? it('install', T('instIosA')) : ''}${it('listen', T('listen_lang'), t.native)}<p class="cr">${esc(credit(t))}</p>${window.caches ? it('save', T('save_offline'), '', [t.native, T('meanings'), D.tafsir[t.slug] && T('tafsir')].filter(Boolean).join(' · ')) : ''}
-      ${it('uilang', T('app_lang'), NAMES[st.get('ui', '')] || T('lang_auto'))}<div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" data-theme="${k}" class="${k === th ? 'cur' : ''}" aria-pressed="${k === th}"><i></i>${esc(T('th_' + k))}</button>`).join('')}</div>
+      ${it('uilang', T('app_lang'), NAMES[visit || st.get('ui', '')] || T('lang_auto'))}<div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" data-theme="${k}" class="${k === th ? 'cur' : ''}" aria-pressed="${k === th}"><i></i>${esc(T('th_' + k))}</button>`).join('')}</div>
       ${fontOf(lang) ? it('font', T('font'), T(st.get('font', '1') === '1' ? 'font_app' : 'font_phone')) : ''}${it('strip', T('prayer_strip'), on ? '✓' : '—')}
       ${on ? `<div class="shape">${[0, 1].map(l => `<button data-act="shape" data-v="${l}" class="${l ? 'l' : ''} ${ln === !!l ? 'cur' : ''}" aria-label="${esc(T('prayer_strip'))} ${l + 1}" aria-pressed="${ln === !!l}">${[0, 1, 2, 3].map(i => `<span class="${l ? i === 1 ? 'on' : i ? '' : 'past' : ''}">${l ? '<span class="dot"></span>' : ''}</span>`).join('')}</button>`).join('')}</div>
       ${it('city', T('city'), cities ? city().name : '')}${it('method', T('calc_method'), (methods().find(x => x[0] === M) || [])[1])}${it('hijri', T('hijri_adjust'), signed(+st.get('hijri', 0) || 0))}` : ''}${it('apps', T('apps'))}${it('about', T('about'))}${it('privacy', T('privacy'))}</div>`;
@@ -570,10 +570,19 @@
   // ───── اللغة والمظهر والبداية ─────
   function theme() { const k = THEMES[st.get('theme')] ? st.get('theme') : 'light'; document.documentElement.dataset.theme = k; $('meta[name=theme-color]').content = THEMES[k]; }
   function face() { document.documentElement.dataset.f = st.get('font', '1') === '1' && fontOf(lang) || 'sys'; }
-  let ARN;
+  const BOT = /bot|crawl|spider|slurp|google-|preview|lighthouse/i.test(navigator.userAgent);
+  let ARN, linked = false, visit = null; try { visit = sessionStorage.getItem('maani.lang'); } catch (e) {}
   async function setLang() {
     const alias = { iw: 'he', in: 'id', fil: 'tl' }, fix = x => { x = x.toLowerCase().split('-')[0]; return alias[x] || x; };
-    const l = NAMES[st.get('ui', '')] ? st.get('ui') : (navigator.languages || [navigator.language || 'en']).map(fix).find(x => NAMES[x]) || 'en';
+    // رابط بلغة محددة ‎?lang=xx: لغة الواجهة لهذه الزيارة، ولغة الاستماع إن وُجدت. ثم يُزال من العنوان ليبقى ما يختاره المستخدم بعده
+    const q = new URLSearchParams(location.search).get('lang'), want = q && fix(q);
+    if (NAMES[want]) {
+      visit = want; try { sessionStorage.setItem('maani.lang', want); } catch (e) {}
+      linked = true; history.replaceState(history.state, '', location.pathname + location.hash);
+    }
+    // محركات البحث ترسل الإنجليزية: تبقى العربية على الرابط الأساسي كالصفحة الرئيسية
+    const auto = BOT ? ['ar'] : (navigator.languages || [navigator.language || 'en']).map(fix);
+    const l = [visit, st.get('ui'), ...auto].find(x => NAMES[x]) || 'en';
     const o = await json('/maani/i18n/' + l + '.json?v=2'); if (!ARN) ARN = l === 'ar' ? o.n : null;
     lang = l; L = o.s; SN = o.n; loc = [l === 'ar' ? 'ar-u-nu-latn' : l === 'tl' ? 'fil' : l, 'en']; num = new Intl.NumberFormat(loc, { useGrouping: false });
     const h = document.documentElement; h.lang = l; h.dir = RTL.includes(l) ? 'rtl' : 'ltr'; face(); document.title = L.app_name;
@@ -584,7 +593,7 @@
     theme();
     try {
       const [d, meta] = await Promise.all([json('/maani/data/app.json?v=1'), json('/mushaf/meta.json'), setLang()]);
-      D = d; ALL = d.translations; ARN = meta.surahs.map(x => x[0]);
+      D = d; ALL = d.translations; if (linked) { const t = ALL.find(x => x.iso === lang); if (t) st.set('last', t.slug); } ARN = meta.surahs.map(x => x[0]);
     } catch (e) { app.innerHTML = '<div class="off"><div><img src="/maani/icons/192.png" alt=""><button>↻</button></div></div>'; $('button', app).onclick = () => location.reload(); addEventListener('online', () => location.reload()); return; }
     json('/app/audio-sources.json').then(o => { srcSets = o.sets; }).catch(() => {});
     page = Math.min(604, Math.max(1, +st.get('page', 1) || 1));
