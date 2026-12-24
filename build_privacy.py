@@ -24,5 +24,22 @@ s, n = re.subn(r'<!--app:start-->.*?<!--app:end-->', lambda m: '<!--app:start-->
 assert n == 1, 'markers not found'
 s, n = re.subn(r'<!--appar:start-->.*?<!--appar:end-->', lambda m: '<!--appar:start-->\n' + ar_out + '\n<!--appar:end-->', s, flags=re.S)
 assert n == 1, 'appar markers not found'
+# أقسام التطبيقات الأخرى (2026-12-24): #<المعرّف> للعربية و#<المعرّف>-<اللغة> لغيرها، من i18n/privacy_apps.json
+A = json.load(open(os.path.join(ROOT, 'i18n', 'privacy_apps.json'), encoding='utf-8'))
+def abody(a, c):
+    e = html.escape
+    return f"<h3>{e(A[a][c]['t'])}</h3><ul>" + ''.join(f'<li>{e(x)}</li>' for x in A[a][c]['p']) + '</ul>'
+apps = ['<section id="apps"><h2>تطبيقات ترتيل الأخرى · Other Trtel apps</h2>']
+for a in A['_order']:
+    apps.append(f'<section id="{a}" lang="ar" dir="rtl">{abody(a, "ar")}</section>')
+    apps.append(f'<section id="{a}-en" lang="en" dir="ltr">{abody(a, "en")}</section>')
+    for c in sorted(k for k in A[a] if k not in ('ar', 'en')):
+        name, d = meta(c)
+        apps.append(f'<details id="{a}-{c}" lang="{c}" dir="{d}"><summary>{html.escape(A[a]["en"]["t"])} · {html.escape(name)}</summary>{abody(a, c)}</details>')
+apps.append('</section>')
+# يفتح القسم المطوي المقصود في الرابط (#maani-fr مثلًا) ويمرّر إليه
+apps.append("<script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();}addEventListener('hashchange',o);if(document.readyState==='loading')addEventListener('DOMContentLoaded',o);else o();})();</script>")
+s, n = re.subn(r'<!--apps:start-->.*?<!--apps:end-->', lambda m: '<!--apps:start-->\n' + '\n'.join(apps) + '\n<!--apps:end-->', s, flags=re.S)
+assert n == 1, 'apps markers not found'
 open(p, 'w', encoding='utf-8').write(s)
-print('privacy.html:', len(T) - 1, 'لغة')
+print('privacy.html:', len(T) - 1, 'لغة،', len(A['_order']), 'تطبيقات أخرى')
