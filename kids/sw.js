@@ -2,13 +2,14 @@
    - ملفات الصفحة: من المحفوظ أولًا. الإصدار يتغير مع أي تعديل (build_site.py)، فيُجلب الجديد ويُحذف القديم.
    - التلاوات من مصادرها لا تمر من هنا ولا يُخزَّن منها شيء تلقائيًا؛ ما يحفظه الطفل (web.js) يُقرأ من saved/ مع دعم Range.
    الأسماء لا تبدأ بـtrtel- حتى لا يحذفها عامل خدمة موقع ترتيل. */
-const V = 'c4236ec9a6b1', SHELL = 'amma-shell-' + V, AUDIO = 'amma-audio-v1';
-const CORE = ["app.css", "app.js", "audio.json", "audio/husary/001001.mp3", "audio/husary/001002.mp3", "audio/husary/001003.mp3", "audio/husary/001004.mp3", "audio/husary/001005.mp3", "audio/husary/001006.mp3", "audio/husary/001007.mp3", "audio/minshawi/001001.mp3", "audio/minshawi/001002.mp3", "audio/minshawi/001003.mp3", "audio/minshawi/001004.mp3", "audio/minshawi/001005.mp3", "audio/minshawi/001006.mp3", "audio/minshawi/001007.mp3", "data/m/ar.json", "data/m/en.json", "data/names.json", "data/offline-ayat.json", "data/quran.json", "data/times.json", "fonts/OFL-elmessiri.txt", "fonts/el-messiri-arabic.woff2", "fonts/el-messiri-cyrillic.woff2", "fonts/el-messiri-latin-ext.woff2", "fonts/el-messiri-latin.woff2", "fonts/fonts.css", "fonts/uthmanic_hafs_v22.ttf", "i18n/ar.json", "i18n/en.json", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "logos/basir.png", "logos/dream.png", "logos/kids.png", "logos/maani.png", "logos/salah.png", "logos/trtel.png", "logos/wamda.png", "manifest.webmanifest", "web.js"];
+const V = '38ac42db9a0b', SHELL = 'amma-shell-' + V, AUDIO = 'amma-audio-v1';
+const CORE = ["app.css", "app.js", "audio.json", "audio/husary/001001.mp3", "audio/husary/001002.mp3", "audio/husary/001003.mp3", "audio/husary/001004.mp3", "audio/husary/001005.mp3", "audio/husary/001006.mp3", "audio/husary/001007.mp3", "audio/minshawi/001001.mp3", "audio/minshawi/001002.mp3", "audio/minshawi/001003.mp3", "audio/minshawi/001004.mp3", "audio/minshawi/001005.mp3", "audio/minshawi/001006.mp3", "audio/minshawi/001007.mp3", "data/m/ar.json", "data/m/en.json", "data/names.json", "data/offline-ayat.json", "data/quran.json", "data/times.json", "fonts/OFL-elmessiri.txt", "fonts/el-messiri-arabic.woff2", "fonts/el-messiri-cyrillic.woff2", "fonts/el-messiri-latin-ext.woff2", "fonts/el-messiri-latin.woff2", "fonts/fonts.css", "fonts/uthmanic_hafs_v22.ttf", "i18n/ar.json", "i18n/en.json", "icon-180.png", "icon-192.png", "icon-512.png", "", "logos/basir.png", "logos/dream.png", "logos/kids.png", "logos/maani.png", "logos/salah.png", "logos/trtel.png", "logos/wamda.png", "manifest.webmanifest", "web.js"];
 const BASE = new URL('./', self.location).href, SAVED = BASE + 'saved/';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL)
-    .then(c => Promise.all(CORE.map(u => c.add(new Request(BASE + u, {cache: 'reload'})).catch(() => {}))))
+    .then(c => Promise.all(CORE.map(u => fetch(new Request(BASE + u, {cache: 'reload'}))
+      .then(r => r.ok ? c.put(BASE + u, plain(r)) : null).catch(() => {}))))
     .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
@@ -16,6 +17,10 @@ self.addEventListener('activate', e => {
     .then(ks => Promise.all(ks.filter(k => k.startsWith('amma-shell-') && k !== SHELL).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+
+// المتصفح يرفض فتح صفحة من رد محفوظ جاء بعد تحويل (بعض المضيفين يحوّل index.html إلى المجلد)، فيُحفظ الرد بلا أثر التحويل،
+// والصفحة تُحفظ بعنوان المجلد نفسه لا index.html (2026-12-24)
+const plain = r => r.redirected ? new Response(r.body, {status: r.status, statusText: r.statusText, headers: r.headers}) : r;
 
 // سفاري يطلب الصوت بـRange وينتظر 206
 async function ranged(req, res) {
@@ -32,11 +37,12 @@ async function ranged(req, res) {
 
 async function shell(req, url) {
   const c = await caches.open(SHELL);
-  const page = req.mode === 'navigate' || url.href === BASE;
-  const hit = await c.match(page ? BASE + 'index.html' : url.href, {ignoreSearch: true});
+  const page = req.mode === 'navigate' || url.href === BASE || url.href === BASE + 'index.html';
+  const key = page ? BASE : url.href;
+  const hit = await c.match(key, {ignoreSearch: true});
   if (hit) return ranged(req, hit);
   const res = await fetch(req);
-  if (res.status === 200 && res.type === 'basic') c.put(page ? BASE + 'index.html' : url.href, res.clone()).catch(() => {});
+  if (res.status === 200 && res.type === 'basic') c.put(key, plain(res.clone())).catch(() => {});
   return res;
 }
 
