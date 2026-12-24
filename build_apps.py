@@ -15,9 +15,18 @@ cards = ''.join(
     f'<li id="{a["id"]}"{"" if a["site"] or a["play"] or a["hw"] else " hidden"}><img src="app/logos/{a["id"]}.png" width="64" height="64" alt="">'
     f'<div><h2>{e(a["ar"])}</h2><p>{e(ar[a["id"]])}</p><div class="ln">{link("site", a["site"])}{link("play", a["play"])}{link("hw", a["hw"])}</div></div></li>\n'
     for a in D['apps'])
+def desc(l):
+    """وصف الصفحة: أسماء التطبيقات الظاهرة بلغة الصفحة."""
+    return D['t'][l]['title'] + ': ' + (' · ' if l != 'ar' else '، ').join(a['ar' if l == 'ar' else 'en'] for a in D['apps'] if a['site'] or a['play'] or a['hw'])
+ld = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': ar['title'], 'itemListElement': [
+    {'@type': 'ListItem', 'position': i + 1, 'name': a['ar'], 'description': ar[a['id']], 'url': a['site'] or a['hw'] or a['play']}
+    for i, a in enumerate(x for x in D['apps'] if x['site'] or x['play'] or x['hw'])]}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 data = json.dumps({'n': {a['id']: a['en'] for a in D['apps']}, 't': {k: v for k, v in D['t'].items() if k != 'ar'}}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(ar["title"])}</title><meta name="description" content="{e(ar["trtel"])}"><link rel="canonical" href="https://trtel.vip/apps.html">
+<title>{e(ar["title"])}</title><meta name="description" content="{e(desc("ar"))}"><link rel="canonical" href="https://trtel.vip/apps.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Trtel"><meta property="og:url" content="https://trtel.vip/apps.html">
+<meta property="og:title" content="{e(ar["title"])}"><meta property="og:description" content="{e(desc("ar"))}"><meta property="og:image" content="https://trtel.vip/logo1200.jpg?v=2"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{ld}</script>
 <script>(function(){{var d=document.documentElement,t;try{{t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}}catch(e){{t='dark';}}
   d.dataset.theme=t==='dark'||t==='black'?'dark':'light';if(t==='blue'||t==='black')d.dataset.skin=t;
   if(/[?&]s=hw(&|$)/.test(location.search))d.classList.add('hw');}})();</script>
@@ -42,7 +51,7 @@ page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 var D={data},R={json.dumps(RTL)},d=document,hw=d.documentElement.classList.contains('hw'),A={{iw:'he','in':'id',fil:'tl'}};
 var q=/[?&]l=([a-z]+)/.exec(location.search),L=(q?[q[1]]:navigator.languages||[navigator.language||'ar']).map(function(x){{x=x.toLowerCase().split('-')[0];return A[x]||x;}});
 var l='en',i;for(i=0;i<L.length;i++)if(L[i]==='ar'||D.t[L[i]]){{l=L[i];break;}}
-if(l!=='ar'){{var T=D.t[l];d.documentElement.lang=l;d.documentElement.dir=R.indexOf(l)<0?'ltr':'rtl';d.title=d.getElementById('title').textContent=T.title;}}
+if(l!=='ar'){{var T=D.t[l];d.documentElement.lang=l;d.documentElement.dir=R.indexOf(l)<0?'ltr':'rtl';d.title=d.getElementById('title').textContent=T.title;var m=d.querySelector('meta[name=description]');if(m)m.content=T.title+': '+Object.keys(D.n).filter(function(k){{var x=d.getElementById(k);return x&&x.querySelector('.ln a');}}).map(function(k){{return D.n[k];}}).join(' · ');}}
 d.querySelectorAll('.apps li').forEach(function(x){{
   if(l!=='ar'){{var h=x.querySelector('h2');h.textContent=D.n[x.id];x.querySelector('p').textContent=T[x.id];}}
   x.hidden=!x.querySelector(hw?'.ln a:not(.play)':'.ln a');}});
