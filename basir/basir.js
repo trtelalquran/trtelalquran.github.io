@@ -36,7 +36,7 @@
       sources: 'المصادر',
       sourcesText: 'التلاوات آية بآية: موقع EveryAyah.com.\nنص القرآن: Tanzil Quran Text (Simple Minimal)، مشروع تنزيل، رخصة CC BY 3.0، tanzil.net، منقول حرفيًا.\nالتفسير: المختصر في تفسير القرآن الكريم، مركز تفسير للدراسات القرآنية، رخصة CC BY 4.0، tafsir.net.\nترجمات المعاني: موقع QuranEnc.com، حرفيًا مع اسم كل ترجمة وإصدارها.',
       privacy: 'الخصوصية', privacyText: 'لا تجمع هذه الصفحة أي شيء. إعداداتك وموضع توقفك تبقى في متصفحك فقط.',
-      privacyPage: 'سياسة الخصوصية', contact: 'تواصل معنا', trtel: 'ترتيل: إذاعة القرآن والمصحف والتلاوات'
+      privacyPage: 'سياسة الخصوصية', contact: 'تواصل معنا', apps: 'تطبيقات ترتيل', appsOpen: 'تطبيقات ترتيل ومواقعها وروابط متاجرها', trtel: 'ترتيل: إذاعة القرآن والمصحف والتلاوات'
     },
     en: {
       title: 'Basir', doc: 'Basir: an audio Quran for blind users', skip: 'Skip to content', back: 'Back', home: 'Home',
@@ -67,7 +67,7 @@
       sources: 'Sources',
       sourcesText: 'Verse-by-verse recitations: EveryAyah.com.\nQuran text: Tanzil Quran Text (Simple Minimal), Tanzil Project, CC BY 3.0, tanzil.net, copied verbatim.\nTafsir: Al-Mukhtasar fi Tafsir Al-Quran, Tafsir Center for Quranic Studies, CC BY 4.0, tafsir.net.\nTranslations of the meanings: QuranEnc.com, verbatim with the name and version of each translation.',
       privacy: 'Privacy', privacyText: 'This page collects nothing. Your settings and your place stay in your browser only.',
-      privacyPage: 'Privacy policy', contact: 'Contact us', trtel: 'Trtel: Quran radio, mushaf and recitations'
+      privacyPage: 'Privacy policy', contact: 'Contact us', apps: 'Trtel apps', appsOpen: 'Trtel apps, their websites and store links', trtel: 'Trtel: Quran radio, mushaf and recitations'
     }
   };
 
@@ -382,6 +382,8 @@
       '<h2>' + esc(t('privacy')) + '</h2><p>' + esc(t('privacyText')) + '</p>' +
       link('https://trtel.vip/privacy.html#basir' + (lang === 'ar' ? '' : '-en'), t('privacyPage')) +
       link('mailto:info@trtel.vip?subject=' + encodeURIComponent(t('title')), t('contact')) +
+      '<h2>' + esc(t('apps')) + '</h2>' +
+      link('https://trtel.vip/apps.html', t('appsOpen')) +
       link('https://trtel.vip/', t('trtel'));
   }
   function textView(kind, s, a) {
