@@ -458,12 +458,13 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     $('bView').textContent = T(view === 'two' ? 'viewRadio' : 'viewTwo'); $('bSwap').hidden = !radio && L !== 'lp'; $('bDock').setAttribute('aria-pressed', dockOn);
     // لوحة التفسير والأدوات: في العمود الجانبي حين يتسع العرض، وإلا لوحة سفلية كما في الجوال
     const dk = docked(), sh = $('sheet'), nw = $('now');
-    if (dk && sh.parentNode !== $('dock')) $('dock').insertBefore(sh, $('dkH'));
-    if (!dk && sh.parentNode === $('dock')) document.body.insertBefore(sh, $('drawer'));
-    // الفهرس والبحث والعلامات: داخل اللوحة نفسها حين تكون ظاهرة، وإلا صفحة كاملة كما في الجوال
+    // الفهرس والبحث والعلامات: داخل اللوحة نفسها حين تكون ظاهرة، وإلا صفحة كاملة كما في الجوال.
+    // تُنقل قبل لوحة التفسير: اللوحة تُعاد إلى ما قبلها في الصفحة، فلا بد أن تكون خرجت من العمود أولًا (تدوير الجهاز من العرض إلى الطول)
     const dr = $('drawer');
     if (dk && dr.parentNode !== $('dock')) { $('dock').appendChild(dr); dr.setAttribute('aria-modal', 'false'); }
     if (!dk && dr.parentNode === $('dock')) { document.body.insertBefore(dr, $('tip').nextSibling); dr.setAttribute('aria-modal', 'true'); }
+    if (dk && sh.parentNode !== $('dock')) $('dock').insertBefore(sh, $('dkH'));
+    if (!dk && sh.parentNode === $('dock')) document.body.insertBefore(sh, $('drawer'));
     dState();
     const nd = L === 'la' || L === 'lp'; // شريط «يُتلى الآن» داخل اللوحة حين تكون عمودًا كاملًا، وفوق الصفحات في غير ذلك
     if (nd && nw.parentNode !== $('dock')) $('dock').insertBefore(nw, $('dock').firstChild);
