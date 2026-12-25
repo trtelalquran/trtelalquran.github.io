@@ -193,7 +193,7 @@
     setMethod: (id) => store.set('method', id),
     setHijri: (n) => store.set('hj', n),
     look: (t) => { LOOK = t; },
-    openApp: (id) => window.open(SITE + 'apps.html?t=' + LOOK + '#' + encodeURIComponent(id), '_blank', 'noopener'),
+    openApp: (id) => window.open(SITE + 'apps.html?t=' + LOOK + '&l=' + L + '#' + encodeURIComponent(id), '_blank', 'noopener'),
     openPrivacy: () => window.open(SITE + 'privacy.html?t=' + LOOK + '#salah' + (L === 'ar' ? '' : '-' + L), '_blank', 'noopener'),
     shareText(x) { if (navigator.share) quiet(navigator.share({ text: x })); else if (navigator.clipboard) navigator.clipboard.writeText(x).then(done, () => {}); },
     shareImage(b64) {
