@@ -412,7 +412,7 @@
     const steps = C[kind]; i = Math.max(0, Math.min(steps.length - 1, i | 0));
     const s = steps[i];
     setBar(ui(kind), true);
-    view.innerHTML = `<section class="lesson">
+    view.innerHTML = `<section class="lesson${s.img ? '' : ' nofig'}">
       <div class="progress">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="step-no">${esc(ui('step'))} ${i + 1} ${esc(ui('of'))} ${steps.length}</div>
       ${s.img ? `<div class="fig">${Figures.draw(s.img)}</div>` : ''}
@@ -572,6 +572,8 @@
   function render() {
     stopAudio();
     const p = location.hash.replace(/^#\/?/, '').split('/');
+    // اسم الصفحة على الحاوية: تخطيط الشاشات العريضة في style.css يتبعه (2026-12-26)
+    view.dataset.pg = p[0] || 'home';
     window.scrollTo(0, 0);
     closeSheet();
     document.body.classList.remove('welcome');
