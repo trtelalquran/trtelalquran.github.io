@@ -303,25 +303,6 @@ html, body { overflow-x: clip; }
 .alt .seg { margin-inline-start: auto; } .alt .seg button { color: var(--ink); font-size: .95em; }
 .altx { grid-column: 1 / -1; }
 
-/* الرسوم المتحركة (2026-12-25): كل الحركات تبدأ من حالتها الأولى (backwards) وتنتهي على الرسمة الثابتة */
-.fig[data-mo] { position: relative; cursor: pointer; }
-.fig[data-mo] svg.mo { overflow: hidden; border-radius: 16px; }
-.lesson .fig svg.rp { position: absolute; inset-inline-end: 12px; bottom: 12px; width: 22px; height: 22px; color: var(--muted); opacity: .55; }
-svg.mo .mo-zoom { transform-origin: 100px 72px; animation: mo-zoom var(--t) ease-in-out backwards; }
-svg.mo .mo-lift { transform-origin: var(--o); animation: mo-lift 3.3s ease-in-out var(--d) backwards; }
-svg.mo .mo-sweep { stroke-dasharray: 1 2; animation: mo-sweep .9s ease-out var(--d) 3 backwards; }
-svg.mo .mo-drop { opacity: 0; animation: mo-drop .9s ease-in var(--d) 3; }
-svg.mo .mo-n { opacity: 0; animation: mo-n .9s linear var(--d); }
-svg.mo .mo-n text { fill: #fff; font: 700 20px Plex, sans-serif; }
-svg.mo .mo-end { animation: mo-end .5s ease-out var(--d) backwards; }
-@keyframes mo-zoom { 0%, 100% { transform: scale(1); } 7.700%, 92.300% { transform: scale(1.6); } }
-@keyframes mo-lift { 0%, 100% { transform: rotate(0); } 9%, 91% { transform: rotate(var(--r)); } }
-@keyframes mo-sweep { 0% { stroke-dashoffset: 1.050; } 80%, 100% { stroke-dashoffset: 0; } }
-@keyframes mo-drop { 0% { opacity: 0; transform: translateY(-6px); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(18px); } }
-@keyframes mo-n { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
-@keyframes mo-end { 0% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { svg.mo * { animation: none !important; } .lesson .fig svg.rp { display: none; } }
-
 /* الشاشات العريضة (2026-12-26): التابلت بالطول والعرض، والجوال بالعرض، وسطح المكتب. المحتوى يملأ العرض بشبكات وأعمدة بدل عمود الجوال في الوسط */
 @media (min-width: 700px) {
   body { font-size: calc(18px * var(--fs)); }
