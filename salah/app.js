@@ -415,7 +415,7 @@
     view.innerHTML = `<section class="lesson">
       <div class="progress">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="step-no">${esc(ui('step'))} ${i + 1} ${esc(ui('of'))} ${steps.length}</div>
-      <div class="fig">${Figures.draw(s.img)}</div>
+      ${s.img ? `<div class="fig">${Figures.draw(s.img)}</div>` : ''}
       <h3>${esc(s.t)}</h3><p class="d">${esc(s.d)}</p>
       ${(s.say || []).map(sayBlock).join('')}
       ${stepAlt(s)}

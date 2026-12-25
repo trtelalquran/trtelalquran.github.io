@@ -49,7 +49,9 @@
       L('torso', 'M100 62 L100 118', 40) +
       L('legs', 'M90 120 L88 168', 16) + L('legs', 'M110 120 L112 168', 16) +
       L('feet', 'M88 172 L80 180', 14) + L('feet', 'M112 172 L120 180', 14) +
-      L('arms', 'M82 66 L66 100', 13) + L('arms', 'M118 66 L134 100', 13) +
+      L('upper', 'M82 66 L66 100', 13) + L('upper', 'M118 66 L134 100', 13) +
+      // الذراع: التمييز من المرفق إلى اليد فقط، لا من الكتف (ملاحظة المالك 2026-12-25)
+      L('arms', 'M73 85 L66 100', 13) + L('arms', 'M127 85 L134 100', 13) +
       L('hands', 'M66 104 L62 120', 13) + L('hands', 'M134 104 L138 120', 13) +
       `<circle class="${c('face')}" cx="100" cy="34" r="${KID ? 24 : 20}"/>` + (KID && hl.indexOf('top') < 0 ? cap(100, 30, 24) : '') + stars() +
       (hl.indexOf('top') >= 0 ? '<path class="hl" d="M80 30 A20 20 0 0 1 120 30 Z"/>' : '') +
@@ -58,14 +60,6 @@
       (drops || []).map((p) => drop(p[0], p[1])).join('') + '</svg>';
   }
   const W = {
-    // الذكر بعد الوضوء: يد ترفع السبابة فقط (طلب المالك 2026-12-23)
-    'w-dua': () => `<svg viewBox="0 0 200 200" role="img" aria-hidden="true">` +
-      '<path class="body" d="M100 186 L100 150" fill="none" stroke-width="46" stroke-linecap="round"/>' +
-      '<rect class="body" x="66" y="92" width="72" height="66" rx="22"/>' +
-      '<path class="hl" d="M80 104 L80 34" fill="none" stroke-width="21" stroke-linecap="round"/>' +
-      '<path class="body" d="M103 104 L103 92 M121 108 L121 98" fill="none" stroke-width="19" stroke-linecap="round"/>' +
-      '<path class="body" d="M132 124 L104 124" fill="none" stroke-width="19" stroke-linecap="round"/>' +
-      '<path class="crease" d="M92 104 L92 96 M112 106 L112 98 M100 134 L128 134" fill="none" stroke-width="3" stroke-linecap="round"/></svg>',
     'w-niyyah': () => `<svg viewBox="0 0 200 200" role="img" aria-hidden="true"><path class="water" d="M100 30 q-46 62 0 120 q46 -58 0 -120z"/><path class="shine" d="M84 110 q0 18 16 26" fill="none" stroke-width="6" stroke-linecap="round"/></svg>`,
     'w-hands': () => front(['hands'], [[52, 126], [148, 126], [60, 146]]),
     'w-mouth': () => front(['mouth'], [[82, 50], [118, 50]]),

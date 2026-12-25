@@ -4,7 +4,7 @@ import json, os, subprocess
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'img', 'learn')
 S = json.load(open(os.path.join(ROOT, 'salah/content/ar.json'), encoding='utf-8'))
-KEYS = sorted({x['img'] for k in ('wudu', 'salah') for x in S[k]})
+KEYS = sorted({x['img'] for k in ('wudu', 'salah') for x in S[k] if x.get('img')})
 CSS = ('<style>.body{stroke:#b3a583;fill:#b3a583}path.body{fill:none}circle.body{stroke:none}.head,.hl{fill:#2f8a73}.hl{stroke:#2f8a73}path.hl[fill=none]{fill:none}'
        '.hl2{fill:#b8862f}.water{fill:#5aa7d6}.shine{stroke:#fff;opacity:.7}.crease{stroke:#fff;opacity:.55}.mat{fill:#8fb5a6}.accent{stroke:#b8862f}</style>')
 JS = ("global.window={};global.document={documentElement:{classList:{contains:()=>false}}};require(process.argv[1]);"
