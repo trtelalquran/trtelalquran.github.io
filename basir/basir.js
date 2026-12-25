@@ -13,7 +13,7 @@
       start: 'ابدأ الاستماع من أول المصحف', resume: 'متابعة الاستماع: {0}، الآية {1}',
       surahs: 'السور', juzs: 'الأجزاء', goPage: 'الانتقال إلى صفحة', pageNum: 'رقم الصفحة، من 1 إلى {0}', go: 'انتقال',
       settings: 'الإعدادات', about: 'عن بصير وطريقة الاستعمال',
-      juzRow: 'الجزء {0}، يبدأ من سورة {1} الآية {2}', ayahsOf: 'آيات سورة {0}', ayahRow: 'الآية {0}',
+      juzRow: 'الجزء {0}، يبدأ من {1} الآية {2}', ayahsOf: 'آيات {0}', ayahRow: 'الآية {0}',
       listening: 'الاستماع', info: '{0}، الآية {1} من {2}. الجزء {3}، الصفحة {4}', basmala: '{0}، البسملة',
       now: '{0}، الآية {1}', nowB: '{0}، البسملة', miniOpen: 'التلاوة الحالية: {0}. فتح شاشة الاستماع',
       play: 'تشغيل', pause: 'إيقاف مؤقت', prevAyah: 'الآية السابقة', nextAyah: 'الآية التالية',
@@ -327,9 +327,16 @@
   function link(href, text, cls, attrs) { return '<a class="b ' + (cls || '') + '" href="' + href + '"' + (attrs || '') + '>' + esc(text) + '</a>'; }
   function playLink(s, a, text, cls) { return link('#play', text, cls, ' data-s="' + s + '" data-a="' + a + '"'); }
   function head(title, backHref) {
-    return (backHref != null ? link(backHref || '#', t('back'), 'small') : '') + '<h1 tabindex="-1" id="h">' + esc(title) + '</h1>';
+    return '<div class="top">' + (backHref != null ? link(backHref || '#', t('back'), 'small') : '') + '<h1 tabindex="-1" id="h">' + esc(title) + '</h1></div>';
   }
 
+  function surahList() {
+    var h = '<ul class="list">';
+    for (var s = 1; s <= 114; s++) h += '<li>' + playLink(s, 1, plural('row', count(s), [s, lang === 'ar' ? M.surahs[s - 1][0] : surahName(s), count(s)])) + '</li>';
+    return h + '</ul>';
+  }
+
+  // العرض (basir.css): الأقسام تتجاور في الشاشات العريضة وترتيبها في الصفحة، وهو ترتيب قارئ الشاشة، واحد في كل المقاسات (2026-12-26)
   function render() {
     route = location.hash.replace(/^#/, '');
     var r = route.split('/'), h = '', title = t('title');
@@ -338,15 +345,13 @@
     document.documentElement.style.setProperty('--fs', P.size + 'px');
     $('skip').textContent = t('skip');
     if (r[0] === 'surahs') {
-      title = t('surahs'); h = head(title, '#') + '<ul>';
-      for (var s = 1; s <= 114; s++) h += '<li>' + playLink(s, 1, plural('row', count(s), [s, lang === 'ar' ? M.surahs[s - 1][0] : surahName(s), count(s)])) + '</li>';
-      h += '</ul>';
+      title = t('surahs'); h = head(title, '#') + surahList();
     } else if (r[0] === 'juz') {
-      title = t('juzs'); h = head(title, '#') + '<ul>';
+      title = t('juzs'); h = head(title, '#') + '<ul class="list wideRows">';
       M.juz.forEach(function (j, i) { h += '<li>' + playLink(j[0], j[1], t('juzRow', i + 1, surahName(j[0]), j[1])) + '</li>'; });
       h += '</ul>';
     } else if (r[0] === 'ayahs' && +r[1] >= 1 && +r[1] <= 114) {
-      var S = +r[1]; title = t('ayahsOf', surahName(S)); h = head(title, '#play') + '<ul>';
+      var S = +r[1]; title = t('ayahsOf', surahName(S)); h = head(title, '#play') + '<ul class="list ayahRows">';
       for (var a = 1; a <= count(S); a++) h += '<li>' + playLink(S, a, t('ayahRow', a)) + '</li>';
       h += '</ul>';
     } else if (r[0] === 'play') {
@@ -359,13 +364,15 @@
       title = t('about'); h = aboutView();
     } else {
       route = '';
-      h = '<h1 tabindex="-1" id="h">' + esc(t('title')) + '</h1>' +
+      // قائمة السور بجانب الأزرار في الشاشات العريضة فقط (مخفية تمامًا في غيرها)، ومعها يختفي زر السور
+      h = '<h1 tabindex="-1" id="h">' + esc(t('title')) + '</h1><div class="homeGrid"><div class="menu">' +
         playLink(P.s, P.a, P.started ? t('resume', surahName(P.s), P.a) : t('start'), 'fill') +
-        link('#surahs', t('surahs')) + link('#juz', t('juzs')) +
+        link('#surahs', t('surahs'), 'toSurahs') + link('#juz', t('juzs')) +
         '<form id="fPage"><label for="iPage">' + esc(t('goPage')) + '. ' + esc(t('pageNum', M.pages.length)) + '</label>' +
         '<div class="row"><input id="iPage" type="number" inputmode="numeric" min="1" max="' + M.pages.length + '" required>' +
         '<button type="submit">' + esc(t('go')) + '</button></div></form>' +
-        link('#settings', t('settings')) + link('#about', t('about'));
+        link('#settings', t('settings')) + link('#about', t('about')) +
+        '</div><div class="homeList"><h2>' + esc(t('surahs')) + '</h2>' + surahList() + '</div></div>';
     }
     document.title = title === t('title') ? t('doc') : title + ' · ' + t('title');
     setMeta('meta[name="description"]', t('desc')); setMeta('meta[property="og:description"]', t('desc'));
@@ -384,56 +391,56 @@
   }
   function playerView() {
     var s = cur.s;
-    return head(surahName(s), '#') +
+    return head(surahName(s), '#') + '<div class="playGrid"><div class="pA">' +
       '<p id="pInfo"></p>' +
       '<div id="pOff" hidden><p id="pOffMsg"></p><button type="button" id="pRetry">' + esc(t('retry')) + '</button></div>' +
       '<button type="button" id="pPlay" class="fill big"></button>' +
       '<div class="row"><button type="button" id="pPrev">' + esc(t('prevAyah')) + '</button><button type="button" id="pNext">' + esc(t('nextAyah')) + '</button></div>' +
-      '<p id="pText" class="ayah" lang="ar" dir="rtl"></p>' +
+      '</div><div class="pB"><p id="pText" class="ayah" lang="ar" dir="rtl"></p><div class="btns">' +
       '<a class="b" id="pTafsir" href="#">' + esc(t('tafsir')) + '</a>' +
       (lang === 'ar' ? '' : '<a class="b" id="pTr" href="#">' + esc(t('translation')) + '</a>') +
-      '<a class="b" id="pChoose" href="#">' + esc(t('chooseAyah')) + '</a>' +
+      '<a class="b" id="pChoose" href="#">' + esc(t('chooseAyah')) + '</a></div>' +
       '<form id="fAyah"><label for="iAyah" id="lAyah"></label><div class="row">' +
-      '<input id="iAyah" type="number" inputmode="numeric" min="1" required><button type="submit">' + esc(t('go')) + '</button></div></form>' +
+      '<input id="iAyah" type="number" inputmode="numeric" min="1" required><button type="submit">' + esc(t('go')) + '</button></div></form></div><div class="pC">' +
       '<label for="sRep">' + esc(t('repeat')) + '</label><select id="sRep">' + options(REPEATS, P.rep, timesWord) + '</select>' +
       '<label for="sSpeed">' + esc(t('speed')) + '</label><select id="sSpeed">' + options(SPEEDS, P.speed, speedWord) + '</select>' +
-      '<div class="row"><button type="button" id="pPrevS">' + esc(t('prevSurah')) + '</button><button type="button" id="pNextS">' + esc(t('nextSurah')) + '</button></div>';
+      '<div class="row"><button type="button" id="pPrevS">' + esc(t('prevSurah')) + '</button><button type="button" id="pNextS">' + esc(t('nextSurah')) + '</button></div></div></div>';
   }
   function settingsView() {
-    return head(t('settings'), '#') +
+    return head(t('settings'), '#') + '<div class="cols"><section>' +
       '<h2>' + esc(t('listening')) + '</h2>' +
       '<label for="sRec">' + esc(t('reciter')) + '</label><select id="sRec">' +
       RECITERS.map(function (r) { return '<option value="' + r[0] + '"' + (r[0] === P.rec ? ' selected' : '') + '>' + esc(recName(r)) + '</option>'; }).join('') + '</select>' +
       '<label for="sRep">' + esc(t('repeat')) + '</label><select id="sRep">' + options(REPEATS, P.rep, timesWord) + '</select>' +
       '<label for="sSpeed">' + esc(t('speed')) + '</label><select id="sSpeed">' + options(SPEEDS, P.speed, speedWord) + '</select>' +
       '<label class="chk"><input type="checkbox" id="cCont"' + (P.cont ? ' checked' : '') + '><span>' + esc(t('continuous')) + '</span></label>' +
-      '<h2>' + esc(t('reading')) + '</h2>' +
+      '</section><section><h2>' + esc(t('reading')) + '</h2>' +
       '<label for="sLang">' + esc(t('language')) + '</label><select id="sLang">' +
       Object.keys(LANGS).map(function (k) { return '<option value="' + k + '"' + (k === lang ? ' selected' : '') + ' lang="' + k + '">' + esc(LANGS[k]) + '</option>'; }).join('') + '</select>' +
       '<label class="chk"><input type="checkbox" id="cTxt" aria-describedby="hTxt"' + (P.txt ? ' checked' : '') + '><span>' + esc(t('reader')) + '</span></label>' +
       '<p id="hTxt" class="small">' + esc(t('readerHint')) + '</p>' +
       '<label for="sTheme">' + esc(t('theme')) + '</label><select id="sTheme">' + options([0, 1, 2], P.theme, function (v) { return t('th' + v); }) + '</select>' +
       '<p id="pSize">' + esc(t('size', P.size)) + '</p>' +
-      '<div class="row"><button type="button" id="bSmaller">' + esc(t('smaller')) + '</button><button type="button" id="bBigger">' + esc(t('bigger')) + '</button></div>';
+      '<div class="row"><button type="button" id="bSmaller">' + esc(t('smaller')) + '</button><button type="button" id="bBigger">' + esc(t('bigger')) + '</button></div></section></div>';
   }
   function aboutView() {
-    return head(t('about'), '#') +
+    return head(t('about'), '#') + '<div class="cols"><section>' +
       '<h2>' + esc(t('title')) + '</h2><p>' + esc(t('aboutText')) + '</p>' +
       '<h2>' + esc(t('how')) + '</h2><p>' + esc(t('howText')) + '</p>' +
       '<h2>' + esc(t('sources')) + '</h2><p class="small pre">' + esc(t('sourcesText')) + '</p>' +
-      '<h2>' + esc(t('privacy')) + '</h2><p>' + esc(t('privacyText')) + '</p>' +
+      '</section><section><h2>' + esc(t('privacy')) + '</h2><p>' + esc(t('privacyText')) + '</p>' +
       link('https://trtel.vip/privacy.html?t=basir-' + P.theme + '#basir' + (lang === 'ar' ? '' : '-' + lang), t('privacyPage')) +
       link('mailto:info@trtel.vip?subject=' + encodeURIComponent(t('title')), t('contact')) +
       '<h2>' + esc(t('apps')) + '</h2>' +
       link('https://trtel.vip/apps.html?t=basir-' + P.theme + '&l=' + lang, t('appsOpen')) +
-      link('https://trtel.vip/', t('trtel'));
+      link('https://trtel.vip/', t('trtel')) + '</section></div>';
   }
   function textView(kind, s, a) {
     setTimeout(function () { loadText(kind, s, a); }, 0);
-    return head(t('now', surahName(s), a), '#play') +
+    return head(t('now', surahName(s), a), '#play') + '<div class="textGrid"><div>' +
       '<p id="tBody" aria-live="polite">' + esc(t('loading')) + '</p><p id="tNotes" class="small pre" hidden></p>' +
-      '<p id="tSrc" class="small"></p><a class="b small" id="tLink" href="#" hidden rel="noopener">' + esc(t('srcOpen')) + '</a>' +
-      playLink(s, a, t('listenThis'));
+      '<p id="tSrc" class="small"></p></div><div><a class="b small" id="tLink" href="#" hidden rel="noopener">' + esc(t('srcOpen')) + '</a>' +
+      playLink(s, a, t('listenThis')) + '</div></div>';
   }
   function loadText(kind, s, a) {
     var mine = route, body = $('tBody');
