@@ -30,13 +30,15 @@ def abody(a, c):
     e = html.escape
     return f"<h3>{e(A[a][c]['t'])}</h3><ul>" + ''.join(f'<li>{e(x)}</li>' for x in A[a][c]['p']) + '</ul>'
 # مخفية حتى تُنشر التطبيقات (طلب المالك 2026-12-24): لا يظهر إلا القسم المقصود في رابط التطبيق نفسه
-apps = ['<section id="apps" hidden><h2>تطبيقات ترتيل الأخرى · Other Trtel apps</h2>']
+SHOWN = {'kids', 'salah'}  # رُفعت إلى المتاجر (2026-12-25)
+apps = ['<section id="apps"><h2>تطبيقات ترتيل الأخرى · Other Trtel apps</h2>']
 for a in A['_order']:
-    apps.append(f'<section id="{a}" lang="ar" dir="rtl" hidden>{abody(a, "ar")}</section>')
-    apps.append(f'<section id="{a}-en" lang="en" dir="ltr" hidden>{abody(a, "en")}</section>')
+    hid = '' if a in SHOWN else ' hidden'
+    apps.append(f'<section id="{a}" lang="ar" dir="rtl"{hid}>{abody(a, "ar")}</section>')
+    apps.append(f'<section id="{a}-en" lang="en" dir="ltr"{hid}>{abody(a, "en")}</section>')
     for c in sorted(k for k in A[a] if k not in ('ar', 'en')):
         name, d = meta(c)
-        apps.append(f'<details id="{a}-{c}" lang="{c}" dir="{d}" hidden><summary>{html.escape(A[a]["en"]["t"])} · {html.escape(name)}</summary>{abody(a, c)}</details>')
+        apps.append(f'<details id="{a}-{c}" lang="{c}" dir="{d}"{hid}><summary>{html.escape(A[a]["en"]["t"])} · {html.escape(name)}</summary>{abody(a, c)}</details>')
 apps.append('</section>')
 # يفتح القسم المطوي المقصود في الرابط (#maani-fr مثلًا) ويمرّر إليه
 apps.append("<script>(function(){var box=document.getElementById('apps');function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;if(box&&el.parentNode===box){for(var k=box.children,i=1;i<k.length;i++)if(k[i].tagName!=='SCRIPT')k[i].hidden=k[i]!==el;box.hidden=false;}if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();}addEventListener('hashchange',o);if(document.readyState==='loading')addEventListener('DOMContentLoaded',o);else o();})();</script>")
