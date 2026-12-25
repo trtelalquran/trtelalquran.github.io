@@ -136,7 +136,7 @@ function goTo(i) { stop(); finished = false; cur = i; drawAyah(); }
 // أكبر خط تسعه البطاقة؛ فإن لم تسعها الآية بأصغر خط مقروء مُرّرت مع الكلمة المقروءة
 function fitAyah() {
   const card = $('card'), el = $('ayah'); if (el.hidden) return;
-  let px = Math.round((TV ? 72 : Math.min(84, Math.max(38, card.clientWidth / 14))) * prefs.qs);      // الشاشة الواسعة تبدأ بخط أكبر
+  let px = Math.round((TV ? 72 : Math.min(112, Math.max(38, card.clientWidth / 11))) * prefs.qs);      // الشاشة الواسعة تبدأ بخط أكبر
   for (; px >= 22; px -= 2) { el.style.fontSize = px + 'px'; if (card.scrollHeight <= card.clientHeight) break; }
   card.scrollTop = 0;
 }
