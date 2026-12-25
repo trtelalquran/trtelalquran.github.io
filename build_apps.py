@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """يبني apps.html من i18n/apps.json (2026-12-24): تطبيقات ترتيل وروابطها، وتفتحها التطبيقات نفسها.
 #<المعرّف> يبرز تطبيقًا، و?s=hw لنسخ هواوي: موقع التطبيق ومتجر هواوي فقط بلا روابط قوقل.
-لا يظهر من التطبيقات إلا ما له رابط يعمل في الوضع نفسه. العربية مكتوبة في الصفحة، وبقية اللغات حسب لغة الجهاز."""
+لا يظهر من التطبيقات إلا ما له رابط يعمل في الوضع نفسه. العربية مكتوبة في الصفحة، وبقية اللغات بالترتيب: ?l= من التطبيق، ثم اللغة المختارة في الموقع، ثم لغة الجهاز (2026-12-25)."""
 import html, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
@@ -51,7 +51,8 @@ page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 </main>
 <script>(function(){{
 var D={data},R={json.dumps(RTL)},d=document,hw=d.documentElement.classList.contains('hw'),A={{iw:'he','in':'id',fil:'tl'}};
-var q=/[?&]l=([a-z]+)/.exec(location.search),L=(q?[q[1]]:navigator.languages||[navigator.language||'ar']).map(function(x){{x=x.toLowerCase().split('-')[0];return A[x]||x;}});
+var q=/[?&]l=([a-z]+)/.exec(location.search),v='';try{{v=localStorage.getItem('lang')||'';}}catch(e){{}}
+var L=[q?q[1]:'',v].concat(navigator.languages||[navigator.language||'ar']).filter(Boolean).map(function(x){{x=x.toLowerCase().split('-')[0];return A[x]||x;}});
 var l='en',i;for(i=0;i<L.length;i++)if(L[i]==='ar'||D.t[L[i]]){{l=L[i];break;}}
 if(l!=='ar'){{var T=D.t[l];d.documentElement.lang=l;d.documentElement.dir=R.indexOf(l)<0?'ltr':'rtl';d.title=d.getElementById('title').textContent=T.title;var m=d.querySelector('meta[name=description]');if(m)m.content=T.title+': '+Object.keys(D.n).filter(function(k){{var x=d.getElementById(k);return x&&x.querySelector('.ln a');}}).map(function(k){{return D.n[k];}}).join(' · ');}}
 d.querySelectorAll('.apps li').forEach(function(x){{
