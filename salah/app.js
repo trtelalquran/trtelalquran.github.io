@@ -575,6 +575,8 @@
     window.scrollTo(0, 0);
     closeSheet();
     document.body.classList.remove('welcome');
+    // الشاشة تبقى مضيئة في «صلِّ معي» وحدها: أي صفحة أخرى تُفتح منها (كالإعدادات) تعيدها لإعداد الجوال
+    if (p[0] !== 'pray') keepAwake(false);
     if (p[0] === 'wudu' || p[0] === 'salah') return lesson(p[0], +p[1] || 0);
     if (p[0] === 'rakat') return rakat();
     if (p[0] === 'pray') return p[1] ? pray(p[1], +p[2] || 0) : prayPick();
@@ -583,7 +585,6 @@
     if (p[0] === 'arkan') return arkan(p[1]);
     if (p[0] === 'fadl') return fadl();
     if (p[0] === 'ahkam') return ahkam(p[1]);
-    keepAwake(false);
     return home();
   }
 
