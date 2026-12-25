@@ -291,7 +291,10 @@ function playOne(token) {
 
 const MIC = '<svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15m6.5-3.5a6.5 6.5 0 0 1-5.5 6.42V21h-2v-3.08a6.5 6.5 0 0 1-5.5-6.42h2a4.5 4.5 0 0 0 9 0z"/></svg>';
 const ICON = {listen: '▶', repeat: '↻', recite: MIC};
+// الشاشة تبقى مضيئة ما دامت التلاوة أو مهلة الترديد جارية (2026-12-25)، وتعود لمهلة الجهاز عند أي توقف. بلا إذن.
+function awake(on) { try { if (N && N.keepAwake) N.keepAwake(on); else if (window.ammaAwake) window.ammaAwake(on); } catch (e) {} }
 function setPlaying(p) {
+  if (p !== playing) awake(p);
   playing = p; $('playIc').textContent = p ? '❚❚' : '▶';
   document.querySelectorAll('.mode').forEach(b => b.querySelector('.ic').innerHTML = p && b.dataset.mode === mode ? '❚❚' : ICON[b.dataset.mode]);
 }

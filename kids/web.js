@@ -27,6 +27,24 @@
   });
 }
 
+// الشاشة تبقى مضيئة أثناء التلاوة (2026-12-25) إن دعم المتصفح ذلك. القفل يسقط حين تُخفى الصفحة، فيُعاد طلبه عند الرجوع والتلاوة جارية.
+{
+  let want = false, lock = null;
+  const ask = async () => {
+    if (!want || lock || !('wakeLock' in navigator) || document.hidden) return;
+    try {
+      const l = await navigator.wakeLock.request('screen');
+      if (!want) { l.release().catch(() => {}); return; }
+      lock = l; l.addEventListener('release', () => { if (lock === l) lock = null; });
+    } catch (e) {}
+  };
+  window.ammaAwake = on => {
+    want = !!on;
+    if (want) ask(); else if (lock) { const l = lock; lock = null; l.release().catch(() => {}); }
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
+}
+
 if (!('serviceWorker' in navigator) || !('caches' in window)) return;     // بلا حفظ: يبقى الاستماع من الإنترنت
 
 const AUDIO = 'amma-audio-v1', KEY = 'amma.saved', MAX_AYAH_BYTES = 20 * 1024 * 1024;
