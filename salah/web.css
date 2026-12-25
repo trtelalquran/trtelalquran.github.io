@@ -32,3 +32,12 @@ button { -webkit-appearance: none; appearance: none; touch-action: manipulation;
 .seo { padding: 8px 4px; }
 .seo h2 { font-size: 1.2em; margin: 8px 0; }
 .seo ul { padding-inline-start: 20px; line-height: 1.9; }
+
+/* الشاشات العريضة (2026-12-26): العدّاد واليوم في جهة وأوقات اليوم في الجهة الأخرى */
+@media (min-width: 900px) {
+  .pw { display: grid; grid-template-columns: 1fr 1.2fr; grid-auto-flow: dense; column-gap: 36px; align-items: center; padding: 26px 28px; }
+  .pw > * { grid-column: 2; } .pw > .pw-t { grid-column: 1; grid-row: 1 / span 2; align-self: end; } .pw > .pw-c { grid-column: 1; grid-row: 3 / span 2; font-size: 3.6em; } .pw > .pw-d { grid-column: 1; grid-row: 5 / span 2; align-self: start; }
+  .btn.pw-m { max-width: 360px; margin: 0 auto; } .pw-note { text-align: center; }
+  .pw-tb table { font-size: 15px; } .pw-tb tr:first-child th { font-size: 14px; } .pw-tb th, .pw-tb td { padding: 7px 0; }
+  .pw-q, .pw-l { max-width: 720px; margin-inline: auto; display: block; } .pw-l { display: grid; }
+}

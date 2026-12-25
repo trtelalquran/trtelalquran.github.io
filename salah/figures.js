@@ -69,6 +69,34 @@
     'w-feet': () => front(['feet'], [[70, 168], [130, 168]])
   };
 
+  // الرسوم المتحركة (اعتمدها المالك 2026-12-25): الحالة بلا حركة هي الرسمة الثابتة نفسها، فمن أوقف الحركة في جهازه يراها كما كانت.
+  // كل عنصر يأخذ تأخيره من ‎--d ومدته من ‎--t (style.css: ‎.mo-*).
+  const st = (o) => ` style="${Object.keys(o).map((k) => `--${k}:${o[k]}`).join(';')}"`;
+  const num = (n, d) => `<g class="mo-n"${st({ d: d + 's' })}><circle class="hl" cx="166" cy="34" r="15" stroke="none"/><text x="166" y="41" text-anchor="middle">${n}</text></g>`;
+  const M = {
+    // غسل اليدين إلى المرفقين: لقطة مقرّبة، اليمنى ثم اليسرى (حديث عثمان 3313)، واللون يمتد من الأصابع إلى المرفق ثلاثًا. الرسم مواجه للناظر فيمناه عن يسار الصورة.
+    'w-arms': () => {
+      const B = (d, w) => `<path class="body" d="${d}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const arm = (m, t0) => {
+        const x = (v) => (m ? 200 - v : v);
+        return `<g class="mo-lift"${st({ o: `${x(82)}px 66px`, r: (m ? -20 : 20) + 'deg', d: t0 + 's' })}>` +
+          B(`M${x(82)} 66 L${x(66)} 100`, 13) + B(`M${x(66)} 104 L${x(62)} 120`, 13) +
+          `<path class="hl mo-sweep" pathLength="1" d="M${x(62)} 120 L${x(66)} 102 L${x(73)} 85" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"${st({ d: t0 + .3 + 's' })}/></g>` +
+          [[46, 112, 0], [60, 98, .2]].map((q) => `<g class="mo-drop"${st({ d: t0 + .3 + q[2] + 's' })}>${drop(x(q[0]), q[1])}</g>`).join('') +
+          [1, 2, 3].map((n, i) => num(n, t0 + .3 + i * .9)).join('');
+      };
+      const a = arm(false, .6), b = arm(true, 3.9), cut = (h) => { const i = h.indexOf('<g class="mo-drop"'), j = h.indexOf('<g class="mo-n"'); return [h.slice(0, i), h.slice(i, j), h.slice(j)]; };
+      const A = cut(a), Bq = cut(b);
+      return `<svg viewBox="0 0 200 200" role="img" aria-hidden="true" class="mo"><g class="mo-zoom"${st({ t: '7.8s' })}>` +
+        B('M100 62 L100 118', 40) + B('M90 120 L88 168', 16) + B('M110 120 L112 168', 16) + B('M88 172 L80 180', 14) + B('M112 172 L120 180', 14) +
+        A[0] + Bq[0] +
+        `<circle class="body" cx="100" cy="34" r="${KID ? 24 : 20}"/>` + (KID ? cap(100, 30, 24) : '') + stars() +
+        A[1] + Bq[1] + `<g class="mo-end"${st({ d: '7.3s' })}>${drop(52, 86)}${drop(148, 86)}</g></g>` + A[2] + Bq[2] + '</svg>';
+    }
+  };
+
   // kid: يفرض رسم الصغار أو الكبار (لشاشة الاختيار)، وبدونه يتبع القسم المختار
   window.Figures = { draw: (k, kid) => { KID = kid === undefined ? document.documentElement.classList.contains('kid') : !!kid; return (P[k] || W[k] || P.qiyam)(); } };
+  // الرسمة المتحركة إن وُجدت للخطوة، وإلا فارغ فتُرسم الثابتة
+  window.Figures.motion = (k) => { KID = document.documentElement.classList.contains('kid'); return M[k] ? M[k]() : ''; };
 })();

@@ -408,14 +408,16 @@
   }
   function startClock() { clearInterval(clockTimer); tick(); clockTimer = setInterval(tick, 1000); }
 
+  // علامة إعادة الحركة في زاوية الرسمة المتحركة؛ الضغط على الرسمة يعيدها من أولها
+  const REPLAY = '<svg class="rp" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.100M5 4.500v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function lesson(kind, i) {
     const steps = C[kind]; i = Math.max(0, Math.min(steps.length - 1, i | 0));
     const s = steps[i];
     setBar(ui(kind), true);
-    view.innerHTML = `<section class="lesson">
+    view.innerHTML = `<section class="lesson${s.img ? '' : ' nofig'}">
       <div class="progress">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="step-no">${esc(ui('step'))} ${i + 1} ${esc(ui('of'))} ${steps.length}</div>
-      ${s.img ? `<div class="fig">${Figures.draw(s.img)}</div>` : ''}
+      ${s.img ? `<div class="fig"${Figures.motion(s.img) ? ' data-mo' : ''}>${Figures.motion(s.img) ? Figures.motion(s.img) + REPLAY : Figures.draw(s.img)}</div>` : ''}
       <h3>${esc(s.t)}</h3><p class="d">${esc(s.d)}</p>
       ${(s.say || []).map(sayBlock).join('')}
       ${stepAlt(s)}
@@ -426,6 +428,8 @@
         <button class="btn ghost" data-go="#/${kind}/${i - 1}" ${i === 0 ? 'disabled' : ''}>${esc(ui('prev'))}</button>
         <button class="btn" data-go="${i === steps.length - 1 ? '#/' : `#/${kind}/${i + 1}`}" data-replace="1">${esc(i === steps.length - 1 ? (isKid() ? ui('well_done') + ' ⭐' : ui('done')) : ui('next'))}</button>
       </div></section>`;
+    const f = view.querySelector('.fig[data-mo]');
+    if (f) f.onclick = () => { f.innerHTML = Figures.motion(s.img) + REPLAY; };
   }
 
   function rakat() {
@@ -572,6 +576,8 @@
   function render() {
     stopAudio();
     const p = location.hash.replace(/^#\/?/, '').split('/');
+    // اسم الصفحة على الحاوية: تخطيط الشاشات العريضة في style.css يتبعه (2026-12-26)
+    view.dataset.pg = p[0] || 'home';
     window.scrollTo(0, 0);
     closeSheet();
     document.body.classList.remove('welcome');
