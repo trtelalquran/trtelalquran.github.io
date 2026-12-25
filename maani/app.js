@@ -48,6 +48,7 @@
   const T = (k, ...a) => { let i = 0; return (L[k] || k).replace(/%(\d)\$s|%s/g, (m, n) => a[n ? n - 1 : i++]); };
   const ar = () => lang === 'ar';
   const cur = () => ALL.find(t => t.slug === st.get('last'));
+  const webLang = () => ['as', 'si'].includes(lang) ? 'en' : lang; // صفحات الموقع بـ44 لغة، وليست فيها الآسامية والسنهالية
   const name = n => num.format(n) + '. ' + SN[n - 1];
   const label = t => ar() ? t.title_ar : t.title;
   const credit = t => { const s = label(t), i = s.indexOf(' - '); return i < 0 ? s : s.slice(i + 3); };
@@ -555,8 +556,8 @@
     strip: () => { st.set('strip', st.get('strip', '1') === '1' ? '0' : '1'); render(); }, shape: v => { st.set('line', v); render(); },
     method: () => { const m = methods(); choose(T('calc_method'), m.map(x => [x[1]]), m.findIndex(x => x[0] === st.get('method', 'auto')), i => { st.set('method', m[i][0]); render(); }); },
     hijri: () => choose(T('hijri_adjust'), [-2, -1, 0, 1, 2].map(d => [signed(d)]), (+st.get('hijri', 0) || 0) + 2, i => { st.set('hijri', i - 2); render(); }), install,
-    apps: () => { open('/apps.html?t=' + skin() + '&l=' + (['as', 'si'].includes(lang) ? 'en' : lang), '_blank'); }, // صفحة الموقع بـ44 لغة، وليست فيها الآسامية والسنهالية
-    about: () => { const d = dialog(`<h3><span>${esc(T('about'))}</span>${X}</h3><div class="tx2">${esc(T('about_body'))}</div>`); return d; }, privacy: () => { open('/privacy.html?t=' + skin() + '#maani' + (ar() ? '' : '-' + lang), '_blank'); }
+    apps: () => { open('/apps.html?t=' + skin() + '&l=' + webLang(), '_blank'); },
+    about: () => { const d = dialog(`<h3><span>${esc(T('about'))}</span>${X}</h3><div class="tx2">${esc(T('about_body'))}</div>`); return d; }, privacy: () => { open('/privacy.html?t=' + skin() + '#maani' + (ar() ? '' : '-' + webLang()), '_blank'); }
   };
   app.addEventListener('click', e => { if (!e.target.closest('.zoom') && !e.target.closest('[data-act=zoom]')) $$('.zoom').forEach(x => x.remove()); const b = e.target.closest('[data-act]'); if (b && A[b.dataset.act] && b.dataset.act !== 'retry') A[b.dataset.act](b.dataset.v); });
   addEventListener('keydown', e => {
