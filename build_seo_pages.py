@@ -993,7 +993,7 @@ def build_learn(C):
     book = E(B['title']) if C.ar or os.path.exists(bp) else f'<bdi lang="ar">{E(B["title"])}</bdi>'
     for k, path in LEARN.items():
         o = 'salah' if k == 'wudu' else 'wudu'
-        steps = ''.join(f'<li><img src="/img/learn/{x["img"]}.svg" width="92" height="92" loading="lazy" alt="{E(x["t"])}"><div><h2>{i}. {E(x["t"])}</h2><p>{E(x["d"])}</p>'
+        steps = ''.join(f'<li>' + (f'<img src="/img/learn/{x["img"]}.svg" width="92" height="92" loading="lazy" alt="{E(x["t"])}">' if x.get('img') else '') + f'<div><h2>{i}. {E(x["t"])}</h2><p>{E(x["d"])}</p>'
                         + ''.join(say(d) for d in x.get('say', [])) + '</div></li>' for i, x in enumerate(S[k], 1))
         body = APP_CSS + f'<ol class="st">{steps}</ol>'
         h = H.get('3313') if k == 'wudu' else None
