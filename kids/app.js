@@ -4,6 +4,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const N = window.Amma || null;              // جسر أندرويد (MainActivity)، غائب في المتصفح
+const TV = !!(N && N.isTv && N.isTv());      // التلفاز: tv.css وtv.js يُحمّلان فيه فقط (2026-12-25)
 const LOCAL = window.AMMA_LOCAL || 'https://appassets.androidplatform.net/audio/';   // نسخة الويب تحفظ في المتصفح (web/web.js)
 const LANGS = ['ar','am','az','bg','bn','bs','de','el','en','es','fa','fr','ha','he','hi','hr','id','it','ja','kk','ko',
   'mk','ml','ms','nl','ps','pt','ro','ru','so','sq','sr','sv','sw','ta','te','th','tl','tr','uk','ur','uz','vi','zh'];
@@ -135,7 +136,7 @@ function goTo(i) { stop(); finished = false; cur = i; drawAyah(); }
 // أكبر خط تسعه البطاقة؛ فإن لم تسعها الآية بأصغر خط مقروء مُرّرت مع الكلمة المقروءة
 function fitAyah() {
   const card = $('card'), el = $('ayah'); if (el.hidden) return;
-  let px = Math.round(38 * prefs.qs);
+  let px = Math.round((TV ? 72 : 38) * prefs.qs);
   for (; px >= 22; px -= 2) { el.style.fontSize = px + 'px'; if (card.scrollHeight <= card.clientHeight) break; }
   card.scrollTop = 0;
 }
@@ -464,10 +465,10 @@ function renderSettings() {
   $('recSel').onchange = e => { prefs.rec = e.target.value; store.set('prefs', prefs); renderSettings(); };
   $('swM').onclick = () => { prefs.meaning = !prefs.meaning; store.set('prefs', prefs); renderSettings(); };
   if ($('delA')) $('delA').onclick = () => { N.deleteAll(); toast(t('deleted')); renderSettings(); };
-  const open = u => N ? N.openUrl(u) : window.open(u, '_blank');
-  document.querySelectorAll('.app-l').forEach(b => b.onclick = () => open(`https://trtel.vip/apps.html?${N && N.store() === 'hw' ? 's=hw&' : ''}t=kids&l=${prefs.lang}#${b.dataset.app}`));   // بلغة التطبيق لا الجهاز
-  $('mail').onclick = () => N ? N.openUrl('mailto:info@trtel.vip') : (location.href = 'mailto:info@trtel.vip');   // تواصل أولياء الأمور
-  $('priv').onclick = () => open('https://trtel.vip/privacy.html?t=kids#kids' + (prefs.lang === 'ar' ? '' : '-' + prefs.lang));   // بلغة التطبيق
+  const open = (u, b) => TV ? window.ammaTvLink(u, b.textContent) : N ? N.openUrl(u) : window.open(u, '_blank');
+  document.querySelectorAll('.app-l').forEach(b => b.onclick = () => open(`https://trtel.vip/apps.html?${N && N.store() === 'hw' ? 's=hw&' : ''}t=kids&l=${prefs.lang}#${b.dataset.app}`, b.querySelector('b')));   // بلغة التطبيق لا الجهاز
+  $('mail').onclick = () => TV ? open('mailto:info@trtel.vip', $('appTitle')) : N ? N.openUrl('mailto:info@trtel.vip') : (location.href = 'mailto:info@trtel.vip');   // تواصل أولياء الأمور
+  $('priv').onclick = e => open('https://trtel.vip/privacy.html?t=kids#kids' + (prefs.lang === 'ar' ? '' : '-' + prefs.lang), e.target);   // بلغة التطبيق
   let armed = false;
   $('reset').onclick = e => {
     if (!armed) { armed = true; e.target.textContent = t('reset_confirm'); return; }
@@ -517,6 +518,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stop(
   await loadLang(pickLang());
   if (!M) M = await json('data/m/ar.json').catch(() => null);
   renderHome();
+  if (TV) {
+    document.documentElement.classList.add('tv');
+    const l = document.createElement('link'), j = document.createElement('script');
+    l.rel = 'stylesheet'; l.href = 'tv.css'; l.onload = () => document.body.appendChild(j); j.src = 'tv.js';
+    document.head.appendChild(l);
+  }
   readSources();                       // في الخلفية، ولا ينتظرها التشغيل
 })();
 })();
