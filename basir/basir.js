@@ -425,7 +425,7 @@
       link('https://trtel.vip/privacy.html?t=basir-' + P.theme + '#basir' + (lang === 'ar' ? '' : '-' + lang), t('privacyPage')) +
       link('mailto:info@trtel.vip?subject=' + encodeURIComponent(t('title')), t('contact')) +
       '<h2>' + esc(t('apps')) + '</h2>' +
-      link('https://trtel.vip/apps.html?t=basir-' + P.theme, t('appsOpen')) +
+      link('https://trtel.vip/apps.html?t=basir-' + P.theme + '&l=' + lang, t('appsOpen')) +
       link('https://trtel.vip/', t('trtel'));
   }
   function textView(kind, s, a) {
