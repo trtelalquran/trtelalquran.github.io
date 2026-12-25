@@ -2,7 +2,7 @@
    - ملفات الصفحة: من المحفوظ أولًا. الإصدار يتغير مع أي تعديل (build_site.py)، فيُجلب الجديد ويُحذف القديم.
    - التلاوات من مصادرها لا تمر من هنا ولا يُخزَّن منها شيء تلقائيًا؛ ما يحفظه الطفل (web.js) يُقرأ من saved/ مع دعم Range.
    الأسماء لا تبدأ بـtrtel- حتى لا يحذفها عامل خدمة موقع ترتيل. */
-const V = '2e1c162e2bba', SHELL = 'amma-shell-' + V, AUDIO = 'amma-audio-v1';
+const V = '91faa0188a1f', SHELL = 'amma-shell-' + V, AUDIO = 'amma-audio-v1';
 const CORE = ["app.css", "app.js", "audio.json", "audio/husary/001001.mp3", "audio/husary/001002.mp3", "audio/husary/001003.mp3", "audio/husary/001004.mp3", "audio/husary/001005.mp3", "audio/husary/001006.mp3", "audio/husary/001007.mp3", "audio/minshawi/001001.mp3", "audio/minshawi/001002.mp3", "audio/minshawi/001003.mp3", "audio/minshawi/001004.mp3", "audio/minshawi/001005.mp3", "audio/minshawi/001006.mp3", "audio/minshawi/001007.mp3", "data/m/ar.json", "data/m/en.json", "data/names.json", "data/offline-ayat.json", "data/quran.json", "data/times.json", "fonts/OFL-elmessiri.txt", "fonts/el-messiri-arabic.woff2", "fonts/el-messiri-cyrillic.woff2", "fonts/el-messiri-latin-ext.woff2", "fonts/el-messiri-latin.woff2", "fonts/fonts.css", "fonts/uthmanic_hafs_v22.ttf", "i18n/ar.json", "i18n/en.json", "icon-180.png", "icon-192.png", "icon-512.png", "", "logos/basir.png", "logos/dream.png", "logos/kids.png", "logos/maani.png", "logos/salah.png", "logos/trtel.png", "logos/wamda.png", "manifest.webmanifest", "web.js"];
 const BASE = new URL('./', self.location).href, SAVED = BASE + 'saved/';
 
