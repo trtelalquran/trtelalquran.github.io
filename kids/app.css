@@ -165,3 +165,130 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:2p
  .play{width:58px;height:58px;font-size:26px}.step{width:48px;height:48px}.steps{padding:6px 0 12px}.modes{padding-top:6px}
  .think{display:none}.recall p{font-size:19px}.reveal{margin-top:6px;padding:8px 20px}
 }
+
+/* ===== الشاشات الواسعة (ملاحظة المالك 2026-12-26): تابلت بالطول والعرض، جوال بالعرض، سطح المكتب =====
+   الجوال بالطول كما هو، والتلفاز له tv.css. الفاتحة أكبر، والنبأ بعمودين ليكتمل آخر صف (40 خانة في 4 و5 أعمدة، و42 في 6 و7) */
+@media (max-width:359px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:14px}}
+@media (max-width:599px){.row-s{flex-wrap:wrap}select{max-width:100%}.seg{flex-wrap:wrap}}
+@media (min-width:600px){
+ html:not(.tv){--pad:28px;--gap:16px}
+ html:not(.tv) #app{max-width:none}
+ /* الرأس شريط واحد بعرض الشاشة ومحتواه بمحاذاة الشبكة */
+ html:not(.tv) .top{display:flex;align-items:center;gap:18px;padding:20px var(--pad);text-align:start;border-radius:0 0 32px 32px}
+ html:not(.tv) .top h1{flex:1;margin:0;font-size:36px}
+ html:not(.tv) .sun{top:-30px;inset-inline-start:-26px}
+ html:not(.tv) .c1{top:44px;inset-inline-end:36%}html:not(.tv) .c2{top:66px;inset-inline-start:48%}
+ html:not(.tv) .parents-btn{position:relative;top:auto;inset-inline-end:auto;width:52px;height:52px;background:#fff}
+ html:not(.tv) .stars-total{font-size:22px;padding:8px 18px}
+ /* أربعة أعمدة والفاتحة بعمودين */
+ html:not(.tv) .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:var(--gap);padding:22px var(--pad) 30px}
+ html:not(.tv) .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px}
+ html:not(.tv) .tile>*{flex:none}
+ html:not(.tv) .tile .ar{font-size:34px;line-height:1.4;margin-top:10px}
+ html:not(.tv) .tile:not(.hero) .num{top:8px;inset-inline-start:8px}
+ html:not(.tv) .tile .tr{font-size:16px;line-height:1.25;min-height:0;max-width:100%;overflow-wrap:anywhere}
+ html:not(.tv) .tile .st{font-size:23px;line-height:1.1;margin-top:3px}
+ html:not(.tv) .tile.hero,html:not(.tv) .tile:last-child{grid-column:span 2}
+ html:not(.tv) .tile.hero .ar{font-size:54px;margin:0}
+ html:not(.tv) .tile.hero .st{font-size:30px}
+ /* السورة بالطول: عمود واحد بأحجام أكبر */
+ html:not(.tv) #surah{padding:10px var(--pad) 14px}
+ html:not(.tv) .bar{padding:8px 0 10px}
+ html:not(.tv) .bar-title b{font-size:30px}html:not(.tv) .bar-title small{font-size:17px}
+ html:not(.tv) .icon-btn{width:54px;height:54px}
+ html:not(.tv) .stage{padding:0}
+ html:not(.tv) #surah .bsm{font-size:30px}
+ html:not(.tv) .card{padding:16px 28px}
+ html:not(.tv) .recall p{font-size:28px}html:not(.tv) .reveal,html:not(.tv) .turn{font-size:23px}
+ html:not(.tv) .dots{gap:9px}html:not(.tv) .dots button{width:18px;height:18px}
+ html:not(.tv) .meaning{font-size:20px;padding:10px 18px}
+ html:not(.tv) .modes{gap:16px;padding:16px 0 10px}
+ html:not(.tv) .mode{flex-direction:row;justify-content:center;gap:12px;padding:12px;font-size:20px;line-height:1.25}
+ html:not(.tv) .mode .ic{width:48px;height:48px;font-size:23px;flex:none}
+ html:not(.tv) .mode .lbl{min-width:0;overflow-wrap:anywhere}
+ html:not(.tv) .steps{gap:34px;padding:8px 0}
+ html:not(.tv) .play{width:84px;height:84px;font-size:38px}html:not(.tv) .step{width:64px;height:64px}
+ html:not(.tv) .off-ayah{font-size:32px}html:not(.tv) .off-ref{font-size:18px}
+ html:not(.tv) .offline b{font-size:23px}html:not(.tv) .off-retry{font-size:21px}
+ html:not(.tv) .toast{font-size:18px}
+ /* الإعدادات والنوافذ */
+ html:not(.tv) #settings{padding:10px var(--pad) 24px}
+ html:not(.tv) .set-body{width:100%;max-width:760px;margin:0 auto;padding:0}
+ html:not(.tv) .group{padding:10px 22px}html:not(.tv) .group h3{font-size:17px}
+ html:not(.tv) .row-s{font-size:19px}html:not(.tv) .small{font-size:16px}
+ html:not(.tv) .sheet{width:min(480px,100%);padding:30px;max-height:100%;overflow-y:auto}
+ html:not(.tv) .sheet p{font-size:24px}html:not(.tv) .gate-opts button{font-size:28px;padding:18px}
+}
+/* تابلت كبير بالطول */
+@media (min-width:900px){
+ html:not(.tv){--pad:36px;--gap:18px}
+ html:not(.tv) .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ html:not(.tv) .tile.hero{grid-row:span 2}
+ html:not(.tv) .tile.hero .ar{font-size:72px}html:not(.tv) .tile.hero .tr{font-size:22px}html:not(.tv) .tile.hero .st{font-size:40px;margin-top:10px}
+ html:not(.tv) .tile.hero .num{width:44px;height:44px;font-size:20px;top:14px;inset-inline-start:14px}
+}
+/* بالعرض: الآية في عمود والأزرار في عمود، والصفوف الظاهرة كاملة بلا قص */
+@media (min-width:600px) and (orientation:landscape){
+ html:not(.tv){--side:clamp(200px,24vw,340px);--rows:4;--head:92px}
+ html:not(.tv) .top{height:var(--head)}
+ html:not(.tv) .grid{grid-auto-rows:minmax(max(130px,calc((100vh - env(safe-area-inset-bottom) - var(--head) - 40px)/var(--rows) - var(--gap))),auto)}
+ html:not(.tv) #surah.on{display:grid;column-gap:26px;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr) auto}
+ html:not(.tv) #surah .bar{grid-column:1/-1}
+ html:not(.tv) .stage{grid-column:1;grid-row:2/4;padding-bottom:6px}
+ html:not(.tv) .modes{grid-column:2;grid-row:2;grid-template-columns:1fr;align-content:center;gap:18px;padding:0}
+ html:not(.tv) .mode{justify-content:flex-start;text-align:start;padding:16px 18px;font-size:22px}
+ html:not(.tv) .steps{grid-column:2;grid-row:3;gap:22px;padding:12px 0 8px}
+ html:not(.tv) .offline{grid-column:1/-1;grid-row:2/4}
+}
+@media (min-width:600px) and (max-width:1023px) and (orientation:landscape){html:not(.tv) .steps{gap:14px}html:not(.tv) .mode{padding:12px;font-size:20px}}
+@media (min-width:600px) and (max-height:699px) and (orientation:landscape){html:not(.tv){--rows:3}}
+/* قائمتان متجاورتان في الإعدادات */
+@media (min-width:1000px) and (orientation:landscape){
+ html:not(.tv) .set-body{max-width:1240px;columns:2;column-gap:22px}
+ html:not(.tv) .group{break-inside:avoid;margin:0 0 16px}
+}
+@media (min-width:1200px){
+ html:not(.tv) .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+/* سطح المكتب الكبير: المحتوى في الوسط بهامش معقول، والخلفية بعرض الشاشة */
+@media (min-width:1500px){
+ html:not(.tv){--pad:max(48px,calc((100vw - 1680px)/2));--gap:22px;--rows:5;--head:104px}
+ html:not(.tv) .top h1{font-size:42px}
+ html:not(.tv) .tile .ar{font-size:42px}html:not(.tv) .tile .tr{font-size:18px}html:not(.tv) .tile .st{font-size:27px}
+ html:not(.tv) .tile.hero .ar{font-size:92px}html:not(.tv) .tile.hero .st{font-size:50px}
+ html:not(.tv) .bar-title b{font-size:36px}html:not(.tv) .bar-title small{font-size:20px}
+ html:not(.tv) .mode{font-size:25px;padding:20px 22px}html:not(.tv) .mode .ic{width:58px;height:58px;font-size:27px}
+ html:not(.tv) .play{width:100px;height:100px;font-size:46px}html:not(.tv) .step{width:74px;height:74px}
+ html:not(.tv) .meaning{font-size:23px}html:not(.tv) #surah .bsm{font-size:36px}
+}
+/* جوال بالعرض */
+@media (min-width:600px) and (max-height:500px) and (orientation:landscape){
+ html:not(.tv){--pad:18px;--gap:12px;--rows:2;--head:64px;--side:clamp(190px,27vw,240px)}
+ html:not(.tv) .top{padding-block:0;border-radius:0 0 24px 24px}html:not(.tv) .top h1{font-size:26px}
+ html:not(.tv) .stars-total{font-size:18px;padding:4px 14px}html:not(.tv) .parents-btn{width:46px;height:46px}
+ html:not(.tv) .sun{top:-44px;inset-inline-start:-42px}html:not(.tv) .c1{top:26px}html:not(.tv) .c2{top:40px}
+ html:not(.tv) .grid{grid-template-columns:repeat(5,minmax(0,1fr));padding-top:16px;padding-bottom:20px}
+ html:not(.tv) .tile .ar{font-size:28px}html:not(.tv) .tile .tr{font-size:14px}
+ html:not(.tv) .tile.hero{grid-row:auto}html:not(.tv) .tile.hero .ar{font-size:44px}html:not(.tv) .tile.hero .tr{font-size:16px}html:not(.tv) .tile.hero .st{font-size:26px;margin-top:4px}
+ html:not(.tv) .tile.hero .num{width:34px;height:34px;font-size:16px;top:10px;inset-inline-start:10px}
+ html:not(.tv) #surah{padding:4px var(--pad) 8px;column-gap:16px}
+ html:not(.tv) .bar{padding:2px 0 6px}html:not(.tv) .icon-btn{width:46px;height:46px}
+ html:not(.tv) .bar-title b{font-size:21px}html:not(.tv) .bar-title small{font-size:14px}
+ html:not(.tv) #surah .bsm{font-size:20px}html:not(.tv) .card{padding:6px 16px;border-radius:24px}
+ html:not(.tv) .recall p{font-size:20px}html:not(.tv) .reveal,html:not(.tv) .turn{font-size:18px;margin-top:6px}
+ html:not(.tv) .dots{margin:14px 0 6px;gap:6px}html:not(.tv) .dots button{width:13px;height:13px}
+ html:not(.tv) .meaning{font-size:16px;padding:4px 14px}
+ html:not(.tv) .modes{gap:9px}html:not(.tv) .mode{padding:4px 10px;font-size:16px;border-radius:18px}
+ html:not(.tv) .mode .ic{width:36px;height:36px;font-size:18px}
+ html:not(.tv) .steps{gap:12px;padding:8px 0 4px}html:not(.tv) .play{width:58px;height:58px;font-size:26px}html:not(.tv) .step{width:48px;height:48px}
+ html:not(.tv) .off-ayah{font-size:20px}html:not(.tv) .off-ref{font-size:14px}html:not(.tv) .offline b{font-size:17px}html:not(.tv) .off-retry{font-size:17px;padding:9px 26px}
+ html:not(.tv) .sheet{padding:14px 22px}html:not(.tv) .sheet p{font-size:19px;margin:4px 0 10px}
+ html:not(.tv) .gate-opts{grid-template-columns:repeat(4,1fr)}html:not(.tv) .gate-opts button{font-size:22px;padding:12px}
+ html:not(.tv) .big-star{font-size:64px}html:not(.tv) .cheer h2{font-size:24px;margin:0}html:not(.tv) .link{margin-top:8px}
+}
+/* الفأرة ولوحة المفاتيح */
+@media (hover:hover) and (pointer:fine){
+ html:not(.tv) .tile:hover{filter:brightness(1.04);transform:translateY(-2px)}
+ html:not(.tv) .tile:active{transform:translateY(4px)}
+}
+html:not(.tv) :is(button,select):focus-visible{outline:4px solid var(--blue);outline-offset:3px}
