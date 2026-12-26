@@ -408,14 +408,18 @@
   }
   function startClock() { clearInterval(clockTimer); tick(); clockTimer = setInterval(tick, 1000); }
 
+  // علامة إعادة الحركة في زاوية الرسمة المتحركة؛ الضغط على الرسمة يعيدها من أولها
+  const REPLAY = '<svg class="rp" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.100M5 4.500v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function lesson(kind, i) {
     const steps = C[kind]; i = Math.max(0, Math.min(steps.length - 1, i | 0));
     const s = steps[i];
     setBar(ui(kind), true);
+    // رسمة الخطوة متحركة: حركة الوضوء، أو انتقال المصلي من هيئة الخطوة السابقة إلى هيئة هذه
+    const mo = s.img ? Figures.motion(s.img, { right: ui('right') }) || (i > 0 && steps[i - 1].img ? Figures.move(steps[i - 1].img, s.img) : '') : '';
     view.innerHTML = `<section class="lesson${s.img ? '' : ' nofig'}">
       <div class="progress">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="step-no">${esc(ui('step'))} ${i + 1} ${esc(ui('of'))} ${steps.length}</div>
-      ${s.img ? `<div class="fig">${Figures.draw(s.img)}</div>` : ''}
+      ${s.img ? `<div class="fig"${mo ? ' data-mo' : ''}>${mo ? mo + REPLAY : Figures.draw(s.img)}</div>` : ''}
       <h3>${esc(s.t)}</h3><p class="d">${esc(s.d)}</p>
       ${(s.say || []).map(sayBlock).join('')}
       ${stepAlt(s)}
@@ -426,6 +430,8 @@
         <button class="btn ghost" data-go="#/${kind}/${i - 1}" ${i === 0 ? 'disabled' : ''}>${esc(ui('prev'))}</button>
         <button class="btn" data-go="${i === steps.length - 1 ? '#/' : `#/${kind}/${i + 1}`}" data-replace="1">${esc(i === steps.length - 1 ? (isKid() ? ui('well_done') + ' ⭐' : ui('done')) : ui('next'))}</button>
       </div></section>`;
+    const f = view.querySelector('.fig[data-mo]');
+    if (f) f.onclick = () => { f.innerHTML = mo + REPLAY; };
   }
 
   function rakat() {
@@ -478,11 +484,11 @@
       return;
     }
     keepAwake(true);
-    const s = steps[i];
+    const s = steps[i], mo = Figures.move(i > 0 ? steps[i - 1].img : 'itidal', s.img);
     view.innerHTML = `<section class="lesson pray">
       <div class="progress">${steps.map((_, x) => `<i class="${x <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div><span class="rk-pill">${esc(ui("rakah"))} ${s.r} ${esc(ui("of"))} ${R.n}</span></div>
-      <div class="fig" style="margin-top:10px">${Figures.draw(s.img)}</div>
+      <div class="fig" style="margin-top:10px"${mo ? ' data-mo' : ''}>${mo ? mo + REPLAY : Figures.draw(s.img)}</div>
       <h3>${esc(C.pray[s.k])}</h3>
       ${s.say.map(sayBlock).join('')}
       ${stepAlt(s)}
@@ -490,6 +496,8 @@
         <button class="btn ghost" data-go="#/pray/${k}/${i - 1}" ${i === 0 ? 'disabled' : ''}>${esc(ui('prev'))}</button>
         <button class="btn" data-go="#/pray/${k}/${i + 1}" data-replace="1">${esc(ui('next'))}</button>
       </div></section>`;
+    const f = view.querySelector('.fig[data-mo]');
+    if (f) f.onclick = () => { f.innerHTML = mo + REPLAY; };
   }
 
   function settings() {
