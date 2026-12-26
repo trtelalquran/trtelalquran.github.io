@@ -253,6 +253,20 @@ async function playAyah(token) {
   }
 }
 
+// مهلة الطفل في «ردّد معي» (بالثواني) بطول قراءة الشيخ وحدها، لا بطول الملف: فيه ترديد الأطفال أو صمت بطول الآية.
+// وcut نهاية القراءة عند الحصري: يبدأ دور الطفل عندها لا بعد الصمت (ملاحظة المالك 2026-12-27)
+function turnOf(d) {
+  const segs = TIMES[REC().id]?.[S.n]?.[cur] || [], own = segs.filter(g => g[1] === 0);
+  const read = own.reduce((x, g) => x + g[g.length - 1] - g[2], 0) / 100 || d / 2;
+  return Math.min(Math.max(read * PAUSE[prefs.pause] + 1, 3), 30);
+}
+function cutOf() {
+  const segs = TIMES[REC().id]?.[S.n]?.[cur];
+  if (mode !== 'repeat' || !segs || segs.some(g => g[1] === 1)) return Infinity;
+  const g = segs[segs.length - 1]; return g[g.length - 1] / 100 + CUT_TAIL;
+}
+const CUT_TAIL = .4;
+
 function playOne(token) {
   const list = srcsOf(S.n, cur + 1);
   const k = Date.now() < backup.until ? backup.level % list.length : 0;
@@ -260,7 +274,7 @@ function playOne(token) {
   let timer = 0;
   return new Promise((res, rej) => {
     let i = 0, src = '', pos = 0, moved = Date.now(), starved = false;
-    const done = ok => { aud.onended = aud.onerror = aud.onplaying = aud.onwaiting = null; ok ? res(aud.duration || 3) : rej(new Error('audio')); };
+    const done = ok => { aud.onended = aud.onerror = aud.onplaying = aud.onwaiting = aud.ontimeupdate = null; ok ? res(aud.duration || 3) : rej(new Error('audio')); };
     const primary = () => list.length > 1 && src === list[0];
     const tryNext = () => {
       if (i >= order.length) return done(false);
@@ -274,6 +288,8 @@ function playOne(token) {
     aud.onplaying = () => { if (!raf) follow(); starved = false; };
     aud.onended = () => { if (primary() && Date.now() > backup.until) backup.fails = 0; done(true); };
     aud.onerror = tryNext;
+    const cut = cutOf();
+    aud.ontimeupdate = () => { if (token === run && aud.currentTime >= cut) { aud.pause(); aud.onended(); } };
     aud.onwaiting = () => {                  // توقف بعد بدء الصوت؛ وقفتان خلال 3 دقائق تكفيان للانتقال
       if (starved || !pos || !primary()) return;
       starved = true; const now = Date.now();
@@ -317,7 +333,7 @@ async function start() {
         const d = await playAyah(token);
         if (mode === 'repeat') {          // مهلة ليردد الطفل
           $('turn').hidden = false; $('turnText').textContent = t('your_turn'); $('card').classList.add('turn-on');
-          await sleep(Math.min(d * PAUSE[prefs.pause] + 500, 25000));
+          await sleep(turnOf(d) * 1000);
           $('turn').hidden = true; $('card').classList.remove('turn-on');
           if (token !== run) throw 'stop';
         }
