@@ -6,7 +6,7 @@
   const mod = (a, n) => ((a % n) + n) % n;
 
   class Player {
-    /* o: {epoch, sources(t) → روابط، onState()، onEnd(t, n, سُمعت؟)، onLost()، onOk()} */
+    /* o: {epoch, sources(t) → روابط، onState()، onEnd(t, n, سُمعت؟)، onLost()، onOk()، onTry() مع كل انتظار} */
     constructor(o) {
       Object.assign(this, o);
       const a = this.a = document.createElement('audio');
@@ -97,8 +97,8 @@
       this.go();
     }
     pause() { this.want = false; this.loading = false; this.calm(); this.a.pause(); this.onState(); }
-    /* محاولة جديدة بعد فشل المصادر كلها */
-    retry() { if (this.want && this.lost) { if (this.live) this.playLive(this.t); else this.start(this.t, this.n, this.pos, false); } }
+    /* محاولة جديدة بعد فشل المصادر كلها، أو بدل انتظار بلا إنترنت */
+    retry() { if (this.want && (this.lost || this.a.readyState < 3)) { if (this.live) this.playLive(this.t); else this.start(this.t, this.n, this.pos, false); } }
     setRate(r) { this.rate = r; this.a.defaultPlaybackRate = this.live ? 1 : r; if (!this.live) this.a.playbackRate = r; this.onState(); }
 
     ended() {
@@ -116,7 +116,7 @@
     }
 
     /* ───── الانتقال بين المصادر ───── */
-    arm() { this.calm(); if (this.want) this.timer = setTimeout(() => this.slow(), STALL); }
+    arm() { this.calm(); if (this.want) { this.timer = setTimeout(() => this.slow(), STALL); this.onTry(); } }
     calm() { clearTimeout(this.timer); }
     stalled() {
       const now = Date.now(); this.stalls.push(now); this.stalls = this.stalls.filter(x => now - x < WINDOW);

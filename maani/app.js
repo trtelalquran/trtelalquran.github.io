@@ -67,14 +67,23 @@
 
   // ───── البيانات ─────
   const mem = new Map();
-  const json = u => { if (!mem.has(u)) mem.set(u, fetch(u).then(r => { if (!r.ok) throw Object.assign(new Error(r.status), { reached: true }); return r.json(); }).catch(e => { mem.delete(u); throw e; })); return mem.get(u); };
+  /* هل يصل الموقع؟ طلب صغير لا يمر بالمحفوظ (2026-12-27) */
+  const ping = () => { if (navigator.onLine === false) return Promise.resolve(false); const c = new AbortController(), x = setTimeout(() => c.abort(), 3000); return fetch('/maani/sw.js', { method: 'HEAD', cache: 'no-store', signal: c.signal }).then(() => true, () => false).finally(() => clearTimeout(x)); };
+  /* طلب تأخر 3 ثوانٍ والموقع لا يصل: لا ننتظر مهلة المتصفح الطويلة */
+  const quick = p => new Promise((ok, no) => { const x = setTimeout(async () => { if (!(await ping())) no(Object.assign(new Error('offline'), { off: true })); }, 3000); p.then(ok, no).finally(() => clearTimeout(x)); });
+  const flying = new Set(); // طلبات لم تنتهِ: المحاولة الجديدة لا تنتظرها
+  const json = u => {
+    if (mem.has(u)) return mem.get(u);
+    const p = quick(fetch(u).then(r => { if (!r.ok) throw Object.assign(new Error(r.status), { reached: true }); return r.json(); })).catch(e => { if (mem.get(u) === p) mem.delete(u); throw e; }).finally(() => { if (mem.get(u) === p || !mem.has(u)) flying.delete(u); });
+    mem.set(u, p); flying.add(u); return p;
+  };
   const quran = n => json('/mushaf/q/' + n + '.json');
   const plain = n => json('/mushaf/i/' + n + '.json').then(o => o.v);
   const QTR = ['/quran-tr/', 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
   /* نص كل آية بلا أرقام الحواشي */
   async function text(key, n) {
     let reached = false;
-    for (const b of QTR) try { return (await json(b + key + '/' + n + '.json')).map(x => (Array.isArray(x) ? x[0] : x).replace(/\s*\[\d+\]/g, '')); } catch (e) { if (e.reached) reached = true; }
+    for (const b of QTR) try { return (await json(b + key + '/' + n + '.json')).map(x => (Array.isArray(x) ? x[0] : x).replace(/\s*\[\d+\]/g, '')); } catch (e) { if (e.off) throw e; if (e.reached) reached = true; }
     throw Object.assign(new Error('text'), { reached });
   }
   const times = (slug, n) => json('/maani/data/t/' + slug + '.json?v=1').then(o => o[n] || null).catch(() => null);
@@ -97,20 +106,28 @@
   // ───── انقطاع الإنترنت (المواصفة المشتركة لتطبيقات ترتيل) ─────
   class Watch {
     constructor(show, retry) { this.show = show; this.doRetry = retry; this.shown = false; this.waiting = false; this.tries = 0; }
-    failed() {
-      if (this.waiting) return; this.waiting = true;
-      if (!this.shown && !this.say) this.say = setTimeout(() => { this.say = 0; this.shown = true; this.show(true); }, 2500);
-      this.plan();
+    failed(now) {
+      const fast = now || navigator.onLine === false, first = !this.waiting; this.waiting = true;
+      const say = () => { clearTimeout(this.say); this.say = 0; this.shown = true; this.show(true); };
+      if (!this.shown) { if (fast) say(); else if (!this.say) this.say = setTimeout(say, 2500); }
+      if (first) this.plan();
     }
     clear() { clearTimeout(this.say); clearTimeout(this.again); this.say = 0; this.waiting = false; this.tries = 0; if (this.shown) { this.shown = false; this.show(false); } }
     now() { this.tries = 0; this.run(); }
-    run() { clearTimeout(this.again); this.waiting = false; this.doRetry(); }
+    run() { clearTimeout(this.again); this.waiting = false; flying.forEach(u => mem.delete(u)); flying.clear(); this.doRetry(); }
     plan(ms) { clearTimeout(this.again); if (document.hidden || !this.waiting) return; this.again = setTimeout(() => this.run(), ms || Math.min(30000, 3000 << Math.min(this.tries++, 4))); }
   }
   let offAyah = null;
   const offA = new Watch(on => { if (on && !offT.shown) offAyah = null; swap('a', on); refresh(); }, () => P.retry());
   const offT = new Watch(on => { if (on && !offA.shown) offAyah = null; swap('t', on); }, () => { const t = cur(); if (t) loadTexts(t); });
   /* لا إذن ولا طلب: حدث المتصفح نفسه عند رجوع الشبكة، والمحاولة والصفحة أمام المستخدم فقط */
+  /* الصوت ينتظر: بلا شبكة تظهر الشاشة فورًا، وإن كانت موصولة ننتظر 3 ثوانٍ ثم نتأكد من الإنترنت */
+  let tryT = 0;
+  function trying() {
+    clearTimeout(tryT);
+    if (navigator.onLine === false) return offA.failed();
+    tryT = setTimeout(async () => { if (P.busy && !(await ping()) && P.busy) offA.failed(true); }, 3000);
+  }
   addEventListener('online', () => [offA, offT].forEach(w => w.waiting && w.plan(500)));
   document.addEventListener('visibilitychange', () => { [offA, offT].forEach(w => { w.tries = 0; document.hidden ? clearTimeout(w.again) : w.plan(); }); if (document.hidden) savePos(); else tick(); });
   function slot() { // يزيد واحدًا مع كل صلاة في مدينة المستخدم، وقبل تحميل المدن كل 5 ساعات من ساعة الجهاز
@@ -328,7 +345,7 @@
     readSurah = n; meaning = tafsir = null; textFailed = false; nowA = -1; timing = null;
     const list = $('#ayat'); if (list) { $('#rt').textContent = name(n); $('#rn').hidden = true; }
     if (!list || !offT.shown) offT.clear();
-    try { ayat = await quran(n); } catch (e) { if (list) offT.failed(); return; }
+    try { ayat = await quran(n); } catch (e) { if (list) offT.failed(e.off); return; }
     if (readSurah !== n) return;
     if ($('#ayat')) { drawAyat(); toAyah(readAt - 1); readAt = 0; }
     timing = await times(t.slug, n); if (timing && timing.length !== ayat.length) timing = null;
@@ -348,10 +365,10 @@
   }
   async function loadTexts(t) {
     const n = readSurah, same = () => readSurah === n && cur() === t;
-    if (!ayat.length || ayat.n !== n) try { ayat = await quran(n); ayat.n = n; } catch (e) { if ($('#ayat')) offT.failed(); return; }
+    if (!ayat.length || ayat.n !== n) try { ayat = await quran(n); ayat.n = n; } catch (e) { if ($('#ayat')) offT.failed(e.off); return; }
     const key = D.tafsir[t.slug];
     const a = text(t.slug, n).then(x => { if (same()) { meaning = x; textFailed = false; offT.clear(); if ($('#rn')) $('#rn').hidden = true; } },
-      e => { if (!same()) return; textFailed = true; if ($('#ayat') && !e.reached) offT.failed(); else { offT.clear(); if ($('#rn')) $('#rn').hidden = false; } });
+      e => { if (!same()) return; textFailed = true; if ($('#ayat') && !e.reached) offT.failed(e.off); else { offT.clear(); if ($('#rn')) $('#rn').hidden = false; } });
     const b = key ? text(key, n).then(x => { if (same()) tafsir = x; }, () => {}) : null;
     a.then(() => { if (same()) { drawAyat(); follower(); sheetFill && sheetFill(); } });
     if (b) b.then(() => { if (same() && tafsir) { drawAyat(); follower(); sheetFill && sheetFill(); } });
@@ -623,7 +640,7 @@
     } catch (e) { app.innerHTML = '<div class="off"><div><img src="/maani/icons/192.png" alt=""><button>↻</button></div></div>'; $('button', app).onclick = () => location.reload(); addEventListener('online', () => location.reload()); return; }
     json('/app/audio-sources.json').then(o => { srcSets = o.sets; }).catch(() => {});
     page = Math.min(604, Math.max(1, +st.get('page', 1) || 1));
-    P = new window.MaaniPlayer({ epoch: Date.parse(D.epoch), sources, onState: () => { refresh(); state(); }, onLost: () => offA.failed(), onOk: () => offA.clear(),
+    P = new window.MaaniPlayer({ epoch: Date.parse(D.epoch), sources, onState: () => { refresh(); state(); }, onLost: () => offA.failed(), onTry: trying, onOk: () => offA.clear(),
       onEnd: (t, n, full) => { if (full) { const h = heard(t.slug); st.set('heard.' + t.slug, h.slice(0, n - 1) + '1' + h.slice(n)); const x = $(`.sura[data-n="${n}"] .go`); if (x && cur() === t && !$('.ok', x)) x.insertAdjacentHTML('beforeend', `<span class="ok">${icon('check')}</span>`); } savePos(); media(); } });
     P.setRate(1); onRoute();
     if ('serviceWorker' in navigator) {
