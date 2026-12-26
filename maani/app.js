@@ -52,7 +52,10 @@
   const name = n => num.format(n) + '. ' + SN[n - 1];
   const label = t => ar() ? t.title_ar : t.title;
   const credit = t => { const s = label(t), i = s.indexOf(' - '); return i < 0 ? s : s.slice(i + 3); };
-  const wide = () => innerWidth >= 900;
+  const duo = () => innerWidth >= 720 && innerWidth < 900 && innerHeight >= 1000; // تابلت بالطول: المصحف وتحته المعاني، وبجانبهما الإذاعة والسور
+  const wide = () => innerWidth >= 900 || duo();
+  const trio = () => wide() && innerHeight >= 560; // (2026-12-27) الإذاعة وتحتها السور، والمصحف في الوسط، وترجمة المعاني بعده
+  const following = () => follow && !!P.t && P.t === cur(); // المصحف والمعاني يتبعان الصوت
   const pagesOn = () => st.get('pages', '1') === '1';
   const zoom = () => Math.min(2.5, Math.max(1, +st.get('zoom', 1) || 1));
   const p2 = n => num.format(n).padStart(2, num.format(0));
@@ -179,7 +182,8 @@
   // ───── بناء الصفحة ─────
   const ib = (i, act, desc, cls = '') => `<button class="ib ${cls}" data-act="${act}" aria-label="${esc(desc)}" title="${esc(desc)}">${icon(i)}</button>`;
   function render() {
-    const t = cur(), w = wide(); let h = '';
+    const t = cur(), w = wide(), w3 = trio(); let h = '';
+    if (w3 && !readAt) { if ($('#ayat')) readAt = topAyah() + 1; else if (book && !following()) [readSurah, readAt] = D.pages[page - 1]; } // عاد من ملء الشاشة: المعاني على صفحته
     document.body.classList.toggle('wide', w); book = null; pagedSurah = 0; stripDay = ''; marked = null;
     if (!t) h = picker();
     else if (route === 'settings') h = head(T('settings')) + `<div class="body"><div class="pane"><div class="scroll" id="setb">${settings(t)}</div></div></div>`;
@@ -187,7 +191,7 @@
     else {
       const rd = pagesOn() && !w && route === 'read';
       if (!rd) h += head() + strip();
-      h += '<div class="body">' + (w ? radio(t) + surahs(t) + read(t) : route === 'surahs' ? surahs(t) : route === 'read' ? read(t) : radio(t)) + '</div>';
+      h += `<div class="body${w3 ? ' trio' : ''}">` + (w3 ? `<div class="one" data-off="a">${radio(t)}${surahs(t)}</div>` + mushaf() + means(t) : w ? radio(t) + surahs(t) + read(t) : route === 'surahs' ? surahs(t) : route === 'read' ? read(t) : radio(t)) + '</div>';
       if (!w) h += (route ? mini() : '') + tabs();
     }
     app.innerHTML = h;
@@ -195,6 +199,7 @@
     if (route === 'settings' && $('#setb')) { $('#setb').scrollTop = setY; $('#setb').onscroll = e => { setY = e.target.scrollTop; }; savedRow(t); }
     if (t && $('#suras')) { const l = $('#suras'); if (listY) l.scrollTop = listY; else if (P.t === t && P.n > 3) l.scrollTop = $$('.sura', l)[P.n - 3].offsetTop; l.onscroll = () => { listY = l.scrollTop; }; }
     if ($('#book')) { makeBook(); bare = false; if (route === 'full') setTimeout(() => { if (route === 'full') { bare = true; $('.full').classList.add('bare'); } }, 3000); }
+    if ($('#ayat') && $('#book') && !following() && !parts(page).some(x => x[0] === readSurah)) [readSurah, readAt] = D.pages[page - 1];
     if (t && ($('#ayat') || $('#book'))) openSurah($('#ayat') ? readSurah : D.pages[page - 1][0]);
     const sk = $('#seek'); if (sk) { sk.oninput = () => { sk.busy = true; $('#pos').textContent = dur(+sk.value); }; sk.onchange = () => { sk.busy = false; P.seek(+sk.value); }; }
     refresh(); tick();
@@ -211,19 +216,24 @@
   }
   function radio(t) {
     const chip = (i, ic, a, b, act) => `<button class="chip" data-chip="${i}" data-act="${act}">${icon(ic)}<b>${esc(a)}</b><span>${esc(b)}</span></button>`;
-    return `<section class="pane"><div class="scroll" data-off="a"><div class="hero"><div class="row"><button class="pill" data-act="listen" aria-label="${esc(T('listen_lang') + ': ' + t.native)}"><span lang="${t.iso}">${esc(t.native)}</span>${icon('down')}</button><span class="sp"></span><span class="badge" id="badge">● ${esc(T('live'))}</span>${ib('share', 'shareapp', T('share'))}</div>
+    const w3 = trio(), chips = `<div class="chips">${chip(0, 'radio', T('radio_live'), T('mode_live_sub'), 'live')}${chip(1, 'play', T('from_start'), T('mode_start_sub'), 'seq')}${wide() ? '' : chip(2, 'list', T('surahs'), T('mode_surahs_sub'), 'surahs')}</div>`;
+    return `<section class="pane"><div class="scroll" data-off="${w3 ? 'x' : 'a'}">${w3 ? chips : ''}<div class="hero"><div class="row"><button class="pill" data-act="listen" aria-label="${esc(T('listen_lang') + ': ' + t.native)}"><span lang="${t.iso}">${esc(t.native)}</span>${icon('down')}</button><span class="sp"></span><span class="badge" id="badge">● ${esc(T('live'))}</span>${ib('share', 'shareapp', T('share'))}</div>
       <h2 id="ht"></h2><p id="hs"></p><div class="ctl"><button class="ib own" data-act="rew" aria-label="-15">${icon('rew')}</button><button class="big" data-act="toggle"></button><button class="ib own" data-act="fwd" aria-label="+15">${icon('fwd')}</button></div>
       <div id="sbox"><input type="range" id="seek" min="0" step="1000" aria-label="${esc(T('surahs'))}"><div class="row tm"><span id="pos"></span><span class="sp"></span><button class="pill" data-act="speed" id="spd" dir="ltr">1×</button><span class="sp"></span><span id="dur"></span></div></div></div>
-      <div class="chips">${chip(0, 'radio', T('radio_live'), T('mode_live_sub'), 'live')}${chip(1, 'play', T('from_start'), T('mode_start_sub'), 'seq')}${chip(2, 'list', T('surahs'), T('mode_surahs_sub'), 'surahs')}</div><p class="src">${esc(T('source_line'))}</p></div></section>`;
+      ${w3 ? '' : chips + `<p class="src">${esc(T('source_line'))}</p>`}</div></section>`;
   }
   const surahs = t => { const hd = heard(t.slug); return `<section class="pane box"><div class="scroll" id="suras" data-off="${wide() ? 'x' : 'a'}">${SN.map((s, i) => `<div class="sura" data-n="${i + 1}"><button class="go" data-act="sura" data-v="${i + 1}"><span class="num">${num.format(i + 1)}</span><span class="sp"><b>${esc(s)}</b><small>${dur(t.dur[i] * 1000)}</small></span>${hd[i] === '1' ? `<span class="ok" role="img" aria-label="${esc(T('heard'))}">${icon('check')}</span>` : ''}</button>${wide() ? '' : `<button class="ib" data-act="book" data-v="${i + 1}" aria-label="${esc(T('tab_read'))}">${icon('book')}</button>`}</div>`).join('')}</div></section>`; };
   const views = () => `<div class="vw"><div class="seg">${[['1', 'mushaf'], ['0', 'meanings']].map(([v, k]) => `<button data-act="view" data-v="${v}" class="${pagesOn() === (v === '1') ? 'cur' : ''}" aria-pressed="${pagesOn() === (v === '1')}">${esc(T(k))}</button>`).join('')}</div>${pagesOn() && !wide() ? ib('settings', 'settings', T('settings'), 'ac') : ''}</div>`;
   const pageHead = full => `<div class="rh"><button class="nm" data-act="goto"><b id="pt"></b><small id="ps"></small></button>${ib('list', 'goto', T('surahs'))}<button class="ib az" data-act="zoom" aria-label="${esc(T('text_size'))}">${ar() ? 'أ+' : 'A+'}</button>${ib('play', 'playpage', T('play'))}${ib(full ? 'full_exit' : 'full', 'full', T(full ? 'full_off' : 'full_on'))}</div>`;
-  function read(t) {
-    if (pagesOn()) return `<section class="pane box">${views()}${pageHead(false)}<div class="book" id="book"></div><button class="fol" data-act="fol" hidden>${esc(T('follow_page'))}</button></section>`;
-    return `<section class="pane box">${views()}<div class="rh"><button class="ib" data-act="prev" aria-label="‹">${icon('chev').replace('<svg', '<svg class="rot"')}</button><div class="nm mid"><b id="rt"></b></div><button class="ib" data-act="next" aria-label="›">${icon('chev').replace('<svg', '<svg class="flip"')}</button>
-      ${D.tafsir[t.slug] ? `<button class="tf ${st.get('tafsir', '1') === '1' ? 'cur' : ''}" data-act="tafsir" aria-pressed="${st.get('tafsir', '1') === '1'}">${esc(T('tafsir'))}</button>` : ''}${ib('play', 'playsura', T('play'))}${ib('share', 'sharesura', T('share_audio'))}</div><p class="note" id="rn" hidden>${esc(T('no_text'))}</p><div class="scroll" id="ayat" data-off="t"></div></section>`;
+  const mushaf = () => `<section class="pane box">${trio() ? '' : views()}${pageHead(false)}<div class="book" id="book"></div><button class="fol" data-act="fol" hidden>${esc(T('follow_page'))}</button></section>`;
+  function means(t) {
+    const w3 = trio(), on = st.get('tafsir', '1') === '1';
+    const tf = D.tafsir[t.slug] ? `<button class="tf ${on ? 'cur' : ''}" data-act="tafsir" aria-pressed="${on}">${esc(T('tafsir'))}</button>` : '', sh = ib('share', 'sharesura', T('share_audio'));
+    // بجانب المصحف: العنوان مكان اختيار العرض، ومعه التفسير والمشاركة لأن العمود أضيق
+    return `<section class="pane box">${w3 ? `<div class="rh mh"><span>${esc(T('meanings'))}</span>${tf}${sh}</div>` : views()}<div class="rh"><button class="ib" data-act="prev" aria-label="‹">${icon('chev').replace('<svg', '<svg class="rot"')}</button><div class="nm mid"><b id="rt"></b></div><button class="ib" data-act="next" aria-label="›">${icon('chev').replace('<svg', '<svg class="flip"')}</button>
+      ${w3 ? '' : tf}${ib('play', 'playsura', T('play'))}${w3 ? '' : sh}</div><p class="note" id="rn" hidden>${esc(T('no_text'))}</p><div class="scroll" id="ayat" data-off="t"></div>${w3 ? `<p class="src">${esc(T('source_line'))}</p>` : ''}</section>`;
   }
+  const read = t => pagesOn() ? mushaf() : means(t);
   const mini = () => `<div class="mini" id="mini" hidden><button class="nm" data-act="home"><b id="mt"></b><small id="ms"></small></button><button class="pl" data-act="toggle"></button></div>`;
   const tabs = () => `<nav class="tabs">${[['', 'radio', 'radio_live'], ['surahs', 'list', 'surahs'], ['read', 'book', 'tab_read']].map(([r, i, k]) => `<button data-act="tab" data-v="${r}" class="${route === r ? 'cur' : ''}" ${route === r ? 'aria-current="page"' : ''}>${icon(i)}<span>${esc(T(k))}</span></button>`).join('')}</nav>`;
 
@@ -320,14 +330,21 @@
     if (!list || !offT.shown) offT.clear();
     try { ayat = await quran(n); } catch (e) { if (list) offT.failed(); return; }
     if (readSurah !== n) return;
-    if ($('#ayat')) { drawAyat(); const to = readAt; readAt = 0; $('#ayat').scrollTop = to ? $('#ayat').children[to - 1].offsetTop - 8 : 0; }
+    if ($('#ayat')) { drawAyat(); toAyah(readAt - 1); readAt = 0; }
     timing = await times(t.slug, n); if (timing && timing.length !== ayat.length) timing = null;
     if (readSurah === n) { loadTexts(t); follower(); }
   }
+  /* أول آية ظاهرة، والانتقال إلى آية */
+  const topAyah = () => { const l = $('#ayat'), i = [...l.children].findIndex(e => e.offsetTop + e.offsetHeight > l.scrollTop + 9); return i < 0 ? 0 : i; };
+  const toAyah = i => { const l = $('#ayat'), e = l.children[i]; l.scrollTop = i > 0 && e ? e.offsetTop - 8 : 0; };
+  async function showAyah(s, a) { if (s === readSurah && $('#ayat').children.length) toAyah(a - 1); else { readAt = a; await openSurah(s); } }
+  let turning = false; // ينتقل المصحف إلى سورة اختيرت، فلا تُعاد المعاني إلى أول صفحته
+  /* يفتح السورة في المعاني والمصحف معًا */
+  function turn(n) { readAt = 0; openSurah(n); if (book) { turning = true; book.go(pageOf(n, 1)); turning = false; } refresh(); }
   function drawAyat() {
-    const l = $('#ayat'); if (!l) return; const y = l.scrollTop, tf = st.get('tafsir', '1') === '1';
+    const l = $('#ayat'); if (!l) return; const top = topAyah(), y = l.scrollTop - (l.children[top] ? l.children[top].offsetTop : 0), tf = st.get('tafsir', '1') === '1';
     l.innerHTML = ayat.map((q, i) => `<button class="ay" data-act="ayah" data-v="${i}"><span class="q" lang="ar">${esc(q)}\u00A0${aNum(i + 1)}</span>${meaning && meaning[i] ? `<span class="m">${esc(meaning[i])}</span>` : ''}${tf && tafsir && tafsir[i] ? `<span class="x">${esc(tafsir[i])}</span>` : ''}</button>`).join('');
-    nowA = -1; l.scrollTop = y;
+    nowA = -1; if (top) l.scrollTop = l.children[top] ? l.children[top].offsetTop + y : 0; else l.scrollTop = Math.max(0, y + (l.children[0] ? l.children[0].offsetTop : 0));
   }
   async function loadTexts(t) {
     const n = readSurah, same = () => readSurah === n && cur() === t;
@@ -383,6 +400,7 @@
       if (user) { follow = false; if ($('.fol')) $('.fol').hidden = !P.active; }
       if (near && els.has(p)) { place(0, true); title(); setTimeout(() => { if (book && page === p) show(); }, 230); } else { els.forEach(e => e.remove()); els.clear(); show(); }
       const e = els.get(p); if (e) e.scrollTop = 0;
+      if ($('#ayat') && !following() && !turning) showAyah(...D.pages[p - 1]); // المعاني بجانب المصحف تبدأ من أول آية في صفحته
     }
     function mark() {
       $$('.on,.rc', box).forEach(e => e.classList.remove('on', 'rc'));
@@ -428,7 +446,8 @@
     if (extra && extra.search) $('input', d).oninput = e => draw(e.target.value.trim().toLowerCase());
     if (extra && extra.end) $('[data-e]', d).onclick = () => { d.close(); extra.go(); };
   }
-  function ayahSheet(s, a) {
+  async function ayahSheet(s, a) {
+    if ($('#ayat')) { await showAyah(s, a); return ayahMenu(a - 1); } // المعنى ظاهر بجانب الصفحة
     const t = cur(), i = a - 1; if (readSurah !== s || !meaning) openSurah(s);
     const d = dialog(`<h3><span>${esc(name(s))} · ${num.format(a)}</span><button class="ib" data-p aria-label="${esc(T('listen_ayah'))}">${icon('play')}</button><button class="ib" data-sh aria-label="${esc(T('share'))}">${icon('share')}</button>${X}</h3><div class="ls"></div>`, 'sheet');
     $('[data-p]', d).onclick = () => { d.close(); listen(s, a); };
@@ -473,7 +492,7 @@
   }
   function goTo(juz) {
     const l = juz ? D.juz.map((p, i) => [T('juz') + ' ' + num.format(i + 1), num.format(p), , p]) : SN.map((s, i) => [name(i + 1), num.format(pageOf(i + 1, 1)), , pageOf(i + 1, 1)]);
-    choose(T(juz ? 'juz' : 'surahs'), l, juz ? juzOf(page) - 1 : D.pages[page - 1][0] - 1, i => { follow = false; book && book.go(l[i][3]); refresh(); }, { end: T(juz ? 'surahs' : 'juz'), go: () => goTo(!juz) });
+    choose(T(juz ? 'juz' : 'surahs'), l, juz ? juzOf(page) - 1 : D.pages[page - 1][0] - 1, i => { follow = false; if (!juz && $('#ayat')) return turn(i + 1); book && book.go(l[i][3]); refresh(); }, { end: T(juz ? 'surahs' : 'juz'), go: () => goTo(!juz) });
   }
   function pickCity() {
     json('/prayer/cities.json').then(o => { cities = o;
@@ -542,14 +561,14 @@
   const back = () => { if (depth()) history.back(); else top(); };
   const A = {
     back, settings: () => { setY = 0; go('settings'); }, home: () => go(''), tab: v => go(v), toggle, live: () => start('radio', cur()), seq: () => { if (P.t === cur() && !P.live && P.active) return; start('seq', cur()); },
-    surahs: () => { if (wide()) $('#suras button').focus(); else go('surahs'); }, sura: v => { readSurah = +v; follow = true; start('sura', cur(), +v); }, book: v => { readSurah = +v; readAt = 0; page = pageOf(+v, 1); follow = false; go('read'); },
+    surahs: () => go('surahs'), sura: v => { if ($('#ayat')) turn(+v); readSurah = +v; follow = true; start('sura', cur(), +v); }, book: v => { readSurah = +v; readAt = 0; page = pageOf(+v, 1); follow = false; go('read'); },
     rew: () => jump(-15), fwd: () => jump(15), speed: () => { const s = [1, 1.25, 1.5, .75]; P.setRate(s[(s.indexOf(P.rate) + 1) % 4]); }, listen: pickListen, uilang: pickLang, city: pickCity, first: v => { st.set('last', v); render(); },
     shareapp: () => send({ text: T('app_name') + ' · ' + cur().native + '\n' + T('tagline'), url: HOME }),
     view: v => { if (pagesOn() === (v === '1')) return; if (v === '1') { if (!(P.active && follow)) page = pageOf(readSurah, 1); } else readSurah = P.active && follow && P.t === cur() ? P.n : D.pages[page - 1][0]; st.set('pages', v); render(); },
     goto: () => goTo(false), fol: () => { follow = true; pagedSurah = 0; refresh(); }, full: () => route === 'full' ? back() : openFull(), playpage: () => listen(...D.pages[page - 1]),
     zoom: () => { const z = $('.zoom'); if (z) return z.remove(); const d = document.createElement('div'), a = ar() ? 'أ' : 'A'; d.className = 'zoom'; d.innerHTML = `<button data-act="zout" aria-label="${esc(T('smaller'))}">${a}−</button><span></span><button data-act="zin" aria-label="${esc(T('larger'))}">${a}+</button>`; $('#book').parentElement.append(d); setZoom(zoom()); },
     zin: () => setZoom(zoom() + .15), zout: () => setZoom(zoom() - .15),
-    prev: () => { if (readSurah > 1) { follow = false; openSurah(readSurah - 1); } }, next: () => { if (readSurah < 114) { follow = false; openSurah(readSurah + 1); } },
+    prev: () => { if (readSurah > 1) { follow = false; turn(readSurah - 1); } }, next: () => { if (readSurah < 114) { follow = false; turn(readSurah + 1); } },
     tafsir: () => { st.set('tafsir', st.get('tafsir', '1') === '1' ? '0' : '1'); const b = $('.tf'), on = st.get('tafsir') === '1'; b.classList.toggle('cur', on); b.setAttribute('aria-pressed', on); drawAyat(); follower(); }, playsura: () => { follow = true; start('sura', cur(), readSurah); },
     sharesura: () => { const t = cur(), n = String(readSurah).padStart(3, '0'); send({ text: name(readSurah) + ' · ' + t.native + '\n' + sources(t)[0].replace('{slug}', t.slug).replace('{iso}', t.iso).replace(/\{[sn]\}/, n) + '\n' + T('source_line') }); },
     ayah: v => ayahMenu(+v), save: () => save(cur()), theme: v => { st.set('theme', v); theme(); render(); }, font: v => { st.set('font', v); face(); render(); },
@@ -568,9 +587,9 @@
   });
   function openFull() { push('full'); const e = document.documentElement; if (e.requestFullscreen && !ios) e.requestFullscreen().catch(() => {}); }
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && route === 'full') back(); });
-  function onRoute() { const r = location.hash.replace(/^#\/?/, ''); route = ['surahs', 'read', 'settings', 'full'].includes(r) ? r : ''; if (wide() && (route === 'surahs' || route === 'read')) route = ''; if (route === 'full' && !pagesOn()) route = wide() ? '' : 'read'; if (route !== 'full' && document.fullscreenElement) document.exitFullscreen().catch(() => {}); $$('dialog').forEach(d => d.close()); render(); }
+  function onRoute() { const r = location.hash.replace(/^#\/?/, ''); route = ['surahs', 'read', 'settings', 'full'].includes(r) ? r : ''; if (wide() && (route === 'surahs' || route === 'read')) route = ''; if (route === 'full' && !pagesOn() && !trio()) route = wide() ? '' : 'read'; if (route !== 'full' && document.fullscreenElement) document.exitFullscreen().catch(() => {}); $$('dialog').forEach(d => d.close()); render(); }
   addEventListener('popstate', onRoute);
-  let lastW = innerWidth, rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.activeElement && document.activeElement.matches('dialog input')) return; if ((lastW >= 900) !== wide()) { lastW = innerWidth; onRoute(); } else if (book) book.fit(); }, 150); });
+  const shape = () => [wide(), trio(), duo()].join(); let last = shape(), rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (document.activeElement && document.activeElement.matches('dialog input')) return; if (last !== shape()) { last = shape(); if (route === 'full' && book) book.fit(); else onRoute(); } else if (book) book.fit(); }, 150); });
 
   // ───── اللغة والمظهر والبداية ─────
   /* صفحتا التطبيقات والخصوصية تأخذان المظهر من ?t= (ألوانه في doc.css) */
