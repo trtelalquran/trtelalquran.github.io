@@ -112,7 +112,7 @@ html.fsm .ft{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--
 html.fsm .now,html.fsm .pnx{display:none!important}
 html.fsm .drawer,html.fsm .sheet{z-index:50}html.fsm .zm{z-index:45}
 html.fsm.barOn .bar,html.fsm.barOn .ft{transform:none}
-.fsTab{display:none;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:39;width:64px;height:22px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--bg2);color:var(--mut);align-items:center;justify-content:center;opacity:.85}
+.fsTab{display:none;position:fixed;top:0;right:14%;z-index:39;width:64px;height:22px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:var(--bg2);color:var(--on);align-items:center;justify-content:center}
 .fsTab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
 html.fsm .fsTab{display:flex}html.fsm.barOn .fsTab{display:none}
 html.zmd .q{text-align:start;text-align-last:auto;line-height:1.8;word-spacing:0}
@@ -514,9 +514,10 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const mode = () => { const o = on(); quiet = Date.now() + 900; R.classList.toggle('fsm', o); R.classList.remove('barOn'); setTimeout(() => { try { fit(); } catch (e) {} }, 60); };
     d.addEventListener('fullscreenchange', mode); d.addEventListener('webkitfullscreenchange', mode); document.addEventListener('trfs', mode);
     $('fsTab').onclick = () => barOn(true);
-    document.addEventListener('mousemove', e => { if (R.classList.contains('fsm') && (e.clientY < 8 || e.clientY > innerHeight - 8)) barOn(true); });
-    document.querySelector('.ft').addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });
-    bar.addEventListener('mouseleave', () => { if (R.classList.contains('fsm')) barOn(true); });
+    /* اللمس يرسل أحداث الفأرة قبل click، فتفتح الشريط قبل أن تصل الضغطة إلى السهم؛ لذلك تُستثنى هنا (2026-12-27) */
+    document.addEventListener('mousemove', e => { if (R.classList.contains('fsm') && !e.target.closest?.('#fsTab') && (e.clientY < 8 || e.clientY > innerHeight - 8)) barOn(true); });
+    document.querySelector('.ft').addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && R.classList.contains('fsm')) barOn(true); });
+    bar.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && R.classList.contains('fsm')) barOn(true); });
     document.addEventListener('click', e => { if (R.classList.contains('barOn') && !e.target.closest('.bar,.ft,#fsTab,#zm')) R.classList.remove('barOn'); });
   })();
 
