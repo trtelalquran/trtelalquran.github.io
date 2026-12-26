@@ -1097,7 +1097,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     # الملفات المشتركة من الجذر، وصفحات اللغة تبقى داخل مجلدها
     def fix(m):
         v = m.group(2)
-        if re.match(r'(?:[a-z]+:|//|/|#|\.\./|\{)', v) or v.split('?')[0].split('#')[0] in LOCAL_PAGES: return m.group(0)
+        if re.match(r'(?:[a-z]+:|//|/|#|\.\./|\{|\$)', v) or v.split('?')[0].split('#')[0] in LOCAL_PAGES: return m.group(0)
         return f'{m.group(1)}="../{v}"'
     s = re.sub(r'\b(href|src)="([^"]+)"', fix, s)
     s = s.replace('url(mushaf/', 'url(../mushaf/')
