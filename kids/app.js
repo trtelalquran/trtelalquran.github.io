@@ -239,6 +239,8 @@ function srcsOf(s, a) {
 // عند عطل المصدر الأساسي أو بطئه يُكمل من النسخة الاحتياطية من الموضع نفسه، ثم يُعاد للأساسي بعد 10 دقائق ثم 20 ثم 40.
 // البطء ينقل من الأساسي فقط: إن كان من إنترنت المستخدم فلا فائدة من التنقل ذهابًا وإيابًا (2026-12-22)
 const SLOW_MS = 8000, STALL_WINDOW = 180000;
+// صوت من الشبكة لم يتقدم خلال هذه المدة: يُفحص الاتصال نفسه، فتظهر شاشة الانقطاع خلال ثوانٍ لا بعد مهلة المشغّل (ملاحظة المالك 2026-12-27)
+const IDLE_MS = 900, RECHECK_MS = 5000;
 const backup = {level: 0, until: 0, fails: 0, stalls: []};
 function useBackup(level) {
   if (Date.now() > backup.until) backup.until = Date.now() + [10, 20, 40][Math.min(backup.fails++, 2)] * 60000;
@@ -247,7 +249,9 @@ function useBackup(level) {
 // إن فشلت كل المصادر تُقرأ القائمة من الموقع فورًا، وتُعاد المحاولة مرة واحدة إن تغيّرت
 async function playAyah(token) {
   try { return await playOne(token); } catch (e) {
-    if (e === 'stop' || e.name === 'NotAllowedError' || token !== run) throw e;
+    if (e === 'stop' || e === 'offline' || e.name === 'NotAllowedError' || token !== run) throw e;
+    if (!await reachable()) throw token === run ? 'offline' : 'stop';     // لا انتظار لقائمة المصادر بلا شبكة
+    if (token !== run) throw 'stop';
     if (!await readSources(true) || token !== run) throw token === run ? e : 'stop';
     return playOne(token);
   }
@@ -271,10 +275,21 @@ function playOne(token) {
   const list = srcsOf(S.n, cur + 1);
   const k = Date.now() < backup.until ? backup.level % list.length : 0;
   const order = [...list.slice(k), ...list.slice(0, k)];
+  const remote = list[0].startsWith('https:') && !list[0].startsWith(LOCAL);
   let timer = 0;
   return new Promise((res, rej) => {
-    let i = 0, src = '', pos = 0, moved = Date.now(), starved = false;
-    const done = ok => { aud.onended = aud.onerror = aud.onplaying = aud.onwaiting = aud.ontimeupdate = null; ok ? res(aud.duration || 3) : rej(new Error('audio')); };
+    let checked = 0, checking = false;
+    const loaded = () => aud.readyState + (aud.buffered.length ? aud.buffered.end(aud.buffered.length - 1) : 0);
+    const checkNet = async () => {
+      if (checking || Date.now() - checked < RECHECK_MS) return;
+      checking = true;
+      const at = pos, had = loaded(), ok = await reachable();
+      checking = false; checked = Date.now();
+      if (ok || token !== run || settled || pos !== at || loaded() > had) return;    // وصل شيء أثناء الفحص: الشبكة بطيئة لا مقطوعة
+      aud.pause(); done(false, 'offline');
+    };
+    let settled = false, i = 0, src = '', pos = 0, moved = Date.now(), starved = false;
+    const done = (ok, why) => { settled = true; aud.onended = aud.onerror = aud.onplaying = aud.onwaiting = aud.ontimeupdate = null; ok ? res(aud.duration || 3) : rej(why || new Error('audio')); };
     const primary = () => list.length > 1 && src === list[0];
     const tryNext = () => {
       if (i >= order.length) return done(false);
@@ -300,9 +315,11 @@ function playOne(token) {
       if (token !== run) return clearInterval(timer);
       if (aud.currentTime > pos + .05) { pos = aud.currentTime; moved = Date.now(); }
       else if (primary() && i < order.length && Date.now() - moved > SLOW_MS) tryNext();
+      if (remote && !settled && Date.now() - moved > IDLE_MS) checkNet();
     }, 500);
     $('card').classList.add('playing');
     tryNext();
+    if (remote && noNet()) checkNet();
   }).finally(() => { clearInterval(timer); if (token === run) { unfollow(); $('card').classList.remove('playing'); } }).then(d => { if (token !== run) throw 'stop'; return d; });
 }
 
@@ -345,7 +362,7 @@ async function start() {
     drawAyah(); finished = true;
     if (seen.size === S.a.length) award(mode === 'repeat' ? 1 : 0);
   } catch (e) {
-    if (e !== 'stop' && token === run) offline(start);
+    if (e !== 'stop' && token === run) offline(start, e === 'offline');
   } finally { if (token === run) setPlaying(false); }
 }
 
@@ -374,15 +391,18 @@ async function offAyah() {
     if (box.scrollHeight <= box.clientHeight + 1) return;
   }
 }
+// الجهاز بلا أي شبكة؟ في التطبيق من الجسر (onLine في WebView يبقى صحيحًا دائمًا بلا إذن حالة الشبكة)
+function noNet() { try { return navigator.onLine === false || !!(N && N.hasNet && !N.hasNet()); } catch (e) { return false; } }
 async function reachable() {             // هل يصل أي مصدر؟ طلب صغير بلا قراءة للمحتوى
   if (navigator.onLine === false) return false;
+  const wait = noNet() ? 800 : 3500;
   const urls = urlsOf(REC()).map(u => u.replace('{s}', pad(S.n)).replace('{a}', pad(cur + 1)));
-  const one = u => { const c = new AbortController(), k = setTimeout(() => c.abort(), 5000);
+  const one = u => { const c = new AbortController(), k = setTimeout(() => c.abort(), wait);
     return fetch(u, {method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: c.signal}).finally(() => clearTimeout(k)); };
   try { await Promise.any(urls.map(one)); return true; } catch (e) { return false; }
 }
-async function offline(then) {
-  if (!S || await reachable()) return toast(t('no_net'));     // الشبكة سليمة والعطل في غيرها: الرسالة القصيرة
+async function offline(then, sure) {      // sure: فُحص الاتصال قبل قليل فلا يُعاد
+  if (!S || (!sure && await reachable())) return toast(t('no_net'));     // الشبكة سليمة والعطل في غيرها: الرسالة القصيرة
   if (!$('surah').classList.contains('on')) return;
   offThen = then; offN = 0;
   $('offText').textContent = t('offline'); $('offRetry').textContent = t('retry');
@@ -417,12 +437,18 @@ function refreshDl() {
   const b = $('dlBtn'); b.style.visibility = N && S.n !== 1 && !N.has(REC().id, S.n) ? '' : 'hidden';
   b.setAttribute('aria-label', t('download'));
 }
-$('dlBtn').onclick = () => {
+$('dlBtn').onclick = async () => {
+  if ($('dlBtn').classList.contains('busy')) return;
   const r = REC();
   if (!N || S.n === 1 || N.has(r.id, S.n)) { toast(t(N ? 'downloaded' : 'download')); return; }
-  const list = urlsOf(r), urls = S.a.map((_, i) => list.map(u => u.replace('{s}', pad(S.n)).replace('{a}', pad(i + 1))));
+  const list = urlsOf(r), s = S.n, urls = S.a.map((_, i) => list.map(u => u.replace('{s}', pad(s)).replace('{a}', pad(i + 1))));
   $('dlBtn').classList.add('busy'); toast(t('downloading'));
-  N.download(r.id, S.n, JSON.stringify(urls));
+  if (!await reachable()) {              // بلا اتصال: الشاشة الآن لا بعد مهلة التنزيل
+    $('dlBtn').classList.remove('busy'); $('toast').hidden = true;
+    if (S && S.n === s) { stop(); offline(() => $('dlBtn').onclick(), true); }
+    return;
+  }
+  N.download(r.id, s, JSON.stringify(urls));
 };
 window.ammaDl = (s, ok) => {           // يستدعيه الجسر عند انتهاء الحفظ
   $('dlBtn').classList.remove('busy');
