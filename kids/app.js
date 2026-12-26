@@ -413,10 +413,9 @@ function toast(msg) { const e = $('toast'); e.textContent = msg; e.hidden = fals
 
 /* ===== الحفظ بلا إنترنت (أندرويد فقط) ===== */
 function refreshDl() {
-  const b = $('dlBtn'); b.style.visibility = N ? '' : 'hidden';
-  if (!N) return;
-  const has = S.n === 1 || N.has(REC().id, S.n);
-  b.classList.toggle('done', has); b.setAttribute('aria-label', t(has ? 'downloaded' : 'download'));
+  // المحفوظة (ومنها الفاتحة المضمّنة) بلا زر، ومكانه يبقى ليظل العنوان في الوسط (طلب المالك 2026-12-27)
+  const b = $('dlBtn'); b.style.visibility = N && S.n !== 1 && !N.has(REC().id, S.n) ? '' : 'hidden';
+  b.setAttribute('aria-label', t('download'));
 }
 $('dlBtn').onclick = () => {
   const r = REC();
