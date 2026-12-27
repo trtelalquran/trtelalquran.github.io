@@ -1,0 +1,15 @@
+# موصل بيانات ترتيل المفتوحة (MCP، للقراءة فقط، 2026-12-28). يُنشر تلقائيًا من .github/workflows/mcp-worker.yml
+name = "trtel-mcp"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "trtel.vip/mcp", zone_name = "trtel.vip" }]
+
+# لا يُسجَّل أي طلب
+[observability]
+enabled = false
+
+# ملفات data/v1 من الموقع نفسه (عامل على مسار لا يصل إلى عامل آخر في النطاق نفسه إلا بهذا الربط)
+[[services]]
+binding = "SITE"
+service = "trtel-site"
