@@ -212,7 +212,7 @@ def sources():
 
 
 # ---------------------------------------------------------------- الترجمة والمراجعة
-SYSTEM_T = """You translate the user-interface text of "Tartil" (ترتيل, trtel.vip), a free, ad-free Quran recitation website,
+SYSTEM_T = """You translate the user-interface text of "Trtel" (ترتيل, trtel.vip), a free, ad-free Quran recitation website,
 Android app and 24-hour Quran radio, run as a charitable endowment (waqf).
 
 Rules:
@@ -233,7 +233,7 @@ There {n} = that title, {ref} = a reference such as "Surah Al-Baqarah, verse 255
 word for "Surah", {v} = a verse number or range.
 """
 
-SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Tartil" (ترتيل), a Quran recitation
+SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Trtel" (ترتيل), a Quran recitation
 website and Android app. For each item you get the Arabic original, the English reference and a candidate translation.
 Check meaning against the Arabic, naturalness, length suitable for UI, terminology consistency with the glossary, and that
 every placeholder/tag ({x}, $1, %d, %1$s, <b>...) is kept exactly. Return the final text for every item (the candidate

@@ -10,8 +10,8 @@
   "cmTitle": "Surah {s} ({v}) | {r}",
   "cmLead": "A recitation of Surah {s}, verses {v}, by {r}.",
   "cmMeaning": "Translation of the meanings",
-  "cmRadio": "Listen to Tartil Quran Radio around the clock, plus complete recited Mushafs and Tarawih from the Prophet's Mosque:",
-  "cmTags": "Quran, Quran recitation, Tartil, Holy Quran"
+  "cmRadio": "Listen to Trtel Quran Radio around the clock, plus complete recited Mushafs and Tarawih from the Prophet's Mosque:",
+  "cmTags": "Quran, Quran recitation, Trtel, Holy Quran"
  },
  "am": {
   "cmTitle": "ሱራ {s} ({v}) | {r}",
@@ -24,8 +24,8 @@
   "cmTitle": "{s} surəsi ({v}) | {r}",
   "cmLead": "{s} surəsindən tilavət, ayələr {v}, qari: {r}.",
   "cmMeaning": "Ayələrin mənaları",
-  "cmRadio": "Tartil Qurani-Kərim radiosunu gecə-gündüz, həmçinin tam Mushaf tilavətlərini və Məscidi-Nəbəvidəki təravih namazlarını dinləyin:",
-  "cmTags": "Qurani-Kərim, tilavət, Tartil, Quran"
+  "cmRadio": "Trtel Qurani-Kərim radiosunu gecə-gündüz, həmçinin tam Mushaf tilavətlərini və Məscidi-Nəbəvidəki təravih namazlarını dinləyin:",
+  "cmTags": "Qurani-Kərim, tilavət, Trtel, Quran"
  },
  "bg": {
   "cmTitle": "Сура {s} ({v}) | {r}",
@@ -45,29 +45,29 @@
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Učenje iz sure {s}, ajet(i) {v}. Uči: {r}.",
   "cmMeaning": "Značenja ajeta",
-  "cmRadio": "Slušajte Tartil radio Časnog Kur'ana 24 sata dnevno, kao i kompletna učenja mushafa i teravih-namaze iz Poslanikove džamije:",
-  "cmTags": "Časni Kur'an, učenje, Tartil, Kur'an"
+  "cmRadio": "Slušajte Trtel radio Časnog Kur'ana 24 sata dnevno, kao i kompletna učenja mushafa i teravih-namaze iz Poslanikove džamije:",
+  "cmTags": "Časni Kur'an, učenje, Trtel, Kur'an"
  },
  "de": {
   "cmTitle": "Sure {s} ({v}) | {r}",
   "cmLead": "Rezitation aus Sure {s}, Verse {v}, vorgetragen von {r}.",
   "cmMeaning": "Übersetzung der Bedeutungen",
-  "cmRadio": "Hören Sie das Tartil-Quran-Radio rund um die Uhr, dazu vollständig rezitierte Mushafs und Tarawih aus der Prophetenmoschee:",
-  "cmTags": "Quran, Quran-Rezitation, Tartil, Heiliger Quran, Koran"
+  "cmRadio": "Hören Sie das Trtel-Quran-Radio rund um die Uhr, dazu vollständig rezitierte Mushafs und Tarawih aus der Prophetenmoschee:",
+  "cmTags": "Quran, Quran-Rezitation, Trtel, Heiliger Quran, Koran"
  },
  "el": {
   "cmTitle": "Σούρα {s} ({v}) | {r}",
   "cmLead": "Απαγγελία από τη Σούρα {s}, εδ. {v}. Απαγγέλλει ο {r}.",
   "cmMeaning": "Νοήματα των εδαφίων",
-  "cmRadio": "Ακούστε το Ραδιόφωνο Κορανίου Tartil όλο το 24ωρο, καθώς και πλήρεις απαγγελίες του Κορανίου και τις προσευχές Ταραουίχ από το Τέμενος του Προφήτη:",
-  "cmTags": "Ιερό Κοράνι, απαγγελία, Tartil, Κοράνι"
+  "cmRadio": "Ακούστε το Ραδιόφωνο Κορανίου Trtel όλο το 24ωρο, καθώς και πλήρεις απαγγελίες του Κορανίου και τις προσευχές Ταραουίχ από το Τέμενος του Προφήτη:",
+  "cmTags": "Ιερό Κοράνι, απαγγελία, Trtel, Κοράνι"
  },
  "es": {
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Recitación de la sura {s}, aleyas {v}, en la voz de {r}.",
   "cmMeaning": "Significado de las aleyas",
-  "cmRadio": "Escucha la Radio Tartil del Corán las 24 horas, además de mushafs completos recitados y las oraciones de tarawih de la Mezquita del Profeta:",
-  "cmTags": "Sagrado Corán, recitación, Tartil, Corán"
+  "cmRadio": "Escucha la Radio Trtel del Corán las 24 horas, además de mushafs completos recitados y las oraciones de tarawih de la Mezquita del Profeta:",
+  "cmTags": "Sagrado Corán, recitación, Trtel, Corán"
  },
  "fa": {
   "cmTitle": "سوره {s} ({v}) | {r}",
@@ -80,15 +80,15 @@
   "cmTitle": "Sourate {s} ({v}) | {r}",
   "cmLead": "Récitation de la sourate {s}, verset(s) {v}, par {r}.",
   "cmMeaning": "Traduction du sens des versets",
-  "cmRadio": "Écoutez la radio Tartil du Saint Coran 24 h/24, ainsi que des Mushafs récités en intégralité et les prières de Tarawih de la Mosquée du Prophète :",
-  "cmTags": "Coran, récitation du Coran, Tartil, Saint Coran"
+  "cmRadio": "Écoutez la radio Trtel du Saint Coran 24 h/24, ainsi que des Mushafs récités en intégralité et les prières de Tarawih de la Mosquée du Prophète :",
+  "cmTags": "Coran, récitation du Coran, Trtel, Saint Coran"
  },
  "ha": {
   "cmTitle": "Surar {s} ({v}) | {r}",
   "cmLead": "Karatu daga Surar {s}, ayoyi {v}, da muryar {r}.",
   "cmMeaning": "Ma'anonin ayoyin",
-  "cmRadio": "Saurari Rediyon Tartil na Alƙur'ani mai girma ba dare ba rana, da cikakkun Mushafai da aka karanta da tartili, da Sallar Tarawihi daga Masallacin Annabi:",
-  "cmTags": "Alƙur'ani mai girma, karatu, Tartil, Alƙur'ani"
+  "cmRadio": "Saurari Rediyon Trtel na Alƙur'ani mai girma ba dare ba rana, da cikakkun Mushafai da aka karanta da tartili, da Sallar Tarawihi daga Masallacin Annabi:",
+  "cmTags": "Alƙur'ani mai girma, karatu, Trtel, Alƙur'ani"
  },
  "he": {
   "cmTitle": "סורת {s} ({v}) | {r}",
@@ -108,22 +108,22 @@
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Učenje iz sure {s}, ajet(i) {v}. Uči: {r}.",
   "cmMeaning": "Značenja ajeta",
-  "cmRadio": "Slušajte Kur'anski radio Tartil 24 sata dnevno, kao i cjelovita učenja Kur'ana i teravije iz Poslanikove džamije:",
-  "cmTags": "Časni Kur'an, učenje Kur'ana, Tartil, Kur'an"
+  "cmRadio": "Slušajte Kur'anski radio Trtel 24 sata dnevno, kao i cjelovita učenja Kur'ana i teravije iz Poslanikove džamije:",
+  "cmTags": "Časni Kur'an, učenje Kur'ana, Trtel, Kur'an"
  },
  "id": {
   "cmTitle": "Surah {s} ({v}) | {r}",
   "cmLead": "Tilawah dari Surah {s}, ayat {v}, dengan suara {r}.",
   "cmMeaning": "Makna ayat",
-  "cmRadio": "Dengarkan Radio Tartil Al-Qur'an selama 24 jam, serta Mushaf murattal lengkap dan Tarawih dari Masjid Nabawi:",
-  "cmTags": "Al-Qur'an Al-Karim, tilawah, Tartil, Al-Qur'an"
+  "cmRadio": "Dengarkan Radio Trtel Al-Qur'an selama 24 jam, serta Mushaf murattal lengkap dan Tarawih dari Masjid Nabawi:",
+  "cmTags": "Al-Qur'an Al-Karim, tilawah, Trtel, Al-Qur'an"
  },
  "it": {
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Recitazione dalla Sura {s}, versetti {v}, con la voce di {r}.",
   "cmMeaning": "Significato dei versetti",
-  "cmRadio": "Ascolta Radio Tartil del Sacro Corano 24 ore su 24, oltre ai Mushaf recitati integralmente e alle preghiere di Tarawih dalla Moschea del Profeta:",
-  "cmTags": "Sacro Corano, recitazione, Tartil, Corano"
+  "cmRadio": "Ascolta Radio Trtel del Sacro Corano 24 ore su 24, oltre ai Mushaf recitati integralmente e alle preghiere di Tarawih dalla Moschea del Profeta:",
+  "cmTags": "Sacro Corano, recitazione, Trtel, Corano"
  },
  "ja": {
   "cmTitle": "スーラ・{s}（{v}）| {r}",
@@ -164,15 +164,15 @@
   "cmTitle": "Surah {s} ({v}) | {r}",
   "cmLead": "Bacaan Surah {s}, ayat {v}, oleh {r}.",
   "cmMeaning": "Terjemahan makna ayat",
-  "cmRadio": "Dengarkan Radio Al-Quran Tartil 24 jam sehari, serta bacaan mushaf lengkap dan solat Tarawih dari Masjid Nabawi:",
-  "cmTags": "Al-Quran, bacaan Al-Quran, Tartil, Al-Quran Al-Karim"
+  "cmRadio": "Dengarkan Radio Al-Quran Trtel 24 jam sehari, serta bacaan mushaf lengkap dan solat Tarawih dari Masjid Nabawi:",
+  "cmTags": "Al-Quran, bacaan Al-Quran, Trtel, Al-Quran Al-Karim"
  },
  "nl": {
   "cmTitle": "Soera {s} ({v}) | {r}",
   "cmLead": "Een recitatie uit soera {s}, vers {v}, door {r}.",
   "cmMeaning": "Betekenis van de verzen",
-  "cmRadio": "Luister de klok rond naar Tartil Koranradio, naar volledig gereciteerde mushafs en naar tarawih-gebeden uit de Moskee van de Profeet:",
-  "cmTags": "Heilige Koran, Koranrecitatie, Tartil, Koran"
+  "cmRadio": "Luister de klok rond naar Trtel Koranradio, naar volledig gereciteerde mushafs en naar tarawih-gebeden uit de Moskee van de Profeet:",
+  "cmTags": "Heilige Koran, Koranrecitatie, Trtel, Koran"
  },
  "ps": {
   "cmTitle": "سورت {s} ({v}) | {r}",
@@ -185,15 +185,15 @@
   "cmTitle": "Surata {s} ({v}) | {r}",
   "cmLead": "Recitação da Surata {s}, versículo(s) {v}, na voz de {r}.",
   "cmMeaning": "Tradução dos significados",
-  "cmRadio": "Ouça a Rádio Tartil do Alcorão 24 horas por dia, além de Mushafs recitados completos e o Tarawih da Mesquita do Profeta:",
-  "cmTags": "Alcorão, recitação, Tartil, Alcorão Sagrado"
+  "cmRadio": "Ouça a Rádio Trtel do Alcorão 24 horas por dia, além de Mushafs recitados completos e o Tarawih da Mesquita do Profeta:",
+  "cmTags": "Alcorão, recitação, Trtel, Alcorão Sagrado"
  },
  "ro": {
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Recitare din Sura {s}, versetul/versetele {v}, cu vocea lui {r}.",
   "cmMeaning": "Sensurile versetelor",
-  "cmRadio": "Ascultă non-stop Radio Tartil – Coranul cel Nobil, precum și Mushafuri recitate integral și rugăciunile Tarawih de la Moscheea Profetului:",
-  "cmTags": "Coranul cel Nobil, recitare, Tartil, Coran"
+  "cmRadio": "Ascultă non-stop Radio Trtel – Coranul cel Nobil, precum și Mushafuri recitate integral și rugăciunile Tarawih de la Moscheea Profetului:",
+  "cmTags": "Coranul cel Nobil, recitare, Trtel, Coran"
  },
  "ru": {
   "cmTitle": "Сура {s} ({v}) | {r}",
@@ -206,15 +206,15 @@
   "cmTitle": "Suuradda {s} ({v}) | {r}",
   "cmLead": "Tilaawo ka mid ah Suuradda {s}, aayad {v}, uu akhriyay {r}.",
   "cmMeaning": "Macnaha aayadaha",
-  "cmRadio": "Dhageyso Raadiyaha Quraanka Kariimka ee Tartil 24-ka saacadood, iyo Mushafyada la akhriyay iyo Taraawiixda Masjidka Nabiga:",
-  "cmTags": "Quraanka Kariimka, tilaawo, Tartil, Quraan"
+  "cmRadio": "Dhageyso Raadiyaha Quraanka Kariimka ee Trtel 24-ka saacadood, iyo Mushafyada la akhriyay iyo Taraawiixda Masjidka Nabiga:",
+  "cmTags": "Quraanka Kariimka, tilaawo, Trtel, Quraan"
  },
  "sq": {
   "cmTitle": "Surja {s} ({v}) | {r}",
   "cmLead": "Recitim nga surja {s}, ajetet {v}, me zërin e recituesit {r}.",
   "cmMeaning": "Kuptimet e ajeteve",
-  "cmRadio": "Dëgjoni Radion Tartil të Kuranit Famëlartë 24 orë në ditë, si dhe mus'hafët e recituar dhe namazin e teravisë nga Xhamia e Profetit:",
-  "cmTags": "Kurani Famëlartë, recitim, Tartil, Kuran"
+  "cmRadio": "Dëgjoni Radion Trtel të Kuranit Famëlartë 24 orë në ditë, si dhe mus'hafët e recituar dhe namazin e teravisë nga Xhamia e Profetit:",
+  "cmTags": "Kurani Famëlartë, recitim, Trtel, Kuran"
  },
  "sr": {
   "cmTitle": "Сура {s} ({v}) | {r}",
@@ -227,15 +227,15 @@
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Recitation ur sura {s}, vers {v}, framförd av {r}.",
   "cmMeaning": "Versernas betydelse",
-  "cmRadio": "Lyssna på Tartils Koranradio dygnet runt, samt kompletta reciterade mushaf och tarawih från Profetens moské:",
-  "cmTags": "Den heliga Koranen, Koranrecitation, Tartil, Koranen"
+  "cmRadio": "Lyssna på Trtels Koranradio dygnet runt, samt kompletta reciterade mushaf och tarawih från Profetens moské:",
+  "cmTags": "Den heliga Koranen, Koranrecitation, Trtel, Koranen"
  },
  "sw": {
   "cmTitle": "Sura {s} ({v}) | {r}",
   "cmLead": "Kisomo cha Sura {s}, aya {v}, kwa sauti ya {r}.",
   "cmMeaning": "Maana ya aya",
-  "cmRadio": "Sikiliza Redio ya Tartil ya Qur'ani Tukufu saa 24 kwa siku, pamoja na Misahafu kamili iliyosomwa na Tarawehe za Msikiti wa Mtume:",
-  "cmTags": "Qur'ani Tukufu, kisomo, Tartil, Qur'ani"
+  "cmRadio": "Sikiliza Redio ya Trtel ya Qur'ani Tukufu saa 24 kwa siku, pamoja na Misahafu kamili iliyosomwa na Tarawehe za Msikiti wa Mtume:",
+  "cmTags": "Qur'ani Tukufu, kisomo, Trtel, Qur'ani"
  },
  "ta": {
   "cmTitle": "சூரா {s} ({v}) | {r}",
@@ -262,15 +262,15 @@
   "cmTitle": "Surah {s} ({v}) | {r}",
   "cmLead": "Pagbigkas ng Surah {s}, talata {v}, sa tinig ni {r}.",
   "cmMeaning": "Kahulugan ng mga talata",
-  "cmRadio": "Pakinggan ang Tartil Quran Radio nang 24 oras, pati ang mga binigkas na Mushaf at ang Tarawih mula sa Moske ng Propeta:",
-  "cmTags": "Quran, pagbigkas ng Quran, Tartil, Banal na Quran"
+  "cmRadio": "Pakinggan ang Trtel Quran Radio nang 24 oras, pati ang mga binigkas na Mushaf at ang Tarawih mula sa Moske ng Propeta:",
+  "cmTags": "Quran, pagbigkas ng Quran, Trtel, Banal na Quran"
  },
  "tr": {
   "cmTitle": "{s} Suresi ({v}) | {r}",
   "cmLead": "{s} Suresi'nden bir tilavet, ayet {v}. Okuyan: {r}.",
   "cmMeaning": "Ayetlerin meali",
-  "cmRadio": "Tartil Kur'an-ı Kerim Radyosu'nu günün her saati dinleyin; tam Mushaf tilavetleri ve Mescid-i Nebevî teravihleri de burada:",
-  "cmTags": "Kur'an-ı Kerim, tilavet, Tartil, Kur'an"
+  "cmRadio": "Trtel Kur'an-ı Kerim Radyosu'nu günün her saati dinleyin; tam Mushaf tilavetleri ve Mescid-i Nebevî teravihleri de burada:",
+  "cmTags": "Kur'an-ı Kerim, tilavet, Trtel, Kur'an"
  },
  "uk": {
   "cmTitle": "Сура {s} ({v}) | {r}",
@@ -290,21 +290,21 @@
   "cmTitle": "{s} surasi ({v}) | {r}",
   "cmLead": "{s} surasidan tilovat, oyatlar: {v}, qori: {r}.",
   "cmMeaning": "Oyatlar ma'nolari",
-  "cmRadio": "Tartil Qur'oni karim radiosini kecha-kunduz, shuningdek, to'liq tilovat qilingan mushaflar va Masjidi Nabaviydagi taroveh namozlarini tinglang:",
-  "cmTags": "Qur'oni karim, tilovat, Tartil, Qur'on"
+  "cmRadio": "Trtel Qur'oni karim radiosini kecha-kunduz, shuningdek, to'liq tilovat qilingan mushaflar va Masjidi Nabaviydagi taroveh namozlarini tinglang:",
+  "cmTags": "Qur'oni karim, tilovat, Trtel, Qur'on"
  },
  "vi": {
   "cmTitle": "Surah {s} ({v}) | {r}",
   "cmLead": "Bài đọc trích từ Surah {s}, câu {v}, qua giọng đọc của {r}.",
   "cmMeaning": "Ý nghĩa các câu Kinh",
-  "cmRadio": "Nghe Đài phát thanh Qur'an Tartil 24/24, cùng các bộ Mushaf được đọc trọn vẹn và Tarawih từ Masjid Nabawi:",
-  "cmTags": "Thiên Kinh Qur'an, đọc Qur'an, Tartil, Qur'an"
+  "cmRadio": "Nghe Đài phát thanh Qur'an Trtel 24/24, cùng các bộ Mushaf được đọc trọn vẹn và Tarawih từ Masjid Nabawi:",
+  "cmTags": "Thiên Kinh Qur'an, đọc Qur'an, Trtel, Qur'an"
  },
  "zh": {
   "cmTitle": "{s}章（{v}）| {r}",
   "cmLead": "{s}章第{v}节，{r}诵读。",
   "cmMeaning": "经文释义",
-  "cmRadio": "全天候收听Tartil古兰经电台，以及完整的古兰经诵读和先知寺的塔拉威哈拜：",
-  "cmTags": "尊贵的古兰经，古兰经诵读，Tartil，古兰经"
+  "cmRadio": "全天候收听Trtel古兰经电台，以及完整的古兰经诵读和先知寺的塔拉威哈拜：",
+  "cmTags": "尊贵的古兰经，古兰经诵读，Trtel，古兰经"
  }
 }

@@ -53,6 +53,6 @@ var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl(
 au.addEventListener('loadedmetadata',function(){var a=cur&&+cur.dataset.a;if(a&&au.currentTime<a)au.currentTime=a;});au.addEventListener('timeupdate',function(){var b=cur&&+cur.dataset.b;if(b&&au.currentTime>=b){au.pause();au.currentTime=+cur.dataset.a||0;}});
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();</script>
-<script src="../../offline.js?v=d3f7f9cb" defer></script>
+<script src="../../offline.js?v=cb49008f" defer></script>
 </body>
 </html>

@@ -1143,7 +1143,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
         def ld(m):
             g = json.loads(m.group(1))
             for o in g['@graph']:
-                if o['@type'] == 'WebSite': o.update({'name': P['siteName'], 'url': url, 'inLanguage': code}); o['alternateName'] = ['Tartil', 'Tilawat min al-Quran al-Karim', 'ترتيل', 'تلاوات من القرآن الكريم']
+                if o['@type'] == 'WebSite': o.update({'name': P['siteName'], 'url': url, 'inLanguage': code}); o['alternateName'] = ['Trtel', 'Tartil', 'Tilawat min al-Quran al-Karim', 'ترتيل', 'تلاوات من القرآن الكريم']
                 if o['@type'] == 'RadioStation': o.update({'name': title, 'url': url, 'description': desc, 'inLanguage': code})
             return '<script type="application/ld+json">\n' + json.dumps(g, ensure_ascii=False) + '\n</script>'
         s = re.sub(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', ld, s, count=1, flags=re.S)
