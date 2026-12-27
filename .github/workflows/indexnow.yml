@@ -1,6 +1,6 @@
 name: IndexNow
 # يبلّغ Bing وYandex وNaver وSeznam بالصفحات التي تغيّرت فعلًا بعد كل نشر للموقع (2026-12-10).
-# بعد نجاح نشر GitHub Pages: ما تغيّر خلال يومين. وأسبوعيًا احتياطًا: ما تغيّر خلال 8 أيام. ويدويًا: كل الروابط.
+# بعد نجاح نشر GitHub Pages، وبعد انتهاء بناء أجزاء Cloudflare الثلاثة التي تخدم trtel.vip (2026-12-27، بانتظار 10 دقائق كحد أقصى): ما تغيّر خلال يومين. وأسبوعيًا احتياطًا: ما تغيّر خلال 8 أيام. ويدويًا: كل الروابط.
 on:
   deployment_status:
   schedule:
@@ -10,13 +10,24 @@ on:
       days: { description: 'عدد الأيام أو all', default: 'all' }
 permissions:
   contents: read
+  checks: read
 concurrency: { group: indexnow, cancel-in-progress: false }
 jobs:
   ping:
     if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "sitemap-lastmod.json\n.github/scripts/indexnow.py\n/*.txt", sparse-checkout-cone-mode: false }
+      - name: Wait for Cloudflare builds
+        if: github.event_name == 'deployment_status'
+        env: { GH_TOKEN: '${{ github.token }}', SHA: '${{ github.event.deployment.sha }}' }
+        run: |
+          for i in $(seq 40); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" -q '[.check_runs[]|select(.name|startswith("Workers Builds: trtel-site"))|select(.status=="completed")|.name]|unique|length' || echo 0)
+            [ "$n" -ge 3 ] && exit 0
+            sleep 15
+          done
+          echo "::warning::لم تكتمل بناءات Cloudflare خلال 10 دقائق ($n من 3)؛ نُبلغ على أي حال"
       - run: python3 .github/scripts/indexnow.py "${{ github.event_name == 'workflow_dispatch' && inputs.days || (github.event_name == 'schedule' && '8' || '2') }}"

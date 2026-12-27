@@ -375,6 +375,9 @@ def lang_links(C, path, up, langs=None):
         items = [x for x in items if (x[3] if len(x) > 3 else x[0]) in langs or x[0] == 'ar']
     full = [['ar', 'العربية', 'rtl']] + LANG_LIST
     items = [(full.index(x), x) for x in items]
+    if '/' in path and not path.endswith('/'):   # الصفحات الداخلية (نحو 19 ألفًا): يبني lg.js القائمة عند فتحها بدل تكرارها في كل صفحة (2026-12-27)
+        only = '' if langs is None else f' data-l="{" ".join(str(i) for i, x in items)}"'
+        return f'<details class="lg" data-u="{up}" data-p="{path}"{only}><summary>{GLOBE}{E(C.P["langs"])}</summary><div></div></details><script src="{up}lg.js?v={SHARED["lg.js"]}" defer></script>'
     a = ''.join(f'<a href="{up}{"" if (x[3] if len(x) > 3 else x[0]) == "ar" else (x[3] if len(x) > 3 else x[0]) + "/"}{path}" lang="{x[0]}"'
                 f'{"" if len(x) > 3 else f" hreflang=\"{x[0]}\""} data-i="{i}"{" aria-current=\"true\"" if x[0] == C.code else ""}>{E(x[1])}</a>'
                 for i, x in items)
@@ -382,12 +385,18 @@ def lang_links(C, path, up, langs=None):
 
 
 def shared_files():
-    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js، وتُرجع بصمة كل منهما للروابط."""
+    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js والمشغّل (play.js وplay-ay.js)، وتُرجع بصمة كل منها للروابط."""
     items = [['ar', 'العربية', 'rtl']] + LANG_LIST
     files = {'seo.css': CSS + QCSS.replace('FONT', 'mushaf/uthmanic_hafs_v22.ttf'),
-             'lg.js': "(function(){var A=" + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ";document.querySelector('.lg').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
+             'lg.js': "(function(){var A=" + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ",L=document.querySelector('.lg'),P=L.dataset.p;"
+                      # القائمة الفارغة تُبنى عند أول فتح، بنفس روابط lang_links وخصائصها
+                      "if(P)L.addEventListener('toggle',function(){var d=L.querySelector('div');if(d.firstChild)return;var K=L.dataset.l?L.dataset.l.split(' '):A.map(function(x,i){return i;});"
+                      "K.forEach(function(i){var x=A[+i],c=x[3]||x[0],a=document.createElement('a');a.href=L.dataset.u+(c==='ar'?'':c+'/')+P;a.lang=x[0];if(!x[3])a.hreflang=x[0];a.dataset.i=i;"
+                      "if(x[0]===document.documentElement.lang)a.setAttribute('aria-current','true');a.textContent=x[1];d.appendChild(a);});});"
+                      "L.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
                       "var x=A[+a.dataset.i],S=localStorage;try{S.setItem('lang',x[3]||x[0]);if(x[3]){S.setItem('lang2',x[0]);x[4]?S.setItem('mushaf:tr',x[4]):S.removeItem('mushaf:tr');x[5]?S.setItem('mushaf:tf',x[5]):S.removeItem('mushaf:tf');}"
-                      "else{S.removeItem('lang2');S.removeItem('mushaf:tr');S.removeItem('mushaf:tf');}}catch(z){}});})();\n"}
+                      "else{S.removeItem('lang2');S.removeItem('mushaf:tr');S.removeItem('mushaf:tf');}}catch(z){}});})();\n",
+             'play.js': PLAY_JS + '\n', 'play-ay.js': AY_PLAY_JS + '\n'}
     out = {}
     for n, c in files.items():
         open(os.path.join(ROOT, n), 'w', encoding='utf-8').write(c)
@@ -438,7 +447,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)}{ad_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
 {lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
 </div>
-{f'<script>{AY_PLAY_JS if player == "ay" else PLAY_JS}</script>' if player else ''}
+{f'<script src="{rup}{"play-ay.js" if player == "ay" else "play.js"}?v={SHARED["play-ay.js" if player == "ay" else "play.js"]}"></script>' if player else ''}
 <script src="{rup}offline.js?v={OFFV}" defer></script>
 </body>
 </html>
@@ -895,7 +904,7 @@ def build_adhkar(C):
                 rows.append(f'<small>{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(hisn)}</small>')
             body.append(f'<article class="dk" id="d{E(iid)}">{"".join(rows)}</article>')
         body.append(f'<p class="src">{E(src)}</p>')
-        body.append(f'<div class="chips"><a href="../adhkar.html?l={C.code}#c{cid}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+        body.append(f'<div class="chips"><a href="{"" if C.ar else "../"}../adhkar.html?l={C.code}#c{cid}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
         g = AD_GOF.get(cid, 8)
         same = [x for x in chs if AD_GOF.get(x[0], 8) == g and x is not c][:12]
         if same:
@@ -913,7 +922,7 @@ def build_adhkar(C):
         if not its: continue
         a = ''.join(f'<a href="{AD_SLUG[x[0]]}.html">{E(name_of(x))}</a>' for x in its)
         secs.append(f'<h2>{E(ad_ui(C, "adG" + str(j + 1), ""))} ({len(its)})</h2><div class="grid">{a}</div>')
-    secs.append(f'<div class="chips"><a href="../adhkar.html?l={C.code}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+    secs.append(f'<div class="chips"><a href="{"" if C.ar else "../"}../adhkar.html?l={C.code}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
     written.append(page(C, 'adhkar/index.html', f'{ad_t(C, "idxTitle")} | {C.P["brand"]}', ad_t(C, 'idxDesc', n=len(chs)), hT, crumbs0, ''.join(secs), E(src), langs=ADLANGS & AD_FULL))
     return written
 
