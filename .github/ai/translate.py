@@ -22,8 +22,10 @@ ROOT = os.getcwd()
 # خرائط لغوية في الموقع: {code: {key: text}}. أي ملف جديد من هذا النوع يُضاف هنا.
 LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif.json', 'prayer/i18n_rem.json',
             'prayer/i18n_dk.json', 'adhkar/i18n_sm.json',
+            'prayer/i18n_ramadan.json',  # صفحة رمضان (2026-12-28)
             'i18n/clip_meta.json',  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
             'i18n/trust.json',  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
+            'stations/strings.json',  # محطات ترتيل (stations/build.py، 2026-12-28)
             'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
 # مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
 # اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا
@@ -134,7 +136,12 @@ class LangMap:
         return [{'id': k, 'ar': ar.get(k), 'en': en[k]} for k in en if k not in L and (en[k] or '').strip()]
 
     def samples(self, code, n=15):
-        return dict(list(self.d.get(code, {}).items())[:n])
+        have = dict(list(self.d.get(code, {}).items())[:n])
+        if have: return have
+        # ملف جديد بلا ترجمات بعد: المسرد من مصطلحات الموقع المعتمدة (2026-12-28)
+        L = json.load(open(os.path.join(ROOT, 'i18n', 'src', code + '.json'), encoding='utf-8'))
+        T = L.get('t', {})
+        return {'brand': L.get('p', {}).get('brand'), **L.get('x', {}), **{k: T[k] for k in ('allTar', 'allTarSub', 'allImams', 'allImamsSub', 'surahW', 'tarY', 'play', 'pause') if k in T}}
 
     def write(self, code, items):
         self.d.setdefault(code, {}).update({it['id']: it['text'] for it in items})
@@ -231,6 +238,8 @@ Famous-verses pages (ayat/i18n.json): "n.*" items are descriptive page titles fo
 not Quranic wording, so translate them; use the established name in that language where one exists (Ayat al-Kursi...).
 There {n} = that title, {ref} = a reference such as "Surah Al-Baqarah, verse 255", {s} = the surah name already including the
 word for "Surah", {v} = a verse number or range.
+Ramadan page (prayer/i18n_ramadan.json): {y} = Hijri year, {g} = Gregorian year, {a} and {b} = first and last Hijri year, {n} = a number.
+Word those sentences so they are correct for any number.
 """
 
 SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Trtel" (ترتيل), a Quran recitation
@@ -247,6 +256,8 @@ Famous-verses pages (ayat/i18n.json): "n.*" items are descriptive page titles fo
 not Quranic wording, so translate them; use the established name in that language where one exists (Ayat al-Kursi...).
 There {n} = that title, {ref} = a reference such as "Surah Al-Baqarah, verse 255", {s} = the surah name already including the
 word for "Surah", {v} = a verse number or range.
+Ramadan page (prayer/i18n_ramadan.json): {y} = Hijri year, {g} = Gregorian year, {a} and {b} = first and last Hijri year, {n} = a number.
+Word those sentences so they are correct for any number.
 """
 
 SCHEMA = {
