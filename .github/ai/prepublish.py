@@ -7,6 +7,7 @@
 3. الترجمات الناقصة: عبر translate.py --check.
 4. جدول الإذاعة: تغيير المدد في playlist.json لا يزيح «يُتلى الآن» عن البث (radio_epoch.py، 2026-12-22).
 5. مصادر الصوت للتطبيقات: صيغة app/audio-sources.json وملف فعلي من كل مصدر (audio_sources.py، 2026-12-22).
+6. البيانات المفتوحة: data/v1 يطابق app/catalog.json (build_open_data.py، 2026-12-28).
 
 التشغيل: python .github/ai/prepublish.py [--quran mushaf/q] [--base origin/main] [--all] [--report r.md]
   --base  يفحص ما تغيّر عن هذا الفرع فقط (الافتراضي)، و--all يفحص كل الملفات.
@@ -116,12 +117,14 @@ def own_page(u):
 
 
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
-FILE_BASES = ('https://files.trtel.vip/a/', 'https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
+FILE_BASES = ('https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/', 'https://files.trtel.vip/a/', 'https://trtel.vip/data/v1/')
 
 
 def file_sample(base):
     if base.endswith('/qtr/'):   # نسخة ترجمات المعاني (worker/qtr.mjs)
         return base + 'sowar.json'
+    if base.endswith('/data/v1/'):   # البيانات المفتوحة (build_open_data.py)
+        return base + 'index.json'
     with open('playlist.json', encoding='utf-8') as f:
         return base + json.load(f)['items'][0]['u'].split('/download/', 1)[1]
 
@@ -145,7 +148,7 @@ def check_url(u):
                 return u, None if f.status < 400 else f'HTTP {f.status}'
         except urllib.error.HTTPError as e:
             err = f'HTTP {e.code}'
-            if e.code in (400, 403, 405, 429) and method == 'HEAD':  # 400: خادم البث (Icecast) لا يقبل HEAD (2026-12-28)
+            if e.code in (400, 403, 405, 429) and method == 'HEAD':  # 400: خادم البث لا يقبل HEAD
                 continue
             return u, None if e.code in (401, 403, 429) else err  # محمي أو محدود المعدّل: موجود
         except Exception as e:
@@ -226,6 +229,14 @@ def main():
         p = audio_sources.check(links=not a.no_links)
         probs += p
         notes.append('مصادر الصوت: ' + ('فيها خلل' if p else 'سليمة'))
+
+    # 6) البيانات المفتوحة تطابق فهرس المكتبة
+    if a.all or any(f.startswith('data/v1/') or f in ('app/catalog.json', 'app/i18n.json', 'build_open_data.py') for f in changed_files(a.base)):
+        sys.path.insert(0, os.getcwd())
+        import build_open_data
+        p = build_open_data.check()
+        probs += p
+        notes.append('البيانات المفتوحة: ' + ('فيها خلل' if p else 'مطابقة للفهرس'))
 
     lines = ['## فحص قبل النشر', '', ('✅ لا مشكلات' if not probs else f'❌ {len(probs)} مشكلة'), '']
     lines += ['- ' + p for p in probs]
