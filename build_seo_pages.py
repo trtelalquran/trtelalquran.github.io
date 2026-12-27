@@ -233,12 +233,14 @@ class Ctx:
         if self.ar: return t
         X = self.L['x']
         t = re.sub(r'^(?:سورة\s+)?من\s+(.+?)\s+إلى\s+', lambda m: m.group(1) + ' – ', t)      # «من كذا إلى كذا» ← «كذا – كذا»
+        t = re.sub(r'^سورة\s+(?=مختارات من \d)', '', t)   # «سورة مختارات من 41 سورة»: كلمة «سورة» الأولى زائدة في الترجمة (2026-12-27)
         if '{s}' in X['surah']:   # لغات يأتي فيها اسم السورة قبل كلمة «سورة» (مثل «{s}章»)
-            t = re.sub(r'^سورة\s+(' + SRE.pattern.split(')(', 1)[1].split(')(?=', 1)[0] + ')', lambda m: X['surah'].replace('{s}', m.group(1)), t)
+            # الاسم يُترجم هنا لا في الخطوة التالية: اللاحقة الملتصقة به بلا مسافة («章») كانت تمنع استبداله فيبقى عربيًا (2026-12-27)
+            t = re.sub(r'^سورة\s+(' + SRE.pattern.split(')(', 1)[1].split(')(?=', 1)[0] + r')(?=$|[\s،)])', lambda m: X['surah'].replace('{s}', self.snames[SURAH_AR.index(m.group(1))]), t)
         else:
             t = re.sub(r'^سورة\s+', lambda m: X['surah'], t)
         t = SRE.sub(lambda m: (X['comma'] if m.group(1) == '،' else m.group(1)) + self.snames[SURAH_AR.index(m.group(2))], t)
-        t = t.replace('،', X['comma'])
+        t = t.replace('، ' if X['comma'] in '、，' else '،', X['comma'])   # الفاصلة الصينية واليابانية لا تتبعها مسافة
         t = re.sub(r'(\d+)هـ', lambda m: X['ah'].replace('$1', m.group(1)), t)
         t = re.sub(r'مختارات من (\d+) سورة - أولها', lambda m: X['sel'].replace('$1', m.group(1)), t)
         for a, b in (('تراويح المسجد النبوي', 'tarawih'), ('المصحف المرتل', 'recited'), ('مصحف الحرمين', 'haramain'), ('مصحف غير مكتمل', 'incomplete')):
@@ -250,10 +252,16 @@ class Ctx:
         if self.ar or not r: return r
         if r == 'تلاوات متنوعة': return self.P['whoVarious']
         X, rec = self.L['x'], self.L['rec']
-        out = (X['comma'] + ' ').join(rec.get(n, n) for n in r.split('، '))
+        out = (X['comma'] + ('' if X['comma'] in '、，' else ' ')).join(rec.get(n, n) for n in r.split('، '))
         return out if out != r else self.title(r)
 
     def surah(self, n): return self.t('surahX', s=self.snames[n - 1])
+
+    def alt(self, p):
+        """الاسم اللاتيني بين قوسين بعد اسم القارئ المكتوب بحروف اللغة (recAlt في ملف اللغة)، لمن يبحث به (2026-12-27)."""
+        if self.ar or not self.L.get('recAlt') or p['kind'] == 'tarawih': return ''
+        a, b = NAMES['reciters_latin'].get(p['who']), self.L['rec'].get(p['who'])
+        return f' ({a})' if a and b and a != b and p['who'] != 'تلاوات متنوعة' else ''
 
     def kindw(self, k): return k if self.ar else self.L['x']['haramain' if k == 'مصحف الحرمين' else 'recited']
 
@@ -339,6 +347,7 @@ setInterval(function(){if(window.TrtelNative||window.TrtelApp||!au.dataset.u||au
 var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl()?8000:15000)){pa=0;nx();}},2000);
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
+ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئتا الأرشيف والسيرفر من المشغّل نفسه: المسار بعدهما واحد
 ICON = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
 GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg>'
 OG_LOCALE = {'ar': 'ar_AR'}
@@ -466,13 +475,23 @@ def build_pages(C):
         links = [f'<a href="{E(x["zip"])}" rel="nofollow">{E(C.t("zipAll", mb=x.get("mb", "")))}</a>' if x.get('zip') else '',
                  f'<a href="{E(x["m3u"])}" rel="nofollow">{E(P["m3u"])}</a>' if x.get('m3u') else '',
                  f'<a href="{E(x["page"])}" rel="nofollow">{E(P["arch"])}</a>' if x.get('page') else '']
+        if not C.ar and C.L.get('noArchive'):
+            # لغة بلد يُحجب فيه الأرشيف (noArchive في ملف اللغة، 2026-12-27): قائمة M3U بجانب الصفحة بروابط السيرفر، وبلا رابطي ZIP وصفحة الأرشيف
+            m3 = ['#EXTM3U', '#PLAYLIST:' + name]
+            for it in items:
+                m3 += [f'#EXTINF:{int(it["d"])},{T(it["t"])} - {C.who(it["who"]) or name}',
+                       SRV + it['u'][len(ARCH):] if it['u'].startswith(ARCH) else it['u']]
+            os.makedirs(os.path.join(ROOT, C.pre + 'reciter'), exist_ok=True)
+            open(os.path.join(ROOT, C.pre + 'reciter', p['slug'] + '.m3u'), 'w', encoding='utf-8', newline='\n').write('\n'.join(m3) + '\n')
+            links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>']
         body = (f'<div class="chips">{"".join(l for l in links if l)}{chips}</div>'
                 f'<h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>')
-        title = C.t('recTitle', name=name)
+        title = C.t('recTitle', name=name + C.alt(p))
         desc = C.t('recDesc', desc=desc0, n=len(items), h=hrs)
         lead = E(C.t('recLead', desc=desc0, n=len(items), h=hrs))
         ld = [{'@type': 'Person', 'name': C.who(p['who'])}] if p['kind'] != 'tarawih' and p['who'] != 'تلاوات متنوعة' else None
-        written.append(page(C, f'reciter/{p["slug"]}.html', title, desc, name, [(P['navRec'], 'reciters.html'), (name, f'reciter/{p["slug"]}.html')],
+        if ld and C.alt(p): ld[0]['alternateName'] = C.alt(p)[2:-1]
+        written.append(page(C, f'reciter/{p["slug"]}.html', title, desc, name + C.alt(p), [(P['navRec'], 'reciters.html'), (name, f'reciter/{p["slug"]}.html')],
                             body, lead, player=True, extra_ld=ld))
     # ---------- صفحات السور ----------
     ORDER = {'mushaf': 0, 'tarawih': 1, 'partial': 2, 'reciter': 3}
