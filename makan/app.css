@@ -1,0 +1,53 @@
+/* ترتيل لمكانك (2026-12-28): ألوان تطبيقات ترتيل وخطها */
+:root{--bg:#F6F1E6;--card:#fff;--accent:#8A6A1F;--dim:#CDBB8C;--ink:#1C2536;--muted:#5F6B7E;--on:#fff;--hero:#F3E7C6;color-scheme:light}
+[data-theme=navy]{--bg:#0F1F36;--card:#182B4A;--accent:#D4B26A;--dim:#6B5A35;--ink:#F5EFE2;--muted:#A9B4C6;--on:#0F1F36;--hero:#27416C;color-scheme:dark}
+[data-theme=black]{--bg:#000;--card:#121212;--accent:#D4B26A;--dim:#5A4B2A;--ink:#EDE7DA;--muted:#9A9A9A;--on:#000;--hero:#1E1A10;color-scheme:dark}
+[data-theme=green]{--bg:#0E2A22;--card:#17392F;--accent:#D4B26A;--dim:#6B5A35;--ink:#F2EFE4;--muted:#A8BCB2;--on:#0E2A22;--hero:#1F4D3F;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,p{margin:0}h1,b{font-weight:600}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+/* الإعداد */
+.set{max-width:640px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:grid;gap:16px}
+.set>*{min-width:0}
+.set header{display:flex;align-items:center;gap:12px}.set h1{flex:1;font-size:24px;color:var(--accent)}
+.tag{margin-top:-10px;color:var(--muted)}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}legend{padding:0;margin-bottom:8px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--dim);border-radius:16px;padding:12px 14px;cursor:pointer}
+.r:has(:checked){border-color:var(--accent);background:var(--hero)}
+.r input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}.r b,.r small{display:block}.r small{color:var(--muted);font-size:14px;margin-top:2px}
+.w{display:grid;gap:6px;font-weight:600}.w select,.w input,.set header select,.msg input{width:100%;min-height:48px;padding:8px 12px;background:var(--card);border:1px solid var(--dim);border-radius:12px;font-weight:400}
+.set header select{width:auto;min-height:44px}
+.cl{display:grid;gap:6px;margin-top:-8px}.cl:empty{display:none}.cl button{text-align:start;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--dim);background:var(--card)}.cl small,.cl p{color:var(--muted)}
+.sil .au,.nm .ml,.nh .hr{display:none}
+.msg{color:var(--accent)}.msg:empty{display:none}
+.go{min-height:56px;border:0;border-radius:16px;background:var(--accent);color:var(--on);font-weight:600;font-size:19px}
+.ln{min-height:44px;border:0;background:none;color:var(--accent)}
+.tip,.ft{font-size:14px;color:var(--muted)}.ft a{color:var(--accent)}
+@media (max-width:480px){.two:not(.hr){grid-template-columns:1fr}}
+/* الشاشة: المقاسات من أصغر بُعد لتُقرأ من بعيد على التلفاز */
+.scr,.scr body{height:100%;overflow:hidden}
+.scr{--u:clamp(12px,2.5vmin,60px)}
+.sc{position:fixed;inset:0;display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:max(calc(var(--u)*1.3),env(safe-area-inset-top)) max(calc(var(--u)*1.8),env(safe-area-inset-right)) max(calc(var(--u)*1.3),env(safe-area-inset-bottom)) max(calc(var(--u)*1.8),env(safe-area-inset-left));font-size:var(--u);line-height:1.4;transition:opacity 1s}
+.sc header,.sc footer{display:flex;justify-content:space-between;gap:calc(var(--u)*1.5);flex:none}
+.ck,.pr{display:grid;align-content:start}.pr{text-align:end}
+.ck b,.pr b{font-size:2.4em;line-height:1.2;font-variant-numeric:tabular-nums}.pr b{color:var(--accent);font-size:1.7em;line-height:1.35}
+.ck span,.pr #pl{color:var(--muted)}#pt{font-size:1.5em;font-weight:600;font-variant-numeric:tabular-nums}.sc span:empty,.sc b:empty,.sc small:empty{display:none}
+.sc main{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+#vb{width:100%;max-width:26em;text-align:center}
+.bs{font:400 .7em/1.7 Amiri,serif;color:var(--muted)}.ay{font:400 1em/1.85 Amiri,"Traditional Arabic",serif;text-wrap:balance}.ay small{font-size:.55em;color:var(--accent)}
+.rf{font-size:max(.42em,13px);color:var(--accent);margin:.3em 0 .7em}.mn{font-size:.5em;line-height:1.65;text-wrap:pretty}.sr{font-size:max(.3em,11px);color:var(--muted);margin-top:.6em}
+.sc footer{align-items:flex-end;border-top:1px solid var(--dim);padding-top:calc(var(--u)*.8)}
+.np{display:grid;min-width:0}.np small{color:var(--accent);font-size:.9em}.np b{font-size:1.5em;line-height:1.35;overflow-wrap:anywhere}.np span{color:var(--muted)}
+.q{display:flex;align-items:center;gap:calc(var(--u)*.7);color:var(--muted);font-size:.85em;text-align:end;flex:none;max-width:50%}#qr svg{width:calc(var(--u)*7.4);height:calc(var(--u)*7.4);border-radius:6px;stroke:none}
+.off .sc{opacity:.22}.off .sc footer,.off .sc main{visibility:hidden}
+.tap{position:fixed;inset:0;margin:auto;width:min(86vw,420px);height:max-content;border:0;border-radius:24px;padding:28px;background:var(--accent);color:var(--on);display:grid;justify-items:center;gap:10px;font-size:22px;font-weight:600;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.tap svg{width:64px;height:64px}
+.ctl{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:20px;background:var(--card);border:1px solid var(--dim);transition:opacity .3s}
+.ctl button{width:52px;height:52px;border:0;border-radius:14px;background:var(--hero);color:var(--accent);display:grid;place-items:center}
+.idle .ctl{opacity:0;pointer-events:none}.idle{cursor:none}
+@media (max-width:480px),(max-height:480px){.q{display:none}}   /* الجوال نفسه لا يحتاج الرمز */
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

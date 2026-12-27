@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""يولّد بيانات «ترتيل لمكانك» (2026-12-28)، ولا يُعدَّل الناتج يدويًا:
+  data/ayat.json    آيات الشاشة: [اسم الصفحة، السورة، من، إلى، البسملة قبلها، [نص كل آية]]
+  i18n/<لغة>.json   نصوص strings.json، ومعنى كل آية بالترتيب نفسه، واسم المصدر
+الآيات من صفحات «الآيات المشهورة» المعتمدة (ayat/list.json) مما تسعه شاشة واحدة، ونصها من Tanzil حرفيًا (mushaf/i)،
+والمعنى حرفيًا: المختصر في التفسير للعربية (mushaf/t)، والترجمة المعتمدة لكل لغة من QuranEnc (مستودع quran-tr).
+الاستعمال من جذر الموقع: python3 makan/build.py ، ومستودع quran-tr بجانب هذا المستودع أو في QURAN_TR.
+"""
+import json, os, re
+
+W = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.dirname(W)
+QTR = os.environ.get('QURAN_TR') or os.path.join(SITE, '..', 'quran-tr')
+load = lambda *p: json.load(open(os.path.join(*p), encoding='utf8'))
+MAX = 300      # أطول نص يُقرأ من بعيد على شاشة واحدة
+
+def save(p, o):
+    p = os.path.join(W, p); os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf8') as f: json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
+
+A = []
+for it in load(SITE, 'ayat/list.json')['items']:
+    if len(it['r']) > 1: continue
+    s, a, b = it['r'][0]; v = load(SITE, 'mushaf/i/%d.json' % s)['v'][a - 1:b]
+    assert len(v) == b - a + 1
+    if sum(map(len, v)) <= MAX: A.append([it['slug'], s, a, b, int(a == 1 and s not in (1, 9)), v])
+save('data/ayat.json', {'bsm': load(SITE, 'mushaf/i/1.json')['v'][0], 'a': A})
+
+def mean_ar(s, a, b):
+    t, out = load(SITE, 'mushaf/t/%d.json' % s), []
+    for k in range(a, b + 1):
+        x = t[k - 1]; x = x[2] if isinstance(x, list) else x      # تفسير يجمع آيات متتالية يُكتب مرة
+        if x not in out: out.append(x)
+    return ' '.join(out).replace('_', '')
+
+def mean_tr(key, s, a, b):
+    t, out = load(QTR, key, '%d.json' % s), []
+    for k in range(a, b + 1):
+        x = t[k - 1]
+        if isinstance(x, int): x = t[x - 1]                       # «نفس تفسير الآية رقم كذا»
+        x = x[0] if isinstance(x, list) else x
+        x = re.sub(r'\s*\[\d+\]', '', x)                          # أرقام الحواشي كما في إذاعة المعاني، والحواشي في صفحة الآية (رمز QR)
+        if x not in out: out.append(x)
+    return ' '.join(out)
+
+UI, SEL, IDX = load(W, 'strings.json'), load(QTR, 'select.json'), load(QTR, 'index.json')
+NEED = set(UI['ar']); n = 0
+for l, s in UI.items():
+    if not set(s) >= NEED: continue                               # اللغة الناقصة لا تُبنى
+    if l == 'ar': o = {'s': s, 'src': 'المختصر في التفسير', 'm': [mean_ar(*x[1:4]) for x in A]}
+    else:
+        c = SEL.get(load(SITE, 'i18n/src/%s.json' % l).get('trLang', l), {}); key = next((c[k] for k in ('tr', 'tf') if c.get(k) in IDX), None)
+        if not key: print(l, 'بلا ترجمة معتمدة'); continue
+        o = {'s': s, 'src': IDX[key]['title'], 'm': [mean_tr(key, *x[1:4]) for x in A]}
+        if IDX[key].get('direction'): o['md'] = IDX[key]['direction']
+    assert all(o['m']); save('i18n/%s.json' % l, o); n += 1
+print(len(A), 'آية ومقطع،', n, 'لغة')
