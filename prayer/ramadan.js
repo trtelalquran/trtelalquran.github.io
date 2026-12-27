@@ -65,7 +65,7 @@
     const c = city(), s = start(), t = today(), L = len(hy), H = is24();
     const pl = { lat: c.lat, lng: c.lng, ramadan: true, method: P && P.method && C.METHODS[P.method] ? P.method : (C.BY_CC[c.cc] || 'mwl'),
       hanafi: P && P.asr === 'hanafi' || (!P || !P.asr || P.asr === 'auto') && !!C.HANAFI_CC[c.cc] };
-    let f; try { f = new Intl.DateTimeFormat((AR ? 'ar' : R.loc) + '-u-nu-latn', { timeZone: c.tz, hour: H ? '2-digit' : 'numeric', minute: '2-digit', hour12: !H }); } catch (e) { f = null; }
+    let f; try { f = new Intl.DateTimeFormat((AR ? 'ar' : R.loc) + '-u-nu-latn', { timeZone: c.tz, hour: H ? '2-digit' : 'numeric', minute: '2-digit', hourCycle: H ? 'h23' : 'h12' }); } catch (e) { f = null; }
     const tm = ms => isNaN(ms) ? '–' : !f ? '' : f.formatToParts(new Date(ms)).filter(x => x.type !== 'dayPeriod').map(x => x.value).join('').replace(/[^\d:.٫h]/g, '').trim();
     let h = '';
     for (let i = 0; i < 30; i++) {
