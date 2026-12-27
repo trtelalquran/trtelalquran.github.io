@@ -28,7 +28,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(-
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .w{max-width:640px;margin:0 auto;padding:12px 14px 40px}
 .sr{position:sticky;top:0;z-index:3;padding:6px 0 8px;background:var(--bg)}
-:root[data-skin="blue"] .sr{background:transparent;backdrop-filter:blur(10px)}
+:root[data-skin="blue"] .sr{background:transparent;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .sb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);padding:0 14px}
 .sb svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.8;stroke-linecap:round}
 .sb input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:400 15px var(--body);padding:11px 0}
