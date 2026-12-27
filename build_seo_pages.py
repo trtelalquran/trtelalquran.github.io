@@ -1164,7 +1164,8 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
 def app_names(C):
     """أسماء المواقع بلغة الصفحة من نصوصها نفسها (مجلد «المواقع» في القنوات)."""
     return {'kids': J(f'kids/i18n/{C.code}.json')['app'], 'maani': J(f'maani/i18n/{C.code}.json')['s']['app_name'], 'salah': salah_c(C)['ui']['app'],
-            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')}
+            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title'])}
+STN_T = J('stations/strings.json')
 DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
 def write_lang_js(C):
     L = C.L
@@ -1213,7 +1214,7 @@ for code in ALL:
     fixed = list(FIXED)
     if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly')]
     # مواقع التطبيقات وصفحتها (2026-12-24): صفحة واحدة لكل اللغات، فتُذكر في خريطة العربية وحدها
-    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in ('kids', 'maani', 'salah', 'basir')]
+    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in ('kids', 'maani', 'salah', 'basir', 'stations')]
     else:
         write_lang_js(C); P = dict(C.L['p'])
         if code in ADLANGS: P['homeDesc'] = P['homeDesc'].rstrip() + ' ' + ADI[code]['homeX']   # 2026-12-22

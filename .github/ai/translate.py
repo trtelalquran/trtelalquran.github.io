@@ -24,6 +24,7 @@ LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif
             'prayer/i18n_dk.json', 'adhkar/i18n_sm.json',
             'i18n/clip_meta.json',  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
             'i18n/trust.json',  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
+            'stations/strings.json',  # محطات ترتيل (stations/build.py، 2026-12-28)
             'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
 # مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
 # اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا
@@ -134,7 +135,12 @@ class LangMap:
         return [{'id': k, 'ar': ar.get(k), 'en': en[k]} for k in en if k not in L and (en[k] or '').strip()]
 
     def samples(self, code, n=15):
-        return dict(list(self.d.get(code, {}).items())[:n])
+        have = dict(list(self.d.get(code, {}).items())[:n])
+        if have: return have
+        # ملف جديد بلا ترجمات بعد: المسرد من مصطلحات الموقع المعتمدة (2026-12-28)
+        L = json.load(open(os.path.join(ROOT, 'i18n', 'src', code + '.json'), encoding='utf-8'))
+        T = L.get('t', {})
+        return {'brand': L.get('p', {}).get('brand'), **L.get('x', {}), **{k: T[k] for k in ('allTar', 'allTarSub', 'allImams', 'allImamsSub', 'surahW', 'tarY', 'play', 'pause') if k in T}}
 
     def write(self, code, items):
         self.d.setdefault(code, {}).update({it['id']: it['text'] for it in items})

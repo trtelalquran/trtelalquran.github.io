@@ -3,14 +3,15 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   const store = { get: k => { try { return localStorage.getItem('st:' + k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem('st:' + k, v); } catch (e) {} } };
-  const app = $('#app'), root = document.documentElement, LANGS = ['ar', 'en'], q = new URLSearchParams(location.search);
-  const pick = l => LANGS.includes(l) ? l : null;
-  let lang = pick(q.get('lang')) || pick(store.get('lang')) || (navigator.languages || []).map(l => pick(l.slice(0, 2))).find(Boolean) || 'en';
+  const app = $('#app'), root = document.documentElement, q = new URLSearchParams(location.search);
+  let D, L, LANGS;
   const getJ = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
-
-  let D, L;
-  try { [D, L] = await Promise.all([getJ('data/stations.json'), getJ('i18n/' + lang + '.json')]); }
-  catch (e) { const ar = lang === 'ar'; app.innerHTML = `<p>${ar ? 'تعذّر تحميل المحطات.' : 'Could not load the stations.'}</p><button class="c">${ar ? 'إعادة المحاولة' : 'Try again'}</button>`; $('button').onclick = () => location.reload(); return; }
+  const bad = () => { app.innerHTML = '<p lang="ar">تعذّر تحميل المحطات.</p><p lang="en" dir="ltr">Could not load the stations.</p><button class="c">إعادة المحاولة · Try again</button>'; $('button').onclick = () => location.reload(); };
+  try { D = await getJ('data/stations.json?v=1'); } catch (e) { return bad(); }
+  LANGS = D.langs.map(l => l[0]);
+  const pick = l => l === 'fil' ? pick('tl') : l === 'iw' ? pick('he') : l === 'in' ? pick('id') : LANGS.includes(l) ? l : null;
+  let lang = pick(q.get('lang')) || pick(store.get('lang')) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en';
+  try { L = await getJ('i18n/' + lang + '.json'); } catch (e) { return bad(); }
   const T = (k, v) => v === undefined ? L.s[k] : L.s[k].replace(/\{\w\}/, () => v);
 
   /* ───── الأسماء ───── */
@@ -65,7 +66,7 @@
   const card = s => `<button class="c" data-id="${s.id}">${s.r ? '' : `<i class="ic">${svg(IC[s.id])}</i>`}<span><b>${esc(name(s))}</b>${s.r ? '' : `<small>${esc(T(s.id + 'D'))}</small>`}<small class="n"></small></span></button>`;
   function build() {
     names(); root.lang = lang; root.dir = L.dir || 'rtl'; document.title = T('title');
-    app.innerHTML = `<header class="top"><h1>${esc(T('title'))}</h1><button id="lg" lang="${lang === 'ar' ? 'en' : 'ar'}">${esc(T('lang'))}</button><button id="th" aria-label="${esc(T('theme'))}">${svg('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>')}</button></header>
+    app.innerHTML = `<header class="top"><h1>${esc(T('title'))}</h1><select id="lg" aria-label="${esc(T('lang'))}">${D.langs.map(l => `<option value="${l[0]}" lang="${l[0]}">${esc(l[1])}</option>`).join('')}</select><button id="th" aria-label="${esc(T('theme'))}">${svg('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>')}</button></header>
 <main class="cols"><section class="hero" id="hero"><div class="hr"><b id="sn"></b><span class="live">${esc(T('live'))}</span></div><h2 id="big"></h2><p class="who" id="who"></p>
 <div class="bar"><i id="pr"></i></div><div class="tm"><span id="t0"></span><span id="t1"></span></div><button class="big" id="pp"></button><p class="nx" id="nx"></p>
 <label id="mb">${esc(T('mlang'))}<select id="ml">${D.maani.tr.map(t => `<option value="${t.iso}" lang="${t.iso}">${esc(t.native)}</option>`).join('')}</select></label><p class="msg" id="msg" role="status"></p></section>
@@ -74,7 +75,8 @@
     $('#ml').onchange = e => { ml = e.target.value; store.set('ml', ml); if (P.want) start(); else P.sch = null; paint(); cards(); };
     $('#pp').onclick = () => { if (P.want) P.stop(); else start(); };
     $('#th').onclick = () => { const t = THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % 4]; root.dataset.theme = t; store.set('theme', t); tint(); };
-    $('#lg').onclick = async () => { const l = lang === 'ar' ? 'en' : 'ar'; try { L = await getJ('i18n/' + l + '.json'); } catch (e) { return; } lang = l; store.set('lang', l); build(); };
+    $('#lg').value = lang;
+    $('#lg').onchange = async e => { const l = e.target.value; try { L = await getJ('i18n/' + l + '.json'); } catch (x) { e.target.value = lang; return; } lang = l; store.set('lang', l); build(); };
     app.querySelectorAll('.c').forEach(b => b.onclick = () => choose(b.dataset.id));
     tint(); paint(); cards();
   }
@@ -101,7 +103,7 @@
   function session(it, st) {
     if (!('mediaSession' in navigator) || !P.want) return;
     const m = label(it) + '|' + name(st) + '|' + who(it); if (m === meta) return; meta = m;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: label(it), artist: it.m ? it.m.native : who(it), album: name(st), artwork: [{ src: new URL('/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: label(it), artist: it.m ? it.m.native : who(it), album: name(st), artwork: [{ src: new URL('icons/512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
     navigator.mediaSession.setActionHandler('play', start); navigator.mediaSession.setActionHandler('pause', () => P.stop());
     const go = d => () => { const i = ALL.findIndex(s => s.id === cur); choose(ALL[(i + d + ALL.length) % ALL.length].id); };   // التالي والسابق ينقلان بين المحطات
     navigator.mediaSession.setActionHandler('nexttrack', go(1)); navigator.mediaSession.setActionHandler('previoustrack', go(-1));

@@ -121,11 +121,13 @@ def save(p, o):
     os.makedirs(os.path.dirname(os.path.join(OUT, p)), exist_ok=True)
     with open(os.path.join(OUT, p), 'w', encoding='utf8') as f: json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
 tr = [{'slug': t['slug'], 'iso': t['iso'], 'native': t['native'], 'dur': t['dur'], **({'scale': t['scale']} if t.get('scale') else {})} for t in MA['translations']]
-save('data/stations.json', {'epoch': ST['epoch'], 'sur': SUR, 'src': src, 'st': L, 'maani': {'epoch': MA['epoch'], 'urls': [MA['url']] + MA['mirrors'], 'tr': tr}})
-
 UI = load(W, 'strings.json')
-for l, s in UI.items():
-    o = {'s': s}
+NEED = set(UI['en']); LG = [l for l in UI if set(UI[l]) >= NEED]   # اللغة الناقصة لا تظهر في القائمة
+native = lambda l: 'العربية' if l == 'ar' else load(SITE, 'i18n/src/%s.json' % l)['name']
+save('data/stations.json', {'langs': [[l, native(l)] for l in LG], 'epoch': ST['epoch'], 'sur': SUR, 'src': src, 'st': L, 'maani': {'epoch': MA['epoch'], 'urls': [MA['url']] + MA['mirrors'], 'tr': tr}})
+
+for l in LG:
+    s = UI[l]; o = {'s': s}
     if l != 'ar':
         j = open(os.path.join(SITE, 'i18n/%s.js' % l), encoding='utf8').read(); t = json.loads(j[j.index('window.TRL=') + 11:].strip().rstrip(';'))
         o.update({'dir': t['dir'], 'n': t['s'], 'rec': t['rec'], 'x': t['x'], 'w': t['t']['surahW']})
