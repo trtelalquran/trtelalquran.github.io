@@ -1092,8 +1092,22 @@ def bake(s, D):
     s = re.sub(r'(<[a-z0-9]+\b[^>]*\bdata-i="([\w]+)"[^>]*>)([^<]*)(<)', txt, s)
     def aria(m):
         k = re.search(r'data-i(?:18n)?-aria="(\w+)"', m.group(0)).group(1)
-        return re.sub(r'aria-label="[^"]*"', lambda _: f'aria-label="{E(D[k])}"', m.group(0)) if k in D else m.group(0)
-    return re.sub(r'<[a-z0-9]+\b[^>]*\bdata-i(?:18n)?-aria="\w+"[^>]*>', aria, s)
+        return re.sub(r'\b(aria-label|title)="[^"]*"', lambda x: f'{x.group(1)}="{E(D[k])}"', m.group(0)) if k in D else m.group(0)
+    s = re.sub(r'<[a-z0-9]+\b[^>]*\bdata-i(?:18n)?-aria="\w+"[^>]*>', aria, s)
+    # ما كان يبقى عربيًا حتى يعمل الجافاسكربت (2026-12-27): العناصر ذات الوسوم الداخلية (data-i18n-html)، ونصوص شاشة الترحيب (data-x)، وتسميات أزرارها
+    def inner(m):
+        k = m.group(3)
+        return m.group(1) + D[k] + m.group(5) if k in D else m.group(0)
+    s = re.sub(r'(<([a-z0-9]+)\b[^>]*\bdata-i18n-html="(\w+)"[^>]*>)(.*?)(</\2>)', inner, s, flags=re.S)
+    def xa(m):
+        k = re.search(r'data-x(?:-aria)?="(\w+)"', m.group(0)).group(1)
+        if k not in D: return m.group(0)
+        t = m.group(0)
+        if 'aria-label="' in t: return re.sub(r'aria-label="[^"]*"', lambda _: f'aria-label="{E(D[k])}"', t)
+        return t[:-1] + f' aria-label="{E(D[k])}">' if 'data-x-aria=' in t else t
+    s = re.sub(r'<[a-z0-9]+\b[^>]*\bdata-x(?:-aria)?="\w+"[^>]*>', xa, s)
+    s = re.sub(r'(<[a-z0-9]+\b(?![^>]*\baria-label=)[^>]*\bdata-x="([\w]+)"[^>]*>)([^<]*)(<)', txt, s)
+    return s
 
 
 def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=None):
@@ -1123,6 +1137,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     # نصوص اللغة قبل أي سكربت
     s = s.replace('<script>', f'<script src="../i18n/{code}.js?v={ver}"></script>\n<script>', 1)
     s = bake(s, L['t'] if fname == 'index.html' else L['m'])
+    s = s.replace(' alt="ترتيل"', f' alt="{E(L["p"]["brand"])}"')
     if fname == 'index.html':                    # JSON-LD مترجم
         P = L['p']
         def ld(m):
