@@ -116,7 +116,7 @@ def own_page(u):
 
 
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
-FILE_BASES = ('https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
+FILE_BASES = ('https://files.trtel.vip/a/', 'https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
 
 
 def file_sample(base):
