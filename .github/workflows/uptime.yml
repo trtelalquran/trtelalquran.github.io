@@ -1,5 +1,5 @@
 name: Uptime watch
-# مراقب خارجي لترتيل كل 15 دقيقة (مجاني لأن المستودع عام): الموقع ونسخته، ونبضة الإذاعة، وتحويل radio.trtel.vip،
+# مراقب خارجي لترتيل كل 15 دقيقة (مجاني لأن المستودع عام): الموقع ونسخته وجزءا اللغات ومواقع التطبيقات وترجمات المعاني، ونبضة الإذاعة، وتحويل radio.trtel.vip،
 # وصوت البث فعلًا، وملفات files.trtel.vip. يكمّل trtel-watch الذي يعمل داخل السيرفر نفسه فلا يُنبّه إن توقف السيرفر كله.
 # كل فحص فاشل يُعاد بعد دقيقة قبل اعتباره عطلًا. العطل يفتح Issue واحدة مسندة لصاحب الموقع (يصله بريد GitHub)،
 # ولا تتكرر ما دامت مفتوحة، وتُغلق وحدها بتعليق «عاد للعمل» عند الزوال.
@@ -8,6 +8,7 @@ name: Uptime watch
 # وبدونها يكتفي بالتنبيه. ما دون ذلك (خدمة متوقفة داخل السيرفر) يصلحه trtel-watch على السيرفر نفسه.
 # صفحة الثقة (2026-12-20): كل تشغيل يحدّث status.json في إصدار «status» (لا commit ولا بناء)، ويخدمه الموقع على /status.json:
 # الحالة الآن، وعدد الفحوص والإخفاقات لكل يوم (آخر 30 يومًا)، والأعطال ببدايتها ونهايتها (آخر 90 يومًا).
+# الموعد (2026-12-27): جدولة GitHub تتأخر ساعات، فيشغّله مؤقّت Cloudflare (scheduled في push/worker.js) كل 15 دقيقة، والجدولة هنا احتياط.
 on:
   schedule:
     - cron: '*/15 * * * *'
@@ -28,9 +29,13 @@ jobs:
         run: |
           set +e
           SAMPLE=$(python3 -c "import json;print(json.load(open('playlist.json'))['items'][0]['u'].replace('https://archive.org/download/','https://files.trtel.vip/a/'))")
+          all200() { for u in "$@"; do curl -fsS -o /dev/null -m 20 "https://trtel.vip/$u" || { echo "fail $u"; return 1; }; done; }
           one() {  # $1 الاسم، يعيد 0 إن سليم
             case "$1" in
               site)   curl -fsS -o /dev/null -m 20 https://trtel.vip/ ;;
+              langs)  all200 en/ zh/ en/surahs.html zh/surahs.html ;;   # جزءا اللغات b وc
+              apps)   all200 maani/ kids/ salah/ basir/ ;;
+              qtr)    curl -fsS -m 20 https://trtel.vip/quran-tr/sowar.json | python3 -c "import sys,json;json.load(sys.stdin)" ;;
               mirror) curl -fsS -o /dev/null -m 20 https://trtel.pages.dev/ ;;
               hb)     curl -fsS -m 15 https://live.trtel.vip/hb.json | python3 -c "import sys,json,time;h=json.load(sys.stdin);a=time.time()-float(h['t']);print('hb age',int(a));sys.exit(a>300)" ;;
               redirect) curl -fsS -m 15 https://radio.trtel.vip/status | python3 -c "import sys,json;s=json.load(sys.stdin)['source'];print('radio source',s);sys.exit(s=='')" ;;
@@ -39,10 +44,12 @@ jobs:
               cdn)    curl -fsS -o /dev/null -r 0-1023 -m 20 "${SAMPLE/files.trtel.vip/cdn.trtel.vip}" ;;
             esac
           }
-          bad=""
-          for k in site mirror hb redirect audio files cdn; do
-            one $k || { sleep 60; one $k || bad="$bad $k"; }
-          done
+          bad=""; again=""
+          for k in site langs apps qtr mirror hb redirect audio files cdn; do one $k || again="$again $k"; done
+          [ -n "$again" ] && sleep 60
+          for k in $again; do one $k || bad="$bad $k"; done
+          # تعطل الموقع نفسه يُسقط ما تحته: يُذكر وحده
+          case " $bad " in *" site "*) bad=$(echo "$bad" | tr ' ' '\n' | grep -vxE 'langs|apps|qtr' | tr '\n' ' ') ;; esac
           echo "bad=$bad" >> "$GITHUB_OUTPUT"
           echo "failed:${bad:- none}"
       - name: Report
@@ -54,9 +61,10 @@ jobs:
           SOLUS_URL: '${{ secrets.SOLUS_URL }}'
         with:
           script: |
-            const NAMES = { site: 'الموقع trtel.vip', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
+            const NAMES = { site: 'الموقع trtel.vip', langs: 'صفحات اللغات', apps: 'مواقع التطبيقات', qtr: 'ترجمات المعاني', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
               redirect: 'تحويل radio.trtel.vip', audio: 'صوت البث عبر radio.trtel.vip/aac', files: 'ملفات files.trtel.vip', cdn: 'نسخة الملفات cdn.trtel.vip' };
-            const HINT = { site: 'GitHub Pages: التطبيق ينتقل وحده لـtrtel.pages.dev.', mirror: 'Cloudflare Pages.',
+            const HINT = { site: 'Cloudflare Worker ‏trtel-site: التطبيق ينتقل وحده لـtrtel.pages.dev.', langs: 'Cloudflare Workers ‏trtel-site-b وtrtel-site-c (worker/langs.mjs).',
+              apps: 'مجلدات maani وkids وsalah وbasir في trtel-site.', qtr: 'المصدران GitHub (raw) ثم cdn.trtel.vip/qtr (worker/qtr.mjs).', mirror: 'Cloudflare Pages.',
               hb: 'سيرفر RackNerd: إن كان متوقفًا كله فالجهاز الاحتياطي يبث وradio.trtel.vip يحوّل لـFreeSHOUTcast وحده.',
               redirect: 'Worker في Cloudflare.', audio: 'البث نفسه (Icecast أو FreeSHOUTcast).',
               files: 'nginx على السيرفر: الموقع والتطبيق ينتقلان لنسخة Cloudflare ثم الأرشيف وحدهما.',

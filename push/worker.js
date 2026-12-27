@@ -156,5 +156,13 @@ export default {
       return json(req, { ok: r.ok }, r.ok ? 200 : 503);
     }
     return new Response('ترتيل', { headers: cors(req) });
+  },
+  // مراقب الأعطال كل 15 دقيقة (2026-12-27): جدولة GitHub تتأخر ساعات، فيُطلب تشغيل uptime.yml من هنا في موعده.
+  // GH_DISPATCH مفتاح GitHub محصور بتشغيل Actions في مستودع الموقع (يضعه push-worker.yml)؛ بدونه لا يُطلب شيء وتبقى جدولة GitHub.
+  async scheduled(ev, env) {
+    if (!env.GH_DISPATCH) return;
+    const r = await fetch('https://api.github.com/repos/trtelalquran/trtelalquran.github.io/actions/workflows/uptime.yml/dispatches', { method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.GH_DISPATCH, Accept: 'application/vnd.github+json', 'User-Agent': 'trtel-push', 'Content-Type': 'application/json' }, body: '{"ref":"main"}' });
+    if (r.status !== 204 && r.status !== 200) throw new Error('uptime dispatch HTTP ' + r.status);
   }
 };

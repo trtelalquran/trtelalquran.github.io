@@ -116,10 +116,12 @@ def own_page(u):
 
 
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
-FILE_BASES = ('https://cdn.trtel.vip/a/',)
+FILE_BASES = ('https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
 
 
 def file_sample(base):
+    if base.endswith('/qtr/'):   # نسخة ترجمات المعاني (worker/qtr.mjs)
+        return base + 'sowar.json'
     with open('playlist.json', encoding='utf-8') as f:
         return base + json.load(f)['items'][0]['u'].split('/download/', 1)[1]
 
@@ -134,6 +136,8 @@ def check_url(u):
         return u, None
     if own_page(u):
         return u, None
+    if u.startswith('https://api.github.com/') and u.endswith('/dispatches'):   # يقبل POST فقط: يُفحص ملف التشغيل نفسه (2026-12-27)
+        return u, check_url(u[:-len('/dispatches')])[1]
     for method in ('HEAD', 'GET'):
         try:
             r = urllib.request.Request(u, method=method, headers={'User-Agent': UA, 'Range': 'bytes=0-1023'})
