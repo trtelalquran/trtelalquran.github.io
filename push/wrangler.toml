@@ -17,6 +17,10 @@ class_name = "Keys"
 tag = "v1"
 new_sqlite_classes = ["Place", "Keys"]
 
+# مؤقّت مراقب الأعطال كل 15 دقيقة (scheduled في worker.js، 2026-12-27)
+[triggers]
+crons = ["*/15 * * * *"]
+
 # سجل التشغيل في لوحة Cloudflare (للتشخيص)
 [observability]
 enabled = true

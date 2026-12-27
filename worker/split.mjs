@@ -11,7 +11,7 @@ const all = [...PARTS.b, ...PARTS.c];
 const rm = p => fs.rmSync(p, { recursive: true, force: true });
 if (part === 'a' || part === 'pages') {
   all.forEach(rm);
-  if (part === 'pages') fs.writeFileSync('_routes.json', JSON.stringify({ version: 1, include: ['/quran-tr/*', ...all.flatMap(c => ['/' + c, '/' + c + '/*'])], exclude: [] }));
+  if (part === 'pages') fs.writeFileSync('_routes.json', JSON.stringify({ version: 1, include: ['/status.json', '/quran-tr/*', ...all.flatMap(c => ['/' + c, '/' + c + '/*'])], exclude: [] }));
 } else if (PARTS[part]) {
   const keep = new Set([...PARTS[part], '404.html', 'worker', '.assetsignore', '.git', 'node_modules', 'package.json', 'wrangler.' + part + '.jsonc']);
   for (const f of fs.readdirSync('.')) if (!keep.has(f)) rm(f);

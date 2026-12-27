@@ -2,6 +2,8 @@
 // الملفات الثابتة تُخدم مباشرة بلا تشغيل هذا الكود (html_handling: none يبقي روابط .html كما هي بلا تحويل، كما في GitHub Pages).
 // هذا الكود يعمل فقط حين لا يطابق الطلب ملفًا: المجلدات (/ و/en/)، والروابط بلا .html، وترجمات /quran-tr/، و404.
 import { partOf } from './langs.mjs';
+import { status } from './status.mjs';
+import { QTR_SOURCES } from './qtr.mjs';
 const QTR_TTL = 86400;
 const TYPES = { json: 'application/json; charset=utf-8', txt: 'text/plain; charset=utf-8' };
 
@@ -21,7 +23,8 @@ async function quranTr(request, path, ctx) {
   const hit = await cache.match(key);
   if (hit) return hit;
   let missing = false;
-  for (const u of ['https://trtelalquran.github.io/quran-tr/' + p, 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + p]) {
+  for (const b of QTR_SOURCES) {
+    const u = b + p;
     try {
       const r = await fetch(u, { redirect: 'manual', cf: { cacheTtl: QTR_TTL, cacheEverything: true } });
       if (r.status === 200) {
@@ -38,29 +41,6 @@ async function quranTr(request, path, ctx) {
     } catch (e) { /* المصدر التالي */ }
   }
   return new Response(missing ? 'Not found' : 'Unavailable', { status: missing ? 404 : 503, headers: { 'cache-control': 'no-store' } });
-}
-
-// حالة الخدمات لصفحة الثقة (2026-12-20): يكتبها مراقب uptime.yml ملفًا في إصدار «status» على GitHub كل 15 دقيقة،
-// وتُخدم هنا من نطاقنا (لا يتصل متصفح الزائر بأي طرف آخر). تُحفظ دقيقتين، وآخر نسخة سليمة تبقى احتياطًا إن تعذّر الجلب.
-const STATUS_SRC = 'https://github.com/trtelalquran/trtelalquran.github.io/releases/download/status/status.json';
-async function status(request, ctx) {
-  const cache = caches.default, key = new Request(new URL('/status.json', request.url).toString()), keep = new Request(key.url + '?last');
-  const hit = await cache.match(key);
-  if (hit) return hit;
-  const hdr = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
-  try {
-    const r = await fetch(STATUS_SRC, { redirect: 'follow', cf: { cacheTtl: 60 } });
-    if (r.status === 200) {
-      const body = await r.text();
-      JSON.parse(body);
-      const res = new Response(body, { headers: { ...hdr, 'cache-control': 'public, max-age=120' } });
-      ctx.waitUntil(Promise.all([cache.put(key, res.clone()), cache.put(keep, new Response(body, { headers: { ...hdr, 'cache-control': 'public, max-age=604800' } }))]));
-      return res;
-    }
-  } catch (e) { /* النسخة الاحتياطية */ }
-  const old = await cache.match(keep);
-  if (old) return new Response(old.body, { headers: { ...hdr, 'cache-control': 'no-store' } });
-  return new Response('{}', { status: 503, headers: { ...hdr, 'cache-control': 'no-store' } });
 }
 
 export default {
