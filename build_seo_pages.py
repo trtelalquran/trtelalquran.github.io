@@ -1036,8 +1036,8 @@ def build_ramadan(C):
 # كل النصوص من ملفات التطبيقات المعتمدة نفسها (kids/i18n وsalah/content وmaani/i18n وi18n/apps.json)، وما زاد عليها في i18n/apps_pages.json.
 APPS_J = J('i18n/apps.json')
 APP_TX = J('i18n/apps_pages.json')
-APP_SITES = ('kids', 'maani', 'salah', 'basir')
-APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png'}
+APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations')
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg'}
 SALAH_DH = J('salah/content/dhikr.json')
 LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
 APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
@@ -1062,6 +1062,8 @@ def build_app_sites(C):
     ul = lambda xs: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs if x) + '</ul>'
     basir = next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')
     sur = ''.join(f'<a href="../surah/{n}.html">{E(C.surah(n))}</a>' for n in [1] + list(range(78, 115)))
+    Z, SD = STN_T.get(C.code) or STN_T['en'], J('stations/data/stations.json')['st']   # محطات ترتيل (2026-12-28)
+    sl = lambda i: f'{SITE}stations/?lang={C.code}#{i}'
     langs = ' · '.join(E(t['native']) for t in J('maani/data/app.json')['translations'])
     D = {
         'kids': (K['app'], K['app'], A['kids'], K['about_text'],
@@ -1075,6 +1077,9 @@ def build_app_sites(C):
                   + ''.join(f'<p>{E(x)}</p>' for x in M['about_body'].split('\n\n')[:3])),
         'basir': (basir, f'{basir}: {A["basir"]}', A['basir'], X['b1'],
                   f'<p>{E(X["b2"])}</p>' + f'<p>{E(X["free"])}</p>'),
+        'stations': (Z['title'], f'{Z["title"]}: ' + (C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')).join(Z[k] for k in ('tarawih', 'mushaf', 'juz', 'ruqya')), Z['tag'], Z['src'],
+                     f'<h2>{E(Z["st"])}</h2><ul>' + ''.join(f'<li><a href="{sl(k)}">{E(Z[k])}</a><br>{E(Z[k + "D"])}</li>' for k in ('tarawih', 'mushaf', 'juz', 'ruqya', 'maani')) + '</ul>'
+                     f'<h2>{E(Z["rec"])}</h2><div class="chips">' + ''.join(f'<a href="{sl(s["id"])}">{E(C.who(s["r"]))}</a>' for s in SD if s.get('r')) + '</div>'),
     }
     for k in APP_SITES:
         name, title, lead, about, body = D[k]
@@ -1084,7 +1089,7 @@ def build_app_sites(C):
         html_ = (APP_CSS + f'<div class="ap"><img src="/app/logos/{k}.png" width="80" height="80" alt=""><a href="{E(url)}">{E(X["open"])}</a></div><p>{E(about)}</p>{body}'
                  f'<h2>{E(A["title"])}</h2><div class="chips">' + ''.join(f'<a href="../{o}/">{E(D[o][0])}</a>' for o in APP_SITES if o != k) + '</div>')
         img = APP_IMG.get(k) if os.path.exists(os.path.join(ROOT, APP_IMG.get(k, '-'))) else None
-        out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
+        out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।۔።' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
     return out
 
 
@@ -1162,7 +1167,8 @@ def seo_block(C, home_desc):
     # تطبيقات ترتيل ومواقعها (2026-12-24): من i18n/apps.json، الاسم العربي للعربية والإنجليزي لغيرها
     AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
     more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
-             + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel') + '</p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
+             + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel')
+             + f' · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
@@ -1233,6 +1239,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     s = s.replace('<script>', f'<script src="../i18n/{code}.js?v={ver}"></script>\n<script>', 1)
     s = bake(s, L['t'] if fname == 'index.html' else L['m'])
     s = s.replace(' alt="ترتيل"', f' alt="{E(L["p"]["brand"])}"')
+    if fname == 'mushaf.html': s = re.sub(r'(<h1 id="seoH"[^>]*>)[^<]*', lambda m: m.group(1) + E(title.split(' | ')[0]), s, count=1)   # 2026-12-28
     if fname == 'index.html':                    # JSON-LD مترجم
         P = L['p']
         def ld(m):
@@ -1296,9 +1303,9 @@ for code in ALL:
     C = Ctx(code)
     written = build_pages(C)
     fixed = list(FIXED)
-    if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly')]
+    if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly'), ('trust.html', '0.3', 'monthly'), ('embed.html', '0.5', 'monthly'), ('developers.html', '0.5', 'monthly')]
     # مواقع التطبيقات وصفحتها (2026-12-24): صفحة واحدة لكل اللغات، فتُذكر في خريطة العربية وحدها
-    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in ('kids', 'maani', 'salah', 'basir', 'stations')]
+    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in APP_SITES]
     else:
         write_lang_js(C); P = dict(C.L['p'])
         if code in ADLANGS: P['homeDesc'] = P['homeDesc'].rstrip() + ' ' + ADI[code]['homeX']   # 2026-12-22
