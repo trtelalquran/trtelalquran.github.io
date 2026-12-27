@@ -176,9 +176,22 @@
   async function lock() { try { if (want && !wake && navigator.wakeLock) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); if (!want) wake.release(); } } catch (e) {} }
 
   // الجسر نفسه الذي يقدّمه غلاف أندرويد
+  let saying = null;
+  const SYN = window.speechSynthesis, VL = { tl: ['fil', 'tl'], he: ['he', 'iw'], id: ['id', 'in'], zh: ['zh', 'cmn'] };
+  const voiceFor = (l) => (SYN && window.SpeechSynthesisUtterance ? SYN.getVoices().find((v) => v.localService && (VL[l] || [l]).includes(v.lang.toLowerCase().split(/[-_]/)[0])) : null);
+  if (SYN && SYN.addEventListener) SYN.addEventListener('voiceschanged', () => window.onVoiceReady && window.onVoiceReady());
   window.SalahApp = {
     theme() { requestAnimationFrame(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); }); },
     is24: () => H24,
+    // قراءة الشرح بصوت مثبت على جهاز المستخدم فقط: أصوات المتصفح التي ترسل النص إلى خادم لا تُستعمل
+    hasVoice: (l) => !!voiceFor(l),
+    say(l, x) {
+      const u = new SpeechSynthesisUtterance(x), v = voiceFor(l), end = () => { if (saying === u) { saying = null; window.onVoiceEnd && window.onVoiceEnd(); } };
+      if (!v) { setTimeout(() => window.onVoiceEnd && window.onVoiceEnd()); return; }
+      u.voice = v; u.lang = v.lang; u.rate = 0.9; u.onend = u.onerror = end; saying = u;
+      speechSynthesis.cancel(); speechSynthesis.speak(u);
+    },
+    hush() { saying = null; speechSynthesis.cancel(); },
     keepAwake(on) { want = on; if (on) lock(); else if (wake) wake.release(); },
     prayer() {
       const c = city(), now = Date.now(), n = count(c, now);
