@@ -58,6 +58,7 @@ export default {
     if (req.method === 'POST' && !ok) return say({ error: 'origin' }, 403);
     const path = new URL(req.url).pathname.slice(1);
 
+    if (path === '' && req.method === 'GET') return say({ ok: true }); // للمراقبة وفحص الروابط
     if (path === 'new') {
       if (req.method !== 'POST') return say({ error: 'method' }, 405);
       // حد لإنشاء الختمات من الاتصال الواحد. العنوان للعدّ اللحظي في Cloudflare فقط ولا يُحفظ
