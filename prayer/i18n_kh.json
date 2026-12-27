@@ -11,7 +11,7 @@
   "khD": "Once a week (Monday, 8 PM): where you stopped in a full recitation you started listening to and have not finished.",
   "khT": "Continue your khatmah",
   "khL": "You reached Surah {s}",
-  "wpA": "These notifications reach you even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send them, and deleted when you turn them off."
+  "wpA": "These notifications reach you even after closing the site and the browser. Your browser’s notification address and your city are kept on the Trtel server to send them, and deleted when you turn them off."
  },
  "am": {
   "kh": "የኸትም ማስታወሻ",
@@ -25,7 +25,7 @@
   "khD": "Həftədə bir dəfə (bazar ertəsi, saat 20:00): dinləməyə başladığınız və bitirmədiyiniz tam qiraətdə harada qaldığınız.",
   "khT": "Xətminizi davam etdirin",
   "khL": "{s} surəsinə çatmısınız",
-  "wpA": "Saytı və brauzeri bağlasanız belə bu bildirişlər sizə çatır. Onları göndərmək üçün brauzerinizin bildiriş ünvanı və şəhəriniz Tartil serverində saxlanılır, onları söndürdükdə isə silinir."
+  "wpA": "Saytı və brauzeri bağlasanız belə bu bildirişlər sizə çatır. Onları göndərmək üçün brauzerinizin bildiriş ünvanı və şəhəriniz Trtel serverində saxlanılır, onları söndürdükdə isə silinir."
  },
  "bg": {
   "kh": "Напомняне за хатма",
@@ -46,28 +46,28 @@
   "khD": "Jednom sedmično (ponedjeljak, 20:00): dokle ste stigli u cjelovitom učenju koje ste počeli slušati, a niste završili.",
   "khT": "Nastavite svoju hatmu",
   "khL": "Stigli ste do sure {s}",
-  "wpA": "Ove obavijesti stižu vam i nakon što zatvorite stranicu i preglednik. Da bi bile poslane, adresa za obavijesti vašeg preglednika i vaš grad čuvaju se na serveru Tartila i brišu se kada ih isključite."
+  "wpA": "Ove obavijesti stižu vam i nakon što zatvorite stranicu i preglednik. Da bi bile poslane, adresa za obavijesti vašeg preglednika i vaš grad čuvaju se na serveru Trtela i brišu se kada ih isključite."
  },
  "de": {
   "kh": "Khatma-Erinnerung",
   "khD": "Einmal pro Woche (Montag, 20 Uhr): wo Sie in einer vollständigen Rezitation stehen, die Sie zu hören begonnen und noch nicht beendet haben.",
   "khT": "Setzen Sie Ihre Khatma fort",
   "khL": "Sie sind bei Sure {s} angekommen",
-  "wpA": "Diese Benachrichtigungen erreichen Sie auch, wenn Sie die Website und den Browser geschlossen haben. Dafür werden die Benachrichtigungsadresse Ihres Browsers und Ihre Stadt auf dem Server von Tartil gespeichert und gelöscht, wenn Sie sie ausschalten."
+  "wpA": "Diese Benachrichtigungen erreichen Sie auch, wenn Sie die Website und den Browser geschlossen haben. Dafür werden die Benachrichtigungsadresse Ihres Browsers und Ihre Stadt auf dem Server von Trtel gespeichert und gelöscht, wenn Sie sie ausschalten."
  },
  "el": {
   "kh": "Υπενθύμιση χάτμα",
   "khD": "Μία φορά την εβδομάδα (Δευτέρα, 8 μ.μ.): πού σταματήσατε σε μια πλήρη απαγγελία που αρχίσατε να ακούτε και δεν ολοκληρώσατε.",
   "khT": "Συνεχίστε το χάτμα σας",
   "khL": "Φτάσατε στη σούρα {s}",
-  "wpA": "Αυτές οι ειδοποιήσεις σάς φτάνουν ακόμη κι αν κλείσετε τον ιστότοπο και το πρόγραμμα περιήγησης. Για να σταλούν, η διεύθυνση ειδοποιήσεων του προγράμματος περιήγησής σας και η πόλη σας φυλάσσονται στον διακομιστή του Tartil και διαγράφονται όταν τις απενεργοποιήσετε."
+  "wpA": "Αυτές οι ειδοποιήσεις σάς φτάνουν ακόμη κι αν κλείσετε τον ιστότοπο και το πρόγραμμα περιήγησης. Για να σταλούν, η διεύθυνση ειδοποιήσεων του προγράμματος περιήγησής σας και η πόλη σας φυλάσσονται στον διακομιστή του Trtel και διαγράφονται όταν τις απενεργοποιήσετε."
  },
  "es": {
   "kh": "Recordatorio del jatm",
   "khD": "Una vez por semana (lunes, 20:00): por dónde vas en una recitación completa que empezaste a escuchar y no has terminado.",
   "khT": "Continúa tu jatm",
   "khL": "Has llegado a la sura {s}",
-  "wpA": "Estas notificaciones te llegan aunque cierres el sitio y el navegador. Para enviarlas, la dirección de notificaciones de tu navegador y tu ciudad se guardan en el servidor de Tartil y se borran cuando las desactivas."
+  "wpA": "Estas notificaciones te llegan aunque cierres el sitio y el navegador. Para enviarlas, la dirección de notificaciones de tu navegador y tu ciudad se guardan en el servidor de Trtel y se borran cuando las desactivas."
  },
  "fa": {
   "kh": "یادآوری ختم",
@@ -81,21 +81,21 @@
   "khD": "Une fois par semaine (lundi, 20 h) : où vous en êtes dans une récitation complète que vous avez commencé à écouter sans la terminer.",
   "khT": "Poursuivez votre khatma",
   "khL": "Vous êtes arrivé à la sourate {s}",
-  "wpA": "Ces notifications vous parviennent même après la fermeture du site et du navigateur. Pour les envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Tartil, puis supprimées lorsque vous les désactivez."
+  "wpA": "Ces notifications vous parviennent même après la fermeture du site et du navigateur. Pour les envoyer, l’adresse de notification de votre navigateur et votre ville sont conservées sur le serveur de Trtel, puis supprimées lorsque vous les désactivez."
  },
  "ha": {
   "kh": "Tunatarwar sauka",
   "khD": "Sau ɗaya a mako (Litinin, ƙarfe 8 na dare): inda kuka kai a cikakken karatun da kuka fara saurara ba ku gama ba.",
   "khT": "Ci gaba da saukarku",
   "khL": "Kun kai Suratu {s}",
-  "wpA": "Waɗannan sanarwoyin za su riske ku ko da kun rufe shafin da burauzar. Don aiko su, ana adana adireshin sanarwar burauzarku da garinku a sabar Tartil, kuma ana goge su idan kun kashe su."
+  "wpA": "Waɗannan sanarwoyin za su riske ku ko da kun rufe shafin da burauzar. Don aiko su, ana adana adireshin sanarwar burauzarku da garinku a sabar Trtel, kuma ana goge su idan kun kashe su."
  },
  "he": {
   "kh": "תזכורת לח׳תמה",
   "khD": "פעם בשבוע (יום שני, 20:00): היכן עצרת בקריאה שלמה שהתחלת להאזין לה ולא סיימת.",
   "khT": "המשך את הח׳תמה שלך",
   "khL": "הגעת לסורה {s}",
-  "wpA": "ההתראות האלה יגיעו אליך גם לאחר סגירת האתר והדפדפן. כדי לשלוח אותן, כתובת ההתראות של הדפדפן שלך והעיר שלך נשמרות בשרת של Tartil, ונמחקות כשתכבה אותן."
+  "wpA": "ההתראות האלה יגיעו אליך גם לאחר סגירת האתר והדפדפן. כדי לשלוח אותן, כתובת ההתראות של הדפדפן שלך והעיר שלך נשמרות בשרת של Trtel, ונמחקות כשתכבה אותן."
  },
  "hi": {
   "kh": "ख़त्म का रिमाइंडर",
@@ -109,21 +109,21 @@
   "khD": "Jednom tjedno (ponedjeljak, 20:00): dokle ste stigli u cjelovitom učenju koje ste počeli slušati, a niste završili.",
   "khT": "Nastavite svoju hatmu",
   "khL": "Stigli ste do sure {s}",
-  "wpA": "Ove obavijesti stižu vam i nakon što zatvorite stranicu i preglednik. Kako bi bile poslane, adresa za obavijesti vašeg preglednika i vaš grad čuvaju se na poslužitelju Tartila i brišu se kada ih isključite."
+  "wpA": "Ove obavijesti stižu vam i nakon što zatvorite stranicu i preglednik. Kako bi bile poslane, adresa za obavijesti vašeg preglednika i vaš grad čuvaju se na poslužitelju Trtela i brišu se kada ih isključite."
  },
  "id": {
   "kh": "Pengingat khatam",
   "khD": "Seminggu sekali (Senin, pukul 20.00): sampai mana Anda dalam tilawah lengkap yang mulai Anda dengarkan dan belum selesai.",
   "khT": "Lanjutkan khatam Anda",
   "khL": "Anda sudah sampai di Surah {s}",
-  "wpA": "Notifikasi ini tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Tartil, lalu dihapus saat Anda menonaktifkannya."
+  "wpA": "Notifikasi ini tetap sampai meskipun situs dan browser sudah ditutup. Untuk mengirimnya, alamat notifikasi browser Anda dan kota Anda disimpan di server Trtel, lalu dihapus saat Anda menonaktifkannya."
  },
  "it": {
   "kh": "Promemoria della khatma",
   "khD": "Una volta a settimana (lunedì, ore 20): a che punto sei di una recitazione completa che hai iniziato ad ascoltare e non hai finito.",
   "khT": "Continua la tua khatma",
   "khL": "Sei arrivato alla sura {s}",
-  "wpA": "Queste notifiche ti raggiungono anche dopo aver chiuso il sito e il browser. Per inviarle, l’indirizzo di notifica del tuo browser e la tua città sono conservati sul server di Tartil e cancellati quando le disattivi."
+  "wpA": "Queste notifiche ti raggiungono anche dopo aver chiuso il sito e il browser. Per inviarle, l’indirizzo di notifica del tuo browser e la tua città sono conservati sul server di Trtel e cancellati quando le disattivi."
  },
  "ja": {
   "kh": "ハトムのリマインダー",
@@ -165,14 +165,14 @@
   "khD": "Seminggu sekali (Isnin, 8 malam): di mana anda berada dalam bacaan penuh yang anda mula dengar dan belum selesai.",
   "khT": "Teruskan khatam anda",
   "khL": "Anda telah sampai ke Surah {s}",
-  "wpA": "Pemberitahuan ini tetap sampai kepada anda walaupun laman dan pelayar telah ditutup. Untuk menghantarnya, alamat pemberitahuan pelayar anda dan bandar anda disimpan di pelayan Tartil, dan dipadam apabila anda mematikannya."
+  "wpA": "Pemberitahuan ini tetap sampai kepada anda walaupun laman dan pelayar telah ditutup. Untuk menghantarnya, alamat pemberitahuan pelayar anda dan bandar anda disimpan di pelayan Trtel, dan dipadam apabila anda mematikannya."
  },
  "nl": {
   "kh": "Khatma-herinnering",
   "khD": "Eén keer per week (maandag, 20.00 uur): waar je bent in een volledige recitatie die je bent gaan beluisteren en nog niet hebt afgemaakt.",
   "khT": "Ga verder met je khatma",
   "khL": "Je bent bij soera {s} aangekomen",
-  "wpA": "Deze meldingen bereiken je ook nadat je de site en de browser hebt gesloten. Om ze te versturen worden het meldingsadres van je browser en je stad bewaard op de server van Tartil, en verwijderd wanneer je ze uitzet."
+  "wpA": "Deze meldingen bereiken je ook nadat je de site en de browser hebt gesloten. Om ze te versturen worden het meldingsadres van je browser en je stad bewaard op de server van Trtel, en verwijderd wanneer je ze uitzet."
  },
  "ps": {
   "kh": "د ختم یادونه",
@@ -186,14 +186,14 @@
   "khD": "Uma vez por semana (segunda-feira, às 20h): onde você parou numa recitação completa que começou a ouvir e não terminou.",
   "khT": "Continue o seu khatm",
   "khL": "Você chegou à surata {s}",
-  "wpA": "Estas notificações chegam até você mesmo depois de fechar o site e o navegador. Para enviá-las, o endereço de notificação do seu navegador e a sua cidade ficam guardados no servidor do Tartil e são apagados quando você as desativa."
+  "wpA": "Estas notificações chegam até você mesmo depois de fechar o site e o navegador. Para enviá-las, o endereço de notificação do seu navegador e a sua cidade ficam guardados no servidor do Trtel e são apagados quando você as desativa."
  },
  "ro": {
   "kh": "Memento pentru hatm",
   "khD": "O dată pe săptămână (luni, ora 20): unde ați ajuns într-o recitare completă pe care ați început să o ascultați și nu ați terminat-o.",
   "khT": "Continuați-vă hatmul",
   "khL": "Ați ajuns la sura {s}",
-  "wpA": "Aceste notificări vă parvin chiar și după ce închideți site-ul și browserul. Pentru a fi trimise, adresa de notificare a browserului și orașul dvs. sunt păstrate pe serverul Tartil și șterse când le dezactivați."
+  "wpA": "Aceste notificări vă parvin chiar și după ce închideți site-ul și browserul. Pentru a fi trimise, adresa de notificare a browserului și orașul dvs. sunt păstrate pe serverul Trtel și șterse când le dezactivați."
  },
  "ru": {
   "kh": "Напоминание о хатме",
@@ -214,7 +214,7 @@
   "khD": "Një herë në javë (e hënë, ora 20:00): ku keni arritur në një këndim të plotë që keni nisur ta dëgjoni dhe nuk e keni përfunduar.",
   "khT": "Vazhdoni hatmen tuaj",
   "khL": "Keni arritur te sureja {s}",
-  "wpA": "Këto njoftime ju arrijnë edhe pasi të mbyllni faqen dhe shfletuesin. Për t’i dërguar, adresa e njoftimeve të shfletuesit tuaj dhe qyteti juaj ruhen në serverin e Tartilit dhe fshihen kur i çaktivizoni."
+  "wpA": "Këto njoftime ju arrijnë edhe pasi të mbyllni faqen dhe shfletuesin. Për t’i dërguar, adresa e njoftimeve të shfletuesit tuaj dhe qyteti juaj ruhen në serverin e Trtelit dhe fshihen kur i çaktivizoni."
  },
  "sr": {
   "kh": "Подсетник на хатму",
@@ -228,14 +228,14 @@
   "khD": "En gång i veckan (måndag kl. 20): var du är i en hel recitation som du har börjat lyssna på och inte avslutat.",
   "khT": "Fortsätt din khatm",
   "khL": "Du har kommit till sura {s}",
-  "wpA": "De här aviseringarna når dig även efter att du har stängt webbplatsen och webbläsaren. För att skicka dem sparas webbläsarens aviseringsadress och din stad på Tartils server, och raderas när du stänger av dem."
+  "wpA": "De här aviseringarna når dig även efter att du har stängt webbplatsen och webbläsaren. För att skicka dem sparas webbläsarens aviseringsadress och din stad på Trtels server, och raderas när du stänger av dem."
  },
  "sw": {
   "kh": "Kikumbusho cha khitma",
   "khD": "Mara moja kwa wiki (Jumatatu, saa 2 usiku): ulipofikia katika kisomo kamili ulichoanza kukisikiliza na hujakimaliza.",
   "khT": "Endelea na khitma yako",
   "khL": "Umefika Sura {s}",
-  "wpA": "Arifa hizi zitakufikia hata baada ya kufunga tovuti na kivinjari. Ili kuzituma, anwani ya arifa ya kivinjari chako na mji wako huhifadhiwa kwenye seva ya Tartil, na hufutwa unapozizima."
+  "wpA": "Arifa hizi zitakufikia hata baada ya kufunga tovuti na kivinjari. Ili kuzituma, anwani ya arifa ya kivinjari chako na mji wako huhifadhiwa kwenye seva ya Trtel, na hufutwa unapozizima."
  },
  "ta": {
   "kh": "கத்ம் நினைவூட்டல்",
@@ -263,14 +263,14 @@
   "khD": "Isang beses kada linggo (Lunes, 8 PM): kung hanggang saan ka na sa isang buong pagbigkas na sinimulan mong pakinggan at hindi pa natatapos.",
   "khT": "Ituloy ang iyong khatm",
   "khL": "Nakarating ka na sa Surah {s}",
-  "wpA": "Darating sa iyo ang mga notification na ito kahit isara mo ang site at ang browser. Para maipadala ang mga ito, iniimbak sa server ng Tartil ang notification address ng iyong browser at ang iyong lungsod, at binubura kapag pinatay mo ang mga ito."
+  "wpA": "Darating sa iyo ang mga notification na ito kahit isara mo ang site at ang browser. Para maipadala ang mga ito, iniimbak sa server ng Trtel ang notification address ng iyong browser at ang iyong lungsod, at binubura kapag pinatay mo ang mga ito."
  },
  "tr": {
   "kh": "Hatim hatırlatması",
   "khD": "Haftada bir (pazartesi, 20.00): dinlemeye başlayıp bitirmediğiniz tam bir kıraatte nereye kadar geldiğiniz.",
   "khT": "Hatminize devam edin",
   "khL": "{s} suresine ulaştınız",
-  "wpA": "Siteyi ve tarayıcıyı kapatsanız bile bu bildirimler size ulaşır. Gönderilebilmeleri için tarayıcınızın bildirim adresi ve şehriniz Tartil sunucusunda saklanır, bildirimleri kapattığınızda silinir."
+  "wpA": "Siteyi ve tarayıcıyı kapatsanız bile bu bildirimler size ulaşır. Gönderilebilmeleri için tarayıcınızın bildirim adresi ve şehriniz Trtel sunucusunda saklanır, bildirimleri kapattığınızda silinir."
  },
  "uk": {
   "kh": "Нагадування про хатм",
@@ -291,20 +291,20 @@
   "khD": "Haftada bir marta (dushanba, soat 20:00): tinglashni boshlab, tugatmagan to‘liq qiroatingizda qayergacha yetganingiz.",
   "khT": "Xatmingizni davom ettiring",
   "khL": "{s} surasiga yetdingiz",
-  "wpA": "Sayt va brauzerni yopsangiz ham bu bildirishnomalar sizga yetib boradi. Ularni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Tartil serverida saqlanadi va ularni o‘chirganingizda o‘chiriladi."
+  "wpA": "Sayt va brauzerni yopsangiz ham bu bildirishnomalar sizga yetib boradi. Ularni yuborish uchun brauzeringizning bildirishnoma manzili va shahringiz Trtel serverida saqlanadi va ularni o‘chirganingizda o‘chiriladi."
  },
  "vi": {
   "kh": "Nhắc nhở khatm",
   "khD": "Mỗi tuần một lần (thứ Hai, 20 giờ): bạn đã nghe đến đâu trong một bản đọc trọn bộ mà bạn bắt đầu nghe nhưng chưa xong.",
   "khT": "Tiếp tục khatm của bạn",
   "khL": "Bạn đã nghe đến Surah {s}",
-  "wpA": "Các thông báo này vẫn đến với bạn kể cả khi bạn đã đóng trang web và trình duyệt. Để gửi chúng, địa chỉ nhận thông báo của trình duyệt và thành phố của bạn được lưu trên máy chủ của Tartil, và bị xóa khi bạn tắt chúng."
+  "wpA": "Các thông báo này vẫn đến với bạn kể cả khi bạn đã đóng trang web và trình duyệt. Để gửi chúng, địa chỉ nhận thông báo của trình duyệt và thành phố của bạn được lưu trên máy chủ của Trtel, và bị xóa khi bạn tắt chúng."
  },
  "zh": {
   "kh": "通读提醒",
   "khD": "每周一次（周一晚上8点）：提醒您已开始收听但尚未听完的整部诵读进行到了哪里。",
   "khT": "继续您的通读",
   "khL": "您已听到{s}章",
-  "wpA": "即使关闭网站和浏览器，您也能收到这些通知。为发送通知，您浏览器的通知地址和所在城市会保存在Tartil服务器上，关闭通知时即被删除。"
+  "wpA": "即使关闭网站和浏览器，您也能收到这些通知。为发送通知，您浏览器的通知地址和所在城市会保存在Trtel服务器上，关闭通知时即被删除。"
  }
 }

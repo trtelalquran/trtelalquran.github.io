@@ -122,7 +122,7 @@ def map_replace(src, code, changes):
 
 
 # ---------------------------------------------------------------- المراجعة
-SYSTEM_A = """You are a senior native-speaker reviewer of the user-interface translations of "Tartil" (ترتيل, trtel.vip),
+SYSTEM_A = """You are a senior native-speaker reviewer of the user-interface translations of "Trtel" (ترتيل, trtel.vip),
 a free, ad-free Quran recitation website, Android app and 24-hour Quran radio, run as a charitable endowment (waqf).
 
 For each item you get the Arabic original ("ar", the authority), the English reference ("en", made from the Arabic) and the
@@ -139,7 +139,7 @@ Never translate, paraphrase or "correct" Quranic verses, hadith or dhikr/supplic
 Placeholders in the clip-publishing templates (cm*): {s} = surah name, {v} = a verse number or range, {r} = a male reciter's name.
 Return an empty "fixes" list when everything is fine. Write "issue" in English, one short sentence."""
 
-SYSTEM_B = """You are the independent second checker for proposed fixes to the UI translations of "Tartil" (ترتيل), a Quran
+SYSTEM_B = """You are the independent second checker for proposed fixes to the UI translations of "Trtel" (ترتيل), a Quran
 recitation website. For each item you get the Arabic original (the authority), the English reference, the current text,
 a proposed replacement and the reviewer's reason. Accept the proposal only if the current text really has the stated defect
 and the proposal fixes it without introducing a new problem; you may give an improved final text. Reject when the current

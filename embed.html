@@ -71,7 +71,7 @@ button{font:600 15px var(--body);border:0;border-radius:999px;background:var(--o
   code();
   if (L !== 'ar') fetch('i18n/trust/' + L + '.json').then(r => r.json()).then(d => {
     T = d; names[L] = d.eTitle; H.lang = L; H.dir = RTL.test(L) ? 'rtl' : 'ltr';
-    document.title = t('hTitle') + ' — Tartil';
+    document.title = t('hTitle') + ' — Trtel';
     document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
     code();
   }).catch(() => {});

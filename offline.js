@@ -57,7 +57,7 @@
     my: 'My downloads', offline: 'You are offline. Your downloads still work.', openMy: 'Open my downloads',
     quota: 'Storage is full. Remove some downloads and try again.', fail: 'Could not save “{t}”. We will retry later.', fileWait: 'Preparing the file…',
     delQ: 'Remove {n} recitations from your device?', delOne: 'Remove from device', mb: 'MB', gb: 'GB', nRec: '{n} recitations', done: '{n} recitations saved on your device',
-    pageLead: 'What you save here works without internet. Saving continues while any Tartil page is open, and resumes when you open one again.',
+    pageLead: 'What you save here works without internet. Saving continues while any Trtel page is open, and resumes when you open one again.',
     space: 'Downloads use {u}', free: 'Available for saving: about {f}', resume: 'Continue listening', savedH: 'Saved on your device', favH: 'Favourites',
     favEmpty: 'Tap ♡ next to any recitation on the reciter and surah pages to find it here.', favSave: 'Save favourites for offline',
     emptyH: 'Nothing saved yet', emptyD: 'Open a reciter, Mushaf or surah page and tap “Download” next to a recitation, or “Save all”.', dlW: 'Download', savedS: 'Saved', dlArch: 'Download the file from the Archive',
@@ -65,9 +65,9 @@
     waiting: '{n} waiting', errN: '{n} could not be saved', retry: 'Retry', play: 'Play', prev: 'Previous', next: 'Next',
     mushafH: 'Mushaf and tafsir', mushafD: 'The Mushaf pages, tafsir and search (about 9 MB), with the translation of meanings chosen for your language.',
     mushafBtn: 'Save the Mushaf for offline', mushafOk: 'The Mushaf is saved on your device', mushafP: 'Saving the Mushaf… {p}%', mushafGo: 'Open the Mushaf', mushafRe: 'Update',
-    installH: 'Install Tartil as an app', installD: 'Opens in its own window with an icon on your desktop or home screen, works offline, and gets every site update automatically.', installBtn: 'Install',
+    installH: 'Install Trtel as an app', installD: 'Opens in its own window with an icon on your desktop or home screen, works offline, and gets every site update automatically.', installBtn: 'Install',
     clearAll: 'Clear all downloads', clearQ: 'Clear all downloads from your device (saved recitations and the Mushaf)? This cannot be undone.',
-    radioNote: 'The live radio needs an internet connection.', live: 'Live radio', brand: 'Tartil'
+    radioNote: 'The live radio needs an internet connection.', live: 'Live radio', brand: 'Trtel'
   };
   let D = LG === 'ar' ? AR : Object.assign({}, EN, (window.TRL && window.TRL.o) || window.TRO || {});
   const T = (k, m) => String(D[k] ?? EN[k] ?? k).replace(/\{(\w+)\}/g, (x, n) => m && m[n] != null ? m[n] : '');
