@@ -40,6 +40,12 @@
       "main": true
     },
     {
+      "name": "بث تليجرام المباشر",
+      "en": "Telegram Live",
+      "url": "https://t.me/trtelalquran?livestream",
+      "icon": "telegram"
+    },
+    {
       "name": "تليجرام المرئية",
       "en": "Telegram (video)",
       "url": "https://t.me/trtelalquran",
