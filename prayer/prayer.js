@@ -10,6 +10,7 @@
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
     fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asrN: 'العصر', maghrib: 'المغرب', isha: 'العشاء', left: 'بقي {t}', ago: 'مضى {t}', hjNote: 'اليوم {d} بتقويم أم القرى، وتعديلك للتاريخ الهجري {n}', hjKeep: 'إبقاء', hjReset: 'إعادة إلى الصفر', fmtL: 'صيغة الوقت', hjL: 'تعديل التاريخ الهجري (بالأيام)', fmtAuto: 'تلقائي حسب الجهاز', h12: '12 ساعة (ص/م)', h24: '24 ساعة', locFail: 'تعذّر تحديد الموقع',
     dk: 'ومضة ذكر', dkD: 'أذكار قصيرة تظهر خلال اليوم وتختفي من تلقاء نفسها', dkRate: 'عدد المرات في اليوم', dkTr: 'نص الذكر', dkTrAr: 'عربي فقط', dkTrBoth: 'عربي مع المعنى',
+    dkF: 'الخط', dkBg: 'خلفية الذكر', dkClr: 'شفاف', dkMo: 'حركة الظهور', dkMoE: 'من الطرف', dkMoM: 'من الوسط', dkMoP: 'عادية', dkMk: 'لون التمييز', dkInk: 'لون النص', dkInkA: 'تلقائي', dkInkD: 'غامق', dkInkL: 'فاتح',
     kh: 'تذكير الختمة', khD: 'مرة في الأسبوع (الاثنين 8 مساءً): أين وصلت في مصحف بدأت الاستماع إليه ولم تكمله.', khT: 'أكمل ختمتك', khL: 'وصلت إلى سورة {s}',
     wpA: 'تصلك هذه الإشعارات ولو أغلقت الموقع والمتصفح. يُحفظ عنوان إشعارات متصفحك ومدينتك في خادم ترتيل لإرسالها، ويُحذف عند إيقافها.',
     ntDuck: "خفض صوت التلاوة عند الإشعارات", ntDuckD: "عند وصول إشعار ينخفض صوت التلاوة لحظات ثم يعود. وبدونه يبقى الصوت كما هو.", sndTone: "نغمة بلا اهتزاز", ncat: "نوع الإشعارات", ncatD: "التذكيرات تظهر حتى في وضع «عدم الإزعاج» إذا كان الجهاز يسمح بالتذكيرات، والإشعارات العادية لا تظهر فيه.", ncatR: "تذكيرات", ncatN: "إشعارات عادية",
@@ -27,6 +28,7 @@
     kh: 'Khatmah reminder', khD: 'Once a week (Monday, 8 PM): where you stopped in a full recitation you started listening to and have not finished.', khT: 'Continue your khatmah', khL: 'You reached Surah {s}',
     wpA: 'These notifications reach you even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send them, and deleted when you turn them off.',
     dk: 'A Moment of Dhikr', dkD: 'Short dhikr that appears during the day and disappears by itself', dkRate: 'Times per day', dkTr: 'Dhikr text', dkTrAr: 'Arabic only', dkTrBoth: 'Arabic with meaning',
+    dkF: 'Font', dkBg: 'Dhikr background', dkClr: 'Transparent', dkMo: 'Opening motion', dkMoE: 'From the edge', dkMoM: 'From the middle', dkMoP: 'Simple', dkMk: 'Highlight color', dkInk: 'Text color', dkInkA: 'Auto', dkInkD: 'Dark', dkInkL: 'Light',
     ntf: 'Prayer time alert', ntfOn: 'Notify at prayer time', nt: 'Notifications', ntPr: 'Prayer times', nowT: 'Time for {p} prayer', ntWeb: 'Notify at the adhan while the site is open', wp: 'Even when the site is closed', wpD: 'Get the adhan notification even after closing the site and the browser. Your browser’s notification address and your city are kept on the Tartil server to send it, and deleted when you turn this off.', wpIos: 'On iPhone, first add Tartil to your Home Screen:\n1. Tap the Share button ⬆️ at the bottom of Safari\n2. Choose “Add to Home Screen”\n3. Open Tartil from its new icon and turn on the notification', wpFail: 'Could not turn it on. Please try again.', ntBlk: 'Notifications are blocked for this site. You can allow them in your browser settings.', ntLive: 'Live notification before prayer', preW: 'Starts before the adhan by', ntEv: 'Occasions', ntEvD: 'Reminders for the start of Ramadan and its last ten nights, Eid al-Fitr, the first ten days of Dhul Hijjah, the Day of Arafah and Eid al-Adha, by moon sighting or the Umm al-Qura calendar, with the Hijri date adjustment in your settings.', ntGen: 'General notifications', ntGenD: 'A verse on the virtues of the Quran every Friday, an hour before the prayer, and on Thursday night after Isha a reminder to send blessings upon the Prophet ﷺ.', ntOnN: '{n} of 5 on', adMor: 'Morning adhkar', adEve: 'Evening adhkar', ntAdh: 'Morning and evening adhkar', ntAdhD: 'A reminder half an hour before sunrise and before Maghrib, removed after an hour and a half.', prs: 'Prayer time settings', snd: 'Alert', sndSound: 'Sound and vibration', sndVib: 'Vibration only', sndSil: 'Silent', nh: 'Virtues of the Quran, Ramadan and Eid notifications', ntDuck: "Lower recitation volume for notifications", ntDuckD: "When a notification arrives, the recitation gets quieter for a moment, then returns. When off, the volume stays as it is.", sndTone: "Sound without vibration", ncat: "Notification type", ncatD: "Reminders show even in Do Not Disturb if your device allows reminders; regular notifications don’t.", ncatR: "Reminders", ncatN: "Regular notifications", rm1: 'First prayer reminder', rm2: 'Second prayer reminder', rmD: 'Get ready for prayer, before the adhan by the time you choose', rmB: 'Before the adhan by', rmP: 'Prayers', rmT: 'Get ready for {p} prayer', rmL: '{t} left until {p}',
     pre: 'Live notification before prayer', off: 'Off', min: '{n} min', dis: 'Notification disappears after', note: 'Times are calculated on your device and may differ by a minute or two from your mosque timetable.',
     m_umm: 'Umm al-Qura (Saudi Arabia)', m_mwl: 'Muslim World League', m_egypt: 'Egyptian General Authority', m_karachi: 'University of Islamic Sciences, Karachi', m_dubai: 'Dubai',
@@ -233,6 +235,9 @@ html[data-v="mushaf"] .prl,html.mread .prl,html.embed .prl{display:none!importan
 .ntp .rpk input:checked+span{background:var(--rec);border-color:var(--rec);color:#fff}
 :root[data-theme="dark"] .ntp .rpk input:checked+span{background:var(--gold);border-color:var(--gold);color:#000}
 .ntp .rpk input:focus-visible+span{outline:2px solid var(--rec)}
+.ntp .rpk .dot{width:32px;height:32px;padding:0;border-radius:50%;vertical-align:middle}
+.ntp .rpk input:checked+.dot{background:var(--c);border-color:var(--c);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--rec)}:root[data-theme="dark"] .ntp .rpk input:checked+.dot{background:var(--c);border-color:var(--c);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
+.ntp .rpk .dot{background:var(--c)}.ntp .rpk.fn{display:grid;grid-template-columns:repeat(3,1fr)}.ntp .rpk.fn label{display:block}.ntp .rpk.fn span{display:flex;align-items:center;justify-content:center;height:44px;box-sizing:border-box;padding:0 6px;line-height:1;border-radius:12px;white-space:nowrap;overflow:hidden}
 .ntp .row.sub:has(+.rpk){border-bottom:0;padding-bottom:6px}
 .prdlg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .prdlg[hidden]{display:none}
@@ -534,6 +539,15 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     if (!P.dk) return g;
     g += '<label class="row sub"><span>' + esc(t('dkRate')) + '</span><select data-k="dkRate">' + DK_O.map(i => opt(i, i === 4 ? '48' : '\u200E' + DK_R[i].join('–'), dkR())).join('') + '</select></label>';
     if (!AR) g += '<label class="row sub"><span>' + esc(t('dkTr')) + '</span><select data-k="dkTr">' + opt(1, t('dkTrBoth'), P.dkTr === 0 || P.dkTr === false ? 0 : 1) + opt(0, t('dkTrAr'), P.dkTr === 0 || P.dkTr === false ? 0 : 1) + '</select></label>';
+    /* شكل الذكر كما في «ومضة ذكر» (المالك 2026-12-27)؛ أي تغيير يعرض معاينة */
+    dkCss();
+    const pick = (k, list, sel, cls) => '<div class="rpk' + (cls || '') + '" role="radiogroup" aria-label="' + esc(t(k)) + '">' + list.map(([v, s]) => '<label><input type="radio" name="' + k + '" data-k="' + k + '" value="' + v + '"' + (v === sel ? ' checked' : '') + (s[0] === '#' ? ' aria-label="' + (v + 1) + '"><span class="dot" style="--c:' + s + '">' : '><span' + (k === 'dkF' ? ' lang="ar" style="font-family:' + DK_F[v][0] + ';font-weight:' + DK_F[v][1] + ';font-size:' + 18 * DK_F[v][2] + 'px"' : '') + '>' + esc(s)) + '</span></label>').join('') + '</div>';
+    const head = k => '<div class="row sub"><span>' + esc(t(k)) + '</span></div>', L = dkLook();
+    g += head('dkF') + pick('dkF', DK_F.map((f, i) => [i, 'سبحان الله']), dkN('dkF', 9, 0), ' fn');
+    g += head('dkBg') + pick('dkBg', [[6, t('dkInkA')], [7, t('dkClr')]].concat([0, 1, 2, 3, 4, 5, 8].map(i => [i, DK_B[i]])), L.i);
+    if (L.i === 7) g += head('dkInk') + pick('dkInk', [[0, t('dkInkA')], [1, t('dkInkD')], [2, t('dkInkL')]], dkN('dkInk', 3, 0));
+    g += head('dkMk') + pick('dkMk', DK_M[L.dark ? 1 : 0].map((c, i) => [i, c]), dkN('dkMk', 4, 0));
+    g += head('dkMo') + pick('dkMo', [[0, t('dkMoE')], [1, t('dkMoM')], [2, t('dkMoP')]], dkN('dkMo', 3, 0));
     return g;
   }
   /* بندا التذكير قبل الصلاة: في التطبيق بخيار التنبيه، وفي المتصفح بلا خيار (والموقع مفتوح) */
@@ -574,7 +588,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         if (['notify', 'live', 'ev', 'gen', 'adh', 'r1', 'r2'].includes(k) && e.target.checked && NATIVE && NATIVE.prayerAsk) { try { NATIVE.prayerAsk(); } catch (x) {} }
         if (k === 'notify' && e.target.checked && WN && Notification.permission !== 'granted') { save(); return webAsk(); }
         if (['adh', 'we', 'wg', 'wk'].includes(k) && e.target.checked && !NATIVE && WN && Notification.permission !== 'granted') { save(); return webAsk(k); }
-        if (k === 'dk' && e.target.checked && !NATIVE) setTimeout(dkShow, 400);   // معاينة فورية عند التفعيل
+        if ((k === 'dk' ? e.target.checked : /^dk(F|Bg|Ink|Mk|Mo|Tr)$/.test(k)) && !NATIVE) { clearTimeout(dkPv); dkPv = setTimeout(() => dkShow(true), 400); }   // معاينة فورية عند التفعيل وعند تغيير الشكل
         if (['wp', 'we', 'wg', 'wk'].includes(k)) delete P.wpErr;
         if (k === 'wp') { save(); return wpSync(); }
         save();
@@ -890,13 +904,45 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     }
     waT = setTimeout(webAdh, Math.min(2147000000, Math.max(2000, w.nx - Date.now() + 500)));
   }
-  /* ومضة ذكر: إطار صغير بسطر الذكر أعلى الصفحة يختفي بعد 15 ثانية، واللون الأحمر يتحرك على الكتابة، ولغير العربية المعنى تحته.
+  /* ومضة ذكر: سطر الذكر على خلفيته أعلى الصفحة يختفي بعد 15 ثانية، ولون التمييز يتحرك على الكتابة، ولغير العربية المعنى تحته.
      إن كانت الصفحة في الخلفية والإشعارات مسموحة يظهر إشعارًا صامتًا. بلا ساعات هدوء (2026-12-11). النصوص تُجلب عند أول ظهور فقط.
      الصلاة على النبي ﷺ خارج العشوائي (2026-12-22): مرة كل يوم، وليلة الجمعة مرتين (من مغرب الخميس)، ونهارها مرتين، وتُضرب في 2 عند 11–17 وفي 3 عند 22–30 وفي 4 عند 48. لا تأتي مرتين متتاليتين، وبينهما ساعة ونصف (ساعة عند 48، و3 ساعات في غير الجمعة) على الأقل. */
   const DK_R = [[22, 30], [11, 17], [5, 8], , [48, 48]], DK_X = [3, 2, 1, , 4], DK_MS = 15000;
   /* P.dkRate رقم الخيار لا ترتيبه: 4 = كل نصف ساعة (2026-12-22)، و3 كان 2–3 وأُلغي فصار 5–8 */
   const DK_O = [4, 0, 1, 2], dkR = () => { const r = P.dkRate == null ? 1 : +P.dkRate; return r === 3 ? 2 : DK_O.includes(r) ? r : 1; };
-  let dkT = 0, dkD = null, dkEl = null, dkLast = -1;
+  let dkT = 0, dkD = null, dkEl = null, dkLast = -1, dkPv = 0;
+  /* الشكل من تطبيق «ومضة ذكر» (Dhikr.kt) بأرقامه: الخطوط [الاسم، الوزن، نسبة الحجم]، والخلفيات (6 تلقائي مع ثيم الموقع، 7 شفاف)، وألوان التمييز للفاتح والداكن */
+  const DK_F = [['Amiri', 700, 1], ["'El Messiri'", 700, 1], ['DkRuqaa', 700, 1], ['DkSchehera', 700, 1.05], ['DkLateef', 700, 1.35], ['DkNaskh', 700, 1], ['DkMarkazi', 700, 1.16], ['DkMarhey', 700, 0.9], ['DkRakkas', 400, 1.1]];
+  const DK_U = { DkRuqaa: 'aref-ruqaa-700', DkSchehera: 'scheherazade-new-700', DkLateef: 'lateef-700', DkNaskh: 'noto-naskh-arabic-700', DkMarkazi: 'markazi-text-700', DkMarhey: 'marhey-700', DkRakkas: 'rakkas-400' };
+  const DK_B = ['#ffffff', '#fff6e0', '#e4effc', '#e3f4ec', '#efe8fa', '#fce8ee', '', '', '#1d2624'];
+  const DK_M = [['#d81414', '#0b7a5b', '#1c5fcb', '#9a5b00'], ['#ff7b7b', '#5fe0b4', '#8cbbff', '#ffd978']];
+  const dkN = (k, n, d) => { const v = P[k] == null ? d : +P[k]; return v >= 0 && v < n ? v : d; };
+  function dkLook() {
+    const i = dkN('dkBg', 9, 6), site = document.documentElement.dataset.theme === 'dark', k = dkN('dkInk', 3, 0);
+    const dark = i === 8 || (i === 6 && site) || (i === 7 && (k ? k === 2 : site));
+    return { i, dark, bg: i === 6 ? 'var(--bg2,var(--bg,#fff))' : DK_B[i] || 'transparent', ink: i === 6 ? 'var(--ink,#333)' : i === 7 ? (dark ? '#fff' : '#1e1e1e') : dark ? '#f3f6f5' : '#2b2b2b', mark: DK_M[dark ? 1 : 0][dkN('dkMk', 4, 0)] };
+  }
+  /* الشفاف بلا لون، وما تحته يُموَّه قليلًا ليُقرأ الذكر فوق كتابة الصفحة.
+     الخطوط الستة والرقعة لا تُنزَّل إلا عند استعمالها أو فتح خياراتها */
+  function dkCss() {
+    if (document.getElementById('dkCss')) return;
+    const st = document.createElement('style'); st.id = 'dkCss'; st.textContent =
+      Object.keys(DK_U).map(k => '@font-face{font-family:' + k + ';font-weight:' + DK_U[k].slice(-3) + ';font-display:swap;src:url(' + B + 'fonts/' + DK_U[k] + ".woff2) format('woff2')}").join('') +
+      '.dkp{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:12px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:9px 16px;border-radius:12px;background:var(--dkb);box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer;text-align:center;overflow:hidden}' +
+      '.dkp.mid{inset-inline-start:0;inset-inline-end:0;margin-inline:auto;width:max-content}.dkp.clr{box-shadow:none;border-radius:0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent)}' +
+      '.dkp b{display:block;direction:rtl;white-space:nowrap;width:max-content;min-width:100%}.dkp b i{font-style:normal;background:linear-gradient(to left,var(--dkm) 50%,var(--dki) 50%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}' +
+      '.dkp.clr b,.dkp.clr small{filter:drop-shadow(0 0 1px var(--dkh)) drop-shadow(0 0 3px var(--dkh))}' +
+      '.dkp small{display:block;font-size:12.5px;line-height:1.5;color:var(--dki);opacity:.75;max-width:min(560px,calc(100vw - 56px));margin:5px auto 0}.dkp.clr small{opacity:1}';
+    document.head.appendChild(st);
+  }
+  /* الذكر في منتصف خلفيته بحدود حروفه وتشكيله الفعلية لا بمقاييس الخط */
+  function dkFit(b, text, font) {
+    try {
+      const x = document.createElement('canvas').getContext('2d'); x.font = font; x.direction = 'rtl';
+      const m = x.measureText(text), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent; if (!(a > 0)) return;
+      b.style.lineHeight = a + d + 'px'; b.style.marginTop = m.actualBoundingBoxAscent - a + 'px'; b.style.marginBottom = m.actualBoundingBoxDescent - d + 'px';
+    } catch (e) {}
+  }
   function webDhikr() {
     clearTimeout(dkT); dkT = 0;
     if (NATIVE || !P.dk) return;
@@ -922,32 +968,40 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     return Promise.all([j('adhkar/wamda.json'), AR ? null : j('adhkar/wamda/' + TRL.code + '.json').catch(() => null)])
       .then(([a, m]) => { dkD = { t: a.d.concat(a.q), nd: a.d.length, s: a.d.findIndex(x => x.startsWith('اللَّهُمَّ صَلِّ')), m: m ? m.d.concat(m.q) : [] }; return dkD; });
   }
-  function dkShow() {
+  function dkShow(sample) {   // sample: معاينة من الإعدادات، بذكر غير قرآني ليظهر أثر الخط، ولا تُحسب من نصيب الصلاة على النبي ﷺ
     if (NATIVE || !P.dk) return;
     dkLoad().then(D => {
       if (document.hidden && (!WN || Notification.permission !== 'granted')) return;
-      let i; if (D.s >= 0 && dkSalat(Date.now())) i = D.s; else do { i = Math.floor(Math.random() * D.t.length); } while (i === dkLast || i === D.s); dkLast = i;
+      let i; if (sample) i = 2; else if (D.s >= 0 && dkSalat(Date.now())) i = D.s; else do { i = Math.floor(Math.random() * D.t.length); } while (i === dkLast || i === D.s); dkLast = i;
       const text = D.t[i], mean = !AR && P.dkTr !== 0 && P.dkTr !== false ? (D.m[i] || '') : '';
       if (document.hidden) {
         try { const x = new Notification(text, { body: mean, tag: 'trtel-dhikr', silent: true, icon: B + 'icon-192.png', lang: 'ar', dir: 'rtl' }); x.onclick = () => { window.focus(); x.close(); }; setTimeout(() => x.close(), DK_MS); } catch (e) {}
         return;
       }
-      if (!document.getElementById('dkCss')) { const st = document.createElement('style'); st.id = 'dkCss'; st.textContent =
-        '.dkp{position:fixed;z-index:2147483000;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);box-sizing:border-box;padding:5px 14px;border:2px solid var(--gold,#c9a24b);border-radius:12px;background:var(--bg,#fff);box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer;text-align:center;overflow:hidden;animation:dkIn .35s ease}' +
-        '.dkp b{display:block;direction:rtl;white-space:nowrap;font:700 19px/1.9 Amiri,var(--display,serif);color:var(--ink,#333);width:max-content;min-width:100%}' +
-        '.dkp b.q{font:400 22px/1.9 Hafs,var(--display,serif)}' +
-        '.dkp b i{font-style:normal;background:linear-gradient(to left,#d81414 50%,var(--ink,#333) 50%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}' +
-        '.dkp small{display:block;font-size:12.5px;line-height:1.5;color:var(--mut,#666);max-width:min(560px,calc(100vw - 56px));margin:0 auto 2px}' +
-        '@keyframes dkIn{from{opacity:0;transform:translate(-50%,-12px)}to{opacity:1;transform:translateX(-50%)}}';
-        document.head.appendChild(st); }
-      if (dkEl) dkEl.remove();
-      const el = dkEl = document.createElement('div'); el.className = 'dkp'; el.setAttribute('role', 'status');
-      el.innerHTML = '<b' + (i >= D.nd ? ' class="q"' : '') + ' lang="ar"><i>' + esc(text) + '</i></b>' + (mean ? '<small dir="auto">' + esc(mean) + '</small>' : '');
-      const off = () => { if (dkEl === el) dkEl = null; el.remove(); };
-      el.onclick = off; document.body.appendChild(el); setTimeout(off, DK_MS);
-      const b = el.firstChild, ink = b.firstChild, over = b.scrollWidth - el.clientWidth + 28, tm = { duration: DK_MS * 0.85, delay: 400, fill: 'forwards', easing: 'linear' };
-      try { ink.animate([{ backgroundPositionX: '0%' }, { backgroundPositionX: '100%' }], tm);   // الأحمر من يمين السطر إلى يساره
-        if (over > 0) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(0)', offset: 0.25 }, { transform: 'translateX(' + over + 'px)' }], tm); } catch (e) {}
+      dkCss();
+      const L = dkLook(), q = i >= D.nd, F = q ? ['Hafs', 400, 1] : DK_F[dkN('dkF', 9, 0)], font = F[1] + ' ' + (q ? 22 : 19 * F[2]) + 'px ' + F[0] + ',Amiri,serif';
+      let ready = null; try { ready = document.fonts.load(font, text); } catch (e) {}
+      return Promise.race([ready, new Promise(r => setTimeout(r, 3000))]).catch(() => {}).then(() => {
+        if (document.hidden) return;
+        if (dkEl) dkEl.remove();
+        const el = dkEl = document.createElement('div'), mo = dkN('dkMo', 3, 0), rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+        el.className = 'dkp' + (mo === 1 ? ' mid' : '') + (L.i === 7 ? ' clr' : ''); el.setAttribute('role', 'status');
+        [['b', L.bg], ['i', L.ink], ['m', L.mark], ['h', L.dark ? 'rgba(0,0,0,.8)' : '#fff']].forEach(v => el.style.setProperty('--dk' + v[0], v[1]));
+        el.innerHTML = '<b lang="ar"><i>' + esc(text) + '</i></b>' + (mean ? '<small dir="auto">' + esc(mean) + '</small>' : '');
+        const b = el.firstChild, ink = b.firstChild; b.style.font = font; dkFit(b, text, font);
+        document.body.appendChild(el);
+        /* الظهور: ينفتح من طرف الصفحة (الأصل) أو من وسطه، أو يظهر بلا انفتاح؛ وينطوي كما انفتح. ومن طلب تقليل الحركة يظهر له عاديًا */
+        const plain = mo === 2 || matchMedia('(prefers-reduced-motion:reduce)').matches, S = '-16px';
+        const shut = plain ? { opacity: 0 } : { clipPath: mo === 1 ? 'inset(' + S + ' 50% round 12px)' : 'inset(' + S + (rtl ? ' ' + S + ' ' + S + ' 100%' : ' 100% ' + S + ' ' + S) + ' round 12px)' }, open = plain ? { opacity: 1 } : { clipPath: 'inset(' + S + ' ' + S + ' round 12px)' };
+        let gone = false;
+        const drop = () => { if (dkEl === el) dkEl = null; el.remove(); };
+        const off = () => { if (gone) return; gone = true; try { el.animate([open, shut], { duration: plain ? 200 : 450, easing: 'ease-in', fill: 'forwards' }).onfinish = drop; } catch (e) {} setTimeout(drop, 600); };
+        el.onclick = off; setTimeout(off, DK_MS - 450);
+        const over = b.scrollWidth - el.clientWidth + 32, tm = { duration: DK_MS * 0.8, delay: plain ? 400 : 900, fill: 'forwards', easing: 'linear' };
+        try { el.animate([shut, open], { duration: plain ? 350 : 800, easing: 'cubic-bezier(.2,.7,.3,1)' });
+          ink.animate([{ backgroundPositionX: '0%' }, { backgroundPositionX: '100%' }], tm);   // لون التمييز من يمين السطر إلى يساره
+          if (over > 0) b.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(0)', offset: 0.25 }, { transform: 'translateX(' + over + 'px)' }], tm); } catch (e) {}
+      });
     }).catch(() => {});
   }
   function start() { dimSw(); if (window.TrCmp) TrCmp(); draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); webNotify(); webAdh(); webDhikr(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);

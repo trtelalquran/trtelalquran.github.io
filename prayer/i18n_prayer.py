@@ -108,7 +108,7 @@ T9 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 K10 = ['dt']
 T10 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_set.json'), encoding='utf-8'))
 # ومضة ذكر في الموقع (2026-12-11): نصوصها من نصوص التطبيق المراجَعة، في i18n_dk.json
-K11 = ['dk', 'dkD', 'dkRate', 'dkTr', 'dkTrAr', 'dkTrBoth']
+K11 = ['dk', 'dkD', 'dkRate', 'dkTr', 'dkTrAr', 'dkTrBoth', 'dkF', 'dkBg', 'dkClr', 'dkMo', 'dkMoE', 'dkMoM', 'dkMoP', 'dkMk', 'dkInk', 'dkInkA', 'dkInkD', 'dkInkL']   # خيارات الشكل (2026-12-27)
 T11 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n_dk.json'), encoding='utf-8'))
 # تذكيرا ما قبل الصلاة (2026-12-10، ترجمة ثم مراجعة ثانية مستقلة): من i18n_rem.json
 K12 = ['rm1', 'rm2', 'rmD', 'rmB', 'rmP', 'rmT', 'rmL']
