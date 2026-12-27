@@ -7,6 +7,7 @@
 3. الترجمات الناقصة: عبر translate.py --check.
 4. جدول الإذاعة: تغيير المدد في playlist.json لا يزيح «يُتلى الآن» عن البث (radio_epoch.py، 2026-12-22).
 5. مصادر الصوت للتطبيقات: صيغة app/audio-sources.json وملف فعلي من كل مصدر (audio_sources.py، 2026-12-22).
+6. البيانات المفتوحة: data/v1 يطابق app/catalog.json (build_open_data.py، 2026-12-28).
 
 التشغيل: python .github/ai/prepublish.py [--quran mushaf/q] [--base origin/main] [--all] [--report r.md]
   --base  يفحص ما تغيّر عن هذا الفرع فقط (الافتراضي)، و--all يفحص كل الملفات.
@@ -226,6 +227,14 @@ def main():
         p = audio_sources.check(links=not a.no_links)
         probs += p
         notes.append('مصادر الصوت: ' + ('فيها خلل' if p else 'سليمة'))
+
+    # 6) البيانات المفتوحة تطابق فهرس المكتبة
+    if a.all or any(f.startswith('data/v1/') or f in ('app/catalog.json', 'app/i18n.json', 'build_open_data.py') for f in changed_files(a.base)):
+        sys.path.insert(0, os.getcwd())
+        import build_open_data
+        p = build_open_data.check()
+        probs += p
+        notes.append('البيانات المفتوحة: ' + ('فيها خلل' if p else 'مطابقة للفهرس'))
 
     lines = ['## فحص قبل النشر', '', ('✅ لا مشكلات' if not probs else f'❌ {len(probs)} مشكلة'), '']
     lines += ['- ' + p for p in probs]

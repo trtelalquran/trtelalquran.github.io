@@ -1,2 +1,5 @@
 /app/audio-sources.json
   Access-Control-Allow-Origin: *
+/data/v1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

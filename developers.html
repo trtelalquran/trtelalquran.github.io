@@ -1,0 +1,78 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>البيانات المفتوحة للمطورين — ترتيل</title><meta name="description" content="فهرس تلاوات ترتيل وروابط إذاعته متاح لكل مطور وباحث: ملفات JSON وCSV جاهزة، بلا مفتاح ولا تسجيل ولا مقابل."><link rel="canonical" href="https://trtel.vip/developers.html"><link rel="icon" href="logo512.jpg">
+<!-- صفحة البيانات المفتوحة (2026-12-28): الملفات في data/v1 يبنيها build_open_data.py. النصوص: العربية هنا، وبقية اللغات من i18n/trust/<code>.json
+     (المصدر i18n/trust.json وbuild_trust.py). بلا خطوط ولا سكربتات خارجية. -->
+<script>/* ثيم الموقع: من الصفحة الأم داخل التبويب، أو من اختيار الزائر (نفس مفاتيح الموقع) */
+(function(){var d=document.documentElement,t;try{var p=parent!==window&&parent.document.documentElement;
+  if(p){d.classList.add('inf');if(p.dataset.theme)d.dataset.theme=p.dataset.theme;if(p.dataset.skin)d.dataset.skin=p.dataset.skin;return;}
+  t=localStorage.getItem('theme')||(localStorage.getItem('prayer')?'paper':'dark');}catch(e){t='dark';}
+  d.dataset.theme=t==='dark'||t==='black'?'dark':'light';if(t==='blue'||t==='black')d.dataset.skin=t;})();
+</script>
+<link href="/fonts/fonts.css?v=20261220" rel="stylesheet"><link href="doc.css?v=1" rel="stylesheet">
+<style>pre{direction:ltr;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;font:13px/1.7 ui-monospace,Consolas,monospace;margin:.6em 0}
+code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}ul.f{list-style:none;padding:0}ul.f li{margin:.7em 0}</style></head><body><main>
+<nav class="top"><a href="./" data-t="tHome">الصفحة الرئيسية</a><a href="trust.html" data-t="tTitle">الثقة والحالة</a></nav>
+<h1 data-t="dTitle">البيانات المفتوحة للمطورين</h1>
+<p data-t="dLead">فهرس تلاوات ترتيل وروابط إذاعته متاح لكل مطور وباحث: ملفات JSON وCSV جاهزة، بلا مفتاح ولا تسجيل ولا مقابل.</p>
+<p class="m" id="cnt" hidden></p>
+<section><h2 data-t="dFilesH">الملفات</h2>
+<p><code class="ltr">https://trtel.vip/data/v1/</code></p>
+<ul class="f">
+<li><code class="ltr"><a href="data/v1/index.json">index.json</a></code><br><span data-t="dF0">البداية: الإصدار والرخصة وعناوين الصوت وأسماء بقية الملفات.</span></li>
+<li><code class="ltr"><a href="data/v1/reciters.json">reciters.json</a></code><br><span data-t="dF1">القرّاء وعدد تلاوات كل منهم.</span></li>
+<li><code class="ltr"><a href="data/v1/collections.json">collections.json</a></code><br><span data-t="dF2">المصاحف وسنوات التراويح ومجموعات القرّاء.</span></li>
+<li><code class="ltr"><a href="data/v1/collections/tarawih-1447.json">collections/{id}.json</a></code><br><span data-t="dF3">تلاوات مجموعة واحدة، ومعرّفها من الملف السابق.</span></li>
+<li><code class="ltr"><a href="data/v1/surahs/18.json">surahs/{n}.json</a></code><br><span data-t="dF4">كل تلاوات السورة من كل القرّاء، والرقم من 1 إلى 114.</span></li>
+<li><code class="ltr"><a href="data/v1/recitations.json">recitations.json</a> · <a href="data/v1/recitations.csv">recitations.csv</a></code><br><span data-t="dF5">الفهرس كاملًا في ملف واحد.</span></li>
+<li><code class="ltr"><a href="data/v1/radio.json">radio.json</a></code><br><span data-t="dF6">روابط الإذاعة المباشرة، ولغات إذاعة معاني القرآن.</span></li>
+</ul></section>
+<section><h2 data-t="dUseH">طريقة الاستخدام</h2>
+<pre>const base = 'https://trtel.vip/data/v1/';
+const s = await (await fetch(base + 'surahs/18.json')).json();
+const r = s.recitations.find(x =&gt; x.kind === 'tarawih' &amp;&amp; x.year_h === 1440);
+const audio = new Audio();
+let i = 0;
+audio.onerror = () =&gt; { if (++i &lt; s.audio_bases.length) play(); };
+function play() { audio.src = s.audio_bases[i] + r.path; audio.play(); }</pre><ul>
+<li data-t="dU1">رابط الصوت هو عنوان من audio_bases يليه path. ابدأ بالعنوان الأول، وإن تعذّر فالثاني.</li>
+<li data-t="dU2">الحقل segments فيه السور والآيات التي في التسجيل. وما لا يُعرف محتواه بدقة تجد له البداية فقط، أو البداية والنهاية، ولا يظهر في ملفات السور.</li>
+<li data-t="dU3">المدة duration بالثواني، وyear_h السنة الهجرية، وriwaya الرواية إن ذُكرت في اسم التسجيل.</li>
+<li data-t="dU4">المعرّفات ثابتة، ولا نحذف حقلًا من الإصدار v1. تتحدث الملفات مع كل إضافة إلى المكتبة، فاحفظ نسخة عندك بدل طلبها مع كل زيارة.</li>
+</ul></section>
+<!--mcp:start (يُظهره طلب الموصل بعد أن يعمل)
+<section id="mcp"><h2 data-t="dMH">الموصل للمساعدات الذكية (MCP)</h2>
+<p data-t="dM1">يتيح لمساعدك الذكي البحث في التلاوات وإعطاءك روابط الاستماع. هذا رابطه:</p>
+<pre>https://trtel.vip/mcp</pre>
+<p data-t="dM2">في Claude: افتح صفحة الموصلات (Connectors)، ثم أضف موصلًا مخصصًا (Add custom connector)، والصق الرابط. لا يحتاج تسجيل دخول.</p>
+<p data-t="dM3">ثم اسأله مثلًا: أعطني سورة الكهف من تراويح المسجد النبوي 1440هـ.</p>
+<p class="m" data-t="dM4">الموصل للقراءة فقط، ولا يحفظ أسئلتك. ولا يعطي نص الآيات ولا تفسيرها، فخذهما من مصادرهما المعتمدة.</p></section>
+mcp:end-->
+<section><h2 data-t="dLicH">الرخصة والحقوق</h2><ul>
+<li><span data-t="dL1">الفهرس برخصة CC BY 4.0: استخدمه كما تشاء، مع ذكر ترتيل ورابط trtel.vip.</span> <a class="ltr" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+<li data-t="dL2">التسجيلات الصوتية حقوقها لأصحابها، ولا تشملها هذه الرخصة. روابطها للاستماع، بلا تعديل في الصوت.</li>
+<li><span data-t="dL3">تسجيلات معاني القرآن من QuranEnc.com وبشروطها: بلا تعديل، مع ذكر الناشر والمصدر ورقم الإصدار.</span> <a class="ltr" href="https://quranenc.com/en/home/api">quranenc.com</a></li>
+<li><span data-t="dL4">لطلب إزالة تسجيل أو تصحيح خطأ، راسلنا على:</span> <a class="ltr" href="mailto:info@trtel.vip">info@trtel.vip</a></li>
+</ul></section>
+</main>
+<script>
+(() => {
+  const RTL = /^(ar|fa|ur|ps|he|ku|ug|prs)$/, $ = id => document.getElementById(id);
+  let L = 'ar', T = {}, D = null;
+  try { L = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || ((document.referrer.match(/^https?:\/\/[^/]+\/([a-z]{2,3})\//) || [])[1]) || 'ar').replace(/[^a-z]/g, '') || 'ar'; } catch (e) {}
+  const loc = () => L === 'ar' ? 'ar-u-nu-latn' : L;
+  function apply() {
+    document.documentElement.lang = L; document.documentElement.dir = RTL.test(L) ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t]) e.textContent = T[e.dataset.t]; });
+    if (T.dTitle) document.title = T.dTitle + ' — ' + (L === 'ar' ? 'ترتيل' : 'Trtel');
+    if (!D || !T.dCount) return;
+    const n = x => x.toLocaleString(loc()), c = D.counts;
+    let d = D.updated.slice(0, 10);
+    try { d = new Date(D.updated).toLocaleDateString(L === 'ar' ? 'ar-u-ca-gregory-nu-latn' : L, { dateStyle: 'medium' }); } catch (e) {}
+    $('cnt').textContent = T.dCount.replace('{n}', n(c.recitations)).replace('{c}', n(c.collections)).replace('{h}', n(c.hours)).replace('{d}', d);
+    $('cnt').hidden = false;
+  }
+  fetch('i18n/trust/' + L + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : (L = 'en', fetch('i18n/trust/en.json').then(r => r.json()))).then(d => { T = d; apply(); }).catch(() => {});
+  fetch('data/v1/index.json').then(r => r.json()).then(d => { D = d; apply(); }).catch(() => {});
+})();
+</script>
+</body></html>
