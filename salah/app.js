@@ -41,29 +41,51 @@
   // القسم: كبار أو صغار (يختاره المستخدم أول مرة ويغيّره من الإعدادات). المحتوى واحد، والرسوم والألوان تختلف
   const isKid = () => store.get('aud', '') === 'kid';
 
-  // ما لا يتوفر بلغة المستخدم (الكتاب والأحاديث والأحكام ومعاني الأذكار): سطر ينبّه، والنص الرسمي بالعربية أو الإنجليزية
-  // باختياره هو، ويُحفظ لبقية المواضع، والضغط على المختار يلغيه (طلب المالك 2026-12-24)
-  // لغة بلا ترجمة رسمية للأحاديث تبدأ بأقرب لغة لأهلها بدل العربية والإنجليزية (طلب المالك 2026-12-24)
-  const NEAR = { hr: 'bs', kk: 'ru', he: 'ar' };
-  let X = null;
-  async function loadAlt() {
-    const l = store.get('alt', NEAR[C.lang] || '');
-    X = null;
-    if (!l || l === C.lang || C.lang === 'ar' || C.lang === 'en') return;
-    try { const [c, b, h] = await Promise.all(['', 'book/', 'hadith/'].map((d) => getJSON('content/' + d + l + '.json'))); X = { C: c, B: b, H: h }; } catch (e) { X = null; }
+  // ما لا يتوفر بلغة المستخدم (الكتاب والأحاديث والأحكام ومعاني الأذكار): سطر ينبّه، والنص الرسمي بالعربية
+  // افتراضيًا وزر يحوّله إلى الإنجليزية، ويُحفظ الاختيار لبقية المواضع (طلب المالك 2026-12-27)
+  // وزر ثالث بأقرب لغة أو لغة البلد، يظهر فقط حيث يوجد فيها الناقص نفسه (طلب المالك 2026-12-27)
+  const NEAR = { hr: 'bs', sr: 'bs', mk: 'bs', kk: 'ru', uz: 'ru', bg: 'ru', az: 'tr', ms: 'id', pt: 'es', it: 'es', ps: 'fa', hi: 'ur', te: 'ur' };
+  // لغة بلا أي ترجمة رسمية للأحاديث تبدأ بأقرب لغة لأهلها (طلب المالك 2026-12-24)
+  const START = { hr: 'bs', kk: 'ru' };
+  // X اللغة البديلة المختارة، وN أقرب لغة، وAR العربية لما ينقص المختارة نفسها
+  let X = null, N = null, AR = null;
+  async function pack(l) {
+    try {
+      const [c, b, h] = await Promise.all(['', 'book/', 'hadith/'].map((d) => getJSON('content/' + d + l + '.json').catch((e) => { if (d) return null; throw e; })));
+      return { C: c, B: b, H: h || {} };
+    } catch (e) { return null; }
   }
-  const altBar = (on, langs) => (on ? `<div class="alt"><span>${esc(ui('no_lang'))}</span><div class="seg">${(langs || [...new Set([NEAR[C.lang] || 'ar', 'ar', 'en'])]).map((l) =>
-    `<button data-alt="${l}" lang="${l}" class="${X && X.C.lang === l ? 'on' : ''}" aria-pressed="${!!(X && X.C.lang === l)}">${esc((window.__langNames || {})[l] || l)}</button>`).join('')}</div></div>` : '');
-  const inAlt = (html) => (html ? `<div class="altx" lang="${X.C.lang}" dir="${X.C.dir}">${html}</div>` : '');
-  // نص من لغة المستخدم، وإلا فمن اللغة المختارة
-  const hOf = (id) => (H && H[id] ? { h: H[id], u: ui } : X && X.H[id] ? { h: X.H[id], u: xui, x: 1 } : null);
-  const xui = (k) => (X.C.ui[k] || k);
-  const ahk = () => (C.ahkam ? { A: C.ahkam, u: ui, dir: '' } : X ? { A: X.C.ahkam, u: xui, x: 1, dir: ` lang="${X.C.lang}" dir="${X.C.dir}"` } : null);
-  // معنى الذكر: لا يوجد إلا بالإنجليزية (العربية لا تحتاجه)
-  const noMean = (say) => C.lang !== 'ar' && store.get('m', true) && (say || []).some((k) => { const t = (C.dhikr || {})[k] || {}; return !t.m && !t.ayat && k !== 'amin'; });
+  async function loadAlt() {
+    X = N = AR = null;
+    if (C.lang === 'ar' || C.lang === 'en') return;
+    const near = NEAR[C.lang], ok = ['ar', 'en', near];
+    let l = store.get('alt', '');
+    // اختيار محفوظ من لغة سابقة لا يُعرض لهذه اللغة
+    if (!ok.includes(l) || l === C.lang) l = START[C.lang] || 'ar';
+    [AR, N, X] = await Promise.all([pack('ar'), near ? pack(near) : null, l === 'en' ? pack('en') : null]);
+    X = X || (l === near && N) || AR;
+  }
+  // المصدر البديل الذي فيه المطلوب: المختار أولًا ثم العربية
+  const from = (has) => [X, AR].find((p) => p && has(p)) || null;
+  const altBar = (on, has) => {
+    if (!on) return '';
+    const cur = from(has), l = cur && cur.C.lang, near = N && has(N) ? N.C.lang : '';
+    return `<div class="alt"><span>${esc(ui('no_lang'))}</span><div class="seg">${[...new Set([near, 'ar', 'en'])].filter(Boolean).map((k) =>
+      `<button data-alt="${k}" lang="${k}" class="${l === k ? 'on' : ''}" aria-pressed="${l === k}">${esc((window.__langNames || {})[k] || k)}</button>`).join('')}</div></div>`;
+  };
+  const at = (p) => (p ? ` lang="${p.C.lang}" dir="${p.C.dir}"` : '');
+  const inAlt = (p, html) => (html ? `<div class="altx"${at(p)}>${html}</div>` : '');
+  const xui = (p) => (k) => (p.C.ui[k] || k);
+  const hasH = (id) => (p) => !!p.H[id], hasA = (p) => !!p.C.ahkam;
+  // نص من لغة المستخدم، وإلا فمن اللغة البديلة (x)
+  const hOf = (id) => { if (H && H[id]) return { h: H[id], u: ui }; const p = from(hasH(id)); return p && { h: p.H[id], u: xui(p), x: p }; };
+  const ahk = () => { if (C.ahkam) return { A: C.ahkam, u: ui, dir: '' }; const p = from(hasA); return p && { A: p.C.ahkam, u: xui(p), x: p, dir: at(p) }; };
+  // معنى الذكر ناقص بلغة المستخدم: يكفي الذكر العربي نفسه، أو معناه باللغة البديلة إن اختارها
+  const noMean = (say) => (C.lang !== 'ar' && store.get('m', true) ? (say || []).filter((k) => { const t = (C.dhikr || {})[k] || {}; return !t.m && !t.ayat && k !== 'amin'; }) : []);
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-alt]'); if (!b) return;
-    store.set('alt', X && X.C.lang === b.dataset.alt ? '' : b.dataset.alt);
+    if (b.classList.contains('on')) return;
+    store.set('alt', b.dataset.alt);
     await loadAlt(); const y = window.scrollY; render(); window.scrollTo(0, y);
   });
 
@@ -89,8 +111,8 @@
     const showTr = store.get('tr', C.lang !== 'ar');
     const showM = store.get('m', C.lang !== 'ar');
     const trs = showTr && C.lang !== 'ar' ? t.tr : null;
-    const am = !t.m && X && X.C.lang === 'en' && (X.C.dhikr[key] || {}).m;
-    const m = showM && C.lang !== 'ar' && (t.m || am) ? `<div class="m"${am ? ' lang="en" dir="ltr"' : ''}>${esc(t.m || am)}</div>` : '';
+    const am = !t.m && X && ((X.C.dhikr || {})[key] || {}).m;
+    const m = showM && C.lang !== 'ar' && (t.m || am) ? `<div class="m"${am ? at(X) : ''}>${esc(t.m || am)}</div>` : '';
     const play = a.audio ? `<button class="play" data-audio="${esc(a.audio)}" aria-label="${esc(ui('play'))}">▶</button>` : '';
     if (Array.isArray(a.ar)) {
       // آيات: كل آية في سطر مع رقمها ونطقها، والبسملة منفصلة في غير الفاتحة
@@ -112,21 +134,22 @@
 
   // نص الكتاب حرفيًا تحت الخطوة (مطويّ)، مع اسم الكتاب ومصدر الترجمة
   function bookBlock(ref) {
-    if (!ref || !ref.length || !(B || X)) return '';
-    const b = B || X.B, u = B ? ui : xui;
+    const p = B ? null : from((q) => !!q.B);
+    if (!ref || !ref.length || !(B || p)) return '';
+    const b = B || p.B, u = B ? ui : xui(p);
     const body = ref.map((n) => `<p><b class="pn">${n}</b> ${esc(b.points[n] || '')}</p>`).join('');
     const out = `<details class="book"><summary>${esc(u('from_book'))}: «${esc(b.title)}»</summary>${body}
       <div class="bsrc">${esc(u('book_by'))} · ${esc(u('book_src'))}</div></details>`;
-    return B ? out : inAlt(out);
+    return B ? out : inAlt(p, out);
   }
 
   // فروض الوضوء من «الدروس المهمة» لابن باز حرفيًا
   function wuduBlock(on) {
-    const w = on && (C.wudu_lesson || (X && X.C.wudu_lesson)); if (!w) return '';
-    const u = C.wudu_lesson ? ui : xui;
+    const p = C.wudu_lesson ? null : from((q) => !!q.C.wudu_lesson), w = on && (C.wudu_lesson || (p && p.C.wudu_lesson)); if (!w) return '';
+    const u = p ? xui(p) : ui;
     const out = `<details class="book"><summary>${esc(u('from_book'))}: «${esc(w.title)}»</summary><p><b>${esc(w.head)}</b></p><p>${esc(w.text)}</p>
       <div class="bsrc">${esc(u('book_by'))}</div></details>`;
-    return C.wudu_lesson ? out : inAlt(out);
+    return p ? inAlt(p, out) : out;
   }
 
   function hadithBlock(id) {
@@ -135,12 +158,16 @@
     const ex = h.e ? `<details class="ex"><summary>${esc(u('explain'))}</summary>${h.e.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join('')}</details>` : '';
     const out = `<details class="book"><summary>${esc(u('from_hadith'))}</summary><p>${esc(h.t)}</p>
       <div class="bsrc">${esc(h.a)} · ${esc(h.g)}</div>${ex}<div class="bsrc">${esc(u('hadith_src'))}</div></details>`;
-    return f.x ? inAlt(out) : out;
+    return f.x ? inAlt(f.x, out) : out;
   }
-  // سطر واحد لكل خطوة مهما تعدد الناقص فيها؛ وإن نقص معنى الذكر وحده فالإنجليزية فقط
+  // سطر واحد لكل خطوة مهما تعدد الناقص فيها
   function stepAlt(s) {
-    const txt = (s.ref && s.ref.length && !B) || (s.hadith && !(H && H[s.hadith])) || (s.wl && !C.wudu_lesson);
-    return altBar(txt || noMean(s.say), txt ? null : ['en']);
+    const need = noMean(s.say).map((k) => (p) => !!((p.C.dhikr || {})[k] || {}).m);
+    if (s.ref && s.ref.length && !B) need.push((p) => !!p.B);
+    if (s.hadith && !(H && H[s.hadith])) need.push(hasH(s.hadith));
+    if (s.wl && !C.wudu_lesson) need.push((p) => !!p.C.wudu_lesson);
+    // معنى الذكر بالعربية هو الذكر نفسه، فالعربية متاحة دائمًا
+    return altBar(need.length, (p) => p === AR || need.some((f) => f(p)));
   }
 
   // ---------- الشاشات ----------
@@ -181,7 +208,7 @@
     const ex = full && h.e ? `<details class="ex"><summary>${esc(u('explain'))}</summary>${h.e.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join('')}</details>` : '';
     const out = `<article class="hq">${icon('quote')}<p class="hq-t">${hq(h.t)}</p>
       <div class="chips"><span class="chip">${esc(h.a)}</span><span class="chip ok">${esc(h.g)}</span>${shareBtn(id === C.arkan ? 'p' : 'h', id)}</div>${ex}</article>`;
-    return x ? inAlt(out) : out;
+    return x ? inAlt(x, out) : out;
   }
   // ---------- المشاركة نصًا أو صورة (2026-12-23) ----------
   const shareBtn = (kind, id) => `<button class="share" data-share="${kind}:${id}">${icon('share')}<span>${esc(ui('share'))}</span></button>`;
@@ -191,10 +218,10 @@
   function shareData(key) {
     const [kind, id] = key.split(':');
     // لغة النص المشارك كله واحدة: لغة المستخدم، أو البديلة إن كان النص منها
-    if (kind === 'h') { const f = hOf(id); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('fadl'), big: 1, paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
-    if (kind === 'p') { const f = hOf(C.arkan); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? X.C.dir : C.dir, title: u('arkan'), paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
+    if (kind === 'h') { const f = hOf(id); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? f.x.C.dir : C.dir, title: u('fadl'), big: 1, paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
+    if (kind === 'p') { const f = hOf(C.arkan); if (!f) return null; const { h, u } = f; return { u, dir: f.x ? f.x.C.dir : C.dir, title: u('arkan'), paras: [h.t], items: [], after: [], src: [h.a + ' · ' + h.g, u('hadith_from')] }; }
     const f = ahk(), A = f && f.A, L = A && A.lessons[id], ui = f && f.u;
-    return L && { u: ui, dir: f.x ? X.C.dir : C.dir, title: L.t, paras: [L.lead], items: L.items, after: L.more || [], src: [ui('from_book') + ': «' + A.title + '»', ui('book_by')] };
+    return L && { u: ui, dir: f.x ? f.x.C.dir : C.dir, title: L.t, paras: [L.lead], items: L.items, after: L.more || [], src: [ui('from_book') + ': «' + A.title + '»', ui('book_by')] };
   }
   function shareAsText(d) {
     const out = [];
@@ -288,10 +315,10 @@
       out += secHead(ui('fadl'), '#/fadl') + `<div data-go="#/fadl" class="tap">${hadithCard(id, false)}</div>`;
     } else {
       const id = C.fadl[Math.floor(Date.now() / 864e5) % C.fadl.length];
-      out += secHead(ui('fadl'), X ? '#/fadl' : '') + altBar(true) + (X ? `<div data-go="#/fadl" class="tap">${hadithCard(id, false)}</div>` : '');
+      out += secHead(ui('fadl'), X ? '#/fadl' : '') + altBar(true, hasH(id)) + (X ? `<div data-go="#/fadl" class="tap">${hadithCard(id, false)}</div>` : '');
     }
     const f = ahk(), A = f && f.A;
-    out += secHead(ui('ahkam'), A ? '#/ahkam' : '') + altBar(!C.ahkam);
+    out += secHead(ui('ahkam'), A ? '#/ahkam' : '') + altBar(!C.ahkam, hasA);
     if (A) out += `<div class="tiles scroll"${f.dir}>${A.groups.flatMap((g) => g.ids).map((id) => tile(id)).join('')}</div>`;
     return out;
   }
@@ -300,9 +327,9 @@
   // ترتيب الأركان وعبارة الحج على لفظ الحديث: الصوم قبل الحج، والحج لمن استطاع إليه سبيلًا. #/arkan/islam أو iman يفتح على قسمه
   function arkan(g) {
     setBar(ui('arkan'), true);
-    const f = hOf(C.arkan), dir = f && f.x ? ` lang="${X.C.lang}" dir="${X.C.dir}"` : '';
+    const f = hOf(C.arkan), dir = f ? at(f.x) : '';
     const list = (k, ids, pre) => `<div id="g-${k}">${secHead(ui('arkan_' + k))}<ol class="rules arkan">${ids.map((i) => `<li><i>${i}</i><span><b>${esc(ui(pre + i))}</b></span></li>`).join('')}</ol></div>`;
-    view.innerHTML = `${list('islam', RUKN, 'rukn')}${list('iman', IMAN, 'iman')}<div class="sec"></div>${altBar(!(H && H[C.arkan]))}${f ? hadithCard(C.arkan, false) : ''}
+    view.innerHTML = `${list('islam', RUKN, 'rukn')}${list('iman', IMAN, 'iman')}<div class="sec"></div>${altBar(!(H && H[C.arkan]), hasH(C.arkan))}${f ? hadithCard(C.arkan, false) : ''}
       ${f ? `${secHead(f.u('explain'))}<div${dir}>${f.h.e.split(/\n+/).filter((p) => p.trim()).map((p) => `<p class="rule-more">${esc(p.trim())}</p>`).join('')}</div>` : ''}
       <div class="srcnote">${esc(ui('hadith_src'))}</div>`;
     const el = g && document.getElementById('g-' + g);
@@ -311,10 +338,10 @@
   function fadl() {
     setBar(ui('fadl'), true);
     const own = fadlIds(), rest = C.fadl.filter((id) => !own.includes(id));
-    view.innerHTML = `<p class="lead">${esc(ui('fadl_sub'))}</p>${fadlIds().map((id) => hadithCard(id, true)).join('')}${altBar(rest.length)}${X ? rest.map((id) => hadithCard(id, true)).join('') : ''}<div class="srcnote">${esc(ui('hadith_src'))}</div>`;
+    view.innerHTML = `<p class="lead">${esc(ui('fadl_sub'))}</p>${fadlIds().map((id) => hadithCard(id, true)).join('')}${altBar(rest.length, (p) => rest.some((id) => p.H[id]))}${X ? rest.map((id) => hadithCard(id, true)).join('') : ''}<div class="srcnote">${esc(ui('hadith_src'))}</div>`;
   }
   function ahkam(id) {
-    const f = ahk(), A = f && f.A, bar = altBar(!C.ahkam);
+    const f = ahk(), A = f && f.A, bar = altBar(!C.ahkam, hasA);
     if (!A) { setBar(ui('ahkam'), true); view.innerHTML = `<p class="lead">${esc(ui('ahkam_sub'))}</p>${bar}`; return; }
     const u = f.u;
     const L = id && A.lessons[id];
@@ -410,6 +437,22 @@
 
   // علامة إعادة الحركة في زاوية الرسمة المتحركة؛ الضغط على الرسمة يعيدها من أولها
   const REPLAY = '<svg class="rp" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.100M5 4.500v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // سماع شرح الخطوة: تسجيل عربي داخل التطبيق لكل اللغات، وبلغة المستخدم بصوت جهازه إن كان مثبتًا فيه (2026-12-27).
+  // الزران باسمي اللغتين حتى يختار من يفهم العربية ما يناسبه
+  function voiceBar(kind, i, d) {
+    const names = window.__langNames || {};
+    const own = C.lang !== 'ar' && hasVoice(C.lang) ? `<button class="play v" data-say="${esc(d)}" aria-label="${esc(ui('play') + ' ' + (names[C.lang] || C.name))}"><i>▶</i> ${esc(names[C.lang] || C.name)}</button>` : '';
+    return `<div class="voice">${own}<button class="play v" data-audio="audio/ar/${kind}-${i + 1}.mp3" aria-label="${esc(ui('play'))}${C.lang === 'ar' ? '' : ' العربية'}"><i>▶</i> ${C.lang === 'ar' ? esc(ui('play')) : '<span lang="ar">العربية</span>'}</button></div>`;
+  }
+  function hasVoice(l) { try { return !!(window.SalahApp && SalahApp.hasVoice && SalahApp.hasVoice(l)); } catch (e) { return false; } }
+  // صوت الجهاز يجهز بعد فتح الدرس بلحظات، فيُضاف زره وحده بلا إعادة رسم الصفحة
+  window.onVoiceReady = () => {
+    const p = location.hash.replace(/^#\/?/, '').split('/'), bar = view.querySelector('.voice');
+    if (!bar || bar.querySelector('[data-say]') || playBtn) return;
+    const i = Math.max(0, Math.min(C[p[0]].length - 1, p[1] | 0));
+    bar.outerHTML = voiceBar(p[0], i, C[p[0]][i].d);
+  };
+
   function lesson(kind, i) {
     const steps = C[kind]; i = Math.max(0, Math.min(steps.length - 1, i | 0));
     const s = steps[i];
@@ -420,7 +463,7 @@
       <div class="progress">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="step-no">${esc(ui('step'))} ${i + 1} ${esc(ui('of'))} ${steps.length}</div>
       ${s.img ? `<div class="fig"${mo ? ' data-mo' : ''}>${mo ? mo + REPLAY : Figures.draw(s.img)}</div>` : ''}
-      <h3>${esc(s.t)}</h3><p class="d">${esc(s.d)}</p>
+      <h3>${esc(s.t)}</h3><p class="d">${esc(s.d)}</p>${voiceBar(kind, i, s.d)}
       ${(s.say || []).map(sayBlock).join('')}
       ${stepAlt(s)}
       ${hadithBlock(s.hadith)}
@@ -436,7 +479,7 @@
 
   function rakat() {
     setBar(ui('rakat'), true);
-    view.innerHTML = `<table class="rk">${C.rakat.map((r) => `<tr><td>${esc(ui(r.k))}<small>${esc(r.time)}</small></td><td>${r.n}</td></tr>`).join('')}</table>${altBar(!(H && H[10596]))}${hadithBlock(10596)}`;
+    view.innerHTML = `<table class="rk">${C.rakat.map((r) => `<tr><td>${esc(ui(r.k))}<small>${esc(r.time)}</small></td><td>${r.n}</td></tr>`).join('')}</table>${altBar(!(H && H[10596]), hasH(10596))}${hadithBlock(10596)}`;
   }
 
   // ---------- صلِّ معي: تسلسل محسوب لعدد الركعات ----------
@@ -446,7 +489,7 @@
     for (let r = 1; r <= n; r++) {
       if (r === 1) { add('takbir', 'takbir_start', ['takbir'], r); add('qiyam', 'read1', ['istiftah', 'taawwudh', 'fatiha', 'amin'], r); }
       else add('qiyam', r <= 2 ? 'read1' : 'read_only_fatiha', ['fatiha', 'amin'], r);
-      if (r <= 2) add('qiyam', 'read_more', ['surah'], r);
+      if (r <= 2) add('qiyam', 'read_more', [], r);
       add('ruku', 'ruku', ['ruku'], r);
       add('itidal', 'itidal', ['rafa', 'rafa2'], r);
       add('sujud', 'sujud1', ['sujud'], r);
@@ -524,7 +567,7 @@
         <div class="row"><span class="pv-label">${icon('grid')}</span><div class="seg" id="s-ptl">${['box', 'line'].map((x) => `<button data-v="${x}" class="pv ${store.get('ptl', 'box') === x ? 'on' : ''}"><span class="pv-${x}"><i></i><i class="on"></i><i></i></span></button>`).join('')}</div></div>
       </div>` : ''}
       <div class="apps"><b>${esc(ui('apps'))}</b>${(C.apps || []).map((a) => `<button data-app="${a.id}"><img src="img/apps/${a.id}.png" alt="" width="48" height="48"><div><b>${esc(a.name)}</b><span>${esc(a.sub)}</span></div></button>`).join('')}</div>${WEB ? WEB.install() : ''}
-      <div class="about"><b>${esc(ui('about'))}</b><br>${esc(ui('about_text'))}<br><button class="plink" id="s-privacy">${esc(ui('privacy'))}</button><br><small>${esc(ui('audio_credit'))}<br><span dir="ltr">Recitation by Muhammad Jumah for OpenDua · opendua.org/licence/audio<br>OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa’id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts. creativecommons.org/licenses/by/4.0<br>Al-Fatiha &amp; Al-Ikhlas: Muhammad Ayyub (everyayah.com)<br>Font: IBM Plex Sans &amp; IBM Plex Sans Arabic, © IBM Corp., SIL Open Font License 1.1</span></small></div>`;
+      <div class="about"><b>${esc(ui('about'))}</b><br>${esc(ui('about_text'))}<br><button class="plink" id="s-privacy">${esc(ui('privacy'))}</button><br><small>${esc(ui('audio_credit'))}<br><span dir="ltr">OpenDua dataset v0.0.5 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa’id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts. creativecommons.org/licenses/by/4.0<br>Al-Fatiha: Muhammad Ayyub (everyayah.com)<br>Dhikr meanings: published translations of Hisn al-Muslim and of Ibn Baz’s “How the Prophet ﷺ Prayed” (islamhouse.com), and HadeethEnc.com<br>Font: IBM Plex Sans &amp; IBM Plex Sans Arabic, © IBM Corp., SIL Open Font License 1.1</span></small></div>`;
     $('#s-lang').onchange = async (e) => {
       // لا تُحفظ اللغة إلا بعد تحميلها (في الويب بلا إنترنت قد لا تكون محفوظة)
       const l = e.target.value;
@@ -556,14 +599,22 @@
   // تشغيل الذكر: صوت واحد في كل مرة، ويتوقف عند الانتقال أو خروج التطبيق
   const player = new Audio();
   let playBtn = null;
-  function stopAudio() { player.pause(); if (playBtn) { playBtn.textContent = '▶'; playBtn.classList.remove('on'); playBtn = null; } }
+  const mark = (b, x) => { (b.querySelector('i') || b).textContent = x; };
+  function stopAudio() {
+    player.pause();
+    if (playBtn && playBtn.dataset.say) try { SalahApp.hush(); } catch (e) {}
+    if (playBtn) { mark(playBtn, '▶'); playBtn.classList.remove('on'); playBtn = null; }
+  }
+  window.onVoiceEnd = () => { if (playBtn && playBtn.dataset.say) stopAudio(); };
   player.onended = stopAudio;
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.play'); if (!b) return;
     if (playBtn === b) return stopAudio();
     stopAudio();
-    player.src = b.dataset.audio; player.play().catch(stopAudio);
-    playBtn = b; b.textContent = '■'; b.classList.add('on'); b.setAttribute('aria-label', ui('stop'));
+    playBtn = b; mark(b, '■'); b.classList.add('on');
+    // رمز ﷺ لا تنطقه أصوات الأجهزة على وجهه، فيُحذف مما يُقرأ
+    if (b.dataset.say) { try { SalahApp.say(C.lang, b.dataset.say.replace(/\s*ﷺ/g, '')); } catch (e) { stopAudio(); } }
+    else { player.src = b.dataset.audio; player.play().catch(() => { if (playBtn === b) stopAudio(); }); } b.setAttribute('aria-label', ui('stop'));
   });
 
   function keepAwake(on) { try { window.SalahApp && SalahApp.keepAwake(!!on); } catch (e) {} }
