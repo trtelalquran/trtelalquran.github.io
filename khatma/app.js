@@ -229,7 +229,7 @@
     if (k.s !== 200 || !k.code) return trouble(k.s);
     keepGroup(k.code, k); location.hash = 'g=' + k.code;
   }
-  const link = () => HOME + (lang === 'ar' ? '' : '?lang=' + lang) + '#g=' + G.c;
+  const link = () => HOME + '#g=' + G.c; // بلا لغة: كل من يفتحه يراه بلغته
   async function share() {
     const text = T('share_msg');
     if (navigator.share) try { await navigator.share({ text, url: link() }); return; } catch (e) { if (e.name === 'AbortError') return; }
@@ -320,7 +320,7 @@
     go: d => { d.to ? location.hash = d.to : history.length > 1 && location.hash ? location.hash = '' : render(); },
     settings, close: () => dlg.close(),
     days: d => { form.d = +d.d; form.own = false; render(); }, own: () => { form.own = true; render(); const i = $('#own'); i.focus(); i.select(); },
-    begin: () => { begin(form.d, form.s); form = null; if (location.search) history.replaceState(null, '', location.pathname); query.delete('d'); query.delete('s'); render(); scrollTo(0, 0); },
+    begin: () => { begin(form.d, form.s); form = null; if (query.get('lang')) st.set('lang', lang); if (location.search) history.replaceState(null, '', location.pathname); ['d', 'n', 's', 'lang'].forEach(k => query.delete(k)); render(); scrollTo(0, 0); },
     finish: () => { const k = plan().done; setDone(k + 1); render(); toast(T('marked', { n: k + 1 }), k); scrollTo(0, 0); },
     back1: () => { const k = undone; say.innerHTML = ''; if (k !== null) { setDone(k); render(); } },
     undo1: () => { setDone(plan().done - 1); render(); }, fresh: () => { st.set('plan', null); render(); },
