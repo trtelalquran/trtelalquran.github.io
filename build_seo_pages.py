@@ -999,7 +999,7 @@ def build_ramadan(C):
         rows += (f'<tr><th scope="row"><b>{i + 1}</b><small>{E(cal["w"][(d.weekday() + 1) % 7])} <br>{E(g.replace("{d}", str(d.day)).replace("{m}", cal["gm"][d.month - 1]))}'
                  + (f' <br><i>{E(T("im30"))}</i>' if i == 29 and ln == 29 else '') + '</small></th>' + '<td>·</td>' * 6 + '</tr>')
     kh = ''.join(f'<a href="mushaf.html#s={a}&amp;a={b}"><b>{E(T("day"))} {i}</b><span>{E(juz)} {i}</span><small>{E(T("khPg"))} {p}</small></a>' for i, (a, b, p) in enumerate(js, 1))
-    go = f'<a class="go" id="khGo" data-h="{SITE}khatma/" href="{SITE}khatma/?d=30&amp;n=1&amp;lang={C.code}">{E(T("khGo"))}</a>' if os.path.exists(os.path.join(ROOT, 'khatma', 'index.html')) else ''
+    go = f'<a class="go" id="khGo" target="_blank" rel="noopener" data-h="{SITE}khatma/" href="{SITE}khatma/?d=30&amp;n=1&amp;lang={C.code}">{E(T("khGo"))}</a>' if os.path.exists(os.path.join(ROOT, 'khatma', 'index.html')) else ''
     tar = [p for p in pages if p['kind'] == 'tarawih']
     ys = sorted(int(re.search(r'\d{4}', p['slug']).group()) for p in tar); a, b = ys[0], ys[-1]
     tg = ''.join(f'<a href="reciter/{p["slug"]}.html">{E(p["name"].replace("تراويح المسجد النبوي ", "") if C.ar else C.title(p["name"].replace("تراويح المسجد النبوي ", "")))}<small>{E(C.t("nRec", n=len(p["items"])))}</small></a>'
