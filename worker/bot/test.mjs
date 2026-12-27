@@ -25,6 +25,7 @@ const mock = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c)
   for (const row of (a.reply_markup || {}).inline_keyboard || []) for (const k of row) { if (k.callback_data && Buffer.byteLength(k.callback_data) > 64) fail('callback_data طويل ' + k.callback_data); if (!k.text) fail('زر بلا نص'); }
   calls.push([m, a]); r.setHeader('Content-Type', 'application/json'); r.end(JSON.stringify(o)); if (waiter) waiter(); }); }).listen(PORT + 1);
 const FAST = process.argv.includes('--timers'); // الفهرسة ومنبّه الورد بلا انتظار
+const W = l => D.texts[l].welcome.split('{')[0];
 let bad = 0; const fail = s => { bad++; console.log('✗', s); }, ok = (c, s) => (c ? console.log('✓', s) : fail(s));
 const [cmd, ...pre] = (process.env.WRANGLER || 'npx wrangler@4').split(' ');
 const STATE = '/tmp/trtel-bot-test'; rmSync(STATE, { recursive: true, force: true });
@@ -43,10 +44,10 @@ try {
   for (let i = 0; i < 120; i++) { try { if ((await fetch(`http://127.0.0.1:${PORT}/`)).ok) break; } catch (e) {} await sleep(500); if (i === 119) throw new Error(log); }
   ok((await hook(msg('الكهف'), 'wrong')).status === 403, 'طلب بلا سر صحيح يُرفض');
   let c = await run(msg('/start'), 'sendMessage'), a = find(c, 'sendMessage');
-  ok(a.text === D.texts.ar.welcome && btn(a).length === 7, 'الترحيب وأزراره');
-  a = find(await run(msg('/start', 'en-US'), 'sendMessage'), 'sendMessage'); ok(a.text === D.texts.en.welcome, 'الإنجليزية');
+  ok(a.text.startsWith(W('ar')) && /المعيقلي/.test(a.text) && btn(a).length === 7, 'الترحيب وأزراره');
+  a = find(await run(msg('/start', 'en-US'), 'sendMessage'), 'sendMessage'); ok(a.text.startsWith(W('en')), 'الإنجليزية');
   a = find(await run(msg('الكهف'), 'sendMessage'), 'sendMessage'); ok(btn(a).filter(b => b.callback_data.startsWith('i:')).length === 8, 'نتائج السورة');
-  c = await run(msg('/index', 'ar', 5), 'sendMessage'); ok(find(c, 'sendMessage').text === D.texts.ar.welcome, 'الفهرسة لغير المالك مرفوضة');
+  c = await run(msg('/index', 'ar', 5), 'sendMessage'); ok(find(c, 'sendMessage').text.startsWith(W('ar')), 'الفهرسة لغير المالك مرفوضة');
   c = await run(msg('/index', 'ar', 1), 'sendMessage');
   c = await run(msg('الكهف المعيقلي'), 'sendMessage'); ok(/files\.trtel\.vip/.test(JSON.stringify(c)) && !find(c, 'copyMessage'), 'قبل الفهرسة: رابطا الاستماع');
   const target = D.items.find(i => i[2][0][0] === 18 && D.groups[i[1]].id === 'mushaf-maher-al-muaiqly');

@@ -1,6 +1,6 @@
 {
  "ar": {
-  "welcome": "أهلًا بك في بوت ترتيل.\n\nاكتب اسم سورة أو قارئ أو كليهما، مثل:\nالكهف\nالمعيقلي\nالكهف المعيقلي\nالبقرة 255\n\nأو اختر من الأزرار.",
+  "welcome": "أهلًا بك في بوت ترتيل.\n\nاكتب اسم سورة أو قارئ أو كليهما، مثل:\n{ex}\n\nأو اختر من الأزرار.",
   "surahs": "السور",
   "reciters": "القرّاء",
   "tarawih": "التراويح",
@@ -42,7 +42,7 @@
   "c_privacy": "الخصوصية"
  },
  "en": {
-  "welcome": "Welcome to the Trtel bot.\n\nType a surah, a reciter or both, for example:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nOr choose from the buttons.",
+  "welcome": "Welcome to the Trtel bot.\n\nType a surah, a reciter or both, for example:\n{ex}\n\nOr choose from the buttons.",
   "surahs": "Surahs",
   "reciters": "Reciters",
   "tarawih": "Tarawih",
@@ -84,7 +84,7 @@
   "c_privacy": "Privacy"
  },
  "am": {
-  "welcome": "ወደ Trtel ቦት እንኳን በደህና መጡ።\n\nየሱራ ስም፣ የቃሪእ ስም ወይም ሁለቱንም ይጻፉ፤ ለምሳሌ፦\nአል-ከህፍ\nአል-ሙዐይቅሊ\nአል-ከህፍ አል-ሙዐይቅሊ\nአል-በቀራ 255\n\nወይም ከቁልፎቹ ይምረጡ።",
+  "welcome": "ወደ Trtel ቦት እንኳን በደህና መጡ።\n\nየሱራ ስም፣ የቃሪእ ስም ወይም ሁለቱንም ይጻፉ፤ ለምሳሌ፦\n{ex}\n\nወይም ከቁልፎቹ ይምረጡ።",
   "surahs": "ሱራዎች",
   "reciters": "ቃሪኦች",
   "tarawih": "ተራዊሕ",
@@ -126,7 +126,7 @@
   "c_privacy": "ግላዊነት"
  },
  "az": {
-  "welcome": "Trtel botuna xoş gəlmisiniz.\n\nSurənin, qarinin adını və ya hər ikisini yazın, məsələn:\nKəhf\nMuaiqli\nKəhf Muaiqli\nBəqərə 255\n\nVə ya düymələrdən seçin.",
+  "welcome": "Trtel botuna xoş gəlmisiniz.\n\nSurənin, qarinin adını və ya hər ikisini yazın, məsələn:\n{ex}\n\nVə ya düymələrdən seçin.",
   "surahs": "Surələr",
   "reciters": "Qarilər",
   "tarawih": "Təravih",
@@ -168,7 +168,7 @@
   "c_privacy": "Məxfilik"
  },
  "bg": {
-  "welcome": "Добре дошли в бота на Trtel.\n\nНапишете име на сура, на рецитатор или и двете, например:\nАл-Кахф\nАл-Муайкли\nАл-Кахф Ал-Муайкли\nАл-Бакара 255\n\nИли изберете от бутоните.",
+  "welcome": "Добре дошли в бота на Trtel.\n\nНапишете име на сура, на рецитатор или и двете, например:\n{ex}\n\nИли изберете от бутоните.",
   "surahs": "Сури",
   "reciters": "Рецитатори",
   "tarawih": "Таравих",
@@ -210,7 +210,7 @@
   "c_privacy": "Поверителност"
  },
  "bn": {
-  "welcome": "Trtel বটে আপনাকে স্বাগতম।\n\nকোনো সূরা, কারী বা দুটোরই নাম লিখুন, যেমন:\nআল-কাহফ\nআল-মুআইকিলি\nআল-কাহফ আল-মুআইকিলি\nআল-বাকারা 255\n\nঅথবা বোতাম থেকে বেছে নিন।",
+  "welcome": "Trtel বটে আপনাকে স্বাগতম।\n\nকোনো সূরা, কারী বা দুটোরই নাম লিখুন, যেমন:\n{ex}\n\nঅথবা বোতাম থেকে বেছে নিন।",
   "surahs": "সূরাসমূহ",
   "reciters": "কারীগণ",
   "tarawih": "তারাবিহ",
@@ -293,7 +293,7 @@
   "c_privacy": "Privatnost"
  },
  "de": {
-  "welcome": "Willkommen beim Trtel-Bot.\n\nGib eine Sure, einen Rezitator oder beides ein, zum Beispiel:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqara 255\n\nOder wähle über die Schaltflächen aus.",
+  "welcome": "Willkommen beim Trtel-Bot.\n\nGib eine Sure, einen Rezitator oder beides ein, zum Beispiel:\n{ex}\n\nOder wähle über die Schaltflächen aus.",
   "surahs": "Suren",
   "reciters": "Rezitatoren",
   "tarawih": "Tarawih",
@@ -335,7 +335,7 @@
   "c_privacy": "Datenschutz"
  },
  "el": {
-  "welcome": "Καλώς ήρθατε στο bot του Trtel.\n\nΓράψτε το όνομα μιας σούρας, ενός αναγνώστη ή και τα δύο, για παράδειγμα:\nΑλ-Καχφ\nΑλ-Μουαΐκλι\nΑλ-Καχφ Αλ-Μουαΐκλι\nΑλ-Μπακάρα 255\n\nΉ επιλέξτε από τα κουμπιά.",
+  "welcome": "Καλώς ήρθατε στο bot του Trtel.\n\nΓράψτε το όνομα μιας σούρας, ενός αναγνώστη ή και τα δύο, για παράδειγμα:\n{ex}\n\nΉ επιλέξτε από τα κουμπιά.",
   "surahs": "Σούρες",
   "reciters": "Αναγνώστες",
   "tarawih": "Ταραουίχ",
@@ -377,7 +377,7 @@
   "c_privacy": "Απόρρητο"
  },
  "es": {
-  "welcome": "Bienvenido al bot de Trtel.\n\nEscribe el nombre de una sura, de un recitador o ambos, por ejemplo:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nO elige con los botones.",
+  "welcome": "Bienvenido al bot de Trtel.\n\nEscribe el nombre de una sura, de un recitador o ambos, por ejemplo:\n{ex}\n\nO elige con los botones.",
   "surahs": "Suras",
   "reciters": "Recitadores",
   "tarawih": "Tarawih",
@@ -419,7 +419,7 @@
   "c_privacy": "Privacidad"
  },
  "fa": {
-  "welcome": "به ربات ترتیل خوش آمدید.\n\nنام یک سوره، یک قاری یا هر دو را بنویسید، مانند:\nکهف\nمعیقلی\nکهف معیقلی\nبقره ۲۵۵\n\nیا از دکمه‌ها انتخاب کنید.",
+  "welcome": "به ربات ترتیل خوش آمدید.\n\nنام یک سوره، یک قاری یا هر دو را بنویسید، مانند:\n{ex}\n\nیا از دکمه‌ها انتخاب کنید.",
   "surahs": "سوره‌ها",
   "reciters": "قاریان",
   "tarawih": "تراویح",
@@ -461,7 +461,7 @@
   "c_privacy": "حریم خصوصی"
  },
  "fr": {
-  "welcome": "Bienvenue sur le bot Trtel.\n\nÉcrivez le nom d'une sourate, d'un récitateur ou les deux, par exemple :\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nOu choisissez parmi les boutons.",
+  "welcome": "Bienvenue sur le bot Trtel.\n\nÉcrivez le nom d'une sourate, d'un récitateur ou les deux, par exemple :\n{ex}\n\nOu choisissez parmi les boutons.",
   "surahs": "Sourates",
   "reciters": "Récitateurs",
   "tarawih": "Tarawih",
@@ -503,7 +503,7 @@
   "c_privacy": "Confidentialité"
  },
  "ha": {
-  "welcome": "Barka da zuwa bot ɗin Trtel.\n\nRubuta sunan sura, ko na mai karatu, ko duka biyun, misali:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nKo ka zaɓi daga maɓallan.",
+  "welcome": "Barka da zuwa bot ɗin Trtel.\n\nRubuta sunan sura, ko na mai karatu, ko duka biyun, misali:\n{ex}\n\nKo ka zaɓi daga maɓallan.",
   "surahs": "Surori",
   "reciters": "Masu karatu",
   "tarawih": "Tarawihi",
@@ -545,7 +545,7 @@
   "c_privacy": "Sirri"
  },
  "he": {
-  "welcome": "ברוכים הבאים לבוט של Trtel.\n\nכתבו שם של סורה, של קורא או את שניהם, לדוגמה:\nאל-כהף\nאל-מועיקלי\nאל-כהף אל-מועיקלי\nאל-בקרה 255\n\nאו בחרו מהכפתורים.",
+  "welcome": "ברוכים הבאים לבוט של Trtel.\n\nכתבו שם של סורה, של קורא או את שניהם, לדוגמה:\n{ex}\n\nאו בחרו מהכפתורים.",
   "surahs": "סורות",
   "reciters": "קוראים",
   "tarawih": "תראוויח",
@@ -587,7 +587,7 @@
   "c_privacy": "פרטיות"
  },
  "hi": {
-  "welcome": "Trtel बॉट में आपका स्वागत है।\n\nकिसी सूरह या क़ारी का नाम, या दोनों लिखें, जैसे:\nअल-कहफ़\nअल-मुऐक़ली\nअल-कहफ़ अल-मुऐक़ली\nअल-बक़रह 255\n\nया बटनों में से चुनें।",
+  "welcome": "Trtel बॉट में आपका स्वागत है।\n\nकिसी सूरह या क़ारी का नाम, या दोनों लिखें, जैसे:\n{ex}\n\nया बटनों में से चुनें।",
   "surahs": "सूरहें",
   "reciters": "क़ारी",
   "tarawih": "तरावीह",
@@ -629,7 +629,7 @@
   "c_privacy": "गोपनीयता"
  },
  "hr": {
-  "welcome": "Dobro došli u Trtel bot.\n\nUpiši naziv sure, ime učača ili oboje, na primjer:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nIli odaberi jedan od gumba.",
+  "welcome": "Dobro došli u Trtel bot.\n\nUpiši naziv sure, ime učača ili oboje, na primjer:\n{ex}\n\nIli odaberi jedan od gumba.",
   "surahs": "Sure",
   "reciters": "Učači",
   "tarawih": "Teravija",
@@ -671,7 +671,7 @@
   "c_privacy": "Privatnost"
  },
  "id": {
-  "welcome": "Selamat datang di bot Trtel.\n\nKetik nama surah, qari, atau keduanya, misalnya:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nAtau pilih dari tombol.",
+  "welcome": "Selamat datang di bot Trtel.\n\nKetik nama surah, qari, atau keduanya, misalnya:\n{ex}\n\nAtau pilih dari tombol.",
   "surahs": "Surah",
   "reciters": "Qari",
   "tarawih": "Tarawih",
@@ -713,7 +713,7 @@
   "c_privacy": "Privasi"
  },
  "it": {
-  "welcome": "Benvenuto nel bot di Trtel.\n\nScrivi il nome di una sura, di un recitatore o di entrambi, per esempio:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nOppure scegli dai pulsanti.",
+  "welcome": "Benvenuto nel bot di Trtel.\n\nScrivi il nome di una sura, di un recitatore o di entrambi, per esempio:\n{ex}\n\nOppure scegli dai pulsanti.",
   "surahs": "Sure",
   "reciters": "Recitatori",
   "tarawih": "Tarawih",
@@ -755,7 +755,7 @@
   "c_privacy": "Privacy"
  },
  "ja": {
-  "welcome": "Trtelボットへようこそ。\n\nスーラ名、読誦者名、またはその両方を入力してください。例:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nまたはボタンから選んでください。",
+  "welcome": "Trtelボットへようこそ。\n\nスーラ名、読誦者名、またはその両方を入力してください。例:\n{ex}\n\nまたはボタンから選んでください。",
   "surahs": "スーラ",
   "reciters": "読誦者",
   "tarawih": "タラーウィーフ",
@@ -797,7 +797,7 @@
   "c_privacy": "プライバシー"
  },
  "kk": {
-  "welcome": "Trtel ботына қош келдіңіз.\n\nСүренің, қаридің атын немесе екеуін де жазыңыз, мысалы:\nӘл-Кәһф\nӘл-Муайқли\nӘл-Кәһф Әл-Муайқли\nӘл-Бақара 255\n\nНемесе батырмалардан таңдаңыз.",
+  "welcome": "Trtel ботына қош келдіңіз.\n\nСүренің, қаридің атын немесе екеуін де жазыңыз, мысалы:\n{ex}\n\nНемесе батырмалардан таңдаңыз.",
   "surahs": "Сүрелер",
   "reciters": "Қарилер",
   "tarawih": "Тарауих",
@@ -839,7 +839,7 @@
   "c_privacy": "Құпиялық"
  },
  "ko": {
-  "welcome": "Trtel 봇에 오신 것을 환영합니다.\n\n수라 이름이나 낭송자 이름, 또는 둘 다 입력하세요. 예:\n알카흐프\n알무아이클리\n알카흐프 알무아이클리\n알바카라 255\n\n또는 버튼에서 선택하세요.",
+  "welcome": "Trtel 봇에 오신 것을 환영합니다.\n\n수라 이름이나 낭송자 이름, 또는 둘 다 입력하세요. 예:\n{ex}\n\n또는 버튼에서 선택하세요.",
   "surahs": "수라",
   "reciters": "낭송자",
   "tarawih": "타라위흐",
@@ -881,7 +881,7 @@
   "c_privacy": "개인정보 보호"
  },
  "mk": {
-  "welcome": "Добредојдовте во ботот на Trtel.\n\nНапишете сура, рецитатор или двете, на пример:\nАл-Кахф\nАл-Муаикли\nАл-Кахф Ал-Муаикли\nАл-Бакара 255\n\nИли изберете од копчињата.",
+  "welcome": "Добредојдовте во ботот на Trtel.\n\nНапишете сура, рецитатор или двете, на пример:\n{ex}\n\nИли изберете од копчињата.",
   "surahs": "Сури",
   "reciters": "Рецитатори",
   "tarawih": "Теравих",
@@ -964,7 +964,7 @@
   "c_privacy": "സ്വകാര്യത"
  },
  "ms": {
-  "welcome": "Selamat datang ke bot Trtel.\n\nTaip nama surah, qari atau kedua-duanya, contohnya:\nAl-Kahf\nAl-Muaiqly\nAl-Kahf Al-Muaiqly\nAl-Baqarah 255\n\nAtau pilih daripada butang.",
+  "welcome": "Selamat datang ke bot Trtel.\n\nTaip nama surah, qari atau kedua-duanya, contohnya:\n{ex}\n\nAtau pilih daripada butang.",
   "surahs": "Surah",
   "reciters": "Qari",
   "tarawih": "Tarawih",

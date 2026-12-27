@@ -154,3 +154,9 @@ export function forSurah(s, a = 0, groups = null, year = 0) {
     .sort((x, y) => { for (let k = 0; k < 6; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; }).map(x => x[6]);
 }
 export function nextItem(i) { const g = G_ITEMS[i.g]; return g[(g.indexOf(i) + 1) % g.length]; }
+
+/* أمثلة الترحيب بأسماء لغة المستخدم نفسها، فكل مثال يعرفه البحث */
+export function examples(l) {
+  const r = recName(l, 'د. ماهر بن حمد المعيقلي').split(' ').pop();
+  return [surah(l, 18), r, `${surah(l, 18)} ${r}`, `${surah(l, 2)} 255`].join('\n');
+}

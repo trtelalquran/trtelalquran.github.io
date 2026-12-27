@@ -196,7 +196,7 @@ export class Channel extends DurableObject {
 /* ---------- الطلبات ---------- */
 let me = '';
 async function botName(env) { if (!me) { const r = await tg(env, 'getMe', {}); me = r.ok ? r.result.username : ''; } return me; }
-const home = l => ({ text: S.t(l, 'welcome'), reply_markup: homeKb(l) });
+const home = l => ({ text: S.t(l, 'welcome', { ex: S.examples(l) }), reply_markup: homeKb(l) });
 const randomItem = () => S.ITEMS[Math.floor(Math.random() * S.ITEMS.length)];
 
 /* نتيجة البحث: {item} تلاوة واحدة، أو قائمة */
