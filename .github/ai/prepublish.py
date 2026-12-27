@@ -117,12 +117,14 @@ def own_page(u):
 
 
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
-FILE_BASES = ('https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
+FILE_BASES = ('https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/', 'https://files.trtel.vip/a/', 'https://trtel.vip/data/v1/')
 
 
 def file_sample(base):
     if base.endswith('/qtr/'):   # نسخة ترجمات المعاني (worker/qtr.mjs)
         return base + 'sowar.json'
+    if base.endswith('/data/v1/'):   # البيانات المفتوحة (build_open_data.py)
+        return base + 'index.json'
     with open('playlist.json', encoding='utf-8') as f:
         return base + json.load(f)['items'][0]['u'].split('/download/', 1)[1]
 
@@ -146,7 +148,7 @@ def check_url(u):
                 return u, None if f.status < 400 else f'HTTP {f.status}'
         except urllib.error.HTTPError as e:
             err = f'HTTP {e.code}'
-            if e.code in (403, 405, 429) and method == 'HEAD':
+            if e.code in (400, 403, 405, 429) and method == 'HEAD':  # 400: خادم البث لا يقبل HEAD
                 continue
             return u, None if e.code in (401, 403, 429) else err  # محمي أو محدود المعدّل: موجود
         except Exception as e:
