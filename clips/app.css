@@ -1,0 +1,44 @@
+/* «مكتبة المقاطع» (2026-12-28): ألوان مظاهر موقع ترتيل الأربعة وخطه. */
+:root{--bg:#f5efe2;--card:#fffaf0;--ink:#22303f;--mut:#66717d;--line:#dfd3b8;--gold:#8a6a1f;--fill:#8a6a1f;--on:#fff;color-scheme:light}
+[data-theme=blue]{--bg:#e4edf6;--card:#f8fbfe;--ink:#13243a;--mut:#536479;--line:#c5d6e8;--gold:#2f5f8f;--fill:#2f5f8f}
+[data-theme=dark]{--bg:#0f1a26;--card:#17283b;--ink:#e9e2d0;--mut:#9fb0c2;--line:#2c4059;--gold:#d4b26a;--fill:#c9a35a;--on:#0f1a26;color-scheme:dark}
+[data-theme=black]{--bg:#000;--card:#0f0f0f;--ink:#e2e2e2;--mut:#9a9a9a;--line:#2b2b2b;--gold:#d8d8d8;--fill:#d8d8d8;--on:#000;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h2:focus{outline:0}
+h1,h2,p,ul{margin:0;padding:0}h1{font-size:20px;font-weight:600}h2{font-size:20px;font-weight:600}
+.mut{color:var(--mut);font-size:14px}a{color:var(--gold)}
+svg{width:24px;height:24px;display:block}
+.ib{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);flex:none}
+header,main{max-width:1180px;margin:auto}header{display:flex;align-items:center;gap:4px;padding:8px 10px}main{padding:4px 14px 20px}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:10px}#q{grid-column:1/-1}
+input,select{width:100%;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
+#n{padding:12px 2px 8px}
+#g{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px}
+#g button{display:block;width:100%;text-align:start}
+.th{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th i{position:absolute;bottom:8px;inset-inline-start:8px;background:#000a;color:#fff;border-radius:6px;padding:1px 7px;font:500 13px/1.6 inherit;font-style:normal;direction:ltr}
+#g b{display:block;font-weight:600;margin-top:6px;line-height:1.4}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-align:center;text-decoration:none;line-height:1.35;width:100%}
+.main{background:var(--fill);border-color:var(--fill);color:var(--on)}#more{margin-top:18px;background:var(--card)}
+footer{text-align:center;padding:8px 14px 24px}
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000a}
+.stage{position:relative;background:#000;height:min(66dvh,calc(100vw*16/9))}
+.stage video{width:100%;height:100%;display:block;object-fit:contain}
+#tg{position:absolute;inset:0;display:grid;align-content:end;gap:10px;padding:20px;color:#fff;text-align:center;background:linear-gradient(#0000 40%,#000d)}
+#tg .btn{max-width:320px;margin:auto}
+.x{position:absolute;top:calc(8px + env(safe-area-inset-top));inset-inline-end:8px;background:#0009;color:#fff;border-radius:50%}
+.info{padding:16px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;align-content:start}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tx{font:400 21px/2 "Amiri",serif}
+.acts button:disabled{opacity:.4}
+#say{position:fixed;inset-inline:14px;bottom:24px;display:grid;justify-items:center;pointer-events:none;z-index:9}#say p{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px}
+@media(min-width:760px){.find{grid-template-columns:2fr 1fr 1fr}#q{grid-column:auto}
+dialog{margin:auto;width:min(860px,94vw);height:min(760px,92dvh);border-radius:20px;overflow:hidden}
+dialog[open]{display:grid;grid-template-columns:auto 1fr}.stage{height:min(760px,92dvh);aspect-ratio:9/16}.info{overflow-y:auto;min-width:0}.x{inset-inline:8px auto}}
+@media(max-height:500px) and (orientation:landscape){dialog{width:100%;height:100dvh;border-radius:0}dialog[open]{display:grid;grid-template-columns:auto 1fr}.stage{height:100dvh;aspect-ratio:9/16}.info{overflow-y:auto}}
