@@ -116,7 +116,7 @@ def own_page(u):
 
 
 # بادئة مسار الملفات ليست صفحة (المخزن يرد 404 على المجلد): يُفحص بدلها أول ملف في playlist.json
-FILE_BASES = ('https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
+FILE_BASES = ('https://files.trtel.vip/a/', 'https://cdn.trtel.vip/a/', 'https://cdn.trtel.vip/qtr/')
 
 
 def file_sample(base):
@@ -145,7 +145,7 @@ def check_url(u):
                 return u, None if f.status < 400 else f'HTTP {f.status}'
         except urllib.error.HTTPError as e:
             err = f'HTTP {e.code}'
-            if e.code in (403, 405, 429) and method == 'HEAD':
+            if e.code in (400, 403, 405, 429) and method == 'HEAD':  # 400: خادم البث (Icecast) لا يقبل HEAD (2026-12-28)
                 continue
             return u, None if e.code in (401, 403, 429) else err  # محمي أو محدود المعدّل: موجود
         except Exception as e:
