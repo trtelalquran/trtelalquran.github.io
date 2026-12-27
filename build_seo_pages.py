@@ -483,7 +483,9 @@ def build_pages(C):
                        SRV + it['u'][len(ARCH):] if it['u'].startswith(ARCH) else it['u']]
             os.makedirs(os.path.join(ROOT, C.pre + 'reciter'), exist_ok=True)
             open(os.path.join(ROOT, C.pre + 'reciter', p['slug'] + '.m3u'), 'w', encoding='utf-8', newline='\n').write('\n'.join(m3) + '\n')
-            links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>']
+            # القائمة ملف ثابت لا يتحول وحده، فيبقى بجانبها رابط قائمة الأرشيف: تعمل بعد توقف السيرفر بلا تدخل (2026-12-27)
+            links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>',
+                     f'<a href="{E(x["m3u"])}" rel="nofollow">{E(P["m3u"])} (archive.org)</a>' if x.get('m3u') else '']
         body = (f'<div class="chips">{"".join(l for l in links if l)}{chips}</div>'
                 f'<h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>')
         title = C.t('recTitle', name=name + C.alt(p))
