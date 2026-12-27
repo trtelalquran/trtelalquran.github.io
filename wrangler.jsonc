@@ -8,6 +8,8 @@
     "directory": ".",
     "binding": "ASSETS",
     "html_handling": "none",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    // الصوت يمر بالكود ليرد على طلبات الأجزاء (Range) التي يشترطها سفاري
+    "run_worker_first": ["/kids/audio/*", "/salah/audio/*"]
   }
 }
