@@ -1,0 +1,33 @@
+name: MCP connector deploy
+# ينشر موصل بيانات ترتيل المفتوحة (worker/mcp/) على Cloudflare Workers في trtel.vip/mcp، بنفس سرّي خادم الختمة.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['worker/mcp/**', '.github/workflows/mcp-worker.yml']
+permissions:
+  contents: read
+concurrency: { group: mcp-worker, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # --config صريح كي لا يقرأ wrangler.jsonc في جذر المستودع فينشر الموقع بدل الموصل
+          cd worker/mcp && npm ci --ignore-scripts --no-audit --no-fund
+          rc=0; npx --yes wrangler@4 deploy --config wrangler.toml > deploy.log 2>&1 || rc=$?
+          if [ $rc -ne 0 ]; then tail -15 deploy.log | sed 's/^/::error::/'; exit 1; fi
+          # تجربة حقيقية: أداة تقرأ الفهرس المنشور
+          for i in 1 2 3 4 5 6 7 8; do
+            R=$(curl -s https://trtel.vip/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_recitations","arguments":{"surah":18,"limit":1}}}')
+            case "$R" in *files.trtel.vip/a/*) echo '::notice::الموصل يعمل: https://trtel.vip/mcp'; exit 0;; esac
+            sleep 15
+          done
+          echo "::error::الموصل لا يرد كما يجب: $(printf %s "$R" | head -c 300)"; exit 1
