@@ -3,6 +3,7 @@
   "sites": [
     { "id": "kids", "name": "جزء عمّ للأطفال" },
     { "id": "maani", "name": "إذاعة معاني القرآن" },
+    { "id": "stations", "name": "محطات ترتيل" },
     { "id": "salah", "name": "أول خطوة" },
     { "id": "basir", "name": "بصير" }
   ],
