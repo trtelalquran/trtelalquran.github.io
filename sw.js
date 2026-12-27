@@ -1,5 +1,6 @@
 /* عامل خدمة ترتيل (2026-11-28): تثبيت الموقع تطبيقًا يعمل بدون إنترنت.
-   - الصفحات وملفات البيانات: من الشبكة أولًا (فيصل أي تحديث للموقع فورًا)، والنسخة المحفوظة عند انقطاع الإنترنت.
+   - الصفحات وملفات البيانات: من الشبكة أولًا (فيصل أي تحديث للموقع فورًا). وإن لم تصل كاملة خلال لحظة (الشبكة بطيئة، كأول فتح بعد
+     تشغيل الجهاز) تُفتح النسخة المحفوظة فورًا، ويُحفظ الجديد في الخلفية للفتح التالي (2026-12-27). ومعها يعمل الموقع بلا إنترنت.
    - الملفات الثابتة (الخطوط والصور والسكربتات والمصحف): من المحفوظ فورًا ثم تُحدَّث في الخلفية.
    - التلاوات: لا يُخزَّن منها شيء تلقائيًا. ما يحفظه المستخدم (offline.js) يُشغَّل من الجهاز، مع دعم التقديم والتأخير (Range).
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم cdn.trtel.vip ثم الأرشيف).
@@ -21,6 +22,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('trtel-') && k !== SHELL && k !== RUN && k !== AUDIO && k !== KEEP).map(k => caches.delete(k))))
+    .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable()).catch(() => {})   // يُطلب ملف الصفحة وعامل الخدمة ما زال يبدأ
     .then(() => self.clients.claim()).then(loadKeys).then(() => trim(true)));
 });
 
@@ -66,11 +68,22 @@ const pageKey = u => { const x = new URL(u); x.search = ''; x.hash = ''; if (x.p
 
 async function fromCache(key) { return (await caches.match(key, { ignoreSearch: true })) || null; }
 
-// الصفحات: الشبكة أولًا (مع مهلة إن كانت عندنا نسخة)، ثم المحفوظ، ثم صفحة «تحميلاتي»
+const PAGE_MS = 700, DATA_MS = 1500;   // أقصى انتظار للشبكة ما دامت عندنا نسخة
+const whole = r => r.ok && r.type === 'basic' ? r.clone().arrayBuffer().then(() => r) : r;   // وصل الرد كله لا رأسه فقط
+// أحدث نسخة محفوظة من الصفحة: قد تكون في المحفوظ عند التثبيت وفي محفوظ الزيارات معًا
+async function savedPage(key) {
+  const l = (await Promise.all([RUN, SHELL].map(n => caches.open(n).then(c => c.match(key)).catch(() => null)))).filter(Boolean);
+  const at = r => Date.parse(r.headers.get('date')) || 0;
+  return l.length ? l.sort((a, b) => at(b) - at(a))[0] : fromCache(key);
+}
+// الصفحات: الشبكة أولًا (مع مهلة قصيرة إن كانت عندنا نسخة)، ثم المحفوظ، ثم صفحة «تحميلاتي»
 async function page(e) {
-  const key = pageKey(e.request.url), have = await fromCache(key);
-  const net = fetch(e.request).then(r => { if (r.ok && r.type === 'basic') { const cp = r.clone(); Promise.resolve(clean(cp)).then(x => put(RUN, key, x)); } return r; });
-  try { return await (have ? timeout(net, 6000) : net); }
+  const key = pageKey(e.request.url), saved = savedPage(key).catch(() => null);
+  let keep;   // حفظ النسخة الجديدة يكتمل ولو فُتحت المحفوظة
+  const net = Promise.resolve(e.preloadResponse).then(r => r || fetch(e.request), () => fetch(e.request)).then(r => { if (r.ok && r.type === 'basic') { const cp = r.clone(); keep = Promise.resolve(clean(cp)).then(x => put(RUN, key, x)); } return r; });
+  e.waitUntil(net.then(() => keep).catch(() => {}));
+  const have = await saved;
+  try { return await (have ? timeout(net.then(whole), PAGE_MS) : net); }
   catch (err) {
     if (have) return clean(have);
     return (await fromCache(abs('offline.html'))) || new Response('<meta charset="utf-8"><p dir="rtl">لا يوجد اتصال بالإنترنت.</p>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
@@ -80,7 +93,7 @@ async function page(e) {
 async function data(e) {
   const h = await caches.match(e.request, { ignoreSearch: !new URL(e.request.url).search });
   const net = fetch(e.request).then(r => { if (r.ok) put(RUN, e.request, r.clone()); return r; });
-  try { return await (h ? timeout(net, 8000) : net); }   // شبكة بطيئة جدًا: لا تعلق الصفحة ما دام عندنا نسخة
+  try { return await (h ? timeout(net.then(whole), DATA_MS) : net); }   // شبكة بطيئة: لا تعلق الصفحة ما دام عندنا نسخة
   catch (err) { if (h) { e.waitUntil(net.catch(() => {})); return h; } throw err; }
 }
 // الثابت: المحفوظ فورًا، ويُحدَّث في الخلفية
