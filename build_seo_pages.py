@@ -282,8 +282,6 @@ class Ctx:
         return self.t('descTarawih', name=self.title(p['name']))
 
 
-ARCH, SRV = 'https://archive.org/download/', 'https://files.trtel.vip/a/'   # نفس المسار في المصدرين (كما في PLAY_JS)
-
 # ---------- القالب ----------
 ind = lambda n: ''.join('٠١٢٣٤٥٦٧٨٩'[int(d)] for d in str(n))   # أرقام الآيات: خط حفص يرسمها علامة آية
 QCSS = ("@font-face{font-family:Hafs;src:url(FONT) format('truetype');font-display:swap}"
@@ -349,6 +347,7 @@ setInterval(function(){if(window.TrtelNative||window.TrtelApp||!au.dataset.u||au
 var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl()?8000:15000)){pa=0;nx();}},2000);
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
+ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئتا الأرشيف والسيرفر من المشغّل نفسه: المسار بعدهما واحد
 ICON = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
 GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg>'
 OG_LOCALE = {'ar': 'ar_AR'}
