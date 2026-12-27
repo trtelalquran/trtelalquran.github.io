@@ -18,11 +18,18 @@ const norm = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
   .replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const clock = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s % 60)].map(n => String(n).padStart(2, '0')).join(':');
 
+/* الملفات الصغيرة المشتركة تبقى مفكوكة في الذاكرة 10 دقائق: حد المعالجة في الخطة المجانية 10 مللي ثانية للطلب */
+const KEEP = new Set(['reciters.json', 'collections.json', 'radio.json']);
+const kept = new Map();
 const reader = env => async file => {
+  const old = kept.get(file);
+  if (old && Date.now() - old.at < 600000) return old.data;
   const r = await env.SITE.fetch('https://trtel.vip/data/v1/' + file);
   if (r.status === 404) return null;
   if (!r.ok) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
-  return r.json();
+  const data = await r.json();
+  if (KEEP.has(file)) kept.set(file, { data, at: Date.now() });
+  return data;
 };
 
 function findReciters(list, query) {
@@ -38,7 +45,7 @@ const show = (r, bases, reciters, collections) => ({
   title_en: r.title_en,
   kind: r.kind,
   reciters: r.reciters.map(id => reciters.get(id)).filter(Boolean).map(x => ({ id: x.id, name: x.name, name_en: x.name_en })),
-  collection: r.collection,
+  collection: { id: r.collection, title: collections.get(r.collection)?.title, title_en: collections.get(r.collection)?.title_en },
   year_h: r.year_h,
   ...(r.riwaya ? { riwaya: r.riwaya, riwaya_en: r.riwaya_en } : {}),
   segments: r.segments,
@@ -118,17 +125,9 @@ const range = {
   offset: z.number().int().min(0).optional().describe('Results to skip. Use next_offset from the previous answer.'),
 };
 
-function server(env) {
-  const read = reader(env);
-  const s = new McpServer({ name: 'trtel', title: 'Trtel Quran Recitations', version: '1.0.0', websiteUrl: 'https://trtel.vip/developers.html' });
-  const tool = (name, title, description, shape, run) => s.registerTool(name, { title, description, inputSchema: z.object(shape), annotations: { title, ...READ } }, async args => {
-    try {
-      return { content: [{ type: 'text', text: JSON.stringify(await run(read, args)) }] };
-    } catch (e) {
-      return { isError: true, content: [{ type: 'text', text: e instanceof Hint ? e.message : 'The Trtel index could not be read. Try again in a minute.' }] };
-    }
-  });
-  tool('search_recitations', 'Search recitations',
+/* المخططات تُبنى مرة واحدة عند بدء العامل لا مع كل طلب */
+const TOOLS = [
+  ['search_recitations', 'Search recitations',
     'Finds Quran recitations (audio) in the Trtel library by surah, ayah, reciter, kind or Hijri year. Needs a surah or a reciter. Returns the title, reciters, ayah range, duration, audio links (the second link is a backup of the first) and the listening page. Contains no Quran text.', {
       surah: z.number().int().min(1).max(114).optional().describe('Surah number, 1 to 114.'),
       ayah: z.number().int().min(1).max(286).optional().describe('Only recitations that include this ayah of the surah.'),
@@ -136,18 +135,32 @@ function server(env) {
       kind: z.enum(KINDS).optional().describe('mushaf: complete recited mushaf. tarawih: Ramadan night prayers. recitation: other recitations.'),
       year_h: z.number().int().min(1300).max(1500).optional().describe('Hijri year of the recording, such as 1445. Many recordings have no year.'),
       ...range,
-    }, searchRecitations);
-  tool('list_reciters', 'List reciters',
+    }, searchRecitations],
+  ['list_reciters', 'List reciters',
     'Lists the reciters in the Trtel library with their ids, Arabic and English names, number of recitations and collections.', {
       query: z.string().trim().min(2).max(80).optional().describe('Part of a name in Arabic or English. Leave out for all reciters.'),
-    }, listReciters);
-  tool('get_collection', 'Get a collection',
+    }, listReciters],
+  ['get_collection', 'Get a collection',
     'Returns one collection (a complete mushaf, a Tarawih season or the recitations of one reciter) with its recitations in order. Without an id, lists all collections.', {
       id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe('Collection id, such as mushaf-ibrahim-al-akhdar.'),
       ...range,
-    }, getCollection);
-  tool('get_radio', 'Get radio streams',
-    'Returns the live stream links of Trtel Radio (24-hour Quran recitation) and the audio of the Quran meanings by language from QuranEnc.', {}, getRadio);
+    }, getCollection],
+  ['get_radio', 'Get radio streams',
+    'Returns the live stream links of Trtel Radio (24-hour Quran recitation) and the audio of the Quran meanings by language from QuranEnc.', {}, getRadio],
+].map(([name, title, description, shape, run]) => ({ name, run, config: { title, description, inputSchema: z.object(shape), annotations: { title, ...READ } } }));
+
+function server(env) {
+  const read = reader(env);
+  const s = new McpServer({ name: 'trtel', title: 'Trtel Quran Recitations', version: '1.0.0', websiteUrl: 'https://trtel.vip/developers.html' });
+  for (const { name, config, run } of TOOLS) {
+    s.registerTool(name, config, async args => {
+      try {
+        return { content: [{ type: 'text', text: JSON.stringify(await run(read, args)) }] };
+      } catch (e) {
+        return { isError: true, content: [{ type: 'text', text: e instanceof Hint ? e.message : 'The Trtel index could not be read. Try again in a minute.' }] };
+      }
+    });
+  }
   return s;
 }
 
