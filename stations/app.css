@@ -35,6 +35,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .msg{font-size:14px;color:var(--accent);margin-top:8px}
 .hero label{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:12px}
 select{background:var(--card);border:1px solid var(--dim);border-radius:12px;padding:8px 12px;min-height:44px;color:var(--ink)}
+.rq{text-align:start;border-top:1px solid var(--dim);margin-top:18px;font-size:15px;line-height:1.75}.rq h3{margin:14px 0 6px;font-size:15px}.rq div{margin-bottom:12px}.rq b{color:var(--accent);font-size:14px}.rq p{white-space:pre-line}.rq small{color:var(--muted);font-size:13px}.rq a{color:var(--accent)}
 /* المحطات */
 h3{font-size:17px;margin:24px 2px 10px}
 .st{display:grid;grid-template-columns:1fr;gap:10px}
@@ -50,7 +51,7 @@ h3{font-size:17px;margin:24px 2px 10px}
 @media (min-width:560px){.st{grid-template-columns:1fr 1fr}}
 @media (min-width:900px),(min-width:700px) and (max-height:520px){
  .cols{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:24px;align-items:start}
- .hero{position:sticky;top:12px;margin-top:6px}.lists h3:first-child{margin-top:4px}}
+ .hero{position:sticky;top:12px;margin-top:6px}.hero:has(#rq:not([hidden])){position:static}.lists h3:first-child{margin-top:4px}}
 @media (min-width:900px){.hero{padding:24px 26px 28px}.big{width:96px;height:96px}}
 @media (min-width:1100px){.rc{grid-template-columns:repeat(3,1fr)}}
 @media (max-height:520px){.hero h2{margin-top:4px;font-size:26px}.big{width:64px;height:64px;margin-bottom:8px}.bar{margin-top:10px}}

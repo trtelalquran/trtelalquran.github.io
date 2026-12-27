@@ -27,7 +27,9 @@
   "ruqya": "سور الرقية",
   "ruqyaD": "الفاتحة والبقرة والإخلاص والفلق والناس",
   "maani": "معاني القرآن",
-  "maaniD": "تُتلى الآية ثم تُقرأ ترجمة معناها، بـ13 لغة"
+  "maaniD": "تُتلى الآية ثم تُقرأ ترجمة معناها، بـ13 لغة",
+  "ruqH": "الدليل من السنة",
+  "ruqN": "هذه الأحاديث في القراءة، فاقرأ على نفسك، والمحطة للاستماع."
  },
  "en": {
   "title": "Trtel Stations",
@@ -57,6 +59,8 @@
   "ruqya": "Ruqyah Surahs",
   "ruqyaD": "Al-Fatihah, Al-Baqarah, Al-Ikhlas, Al-Falaq and An-Nas",
   "maani": "Quran Meanings",
-  "maaniD": "Each verse is recited, then its translation is read, in 13 languages"
+  "maaniD": "Each verse is recited, then its translation is read, in 13 languages",
+  "ruqH": "Evidence from the Sunnah",
+  "ruqN": "These hadiths are about reciting, so recite over yourself. This station is for listening."
  }
 }

@@ -69,7 +69,7 @@
     app.innerHTML = `<header class="top"><h1>${esc(T('title'))}</h1><select id="lg" aria-label="${esc(T('lang'))}">${D.langs.map(l => `<option value="${l[0]}" lang="${l[0]}">${esc(l[1])}</option>`).join('')}</select><button id="th" aria-label="${esc(T('theme'))}">${svg('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>')}</button></header>
 <main class="cols"><section class="hero" id="hero"><div class="hr"><b id="sn"></b><span class="live">${esc(T('live'))}</span></div><h2 id="big"></h2><p class="who" id="who"></p>
 <div class="bar"><i id="pr"></i></div><div class="tm"><span id="t0"></span><span id="t1"></span></div><button class="big" id="pp"></button><p class="nx" id="nx"></p>
-<label id="mb">${esc(T('mlang'))}<select id="ml">${D.maani.tr.map(t => `<option value="${t.iso}" lang="${t.iso}">${esc(t.native)}</option>`).join('')}</select></label><p class="msg" id="msg" role="status"></p></section>
+<label id="mb">${esc(T('mlang'))}<select id="ml">${D.maani.tr.map(t => `<option value="${t.iso}" lang="${t.iso}">${esc(t.native)}</option>`).join('')}</select></label><div id="rq" class="rq" hidden></div><p class="msg" id="msg" role="status"></p></section>
 <div class="lists"><h3>${esc(T('st'))}</h3><div class="st">${MAIN.map(card).join('')}</div><h3>${esc(T('rec'))}</h3><div class="rc">${REC.map(card).join('')}</div><p class="ft">${esc(T('tag'))} ${esc(T('src'))} <a href="https://trtel.vip/" dir="ltr">trtel.vip</a></p></div></main>`;
     $('#ml').value = ml;
     $('#ml').onchange = e => { ml = e.target.value; store.set('ml', ml); if (P.want) start(); else P.sch = null; paint(); cards(); };
@@ -96,9 +96,17 @@
     const w = it.m ? it.m.native : who(it); set($('#who'), w === name(st) ? '' : w); set($('#nx'), T('next', short(nx) + (nx.s && who(nx) !== who(it) ? ' · ' + who(nx) : '')));
     $('#pr').style.transform = `scaleX(${Math.min(1, ms / 1000 / it.d)})`; set($('#t0'), fmt(Math.min(ms / 1000, it.d))); set($('#t1'), fmt(it.d));
     const k = P.want + lang; if (shown !== k || !$('#pp').firstChild) { shown = k; $('#pp').innerHTML = svg(P.want ? PAUSE : PLAY); $('#pp').setAttribute('aria-label', T(P.want ? 'pause' : 'play')); }
-    $('#mb').hidden = cur !== 'maani'; set($('#msg'), P.want && P.lost ? T(navigator.onLine === false ? 'off' : 'err') : '');
+    $('#mb').hidden = cur !== 'maani'; $('#rq').hidden = cur !== 'ruqya'; if (cur === 'ruqya') proof(); set($('#msg'), P.want && P.lost ? T(navigator.onLine === false ? 'off' : 'err') : '');
     app.querySelectorAll('.c').forEach(c => { const v = String(c.dataset.id === cur); if (c.getAttribute('aria-pressed') !== v) c.setAttribute('aria-pressed', v); });
     session(it, st);
+  }
+  /* دليل سور الرقية من HadeethEnc.com كما هو، يُجلب عند فتح المحطة فقط */
+  let pfor = '';
+  async function proof() {
+    if (pfor === lang && $('#rq').firstChild) return; const l = pfor = lang;
+    let H; try { H = await getJ('ruqya/' + l + '.json'); } catch (e) { pfor = ''; return; }
+    if (l !== lang) return;
+    $('#rq').innerHTML = `<h3>${esc(T('ruqH'))}</h3>` + H.map(h => `<div><b>${h.s.map(n => esc(surah(n))).join(' · ')}</b><p${h.l ? ` lang="${h.l}" dir="ltr"` : ''}>${esc(h.t)}</p><small><bdi>${esc(h.a)}</bdi> · <bdi>${esc(h.g)}</bdi></small></div>`).join('') + `<p>${esc(T('ruqN'))}</p><small><a href="https://hadeethenc.com/" dir="ltr">HadeethEnc.com</a></small>`;
   }
   function session(it, st) {
     if (!('mediaSession' in navigator) || !P.want) return;
