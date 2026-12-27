@@ -13,8 +13,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3,b{font-weight:600}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 #app{max-width:1240px;margin:auto;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;gap:4px;min-height:48px}
-.top h1{flex:1;font-size:22px;color:var(--accent)}
-.top select{max-width:46vw;background:none;border:0;color:var(--muted);font-size:15px}.top option{color:var(--ink);background:var(--card)}
+.top h1{flex:1 1 auto;min-width:min-content;word-break:keep-all;font-size:22px;color:var(--accent)}
+.top select{max-width:46vw;min-width:64px;text-overflow:ellipsis;background:none;border:0;color:var(--muted);font-size:15px}.top option{color:var(--ink);background:var(--card)}
 .top button{min-width:44px;height:44px;padding:0 10px;display:grid;place-items:center;border-radius:12px;color:var(--muted);font-size:15px}
 /* المشغّل */
 .hero{background:linear-gradient(150deg,var(--hero),var(--card) 85%);border:1px solid var(--dim);border-radius:24px;padding:18px 20px 20px;margin-top:6px;text-align:center}
