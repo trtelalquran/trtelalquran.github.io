@@ -30,26 +30,52 @@
     }
     return o;
   }
+  /* حدّا ورد اليوم [من، إلى] بأرقام الآيات من 0، أو null إن لم تكن ختمة جارية */
+  const wird = () => { const p = J('khatma.plan'); return p && Array.isArray(p.cuts) && p.done < p.cuts.length - 1 ? [p.cuts[p.done], p.cuts[p.done + 1]] : null; };
+  /* «أتممت الورد» في الإشعار يُحفظ في مكان لا تراه الصفحة (عامل الخدمة أو التطبيق)، فتأخذه عند فتحها أو رجوعها.
+     v: {to المنجز بعده، n وi وd من الختمة نفسها}، فلا يُطبَّق على ختمة بدأت بعدها */
+  function apply(v) {
+    const p = J('khatma.plan'); if (!v || !p || !p.base || !Array.isArray(p.cuts)) return;
+    const n = p.cuts.length - 1; if (v.n !== n || v.i !== p.base.i || v.d !== p.base.d || !(v.to > p.done) || v.to > n) return;
+    p.done = v.to; try { if (p.done >= n) { p.end = today(); localStorage.setItem('khatma.count', (J('khatma.count') || 0) + 1); } localStorage.setItem('khatma.plan', JSON.stringify(p)); } catch (e) { return; }
+    dispatchEvent(new StorageEvent('storage', { key: 'khatma.plan' }));   // الصفحة نفسها تعيد رسم ما تعرضه، وغيرها يصله الحدث من المتصفح
+  }
+  const DONE = '/__wird_done.json';
+  function pull() {
+    const N = G.TrtelNative;
+    if (N) { if (N.wirdState) try { apply(JSON.parse(N.wirdState()).done); } catch (e) {} return; }
+    if (G.caches && J('trtel:wr')) caches.open('trtel-keep-v1').then(c => c.match(DONE).then(r => r && r.json().then(v => { apply(v); return c.delete(DONE); }))).catch(() => {});
+  }
   const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, x) => o[x] === undefined ? m : o[x]);
   /* أسطر التذكير بلغة المستخدم (x من نصوص الموقع). بلا أسطر = لا شيء عليه. w لوقت مضاف: 1 الختمة وحدها، 2 الحفظ وحده، 0 كلاهما */
   function lines(s, day, x, w) {
     const o = left({ kh: w === 2 ? null : s.kh, hz: w === 1 ? null : s.hz }, day);
     return [o.k && x.k + x.c + fill(x.kn, { a: o.k, b: o.b }), o.r && fill(x.r, { n: o.r }), o.n && x.n].filter(Boolean);
   }
+  /* أزرار التذكير: لورد الختمة «أتممت الورد» و«اقرأ»، وللمراجعة وحدها «ابدأ المراجعة» */
+  function acts(s, day, x, w) {
+    const o = left({ kh: w === 2 ? null : s.kh, hz: w === 1 ? null : s.hz }, day); if (!x.f) return [];
+    return o.k ? [{ action: 'done', title: x.f }, { action: 'read', title: x.rd }] : o.r ? [{ action: 'rev', title: x.rv }] : [];
+  }
   /* تحفظ الصفحة ما يعرضه التذكير، عند تفعيله وعند كل خروج من الصفحة بعد تغيّر */
   let sent = '';
   function save() {
     const x = J('trtel:wr'); if (!x) return;
+    if (G.TrtelNative) pull();
     const s = read(), day = today(), N = G.TrtelNative, key = JSON.stringify([s, x, day]);
     if (key === sent) return; sent = key;
     if (N && N.wird) {   // التطبيق: نصوص الأيام جاهزة (الفارغ = لا تذكير في ذلك اليوم)، والأوقات المضافة xm كل منها [الدقيقة، w]
       const days = w => Array.from({ length: 60 }, (_, i) => lines(s, day + i, x, w).join('\n'));
-      try { N.wird(JSON.stringify({ on: !!x.on, t: x.m, times: [{ t: x.m }, ...(x.xm || []).map(([t, w]) => ({ t, days: days(w) }))], title: x.t, ch: x.t, url: x.u, from: day, days: days() })); } catch (e) {}
+      try { N.wird(JSON.stringify({ on: !!x.on, t: x.m, times: [{ t: x.m }, ...(x.xm || []).map(([t, w]) => ({ t, w, days: days(w) }))], title: x.t, ch: x.t, url: x.u, from: day, days: days(),
+        kh: s.kh && x.f ? { ...s.kh, k: x.k + x.c + x.kn } : null, rest: days(2), revs: Array.from({ length: 60 }, (_, i) => left({ kh: null, hz: s.hz }, day + i).r ? 1 : 0), fin: x.f, read: x.rd, rev: x.rv })); } catch (e) {}
     } else if (!N && G.caches) caches.open('trtel-keep-v1').then(c => c.put('/__wird.json', new Response(JSON.stringify({ ...s, x }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
-  G.TrtelWird = { read, left, lines, save, today };
+  G.TrtelWird = { read, left, lines, acts, wird, save, today, DONE };
   if (typeof document === 'undefined') return;
-  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  document.addEventListener('visibilitychange', () => { document.hidden ? save() : pull(); });
+  addEventListener('trtel:notify', pull);
+  if (!G.TrtelNative && navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.k === 'wird') pull(); });
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', pull) : pull();
   addEventListener('pagehide', save);
   addEventListener('storage', e => { if (!e.key || /^(khatma\.plan|hifz\.|trtel:wr$)/.test(e.key)) { clearTimeout(save.t); save.t = setTimeout(save, 400); } });   // تغيّر في إطار الصفحة أو في تبويب آخر
 })(typeof window === 'object' ? window : self);

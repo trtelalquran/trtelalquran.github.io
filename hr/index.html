@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trtel">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/hr.js?v=e235ff5e"></script>
+<script src="../i18n/hr.js?v=9e33f9cb"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -608,12 +608,13 @@ html[dir="ltr"] .pln svg{transform:scaleX(-1)}
 /* قسم الختمة والحفظ (2026-12-28): بطاقتان وتذكير واحد. داخل التطبيق يظهر حين يدعمه (TrtelNative.wird) */
 html.nowd .wdb{display:none!important}
 html:not([data-v="wrs"]) [data-view="wrs"]{display:none}
-/* أيقونتا الختمة والحفظ فوق تبويبات الفضائل (2026-12-28): الشعار والاسم وما بقي اليوم، وعمودان في كل المقاسات */
-.wdt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.wdt:empty{display:none}
-.wdt button{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
-.wdt img{flex:none;width:44px;height:44px;border-radius:11px}
-.wdt span{display:grid;gap:2px;min-width:0}.wdt b{font-size:15px;line-height:1.35;overflow-wrap:anywhere}.wdt small{font-size:12.5px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
-@media(max-width:380px){.wdt{gap:8px}.wdt button{flex-direction:column;justify-content:flex-start;padding:10px 6px;gap:6px;text-align:center}.wdt img{width:38px;height:38px;border-radius:10px}.wdt b{font-size:13.5px}.wdt small{font-size:12px}}   /* شاشة ضيقة: الشعار فوق الاسم، ليتسع الاسم الطويل في اللغات الأخرى */
+/* الختمة والحفظ فوق تبويبات الفضائل (2026-12-28): شريط مستطيل من خانتين بشكل شريط «تلاوات، إذاعة، القرّاء»، في كل منهما الاسم وما بقي اليوم */
+.wdt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:16px;border:1px solid var(--gold);border-radius:12px;overflow:hidden;background:var(--panel)}.wdt:empty{display:none}
+.wdt button{min-width:0;padding:7px 6px 8px;border:0;background:none;color:var(--ink);font:700 15px/1.35 var(--body);text-align:center;overflow-wrap:anywhere;cursor:pointer}
+.wdt button+button{border-inline-start:1px solid var(--gold)}
+.wdt small{display:block;font:400 12px/1.4 var(--body);color:var(--mut)}
+:root[data-theme="dark"] .wdt,:root[data-theme="dark"] .wdt button+button{border-color:var(--line)}:root[data-theme="dark"] .wdt button{font-weight:500}
+:root[data-skin="blue"] .wdt{border:0;border-radius:18px;background:var(--card)}:root[data-skin="blue"] .wdt button+button{border-color:var(--line)}
 html.mread .wdt,html.embed .wdt,html.cmp .wdt{display:none!important}
 .wds{margin-top:6px}.wds img{flex:none;width:26px;height:26px;border-radius:7px}
 .wdc{display:grid;gap:14px;margin-top:14px}
@@ -1206,7 +1207,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     rssPcA: '<b>رابط RSS في Pocket Casts:</b> البحث ← الصق الرابط في خانة البحث مباشرة ← اشترك.',
     play: 'تشغيل', pause: 'إيقاف', copied: 'تم نسخ الرابط',
     slpM: '{n} دقيقة', slpE: 'نهاية التلاوة الحالية', slpX: 'إيقاف المؤقت', slpA: 'سيتوقف الصوت بعد {t}', slpB: 'سيتوقف الصوت بنهاية التلاوة الحالية', slpZ: 'أوقف مؤقت النوم الصوت',
-    nvWird: 'الختمة والحفظ', wrK: 'الختمة', wrKd: 'خطة لقراءة القرآن كاملًا، بورد لكل يوم.', wrKn: 'الورد {a} من {b}', wrL: 'المتأخر: {n}', wrH: 'الحفظ والمراجعة', wrHd: 'احفظ مقطعًا كل يوم، ثم راجعه في موعده.', wrHr: 'للمراجعة اليوم: {n}', wrHn: 'الحفظ الجديد: مقطع اليوم', wrOk: 'أتممت ما عليك اليوم', wrGo: 'ابدأ', wrOn: 'تابع', wrR: 'تذكير يومي', wrRd: 'إشعار بما بقي عليك اليوم من الختمة والحفظ، ولو كان الموقع مغلقًا.', wrRa: 'إشعار بما بقي عليك اليوم من الختمة والحفظ.', wrRs: 'يُحفظ في خادم ترتيل عنوان إشعارات متصفحك ووقت التذكير ومنطقتك الزمنية فقط، ويُحذف عند إيقافه.', wrT: 'وقت التذكير', wrMore: 'تذكير آخر', wrDel: 'احذف هذا الوقت', wrN: 'وردك اليوم',
+    nvWird: 'الختمة والحفظ', wrK: 'الختمة', wrKd: 'خطة لقراءة القرآن كاملًا، بورد لكل يوم.', wrKn: 'الورد {a} من {b}', wrL: 'المتأخر: {n}', wrH: 'الحفظ والمراجعة', wrHd: 'احفظ مقطعًا كل يوم، ثم راجعه في موعده.', wrHr: 'للمراجعة اليوم: {n}', wrHn: 'الحفظ الجديد: مقطع اليوم', wrOk: 'أتممت ما عليك اليوم', wrGo: 'ابدأ', wrOn: 'تابع', wrR: 'تذكير يومي', wrRd: 'إشعار بما بقي عليك اليوم من الختمة والحفظ، ولو كان الموقع مغلقًا.', wrRa: 'إشعار بما بقي عليك اليوم من الختمة والحفظ.', wrRs: 'يُحفظ في خادم ترتيل عنوان إشعارات متصفحك ووقت التذكير ومنطقتك الزمنية فقط، ويُحذف عند إيقافه.', wrT: 'وقت التذكير', wrMore: 'تذكير آخر', wrDel: 'احذف هذا الوقت', wrN: 'وردك اليوم', wrFin: 'أتممت الورد', wrRead: 'اقرأ', wrRev: 'ابدأ المراجعة',
     chSites: 'المواقع', chApps: 'التطبيقات', chAud: 'صوتية', chVid: 'مرئية',
     loadErr: 'تعذّر تحميل هذا المقطع، ننتقل للتالي…', plErr: 'تعذّر تحميل قائمة التشغيل.', recit: 'تلاوة', gb: 'جيجا', mb: 'ميجا',
     shareMsg: 'استمع لإذاعة «تلاوات من القرآن الكريم» مباشرة على مدار الساعة',
@@ -2308,7 +2309,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const WRW = ['nvWird', 'wrK', 'wrH'], WV = { listen: 1, wird: 1, set: 1, wrs: 1 };   // الصفحات التي تعرض حالتهما
   const wrHm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   function wrPut(on, m, xm) { if (!on && !wrLS()) return;
-    try { localStorage.setItem('trtel:wr', JSON.stringify({ on, m, xm, t: T('wrN'), k: T('wrK'), c: ': ', kn: T('wrKn'), r: T('wrHr'), n: T('wrHn'), ok: T('wrOk'), h: T('wrRa'), u: new URL('./?wird=1', location.href).pathname + '?wird=1' })); } catch (e) {}
+    try { localStorage.setItem('trtel:wr', JSON.stringify({ on, m, xm, t: T('wrN'), k: T('wrK'), c: ': ', kn: T('wrKn'), r: T('wrHr'), n: T('wrHn'), ok: T('wrOk'), h: T('wrRa'), f: T('wrFin'), rd: T('wrRead'), rv: T('wrRev'), u: new URL('./?wird=1', location.href).pathname + '?wird=1' })); } catch (e) {}
     TrtelWird.save(); }
   function drawWird() { const W = window.TrtelWird; if (!W) return;
     const s = W.read(), o = W.left(s, W.today()), f = (k, a) => esc(T(k).replace(/\{(\w)\}/g, (m, x) => a[x])), ok = '<strong>' + esc(T('wrOk')) + '</strong>';
@@ -2317,7 +2318,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const h = s.hz && ((o.r ? '<strong>' + f('wrHr', { n: o.r }) + '</strong>' : '') + (o.n ? '<strong>' + esc(T('wrHn')) + '</strong>' : '') || ok);
     $('wdC').innerHTML = card('kh', 'wrK', k || esc(T('wrKd')), kh) + card('hz', 'wrH', h || esc(T('wrHd')), s.hz);
     const ico = v => '<img src="../' + B + (v === 'kh' ? 'khatma' : 'hifz') + '/icon-192.png" alt="" width="44" height="44">', plain = x => x ? x.split('</strong>')[0].replace(/<[^>]+>/g, '') : esc(T('wrGo'));   // سطر واحد: أول ما بقي اليوم
-    $('wdT').innerHTML = [['kh', 'wrK', k], ['hz', 'wrH', h]].map(x => '<button type="button" data-go="' + x[0] + '">' + ico(x[0]) + '<span><b>' + esc(T(x[1])) + '</b><small>' + plain(x[2]) + '</small></span></button>').join('');
+    $('wdT').innerHTML = [['kh', 'wrK', k], ['hz', 'wrH', h]].map(x => '<button type="button" data-go="' + x[0] + '">' + esc(T(x[1])) + '<small>' + plain(x[2]) + '</small></button>').join('');
     $('wrL').innerHTML = [['kh', 'wrK'], ['hz', 'wrH']].map(x => '<button type="button" data-set="' + x[0] + '">' + ico(x[0]) + '<span>' + esc(T(x[1])) + '</span></button>').join('');
     const r = wrSt(), cur = r.on ? [r.m].concat(r.xm.map(x => x[0])).sort((a, b) => a - b).slice(0, 2).map(wrHm).join(' · ') + (r.xm.length > 1 ? ' +' + (r.xm.length - 1) : '') : '';
     document.querySelectorAll('[data-wrcur]').forEach(x => { x.textContent = cur; x.dir = 'ltr'; });
@@ -2325,8 +2326,19 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       + (r.on ? '<label class="row"><span>' + esc(T('wrT')) + '</span><input type="time" id="wrTI" step="900" value="' + wrHm(r.m) + '"></label>'
         + r.xm.map((m, i) => '<div class="row">' + (s.kh && s.hz ? '<select class="wrW" aria-label="' + esc(T('wrMore')) + '">' + [1, 2, 0].map(n => '<option value="' + n + '"' + (n === m[1] ? ' selected' : '') + '>' + esc(T(WRW[n])) + '</option>').join('') + '</select>' : '<span>' + esc(T(WRW[m[1]])) + '</span>') + '<input type="time" class="wrX" step="900" value="' + wrHm(m[0]) + '" aria-label="' + esc(T('wrT')) + '"><button type="button" class="wrD" data-i="' + i + '" aria-label="' + esc(T('wrDel')) + '">✕</button></div>').join('')
         + ((kh || s.hz) && r.xm.length < 9 ? '<button type="button" class="wrA"><b aria-hidden="true">+</b>' + esc(T('wrMore')) + '</button>' : '') : '') + (r.note ? '<p class="nt">' + esc(r.note).replace(/\n/g, '<br>') + '</p>' : '');
-    const x = wrLS(); if (x && (x.on !== r.on || x.m !== r.m || '' + (x.xm || []) !== '' + r.xm || x.t !== T('wrN'))) wrPut(r.on, r.m, r.xm);   // تغيّر الإذن أو اللغة
+    const x = wrLS(); if (x && (x.on !== r.on || x.m !== r.m || '' + (x.xm || []) !== '' + r.xm || x.t !== T('wrN') || !x.f)) wrPut(r.on, r.m, r.xm);   // تغيّر الإذن أو اللغة، أو حُفظ قبل زرّي الإشعار
   }
+  /* تُفتح الصفحتان فورًا بلا انتظار: تُجهّز صفحة من له خطة بعد أن يهدأ الموقع، وغيرها عند لمس زرها (2026-12-28) */
+  const wrWarm = v => { const f = FR[v], x = f && $(f[0]); if (x && WD[v] && !x.getAttribute('src')) x.src = f[1]; };
+  document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('[data-go],[data-set],[data-wd]'); if (b) wrWarm(b.dataset.go || b.dataset.set || b.dataset.wd); }, { passive: true });
+  if (!EMBED && !root.classList.contains('nowd')) addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => {
+    if (navigator.connection && navigator.connection.saveData || !window.TrtelWird) return; const s = TrtelWird.read(); if (s.kh) wrWarm('kh'); if (s.hz) wrWarm('hz'); }), 2500));
+  /* المصحف عند ورد اليوم (زر «اقرأ» في الإشعار): من حيث وقف داخل الورد، وإلا من أوله. وبلا ورد تُفتح الختمة */
+  function wrRead() { const s = window.TrtelWird && TrtelWird.wird(); if (!s) return nav('kh');
+    fetch(B + 'mushaf/meta.json').then(r => r.json()).then(m => { let last = null; try { last = JSON.parse(localStorage.getItem('mushaf:last')); } catch (e) {}
+      const at = [0]; m.surahs.forEach((x, i) => at.push(at[i] + x[2]));
+      const l = last && last.s >= 1 && last.s <= 114 ? at[last.s - 1] + (last.a || 1) - 1 : -1, g = l > s[0] && l < s[1] ? l : s[0]; let n = 1; while (at[n] <= g) n++;
+      $('musBtn').href = 'mushaf.html#s=' + n + '&a=' + (g - at[n - 1] + 1); nav('mushaf'); }).catch(() => nav('kh')); }
   $('wdC').onclick = $('wdT').onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); };
   /* إعدادات الختمة أو الحفظ نفسها داخل صفحتها: تُفتح الصفحة ثم يُضغط زر إعداداتها فيها (لا يظهر قبل بدء خطة، فتبقى الصفحة على بدايتها) */
   $('wrL').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b) return; const v = b.dataset.set, fr = $(FR[v][0]); let n = 0; nav(v);
@@ -2347,7 +2359,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   document.addEventListener('visibilitychange', () => { if (!document.hidden && WV[view]) drawWird(); });
   root.classList.toggle('nowd', EMBED || !!(NW && !NW.wird));
   if (!root.classList.contains('nowd')) addEventListener('DOMContentLoaded', drawWird);
-  if (/[?&]wird=1\b/.test(location.search) && !root.classList.contains('nowd')) { addEventListener('DOMContentLoaded', () => nav('wird')); try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])wird=1&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} }
+  { const m = /[?&]wird=(1|read|rev)\b/.exec(location.search);   // 1 لمس الإشعار، read وrev زرّاه
+    if (m && !root.classList.contains('nowd')) { addEventListener('DOMContentLoaded', () => m[1] === 'read' ? wrRead() : nav(m[1] === 'rev' ? 'hz' : 'wird')); try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])wird=\w+&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} } }
   $('nav').onclick = e => { const b = e.target.closest('.nb[data-v]'); if (b) nav(b.dataset.v); };
   document.querySelectorAll('.mlist,.mic').forEach(m => m.onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); });
   $('bk').onclick = () => { if (history.state && history.state.v === view) { history.back(); return; }   // كالسحب: إلى الصفحة السابقة
@@ -2653,7 +2666,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 </script>
 <script src="../offline.js?v=cb49008f" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
-<script src="../wird/wird.js?v=1" defer></script>
+<script src="../wird/wird.js?v=2" defer></script>
 <script src="../prayer/prayer.js?v=40" defer></script>
 </body>
 </html>

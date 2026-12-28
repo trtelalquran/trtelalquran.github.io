@@ -189,6 +189,8 @@ def load_langs():
         for k, v in (L.get('s_fix') or {}).items(): s[int(k) - 1] = v
         L['s'] = s
         L['t'].setdefault('fatiha', s[0]) if 'fatiha' in json.load(open(f, encoding='utf-8')).get('t', {}) else L['t'].update(fatiha=s[0], nas=s[113])
+        kt, ht = J(f'khatma/i18n/{code}.json')['t'], J(f'hifz/i18n/{code}.json')['t']   # أزرار إشعار الورد: نصوص صفحتي الختمة والحفظ نفسها (2026-12-28)
+        L['t'].update(wrFin=kt['finish'], wrRead=kt['read'], wrRev=ht['rev_go'])
         L.setdefault('qe', code if code in SOWAR else 'en')
         L['rec'] = {} if L.get('script') in ARABIC_SCRIPT else {**NAMES['reciters_latin'], **(L.get('rec') or {})}
         if L.get('script') in ARABIC_SCRIPT: L['rec'] = dict(L.get('rec') or {})

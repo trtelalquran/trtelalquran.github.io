@@ -380,7 +380,7 @@
     } catch (e) { const ar = pick() === 'ar'; app.innerHTML = `<main class="col"><section class="card c"><p>${ar ? 'تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.' : 'Could not connect. Check your internet connection and try again.'}</p><button class="btn main" onclick="location.reload()">${ar ? 'إعادة المحاولة' : 'Try again'}</button></section></main>`; return; }
     shown = today(); render();
     json('/app/audio-sources.json').then(o => { const s = o.v === 1 && o.sets.everyayah; if (s && Array.isArray(s.urls) && s.urls.length && s.urls.every(u => /^https:\/\/.*\{s\}.*\{a\}/.test(u))) srcs = s; }).catch(() => {});
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/hifz/sw.js', { scope: '/hifz/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('hifz-v2')).then(c => { const u = `/hifz/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/hifz/sw.js', { scope: '/hifz/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('hifz-v3')).then(c => { const u = `/hifz/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
   }
   boot();
 })();
