@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Тартил">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/mk.js?v=c7465476"></script>
+<script src="../i18n/mk.js?v=7eb867a1"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -613,6 +613,9 @@ html.nowd .wdb{display:none!important}
 .wdc b{font-size:18px}.wdc p{margin:0;grid-column:2/-1;font-size:14px;line-height:1.7;color:var(--mut)}.wdc p strong{display:block;color:var(--ink);font-weight:600}
 .wdc i{font:600 13.5px var(--body);color:var(--on-ink,#fff);background:var(--on,var(--rec));border-radius:999px;padding:5px 14px;white-space:nowrap}
 #wdR{margin-top:18px}#wdR input[type=time]{font:600 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:42px}
+#wdR .wrW{flex:1;min-width:0;margin-inline-end:8px;font:600 14.5px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-height:42px}
+#wdR .wrD{width:42px;height:42px;margin-inline-start:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer}
+#wdR .wrA{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:none;color:var(--ink);font:600 15px var(--body);text-align:start;cursor:pointer;padding:6px 0}#wdR .wrA b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--on,var(--rec));color:var(--on-ink,#fff);font-size:19px;line-height:1}
 /* «المزيد» (2026-12-11): القنوات، ثم قوائم التشغيل والمكتبة وطرق الاستماع، ثم أيقونتا الإعدادات وتحميلاتي، ثم عن ترتيل */
 .mic{display:flex;gap:12px;margin-top:18px}
 .mic button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px 6px 13px;font-size:14.5px;font-weight:600;color:var(--ink)}
@@ -1188,7 +1191,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     rssPcA: '<b>رابط RSS في Pocket Casts:</b> البحث ← الصق الرابط في خانة البحث مباشرة ← اشترك.',
     play: 'تشغيل', pause: 'إيقاف', copied: 'تم نسخ الرابط',
     slpM: '{n} دقيقة', slpE: 'نهاية التلاوة الحالية', slpX: 'إيقاف المؤقت', slpA: 'سيتوقف الصوت بعد {t}', slpB: 'سيتوقف الصوت بنهاية التلاوة الحالية', slpZ: 'أوقف مؤقت النوم الصوت',
-    nvWird: 'الختمة والحفظ', wrK: 'الختمة', wrKd: 'خطة لقراءة القرآن كاملًا، بورد لكل يوم.', wrKn: 'الورد {a} من {b}', wrL: 'المتأخر: {n}', wrH: 'الحفظ والمراجعة', wrHd: 'احفظ مقطعًا كل يوم، ثم راجعه في موعده.', wrHr: 'للمراجعة اليوم: {n}', wrHn: 'الحفظ الجديد: مقطع اليوم', wrOk: 'أتممت ما عليك اليوم', wrGo: 'ابدأ', wrOn: 'تابع', wrR: 'تذكير يومي', wrRd: 'إشعار واحد في اليوم بما بقي عليك من الختمة والحفظ، ولو كان الموقع مغلقًا.', wrRa: 'إشعار واحد في اليوم بما بقي عليك من الختمة والحفظ.', wrRs: 'يُحفظ في خادم ترتيل عنوان إشعارات متصفحك ووقت التذكير ومنطقتك الزمنية فقط، ويُحذف عند إيقافه.', wrT: 'وقت التذكير', wrN: 'وردك اليوم',
+    nvWird: 'الختمة والحفظ', wrK: 'الختمة', wrKd: 'خطة لقراءة القرآن كاملًا، بورد لكل يوم.', wrKn: 'الورد {a} من {b}', wrL: 'المتأخر: {n}', wrH: 'الحفظ والمراجعة', wrHd: 'احفظ مقطعًا كل يوم، ثم راجعه في موعده.', wrHr: 'للمراجعة اليوم: {n}', wrHn: 'الحفظ الجديد: مقطع اليوم', wrOk: 'أتممت ما عليك اليوم', wrGo: 'ابدأ', wrOn: 'تابع', wrR: 'تذكير يومي', wrRd: 'إشعار بما بقي عليك اليوم من الختمة والحفظ، ولو كان الموقع مغلقًا.', wrRa: 'إشعار بما بقي عليك اليوم من الختمة والحفظ.', wrRs: 'يُحفظ في خادم ترتيل عنوان إشعارات متصفحك ووقت التذكير ومنطقتك الزمنية فقط، ويُحذف عند إيقافه.', wrT: 'وقت التذكير', wrMore: 'تذكير آخر', wrDel: 'احذف هذا الوقت', wrN: 'وردك اليوم',
     chSites: 'المواقع', chApps: 'التطبيقات', chAud: 'صوتية', chVid: 'مرئية',
     loadErr: 'تعذّر تحميل هذا المقطع، ننتقل للتالي…', plErr: 'تعذّر تحميل قائمة التشغيل.', recit: 'تلاوة', gb: 'جيجا', mb: 'ميجا',
     shareMsg: 'استمع لإذاعة «تلاوات من القرآن الكريم» مباشرة على مدار الساعة',
@@ -2279,12 +2282,16 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     $('ramC').hidden = !(g('month') === 9 || (g('month') === 8 && g('day') >= 15)); } catch (e) {}
   $('ramC').onclick = () => nav('ram');
   /* قسم الختمة والحفظ (2026-12-28): بطاقتان فيهما ما بقي اليوم (wird/wird.js يقرؤه من تخزين الصفحتين)، وتذكير يومي واحد لهما، مغلق افتراضيًا.
+     وعلامة + تضيف أوقاتًا أخرى حتى 10 في اليوم (xm: [الدقيقة، 1 الختمة أو 2 الحفظ أو 0 كلاهما])، وتسكت إذا أُنجز ما فيها.
      التذكير في المتصفح من خادم ترتيل (TrtelPrayer.wr)، وفي التطبيق من منبّهه (TrtelNative.wird). trtel:wr = الخيار ونصوصه بلغة المستخدم */
   const NW = window.TrtelNative, wrLS = () => { try { return JSON.parse(localStorage.getItem('trtel:wr')) || null; } catch (e) { return null; } };
-  const wrSt = () => { if (!NW) return window.TrtelPrayer ? TrtelPrayer.wr.st() : { can: false, on: false, m: 1200, note: '' };
-    let s = {}; try { s = JSON.parse(NW.wirdState()) || {}; } catch (e) {} return { can: true, on: !!s.on && s.ok !== false, m: s.t == null ? 1200 : s.t, note: '' }; };
-  function wrPut(on, m) { if (!on && !wrLS()) return;
-    try { localStorage.setItem('trtel:wr', JSON.stringify({ on, m, t: T('wrN'), k: T('wrK'), c: ': ', kn: T('wrKn'), r: T('wrHr'), n: T('wrHn'), ok: T('wrOk'), h: T('wrRa'), u: new URL('./?wird=1', location.href).pathname + '?wird=1' })); } catch (e) {}
+  const wrSt = () => { const x = (wrLS() || {}).xm || [], r = wrRaw(); r.xm = r.xm.map(m => x.find(y => y[0] === m) || [m, 0]); return r; };
+  const wrRaw = () => { if (!NW) return window.TrtelPrayer ? TrtelPrayer.wr.st() : { can: false, on: false, m: 1200, xm: [], note: '' };
+    let s = {}; try { s = JSON.parse(NW.wirdState()) || {}; } catch (e) {} return { can: true, on: !!s.on && s.ok !== false, m: s.t == null || s.t < 0 ? 1200 : s.t, xm: (s.times || []).slice(1), note: '' }; };
+  const WRW = ['nvWird', 'wrK', 'wrH'];
+  const wrHm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  function wrPut(on, m, xm) { if (!on && !wrLS()) return;
+    try { localStorage.setItem('trtel:wr', JSON.stringify({ on, m, xm, t: T('wrN'), k: T('wrK'), c: ': ', kn: T('wrKn'), r: T('wrHr'), n: T('wrHn'), ok: T('wrOk'), h: T('wrRa'), u: new URL('./?wird=1', location.href).pathname + '?wird=1' })); } catch (e) {}
     TrtelWird.save(); }
   function drawWird() { const W = window.TrtelWird; if (!W) return;
     const s = W.read(), o = W.left(s, W.today()), f = (k, a) => esc(T(k).replace(/\{(\w)\}/g, (m, x) => a[x])), ok = '<strong>' + esc(T('wrOk')) + '</strong>';
@@ -2292,16 +2299,26 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const kh = s.kh && s.kh.done < s.kh.n, k = kh && (o.k ? '<strong>' + f('wrKn', { a: o.k, b: o.b }) + '</strong>' + (o.l ? f('wrL', { n: o.l }) : '') : ok);
     const h = s.hz && ((o.r ? '<strong>' + f('wrHr', { n: o.r }) + '</strong>' : '') + (o.n ? '<strong>' + esc(T('wrHn')) + '</strong>' : '') || ok);
     $('wdC').innerHTML = card('kh', 'wrK', k || esc(T('wrKd')), kh) + card('hz', 'wrH', h || esc(T('wrHd')), s.hz);
-    const r = wrSt(), hm = String(Math.floor(r.m / 60)).padStart(2, '0') + ':' + String(r.m % 60).padStart(2, '0');
+    const r = wrSt();
     $('wdR').innerHTML = !r.can && !r.note ? '' : '<label class="row it"><span>' + esc(T('wrR')) + '<small>' + esc(T(NW ? 'wrRa' : 'wrRd')) + (NW ? '' : ' ' + esc(T('wrRs'))) + '</small></span>' + (r.can ? '<input class="tg" type="checkbox" id="wrOnI"' + (r.on ? ' checked' : '') + '>' : '') + '</label>'
-      + (r.on ? '<label class="row"><span>' + esc(T('wrT')) + '</span><input type="time" id="wrTI" step="900" value="' + hm + '"></label>' : '') + (r.note ? '<p class="nt">' + esc(r.note).replace(/\n/g, '<br>') + '</p>' : '');
-    const x = wrLS(); if (x && (x.on !== r.on || x.m !== r.m || x.t !== T('wrN'))) wrPut(r.on, r.m);   // تغيّر الإذن أو اللغة
+      + (r.on ? '<label class="row"><span>' + esc(T('wrT')) + '</span><input type="time" id="wrTI" step="900" value="' + wrHm(r.m) + '"></label>'
+        + r.xm.map((m, i) => '<div class="row">' + (s.kh && s.hz ? '<select class="wrW" aria-label="' + esc(T('wrMore')) + '">' + [1, 2, 0].map(n => '<option value="' + n + '"' + (n === m[1] ? ' selected' : '') + '>' + esc(T(WRW[n])) + '</option>').join('') + '</select>' : '<span>' + esc(T(WRW[m[1]])) + '</span>') + '<input type="time" class="wrX" step="900" value="' + wrHm(m[0]) + '" aria-label="' + esc(T('wrT')) + '"><button type="button" class="wrD" data-i="' + i + '" aria-label="' + esc(T('wrDel')) + '">✕</button></div>').join('')
+        + ((kh || s.hz) && r.xm.length < 9 ? '<button type="button" class="wrA"><b aria-hidden="true">+</b>' + esc(T('wrMore')) + '</button>' : '') : '') + (r.note ? '<p class="nt">' + esc(r.note).replace(/\n/g, '<br>') + '</p>' : '');
+    const x = wrLS(); if (x && (x.on !== r.on || x.m !== r.m || '' + (x.xm || []) !== '' + r.xm || x.t !== T('wrN'))) wrPut(r.on, r.m, r.xm);   // تغيّر الإذن أو اللغة
   }
   $('wdC').onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); };
-  $('wdR').onchange = e => { const i = $('wrOnI'), z = $('wrTI'), p = z && z.value ? z.value.split(':').map(Number) : null, m = p ? Math.min(1425, Math.round((p[0] * 60 + p[1]) / 15) * 15) : wrSt().m, on = i.checked;
-    wrPut(on, m); if (on && !wrLS()) return;
-    if (NW) { if (on && e.target === i) try { NW.wirdAsk(); } catch (x) {} } else TrtelPrayer.wr.set(on, m);
+  const wrMin = z => { const p = z && z.value ? z.value.split(':').map(Number) : null; return p ? Math.min(1425, Math.round((p[0] * 60 + p[1]) / 15) * 15) : null; };
+  function wrSave(on, m, xm, ask) { xm = xm.filter((x, i) => x[0] !== m && xm.findIndex(y => y[0] === x[0]) === i).sort((a, b) => a[0] - b[0]).slice(0, 9);
+    wrPut(on, m, xm); if (on && !wrLS()) return;
+    if (NW) { if (ask) try { NW.wirdAsk(); } catch (x) {} } else TrtelPrayer.wr.set(on, m, xm.map(x => x[0])); }
+  $('wdR').onchange = e => { const i = $('wrOnI'), r = wrSt(), m = wrMin($('wrTI')), t = [...$('wdR').querySelectorAll('.wrX')].map((z, n) => { const v = wrMin(z), w = z.parentNode.querySelector('.wrW'); return [v == null ? r.xm[n][0] : v, w ? +w.value : r.xm[n][1]]; });
+    wrSave(i.checked, m == null ? r.m : m, $('wrTI') ? t : r.xm, i.checked && e.target === i);
     if (e.target === i) drawWird(); };
+  $('wdR').addEventListener('focusout', e => { if (e.target.type === 'time') setTimeout(() => { if (!$('wdR').contains(document.activeElement)) drawWird(); }, 500); });   // بعد التعديل: الترتيب، وحذف الوقت المكرر
+  $('wdR').onclick = e => { const a = e.target.closest('.wrA'), d = e.target.closest('.wrD'); if (!a && !d) return; const r = wrSt(), xm = r.xm.slice();
+    if (d) xm.splice(+d.dataset.i, 1);
+    else { const s = TrtelWird.read(); xm.push([[12, 16, 18, 9, 14, 21, 10, 22, 7, 17].map(h => h * 60).find(t => t !== r.m && !xm.some(x => x[0] === t)), s.kh && s.hz ? 0 : s.kh ? 1 : 2]); }   // وقت مقترح في النهار، ويغيّره المستخدم
+    wrSave(r.on, r.m, xm); drawWird(); const f = $('wdR').querySelector('.wrA') || $('wrTI'); if (f) f.focus(); };
   ['trtel:notify', 'storage'].forEach(t => addEventListener(t, () => { if (view === 'wird') drawWird(); }));
   document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'wird') drawWird(); });
   root.classList.toggle('nowd', EMBED || !!(NW && !NW.wird));

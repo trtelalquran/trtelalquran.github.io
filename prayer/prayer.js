@@ -847,7 +847,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
      في تشغيل واحد للخادم (الخطة المجانية 50 طلبًا لكل تشغيل) */
   const wpAt = k => k === 'd' ? { lat: 21 + (P.wrS = P.wrS >= 0 ? P.wrS : Math.floor(Math.random() * 40)) / 100, lng: 39.83, tz: 'Asia/Riyadh', method: 'umm', hanafi: false } : wpPlace();
   const wrM = () => { const m = Math.round(+P.wrM / 15) * 15; return m >= 0 && m < 1440 && P.wrM != null ? m : 1200; };
-  const wrX = () => [...new Set((Array.isArray(P.wrX) ? P.wrX : []).map(t => Math.round(+t / 15) * 15).filter(t => t >= 0 && t < 1440 && t !== wrM()))].slice(0, 9).sort((a, b) => a - b);   // أوقات مضافة للختمة
+  const wrX = () => [...new Set((Array.isArray(P.wrX) ? P.wrX : []).map(t => Math.round(+t / 15) * 15).filter(t => t >= 0 && t < 1440 && t !== wrM()))].slice(0, 9).sort((a, b) => a - b);   // الأوقات المضافة
   const wrKey = k => k.includes('d') ? [wrM(), ...wrX()].join() + '|' + devTz() : '';
   const wpKey = pl => [(+pl.lat).toFixed(2), (+pl.lng).toFixed(2), pl.method, pl.hanafi ? 1 : 0, pl.tz].join('|');
   const post = (path, body) => fetch(PUSH + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => { if (!r.ok) throw 0; });

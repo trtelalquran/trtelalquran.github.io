@@ -213,8 +213,6 @@
   "wrGo": "Commencer",
   "wrOn": "Continuer",
   "wrR": "Rappel quotidien",
-  "wrRd": "Une notification par jour indiquant ce qu’il vous reste de votre khatma et de votre mémorisation, même lorsque le site est fermé.",
-  "wrRa": "Une notification par jour indiquant ce qu’il vous reste de votre khatma et de votre mémorisation.",
   "wrRs": "Seuls l’adresse de notification de votre navigateur, l’heure du rappel et votre fuseau horaire sont conservés sur le serveur de Trtel ; ils sont supprimés dès que vous désactivez le rappel.",
   "wrT": "Heure du rappel",
   "wrN": "Votre portion du jour",

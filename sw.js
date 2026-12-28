@@ -161,7 +161,7 @@ async function pushNote(cfg, ev, now) {
   }
   if (ev.k === 'd') {
     const s = await caches.open(KEEP).then(c => c.match('/__wird.json')).then(r => r.json());
-    const more = ev.dt !== cfg.dt, l = self.TrtelWird.lines(s, self.TrtelWird.today(), s.x, more);   // more: وقت مضاف للختمة وحدها، ومن أتم ورده يُغلق إشعاره فورًا
+    const more = ev.dt !== cfg.dt, w = more && (s.x.xm || []).find(x => x[0] === ev.dt), l = self.TrtelWird.lines(s, self.TrtelWird.today(), s.x, w ? w[1] : 0);   // more: وقت مضاف، ومن أتم ما فيه يُغلق إشعاره فورًا
     return [s.x.t, { body: l.length ? l.join('\n') : s.x.ok, silent: !l.length, tag: 'trtel-wird', renotify: l.length > 0, data: { url: s.x.u }, ...icon }, more && !l.length];   // المتصفح يلزم بإشعار لكل رسالة، فمن أتم ما عليه يصله سطر صامت
   }
   const [L, X, W] = await Promise.all([getJ('app/notif/' + (cfg.code || 'ar') + '.json'), getJ('app/notif/index.json'), getJ('prayer/notif_web.json')]);
