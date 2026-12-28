@@ -29,7 +29,14 @@
   "maani": "معاني القرآن",
   "maaniD": "تُتلى الآية ثم تُقرأ ترجمة معناها، بـ13 لغة",
   "ruqH": "الدليل من السنة",
-  "ruqN": "هذه الأحاديث في القراءة، فاقرأ على نفسك، والمحطة للاستماع."
+  "ruqN": "هذه الأحاديث في القراءة، فاقرأ على نفسك، والمحطة للاستماع.",
+  "ck": "شكل الساعة",
+  "ck1": "أرقام مع الثواني",
+  "ck2": "أرقام بلا ثوانٍ",
+  "ck3": "عقارب",
+  "ck4": "حلقة تمتلئ مع الثواني",
+  "ck5": "بطاقات",
+  "ck6": "بطاقات مع الثواني"
  },
  "en": {
   "title": "Trtel Stations",
@@ -61,7 +68,14 @@
   "maani": "Quran Meanings",
   "maaniD": "Each verse is recited, then its translation is read, in 13 languages",
   "ruqH": "Evidence from the Sunnah",
-  "ruqN": "These hadiths are about reciting, so recite over yourself. This station is for listening."
+  "ruqN": "These hadiths are about reciting, so recite over yourself. This station is for listening.",
+  "ck": "Clock style",
+  "ck1": "Digits with seconds",
+  "ck2": "Digits without seconds",
+  "ck3": "Hands",
+  "ck4": "Ring that fills with the seconds",
+  "ck5": "Cards",
+  "ck6": "Cards with seconds"
  },
  "am": {
   "title": "የተርቲል ጣቢያዎች",
@@ -93,7 +107,14 @@
   "maani": "የቁርኣን ትርጉሞች",
   "maaniD": "እያንዳንዱ አንቀጽ ይቀራል፣ ከዚያም ትርጉሙ ይነበባል፤ በ13 ቋንቋዎች",
   "ruqH": "ከሱንና የተገኘ ማስረጃ",
-  "ruqN": "እነዚህ ሐዲሶች ስለ መቅራት ናቸው፤ ስለዚህ በራስዎ ላይ ይቅሩ። ይህ ጣቢያ ለማዳመጥ ነው።"
+  "ruqN": "እነዚህ ሐዲሶች ስለ መቅራት ናቸው፤ ስለዚህ በራስዎ ላይ ይቅሩ። ይህ ጣቢያ ለማዳመጥ ነው።",
+  "ck": "የሰዓት ቅርጽ",
+  "ck1": "አሃዞች ከሰከንዶች ጋር",
+  "ck2": "አሃዞች ያለ ሰከንዶች",
+  "ck3": "አናሎግ ሰዓት",
+  "ck4": "ከሰከንዶች ጋር የሚሞላ ቀለበት",
+  "ck5": "ካርዶች",
+  "ck6": "ካርዶች ከሰከንዶች ጋር"
  },
  "az": {
   "title": "Trtel stansiyaları",
@@ -125,7 +146,14 @@
   "maani": "Quranın mənaları",
   "maaniD": "Ayə tilavət olunur, sonra məna tərcüməsi oxunur — 13 dildə",
   "ruqH": "Sünnədən dəlil",
-  "ruqN": "Bu hədislər oxumaq barədədir, ona görə rüqyəni özün özünə oxu; bu stansiya isə dinləmək üçündür."
+  "ruqN": "Bu hədislər oxumaq barədədir, ona görə rüqyəni özün özünə oxu; bu stansiya isə dinləmək üçündür.",
+  "ck": "Saatın görünüşü",
+  "ck1": "Saniyəli rəqəmlər",
+  "ck2": "Saniyəsiz rəqəmlər",
+  "ck3": "Əqrəbli",
+  "ck4": "Saniyələrlə dolan halqa",
+  "ck5": "Kartlar",
+  "ck6": "Saniyəli kartlar"
  },
  "bg": {
   "title": "Станции на Тартил",
@@ -157,7 +185,14 @@
   "maani": "Значенията на Корана",
   "maaniD": "Всеки аят се рецитира, след което се прочита преводът на значението му, на 13 езика",
   "ruqH": "Доказателство от Сунната",
-  "ruqN": "Тези хадиси говорят за рецитиране, затова рецитирайте сами над себе си, а станцията е за слушане."
+  "ruqN": "Тези хадиси говорят за рецитиране, затова рецитирайте сами над себе си, а станцията е за слушане.",
+  "ck": "Вид на часовника",
+  "ck1": "Цифри със секунди",
+  "ck2": "Цифри без секунди",
+  "ck3": "Със стрелки",
+  "ck4": "Пръстен, който се запълва със секундите",
+  "ck5": "Картички",
+  "ck6": "Картички със секунди"
  },
  "bn": {
   "title": "তারতীল স্টেশন",
@@ -189,7 +224,14 @@
   "maani": "কুরআনের অর্থ",
   "maaniD": "প্রতিটি আয়াত তিলাওয়াতের পর তার অর্থের অনুবাদ পড়া হয়, ১৩টি ভাষায়",
   "ruqH": "সুন্নাহ থেকে দলিল",
-  "ruqN": "এই হাদিসগুলো তিলাওয়াত করা সম্পর্কে, তাই নিজেই নিজের ওপর পড়ুন; এই স্টেশনটি শোনার জন্য।"
+  "ruqN": "এই হাদিসগুলো তিলাওয়াত করা সম্পর্কে, তাই নিজেই নিজের ওপর পড়ুন; এই স্টেশনটি শোনার জন্য।",
+  "ck": "ঘড়ির ধরন",
+  "ck1": "সেকেন্ডসহ সংখ্যা",
+  "ck2": "সেকেন্ড ছাড়া সংখ্যা",
+  "ck3": "কাঁটার ঘড়ি",
+  "ck4": "সেকেন্ডের সঙ্গে পূর্ণ হওয়া বৃত্ত",
+  "ck5": "কার্ড",
+  "ck6": "সেকেন্ডসহ কার্ড"
  },
  "bs": {
   "title": "Trtel stanice",
@@ -221,7 +263,14 @@
   "maani": "Značenja Kur'ana",
   "maaniD": "Ajet se prouči, a zatim se pročita prijevod njegovog značenja, na 13 jezika",
   "ruqH": "Dokaz iz sunneta",
-  "ruqN": "Ovi hadisi govore o učenju, zato uči sam nad sobom, a stanica služi za slušanje."
+  "ruqN": "Ovi hadisi govore o učenju, zato uči sam nad sobom, a stanica služi za slušanje.",
+  "ck": "Izgled sata",
+  "ck1": "Cifre sa sekundama",
+  "ck2": "Cifre bez sekundi",
+  "ck3": "Kazaljke",
+  "ck4": "Krug koji se puni sa sekundama",
+  "ck5": "Kartice",
+  "ck6": "Kartice sa sekundama"
  },
  "de": {
   "title": "Trtel-Sender",
@@ -253,7 +302,14 @@
   "maani": "Bedeutungen des Korans",
   "maaniD": "Jeder Vers wird rezitiert, dann die Übersetzung seiner Bedeutung vorgelesen – in 13 Sprachen",
   "ruqH": "Belege aus der Sunna",
-  "ruqN": "Diese Hadithe beziehen sich auf das eigene Rezitieren – rezitiere also selbst über dich. Dieser Sender dient zum Zuhören."
+  "ruqN": "Diese Hadithe beziehen sich auf das eigene Rezitieren – rezitiere also selbst über dich. Dieser Sender dient zum Zuhören.",
+  "ck": "Stil der Uhr",
+  "ck1": "Ziffern mit Sekunden",
+  "ck2": "Ziffern ohne Sekunden",
+  "ck3": "Zeiger",
+  "ck4": "Ring, der sich mit den Sekunden füllt",
+  "ck5": "Karten",
+  "ck6": "Karten mit Sekunden"
  },
  "el": {
   "title": "Σταθμοί Ταρτίλ",
@@ -285,7 +341,14 @@
   "maani": "Νοήματα του Κορανίου",
   "maaniD": "Κάθε εδάφιο απαγγέλλεται και έπειτα διαβάζεται η μετάφραση του νοήματός του, σε 13 γλώσσες",
   "ruqH": "Τεκμήριο από τη Σούννα",
-  "ruqN": "Αυτά τα χαντίθ αφορούν την απαγγελία, γι' αυτό απαγγείλετε εσείς οι ίδιοι για τον εαυτό σας. Ο σταθμός είναι για ακρόαση."
+  "ruqN": "Αυτά τα χαντίθ αφορούν την απαγγελία, γι' αυτό απαγγείλετε εσείς οι ίδιοι για τον εαυτό σας. Ο σταθμός είναι για ακρόαση.",
+  "ck": "Στυλ ρολογιού",
+  "ck1": "Ψηφία με δευτερόλεπτα",
+  "ck2": "Ψηφία χωρίς δευτερόλεπτα",
+  "ck3": "Δείκτες",
+  "ck4": "Δακτύλιος που γεμίζει με τα δευτερόλεπτα",
+  "ck5": "Κάρτες",
+  "ck6": "Κάρτες με δευτερόλεπτα"
  },
  "es": {
   "title": "Emisoras de Trtel",
@@ -317,7 +380,14 @@
   "maani": "Significados del Corán",
   "maaniD": "Se recita cada aleya y luego se lee la traducción de su significado, en 13 idiomas",
   "ruqH": "Evidencia de la Sunna",
-  "ruqN": "Estos hadices tratan de la recitación, así que recita sobre ti mismo. Esta emisora es para escuchar."
+  "ruqN": "Estos hadices tratan de la recitación, así que recita sobre ti mismo. Esta emisora es para escuchar.",
+  "ck": "Estilo del reloj",
+  "ck1": "Dígitos con segundos",
+  "ck2": "Dígitos sin segundos",
+  "ck3": "Agujas",
+  "ck4": "Anillo que se llena con los segundos",
+  "ck5": "Tarjetas",
+  "ck6": "Tarjetas con segundos"
  },
  "fa": {
   "title": "ایستگاه‌های ترتیل",
@@ -349,7 +419,14 @@
   "maani": "معانی قرآن",
   "maaniD": "هر آیه تلاوت می‌شود، سپس ترجمهٔ معنای آن خوانده می‌شود؛ به ۱۳ زبان",
   "ruqH": "دلیل از سنت",
-  "ruqN": "این احادیث دربارهٔ خواندن است؛ پس خودتان بر خود بخوانید. این ایستگاه برای شنیدن است."
+  "ruqN": "این احادیث دربارهٔ خواندن است؛ پس خودتان بر خود بخوانید. این ایستگاه برای شنیدن است.",
+  "ck": "شکل ساعت",
+  "ck1": "ارقام با ثانیه",
+  "ck2": "ارقام بدون ثانیه",
+  "ck3": "عقربه‌ای",
+  "ck4": "حلقه‌ای که با ثانیه‌ها پر می‌شود",
+  "ck5": "کارتی",
+  "ck6": "کارتی با ثانیه"
  },
  "fr": {
   "title": "Stations Trtel",
@@ -381,7 +458,14 @@
   "maani": "Sens du Coran",
   "maaniD": "Chaque verset est récité, puis la traduction de son sens est lue, en 13 langues",
   "ruqH": "La preuve tirée de la Sunna",
-  "ruqN": "Ces hadiths portent sur la récitation : récitez donc sur vous-même. Cette station est destinée à l’écoute."
+  "ruqN": "Ces hadiths portent sur la récitation : récitez donc sur vous-même. Cette station est destinée à l’écoute.",
+  "ck": "Style de l’horloge",
+  "ck1": "Chiffres avec secondes",
+  "ck2": "Chiffres sans secondes",
+  "ck3": "Aiguilles",
+  "ck4": "Anneau qui se remplit avec les secondes",
+  "ck5": "Cartes",
+  "ck6": "Cartes avec secondes"
  },
  "ha": {
   "title": "Tashoshin Trtel",
@@ -413,7 +497,14 @@
   "maani": "Ma'anonin Alƙur'ani",
   "maaniD": "Ana karanta aya, sannan a karanta fassarar ma'anarta, cikin harsuna 13",
   "ruqH": "Hujja daga Sunna",
-  "ruqN": "Waɗannan hadisai game da karantawa ne, don haka ka karanta wa kanka. Wannan tasha don saurare ce."
+  "ruqN": "Waɗannan hadisai game da karantawa ne, don haka ka karanta wa kanka. Wannan tasha don saurare ce.",
+  "ck": "Siffar agogo",
+  "ck1": "Lambobi tare da daƙiƙoƙi",
+  "ck2": "Lambobi ba tare da daƙiƙoƙi ba",
+  "ck3": "Agogo mai hannaye",
+  "ck4": "Zobe mai cika da tafiyar daƙiƙoƙi",
+  "ck5": "Katuna",
+  "ck6": "Katuna tare da daƙiƙoƙi"
  },
  "he": {
   "title": "תחנות תרתיל",
@@ -445,7 +536,14 @@
   "maani": "משמעויות הקוראן",
   "maaniD": "כל פסוק מוקרא ואחריו נקרא תרגום משמעותו, ב-13 שפות",
   "ruqH": "הראיה מהסונה",
-  "ruqN": "חדית'ים אלה עוסקים בקריאה, לכן קרא על עצמך; התחנה נועדה להאזנה."
+  "ruqN": "חדית'ים אלה עוסקים בקריאה, לכן קרא על עצמך; התחנה נועדה להאזנה.",
+  "ck": "סגנון השעון",
+  "ck1": "ספרות עם שניות",
+  "ck2": "ספרות בלי שניות",
+  "ck3": "מחוגים",
+  "ck4": "טבעת שמתמלאת עם השניות",
+  "ck5": "כרטיסים",
+  "ck6": "כרטיסים עם שניות"
  },
  "hi": {
   "title": "तरतील स्टेशन",
@@ -477,7 +575,14 @@
   "maani": "क़ुरआन के अर्थ",
   "maaniD": "आयत की तिलावत होती है, फिर उसके अर्थ का अनुवाद पढ़ा जाता है, 13 भाषाओं में",
   "ruqH": "सुन्नत से दलील",
-  "ruqN": "ये हदीसें ख़ुद पढ़ने के बारे में हैं, इसलिए अपने ऊपर ख़ुद पढ़ें। यह स्टेशन सुनने के लिए है।"
+  "ruqN": "ये हदीसें ख़ुद पढ़ने के बारे में हैं, इसलिए अपने ऊपर ख़ुद पढ़ें। यह स्टेशन सुनने के लिए है।",
+  "ck": "घड़ी की शैली",
+  "ck1": "सेकंड सहित अंक",
+  "ck2": "सेकंड के बिना अंक",
+  "ck3": "सुइयों वाली",
+  "ck4": "सेकंड के साथ भरता घेरा",
+  "ck5": "कार्ड",
+  "ck6": "सेकंड सहित कार्ड"
  },
  "hr": {
   "title": "Trtel stanice",
@@ -509,7 +614,14 @@
   "maani": "Značenja Kur'ana",
   "maaniD": "Ajet se prouči, a zatim se pročita prijevod njegova značenja, na 13 jezika",
   "ruqH": "Dokaz iz sunneta",
-  "ruqN": "Ovi hadisi govore o učenju, zato uči sam nad sobom; stanica je namijenjena slušanju."
+  "ruqN": "Ovi hadisi govore o učenju, zato uči sam nad sobom; stanica je namijenjena slušanju.",
+  "ck": "Izgled sata",
+  "ck1": "Znamenke sa sekundama",
+  "ck2": "Znamenke bez sekundi",
+  "ck3": "Kazaljke",
+  "ck4": "Prsten koji se puni sa sekundama",
+  "ck5": "Kartice",
+  "ck6": "Kartice sa sekundama"
  },
  "id": {
   "title": "Stasiun Trtel",
@@ -541,7 +653,14 @@
   "maani": "Makna Al-Qur'an",
   "maaniD": "Setiap ayat dilantunkan, lalu terjemahan maknanya dibacakan, dalam 13 bahasa",
   "ruqH": "Dalil dari Sunnah",
-  "ruqN": "Hadis-hadis ini tentang membaca, maka bacakanlah untuk dirimu sendiri. Stasiun ini untuk mendengarkan."
+  "ruqN": "Hadis-hadis ini tentang membaca, maka bacakanlah untuk dirimu sendiri. Stasiun ini untuk mendengarkan.",
+  "ck": "Gaya jam",
+  "ck1": "Angka dengan detik",
+  "ck2": "Angka tanpa detik",
+  "ck3": "Jarum jam",
+  "ck4": "Lingkaran yang terisi seiring detik",
+  "ck5": "Kartu",
+  "ck6": "Kartu dengan detik"
  },
  "it": {
   "title": "Stazioni Trtel",
@@ -573,7 +692,14 @@
   "maani": "Significati del Corano",
   "maaniD": "Ogni versetto viene recitato, poi viene letta la traduzione del suo significato, in 13 lingue",
   "ruqH": "Prove dalla Sunna",
-  "ruqN": "Questi hadith riguardano la recitazione: recita quindi tu su te stesso. Questa stazione è per l'ascolto."
+  "ruqN": "Questi hadith riguardano la recitazione: recita quindi tu su te stesso. Questa stazione è per l'ascolto.",
+  "ck": "Stile dell’orologio",
+  "ck1": "Cifre con secondi",
+  "ck2": "Cifre senza secondi",
+  "ck3": "Lancette",
+  "ck4": "Anello che si riempie con i secondi",
+  "ck5": "Schede",
+  "ck6": "Schede con secondi"
  },
  "ja": {
   "title": "タルティール・ステーション",
@@ -605,7 +731,14 @@
   "maani": "クルアーンの意味",
   "maaniD": "各節を読誦した後、その意味の翻訳を読み上げます（13言語）",
   "ruqH": "スンナからの根拠",
-  "ruqN": "これらのハディースは自ら読誦することについてのものです。ですから、ご自身に向けて読誦してください。このステーションは聴くためのものです。"
+  "ruqN": "これらのハディースは自ら読誦することについてのものです。ですから、ご自身に向けて読誦してください。このステーションは聴くためのものです。",
+  "ck": "時計のスタイル",
+  "ck1": "数字（秒あり）",
+  "ck2": "数字（秒なし）",
+  "ck3": "アナログ（針）",
+  "ck4": "秒に合わせて満ちるリング",
+  "ck5": "カード",
+  "ck6": "カード（秒あり）"
  },
  "kk": {
   "title": "Тартил станциялары",
@@ -637,7 +770,14 @@
   "maani": "Құран мағыналары",
   "maaniD": "Алдымен аят, содан соң оның мағынасының аудармасы оқылады — 13 тілде",
   "ruqH": "Сүннеттен дәлел",
-  "ruqN": "Бұл хадистер оқу туралы, сондықтан өзіңізге өзіңіз оқыңыз. Бұл станция тыңдауға арналған."
+  "ruqN": "Бұл хадистер оқу туралы, сондықтан өзіңізге өзіңіз оқыңыз. Бұл станция тыңдауға арналған.",
+  "ck": "Сағат көрінісі",
+  "ck1": "Секунды бар цифрлар",
+  "ck2": "Секундсыз цифрлар",
+  "ck3": "Тілді сағат",
+  "ck4": "Секундпен бірге толатын шеңбер",
+  "ck5": "Карточкалар",
+  "ck6": "Секунды бар карточкалар"
  },
  "ko": {
   "title": "타르틸 채널",
@@ -669,7 +809,14 @@
   "maani": "꾸란의 의미",
   "maaniD": "구절을 낭송한 뒤 그 의미 번역을 읽어 줍니다. 13개 언어 제공",
   "ruqH": "순나의 근거",
-  "ruqN": "이 하디스들은 낭송에 관한 것이니 자신에게 직접 낭송하세요. 이 채널은 듣기용입니다."
+  "ruqN": "이 하디스들은 낭송에 관한 것이니 자신에게 직접 낭송하세요. 이 채널은 듣기용입니다.",
+  "ck": "시계 스타일",
+  "ck1": "숫자(초 표시)",
+  "ck2": "숫자(초 없음)",
+  "ck3": "시곗바늘",
+  "ck4": "초에 따라 채워지는 고리",
+  "ck5": "카드",
+  "ck6": "카드(초 표시)"
  },
  "mk": {
   "title": "Станици на Тартил",
@@ -701,7 +848,14 @@
   "maani": "Значењата на Куранот",
   "maaniD": "Ајетот се проучува, а потоа се чита преводот на неговото значење, на 13 јазици",
   "ruqH": "Доказ од Сунетот",
-  "ruqN": "Овие хадиси се однесуваат на учењето, затоа учи самиот врз себе, а станицата е за слушање."
+  "ruqN": "Овие хадиси се однесуваат на учењето, затоа учи самиот врз себе, а станицата е за слушање.",
+  "ck": "Изглед на часовникот",
+  "ck1": "Цифри со секунди",
+  "ck2": "Цифри без секунди",
+  "ck3": "Со стрелки",
+  "ck4": "Прстен што се полни со секундите",
+  "ck5": "Картички",
+  "ck6": "Картички со секунди"
  },
  "ml": {
   "title": "തർതീൽ സ്റ്റേഷനുകൾ",
@@ -733,7 +887,14 @@
   "maani": "ഖുർആൻ അർത്ഥങ്ങൾ",
   "maaniD": "ആയത്ത് പാരായണം ചെയ്ത ശേഷം അതിന്റെ അർത്ഥ വിവർത്തനം വായിക്കുന്നു, 13 ഭാഷകളിൽ",
   "ruqH": "സുന്നത്തിൽ നിന്നുള്ള തെളിവ്",
-  "ruqN": "ഈ ഹദീസുകൾ ഓതുന്നതിനെക്കുറിച്ചാണ്; അതിനാൽ നിങ്ങൾ സ്വയം നിങ്ങളുടെ മേൽ ഓതുക. ഈ സ്റ്റേഷൻ കേൾക്കാനുള്ളതാണ്."
+  "ruqN": "ഈ ഹദീസുകൾ ഓതുന്നതിനെക്കുറിച്ചാണ്; അതിനാൽ നിങ്ങൾ സ്വയം നിങ്ങളുടെ മേൽ ഓതുക. ഈ സ്റ്റേഷൻ കേൾക്കാനുള്ളതാണ്.",
+  "ck": "ക്ലോക്കിന്റെ ശൈലി",
+  "ck1": "സെക്കൻഡുള്ള അക്കങ്ങൾ",
+  "ck2": "സെക്കൻഡില്ലാത്ത അക്കങ്ങൾ",
+  "ck3": "സൂചികളുള്ളത്",
+  "ck4": "സെക്കൻഡിനൊപ്പം നിറയുന്ന വളയം",
+  "ck5": "കാർഡുകൾ",
+  "ck6": "സെക്കൻഡുള്ള കാർഡുകൾ"
  },
  "ms": {
   "title": "Stesen Trtel",
@@ -765,7 +926,14 @@
   "maani": "Makna al-Quran",
   "maaniD": "Setiap ayat dibacakan, kemudian terjemahan maknanya dibaca, dalam 13 bahasa",
   "ruqH": "Dalil daripada Sunnah",
-  "ruqN": "Hadis-hadis ini tentang membaca, maka bacalah ke atas diri anda sendiri. Stesen ini untuk mendengar."
+  "ruqN": "Hadis-hadis ini tentang membaca, maka bacalah ke atas diri anda sendiri. Stesen ini untuk mendengar.",
+  "ck": "Gaya jam",
+  "ck1": "Angka dengan saat",
+  "ck2": "Angka tanpa saat",
+  "ck3": "Jarum jam",
+  "ck4": "Bulatan yang terisi mengikut saat",
+  "ck5": "Kad",
+  "ck6": "Kad dengan saat"
  },
  "nl": {
   "title": "Trtel-zenders",
@@ -797,7 +965,14 @@
   "maani": "Betekenissen van de Koran",
   "maaniD": "Elk vers wordt gereciteerd, daarna wordt de vertaling van de betekenis voorgelezen, in 13 talen",
   "ruqH": "Bewijs uit de Soenna",
-  "ruqN": "Deze hadiths gaan over zelf reciteren, dus reciteer over jezelf. Deze zender is om naar te luisteren."
+  "ruqN": "Deze hadiths gaan over zelf reciteren, dus reciteer over jezelf. Deze zender is om naar te luisteren.",
+  "ck": "Klokstijl",
+  "ck1": "Cijfers met seconden",
+  "ck2": "Cijfers zonder seconden",
+  "ck3": "Wijzers",
+  "ck4": "Ring die zich vult met de seconden",
+  "ck5": "Kaarten",
+  "ck6": "Kaarten met seconden"
  },
  "ps": {
   "title": "د ترتیل سټېشنونه",
@@ -829,7 +1004,14 @@
   "maani": "د قرآن معناوې",
   "maaniD": "آیت تلاوت کېږي، بیا یې د معنا ژباړه لوستل کېږي، په 13 ژبو",
   "ruqH": "له سنت څخه دلیل",
-  "ruqN": "دا احادیث د لوستلو په اړه دي، نو پر ځان یې ولولئ؛ دا سټېشن د اورېدو لپاره دی."
+  "ruqN": "دا احادیث د لوستلو په اړه دي، نو پر ځان یې ولولئ؛ دا سټېشن د اورېدو لپاره دی.",
+  "ck": "د ساعت بڼه",
+  "ck1": "شمېرې له ثانیو سره",
+  "ck2": "شمېرې بې ثانیو",
+  "ck3": "د ساعت عقربې",
+  "ck4": "کړۍ چې له ثانیو سره ډکېږي",
+  "ck5": "کارتونه",
+  "ck6": "کارتونه له ثانیو سره"
  },
  "pt": {
   "title": "Estações Trtel",
@@ -861,7 +1043,14 @@
   "maani": "Significados do Alcorão",
   "maaniD": "Cada versículo é recitado e depois é lida a tradução do seu significado, em 13 idiomas",
   "ruqH": "Evidência da Sunnah",
-  "ruqN": "Estes hadiths tratam da recitação, então recite sobre si mesmo. Esta estação é para ouvir."
+  "ruqN": "Estes hadiths tratam da recitação, então recite sobre si mesmo. Esta estação é para ouvir.",
+  "ck": "Estilo do relógio",
+  "ck1": "Dígitos com segundos",
+  "ck2": "Dígitos sem segundos",
+  "ck3": "Ponteiros",
+  "ck4": "Anel que se preenche com os segundos",
+  "ck5": "Cartões",
+  "ck6": "Cartões com segundos"
  },
  "ro": {
   "title": "Posturile Trtel",
@@ -893,7 +1082,14 @@
   "maani": "Sensurile Coranului",
   "maaniD": "Versetul este recitat, apoi se citește traducerea sensului său, în 13 limbi",
   "ruqH": "Dovada din Sunnah",
-  "ruqN": "Aceste hadith-uri se referă la recitare, așa că recită tu însuți asupra ta; postul este pentru ascultare."
+  "ruqN": "Aceste hadith-uri se referă la recitare, așa că recită tu însuți asupra ta; postul este pentru ascultare.",
+  "ck": "Stilul ceasului",
+  "ck1": "Cifre cu secunde",
+  "ck2": "Cifre fără secunde",
+  "ck3": "Analogic, cu ace",
+  "ck4": "Inel care se umple odată cu secundele",
+  "ck5": "Carduri",
+  "ck6": "Carduri cu secunde"
  },
  "ru": {
   "title": "Станции Тартиль",
@@ -925,7 +1121,14 @@
   "maani": "Смыслы Корана",
   "maaniD": "Аят читается, затем звучит перевод его смыслов — на 13 языках",
   "ruqH": "Доказательство из Сунны",
-  "ruqN": "Эти хадисы говорят о чтении — читайте над собой сами, а станция предназначена для прослушивания."
+  "ruqN": "Эти хадисы говорят о чтении — читайте над собой сами, а станция предназначена для прослушивания.",
+  "ck": "Вид часов",
+  "ck1": "Цифры с секундами",
+  "ck2": "Цифры без секунд",
+  "ck3": "Со стрелками",
+  "ck4": "Кольцо, заполняющееся по секундам",
+  "ck5": "Карточки",
+  "ck6": "Карточки с секундами"
  },
  "so": {
   "title": "Idaacadaha Trtel",
@@ -957,7 +1160,14 @@
   "maani": "Macnayaasha Quraanka",
   "maaniD": "Aayadda ayaa la akhriyaa, kadibna tarjumaadda macnaheeda ayaa la akhriyaa, 13 luqadood oo kala duwan",
   "ruqH": "Daliilka Sunnada",
-  "ruqN": "Axaadiistani waxay ku saabsan yihiin akhriska, ee adigu naftaada ku akhri. Idaacadduna waxaa loogu talagalay dhageysi."
+  "ruqN": "Axaadiistani waxay ku saabsan yihiin akhriska, ee adigu naftaada ku akhri. Idaacadduna waxaa loogu talagalay dhageysi.",
+  "ck": "Qaabka saacadda",
+  "ck1": "Tirooyin ilbiriqsi leh",
+  "ck2": "Tirooyin aan ilbiriqsi lahayn",
+  "ck3": "Saacad gacmo leh",
+  "ck4": "Giraan ilbiriqsiyada la buuxsanta",
+  "ck5": "Kaarar",
+  "ck6": "Kaarar ilbiriqsi leh"
  },
  "sq": {
   "title": "Stacionet e Trtel",
@@ -989,7 +1199,14 @@
   "maani": "Kuptimet e Kur'anit",
   "maaniD": "Ajeti recitohet, pastaj lexohet përkthimi i kuptimit të tij, në 13 gjuhë",
   "ruqH": "Argumenti nga Sunneti",
-  "ruqN": "Këto hadithe flasin për leximin, ndaj lexo vetë mbi veten tënde. Ky stacion është për dëgjim."
+  "ruqN": "Këto hadithe flasin për leximin, ndaj lexo vetë mbi veten tënde. Ky stacion është për dëgjim.",
+  "ck": "Stili i orës",
+  "ck1": "Shifra me sekonda",
+  "ck2": "Shifra pa sekonda",
+  "ck3": "Akrepat e orës",
+  "ck4": "Rreth që mbushet me sekondat",
+  "ck5": "Karta",
+  "ck6": "Karta me sekonda"
  },
  "sr": {
   "title": "Станице Тартила",
@@ -1021,7 +1238,14 @@
   "maani": "Значења Курана",
   "maaniD": "Ајет се проучи, а затим се прочита превод његовог значења, на 13 језика",
   "ruqH": "Доказ из Сунета",
-  "ruqN": "Ови хадиси говоре о учењу, зато учи сам над собом, а станица је за слушање."
+  "ruqN": "Ови хадиси говоре о учењу, зато учи сам над собом, а станица је за слушање.",
+  "ck": "Изглед сата",
+  "ck1": "Цифре са секундама",
+  "ck2": "Цифре без секунди",
+  "ck3": "Казаљке",
+  "ck4": "Круг који се пуни са секундама",
+  "ck5": "Картице",
+  "ck6": "Картице са секундама"
  },
  "sv": {
   "title": "Trtel-stationer",
@@ -1053,7 +1277,14 @@
   "maani": "Koranens betydelser",
   "maaniD": "Varje vers reciteras och sedan läses översättningen av dess betydelse, på 13 språk",
   "ruqH": "Belägg från sunna",
-  "ruqN": "Dessa hadither handlar om att recitera, så recitera över dig själv. Stationen är till för att lyssna."
+  "ruqN": "Dessa hadither handlar om att recitera, så recitera över dig själv. Stationen är till för att lyssna.",
+  "ck": "Klockstil",
+  "ck1": "Siffror med sekunder",
+  "ck2": "Siffror utan sekunder",
+  "ck3": "Visare",
+  "ck4": "Ring som fylls med sekunderna",
+  "ck5": "Kort",
+  "ck6": "Kort med sekunder"
  },
  "sw": {
   "title": "Vituo vya Trtel",
@@ -1085,7 +1316,14 @@
   "maani": "Maana ya Qur'ani",
   "maaniD": "Aya husomwa, kisha tafsiri ya maana yake husomwa, kwa lugha 13",
   "ruqH": "Ushahidi kutoka Sunna",
-  "ruqN": "Hadithi hizi zinahusu kusoma, basi jisomee mwenyewe; kituo hiki ni cha kusikiliza."
+  "ruqN": "Hadithi hizi zinahusu kusoma, basi jisomee mwenyewe; kituo hiki ni cha kusikiliza.",
+  "ck": "Mtindo wa saa",
+  "ck1": "Tarakimu zenye sekunde",
+  "ck2": "Tarakimu bila sekunde",
+  "ck3": "Mishale ya saa",
+  "ck4": "Duara linalojaa kadiri sekunde zinavyopita",
+  "ck5": "Kadi",
+  "ck6": "Kadi zenye sekunde"
  },
  "ta": {
   "title": "தர்தீல் நிலையங்கள்",
@@ -1117,7 +1355,14 @@
   "maani": "குர்ஆன் பொருள் மொழிபெயர்ப்பு",
   "maaniD": "ஒவ்வொரு வசனமும் ஓதப்பட்டு, பின்னர் அதன் பொருள் மொழிபெயர்ப்பு வாசிக்கப்படும், 13 மொழிகளில்",
   "ruqH": "சுன்னாவிலிருந்து ஆதாரம்",
-  "ruqN": "இந்த ஹதீஸ்கள் ஓதுவதைப் பற்றியவை; எனவே உங்கள் மீது நீங்களே ஓதுங்கள். இந்த நிலையம் கேட்பதற்கானது."
+  "ruqN": "இந்த ஹதீஸ்கள் ஓதுவதைப் பற்றியவை; எனவே உங்கள் மீது நீங்களே ஓதுங்கள். இந்த நிலையம் கேட்பதற்கானது.",
+  "ck": "கடிகார வடிவம்",
+  "ck1": "வினாடிகளுடன் எண்கள்",
+  "ck2": "வினாடிகள் இல்லாத எண்கள்",
+  "ck3": "கடிகார முட்கள்",
+  "ck4": "வினாடிகளுடன் நிரம்பும் வளையம்",
+  "ck5": "அட்டைகள்",
+  "ck6": "வினாடிகளுடன் அட்டைகள்"
  },
  "te": {
   "title": "తర్తీల్ స్టేషన్లు",
@@ -1149,7 +1394,14 @@
   "maani": "ఖుర్ఆన్ అర్థాలు",
   "maaniD": "ప్రతి ఆయత్ పఠించబడుతుంది, తర్వాత దాని అర్థ అనువాదం చదవబడుతుంది, 13 భాషల్లో",
   "ruqH": "సున్నత్ నుండి ఆధారం",
-  "ruqN": "ఈ హదీసులు స్వయంగా పఠించడం గురించి, కాబట్టి మీపై మీరే పఠించుకోండి. ఈ స్టేషన్ వినడం కోసం."
+  "ruqN": "ఈ హదీసులు స్వయంగా పఠించడం గురించి, కాబట్టి మీపై మీరే పఠించుకోండి. ఈ స్టేషన్ వినడం కోసం.",
+  "ck": "గడియారం శైలి",
+  "ck1": "సెకన్లతో అంకెలు",
+  "ck2": "సెకన్లు లేని అంకెలు",
+  "ck3": "గడియారం ముళ్లు",
+  "ck4": "సెకన్లతో నిండే వలయం",
+  "ck5": "కార్డులు",
+  "ck6": "సెకన్లతో కార్డులు"
  },
  "th": {
   "title": "สถานีตัรตีล",
@@ -1181,7 +1433,14 @@
   "maani": "ความหมายอัลกุรอาน",
   "maaniD": "อ่านอายะฮ์แล้วตามด้วยคำแปลความหมาย ใน 13 ภาษา",
   "ruqH": "หลักฐานจากซุนนะฮ์",
-  "ruqN": "หะดีษเหล่านี้กล่าวถึงการอ่าน จึงควรอ่านให้ตัวเองด้วยตนเอง ส่วนสถานีนี้มีไว้สำหรับฟัง"
+  "ruqN": "หะดีษเหล่านี้กล่าวถึงการอ่าน จึงควรอ่านให้ตัวเองด้วยตนเอง ส่วนสถานีนี้มีไว้สำหรับฟัง",
+  "ck": "รูปแบบนาฬิกา",
+  "ck1": "ตัวเลขพร้อมวินาที",
+  "ck2": "ตัวเลขไม่มีวินาที",
+  "ck3": "แบบเข็ม",
+  "ck4": "วงแหวนที่เต็มขึ้นตามวินาที",
+  "ck5": "การ์ด",
+  "ck6": "การ์ดพร้อมวินาที"
  },
  "tl": {
   "title": "Mga Istasyon ng Trtel",
@@ -1213,7 +1472,14 @@
   "maani": "Mga Kahulugan ng Quran",
   "maaniD": "Binibigkas ang bawat talata, saka binabasa ang salin ng kahulugan nito, sa 13 wika",
   "ruqH": "Patunay mula sa Sunnah",
-  "ruqN": "Ang mga hadith na ito ay tungkol sa pagbigkas, kaya bigkasin mo mismo ang Quran para sa iyong sarili. Ang istasyong ito ay para sa pakikinig."
+  "ruqN": "Ang mga hadith na ito ay tungkol sa pagbigkas, kaya bigkasin mo mismo ang Quran para sa iyong sarili. Ang istasyong ito ay para sa pakikinig.",
+  "ck": "Estilo ng orasan",
+  "ck1": "Mga numerong may segundo",
+  "ck2": "Mga numerong walang segundo",
+  "ck3": "Mga kamay ng orasan",
+  "ck4": "Bilog na napupuno kasabay ng mga segundo",
+  "ck5": "Mga card",
+  "ck6": "Mga card na may segundo"
  },
  "tr": {
   "title": "Trtel İstasyonları",
@@ -1245,7 +1511,14 @@
   "maani": "Kur'an Meali",
   "maaniD": "Her ayet tilavet edilir, ardından meali okunur; 13 dilde",
   "ruqH": "Sünnetten delil",
-  "ruqN": "Bu hadisler okumaya dairdir; rukyeyi kendine kendin oku. Bu istasyon dinlemek içindir."
+  "ruqN": "Bu hadisler okumaya dairdir; rukyeyi kendine kendin oku. Bu istasyon dinlemek içindir.",
+  "ck": "Saat görünümü",
+  "ck1": "Saniyeli rakamlar",
+  "ck2": "Saniyesiz rakamlar",
+  "ck3": "Akrep ve yelkovan",
+  "ck4": "Saniyelerle dolan halka",
+  "ck5": "Kartlar",
+  "ck6": "Saniyeli kartlar"
  },
  "uk": {
   "title": "Станції Тартіль",
@@ -1277,7 +1550,14 @@
   "maani": "Смисли Корану",
   "maaniD": "Аят читається, а потім звучить переклад його смислу — 13 мовами",
   "ruqH": "Доказ із Сунни",
-  "ruqN": "Ці хадиси стосуються читання, тож читайте над собою самі, а станція — для слухання."
+  "ruqN": "Ці хадиси стосуються читання, тож читайте над собою самі, а станція — для слухання.",
+  "ck": "Вигляд годинника",
+  "ck1": "Цифри із секундами",
+  "ck2": "Цифри без секунд",
+  "ck3": "Зі стрілками",
+  "ck4": "Кільце, що заповнюється посекундно",
+  "ck5": "Картки",
+  "ck6": "Картки із секундами"
  },
  "ur": {
   "title": "ترتیل اسٹیشنز",
@@ -1309,7 +1589,14 @@
   "maani": "معانیِ قرآن",
   "maaniD": "ہر آیت کی تلاوت کے بعد اس کے معنی کا ترجمہ پڑھا جاتا ہے، 13 زبانوں میں",
   "ruqH": "سنت سے دلیل",
-  "ruqN": "یہ احادیث خود پڑھنے کے بارے میں ہیں، لہٰذا خود اپنے اوپر پڑھیں؛ یہ اسٹیشن سننے کے لیے ہے۔"
+  "ruqN": "یہ احادیث خود پڑھنے کے بارے میں ہیں، لہٰذا خود اپنے اوپر پڑھیں؛ یہ اسٹیشن سننے کے لیے ہے۔",
+  "ck": "گھڑی کی شکل",
+  "ck1": "سیکنڈ کے ساتھ ہندسے",
+  "ck2": "سیکنڈ کے بغیر ہندسے",
+  "ck3": "سوئیوں والی",
+  "ck4": "سیکنڈ کے ساتھ بھرتا دائرہ",
+  "ck5": "کارڈز",
+  "ck6": "سیکنڈ کے ساتھ کارڈز"
  },
  "uz": {
   "title": "Trtel radiolari",
@@ -1341,7 +1628,14 @@
   "maani": "Qurʼon maʼnolari",
   "maaniD": "13 tilda: oyat tilovat qilinadi, soʻng maʼnosining tarjimasi oʻqiladi",
   "ruqH": "Sunnatdan dalil",
-  "ruqN": "Bu hadislar oʻqish haqida, shuning uchun oʻzingizga oʻqib dam soling. Bu radio esa tinglash uchun."
+  "ruqN": "Bu hadislar oʻqish haqida, shuning uchun oʻzingizga oʻqib dam soling. Bu radio esa tinglash uchun.",
+  "ck": "Soat koʻrinishi",
+  "ck1": "Soniyali raqamlar",
+  "ck2": "Soniyasiz raqamlar",
+  "ck3": "Mili soat",
+  "ck4": "Soniyalar bilan toʻladigan halqa",
+  "ck5": "Kartochkalar",
+  "ck6": "Soniyali kartochkalar"
  },
  "vi": {
   "title": "Các kênh Trtel",
@@ -1373,7 +1667,14 @@
   "maani": "Ý nghĩa Quran",
   "maaniD": "Mỗi câu kinh được xướng đọc, rồi đọc bản dịch ý nghĩa, bằng 13 ngôn ngữ",
   "ruqH": "Bằng chứng từ Sunnah",
-  "ruqN": "Các hadith này nói về việc tự đọc, vì vậy hãy tự đọc cho bản thân. Kênh này dành để nghe."
+  "ruqN": "Các hadith này nói về việc tự đọc, vì vậy hãy tự đọc cho bản thân. Kênh này dành để nghe.",
+  "ck": "Kiểu đồng hồ",
+  "ck1": "Chữ số có giây",
+  "ck2": "Chữ số không có giây",
+  "ck3": "Kim đồng hồ",
+  "ck4": "Vòng tròn đầy dần theo giây",
+  "ck5": "Thẻ",
+  "ck6": "Thẻ có giây"
  },
  "zh": {
   "title": "Trtel 电台",
@@ -1405,6 +1706,13 @@
   "maani": "古兰经经义",
   "maaniD": "先诵读经文，再朗读其经义译文，共13种语言",
   "ruqH": "圣训依据",
-  "ruqN": "这些圣训讲的是诵读，请亲自为自己诵读；本电台仅供收听。"
+  "ruqN": "这些圣训讲的是诵读，请亲自为自己诵读；本电台仅供收听。",
+  "ck": "时钟样式",
+  "ck1": "数字（带秒）",
+  "ck2": "数字（不带秒）",
+  "ck3": "指针",
+  "ck4": "随秒数填满的圆环",
+  "ck5": "卡片",
+  "ck6": "卡片（带秒）"
  }
 }

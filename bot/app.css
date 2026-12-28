@@ -42,3 +42,7 @@ footer{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 @media(max-width:480px){.btn{width:100%}}
 #lang{justify-self:end;min-height:44px;margin-bottom:-32px;padding:6px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:100%}
 h1,h2,p,dt,dd,summary,.chat span{overflow-wrap:anywhere}
+.own{display:block;margin:14px 0;padding-inline-start:1.5em;list-style:decimal}
+.own li{display:list-item;padding:5px 0 5px 4px}
+.own li::marker{color:var(--gold);font-weight:600}
+#channels .btn{display:inline-block;margin-top:18px}

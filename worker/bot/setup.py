@@ -27,7 +27,7 @@ call('setWebhook', url=URL + '/hook', secret_token=hashlib.sha256(('webhook:' + 
 get = lambda c, k: TX.get(c, {}).get(k) or TX['en'][k]
 for code in ['', *TX] if '--texts' in sys.argv else []:  # الفارغة هي الأصل لمن لغته ليست عندنا: الإنجليزية
     c = code or 'en'
-    call('setMyCommands', language_code=code, commands=[{'command': n, 'description': get(c, 'c_' + n)[:256]} for n in ('start', 'wird', 'random', 'privacy')])
+    call('setMyCommands', language_code=code, commands=[{'command': n, 'description': get(c, k)[:256]} for n, k in (('start', 'c_start'), ('wird', 'c_wird'), ('random', 'c_random'), ('channel', 'ch_btn'), ('privacy', 'c_privacy'))])
     call('setMyDescription', language_code=code, description=get(c, 'about')[:512])
     call('setMyShortDescription', language_code=code, short_description=get(c, 'about_short')[:120])
 me = call('getMe')
