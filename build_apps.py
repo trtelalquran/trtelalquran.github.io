@@ -52,7 +52,7 @@ page = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <script>(function(){{
 var D={data},R={json.dumps(RTL)},d=document,hw=d.documentElement.classList.contains('hw'),A={{iw:'he','in':'id',fil:'tl'}};
 var q=/[?&]l=([a-z]+)/.exec(location.search),v='';try{{v=localStorage.getItem('lang')||'';}}catch(e){{}}
-var L=[q?q[1]:'',v].concat(navigator.languages||[navigator.language||'ar']).filter(Boolean).map(function(x){{x=x.toLowerCase().split('-')[0];return A[x]||x;}});
+var L=[q?q[1]:'',v].concat(/bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent)?['ar']:navigator.languages||[navigator.language||'ar']).filter(Boolean).map(function(x){{x=x.toLowerCase().split('-')[0];return A[x]||x;}});
 var l='en',i;for(i=0;i<L.length;i++)if(L[i]==='ar'||D.t[L[i]]){{l=L[i];break;}}
 if(l!=='ar'){{var T=D.t[l];d.documentElement.lang=l;d.documentElement.dir=R.indexOf(l)<0?'ltr':'rtl';d.title=d.getElementById('title').textContent=T.title;var m=d.querySelector('meta[name=description]');if(m)m.content=T.title+': '+Object.keys(D.n).filter(function(k){{var x=d.getElementById(k);return x&&x.querySelector('.ln a');}}).map(function(k){{return D.n[k];}}).join(' · ');}}
 d.querySelectorAll('.apps li').forEach(function(x){{

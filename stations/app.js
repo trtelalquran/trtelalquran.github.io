@@ -10,7 +10,8 @@
   try { D = await getJ('data/stations.json?v=1'); } catch (e) { return bad(); }
   LANGS = D.langs.map(l => l[0]);
   const pick = l => l === 'fil' ? pick('tl') : l === 'iw' ? pick('he') : l === 'in' ? pick('id') : LANGS.includes(l) ? l : null;
-  let lang = pick(q.get('lang')) || pick(store.get('lang')) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en';
+  const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);   // الرابط الأصلي عربي عند محركات البحث، وصفحات اللغات /<لغة>/stations/ (2026-12-28)
+  let lang = pick(q.get('lang')) || pick(store.get('lang')) || (BOT ? 'ar' : '') || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en';
   try { L = await getJ('i18n/' + lang + '.json'); } catch (e) { return bad(); }
   const T = (k, v) => v === undefined ? L.s[k] : L.s[k].replace(/\{\w\}/, () => v);
 
@@ -65,7 +66,7 @@
   const THEMES = ['light', 'navy', 'black', 'green'];
   const card = s => `<button class="c" data-id="${s.id}">${s.r ? '' : `<i class="ic">${svg(IC[s.id])}</i>`}<span><b>${esc(name(s))}</b>${s.r ? '' : `<small>${esc(T(s.id + 'D'))}</small>`}<small class="n"></small></span></button>`;
   function build() {
-    names(); root.lang = lang; root.dir = L.dir || 'rtl'; document.title = T('title');
+    names(); root.lang = lang; root.dir = L.dir || 'rtl'; if (!BOT) document.title = T('title');
     app.innerHTML = `<header class="top"><h1>${esc(T('title'))}</h1><select id="lg" aria-label="${esc(T('lang'))}">${D.langs.map(l => `<option value="${l[0]}" lang="${l[0]}">${esc(l[1])}</option>`).join('')}</select><button id="th" aria-label="${esc(T('theme'))}">${svg('<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>')}</button></header>
 <main class="cols"><section class="hero" id="hero"><div class="hr"><b id="sn"></b><span class="live">${esc(T('live'))}</span></div><h2 id="big"></h2><p class="who" id="who"></p>
 <div class="bar"><i id="pr"></i></div><div class="tm"><span id="t0"></span><span id="t1"></span></div><button class="big" id="pp"></button><p class="nx" id="nx"></p>

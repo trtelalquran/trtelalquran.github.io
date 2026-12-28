@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/uz.js?v=b6378246"></script>
+<script src="../i18n/uz.js?v=bad32e6b"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -302,6 +302,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 </style>
 </head>
 <body data-view="radio" data-side="l">
+<h1 id="seoH" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Qurʼonni onlayn oʻqing — tarjimali Musʼhaf</h1>
 <div class="trov" id="trAll" hidden></div>
 <header class="bar">
   <a class="back" id="back" href="./"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span data-i="back">Radioga qaytish</span></a>
@@ -404,7 +405,8 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const T = k => (en ? EN : AR)[k] ?? AR[k];
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
   document.querySelectorAll('[data-i-aria]').forEach(e => { e.setAttribute('aria-label', T(e.dataset.iAria)); e.title = T(e.dataset.iAria); });
-  if (en) { document.title = T('mushaf') + ' — ' + TRL.brand; $('zmM').textContent = 'A−'; $('zmP').textContent = 'A+'; }
+  const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);   // محركات البحث يبقى لها عنوان الصفحة البحثي (2026-12-28)
+  if (en) { if (!BOT) document.title = T('mushaf') + ' — ' + TRL.brand; $('zmM').textContent = 'A−'; $('zmP').textContent = 'A+'; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ind = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   let tipT; const tip = t => { const e = $('tip'); e.textContent = t; e.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => e.hidden = true, 2000); };
@@ -577,7 +579,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
       const f0 = data[T2 && p === list[1] ? 1 : 0][0], f = focus ? [focus[0], focus[1]] : f0;
       $('tS').textContent = (en ? '' : T('surah') + ' ') + sName(f[0]);
       $('tP').textContent = T('juz') + ' ' + juzOf(p) + ' · ' + (T2 ? T('pagesOf').replace('{a}', list[0]).replace('{b}', list[1]) : T('page') + ' ' + p);
-      document.title = (en ? '' : T('surah') + ' ') + sName(f[0]) + ' — ' + T('mushaf');
+      if (!BOT) document.title = (en ? '' : T('surah') + ' ') + sName(f[0]) + ' — ' + T('mushaf');
       fit(); if (old) flip(old, fd);
       if (docked() && !$('drawer').hidden && (tab === 'surahs' || tab === 'juz')) { const k = tab === 'surahs' ? f0[0] : juzOf(p);   // الفهرس المفتوح في اللوحة يتبع الصفحة
         [...$('dBody').querySelectorAll('.row')].forEach((r, i) => r.classList.toggle('cur', i + 1 === k)); }

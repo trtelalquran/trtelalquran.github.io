@@ -4,6 +4,7 @@
 import { partOf } from './langs.mjs';
 import { status } from './status.mjs';
 import { QTR_SOURCES } from './qtr.mjs';
+import { clip } from './clips.mjs';
 const QTR_TTL = 86400;
 const TYPES = { json: 'application/json; charset=utf-8', txt: 'text/plain; charset=utf-8' };
 
@@ -78,6 +79,8 @@ export default {
 
     if (path === '/status.json') return status(request, ctx);
     if (path.startsWith('/quran-tr/')) { const r = await quranTr(request, url.pathname, ctx); if (r) return r; }
+
+    if (path.startsWith('/clips/v/')) return clip(request, url, async () => (await asset(env, new Request(url), '/clips/data.json'))?.json(), ctx);
 
     if (path.endsWith('/')) {
       const r = await asset(env, request, path + 'index.html');

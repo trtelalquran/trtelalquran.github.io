@@ -1,0 +1,162 @@
+/* فهرس البوت والبحث فيه (2026-12-28): دوال بلا شبكة ولا تخزين، يستعملها index.js وtest.mjs. */
+import D from './data.json' with { type: 'json' };
+
+export const T = D.texts, AYAT = D.ayat, GROUPS = D.groups;
+const LG = D.langs;
+
+export function fnv(s) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(s)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, '0');
+}
+
+export const ITEMS = D.items.map(([id, g, r, d, p, key, note, year, who, sel]) => ({ id, g, r, d, p, key, note, year, who, sel }));
+export const BY_ID = new Map(ITEMS.map(i => [i.id, i]));
+export const G_ITEMS = GROUPS.map(() => []);
+ITEMS.forEach(i => G_ITEMS[i.g].push(i));
+export const G_IDX = new Map(GROUPS.map((g, i) => [g.id, i]));
+export const YEARS = GROUPS.map((g, i) => [g.y, i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
+/* القارئ الواحد قد يكون له مصحف وتلاوات: القائمة بالمجموعات كما في الموقع */
+export const RECITERS = GROUPS.map((g, i) => i).filter(i => !GROUPS[i].y);
+export const FULL = GROUPS.map((g, i) => i).filter(i => GROUPS[i].full);
+
+/* ---------- اللغة والأسماء ---------- */
+export function langOf(code) {
+  const c = String(code || 'ar').toLowerCase(), b = c.split('-')[0];
+  const al = { fil: 'tl', iw: 'he', in: 'id' };
+  for (const x of [c, al[b] || b, D.fallback[c], D.fallback[b]]) if (x && (x === 'ar' || LG[x])) return x;
+  return 'en';
+}
+export function t(l, k, v = {}) {
+  const s = (T[l] && T[l][k]) || (l === 'ar' ? T.ar[k] : T.en[k]) || k;
+  return s.replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
+}
+export const surah = (l, n) => (LG[l] ? LG[l].s : D.ar)[n - 1];
+const recName = (l, n) => (LG[l] && LG[l].rec[n]) || n;
+const hijri = (l, y) => (LG[l] ? LG[l].x.ah.replace('$1', y) : y + 'هـ');
+export function groupName(l, gi) {
+  const g = GROUPS[gi], x = LG[l] && LG[l].x;
+  if (g.y) return (x ? x.tarawih : 'تراويح المسجد النبوي') + ' ' + hijri(l, g.y);
+  if (g.id === 'mushaf-salah-al-budair-haramain') return recName(l, g.t) + ' - ' + (x ? x.haramain : g.s);
+  // للقارئ مصحف وتلاوات متفرقة: يُميَّز المصحف
+  const twin = GROUPS.some((o, i) => i !== gi && o.t === g.t && o.k !== g.k);
+  return recName(l, g.t) + (twin && g.k === 'm' ? ' - ' + (LG[l] ? LG[l].mushaf : 'المصحف') : '');
+}
+function rangeName(l, [s, a, b]) {
+  return surah(l, s) + (a === 1 && b === AYAT[s - 1] ? '' : a === b ? ' ' + a : ` ${a}-${b}`);
+}
+export function itemName(l, i) {
+  const x = LG[l] && LG[l].x, r = i.r, sep = x ? x.comma : '،';
+  let n;
+  if (i.sel) n = (x ? x.sel.replace('$1', i.sel) : `مختارات من ${i.sel} سورة أولها`) + ' ' + rangeName(l, r[0]);
+  else if (r.length > 3) n = rangeName(l, r[0]) + ' … ' + rangeName(l, r[r.length - 1]);
+  else n = r.map(q => rangeName(l, q)).join(sep + (/[،,]$/.test(sep) ? ' ' : ''));
+  /* الرواية تُذكر دائمًا إن لم تكن المشهورة، واسمها يبقى بالعربية */
+  return n + (i.year ? ' (' + hijri(l, i.year) + ')' : '') + (i.note ? ' - ' + i.note : '');
+}
+export const whoName = (l, i) => (i.who ? i.who.split('، ').map(n => recName(l, n)).join(' - ') : groupName(l, i.g));
+
+/* ---------- البحث ---------- */
+export const norm = s => String(s || '').normalize('NFKC').toLowerCase()
+  .replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6f0)
+  .normalize('NFD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '')
+  .replace(/['’‘`ʿʾ]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+const bare = w => w.replace(/^ال(?=..)/, '');
+/* «آل عمران» و«Al-Kahf»: أداة التعريف لا تفرّق */
+const words = s => {
+  const all = norm(s).split(' ').filter(Boolean);
+  const main = all.filter(w => !/^(سوره|surah|sura|surat|sure|сура|al|an|as|ash|at|az|ar|ad|adh|аль|ан|ас|аш|ат|аз|ар|ад)$/.test(w));
+  return (main.length ? main : all).map(bare); // «Şûrâ» بالتركية تشبه كلمة سورة
+};
+
+const EXTRA = { 9: ['براءة'], 17: ['بني إسرائيل'], 32: ['الم السجدة'], 40: ['المؤمن'], 41: ['حم السجدة'], 47: ['القتال'], 65: ['النساء الصغرى'], 67: ['تبارك'], 76: ['الدهر', 'هل أتى'], 78: ['عم'], 94: ['الانشراح', 'ألم نشرح'], 98: ['لم يكن'], 99: ['إذا زلزلت'], 111: ['تبت', 'اللهب'], 112: ['قل هو الله أحد', 'الصمد'] };
+const nameCache = {};
+function surahNames(l) {
+  if (nameCache[l]) return nameCache[l];
+  const m = new Map();
+  const add = (s, n) => { const k = words(s).join(' '); if (k && !m.has(k)) m.set(k, n); };
+  for (const src of [D.ar, LG[l] && LG[l].s, LG.en.s]) if (src) src.forEach((s, i) => add(s, i + 1));
+  for (const n in EXTRA) EXTRA[n].forEach(s => add(s, +n));
+  return (nameCache[l] = m);
+}
+const near = (a, b) => { // خطأ حرف واحد في كلمة من 5 أحرف فأكثر
+  if (a === b) return true;
+  if (a.length < 5 || b.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const [x, y] = [a.slice(i), b.slice(i)];
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1);
+};
+const recWords = {};
+function reciterWords(l) {
+  return recWords[l] || (recWords[l] = RECITERS.map(g => new Set([...words(GROUPS[g].t), ...words(recName(l, GROUPS[g].t)), ...words(recName('en', GROUPS[g].t))])));
+}
+export function findReciters(l, ws) {
+  if (!ws.length) return [];
+  const all = reciterWords(l);
+  const hit = f => RECITERS.filter((g, i) => ws.every(w => [...all[i]].some(x => f(x, w))));
+  const exact = hit((x, w) => x === w);
+  if (exact.length) return exact;
+  return hit((x, w) => (w.length >= 3 && x.startsWith(w)) || near(x, w));
+}
+function findSurah(l, ws) { // أطول اسم سورة في أول الكلام أو آخره، والباقي للقارئ
+  const m = surahNames(l), n = ws.length;
+  for (const fuzzy of [false, true]) for (let k = n; k > 0; k--) for (const at of k === n ? [0] : [0, n - k]) {
+    const s = ws.slice(at, at + k).join(' '), rest = [...ws.slice(0, at), ...ws.slice(at + k)];
+    if (!fuzzy) { if (m.has(s)) return { surah: m.get(s), rest }; continue; }
+    for (const [name, num] of m) if (near(name, s)) return { surah: num, rest };
+  }
+  return null;
+}
+
+/* النتيجة: {surah, ayah, groups} ما وُجد منها، أو null. groups = null يعني كل القرّاء */
+export function parse(l, text) {
+  let s = norm(String(text || '').slice(0, 120));
+  if (!s) return null;
+  if (/^(ايه )?الكرسي$|ayat(ul| al)? ?kursi/.test(s)) return { surah: 2, ayah: 255, groups: null };
+  let year = 0, ayah = 0;
+  s = s.replace(/\b14\d\d\b/, y => { year = +y; return ' '; }).replace(/هـ|(^| )ه(?= |$)/g, ' ');
+  const nums = (s.match(/\d+/g) || []).map(Number);
+  s = s.replace(/\d+/g, ' ').replace(/(^| )(ايه|الايه|ayah|verse|تراويح|التراويح|tarawih)(?= |$)/g, ' ');
+  const ws = words(s);
+  let r = null;
+  if (ws.length) {
+    const f = findSurah(l, ws), rec = findReciters(l, ws);
+    const both = f && f.rest.length ? findReciters(l, f.rest) : null;
+    // «محمد أيوب» قارئ لا سورة، و«محمد» وحدها سورة
+    if (f && !f.rest.length) r = { surah: f.surah, groups: null, also: rec };
+    else if (rec.length) r = { groups: rec };
+    else if (both && both.length) r = { surah: f.surah, groups: both };
+    else return null;
+    if (r.surah && nums.length) ayah = nums[0];
+  } else if (nums.length) {
+    const num = nums[0]; ayah = nums[1] || 0;
+    if (num < 1 || num > 114) return null;
+    r = { surah: num, groups: null };
+  } else if (year) r = { groups: null };
+  else return null;
+  if (year) {
+    const y = YEARS.find(x => x[0] === year);
+    if (!r.groups) { if (!y && !r.surah) return null; r.groups = y ? [y[1]] : []; r.year = year; }
+    else r.year = year;
+  }
+  if (ayah && r.surah) { if (ayah > AYAT[r.surah - 1]) return null; r.ayah = ayah; }
+  return r;
+}
+
+export const covers = (i, s, a) => i.r.some(q => q[0] === s && (!a || (a >= q[1] && a <= q[2])));
+const size = i => i.r.reduce((n, q) => n + q[2] - q[1] + 1, 0);
+/* الترتيب: السورة وحدها قبل ما ضمّ غيرها، والمصاحف ثم القرّاء ثم التراويح من الأحدث */
+export function forSurah(s, a = 0, groups = null, year = 0) {
+  const kind = { m: 0, r: 1, t: 2 };
+  return ITEMS.filter(i => (!groups || groups.includes(i.g) || (year && i.year === year)) && (!year || GROUPS[i.g].y === year || i.year === year) && covers(i, s, a))
+    .map((i, n) => [i.sel ? 1 : 0, kind[GROUPS[i.g].k], -GROUPS[i.g].y, i.r.length > 1 ? 1 : 0, a ? 0 : -size(i), n, i])
+    .sort((x, y) => { for (let k = 0; k < 6; k++) if (x[k] !== y[k]) return x[k] - y[k]; return 0; }).map(x => x[6]);
+}
+export function nextItem(i) { const g = G_ITEMS[i.g]; return g[(g.indexOf(i) + 1) % g.length]; }
+
+/* أمثلة الترحيب بأسماء لغة المستخدم نفسها، فكل مثال يعرفه البحث */
+export function examples(l) {
+  const r = recName(l, 'د. ماهر بن حمد المعيقلي').split(' ').pop();
+  return [surah(l, 18), r, `${surah(l, 18)} ${r}`, `${surah(l, 2)} 255`].join('\n');
+}

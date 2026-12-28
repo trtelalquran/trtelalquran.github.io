@@ -1,0 +1,186 @@
+/* موصل «بيانات ترتيل المفتوحة» (MCP، 2026-12-28): https://trtel.vip/mcp
+   - للقراءة فقط وبلا حساب، ومصدره ملفات data/v1 المنشورة (build_open_data.py)، فلا قاعدة بيانات ولا تحديث منفصل.
+   - لا يُحفظ شيء من الأسئلة ولا من بيانات السائل.
+   - لا نص قرآني فيه: روابط استماع وبيانات التلاوات فقط.
+   - حد الطلبات قاعدة Rate limiting في Cloudflare قبل وصول الطلب إلى هنا. */
+import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
+import { z } from 'zod';
+
+const MAX = 20;
+const NOTE = 'Source: Trtel (trtel.vip), index licensed CC BY 4.0. Rights in the recordings remain with their owners; links are for listening.';
+const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const KINDS = ['mushaf', 'tarawih', 'recitation'];
+
+class Hint extends Error {}
+
+/* توحيد الأسماء للبحث: بلا تشكيل ولا فروق الهمزات والتاء المربوطة */
+const norm = s => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+  .replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const clock = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s % 60)].map(n => String(n).padStart(2, '0')).join(':');
+
+/* الملفات الصغيرة المشتركة تبقى مفكوكة في الذاكرة 10 دقائق: حد المعالجة في الخطة المجانية 10 مللي ثانية للطلب */
+const KEEP = new Set(['reciters.json', 'collections.json', 'radio.json']);
+const kept = new Map();
+const reader = env => async file => {
+  const old = kept.get(file);
+  if (old && Date.now() - old.at < 600000) return old.data;
+  const r = await env.SITE.fetch('https://trtel.vip/data/v1/' + file);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
+  const data = await r.json();
+  if (KEEP.has(file)) kept.set(file, { data, at: Date.now() });
+  return data;
+};
+
+function findReciters(list, query) {
+  const words = norm(query).split(' ').filter(Boolean);
+  const byId = list.find(r => r.id === query);
+  if (byId) return [byId];
+  if (!words.length) return [];
+  return list.filter(r => { const hay = norm(`${r.name} ${r.name_en} ${r.id}`); return words.every(w => hay.includes(w)); });
+}
+
+const show = (r, bases, reciters, collections) => ({
+  title: r.title,
+  title_en: r.title_en,
+  kind: r.kind,
+  reciters: r.reciters.map(id => reciters.get(id)).filter(Boolean).map(x => ({ id: x.id, name: x.name, name_en: x.name_en })),
+  collection: { id: r.collection, title: collections.get(r.collection)?.title, title_en: collections.get(r.collection)?.title_en },
+  year_h: r.year_h,
+  ...(r.riwaya ? { riwaya: r.riwaya, riwaya_en: r.riwaya_en } : {}),
+  segments: r.segments,
+  segments_accuracy: r.match,
+  duration: clock(r.duration),
+  audio: bases.map(b => b + r.path),
+  page: collections.get(r.collection)?.page,
+});
+
+const byKey = list => new Map(list.map(x => [x.id, x]));
+
+async function searchRecitations(read, { surah, ayah, reciter, kind, year_h, limit = 10, offset = 0 }) {
+  if (!surah && !reciter) throw new Hint('Give a surah number (1-114), a reciter, or both.');
+  if (ayah && !surah) throw new Hint('The ayah filter needs a surah number too.');
+  const [{ reciters }, { collections }] = await Promise.all([read('reciters.json'), read('collections.json')]);
+  let ids = null;
+  if (reciter) {
+    const found = findReciters(reciters, reciter);
+    if (!found.length) throw new Hint(`No reciter matches "${reciter}". Call list_reciters to see the available names and ids.`);
+    if (found.length > 5) throw new Hint(`"${reciter}" matches ${found.length} reciters. Use a fuller name or an id from list_reciters.`);
+    ids = new Map(found.map(r => [r.id, r]));
+  }
+  let files;
+  if (surah) files = [`surahs/${surah}.json`];
+  else files = [...new Set([...ids.values()].flatMap(r => r.collections))].map(id => `collections/${id}.json`);
+  const parts = (await Promise.all(files.map(read))).filter(Boolean);
+  if (!parts.length) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
+  if (surah && ayah && ayah > parts[0].surah.ayahs) throw new Hint(`Surah ${surah} has ${parts[0].surah.ayahs} ayahs.`);
+  const hits = parts.flatMap(p => p.recitations).filter(r =>
+    (!ids || r.reciters.some(id => ids.has(id))) &&
+    (!kind || r.kind === kind) &&
+    (!year_h || r.year_h === year_h) &&
+    (!ayah || r.segments.some(s => s.surah === surah && s.from <= ayah && ayah <= s.to)));
+  const R = byKey(reciters), C = byKey(collections), page = hits.slice(offset, offset + limit);
+  return {
+    total: hits.length,
+    offset,
+    returned: page.length,
+    ...(offset + page.length < hits.length ? { next_offset: offset + page.length } : {}),
+    recitations: page.map(r => show(r, parts[0].audio_bases, R, C)),
+    note: NOTE,
+  };
+}
+
+async function listReciters(read, { query }) {
+  const { reciters } = await read('reciters.json');
+  const list = query ? findReciters(reciters, query) : reciters;
+  return { total: list.length, reciters: list.map(({ duration, ...r }) => ({ ...r, duration: clock(duration) })), note: NOTE };
+}
+
+async function getCollection(read, { id, limit = 10, offset = 0 }) {
+  if (!id) {
+    const { collections } = await read('collections.json');
+    return { total: collections.length, collections: collections.map(c => ({ id: c.id, kind: c.kind, title: c.title, title_en: c.title_en, year_h: c.year_h, recitations: c.recitations })), note: NOTE };
+  }
+  const [part, { reciters }] = await Promise.all([read(`collections/${id}.json`), read('reciters.json')]);
+  if (!part) throw new Hint(`No collection has the id "${id}". Call get_collection without an id to list them.`);
+  const c = part.collection, page = part.recitations.slice(offset, offset + limit);
+  const { file, duration, ...info } = c;
+  return {
+    collection: { ...info, duration: clock(duration) },
+    offset,
+    returned: page.length,
+    ...(offset + page.length < part.recitations.length ? { next_offset: offset + page.length } : {}),
+    recitations: page.map(r => show(r, part.audio_bases, byKey(reciters), new Map([[c.id, c]]))),
+    note: NOTE,
+  };
+}
+
+async function getRadio(read) {
+  const { radio, maani } = await read('radio.json');
+  return { radio, maani, note: NOTE };
+}
+
+const range = {
+  limit: z.number().int().min(1).max(MAX).optional().describe(`Results per page, up to ${MAX}. Default 10.`),
+  offset: z.number().int().min(0).optional().describe('Results to skip. Use next_offset from the previous answer.'),
+};
+
+/* المخططات تُبنى مرة واحدة عند بدء العامل لا مع كل طلب */
+const TOOLS = [
+  ['search_recitations', 'Search recitations',
+    'Finds Quran recitations (audio) in the Trtel library by surah, ayah, reciter, kind or Hijri year. Needs a surah or a reciter. Returns the title, reciters, ayah range, duration, audio links (the second link is a backup of the first) and the listening page. Contains no Quran text.', {
+      surah: z.number().int().min(1).max(114).optional().describe('Surah number, 1 to 114.'),
+      ayah: z.number().int().min(1).max(286).optional().describe('Only recitations that include this ayah of the surah.'),
+      reciter: z.string().trim().min(2).max(80).optional().describe('Reciter name in Arabic or English, in full or in part, or an id from list_reciters.'),
+      kind: z.enum(KINDS).optional().describe('mushaf: complete recited mushaf. tarawih: Ramadan night prayers. recitation: other recitations.'),
+      year_h: z.number().int().min(1300).max(1500).optional().describe('Hijri year of the recording, such as 1445. Many recordings have no year.'),
+      ...range,
+    }, searchRecitations],
+  ['list_reciters', 'List reciters',
+    'Lists the reciters in the Trtel library with their ids, Arabic and English names, number of recitations and collections.', {
+      query: z.string().trim().min(2).max(80).optional().describe('Part of a name in Arabic or English. Leave out for all reciters.'),
+    }, listReciters],
+  ['get_collection', 'Get a collection',
+    'Returns one collection (a complete mushaf, a Tarawih season or the recitations of one reciter) with its recitations in order. Without an id, lists all collections.', {
+      id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe('Collection id, such as mushaf-ibrahim-al-akhdar.'),
+      ...range,
+    }, getCollection],
+  ['get_radio', 'Get radio streams',
+    'Returns the live stream links of Trtel Radio (24-hour Quran recitation) and the audio of the Quran meanings by language from QuranEnc.', {}, getRadio],
+].map(([name, title, description, shape, run]) => ({ name, run, config: { title, description, inputSchema: z.object(shape), annotations: { title, ...READ } } }));
+
+function server(env) {
+  const read = reader(env);
+  const s = new McpServer({ name: 'trtel', title: 'Trtel Quran Recitations', version: '1.0.0', websiteUrl: 'https://trtel.vip/developers.html' });
+  for (const { name, config, run } of TOOLS) {
+    s.registerTool(name, config, async args => {
+      try {
+        return { content: [{ type: 'text', text: JSON.stringify(await run(read, args)) }] };
+      } catch (e) {
+        return { isError: true, content: [{ type: 'text', text: e instanceof Hint ? e.message : 'The Trtel index could not be read. Try again in a minute.' }] };
+      }
+    });
+  }
+  return s;
+}
+
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'POST, OPTIONS',
+  'access-control-allow-headers': 'content-type, accept, authorization, mcp-protocol-version, mcp-session-id, mcp-method, mcp-name, last-event-id',
+  'access-control-max-age': '86400',
+};
+
+export default {
+  async fetch(request, env) {
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    // من فتح الرابط في المتصفح يصل إلى صفحة الشرح
+    if (request.method === 'GET' && (request.headers.get('accept') || '').includes('text/html')) return Response.redirect('https://trtel.vip/developers.html', 302);
+    const handler = createMcpHandler(() => server(env), { responseMode: 'json', maxSubscriptions: 0 });
+    const r = await handler.fetch(request);
+    const out = new Response(r.body, r);
+    for (const [k, v] of Object.entries(CORS)) out.headers.set(k, v);
+    out.headers.set('cache-control', 'no-store');
+    return out;
+  },
+};
