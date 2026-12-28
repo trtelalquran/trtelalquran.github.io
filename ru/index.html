@@ -914,6 +914,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="nb" type="button" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Библиотека</span></button>
     <button class="nb" type="button" data-v="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">Известные аяты</span></button>
     <button class="nb" type="button" data-v="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">Рамадан</span></button>
+    <button class="nb" type="button" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
     <button class="nb" type="button" data-v="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Как слушать</span></button>
     <div class="nvic">
       <button class="nb" type="button" data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span data-i18n="nvSet">Настройки</span></button>
@@ -1109,6 +1110,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <button type="button" data-go="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Библиотека</span></button>
       <button type="button" data-go="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">Известные аяты</span></button>
       <button type="button" data-go="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">Рамадан</span></button>
+      <button type="button" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
       <button type="button" data-go="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Как слушать</span></button>
     </div>
     <div class="mic">
@@ -1616,25 +1618,18 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   };
   /* مؤقت النوم (2026-12-28): بعد 15 أو 30 أو 60 دقيقة أو بنهاية التلاوة الحالية، ويخفت الصوت في آخر 20 ثانية.
      يشمل ما يُسمع داخل الإطارات (تحميلاتي والمكتبة وقوائم التشغيل). آيفون لا يسمح بخفض الصوت من الصفحة فيتوقف مباشرة.
-     مؤقت واحد لموعد التوقف، ومع timeupdate حتى لا يؤخره المتصفح والشاشة مقفلة. في تطبيق أندرويد المشغّل أصلي
-     فالمؤقت فيه (SleepTimer.kt) والصفحة تعرضه وتضبطه فقط، ولا يظهر الزر في النسخ التي لا تعرفه */
+     مؤقت واحد لموعد التوقف، ومع timeupdate حتى لا يؤخره المتصفح والشاشة مقفلة. في تطبيق أندرويد المشغّل أصلي فلا يظهر الزر */
   const SLPF = 20000; let slp = null, slpT = 0;
-  const slpN = window.TrtelNative && TrtelNative.sleepState ? TrtelNative : null;
-  const slpOn = !EMBED && (slpN || !window.TrtelNative && !window.TrtelApp);
-  function slpSync() {   // حالة مؤقت التطبيق: قد يوقف الصوت والشاشة مقفلة، أو تُفتح الصفحة وهو يعمل
-    if (!slpN || !slpOn) return; let s = {}; try { s = JSON.parse(slpN.sleepState()); } catch (e) {}
-    const was = slp; slp = s.end ? { end: 1 } : s.left > 0 ? { at: Date.now() + s.left * 1000, m: s.m } : null;
-    $('slpBtn').setAttribute('aria-pressed', !!slp); if (was && !slp && s.z) toast(T('slpZ'));
-  }
+  const slpOn = !EMBED && !window.TrtelNative && !window.TrtelApp;
   const slpAll = () => { const o = [audio]; document.querySelectorAll('iframe.vf').forEach(f => { try { o.push(...f.contentDocument.querySelectorAll('audio')); } catch (e) {} }); return o; };
   function slpSet(v) {
     clearTimeout(slpT); if (slp && slp.vol) slp.vol.forEach((x, a) => { try { a.volume = x; } catch (e) {} });
     slp = v ? v === 'end' ? { end: 1 } : { at: Date.now() + v * 60000, m: v } : null;
-    $('slpBtn').setAttribute('aria-pressed', !!slp); if (slpN) slpN.sleep(v === 'end' ? -1 : v || 0); else if (slp && slp.at) slpTick();
+    $('slpBtn').setAttribute('aria-pressed', !!slp); if (slp && slp.at) slpTick();
   }
-  function slpStop() { wantPlay = false; const on = slpAll().filter(a => !a.paused); on.forEach(a => a.pause()); slpSet(null); if (on.length || slpN) toast(T('slpZ')); }
+  function slpStop() { wantPlay = false; const on = slpAll().filter(a => !a.paused); on.forEach(a => a.pause()); slpSet(null); if (on.length) toast(T('slpZ')); }
   function slpTick() {
-    if (slpN || !slp || !slp.at) return; const l = slp.at - Date.now(); clearTimeout(slpT);
+    if (!slp || !slp.at) return; const l = slp.at - Date.now(); clearTimeout(slpT);
     if (l <= 0) { slpStop(); return; }
     if (l > SLPF) { slpT = setTimeout(slpTick, l - SLPF); return; }
     if (!slp.vol) slp.vol = new Map();
@@ -1643,9 +1638,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   }
   audio.addEventListener('timeupdate', () => { if (slp && slp.at && slp.at - Date.now() <= SLPF) slpTick(); });
   $('slpBtn').hidden = !slpOn;
-  if (slpN) { slpSync(); audio.addEventListener('pause', () => setTimeout(slpSync, 0)); document.addEventListener('visibilitychange', () => { if (!document.hidden) slpSync(); }); }
   $('slpBtn').onclick = () => {
-    slpSync();
     const sh = document.createElement('div'); sh.className = 'fshade';
     const b = (v, t) => `<button type="button" data-m="${v}" aria-pressed="${!!slp && (v === 'end' ? !!slp.end : slp.m === v)}">${esc(t)}</button>`;
     sh.innerHTML = `<div class="fbox" role="dialog" aria-modal="true" aria-label="${esc(T('slp'))}"><h3>${esc(T('slp'))}</h3><div class="slps">${slp ? '<p></p>' : ''}` +
@@ -2082,6 +2075,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     // المواقع (sites في links.json) بشعارها وباسمها بلغة الصفحة، وتفتح باللغة نفسها، من النطاق نفسه (تعمل في الروابط البديلة)
     const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png',
       go: NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
+    // «محطات ترتيل» بندًا ظاهرًا في القائمة و«المزيد» أيضًا (المالك 2026-12-28)، ويُفتح كما في مجلد المواقع
+    const sn = sites[SITES.findIndex(l => l.id === 'stations')];
+    document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (!sn) return; b.querySelector('[data-stn]').textContent = sn.name;
+      b.onclick = () => { const a = document.createElement('a'); a.href = sn.url; a.target = '_blank'; a.rel = sn.rel; a.click(); }; });
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
     // المجلدات بالترتيب: المواقع وتحتها التطبيقات، ثم الصوتية وتحتها المرئية (v:true)
@@ -2676,6 +2673,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 <script src="../offline.js?v=cb49008f" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
 <script src="../wird/wird.js?v=2" defer></script>
-<script src="../prayer/prayer.js?v=40" defer></script>
+<script src="../prayer/prayer.js?v=41" defer></script>
 </body>
 </html>

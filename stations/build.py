@@ -58,6 +58,17 @@ def tarawih():
             if it: out.append(it)
     return out
 
+def nabawi():
+    """«تلاوات المسجد النبوي» كما في الموقع (mkSrc في index.html، «إذاعة لكل الأئمة») وبالبداية نفسها:
+    الختمة k، السورة n من المصدر (n+k) mod N، وإن لم تكن عنده فأول مصدر بعده، والسورة المقسّمة تُذاع كلها"""
+    al = [{n: [i] for n, i in m.items()} for m in mush]
+    for p in ST.get('partial', []):
+        i, by = source(p['id'], p['r']), {}
+        for n, f, d, t in p['f']: by.setdefault(n, []).append([i, n, d] + ([] if f == fname(n) else [f, t]))
+        al.append(by)
+    N = len(al)
+    return [it for k in range(N) for n in range(1, 115) for it in next((al[(n - 1 + k + q) % N][n] for q in range(N) if n in al[(n - 1 + k + q) % N]), [])]
+
 def order(t, f):
     """موضع التلاوة في المصحف من عنوانها، وإلا فمن اسم الملف"""
     x = re.sub(r'^سورة\s+', '', t)
@@ -102,7 +113,8 @@ def reciters():
         out.append((r, len(full), items + rounds(rest)))
     return sorted(out, key=lambda z: -sum(i[2] for i in z[2]))
 
-L = [{'id': 'tarawih', 'items': tarawih()},
+L = [{'id': 'nabawi', 'items': nabawi()},
+     {'id': 'tarawih', 'items': tarawih()},
      {'id': 'mushaf', 'items': [i for m in mush for i in m.values()]},
      {'id': 'juz', 'items': [m[n] for m in solo for n in range(78, 115)]},
      {'id': 'ruqya', 'items': [m[n] for m in solo for n in RUQYA]}]
@@ -117,6 +129,16 @@ for s in L:
         if u not in KNOWN or not i[2] > 0: bad += 1; print('ليس في المكتبة:', u, i[2])
 if bad: sys.exit(1)
 
+def m3u(p):
+    """قائمة الموقع نفسها (build_stations_m3u.py): تطابقها يعني أن المسموع هنا هو المسموع في الصفحة الرئيسية"""
+    return [norm(l.strip()) for l in open(os.path.join(SITE, 'lists', p), encoding='utf8') if l.startswith('http')]
+for s, p in ((L[0], 'radio-mushaf.m3u'), (L[1], 'radio-tarawih.m3u')):
+    if [BASE + src[i[0]]['p'] + '/' + (i[3] if len(i) > 3 else fname(i[1])) for i in s['items']] != m3u(p): sys.exit(s['id'] + ' لا تطابق ' + p + ': شغّل build_stations_m3u.py أولًا')
+
+# نصوص من الموقع نفسه بكل لغاته، فلا تُترجم مرتين: المفتاح هنا ← مفتاحه في i18n/<لغة>.js، والعربي كما في index.html
+SHARED = {'trtel': ('stTrt', 'إذاعة ترتيل'), 'trtelD': ('plRadio', 'الإذاعة: قرّاء متنوعون'), 'nabawi': ('stNab', 'تلاوات المسجد النبوي'), 'nabawiD': ('allImamsSub', 'كل سورة بقراءة إمام مختلف'),
+          'tarawih': ('stTar', 'تراويح المسجد النبوي'), 'set': ('nvSet', 'الإعدادات'), 'full': ('fullScr', 'ملء الشاشة'), 'close': ('close', 'إغلاق')}
+
 def save(p, o):
     os.makedirs(os.path.dirname(os.path.join(OUT, p)), exist_ok=True)
     with open(os.path.join(OUT, p), 'w', encoding='utf8') as f: json.dump(o, f, ensure_ascii=False, separators=(',', ':'))
@@ -124,19 +146,22 @@ tr = [{'slug': t['slug'], 'iso': t['iso'], 'native': t['native'], 'dur': t['dur'
 UI = load(W, 'strings.json')
 NEED = set(UI['en']); LG = [l for l in UI if set(UI[l]) >= NEED]   # اللغة الناقصة لا تظهر في القائمة
 native = lambda l: 'العربية' if l == 'ar' else load(SITE, 'i18n/src/%s.json' % l)['name']
-save('data/stations.json', {'langs': [[l, native(l)] for l in LG], 'epoch': ST['epoch'], 'sur': SUR, 'src': src, 'st': L, 'maani': {'epoch': MA['epoch'], 'urls': [MA['url']] + MA['mirrors'], 'tr': tr}})
+VER = {l: re.search(r'i18n/%s\.js\?v=(\w+)' % l, open(os.path.join(SITE, l, 'index.html'), encoding='utf8').read()).group(1) for l in LG if l != 'ar'}   # نسخة نصوص الموقع كما في صفحاته، فتُؤخذ من ذاكرة المتصفح نفسها
+save('data/stations.json', {'v': VER, 'langs': [[l, native(l)] for l in LG], 'epoch': ST['epoch'], 'sur': SUR, 'src': src, 'st': L, 'maani': {'epoch': MA['epoch'], 'urls': [MA['url']] + MA['mirrors'], 'tr': tr}})
 
 for l in LG:
-    s = UI[l]; o = {'s': s}
+    s = dict(UI[l]); o = {'s': s}
+    if l == 'ar': s.update({k: v[1] for k, v in SHARED.items()})
     if l != 'ar':
         j = open(os.path.join(SITE, 'i18n/%s.js' % l), encoding='utf8').read(); t = json.loads(j[j.index('window.TRL=') + 11:].strip().rstrip(';'))
+        s.update({k: t['t'][v[0]] for k, v in SHARED.items()})
         o.update({'dir': t['dir'], 'n': t['s'], 'rec': t['rec'], 'x': t['x'], 'w': t['t']['surahW']})
     save('i18n/%s.json' % l, o)
 
 h = lambda a: '%.1f' % (sum(i[2] for i in a) / 3600)
 md = ['# قوائم محطات ترتيل للاعتماد', '', '| المحطة | المقاطع | الدورة بالساعات | المحتوى |', '|---|---|---|---|']
-D = UI['ar']
-for s in L[:4]: md.append('| %s | %d | %s | %s |' % (D[s['id']], len(s['items']), h(s['items']), D[s['id'] + 'D']))
+D = {**UI['ar'], **{k: v[1] for k, v in SHARED.items()}}
+for s in L[:5]: md.append('| %s | %d | %s | %s |' % (D[s['id']], len(s['items']), h(s['items']), D[s['id'] + 'D']))
 md += ['| %s | 13 لغة × 114 | %d إلى %d لكل لغة | %s |' % (D['maani'], min(sum(t['dur']) for t in tr) // 3600, max(sum(t['dur']) for t in tr) // 3600, D['maaniD']),
        '', '## محطات القرّاء (%d ساعة فأكثر)' % MIN_HOURS, '', '| القارئ | المقاطع | الساعات | الترتيب |', '|---|---|---|---|']
 for r, k, a in R: md.append('| %s | %d | %s | %s |' % (r, len(a), h(a), ('ختمة كاملة' if k == 1 else 'ختمتان' if k == 2 else '%d ختمات' % k) + (' ثم بقية تلاواته' if len(a) > 114 * k else '') if k else 'تلاواته بترتيب المصحف'))

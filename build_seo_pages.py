@@ -1062,7 +1062,7 @@ def build_app_sites(C):
     ul = lambda xs: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs if x) + '</ul>'
     basir = next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')
     sur = ''.join(f'<a href="../surah/{n}.html">{E(C.surah(n))}</a>' for n in [1] + list(range(78, 115)))
-    Z, SD = STN_T.get(C.code) or STN_T['en'], J('stations/data/stations.json')['st']   # محطات ترتيل (2026-12-28)
+    Z, SD = J(f'stations/i18n/{C.code if C.code in STN_T else "en"}.json')['s'], J('stations/data/stations.json')['st']   # محطات ترتيل (2026-12-28)
     sl = lambda i: f'{SITE}stations/?lang={C.code}#{i}'
     Q = J(f'khatma/i18n/{C.code}.json'); W, qc = Q['t'], C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')   # ختمة ترتيل (2026-12-28)
     HZ = J(f'hifz/i18n/{C.code}.json'); H = HZ['t']   # حفظ ومراجعة (2026-12-28)
@@ -1079,8 +1079,8 @@ def build_app_sites(C):
                   + ''.join(f'<p>{E(x)}</p>' for x in M['about_body'].split('\n\n')[:3])),
         'basir': (basir, f'{basir}: {A["basir"]}', A['basir'], X['b1'],
                   f'<p>{E(X["b2"])}</p>' + f'<p>{E(X["free"])}</p>'),
-        'stations': (Z['title'], f'{Z["title"]}: ' + (C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')).join(Z[k] for k in ('tarawih', 'mushaf', 'juz', 'ruqya')), Z['tag'], Z['src'],
-                     f'<h2>{E(Z["st"])}</h2><ul>' + ''.join(f'<li><a href="{sl(k)}">{E(Z[k])}</a><br>{E(Z[k + "D"])}</li>' for k in ('tarawih', 'mushaf', 'juz', 'ruqya', 'maani')) + '</ul>'
+        'stations': (Z['title'], f'{Z["title"]}: ' + (C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')).join(Z[k] for k in ('trtel', 'nabawi', 'tarawih', 'juz')), Z['tag'], Z['src'],
+                     f'<h2>{E(Z["st"])}</h2><ul>' + ''.join(f'<li><a href="{sl(k)}">{E(Z[k])}</a><br>{E(Z[k + "D"])}</li>' for k in ('trtel', 'nabawi', 'tarawih', 'mushaf', 'juz', 'ruqya', 'maani')) + '</ul>'
                      f'<h2>{E(Z["rec"])}</h2><div class="chips">' + ''.join(f'<a href="{sl(s["id"])}">{E(C.who(s["r"]))}</a>' for s in SD if s.get('r')) + '</div>'),
         'khatma': (W['app'], W['app'], W['tagline'], W['privacy'],
                    ul([W['days'], W['today'] + ': ' + W['read'] + qc + W['listen'], W['spread'], W['cal'] + ': ' + W['cal_h'] + qc + W['cal_g']]) + f'<h2>{E(W["reciter"])}</h2>' + ul(Q['r'])),
