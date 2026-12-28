@@ -43,9 +43,9 @@
 .da .tm .k{grid-column:span 2;background:var(--gl);border-color:var(--g);font-size:3.5mm}.da .tm .k b{font-size:8.6mm}
 .da .vs{position:relative;border:.3mm solid var(--g);border-radius:3mm;padding:4.5mm 5mm 3mm;text-align:center;margin-top:2mm;max-height:70mm;overflow:hidden;flex:none}.lbl{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:var(--pb);padding:0 3mm;font-size:3.6mm;font-weight:700;color:var(--g);white-space:nowrap}.da .vs{overflow:visible}
 .vs .q{margin:0;color:var(--k);text-align:center;font-family:${DISP};font-size:calc(5.6mm*var(--f,1));line-height:1.8}.vs .q.lt{font-family:${BODY};font-size:calc(4mm*var(--f,1));line-height:1.55}.vs .e{text-align:center;margin:1.5mm 0 0;font-size:calc(3.4mm*var(--f,1));line-height:1.6;color:var(--k);opacity:.88}.vs small{display:block;margin-top:1.5mm;font-size:2.8mm;color:var(--m)}
-.da .td{display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 6mm;font-size:3.7mm}.da .td span{display:flex;align-items:center;gap:2.5mm}.da .td i{flex:none;width:4.2mm;height:4.2mm;border:.35mm solid var(--g);border-radius:1mm}
-.da h4{margin:0;font-size:3.7mm;color:var(--g);font-weight:700}.da .nt{flex:1;min-height:9mm;background:repeating-linear-gradient(transparent 0 6.7mm,var(--l) 6.7mm 7mm)}.da .ft{display:flex;justify-content:space-between;padding:2.5mm 9mm 4.5mm;font-size:2.8mm;color:var(--m);direction:ltr}
-.co{width:148mm;height:210mm;background:var(--n)!important;color:var(--w);text-align:center;align-items:center;justify-content:center}.co:before{content:"";position:absolute;inset:0;background:var(--tile) center/18mm;opacity:.2}.co:after{content:"";position:absolute;inset:6mm;border:.4mm solid #d9b86c;border-radius:4mm}.co svg{stroke:#d9b86c}.co .mn{width:44mm;height:44mm;margin-bottom:6mm}.co .mn path{fill:#d9b86c;stroke:none}.co h3{font-size:19mm;line-height:1.3}.co p{margin:2mm 0 0;font-size:6mm}.co .ct{color:#e2c37c;font-weight:600}.co .la{position:absolute;top:0;width:15mm;height:29mm}.co .la.a{left:16mm}.co .la.b{right:16mm}.co img{height:24mm;margin-top:16mm}.pg.ink.co :is(.ct){color:#000}.pg.ink.co .mn path{fill:none;stroke:#333}
+.da .td{display:grid;grid-template:repeat(4,auto)/1fr 1fr;grid-auto-flow:column;gap:1.9mm 6mm;font-size:3.7mm}.da .td span{display:flex;align-items:center;gap:2.5mm}.da .td i{flex:none;width:4.2mm;height:4.2mm;border:.35mm solid var(--g);border-radius:1mm}
+.da h4{margin:0;font-size:3.7mm;color:var(--g);font-weight:700}.da .nt{flex:1;min-height:9mm;background:repeating-linear-gradient(transparent 0 6.7mm,var(--l) 6.7mm 7mm)}.da .ft{text-align:center;padding:2.5mm 9mm 4.5mm;font-size:2.8mm;color:var(--m);direction:ltr}
+.co{width:148mm;height:210mm;background:var(--n)!important;color:var(--w);text-align:center;align-items:center;justify-content:center}.co:before{content:"";position:absolute;inset:0;background:var(--tile) center/18mm;opacity:.2}.co:after{content:"";position:absolute;inset:6mm;border:.4mm solid #d9b86c;border-radius:4mm}.co svg{stroke:#d9b86c}.co .mn{width:44mm;height:44mm;margin-bottom:6mm}.co .mn path{fill:#d9b86c;stroke:none}.co h3{font-size:19mm;line-height:1.3}.co p{margin:2mm 0 0;font-size:6mm}.co .ct{color:#e2c37c;font-weight:600}.co .la{position:absolute;top:0;width:15mm;height:29mm}.co .la.a{left:16mm}.co .la.b{right:16mm}.co img{height:24mm;margin-top:16mm}.co small{position:absolute;bottom:10mm;left:0;right:0;font-size:2.6mm;opacity:.7;direction:ltr}.pg.ink.co :is(.ct){color:#000}.pg.ink.co .mn path{fill:none;stroke:#333}
 .po{width:105mm;height:148.5mm;padding:0}.po .hd{padding:3mm 4mm 5mm}.po .hd h3{font-size:6.4mm;line-height:1.25}.po .hd p{margin:0;font-size:2.9mm}.po .hd .ct{color:#e2c37c;font-weight:600}.po .arc{height:3.2mm;margin-top:-3mm;background-image:radial-gradient(circle at 50% 100%,var(--pb) 0 2.8mm,transparent 2.9mm);background-size:6mm 3mm}
 .po .la{position:absolute!important;top:0;width:7mm;height:13mm}.po .la.a{inset-inline-start:5mm}.po .la.b{inset-inline-end:5mm}.po .la.c,.po .la.d{display:none}
 .po table{width:97mm;margin:.5mm auto 0;border-collapse:collapse;text-align:center}.po th{font-size:2.35mm;font-weight:600;color:var(--g);padding:.4mm 0;border-bottom:.3mm solid var(--g)}.po td{height:3.58mm;padding:0;font-size:2.55mm;line-height:1;border-bottom:.12mm solid var(--l);white-space:nowrap}.po td:first-child{font-weight:700}.po td.k,.po th.k{background:var(--gl);font-weight:700}.po td:nth-child(2),.po td:nth-child(3){font-size:2.25mm}.po tr.l td{border-top:.3mm solid var(--g)}.po .ft{margin:auto 5mm 3mm;font-size:2.4mm;text-align:center;color:var(--m)}.po .ft .v{display:none}.po .ft b{color:var(--k)}
@@ -64,23 +64,23 @@
   const foot = s => '<div class="ft"><span>' + esc((s.len === 29 ? '* ' + T.im30 + '. ' : '') + T.vary) + '</span></div>';
   const month = (s, c) => '<div class="pg mo ' + c + '"' + wrapDir + '>' + head(s, range(s)) + table(s) + '<div class="ft"><span class="v" lang="ar" dir="rtl">﴿' + esc(R.v183) + '﴾</span><span>' + esc((s.len === 29 ? '* ' + T.im30 + '. ' : '') + T.vary) + '</span><b>trtel.vip</b></div></div>';
   const pocket = (s, c) => '<div class="pg po ' + c + '"' + wrapDir + '>' + head(s, range(s)) + table(s) + '<div class="ft">' + esc((s.len === 29 ? '* ' + T.im30 + ' · ' : '')) + '<b>trtel.vip</b></div></div>';
-  const cover = (s, c) => '<div class="pg co ' + c + '"' + wrapDir + '>' + lamp('la a') + lamp('la b') + '<svg class="mn" viewBox="0 0 100 100"><path d="' + MOON + '"/></svg><h3>' + esc(title(s)) + '</h3><p>' + esc(T.fDay) + '</p><p class="ct">' + esc(s.city) + '</p><p>' + esc(range(s)) + '</p><img alt="" src="' + R.up + (c ? 'logo-light.png?v=2' : 'logo-gold-dark.png') + '"></div>';
+  const cover = (s, c) => '<div class="pg co ' + c + '"' + wrapDir + '>' + lamp('la a') + lamp('la b') + '<svg class="mn" viewBox="0 0 100 100"><path d="' + MOON + '"/></svg><h3>' + esc(title(s)) + '</h3><p>' + esc(T.fDay) + '</p><p class="ct">' + esc(s.city) + '</p><p>' + esc(range(s)) + '</p><img alt="" src="' + R.up + (c ? 'logo-light.png?v=2' : 'logo-gold-dark.png') + '"><small>' + esc([...new Set(D.flatMap(v => v.s.split(' · ')))].join(' · ')) + '</small></div>';
   const day = (s, d, v, c) => '<div class="pg da ' + c + '"' + wrapDir + '><div class="hd"><div class="no">' + star('') + '<b>' + d.n + '</b></div><div><h3>' + esc(d.w) + '</h3><p>' + esc(T.dayOf.replace('{n}', d.n).replace('{y}', s.y)) + '</p><p>' + esc(d.g + ' ' + d.y + ' · ' + s.city) + '</p></div>' + lamp('la') + '</div><div class="arc"></div><div class="bd">' +
     '<div class="tm"><div class="k">' + esc(R.cols[0] + ' · ' + T.sFast) + '<b>' + d.t[0] + '</b></div><div class="k">' + esc(R.cols[4] + ' · ' + T.sIft) + '<b>' + d.t[4] + '</b></div>' + [1, 2, 3, 5].map(i => '<div>' + esc(R.cols[i]) + '<b>' + d.t[i] + '</b></div>').join('') + '</div>' +
     '<div class="vs"><span class="lbl">' + esc(v.k === 'q' ? T.dV : T.dH) + '</span><p class="q' + (v.a ? '' : ' lt') + '"' + (v.a ? ' lang="ar" dir="rtl"' : ' style="direction:' + (RTL ? 'rtl' : 'ltr') + '"') + '>' + esc(v.a ? (v.k === 'q' ? '﴿' + v.a + '﴾' : v.a) : v.m) + '</p>' + (v.a && v.m ? '<p class="e">' + esc(v.m) + '</p>' : '') + '<small>' + esc(v.r) + '</small></div>' +
-    '<h4>' + esc(T.todo) + '</h4><div class="td">' + T.td.map((x, i) => '<span><i></i>' + esc(i === 1 ? x + ' · ' + R.juz + ' ' + d.n : x) + '</span>').join('') + '</div><h4>' + esc(T.note) + '</h4><div class="nt"></div></div><div class="ft"><span>trtel.vip</span><span>' + esc(v.s) + '</span></div></div>';
+    '<h4>' + esc(T.todo) + '</h4><div class="td">' + T.td.map((x, i) => '<span><i></i>' + esc(i === 4 ? x + ' · ' + R.juz + ' ' + d.n : x) + '</span>').join('') + '</div><h4>' + esc(T.note) + '</h4><div class="nt"></div></div><div class="ft"><b>www.Trtel.Vip</b></div></div>';
 
   /* ---------- المعاينة والطباعة ---------- */
   const PAPER = { A4: [210, 297], Letter: [215.9, 279.4] };
   const st = { f: 'month', p: /^(US|CA|MX|PH)$/.test((navigator.language || '').split('-')[1] || '') ? 'Letter' : 'A4', n: 2, ink: false };
-  let pv = null, pgCss = null;
+  let pv = null, pgCss = null, done = null;
   const seg = (k, o) => '<span class="sg" role="group">' + o.map(([v, t]) => '<button type="button" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (String(st[k]) === String(v)) + '">' + esc(t) + '</button>').join('') + '</span>';
   function open(f) {
     st.f = f || st.f;
     Promise.all([data(), fonts()]).then(() => { if (!pv) { pv = el('<div class="pv" role="dialog" aria-modal="true"><div class="pvb"></div><div class="pvs"></div></div>'); document.body.appendChild(pv); document.documentElement.style.overflow = 'hidden';
-      pv.addEventListener('click', act); pv.addEventListener('change', e => { if (e.target.dataset.k) { st[e.target.dataset.k] = e.target.value; paint(); } }); addEventListener('resize', fit); } paint(); });
+      done = R.over(shut); pv.addEventListener('click', act); pv.addEventListener('change', e => { if (e.target.dataset.k) { st[e.target.dataset.k] = e.target.value; paint(); } }); addEventListener('resize', fit); } paint(); });
   }
-  function shut() { if (!pv) return; pv.remove(); pv = null; removeEventListener('resize', fit); document.documentElement.style.overflow = ''; if (pgCss) { pgCss.remove(); pgCss = null; } document.body.classList.remove('prn'); }
+  function shut() { if (!pv) return; done(); pv.remove(); pv = null; removeEventListener('resize', fit); document.documentElement.style.overflow = ''; if (pgCss) { pgCss.remove(); pgCss = null; } document.body.classList.remove('prn'); }
   function act(e) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.k) { const v = b.dataset.v; st[b.dataset.k] = v === 'true' ? true : v === 'false' ? false : isNaN(v) ? v : +v; paint(); }
@@ -113,42 +113,52 @@
   function fit() { if (!pv) return; const box = pv.querySelector('.pvs'), w = box.clientWidth - 32; box.querySelectorAll('.shw').forEach(x => { const s = x.firstChild, k = Math.min(1, w / s.offsetWidth); s.style.transform = 'scale(' + k + ')'; x.style.width = s.offsetWidth * k + 'px'; x.style.height = s.offsetHeight * k + 'px'; }); }
 
   /* ---------- بطاقة المشاركة: 1080×1920 (مقاس الحالات والقصص) ---------- */
-  const SK = { night: { a: '#0b1a2c', b: '#1b3a5c', ink: '#f6efdf', mut: '#b9c6d6', g: '#e0bd70', p: 'rgba(8,20,36,.55)', bx: 'rgba(224,189,112,.13)', logo: 'logo-gold-dark.png' },
-    day: { a: '#fbf4e3', b: '#efe0bd', ink: '#22303f', mut: '#77694b', g: '#a07c2c', p: 'rgba(255,253,246,.82)', bx: 'rgba(160,124,44,.12)', logo: 'logo-gold-light.png' } };
+  const SK = { night: { a: '#0b1a2c', b: '#1b3a5c', ink: '#f6efdf', mut: '#b9c6d6', g: '#e0bd70', p: 'rgba(8,20,36,.55)', bx: 'rgba(224,189,112,.13)', logo: 'logo-gold-dark.png', gold: ['#fff0c4', '#e6c479', '#c6963f', '#f3dca0'], gl: 'rgba(224,189,112,.22)' },
+    day: { a: '#fbf4e3', b: '#efe0bd', ink: '#22303f', mut: '#77694b', g: '#a07c2c', p: 'rgba(255,253,246,.82)', bx: 'rgba(160,124,44,.12)', logo: 'logo-gold-light.png', gold: ['#c69a45', '#95701f', '#7c5a14', '#b48a38'], gl: 'rgba(200,155,60,.2)' } };
   const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  /* مكتبة الباركود نفسها في مشاركة الأحاديث */
+  let qrP = null;
+  const qrLib = () => window.qrcode ? Promise.resolve() : qrP || (qrP = new Promise(ok => { const s = document.createElement('script'); s.src = R.up + 'hadith/qr.js'; s.onload = ok; s.onerror = () => { qrP = null; ok(); }; document.head.appendChild(s); }));
   async function card(s, d, v, sk) {
     const C = SK[sk], W = 1080, H = 1920, cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = W; cv.height = H;
-    await fonts(); const logo = await img(R.up + C.logo), dir = RTL ? 'rtl' : 'ltr';
+    const [logo] = await Promise.all([img(R.up + C.logo), qrLib(), fonts()]), dir = RTL ? 'rtl' : 'ltr';
     const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, C.a); bg.addColorStop(1, C.b); x.fillStyle = bg; x.fillRect(0, 0, W, H);
     const tile = await img(TILE(C.g).slice(5, -2)); if (tile) { x.save(); x.globalAlpha = .13; const t = document.createElement('canvas'); t.width = t.height = 120; t.getContext('2d').drawImage(tile, 0, 0, 120, 120); x.fillStyle = x.createPattern(t, 'repeat'); x.fillRect(0, 0, W, H); x.restore(); }
     /* المحراب */
-    const M = 56, top = 250, arch = (m, y0) => { x.beginPath(); x.moveTo(m, H - m); x.lineTo(m, y0 + 270); x.bezierCurveTo(m, y0 + 90, W / 2 - 190, y0 + 95, W / 2, y0 - 100 + (m - M)); x.bezierCurveTo(W / 2 + 190, y0 + 95, W - m, y0 + 90, W - m, y0 + 270); x.lineTo(W - m, H - m); x.closePath(); };
+    const M = 56, top = 160, arch = (m, y0) => { x.beginPath(); x.moveTo(m, H - m); x.lineTo(m, y0 + 270); x.bezierCurveTo(m, y0 + 90, W / 2 - 190, y0 + 95, W / 2, y0 - 100 + (m - M)); x.bezierCurveTo(W / 2 + 190, y0 + 95, W - m, y0 + 90, W - m, y0 + 270); x.lineTo(W - m, H - m); x.closePath(); };
     arch(M, top); x.fillStyle = C.p; x.fill(); x.strokeStyle = C.g; x.lineWidth = 5; x.stroke(); arch(M + 18, top + 8); x.lineWidth = 1.5; x.stroke();
-    const lampAt = (cx, len, k) => { x.save(); x.strokeStyle = C.g; x.lineWidth = 2.2; x.beginPath(); x.moveTo(cx, 0); x.lineTo(cx, len); x.stroke(); x.translate(cx - 20 * k, len); x.scale(k, k); const gl = x.createRadialGradient(20, 42, 2, 20, 42, 46); gl.addColorStop(0, sk === 'night' ? 'rgba(255,214,130,.5)' : 'rgba(224,170,60,.32)'); gl.addColorStop(1, 'rgba(255,214,130,0)'); x.fillStyle = gl; x.fillRect(-30, -8, 100, 100); x.lineWidth = 1.6; x.lineCap = x.lineJoin = 'round'; x.stroke(new Path2D(LAMP)); x.restore(); };
-    lampAt(130, 34, 2.3); lampAt(268, 0, 1.6); lampAt(W - 130, 34, 2.3); lampAt(W - 268, 0, 1.6);
-    x.save(); x.translate(W / 2 - 44, 34); x.scale(.88, .88); x.fillStyle = C.g; x.fill(new Path2D(MOON)); x.restore();
+    /* شعار ترتيل من مادة التصميم نفسه: محفور في رأس المحراب بتدرج ذهب الإطار وضوئه، ونجوم الزخرفة في الركنين */
+    const oct = (cx, cy, r, lw, al) => { x.save(); x.globalAlpha = al; x.strokeStyle = C.g; x.lineWidth = lw; x.beginPath(); for (let i = 0; i < 16; i++) { const q = i % 2 ? r * .766 : r, t = Math.PI * i / 8; x[i ? 'lineTo' : 'moveTo'](cx + q * Math.sin(t), cy - q * Math.cos(t)); } x.closePath(); x.stroke(); x.restore(); };
+    [0, W].forEach(cx => [[70, 3, .9], [112, 1.6, .7], [168, 3, .5], [232, 1.4, .35]].forEach(p => oct(cx, 0, ...p)));
+    if (logo) {
+      const w = 330, h = w * logo.height / logo.width, X = (W - w) / 2, Y = 158, t = document.createElement('canvas'), q = t.getContext('2d'); t.width = w * 2; t.height = h * 2;
+      const gl = x.createRadialGradient(W / 2, Y + h * .4, 10, W / 2, Y + h * .4, 300); gl.addColorStop(0, C.gl); gl.addColorStop(1, C.gl.replace(/[\d.]+\)$/, '0)')); x.save(); arch(M + 18, top + 8); x.clip(); x.fillStyle = gl; x.fillRect(0, 0, W, 760); x.restore();
+      q.drawImage(logo, 0, 0, t.width, t.height); q.globalCompositeOperation = 'source-in'; const g = q.createLinearGradient(0, 0, t.width * .35, t.height); C.gold.forEach((c, i) => g.addColorStop(i / (C.gold.length - 1), c)); q.fillStyle = g; q.fillRect(0, 0, t.width, t.height);
+      x.drawImage(t, X, Y, w, h);
+    }
     const txt = (t, y, font, col, w, dr) => { x.font = font; x.fillStyle = col; x.textAlign = 'center'; x.direction = dr || dir; let f = font; while (w && x.measureText(t).width > w) { const n = parseFloat(f.match(/([\d.]+)px/)[1]); if (n < 16) break; f = f.replace(/[\d.]+px/, (n - 2) + 'px'); x.font = f; } x.fillText(t, W / 2, y); };
     /* رقم اليوم في النجمة */
-    const cy = 420, rs = 104; x.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? rs * .766 : rs, a = Math.PI * i / 8; x[i ? 'lineTo' : 'moveTo'](W / 2 + r * Math.sin(a), cy - r * Math.cos(a)); } x.closePath(); x.fillStyle = C.bx; x.fill(); x.strokeStyle = C.g; x.lineWidth = 4; x.stroke();
-    txt(String(d.n), cy + 34, '700 96px ' + BODY, C.ink);
-    txt(T.dayOf.replace('{n}', d.n).replace('{y}', s.y), 596, '700 50px ' + HEAD, C.g, W - 260); txt(d.w + ' · ' + d.g + ' ' + d.y, 652, '500 34px ' + BODY, C.ink, W - 260); txt(s.city, 704, '600 34px ' + BODY, C.mut, W - 260);
+    const cy = 512, rs = 92; x.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? rs * .766 : rs, a = Math.PI * i / 8; x[i ? 'lineTo' : 'moveTo'](W / 2 + r * Math.sin(a), cy - r * Math.cos(a)); } x.closePath(); x.fillStyle = C.bx; x.fill(); x.strokeStyle = C.g; x.lineWidth = 4; x.stroke();
+    txt(String(d.n), cy + 30, '700 84px ' + BODY, C.ink);
+    txt(T.dayOf.replace('{n}', d.n).replace('{y}', s.y), 652, '700 48px ' + HEAD, C.g, W - 260); txt(d.w + ' · ' + d.g + ' ' + d.y, 702, '500 32px ' + BODY, C.ink, W - 260); txt(s.city, 744, '600 32px ' + BODY, C.mut, W - 260);
     const rr = (X, Y, w, h, r) => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, w, h, r) : x.rect(X, Y, w, h); };
     /* المواقيت: الفجر والمغرب كبيران، والبقية صف */
     const L = 116, TW = W - 2 * L, bx = (i, X, Y, w, h, big) => { rr(X, Y, w, h, 24); x.fillStyle = big ? C.bx : 'transparent'; x.fill(); x.strokeStyle = C.g; x.globalAlpha = big ? 1 : .45; x.lineWidth = 2; x.stroke(); x.globalAlpha = 1; x.textAlign = 'center'; x.direction = dir;
       x.fillStyle = big ? C.g : C.mut; let f = big ? 32 : 26; const t = big ? R.cols[i] + ' · ' + (i ? T.sIft : T.sFast) : R.cols[i]; do { x.font = '600 ' + f + 'px ' + BODY; f -= 1; } while (x.measureText(t).width > w - 20 && f > 14); x.fillText(t, X + w / 2, Y + (big ? 50 : 40)); x.fillStyle = C.ink; x.direction = 'ltr'; x.font = '700 ' + (big ? 72 : 40) + 'px ' + BODY; x.fillText(d.t[i], X + w / 2, Y + (big ? 124 : 88)); };
     const place = (k, n, Y, h, gap, idx, big) => { const w = (TW - gap * (n - 1)) / n, c = RTL ? n - 1 - k : k; bx(idx, L + c * (w + gap), Y, w, h, big); };
-    [0, 4].forEach((i, k) => place(k, 2, 744, 152, 22, i, true)); [1, 2, 3, 5].forEach((i, k) => place(k, 4, 916, 110, 16, i, false));
+    [0, 4].forEach((i, k) => place(k, 2, 778, 148, 22, i, true)); [1, 2, 3, 5].forEach((i, k) => place(k, 4, 944, 108, 16, i, false));
     /* الآية أو الحديث: أكبر خط يتسع له المكان */
-    const y0 = 1072, y1 = H - 300, wrap = (t, font, w) => { x.font = font; const o = []; let l = ''; const cj = /[\u3040-\u30ff\u4e00-\u9fff\u0e00-\u0e7f]/.test(t) && !/ .* .* .* /.test(t) ; (cj ? [...t] : t.split(/\s+/)).forEach(q => { const z = l ? l + (cj ? '' : ' ') + q : q; if (l && x.measureText(z).width > w) { o.push(l); l = q; } else l = z; }); o.push(l); return o; };
-    const a = v.a ? (v.k === 'q' ? '﴿' + v.a + '﴾' : v.a) : '', m = v.m || '', fit2 = k => { const fa = Math.round(56 * k), fm = Math.max(a ? 24 : 26, Math.round((a ? 32 : 44) * k)), A = a ? wrap(a, '700 ' + fa + 'px Amiri', TW) : [], B = m ? wrap(m, '400 ' + fm + 'px ' + BODY, TW) : [], la = fa * 1.72, lm = fm * 1.6; return { fa, fm, A, B, la, lm, h: A.length * la + (A.length && B.length ? 26 : 0) + B.length * lm + 60 }; };
+    const y0 = 1096, y1 = H - 292, wrap = (t, font, w) => { x.font = font; const o = []; let l = ''; const cj = /[\u3040-\u30ff\u4e00-\u9fff\u0e00-\u0e7f]/.test(t) && !/ .* .* .* /.test(t) ; (cj ? [...t] : t.split(/\s+/)).forEach(q => { const z = l ? l + (cj ? '' : ' ') + q : q; if (l && x.measureText(z).width > w) { o.push(l); l = q; } else l = z; }); o.push(l); return o; };
+    const a = v.a ? (v.k === 'q' ? '﴿' + v.a + '﴾' : v.a) : '', m = v.m || '', fit2 = k => { const fa = Math.round(56 * k), fm = Math.max(a ? 24 : 26, Math.round((a ? 32 : 44) * k)), A = a ? wrap(a, '700 ' + fa + 'px Amiri', TW) : [], B = m ? wrap(m, '400 ' + fm + 'px ' + BODY, TW) : [], la = fa * 1.72, lm = fm * 1.6; return { fa, fm, A, B, la, lm, h: A.length * la + (A.length && B.length ? 26 : 0) + B.length * lm + (v.k === 'q' ? 60 : 10) }; };
     let k = 1.1, z = fit2(k); while (z.h > y1 - y0 - 60 && k > .42) { k -= .03; z = fit2(k); }
     txt(v.k === 'q' ? T.dV : T.dH, y0 + 14, '700 34px ' + BODY, C.g); x.strokeStyle = C.g; x.lineWidth = 2; x.font = '700 34px ' + BODY; const lw = x.measureText(v.k === 'q' ? T.dV : T.dH).width / 2 + 26; [[L, W / 2 - lw], [W / 2 + lw, W - L]].forEach(p => { x.beginPath(); x.moveTo(p[0], y0 + 2); x.lineTo(p[1], y0 + 2); x.stroke(); });
     let y = y0 + 40 + Math.max(0, (y1 - y0 - 40 - z.h) / 2); x.textAlign = 'center';
     x.direction = 'rtl'; x.fillStyle = C.ink; x.font = '700 ' + z.fa + 'px Amiri'; z.A.forEach(l => { y += z.la; x.fillText(l, W / 2, y - z.la * .32); }); if (z.A.length && z.B.length) y += 26;
     x.direction = dir; x.fillStyle = a ? C.mut : C.ink; x.font = '400 ' + z.fm + 'px ' + BODY; z.B.forEach(l => { y += z.lm; x.fillText(l, W / 2, y - z.lm * .32); });
-    txt(v.r, y + 48, '600 27px ' + BODY, C.g, TW);
+    if (v.k === 'q') txt(v.r, y + 48, '600 27px ' + BODY, C.g, TW);
     /* التذييل */
-    if (logo) { const h = 118, w = h * logo.width / logo.height; x.drawImage(logo, (W - w) / 2, H - 252, w, h); } txt('www.Trtel.Vip', H - 92, "600 30px 'Segoe UI',Arial,sans-serif", C.ink, 0, 'ltr');
+    if (window.qrcode) { const q = qrcode(0, 'M'); q.addData('https://trtel.vip'); q.make(); const c = q.getModuleCount(), p = 5, X = Math.round((W - c * p) / 2), Y = H - 138 - c * p; x.fillStyle = C.ink; for (let r = 0; r < c; r++) for (let k = 0; k < c; k++) if (q.isDark(r, k)) x.fillRect(X + k * p, Y + r * p, p, p); }
+    txt('www.Trtel.Vip', H - 96, "600 30px 'Segoe UI',Arial,sans-serif", C.ink, 0, 'ltr');
     return new Promise(r => cv.toBlob(r, 'image/png'));
   }
   let cs = 'night';
@@ -157,13 +167,13 @@
     document.body.appendChild(o); let blob = null, url = '', my = 0;
     const run = () => { const s = R.now(), d = s.days[n - 1], q = ++my; blob = null; o.querySelector('b').textContent = T.day + ' ' + n; o.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === cs));
       data().then(D => card(s, d, D[n - 1], cs)).then(b => { if (q !== my || !o.isConnected) return; blob = b; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); const i = o.querySelector('img'); i.src = url; i.alt = d.w + ' ' + d.g; o.dataset.ok = n + cs; }); };
-    const bye = () => { my++; if (url) URL.revokeObjectURL(url); o.remove(); removeEventListener('keydown', key); }, key = e => { if (e.key === 'Escape') bye(); }; addEventListener('keydown', key);
+    const bye = () => { if (!o.isConnected) return; done(); my++; if (url) URL.revokeObjectURL(url); o.remove(); removeEventListener('keydown', key); }, key = e => { if (e.key === 'Escape') bye(); }; addEventListener('keydown', key);
     o.onclick = e => { const b = e.target.closest('button'); if (e.target === o || b && b.className === 'x') return bye(); if (!b) return;
       if (b.className === 'p' && n > 1) { n--; run(); } else if (b.className === 'nx' && n < 30) { n++; run(); } else if (b.dataset.s) { cs = b.dataset.s; run(); }
       else if (b.className === 'g' && blob) { const f = new File([blob], 'trtel-ramadan-' + n + '.png', { type: 'image/png' }), N = navigator;
         if (N.canShare && N.canShare({ files: [f] })) return N.share({ files: [f], title: T.dayOf.replace('{n}', n).replace('{y}', R.now().y), text: 'www.Trtel.Vip' }).catch(() => {});
         const l = document.createElement('a'); l.href = url; l.download = f.name; l.click(); } };
-    run();
+    const done = R.over(bye); run();
   }
   window.RamCal = { open, share, card, data };
 })();

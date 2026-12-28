@@ -983,6 +983,10 @@ RAM_CSS = ('<style>.rn{border:1px solid var(--line);background:var(--bg2);border
            '.im th:first-child{width:25%;text-align:start}.im tbody th{font-weight:400}.im tbody b{font-size:16px;float:inline-start;min-width:26px}.im small{display:block;font-size:12px;line-height:1.5;color:var(--mut);overflow:hidden}.im i{font-style:normal;color:var(--gold)}'
            '.rt .pri{background:var(--on);color:var(--on-ink);border-color:var(--on);font-weight:600}.fm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.fm button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;font:400 13px/1.5 var(--body);color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:center}.fm button:hover{border-color:var(--gold)}.fm svg{width:52px;height:52px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.fm b{font-size:15.5px;color:var(--ink)}'
            '.im tbody th{cursor:pointer}.shd{float:inline-end;width:26px;height:40px;padding:4px;margin:0;background:none;border:0;cursor:pointer}.shd svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.8}.dk details{margin:6px 0}.dk summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:32px}.dk details p,.dk details li{font-size:15px;line-height:1.8}'
+           '.mn{display:none;gap:10px;margin:16px 0;grid-template-columns:repeat(var(--n),1fr)}.mn a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:124px;padding:14px 10px;border:1px solid var(--line);background:var(--bg2);border-radius:18px;text-decoration:none;text-align:center;font:600 15.5px/1.5 var(--body)}.mn a:hover,.mn a:focus-visible{border-color:var(--gold)}.mn svg{width:46px;height:46px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}'
+           '#rvB{display:none;align-items:center;gap:12px;margin:14px 0 6px}#rvB button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;font:500 15px var(--body);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;cursor:pointer;flex:none}[dir=rtl] #rvB button{padding:0 12px 0 16px}#rvB svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir=ltr] #rvB svg{transform:scaleX(-1)}#rvB b{font:700 21px/1.4 var(--display);color:var(--gold)}'
+           '.rj .rs{display:none}.rj .rs.on{display:block}.rj .rs.on>h2:first-child,.rj .rs.on>h3:first-child{display:none}.rj .mn{display:grid}.rj[data-r=""] #rvB{display:none}.rj[data-r]:not([data-r=""]) #rvB{display:flex}.rj[data-r]:not([data-r=""]) :is(h1,.lead,.rn,.mn.h,nav.crumb){display:none}.rj[data-r]:not([data-r=""],[data-r=im],[data-r=pr]) .rt.t{display:none}'
+           '@media(max-width:640px){.mn{grid-template-columns:1fr 1fr}.mn.h a:first-child{grid-column:1/-1}}'
            '.im .k{font-weight:700}.im .on{background:color-mix(in srgb,var(--gold) 16%,transparent)}'
            '.kh{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.kh a{display:block;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;text-decoration:none}.kh b{display:block;font-size:13px;color:var(--gold)}.kh small{display:block;color:var(--mut);font-size:12.5px}.kh .on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}'
            '.cty{position:fixed;inset:0;z-index:9;background:#0007;display:grid;place-items:center;padding:16px}.cty[hidden],.rt [hidden]{display:none!important}.cty>div{width:min(420px,100%);max-height:80vh;display:flex;flex-direction:column;gap:10px;background:var(--bg2);border-radius:18px;padding:14px}'
@@ -1040,7 +1044,7 @@ def ram_sections(C, T):
     H, AR_, EN_, out = ram_had(C.code), ram_had('ar'), ram_had('en'), ''
     tdir = 'rtl' if C.ar else TRIDX.get(C.L['tr'] or C.L['tf'] or '', {}).get('direction', C.dir)
     for k, vs, hs in RAM_SEC:
-        out += f'<h3>{E(T(k))}</h3>'
+        out += f'<section class="rs" id="{k}" data-up="vh"><h3>{E(T(k))}</h3>'
         for s, a, b in vs:
             ex = [] if C.ar or not C.L['tr'] else ram_mean(C, s, a, b, True)
             out += (f'<article class="dk"><p class="a" lang="ar" dir="rtl">' + ' '.join(f'﴿{E(imlaei(s)[n - 1])}﴾' for n in range(a, b + 1)) + f'</p><p class="m" dir="{tdir}">{E(" ".join(ram_mean(C, s, a, b)))}</p>'
@@ -1051,6 +1055,7 @@ def ram_sections(C, T):
             out += (f'<article class="dk">' + (f'<p class="a" lang="ar" dir="rtl">{E(AR_[i][1])}</p>') + ('' if l == 'ar' else f'<p class="m"{dr}>{E(h[1])}</p>')
                     + f'<details><summary>{E(T("expl"))}</summary><div{dr}>' + ''.join(f'<p>{E(p)}</p>' for p in h[4].split('\n') if p.strip()) + (f'<b>{E(T("ben"))}</b><ul>' + ''.join(f'<li>{E(x)}</li>' for x in h[5]) + '</ul>' if h[5] else '') + '</div></details>'
                     + f'<small{dr}>{E(h[2])} · {E(h[3])} · <a href="https://hadeethenc.com/{l}/browse/hadith/{i}" rel="noopener">HadeethEnc.com</a></small>' + (f'<small>{E(T("enFb"))}</small>' if l == 'en' and C.code != 'en' else '') + '</article>')
+        out += '</section>'
     return out
 
 
@@ -1081,6 +1086,12 @@ def build_ramadan(C):
     fmts = ''.join(f'<button type="button" value="{v}"><svg viewBox="0 0 60 60"><path d="{p}"/></svg><b>{E(T(k))}</b><small>{E(T(k + "D"))}</small></button>' for v, k, p in (
         ('month', 'fMonth', 'M12 4h36v52H12zM12 16h36M18 23h24M18 29h24M18 35h24M18 41h24M18 47h24M28 10h4'), ('day', 'fDay', 'M30 12c-6-5-16-5-24-3v40c8-2 18-2 24 3 6-5 16-5 24-3V9c-8-2-18-2-24 3zv40M12 20h11M12 27h11M37 20h11M37 27h11M37 34h7'),
         ('pocket', 'fPock', 'M8 6h20v22H8zM32 6h20v22H32zM8 32h20v22H8zM32 32h20v22H32zM12 14h12M36 14h12M12 40h12M36 40h12M12 20h12M36 20h12M12 46h12M36 46h12')))
+    # الأقسام المطوية: بطاقة لكل قسم تفتحه وحده (2026-12-29)
+    ic = {'im': 'M10 14h40v36H10zM10 24h40M20 8v10M40 8v10M20 32h4M30 32h4M40 32h2M20 41h4M30 41h4', 'pr': 'M18 22V8h24v14M18 42H9V22h42v20h-9M18 35h24v17H18zM24 42h12', 'kh': 'M30 16c-6-5-14-5-22-3v34c8-2 16-2 22 3 6-5 14-5 22-3V13c-8-2-16-2-22 3zv34',
+          'vh': 'M12 8h30l6 6v38H12zM20 20h20M20 28h20M20 36h20M20 44h12', 'dh': 'M10 12h40v28H31l-11 10V40H10zM20 22h20M20 30h12', 'sF': 'M38 10a21 21 0 1 0 12 31A17 17 0 1 1 38 10z', 'sS': 'M10 30h40a20 20 0 0 1-40 0zM22 52h16M24 22c-3-4 3-6 0-11M35 22c-3-4 3-6 0-11',
+          'sQ': 'M12 52V30c0-10 10-12 18-22 8 10 18 12 18 22v22zM24 52V40a6 6 0 0 1 12 0v12', 'sT': 'M30 6l7 7h10v10l7 7-7 7v10H37l-7 7-7-7H13V37l-7-7 7-7V13h10z'}
+    menu = lambda c, *it: f'<nav class="mn {c}" style="--n:{len(it)}">' + ''.join(f'<a href="#{i}"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="{ic[i]}"/></svg>{E(T(k))}</a>' for i, k in it) + '</nav>'
+    back = 'رجوع' if C.ar else J(f'i18n/src/{C.code}.json')['t']['back']
     U, EN = ({} if C.ar else ad_data(C.code)), ad_data('en')
     by = {it[0]: it for c in AD_CH for it in c[2]}
     nf = lambda c: J(f'app/notif/{c}.json')['t']['nAfw']
@@ -1089,20 +1100,21 @@ def build_ramadan(C):
             + '<small lang="ar" dir="rtl">رواه الترمذي وابن ماجه · صحيح</small></article>')
     cfg = {'lang': C.code, 'loc': 'ar' if C.ar else C.L['loc'], 'up': '' if C.ar else '../', 'y': y, 'w': cal['w'], 'gm': cal['gm'], 'g': g, 'juz': juz, 'j': js, 'cols': cols, 'v183': imlaei(2)[182],
            'dv': hashlib.md5(dj.encode()).hexdigest()[:8], 'cv': hashlib.md5(open(os.path.join(ROOT, 'prayer/ramadan_cal.js'), 'rb').read()).hexdigest()[:8],
-           't': {**{k: I[k] for k in ('h1', 'day', 'im30', 'before', 'today', 'toIftar', 'toFajr', 'khPg', 'imH', 'fMonth', 'fDay', 'fPock', 'per', 'color', 'ink', 'paper', 'doPrint', 'close', 'share', 'sNight', 'sDay', 'dayOf', 'dV', 'dH', 'sFast', 'sIft', 'todo', 'note', 'vary')}, 'td': [I[f'td{i}'] for i in (8, 2, 1, 3, 4, 5, 6, 7)], 'here': pr('pr_here', 'موقعي الحالي'), 'none': pr('pr_none', 'لا نتائج'), 'locFail': pr('pr_locFail', 'تعذّر تحديد موقعك')}}
+           't': {**{k: I[k] for k in ('h1', 'day', 'im30', 'before', 'today', 'toIftar', 'toFajr', 'khPg', 'imH', 'fMonth', 'fDay', 'fPock', 'per', 'color', 'ink', 'paper', 'doPrint', 'close', 'share', 'sNight', 'sDay', 'dayOf', 'dV', 'dH', 'sFast', 'sIft', 'todo', 'note', 'vary')}, 'td': [I[f'td{i}'] for i in (8, 4, 3, 6, 2, 7, 5)], 'here': pr('pr_here', 'موقعي الحالي'), 'none': pr('pr_none', 'لا نتائج'), 'locFail': pr('pr_locFail', 'تعذّر تحديد موقعك')}}
     up, v = cfg['up'], lambda f: hashlib.md5(open(os.path.join(ROOT, f), 'rb').read()).hexdigest()[:8]
     body = (RAM_CSS + '<p class="rn" id="ramN" hidden></p>'
-            f'<div class="chips"><a href="#im">{E(T("imH"))}</a><a href="#kh">{E(T("khH"))}</a><a href="#vh">{E(T("vhH"))}</a><a href="#dh">{E(T("dhH"))}</a></div>'
-            f'<section class="imw" id="im"><h2>{E(T("imH"))}</h2>'
-            f'<div class="rt"><button type="button" id="imCb" aria-haspopup="dialog">{E(pr("pr_city", "المدينة"))}: <b id="imC"></b></button><label>{E(T("start"))}<select id="imS"></select></label><button type="button" class="pri" id="imSh">{E(T("shareDay"))}</button></div>'
-            f'<div id="imF"><h3>{E(T("fmtH"))}</h3><p>{E(T("fmtLead"))}</p><div class="fm">{fmts}</div></div>'
-            f'<p>{E(T("imNote"))}</p>'
+            '<script>document.documentElement.classList.add("rj")</script>'
+            f'<div id="rvB"><button type="button"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>{E(back)}</button><b></b></div>'
+            f'<div class="rt t"><button type="button" id="imCb" aria-haspopup="dialog">{E(pr("pr_city", "المدينة"))}: <b id="imC"></b></button><label>{E(T("start"))}<select id="imS"></select></label><button type="button" class="pri" id="imSh">{E(T("shareDay"))}</button></div>'
+            f'{menu("h", ("im", "imH"), ("pr", "fmtH"), ("kh", "khH"), ("vh", "vhH"), ("dh", "dhH"))}'
+            f'<section class="rs imw" id="im"><h2>{E(T("imH"))}</h2><p>{E(T("imNote"))}</p>'
             f'<table class="im"><caption id="imP"></caption><thead><tr><th scope="col">{E(T("day"))}</th>' + ''.join(f'<th scope="col">{E(x)}</th>' for x in cols) + f'</tr></thead><tbody id="imB">{rows}</tbody></table>'
             f'<p class="src">{E(T("calNote"))} {E(pr("pr_note", "تُحسب الأوقات على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم مسجدك."))}</p></section>'
-            f'<h2 id="kh">{E(T("khH"))}</h2><p>{E(T("khLead"))}</p><div class="rt" id="khN" role="group" aria-label="{E(T("khN"))}"><span>{E(T("khN"))}:</span>'
-            + ''.join(f'<button type="button" value="{i}" aria-pressed="{"true" if i == 1 else "false"}">{i}</button>' for i in (1, 2, 3)) + f'{go}</div><div class="kh" id="khB">{kh}</div><p class="src">{E(T("kh29"))}</p>'
-            f'<h2 id="vh">{E(T("vhH"))}</h2>{AD_CSS}<p>{E(T("vhLead"))}</p>{ram_sections(C, T)}'
-            f'<h2 id="dh">{E(T("dhH"))}</h2>{dua}<div class="chips"><a href="{ad_home(C, "", up)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a><a href="prayer-times.html">{E(pr("pr_h", "أوقات الصلاة"))}</a></div>'
+            f'<section class="rs" id="pr"><h2>{E(T("fmtH"))}</h2><p>{E(T("fmtLead"))}</p><div class="fm" id="imF">{fmts}</div></section>'
+            f'<section class="rs" id="kh"><h2>{E(T("khH"))}</h2><p>{E(T("khLead"))}</p><div class="rt" id="khN" role="group" aria-label="{E(T("khN"))}"><span>{E(T("khN"))}:</span>'
+            + ''.join(f'<button type="button" value="{i}" aria-pressed="{"true" if i == 1 else "false"}">{i}</button>' for i in (1, 2, 3)) + f'{go}</div><div class="kh" id="khB">{kh}</div><p class="src">{E(T("kh29"))}</p></section>'
+            f'{AD_CSS}<section class="rs" id="vh"><h2>{E(T("vhH"))}</h2><p>{E(T("vhLead"))}</p>{menu("", *((k, k) for k, _, _ in RAM_SEC))}</section>{ram_sections(C, T)}'
+            f'<section class="rs" id="dh"><h2>{E(T("dhH"))}</h2>{dua}<div class="chips"><a href="{ad_home(C, "", up)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a><a href="prayer-times.html">{E(pr("pr_h", "أوقات الصلاة"))}</a></div></section>'
             f'<div class="cty" id="cty" hidden><div role="dialog" aria-modal="true" aria-label="{E(pr("pr_city", "المدينة"))}"><input type="search" autocomplete="off" placeholder="{E(pr("pr_search", "ابحث عن مدينتك"))}" aria-label="{E(pr("pr_search", "ابحث عن مدينتك"))}">'
             f'<button type="button" class="here"><span>{E(cfg["t"]["here"])}</span></button><ul></ul></div></div>'
             f'<script>window.RAM={json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'

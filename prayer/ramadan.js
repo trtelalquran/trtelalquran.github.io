@@ -132,8 +132,9 @@
     if (q) o.sort((a, b) => w(b) - w(a));
     ul.innerHTML = o.length ? o.map(i => '<li><button type="button" value="' + i + '"><span>' + esc((AR && D.c[i][0]) || D.c[i][1] || D.c[i][0]) + '</span><small>' + esc(country(D.c[i][2])) + '</small></button></li>').join('') : '<li><small>' + esc(R.t.none) + '</small></li>';
   }
-  const shut = () => { dlg.hidden = true; $('imCb').focus(); };
-  $('imCb').onclick = () => { dlg.hidden = false; inp.value = ''; inp.focus(); load().then(list).catch(() => {}); };
+  let ctyDone = null;
+  const shut = () => { if (dlg.hidden) return; dlg.hidden = true; ctyDone(); $('imCb').focus(); };
+  $('imCb').onclick = () => { dlg.hidden = false; ctyDone = R.over(shut); inp.value = ''; inp.focus(); load().then(list).catch(() => {}); };
   inp.oninput = list;
   dlg.onclick = e => {
     if (e.target === dlg) return shut();
@@ -160,16 +161,39 @@
     const s = seen(hy); if (v !== (s == null ? uq(hy) : s) || (P && +P.hijri)) own.s[hy] = v;
     write('trtel:ram', own); draw();
   };
+  /* الأقسام مطوية: الصفحة بطاقات، وكل قسم يُفتح وحده برابطه (#im) فيكون الرجوع بالزر أو بالسحب أو بزر المتصفح واحدًا (2026-12-29).
+     والنافذة المفتوحة (بطاقة المشاركة، معاينة الطباعة، المدينة) خطوة بعلامة ~ فيغلقها الرجوع وتبقى في قسمها */
+  const root = document.documentElement, sec = [...document.querySelectorAll('.rs')], bar = $('rvB');
+  let ov = null, homeY = 0, dep = 0, cur = '';
+  const frag = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  R.over = shut => { ov = shut; location.hash = frag() + '~'; return () => { if (ov === shut) { ov = null; history.back(); } }; };
+  function route() {
+    let h = frag();
+    if (h.endsWith('~')) { if (ov) return; h = h.slice(0, -1); history.replaceState({ r: dep }, '', '#' + h); }
+    if (ov) { const f = ov; ov = null; f(); }
+    const x = h && $(h), s = x && x.closest('.rs'), id = s ? s.id : '';
+    if (id === cur && root.dataset.r != null) return;
+    if (!cur) homeY = scrollY;
+    cur = id; root.dataset.r = id; sec.forEach(e => e.classList.toggle('on', e === s));
+    if (s) bar.querySelector('b').textContent = s.querySelector('h2,h3').textContent;
+    scrollTo(0, id ? 0 : homeY); if (x && x !== s) x.scrollIntoView();
+  }
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  const mark = n => { const s = history.state; if (s && s.r != null) dep = s.r; else history.replaceState({ r: dep = n }, ''); };   // عمق الخطوة داخل الصفحة
+  mark(0);
+  bar.querySelector('button').onclick = () => { if (dep > 0) return history.back(); history.replaceState({ r: 0 }, '', '#' + ($(cur) && $(cur).dataset.up || '')); route(); };
+  addEventListener('hashchange', () => { mark(dep + 1); route(); });
+
   /* صيغ الطباعة وبطاقات المشاركة في ملف يُحمَّل عند أول ضغطة. الطباعة لا تعمل داخل التطبيق فتُخفى صيغها فيه */
   R.now = now;
   let cal = null;
   const need = () => cal || (cal = new Promise((ok, no) => { const x = document.createElement('script'); x.src = R.up + 'prayer/ramadan_cal.js?v=' + R.cv; x.onload = () => ok(window.RamCal); x.onerror = () => { cal = null; no(); }; document.head.appendChild(x); }));
-  if (window.TrtelNative) $('imF').hidden = true; else $('imF').onclick = e => { const b = e.target.closest('button'); if (b) need().then(x => x.open(b.value)).catch(() => {}); };
+  if (window.TrtelNative) document.querySelectorAll('#pr,.mn a[href="#pr"]').forEach(e => e.remove()); else $('imF').onclick = e => { const b = e.target.closest('button'); if (b) need().then(x => x.open(b.value)).catch(() => {}); };
   $('imB').onclick = e => { const h = e.target.closest('th'), b = h && h.querySelector('.shd'); if (b) need().then(x => x.share(+b.value)).catch(() => {}); };
   $('imSh').onclick = () => { const n = today() - start() + 1; need().then(x => x.share(n >= 1 && n <= 30 ? n : 1)).catch(() => {}); };
 
   function init() { pickYear(); draw(); }
-  init();
+  init(); route();
   fetch(R.up + 'app/moon.json').then(r => r.json()).then(d => { if (d && d.m && Object.keys(d.m).length) { moon = d.m; init(); } }).catch(() => {});
   /* العدّاد كل ثانية في رمضان فقط والصفحة ظاهرة؛ وعند العودة إليها يُعاد الرسم إن تغيّر اليوم أو المدينة */
   let last = '';
