@@ -28,7 +28,7 @@
 
   /* ───── البيانات ───── */
   let A, D, L, N, CITIES;
-  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=3'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
+  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=4'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
   for (;;) {
     try { [A, D] = await Promise.all([getJ('data/ayat.json?v=3'), getJ('/stations/data/stations.json?v=1')]); LANGS = A.langs.map(l => l[0]);
       await loadLang(lang || pick(wantLang) || pick(S.lang) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en'); break; }

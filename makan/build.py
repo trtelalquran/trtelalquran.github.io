@@ -44,7 +44,7 @@ def mean_tr(key, s, a, b):
         x = x[0] if isinstance(x, list) else x
         if not (x or '').strip(): return ''                       # آية لم تُترجم بعد في هذه اللغة: تتجاوزها الشاشة
         # علامات الحواشي ([1] و(1) و*) ورقم الآية في أول نصها تُحذف، والحواشي في صفحة الآية (رمز QR)
-        x = re.sub(r'\s*(?:\[\d+\]|\(\d+\))|\*', '', re.sub(r'^\s*%d\b\.?\s*' % k, '', x)).strip()
+        x = re.sub(r'\s*(?:\[\d+\]|\(\d+\))|\*', '', re.sub(r'^\s*%d(?!\d)\.?\s*' % k, '', x)).strip()
         if x not in out: out.append(x)
     return ' '.join(out)
 
