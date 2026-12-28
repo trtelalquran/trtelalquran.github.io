@@ -8,7 +8,7 @@
     ha: 'Hausa', he: 'עברית', hi: 'हिन्दी', hr: 'Hrvatski', id: 'Bahasa Indonesia', it: 'Italiano', ja: '日本語', kk: 'Қазақша', ko: '한국어', mk: 'Македонски', ml: 'മലയാളം', ms: 'Bahasa Melayu',
     nl: 'Nederlands', ps: 'پښتو', pt: 'Português', ro: 'Română', ru: 'Русский', so: 'Soomaali', sq: 'Shqip', sr: 'Српски', sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்', te: 'తెలుగు', th: 'ไทย',
     tl: 'Filipino', tr: 'Türkçe', uk: 'Українська', ur: 'اردو', uz: 'Oʻzbekcha', vi: 'Tiếng Việt', zh: '中文' };
-  const LANGS = ['ar']; // نسخة التجربة بالعربية؛ تُضاف بقية اللغات بعد ثبات النصوص
+  const LANGS = Object.keys(NAMES), IN = window.parent !== window; // IN: داخل قسم «الختمة والحفظ» في الموقع، فاللغة والمظهر والرجوع منه
   const RTL = ['ar', 'fa', 'he', 'ps', 'ur'], THEMES = { paper: '#f5efe2', blue: '#e4edf6', dark: '#0f1a26', black: '#000000' };
   const RECS = ['Husary_128kbps', 'Husary_Muallim_128kbps', 'Minshawy_Murattal_128kbps', 'Alafasy_128kbps', 'Abdurrahmaan_As-Sudais_192kbps', 'Saood_ash-Shuraym_128kbps', 'Muhammad_Ayyoub_128kbps'], MUALLIM = 1;
   const IC = {
@@ -76,7 +76,7 @@
   }
 
   // ───── الرئيسية ─────
-  const head = (title, back) => `<header>${back ? `<button class="ib" data-act="back" aria-label="${esc(T('back'))}">${icon('back', 'flip')}</button>` : '<img src="/hifz/icon-192.png" width="36" height="36" alt="">'}<h1>${title}</h1><button class="ib" data-act="settings" aria-label="${esc(T('settings'))}">${icon('gear')}</button></header>`;
+  const head = (title, back) => `<header${back ? '' : ' class="top0"'}>${back ? `<button class="ib" data-act="back" aria-label="${esc(T('back'))}">${icon('back', 'flip')}</button>` : '<img src="/hifz/icon-192.png" width="36" height="36" alt="">'}<h1>${title}</h1><button class="ib" data-act="settings" aria-label="${esc(T('settings'))}">${icon('gear')}</button></header>`;
   const foot = () => `<footer><a href="https://trtel.vip/${lang === 'ar' ? '' : lang + '/'}">${esc(T('home'))}</a></footer>`;
   function homeView() {
     const l = items(), d = todo(), g = log(), c = cfg(), n = cur(), next = l.reduce((m, x) => x.due > today() ? Math.min(m, x.due) : m, Infinity), heavy = d.all.length > c.cap * 2 && !st.get('any', 0);
@@ -168,17 +168,24 @@
     toast(n ? T('rated', { d: when(x.due) }) : T('fin')); go(n ? 'r=' + n.g : '', 1);
   }
   async function ayahSheet(a) {
-    const s = S.s, b = `<button class="btn" data-act="hear" data-a="${a}">${icon('play')}${esc(T('hear'))}</button><a class="btn" href="/${lang === 'ar' ? '' : lang + '/'}mushaf.html#s=${s}&a=${a}" target="_blank" rel="opener">${esc(T('mushaf'))}</a>`, title = T('ayah', { s: L.s[s - 1], a });
+    const s = S.s, b = `<button class="btn" data-act="hear" data-a="${a}">${icon('play')}${esc(T('hear'))}</button><a class="btn" href="/${lang === 'ar' ? '' : lang + '/'}mushaf.html#s=${s}&a=${a}" ${IN ? '' : 'target="_blank" rel="opener"'}>${esc(T('mushaf'))}</a>`, title = T('ayah', { s: L.s[s - 1], a });
     sheet(title, b); const box = $('.sh');
-    if (lang !== 'ar') return;
+    if (lang !== 'ar') { // ترجمة المعاني المعتمدة للغة، بنصها واسمها وإصدارها من QuranEnc، من الموقع أو من مستودع الترجمات
+      const m = L.m, q = f => json('/quran-tr/' + f).catch(() => json('https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + f));
+      try {
+        const [t, x] = await Promise.all([q(`${m.k}/${s}.json`), q('index.json').catch(() => ({}))]), v = t[a - 1], [txt, note] = Array.isArray(v) ? v : [v], ver = x[m.k] && x[m.k].version; if (!txt || $('.sh') !== box || !dlg.open) return;
+        box.insertAdjacentHTML('beforeend', `<div class="lb">${esc(T('meaning'))}</div><p lang="${m.l}" dir="${m.d}" class="mean">${esc(txt)}</p>${note ? `<p lang="${m.l}" dir="${m.d}" class="mut mean">${esc(note)}</p>` : ''}<p class="mut"><a href="https://quranenc.com/en/browse/${m.k}/${s}" target="_blank" rel="noopener"><bdi>${esc(m.n)}</bdi>${ver ? ` <bdi>(${esc(ver)})</bdi>` : ''}</a></p>`);
+      } catch (e) {}
+      return;
+    }
     try {
       const t = (await json(`/mushaf/t/${s}.json`))[a - 1], many = Array.isArray(t); if (!t || $('.sh') !== box || !dlg.open) return;
-      box.insertAdjacentHTML('beforeend', `<div class="lb">${esc(T('meaning'))}</div>${many ? `<p class="mut">${esc(T('m_range', { a: t[0], b: t[1] }))}</p>` : ''}<p>${esc((many ? t[2] : t).replace(/_/g, ''))}</p><p class="mut">${esc(T('m_src'))}</p>`);
+      box.insertAdjacentHTML('beforeend', `<div class="lb">${esc(T('meaning'))}</div>${many ? `<p class="mut">${esc(`تفسير الآيات من ${t[0]} إلى ${t[1]}`)}</p>` : ''}<p>${esc((many ? t[2] : t).replace(/_/g, ''))}</p><p class="mut">المختصر في تفسير القرآن الكريم، مركز تفسير للدراسات القرآنية</p>`);
     } catch (e) {}
   }
 
   // ───── التلاوة: عنصر صوت واحد، وQ خطوات من core.steps ─────
-  const au = new Audio(), warm = new Audio(); au.preload = 'auto'; warm.preload = 'auto';
+  const au = new Audio(), warm = new Audio(); au.preload = 'auto'; warm.preload = 'auto'; document.body.append(au); // في الصفحة ليراه الموقع، فلا يعمل صوتان معًا
   let Q = null, slow = 0; // {l الخطوات, i, on, lv المصدر, kind}
   const blobs = new Map(); // ما حمّله المستخدم من هذا المقطع
   const urls = f => srcs && (srcs.only && srcs.only[f] || srcs.urls) || ['https://everyayah.com/data/{folder}/{s}{a}.mp3', 'https://cdn.trtel.vip/everyayah/{folder}/{s}{a}.mp3'];
@@ -270,18 +277,20 @@
   function toast(s) { clearTimeout(tT); say.innerHTML = `<div>${esc(s)}</div>`; tT = setTimeout(() => { say.innerHTML = ''; }, 4500); }
   async function settings() {
     const kept = 'caches' in self && await caches.has(AUDIO).catch(() => false);
-    sheet(T('settings'), `${LANGS.length > 1 ? `<label class="lb" for="sl">${esc(T('language'))}</label><select id="sl">${LANGS.map(k => opt(k, NAMES[k], k === lang)).join('')}</select>` : ''}
-      <div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" aria-pressed="${k === theme()}"><i style="background:${THEMES[k]}"></i>${esc(T('th_' + k))}</button>`).join('')}</div>
+    sheet(T('settings'), `${!IN ? `<label class="lb" for="sl">${esc(T('language'))}</label><select id="sl">${LANGS.map(k => opt(k, NAMES[k], k === lang)).join('')}</select>
+      <div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" aria-pressed="${k === theme()}"><i style="background:${THEMES[k]}"></i>${esc(T('th_' + k))}</button>`).join('')}</div>` : ''}
       <div class="lb">${esc(T('size'))}</div><div class="two"><button class="btn" data-act="fs" data-d="-2">${esc(T('small'))}</button><button class="btn" data-act="fs" data-d="2">${esc(T('large'))}</button></div>
       <label class="lb" for="sr">${esc(T('reciter'))}</label>${recSelect()}
       ${cfg() ? `<button class="btn" data-act="plan">${esc(T('plan'))}</button>` : ''}${kept ? `<button class="btn" data-act="kdel">${esc(T('keep_del'))}</button>` : ''}
-      <div class="lb">${esc(T('move'))}</div><p class="mut">${esc(T('move_s'))}</p><div class="two">${items().length ? `<button class="btn" data-act="exp">${esc(T('exp'))}</button>` : ''}<button class="btn" data-act="imp">${esc(T('imp'))}</button></div>
+      <div class="lb">${esc(T('move'))}</div><p>${esc(T('move_s'))}</p><ol class="mv"><li>${esc(T('move_1'))}</li><li>${esc(T('move_2'))}</li></ol><div class="two">${items().length ? `<button class="btn" data-act="exp">${esc(T('exp'))}</button>` : ''}<button class="btn" data-act="imp">${esc(T('imp'))}</button></div>
       <p class="mut">${esc(T('privacy'))}</p><p class="mut">${esc(T('sources'))}</p>`);
   }
   async function exportFile() {
-    const f = new File([JSON.stringify({ app: 'trtel-hifz', v: 1, items: items(), cfg: cfg() })], `trtel-hifz-${new Date(today() * DAY).toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+    const name = `trtel-hifz-${new Date(today() * DAY).toISOString().slice(0, 10)}.json`, body = JSON.stringify({ app: 'trtel-hifz', v: 1, items: items(), cfg: cfg() }), N = window.TrtelNative;
+    if (N && N.saveText) return void N.saveText(name, body); // التطبيق: نافذة الحفظ من النظام، والنتيجة في trtel:saved
+    const f = new File([body], name, { type: 'application/json' });
     if (ios && navigator.canShare && navigator.canShare({ files: [f] })) try { return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.append(a); a.click(); a.remove(); toast(T('exp_ok')); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
   let incoming = null;
   function importFile() {
@@ -293,7 +302,8 @@
     };
     i.click();
   }
-  const theme = () => { const s = st.get('theme', null) || raw('theme'); return s === 'blue' || s === 'black' || s === 'dark' ? s : s === 'gold' ? 'dark' : 'paper'; };
+  const site = () => { try { const h = parent.document.documentElement.dataset; return h.skin || h.theme; } catch (e) { return raw('theme'); } };
+  const theme = () => { const s = IN ? site() : st.get('theme', null) || raw('theme'); return s === 'blue' || s === 'black' || s === 'dark' ? s : s === 'gold' ? 'dark' : 'paper'; };
   function paint() { const t = theme(), h = document.documentElement; h.dataset.theme = t; h.style.setProperty('--fs', st.get('fs', 28) + 'px'); $('meta[name=theme-color]').content = THEMES[t]; }
 
   // ───── التنقل والأحداث ─────
@@ -314,6 +324,8 @@
   let shown = 0;
   addEventListener('popstate', () => { if (dlg.open) dlg.close(); render(); scrollTo(0, 0); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && L && !S && !form && !dlg.open && shown !== today()) { shown = today(); render(); } });
+  addEventListener('trtel:saved', e => toast(T(e.detail && e.detail.ok ? 'exp_ok' : 'exp_no')));
+  if (IN) try { new MutationObserver(paint).observe(parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-skin'] }); document.documentElement.classList.add('in'); } catch (e) {}
   addEventListener('storage', e => { if (/^hifz\.(items|cfg|cur)$/.test(e.key || '') && L && C && !S && !form && !dlg.open) render(); });
   const upRep = (k, v) => { st.set('rep', { ...rep(), [k]: v }); if (Q) Q.kind === 'rep' && k !== 'rate' ? stop() : au.playbackRate = rep().rate; repSheet(); };
   const ACT = {
@@ -351,20 +363,24 @@
   // ───── البدء ─────
   const code = l => { l = String(l || '').toLowerCase().split('-')[0]; return { in: 'id', iw: 'he', fil: 'tl' }[l] || l; };
   async function loadLang(l) {
-    L = await json(`/hifz/i18n/${l}.json`); lang = l; const loc = [l === 'ar' ? 'ar-u-nu-latn' : l === 'tl' ? 'fil' : l, 'en'];
+    try { L = await json(`/hifz/i18n/${l}.json`); } catch (e) { if (l === 'en') throw e; return loadLang('en'); } lang = l; const loc = [l === 'ar' ? 'ar-u-nu-latn' : l === 'tl' ? 'fil' : l, 'en'];
     num = new Intl.NumberFormat(loc, { useGrouping: false }); rel = new Intl.RelativeTimeFormat(loc, { numeric: 'auto' });
     const h = document.documentElement; h.lang = l; h.dir = RTL.includes(l) ? 'rtl' : 'ltr'; document.title = T('app'); $('meta[name=description]').content = T('tagline');
   }
-  const pick = () => { const l = [query.get('lang'), st.get('lang', null), raw('lang'), ...(navigator.languages || [])].filter(Boolean).map(code).find(x => LANGS.includes(x)); return l || (LANGS.includes('en') ? 'en' : 'ar'); };
+  function pick() {
+    const q = query.get('lang'), own = st.get('lang', null) || raw('lang'), ok = l => LANGS.includes(code(l)) ? code(l) : 'en'; if (q || own) return ok(q || own);
+    if (/bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent)) return 'ar';
+    return (navigator.languages || [navigator.language]).map(code).find(x => LANGS.includes(x)) || 'en';
+  }
   paint();
   async function boot() {
     try {
       const [, m, len] = await Promise.all([loadLang(pick()), json('/mushaf/meta.json'), json('/mushaf/len.json')]);
       META = m; m.surahs.forEach((s, i) => { AT[i + 1] = AT[i] + s[2]; }); C = C0.make(AT, len);
-    } catch (e) { app.innerHTML = '<main class="col"><section class="card c"><p>تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.</p><button class="btn main" onclick="location.reload()">إعادة المحاولة</button></section></main>'; return; }
+    } catch (e) { const ar = pick() === 'ar'; app.innerHTML = `<main class="col"><section class="card c"><p>${ar ? 'تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.' : 'Could not connect. Check your internet connection and try again.'}</p><button class="btn main" onclick="location.reload()">${ar ? 'إعادة المحاولة' : 'Try again'}</button></section></main>`; return; }
     shown = today(); render();
     json('/app/audio-sources.json').then(o => { const s = o.v === 1 && o.sets.everyayah; if (s && Array.isArray(s.urls) && s.urls.length && s.urls.every(u => /^https:\/\/.*\{s\}.*\{a\}/.test(u))) srcs = s; }).catch(() => {});
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/hifz/sw.js', { scope: '/hifz/' }).catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/hifz/sw.js', { scope: '/hifz/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('hifz-v2')).then(c => { const u = `/hifz/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
   }
   boot();
 })();

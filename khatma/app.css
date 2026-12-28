@@ -66,3 +66,5 @@ dialog::backdrop{background:#0008}.sh{padding:16px 18px calc(20px + env(safe-are
 footer{text-align:center;padding:6px 14px 22px}footer a{color:var(--mut);font-size:14px;display:inline-block;padding:8px}
 @media(min-width:820px){dialog{margin:auto;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* داخل قسم «الختمة والحفظ» في الموقع (2026-12-28): عنوانه وزر رجوعه ظاهران فوق الصفحة */
+.in header.top0 img,.in header .bk{display:none}.in header.top0 h1{visibility:hidden}.in header{padding-block:2px}
