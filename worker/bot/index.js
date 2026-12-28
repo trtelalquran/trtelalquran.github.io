@@ -51,7 +51,7 @@ const homeKb = l => kb([
   [cb(S.t(l, 'tarawih'), 'y'), cb(S.t(l, 'random'), 'z')],
   [cb(S.t(l, 'wird'), 'w')],
   [{ text: S.t(l, 'radio'), url: 'https://radio.trtel.vip' }, { text: S.t(l, 'site'), url: siteUrl(l) }],
-  l === 'ar' ? [{ text: 'طريقة الاستخدام', url: GUIDE }] : []]); // الصفحة عربية فقط الآن
+  [{ text: S.guide(l), url: GUIDE + (l === 'ar' ? '' : '?lang=' + l) }]]);
 
 const surahList = (l, page) => {
   const per = 24, n = Math.ceil(114 / per); page = Math.max(0, Math.min(page | 0, n - 1));
