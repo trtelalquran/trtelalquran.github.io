@@ -192,6 +192,17 @@
   $('imB').onclick = e => { const h = e.target.closest('th'), b = h && h.querySelector('.shd'); if (b) need().then(x => x.share(+b.value)).catch(() => {}); };
   $('imSh').onclick = () => { const n = today() - start() + 1; need().then(x => x.share(n >= 1 && n <= 30 ? n : 1)).catch(() => {}); };
 
+  /* زر مشاركة لكل آية وحديث وذكر: النص ومعناه وتخريجه من البطاقة نفسها كما هي */
+  const tx = (e, q) => { const x = e.querySelector(q); return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  const item = e => {
+    const m = e.querySelector('.m'), x = e.querySelector('details div'), sm = e.querySelector('small').cloneNode(true), vr = !!sm.querySelector('a[href^="mushaf"]');
+    sm.querySelectorAll('.n,a[rel]').forEach(y => y.remove());
+    const rf = sm.textContent.replace(/[\s·]+$/, '').trim();
+    return { k: vr ? 'q' : 'h', a: tx(e, '.a'), m: m ? tx(e, '.m') : x ? [...x.children].filter(y => y.tagName === 'P').map(y => y.textContent.trim()).join(' ') : '', md: m && m.getAttribute('dir') || '', r: vr ? '[' + rf + ']' : rf };
+  };
+  document.querySelectorAll('.rs .dk').forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.className = 'shx'; b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>' + esc(R.t.share);
+    b.onclick = () => { const s = e.closest('.rs'), l = [...s.querySelectorAll('.dk')]; need().then(x => x.shareText(l.map(item), l.indexOf(e), s.querySelector('h2,h3').textContent)).catch(() => {}); }; e.appendChild(b); });
+
   function init() { pickYear(); draw(); }
   init(); route();
   fetch(R.up + 'app/moon.json').then(r => r.json()).then(d => { if (d && d.m && Object.keys(d.m).length) { moon = d.m; init(); } }).catch(() => {});
