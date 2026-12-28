@@ -607,13 +607,22 @@ html[dir="ltr"] .pln svg{transform:scaleX(-1)}
 .mlist span{flex:1}
 /* قسم الختمة والحفظ (2026-12-28): بطاقتان وتذكير واحد. داخل التطبيق يظهر حين يدعمه (TrtelNative.wird) */
 html.nowd .wdb{display:none!important}
+html:not([data-v="wrs"]) [data-view="wrs"]{display:none}
+/* أيقونتا الختمة والحفظ فوق تبويبات الفضائل (2026-12-28): الشعار والاسم وما بقي اليوم، وعمودان في كل المقاسات */
+.wdt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.wdt:empty{display:none}
+.wdt button{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.wdt img{flex:none;width:44px;height:44px;border-radius:11px}
+.wdt span{display:grid;gap:2px;min-width:0}.wdt b{font-size:15px;line-height:1.35;overflow-wrap:anywhere}.wdt small{font-size:12.5px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+@media(max-width:380px){.wdt{gap:8px}.wdt button{flex-direction:column;justify-content:flex-start;padding:10px 6px;gap:6px;text-align:center}.wdt img{width:38px;height:38px;border-radius:10px}.wdt b{font-size:13.5px}.wdt small{font-size:12px}}   /* شاشة ضيقة: الشعار فوق الاسم، ليتسع الاسم الطويل في اللغات الأخرى */
+html.mread .wdt,html.embed .wdt,html.cmp .wdt{display:none!important}
+.wds{margin-top:6px}.wds img{flex:none;width:26px;height:26px;border-radius:7px}
 .wdc{display:grid;gap:14px;margin-top:14px}
 .wdc button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 14px;text-align:start;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 16px;color:var(--ink);font:inherit;cursor:pointer}
 .wdc img{width:52px;height:52px;border-radius:13px;grid-row:span 2;align-self:start}
 .wdc b{font-size:18px}.wdc p{margin:0;grid-column:2/-1;font-size:14px;line-height:1.7;color:var(--mut)}.wdc p strong{display:block;color:var(--ink);font-weight:600}
 .wdc i{font:600 13.5px var(--body);color:var(--on-ink,#fff);background:var(--on,var(--rec));border-radius:999px;padding:5px 14px;white-space:nowrap}
 @media(max-width:360px){.wdc b{grid-column:2/-1;overflow-wrap:anywhere}.wdc img{grid-row:span 3}.wdc i{grid-column:2/-1;grid-row:3;justify-self:start;margin-top:4px}}
-#wdR{margin-top:18px}#wdR input[type=time]{font:600 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:42px}
+#wdR{margin-top:6px}#wdR input[type=time]{font:600 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-height:42px}
 #wdR .wrW{flex:1;min-width:0;margin-inline-end:8px;font:600 14.5px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-height:42px}
 @media(max-width:560px){#wdR .row:has(.wrW){flex-wrap:wrap;row-gap:8px}#wdR.prset .wrW{flex:1 0 100%;max-width:none;margin-inline-end:0}}
 #wdR .wrD{width:42px;height:42px;margin-inline-start:6px;border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer}
@@ -699,6 +708,7 @@ html.cmp .toast{bottom:6px}
 html.musFs #musFrame{inset:0;width:100%;height:100%;z-index:200}   /* ملء شاشة المصحف داخل التطبيق */
 html.mread .wrap{display:block;left:calc(var(--mx,0px) + var(--fx,0px));flex:none}
 html.mread .hd,html.mread .lists,html.mread .views>:not(.grid){display:none!important}
+html.mread .prcol{display:none!important}   /* عمود المواقيت والقوائم فارغ بجانب المصحف، وكان ارتفاعه الأدنى يغطي الفهرس والتفسير تحت المشغّل فلا يُضغطان (2026-12-28) */
 html.mread .views{padding:0;overflow:visible}html.mread .views>*{max-width:none;zoom:1!important}
 html.embed .nav,html.embed .hd,html.embed .lists,html.embed .views>:not(.grid){display:none!important}
 html.embed .views{padding-inline:0}
@@ -894,7 +904,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="nb" type="button" data-v="listen"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span data-i18n="nvListen">收听</span></button>
     <button class="nb" type="button" data-v="prayer" id="nbPr" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="pr_h">礼拜时间</span></button>
     <button class="nb b" type="button" data-v="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span data-i18n="mus">古兰经</span></button>
-    <button class="nb dsk wdb" type="button" data-v="wird"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M8.5 11.8l2.8 2.8 8-8.6"/></svg><span data-i18n="nvWird">通读与背诵</span></button>
     <button class="nb" type="button" data-v="adh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle class="f" cx="12" cy="3.5" r="1.6"/><circle class="f" cx="19.4" cy="7.8" r="1.6"/><circle class="f" cx="19.4" cy="16.2" r="1.6"/><circle class="f" cx="12" cy="20.5" r="1.6"/><circle class="f" cx="4.6" cy="16.2" r="1.6"/><circle class="f" cx="4.6" cy="7.8" r="1.6"/></svg><span data-i18n="adT">祈祷词与记念词</span></button>
     <button class="nb mob" type="button" data-v="more"><svg viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="1.8"/><circle class="f" cx="12" cy="12" r="1.8"/><circle class="f" cx="19" cy="12" r="1.8"/></svg><span data-i18n="nvMore">更多</span></button>
   </div>
@@ -976,6 +985,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p data-i18n="hwNow">Trtel 现已上架华为应用市场（Huawei AppGallery）</p>
     </a>
     </div>
+    <div class="wdt wdb" id="wdT"></div>
     <div class="dtabs" id="dtabs" role="tablist" hidden><button type="button" role="tab" data-d="fdq" data-i18n="fqT" hidden>《古兰经》的尊贵</button><button type="button" role="tab" data-d="ayh" data-i18n="ayTab" hidden>经文</button><button type="button" role="tab" data-d="tdb" data-i18n="tdT" hidden>沉思</button><button type="button" role="tab" data-d="hdy" data-i18n="hdT" hidden>先知穆罕默德 ﷺ 的圣训</button></div>
     <div class="dnext" id="dnext" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span id="dnN"></span><span class="b" id="dnC" dir="ltr"></span><i><u id="dnB"></u></i></div>
     <aside class="hdy ayh" id="ayh" role="tabpanel" hidden>
@@ -1086,7 +1096,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 
   <section class="pg" data-view="wird">
     <div class="wdc" id="wdC"></div>
-    <div class="prset" id="wdR"></div>
+    <div class="mlist sgo"><button type="button" data-go="wrs"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span data-i18n="wrR">每日提醒</span><small data-wrcur></small></button></div>
   </section>
 
   <section class="pg" data-view="more">
@@ -1116,6 +1126,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <button type="button" data-go="dtm"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="pr_dt">时间和日期</span></button>
       <button type="button" data-go="prm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="pr_ntPr">礼拜时间</span><small id="prmCity"></small></button>
       <button type="button" data-go="ntf" id="goNtf" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span data-i18n="pr_nt">通知</span><small id="ntCnt"></small></button>
+      <button class="wdb" type="button" data-go="wrs"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M8.5 11.8l2.8 2.8 8-8.6"/></svg><span data-i18n="nvWird">通读与背诵</span><small data-wrcur></small></button>
       <button type="button" data-go="lng"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg><span data-i18n="langs">语言</span><small id="lCur"></small></button>
     </div>
   </section>
@@ -1127,6 +1138,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   <section class="pg" data-view="ntf"><div class="prset ntp" id="ntBox"></div></section>
   <section class="pg" data-view="ntq"><div class="prset ntp" id="nqBox"></div></section>
   <section class="pg" data-view="ntg"><div class="prset ntp" id="ngBox"></div></section>
+  <!-- إعدادات الختمة والحفظ (2026-12-28): التذكير اليومي، ثم إعدادات كل منهما داخل صفحته -->
+  <section class="pg" data-view="wrs"><div class="prset" id="wdR"></div><h2 class="sec wdb" data-i18n="nvSet">设置</h2><div class="mlist sgo wds" id="wrL"></div></section>
   <section class="pg" data-view="lng"><div class="lmenu lst" id="lMenu2"></div></section>
 
   <section class="pg" data-view="about">
@@ -2057,13 +2070,14 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const nm = l => en && l.en ? l.en : l.name;
     const svg = l => { if (l.img) return `<img src="${esc(l.img)}" alt="" loading="lazy">`; const b = BR[l.icon] || BR.radio; return `<svg viewBox="0 0 24 24"${b[1] ? ` style="color:${b[1]}"` : ''}><path d="${b[0]}"/></svg>`; };
     // المواقع (sites في links.json) بشعارها وباسمها بلغة الصفحة، وتفتح باللغة نفسها، من النطاق نفسه (تعمل في الروابط البديلة)
-    const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png' }));
+    const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png',
+      go: NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
     // المجلدات بالترتيب: المواقع وتحتها التطبيقات، ثم الصوتية وتحتها المرئية (v:true)
     FOLD = [['chSites', sites], ['chApps', apps], ['chAud', ok.filter(l => !l.v)], ['chVid', ok.filter(l => l.v)]].map(g => ({ t: T(g[0]), n: g[1].length,
       mini: g[1].slice(0, 4).map(l => '<i>' + svg(l) + '</i>').join(''),
-      html: g[1].map(l => `<a href="${esc(l.url)}" target="_blank" rel="${l.rel || 'noopener'}"><i>${svg(l)}</i><span>${esc(nm(l))}</span></a>`).join('') }));
+      html: g[1].map(l => `<a href="${esc(l.url)}"${l.go ? ' data-wd="' + l.go + '"' : ''} target="_blank" rel="${l.rel || 'noopener'}"><i>${svg(l)}</i><span>${esc(nm(l))}</span></a>`).join('') }));
     document.querySelectorAll('[data-folds]').forEach(box => { box.classList.toggle('f4', FOLD.every(g => g.n)); box.innerHTML = FOLD.map((g, i) => g.n ? `<button type="button" class="fold" data-f="${i}" aria-haspopup="dialog"><span class="fi">${g.mini}</span><span>${esc(g.t)}</span></button>` : '').join('');
       box.onclick = e => { const b = e.target.closest('.fold'); if (b) openFold(FOLD[+b.dataset.f], b); }; });
     document.querySelectorAll('[data-chl]').forEach(box => { box.innerHTML = FOLD.map((g, i) => g.n ? `<details class="chg" data-g="${i}"><summary>${esc(g.t)}</summary><div>${g.html}</div></details>` : '').join('');
@@ -2196,9 +2210,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   /* ---------- التبويبات (2026-11-28) ----------
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
-  const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', ram: 'nvRam', wird: 'nvWird', kh: 'wrK', hz: 'wrH', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
-  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'wird', hz: 'wird', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', trust: 'about', priv: 'about', emb: 'ways' };
-  const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1 }, WD = { kh: 1, hz: 1 };   // صفحات فرعية في الإعدادات: لها زر رجوع في الجوال والكمبيوتر
+  const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', ram: 'nvRam', wird: 'nvWird', kh: 'wrK', hz: 'wrH', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', wrs: 'nvWird', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
+  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways' };
+  const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1, wrs: 1 }, WD = { kh: 1, hz: 1 };   // صفحات فرعية في الإعدادات: لها زر رجوع في الجوال والكمبيوتر
   const abs = u => new URL(u, location.href).href;
   const FR = { lib: ['libF', abs('reciters.html')], ayat: ['ayF', abs('ayat.html')], ram: ['ramF', abs('ramadan.html')], kh: ['khF', abs(B + 'khatma/?lang=' + lang)], hz: ['hzF', abs(B + 'hifz/?lang=' + lang)],   // الآيات المشهورة تحت المكتبة (2026-12-21)
     my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''], adh: ['adhF', abs(B + 'adhkar.html?l=' + lang)],
@@ -2212,7 +2226,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     $('vt').classList.toggle('lg', $('vt').textContent.length > 9);   // عنوان طويل (قوائم التشغيل): خط أصغر حتى لا يُقصّ في الجوال
     const tab = !!document.querySelector('.nvmain .nb' + (W ? '' : ':not(.dsk)') + '[data-v="' + view + '"]') || (W && !!document.querySelector('.nvsub .nb[data-v="' + view + '"]'));   // له زر ظاهر في شريط التبويبات
     $('bk').hidden = !(view === 'page' || (up && !tab) || frDeep());
-    const on = SUB[view] ? (W ? 'set' : 'more') : WD[view] ? (W ? 'wird' : 'more') : tab ? view : view === 'page' ? (W ? 'listen' : 'more') : up || view;
+    const on = SUB[view] ? (W ? 'set' : 'more') : WD[view] ? 'listen' : tab ? view : view === 'page' ? (W ? 'listen' : 'more') : up || view;
     document.querySelectorAll('.nb[data-v]').forEach(b => b.dataset.v === on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   }
   function navVars() { // مقاس شريط التبويبات الفعلي ليأخذ المصحف بقية الشاشة
@@ -2235,7 +2249,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (was === 'mushaf' && v !== 'mushaf') closeReader();
     if (v === 'mushaf' && !$('musFrame')) { navVars(); openReader(); }
     const f = FR[v]; if (f && f[1] && !$(f[0]).getAttribute('src')) $(f[0]).src = f[1];
-    if (v === 'wird') drawWird();
+    if (WV[v]) drawWird();
     upHead(); fitDate(); viewsEl.scrollTop = 0;
     if (v === 'prayer' && window.TrtelPrayer && TrtelPrayer.tab) TrtelPrayer.tab();
     try { localStorage.setItem('trtel:tab', v === 'prayer' ? 'prayer' : ''); } catch (e) {}   // من أغلق التطبيق على تبويب الصلاة يفتح عليه (prayer.js)
@@ -2266,6 +2280,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   try { if (history.state && history.state.v) history.replaceState(null, ''); } catch (e) {}
   root.dataset.v = 'listen';
   window.TrNav = nav;
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-wd]'); if (!a) return; e.preventDefault(); setTimeout(() => nav(a.dataset.wd), 0); }, true);   // بعد أن يغلق المجلد نفسه، فتحل الصفحة محل خطوته في السجل
   document.addEventListener('click', e => { const a = !EMBED && !(e.ctrlKey || e.metaKey || e.shiftKey || e.button) && e.target.closest && e.target.closest('a[href]'); if (!a) return;
     const m = /\/(trust|privacy|embed)\.html$/.exec(a.pathname); if (!m || a.origin !== location.origin) return;
     e.preventDefault(); nav({ trust: 'trust', privacy: 'priv', embed: 'emb' }[m[1]]); });
@@ -2290,7 +2305,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const wrSt = () => { const x = (wrLS() || {}).xm || [], r = wrRaw(); r.xm = r.xm.map(m => x.find(y => y[0] === m) || [m, 0]); return r; };
   const wrRaw = () => { if (!NW) return window.TrtelPrayer ? TrtelPrayer.wr.st() : { can: false, on: false, m: 1200, xm: [], note: '' };
     let s = {}; try { s = JSON.parse(NW.wirdState()) || {}; } catch (e) {} return { can: true, on: !!s.on && s.ok !== false, m: s.t == null || s.t < 0 ? 1200 : s.t, xm: (s.times || []).slice(1), note: '' }; };
-  const WRW = ['nvWird', 'wrK', 'wrH'];
+  const WRW = ['nvWird', 'wrK', 'wrH'], WV = { listen: 1, wird: 1, set: 1, wrs: 1 };   // الصفحات التي تعرض حالتهما
   const wrHm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
   function wrPut(on, m, xm) { if (!on && !wrLS()) return;
     try { localStorage.setItem('trtel:wr', JSON.stringify({ on, m, xm, t: T('wrN'), k: T('wrK'), c: ': ', kn: T('wrKn'), r: T('wrHr'), n: T('wrHn'), ok: T('wrOk'), h: T('wrRa'), u: new URL('./?wird=1', location.href).pathname + '?wird=1' })); } catch (e) {}
@@ -2301,14 +2316,21 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const kh = s.kh && s.kh.done < s.kh.n, k = kh && (o.k ? '<strong>' + f('wrKn', { a: o.k, b: o.b }) + '</strong>' + (o.l ? f('wrL', { n: o.l }) : '') : ok);
     const h = s.hz && ((o.r ? '<strong>' + f('wrHr', { n: o.r }) + '</strong>' : '') + (o.n ? '<strong>' + esc(T('wrHn')) + '</strong>' : '') || ok);
     $('wdC').innerHTML = card('kh', 'wrK', k || esc(T('wrKd')), kh) + card('hz', 'wrH', h || esc(T('wrHd')), s.hz);
-    const r = wrSt();
+    const ico = v => '<img src="../' + B + (v === 'kh' ? 'khatma' : 'hifz') + '/icon-192.png" alt="" width="44" height="44">', plain = x => x ? x.split('</strong>')[0].replace(/<[^>]+>/g, '') : esc(T('wrGo'));   // سطر واحد: أول ما بقي اليوم
+    $('wdT').innerHTML = [['kh', 'wrK', k], ['hz', 'wrH', h]].map(x => '<button type="button" data-go="' + x[0] + '">' + ico(x[0]) + '<span><b>' + esc(T(x[1])) + '</b><small>' + plain(x[2]) + '</small></span></button>').join('');
+    $('wrL').innerHTML = [['kh', 'wrK'], ['hz', 'wrH']].map(x => '<button type="button" data-set="' + x[0] + '">' + ico(x[0]) + '<span>' + esc(T(x[1])) + '</span></button>').join('');
+    const r = wrSt(), cur = r.on ? [r.m].concat(r.xm.map(x => x[0])).sort((a, b) => a - b).slice(0, 2).map(wrHm).join(' · ') + (r.xm.length > 1 ? ' +' + (r.xm.length - 1) : '') : '';
+    document.querySelectorAll('[data-wrcur]').forEach(x => { x.textContent = cur; x.dir = 'ltr'; });
     $('wdR').innerHTML = !r.can && !r.note ? '' : '<label class="row it"><span>' + esc(T('wrR')) + '<small>' + esc(T(NW ? 'wrRa' : 'wrRd')) + (NW ? '' : ' ' + esc(T('wrRs'))) + '</small></span>' + (r.can ? '<input class="tg" type="checkbox" id="wrOnI"' + (r.on ? ' checked' : '') + '>' : '') + '</label>'
       + (r.on ? '<label class="row"><span>' + esc(T('wrT')) + '</span><input type="time" id="wrTI" step="900" value="' + wrHm(r.m) + '"></label>'
         + r.xm.map((m, i) => '<div class="row">' + (s.kh && s.hz ? '<select class="wrW" aria-label="' + esc(T('wrMore')) + '">' + [1, 2, 0].map(n => '<option value="' + n + '"' + (n === m[1] ? ' selected' : '') + '>' + esc(T(WRW[n])) + '</option>').join('') + '</select>' : '<span>' + esc(T(WRW[m[1]])) + '</span>') + '<input type="time" class="wrX" step="900" value="' + wrHm(m[0]) + '" aria-label="' + esc(T('wrT')) + '"><button type="button" class="wrD" data-i="' + i + '" aria-label="' + esc(T('wrDel')) + '">✕</button></div>').join('')
         + ((kh || s.hz) && r.xm.length < 9 ? '<button type="button" class="wrA"><b aria-hidden="true">+</b>' + esc(T('wrMore')) + '</button>' : '') : '') + (r.note ? '<p class="nt">' + esc(r.note).replace(/\n/g, '<br>') + '</p>' : '');
     const x = wrLS(); if (x && (x.on !== r.on || x.m !== r.m || '' + (x.xm || []) !== '' + r.xm || x.t !== T('wrN'))) wrPut(r.on, r.m, r.xm);   // تغيّر الإذن أو اللغة
   }
-  $('wdC').onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); };
+  $('wdC').onclick = $('wdT').onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); };
+  /* إعدادات الختمة أو الحفظ نفسها داخل صفحتها: تُفتح الصفحة ثم يُضغط زر إعداداتها فيها (لا يظهر قبل بدء خطة، فتبقى الصفحة على بدايتها) */
+  $('wrL').addEventListener('click', e => { const b = e.target.closest('[data-set]'); if (!b) return; const v = b.dataset.set, fr = $(FR[v][0]); let n = 0; nav(v);
+    const t = setInterval(() => { let x = null; try { x = fr.contentDocument.querySelector('[data-act="settings"]'); } catch (z) {} if (x && view === v) x.click(); if (x || view !== v || ++n > 40) clearInterval(t); }, 150); });
   const wrMin = z => { const p = z && z.value ? z.value.split(':').map(Number) : null; return p ? Math.min(1425, Math.round((p[0] * 60 + p[1]) / 15) * 15) : null; };
   function wrSave(on, m, xm, ask) { xm = xm.filter((x, i) => x[0] !== m && xm.findIndex(y => y[0] === x[0]) === i).sort((a, b) => a[0] - b[0]).slice(0, 9);
     wrPut(on, m, xm); if (on && !wrLS()) return;
@@ -2321,14 +2343,15 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (d) xm.splice(+d.dataset.i, 1);
     else { const s = TrtelWird.read(); xm.push([[12, 16, 18, 9, 14, 21, 10, 22, 7, 17].map(h => h * 60).find(t => t !== r.m && !xm.some(x => x[0] === t)), s.kh && s.hz ? 0 : s.kh ? 1 : 2]); }   // وقت مقترح في النهار، ويغيّره المستخدم
     wrSave(r.on, r.m, xm); drawWird(); const f = $('wdR').querySelector('.wrA') || $('wrTI'); if (f) f.focus(); };
-  ['trtel:notify', 'storage'].forEach(t => addEventListener(t, () => { if (view === 'wird') drawWird(); }));
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'wird') drawWird(); });
+  ['trtel:notify', 'storage'].forEach(t => addEventListener(t, () => { if (WV[view]) drawWird(); }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && WV[view]) drawWird(); });
   root.classList.toggle('nowd', EMBED || !!(NW && !NW.wird));
+  if (!root.classList.contains('nowd')) addEventListener('DOMContentLoaded', drawWird);
   if (/[?&]wird=1\b/.test(location.search) && !root.classList.contains('nowd')) { addEventListener('DOMContentLoaded', () => nav('wird')); try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])wird=1&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} }
   $('nav').onclick = e => { const b = e.target.closest('.nb[data-v]'); if (b) nav(b.dataset.v); };
   document.querySelectorAll('.mlist,.mic').forEach(m => m.onclick = e => { const b = e.target.closest('[data-go]'); if (b) nav(b.dataset.go); });
   $('bk').onclick = () => { if (history.state && history.state.v === view) { history.back(); return; }   // كالسحب: إلى الصفحة السابقة
-    if (SUB[view] || WD[view]) { nav(WD[view] ? 'wird' : 'set'); return; }
+    if (SUB[view] || WD[view]) { nav(WD[view] ? 'listen' : 'set'); return; }
     if (frDeep()) { try { $(FR[view][0]).contentWindow.history.back(); } catch (e) {} return; } nav(view === 'adh' ? 'listen' : UP[view] && !wide.matches ? UP[view] : 'listen'); };
   // الصفحات داخل الإطار: بلا ترويستها وتذييلها، ومشغّل واحد يعمل، وروابط الرئيسية والمصحف تفتح تبويبيهما
   const home = location.pathname.replace(/index\.html$/, '');
