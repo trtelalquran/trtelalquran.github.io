@@ -7,7 +7,7 @@ import { readFileSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const DIR = dirname(fileURLToPath(import.meta.url)), D = JSON.parse(readFileSync(DIR + '/data.json'));
-const PORT = 8791, TOKEN = '1:TEST', calls = [];
+const PORT = 8791, TOKEN = '1:TEST', calls = [], deleted = []; // deleted: كل ما حُذف طوال الاختبار
 let copyOk = true, blocked = false, waiter = null;
 const pl = JSON.parse(readFileSync(DIR + '/../../playlist.json')).items;
 const byPath = new Map(pl.map(i => [decodeURIComponent(i.u.split('/download/')[1]), i]));
@@ -23,6 +23,7 @@ const mock = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c)
   if (blocked && a.chat_id) o = { ok: false, error_code: 403 };
   if (m === 'forwardMessage') { const it = posts.get(a.message_id); o = it ? { ok: true, result: { message_id: 5000 + a.message_id, audio: audio(it) } } : { ok: false, error_code: 400 }; }
   for (const row of (a.reply_markup || {}).inline_keyboard || []) for (const k of row) { if (k.callback_data && Buffer.byteLength(k.callback_data) > 64) fail('callback_data طويل ' + k.callback_data); if (!k.text) fail('زر بلا نص'); }
+  if (m === 'deleteMessages') deleted.push(...a.message_ids);
   calls.push([m, a]); r.setHeader('Content-Type', 'application/json'); r.end(JSON.stringify(o)); if (waiter) waiter(); }); }).listen(PORT + 1);
 const FAST = process.argv.includes('--timers'); // الفهرسة ومنبّه الورد بلا انتظار
 const W = l => D.texts[l].welcome.split('{')[0];
@@ -54,6 +55,12 @@ try {
   c = await run({ channel_post: { message_id: 4321, chat: { username: 'trtelalquran_r' }, audio: audio(target) } }, 'none');
   c = await run({ channel_post: { message_id: 6666, chat: { username: 'other' }, audio: audio(target) } }, 'none');
   a = find(await run(msg('الكهف المعيقلي'), 'copyMessage'), 'copyMessage'); ok(a && (FAST || a.message_id === 4321) && a.from_chat_id === '@trtelalquran_r', 'منشور جديد في القناة يُنسخ منها');
+  const har = D.items.find(i => i[2][0][0] === 18 && D.groups[i[1]].id === 'mushaf-salah-al-budair-haramain');
+  await run({ channel_post: { message_id: 7000, chat: { username: 'trtelalquran_r' }, audio: { file_id: 'X', title: 'سورة مريم', performer: 'د. صلاح بن محمد البدير', duration: har[3] } } }, 'none');
+  a = find(await run(msg('/start i_' + har[0]), 'sendMessage'), 'sendMessage'); ok(FAST || /files\.trtel\.vip/.test(JSON.stringify(a)), 'سورة أخرى بالمدة نفسها لا تُطابق');
+  await run({ channel_post: { message_id: 7001, chat: { username: 'trtelalquran_r' }, audio: { file_id: 'H', title: 'سورة الكهف', performer: 'د. صلاح بن محمد البدير', duration: har[3] + 1 } } }, 'none');
+  a = find(await run(msg('/start i_' + har[0]), 'copyMessage'), 'copyMessage'); ok(a && (FAST || a.message_id === 7001), 'عنوان مختلف عن القائمة يُطابق بالسورة والقارئ والمدة');
+  a = find(await run(msg('/stats', 'ar', 1), 'sendMessage'), 'sendMessage'); ok(/ملفات القناة: \d+/.test(a.text) && a.text.length < 4096, '/stats: ' + a.text.length);
   copyOk = false; c = await run(msg('الكهف المعيقلي'), 'sendMessage'); ok(find(c, 'sendAudio').audio === 'F' + target[0] && find(c, 'sendMessage'), 'عند تعذر النسخ: الملف ثم الرابط'); copyOk = true;
   c = await run({ inline_query: { id: 'q', from: user('ar'), query: '#' + target[0] } }, 'answerInlineQuery'); ok(find(c, 'answerInlineQuery').results[0].audio_file_id === 'F' + target[0], 'المشاركة داخل المحادثات');
   c = await run({ inline_query: { id: 'q', from: user('en'), query: 'kahf' } }, 'answerInlineQuery'); ok(find(c, 'answerInlineQuery').results.length === 30, 'البحث داخل المحادثات');
@@ -78,7 +85,7 @@ try {
   if (FAST) {
     c = [];
     for (let i = 0; i < 100 && !c.length; i++) { await run(msg('/index', 'ar', 1), 'sendMessage'); for (let j = 0; j < 80; j++) { await sleep(500); c = calls.filter(x => x[0] === 'sendMessage' && /اكتملت/.test(x[1].text)); if (c.length) break; } }
-    ok(/ملفات القناة: 61/.test(c[0][1].text) && calls.filter(x => x[0] === 'deleteMessages').flatMap(x => x[1].message_ids).length === 60, 'الفهرسة: ' + c[0][1].text.split('\n').slice(0, 3).join(' '));
+    ok(/ملفات القناة: 63/.test(c[0][1].text) && deleted.length === 60 && new Set(deleted).size === 60, 'الفهرسة: ' + c[0][1].text.split('\n').slice(0, 3).join(' '));
     await run(press(`wh:${g}:180:5`), 'answerCallbackQuery'); calls.length = 0; await sleep(4000);
     ok(calls.filter(x => /wd:0/.test(JSON.stringify(x[1]))).length >= 2, 'منبّه الورد يرسل كل موعد ويعيد ما لم يُتم');
     blocked = true; await sleep(3000); blocked = false; calls.length = 0; await sleep(3000); ok(!calls.length, 'رفض تليجرام للمحادثة يوقف الورد ويحذفه');
