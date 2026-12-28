@@ -28,9 +28,9 @@
 
   /* ───── البيانات ───── */
   let A, D, L, N, CITIES;
-  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=5'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
+  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=5'), getJ('/stations/i18n/' + l + '.json?v=2')]); lang = l; };
   for (;;) {
-    try { [A, D] = await Promise.all([getJ('data/ayat.json?v=3'), getJ('/stations/data/stations.json?v=1')]); LANGS = A.langs.map(l => l[0]);
+    try { [A, D] = await Promise.all([getJ('data/ayat.json?v=3'), getJ('/stations/data/stations.json?v=2')]); LANGS = A.langs.map(l => l[0]);
       await loadLang(lang || pick(wantLang) || pick(S.lang) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en'); break; }
     catch (e) { app.innerHTML = '<p>' + (/^ar/.test(navigator.language) ? 'تعذّر التحميل. نعيد المحاولة.' : 'Could not load. Retrying.') + '</p>'; await new Promise(f => setTimeout(f, 8000)); }
   }
