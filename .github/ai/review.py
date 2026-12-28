@@ -182,7 +182,7 @@ def review_lang(src, code, ids, items, report):
     chk = [{'id': x, 'ar': items[x][0], 'en': items[x][1], 'current': items[x][2], 'proposed': f['text'], 'reason': f['issue']}
            for x, f in fixes.items()]
     u = f'Target language: {lang} ({code}).\n\nProposed fixes:\n' + json.dumps(chk, ensure_ascii=False, indent=0)
-    r = ai.ask_json(SYSTEM_B, u, SCHEMA_B, effort='high', max_tokens=32000)
+    r = ai.ask_json(SYSTEM_B, u, SCHEMA_B, effort='high', max_tokens=32000, closing=True)
     if r is None:
         report['refused'].append(f'{src.label} {code}: رفض المدقق'); return []
     out = []
@@ -279,6 +279,7 @@ def main():
         open(a.report, 'w', encoding='utf-8').write(text)
     if os.environ.get('GITHUB_OUTPUT'):
         open(os.environ['GITHUB_OUTPUT'], 'a').write(f'written={written}\n')
+    ai.finish()
 
 
 if __name__ == '__main__':

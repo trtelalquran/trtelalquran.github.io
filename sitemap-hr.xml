@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://trtel.vip/hr/</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://trtel.vip/hr/mushaf.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trtel.vip/hr/mushaf.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://trtel.vip/hr/reciters.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trtel.vip/hr/surahs.html</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://trtel.vip/hr/reciter/mushaf-ibrahim-al-akhdar.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -394,10 +394,14 @@
   <url><loc>https://trtel.vip/hr/ayat/tahwil-al-qiblah.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/ayat.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/prayer-times.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/hr/ramadan.html</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/kids/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/maani/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/salah/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/basir/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/hr/stations/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/hr/khatma/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://trtel.vip/hr/hifz/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/learn-wudu.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://trtel.vip/hr/learn-salah.html</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

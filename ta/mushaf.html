@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/ta.js?v=c02852e4"></script>
+<script src="../i18n/ta.js?v=8b54def8"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -268,6 +268,10 @@ body.lb .dkE{font-size:12.5px;padding:4px}body.lb .dkE svg{display:none}
 .drawer .dh b{font:700 20px var(--display);flex:1;text-align:center}
 .goto{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mut)}
 .goto input{width:62px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;padding:4px 6px;text-align:center}
+.dwd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:2px 12px 8px;flex:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}.dwd[hidden]{display:none}
+.dwd a{display:grid;align-content:center;min-width:0;padding:6px;color:var(--ink);text-align:center;text-decoration:none}.dwd a+a{border-inline-start:1px solid var(--line)}
+.dwd b{font:600 13.5px/1.4 var(--body);overflow-wrap:anywhere}.dwd small{font-size:11.5px;line-height:1.4;color:var(--mut);overflow-wrap:anywhere}
+.dock .drawer .dwd{margin:0 0 6px}.dock .drawer .dwd a{padding:4px 6px}.dock .drawer .dwd b{font-size:12.5px}
 .tabs{display:flex;border-bottom:1px solid var(--line);margin:0 12px;flex:none}
 .tabs button{flex:1;text-align:center;padding:9px 0;font-size:13.5px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
@@ -302,6 +306,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
 </style>
 </head>
 <body data-view="radio" data-side="l">
+<h1 id="seoH" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">குர்ஆனை ஆன்லைனில் படியுங்கள் — மொழிபெயர்ப்புடன் முஸ்ஹஃப்</h1>
 <div class="trov" id="trAll" hidden></div>
 <header class="bar">
   <a class="back" id="back" href="./"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><span data-i="back">வானொலிக்குத் திரும்பு</span></a>
@@ -371,6 +376,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     <b id="dT"></b>
     <label class="goto"><span data-i="page">பக்கம்</span><input id="gotoP" type="number" inputmode="numeric" min="1" max="604" placeholder="1-604"></label>
   </div>
+  <div class="dwd" id="dWd" hidden></div>
   <div class="tabs" role="tablist" id="dTabs">
     <button type="button" role="tab" data-tab="surahs" data-i="tSurahs">சூராக்கள்</button>
     <button type="button" role="tab" data-tab="juz" data-i="tJuz">ஜுஸ்உகள்</button>
@@ -404,7 +410,8 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const T = k => (en ? EN : AR)[k] ?? AR[k];
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = T(e.dataset.i));
   document.querySelectorAll('[data-i-aria]').forEach(e => { e.setAttribute('aria-label', T(e.dataset.iAria)); e.title = T(e.dataset.iAria); });
-  if (en) { document.title = T('mushaf') + ' — ' + TRL.brand; $('zmM').textContent = 'A−'; $('zmP').textContent = 'A+'; }
+  const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);   // محركات البحث يبقى لها عنوان الصفحة البحثي (2026-12-28)
+  if (en) { if (!BOT) document.title = T('mushaf') + ' — ' + TRL.brand; $('zmM').textContent = 'A−'; $('zmP').textContent = 'A+'; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ind = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   let tipT; const tip = t => { const e = $('tip'); e.textContent = t; e.hidden = false; clearTimeout(tipT); tipT = setTimeout(() => e.hidden = true, 2000); };
@@ -577,7 +584,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
       const f0 = data[T2 && p === list[1] ? 1 : 0][0], f = focus ? [focus[0], focus[1]] : f0;
       $('tS').textContent = (en ? '' : T('surah') + ' ') + sName(f[0]);
       $('tP').textContent = T('juz') + ' ' + juzOf(p) + ' · ' + (T2 ? T('pagesOf').replace('{a}', list[0]).replace('{b}', list[1]) : T('page') + ' ' + p);
-      document.title = (en ? '' : T('surah') + ' ') + sName(f[0]) + ' — ' + T('mushaf');
+      if (!BOT) document.title = (en ? '' : T('surah') + ' ') + sName(f[0]) + ' — ' + T('mushaf');
       fit(); if (old) flip(old, fd);
       if (docked() && !$('drawer').hidden && (tab === 'surahs' || tab === 'juz')) { const k = tab === 'surahs' ? f0[0] : juzOf(p);   // الفهرس المفتوح في اللوحة يتبع الصفحة
         [...$('dBody').querySelectorAll('.row')].forEach((r, i) => r.classList.toggle('cur', i + 1 === k)); }
@@ -908,7 +915,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   /* ---------- الفهرس والعلامات والبحث ---------- */
   let tab = 'surahs', SRCH = null, sq = '', sShown = 60;
   const norm = t => t.replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
-  function openDrawer(t) { tab = t || tab; closeSheet(); $('drawer').hidden = false; drawTab(); dState(); }
+  function openDrawer(t) { tab = t || tab; closeSheet(); $('drawer').hidden = false; drawTab(); drawWd(); dState(); }
   function closeDrawer() { if ($('drawer').hidden) return; $('drawer').hidden = true; dState(); }
   // داخل اللوحة: الزر نفسه يفتح الفهرس ويغلقه، ويبقى مضغوطًا ما دام مفتوحًا
   function dState() { const o = !$('drawer').hidden, dk = docked(); $('dock').classList.toggle('dd', o && dk);
@@ -916,6 +923,18 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   const tog = t => { if (docked() && !$('drawer').hidden && (tab === t || (t === 'surahs' && tab === 'juz'))) closeDrawer(); else openDrawer(t); };
   $('bIdx').onclick = () => tog('surahs'); $('bSrch').onclick = () => tog('search'); $('bMarks').onclick = () => tog('marks');
   $('pnb').onclick = () => { openDrawer('surahs'); $('gotoP').focus(); };
+  /* الختمة والحفظ داخل المصحف (2026-12-28): سطر أعلى الفهرس فيه الاثنان وما بقي اليوم (wird/wird.js يُحمَّل عند أول فتح)، بدل الزر أسفل الصفحة.
+     داخل الموقع تُفتحان في صفحتيهما فيه، وخارجه في صفحتيهما المستقلتين. داخل التطبيق يظهر السطر حين يدعمهما */
+  function drawWd() { const m = $('dWd'), NW = window.TrtelNative, t = TRL && TRL.t || {}, x = (k, d) => t[k] || d;
+    if ((NW && !NW.wird) || (window.parent !== window && !IN)) return;
+    const W = window.TrtelWird, s = W ? W.read() : {}, o = W ? W.left(s, W.today()) : {}, fill = (v, q) => v.replace(/\{(\w)\}/g, (z, k) => q[k]), ok = () => x('wrOk', 'أتممت ما عليك اليوم');
+    const kh = s.kh && s.kh.done < s.kh.n ? (o.k ? fill(x('wrKn', 'الورد {a} من {b}'), { a: o.k, b: o.b }) : ok()) : '';
+    const hz = s.hz ? (o.r ? fill(x('wrHr', 'للمراجعة اليوم: {n}'), { n: o.r }) : o.n ? x('wrHn', 'الحفظ الجديد: مقطع اليوم') : ok()) : '';
+    m.innerHTML = [['kh', 'khatma', x('wrK', 'الختمة'), kh], ['hz', 'hifz', x('wrH', 'الحفظ والمراجعة'), hz]].map(a => '<a href="../' + B + a[1] + '/' + (TRL ? '?lang=' + TRL.code : '') + '" data-v="' + a[0] + '"><b>' + esc(a[2]) + '</b>' + (a[3] ? '<small>' + esc(a[3]) + '</small>' : '') + '</a>').join('');
+    m.hidden = false;
+    if (!W && !m.dataset.l) { m.dataset.l = 1; const sc = document.createElement('script'); sc.src = B + 'wird/wird.js?v=2'; sc.onload = drawWd; document.head.appendChild(sc); } }
+  $('dWd').onclick = e => { const a = e.target.closest('a'); if (a && IN) { e.preventDefault(); parent.TrNav(a.dataset.v); } };
+  addEventListener('storage', e => { if (/^(khatma|hifz)\./.test(e.key || '') && !$('drawer').hidden) drawWd(); });
   $('dX').onclick = closeDrawer;
   $('dTabs').onclick = e => { const b = e.target.closest('button'); if (b) { tab = b.dataset.tab; drawTab(); dState(); } };
   $('gotoP').onkeydown = e => { if (e.key === 'Enter') { const n = +e.target.value; if (n >= 1 && n <= 604) { if (!docked()) closeDrawer(); e.target.value = ''; tag = null; nav(n); } } };

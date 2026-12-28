@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: ترجمات المعاني /quran-tr/* (مستودع quran-tr مستقل، فليس ضمن ملفات هذا الموقع).
-// منذ صار trtel.vip يُخدم من Cloudflare Pages (2026-12-10) تُجلب من GitHub Pages (trtelalquran.github.io/quran-tr)
-// ثم raw.githubusercontent.com، وتُحفظ في ذاكرة Cloudflare يومًا، فتبقى تعمل وقت تعطل GitHub لما سبق طلبه.
+// تُجلب من المصادر في worker/qtr.mjs، وتُحفظ في ذاكرة Cloudflare يومًا، فتبقى تعمل وقت تعطل GitHub لما سبق طلبه.
 // GitHub Pages يتجاهل هذا المجلد (_config.yml exclude).
+import { QTR_SOURCES } from '../../worker/qtr.mjs';
 const TYPES = { json: 'application/json; charset=utf-8', txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8' };
 const TTL = 86400;
 
@@ -13,12 +13,9 @@ export async function onRequest({ request, params, waitUntil }) {
   const cache = caches.default;
   const hit = await cache.match(key);
   if (hit) return hit;
-  const sources = [
-    'https://trtelalquran.github.io/quran-tr/' + p,
-    'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + p,
-  ];
   let missing = false;
-  for (const u of sources) {
+  for (const b of QTR_SOURCES) {
+    const u = b + p;
     try {
       const r = await fetch(u, { redirect: 'manual', cf: { cacheTtl: TTL, cacheEverything: true } });
       if (r.status === 200) {

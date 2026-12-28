@@ -1,7 +1,10 @@
 // Worker موقع trtel.vip على Cloudflare (Workers Static Assets)، بديل GitHub Pages وقت أعطاله.
 // الملفات الثابتة تُخدم مباشرة بلا تشغيل هذا الكود (html_handling: none يبقي روابط .html كما هي بلا تحويل، كما في GitHub Pages).
-// هذا الكود يعمل فقط حين لا يطابق الطلب ملفًا: المجلدات (/ و/en/)، والروابط بلا .html، وترجمات /quran-tr/، و404.
+// هذا الكود يعمل لصوت kids/ وsalah/، وما عداه حين لا يطابق الطلب ملفًا: المجلدات (/ و/en/)، والروابط بلا .html، وترجمات /quran-tr/، و404.
 import { partOf } from './langs.mjs';
+import { status } from './status.mjs';
+import { QTR_SOURCES } from './qtr.mjs';
+import { clip } from './clips.mjs';
 const QTR_TTL = 86400;
 const TYPES = { json: 'application/json; charset=utf-8', txt: 'text/plain; charset=utf-8' };
 
@@ -13,6 +16,28 @@ async function asset(env, request, path) {
   return r.status === 200 || r.status === 304 ? r : null;
 }
 
+/* سفاري لا يشغّل الصوت إلا إذا رد الخادم على طلب جزء منه (Range) بـ206، والملفات الثابتة ترد بالملف كاملًا (200).
+   فصوت «جزء عمّ» و«أول خطوة» (ملفات صغيرة) يمر من هنا أولًا: run_worker_first في wrangler.jsonc (2026-12-28) */
+const AUDIO = /^\/(kids|salah)\/audio\/.+\.mp3$/;
+async function audio(request, env) {
+  const range = request.headers.get('range'), h = new Headers(request.headers);
+  h.delete('range');
+  if (range) { h.delete('if-none-match'); h.delete('if-modified-since'); }
+  const r = await env.ASSETS.fetch(new Request(request.url, { method: 'GET', headers: h }));
+  if (r.status !== 200) return r;
+  const out = new Headers(r.headers);
+  out.set('accept-ranges', 'bytes');
+  const head = request.method === 'HEAD', m = /^bytes=(\d*)-(\d*)$/.exec((range || '').trim());
+  const ir = request.headers.get('if-range');
+  if (!m || (!m[1] && !m[2]) || (ir && ir !== r.headers.get('etag'))) return new Response(head ? null : r.body, { status: 200, headers: out });
+  const buf = await r.arrayBuffer(), n = buf.byteLength;
+  const a = m[1] ? +m[1] : Math.max(0, n - +m[2]), b = m[1] && m[2] ? Math.min(+m[2], n - 1) : n - 1;
+  if (a >= n || a > b) { out.set('content-range', 'bytes */' + n); out.delete('content-length'); return new Response(null, { status: 416, headers: out }); }
+  out.set('content-range', `bytes ${a}-${b}/${n}`);
+  out.set('content-length', String(b - a + 1));
+  return new Response(head ? null : buf.slice(a, b + 1), { status: 206, headers: out });
+}
+
 async function quranTr(request, path, ctx) {
   const p = path.slice('/quran-tr/'.length);
   if (!p) return null;
@@ -21,7 +46,8 @@ async function quranTr(request, path, ctx) {
   const hit = await cache.match(key);
   if (hit) return hit;
   let missing = false;
-  for (const u of ['https://trtelalquran.github.io/quran-tr/' + p, 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + p]) {
+  for (const b of QTR_SOURCES) {
+    const u = b + p;
     try {
       const r = await fetch(u, { redirect: 'manual', cf: { cacheTtl: QTR_TTL, cacheEverything: true } });
       if (r.status === 200) {
@@ -40,32 +66,10 @@ async function quranTr(request, path, ctx) {
   return new Response(missing ? 'Not found' : 'Unavailable', { status: missing ? 404 : 503, headers: { 'cache-control': 'no-store' } });
 }
 
-// حالة الخدمات لصفحة الثقة (2026-12-20): يكتبها مراقب uptime.yml ملفًا في إصدار «status» على GitHub كل 15 دقيقة،
-// وتُخدم هنا من نطاقنا (لا يتصل متصفح الزائر بأي طرف آخر). تُحفظ دقيقتين، وآخر نسخة سليمة تبقى احتياطًا إن تعذّر الجلب.
-const STATUS_SRC = 'https://github.com/trtelalquran/trtelalquran.github.io/releases/download/status/status.json';
-async function status(request, ctx) {
-  const cache = caches.default, key = new Request(new URL('/status.json', request.url).toString()), keep = new Request(key.url + '?last');
-  const hit = await cache.match(key);
-  if (hit) return hit;
-  const hdr = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
-  try {
-    const r = await fetch(STATUS_SRC, { redirect: 'follow', cf: { cacheTtl: 60 } });
-    if (r.status === 200) {
-      const body = await r.text();
-      JSON.parse(body);
-      const res = new Response(body, { headers: { ...hdr, 'cache-control': 'public, max-age=120' } });
-      ctx.waitUntil(Promise.all([cache.put(key, res.clone()), cache.put(keep, new Response(body, { headers: { ...hdr, 'cache-control': 'public, max-age=604800' } }))]));
-      return res;
-    }
-  } catch (e) { /* النسخة الاحتياطية */ }
-  const old = await cache.match(keep);
-  if (old) return new Response(old.body, { headers: { ...hdr, 'cache-control': 'no-store' } });
-  return new Response('{}', { status: 503, headers: { ...hdr, 'cache-control': 'no-store' } });
-}
-
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (AUDIO.test(url.pathname) && (request.method === 'GET' || request.method === 'HEAD')) return audio(request, env);
     // بيانات يقرؤها موقع مفتوح من www (مجلد «المواقع» من داخل التطبيق، 2026-12-26): بلا تحويل، فالمتصفح يرفض تحويلها لنطاق آخر
     const data = url.pathname === '/status.json' || url.pathname.startsWith('/quran-tr/');
     if (url.hostname === 'www.trtel.vip' && !data) { url.hostname = 'trtel.vip'; return Response.redirect(url.toString(), 301); }
@@ -75,6 +79,8 @@ export default {
 
     if (path === '/status.json') return status(request, ctx);
     if (path.startsWith('/quran-tr/')) { const r = await quranTr(request, url.pathname, ctx); if (r) return r; }
+
+    if (path.startsWith('/clips/v/')) return clip(request, url, async () => (await asset(env, new Request(url), '/clips/data.json'))?.json(), ctx);
 
     if (path.endsWith('/')) {
       const r = await asset(env, request, path + 'index.html');

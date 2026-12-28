@@ -6,7 +6,8 @@
   "dream",
   "maani",
   "salah",
-  "basir"
+  "basir",
+  "khatma"
  ],
  "wamda": {
   "ar": {
@@ -3669,6 +3670,272 @@
     "“Trtel 应用”、隐私政策和联系方式的链接在手机浏览器或邮件应用中打开。",
     "网站版（trtel.vip/basir）：其文件来自 trtel.vip；上文所述保存在设备上的内容，在网站版中只保存在您的浏览器里，在浏览器中清除该网站的数据即可删除。网站版不使用 Cookie，也不统计访问量。您的浏览器还会保存页面文件和您打开过的文本，以便在没有网络时使用。",
     "联系方式：info@trtel.vip"
+   ]
+  }
+ },
+ "khatma": {
+  "ar": {
+   "t": "ختمة ترتيل",
+   "p": [
+    "ختمتك محفوظة في متصفحك فقط."
+   ]
+  },
+  "en": {
+   "t": "Trtel Khatmah",
+   "p": [
+    "Your khatmah is kept in your browser only."
+   ]
+  },
+  "am": {
+   "t": "የተርቲል ኸትም",
+   "p": [
+    "የግል ኸትምዎ የሚቀመጠው በአሳሽዎ ውስጥ ብቻ ነው።"
+   ]
+  },
+  "az": {
+   "t": "Trtel xətmi",
+   "p": [
+    "Şəxsi xətminiz yalnız brauzerinizdə saxlanılır."
+   ]
+  },
+  "bg": {
+   "t": "Хатма Тартил",
+   "p": [
+    "Личната ви хатма се пази само във вашия браузър."
+   ]
+  },
+  "bn": {
+   "t": "খতমে তারতীল",
+   "p": [
+    "আপনার ব্যক্তিগত খতম শুধু আপনার ব্রাউজারে সংরক্ষিত থাকে।"
+   ]
+  },
+  "bs": {
+   "t": "Hatma Trtel",
+   "p": [
+    "Vaša lična hatma čuva se samo u vašem pregledniku."
+   ]
+  },
+  "de": {
+   "t": "Trtel Khatma",
+   "p": [
+    "Ihre persönliche Khatma wird nur in Ihrem Browser gespeichert."
+   ]
+  },
+  "el": {
+   "t": "Χάτμα Ταρτίλ",
+   "p": [
+    "Το προσωπικό σας χάτμα αποθηκεύεται μόνο στο πρόγραμμα περιήγησής σας."
+   ]
+  },
+  "es": {
+   "t": "Jatm Trtel",
+   "p": [
+    "Tu jatm personal se guarda solo en tu navegador."
+   ]
+  },
+  "fa": {
+   "t": "ختم ترتیل",
+   "p": [
+    "ختم شخصی شما فقط در مرورگر خودتان نگه داشته می‌شود."
+   ]
+  },
+  "fr": {
+   "t": "Khatma Trtel",
+   "p": [
+    "Votre khatma personnelle est conservée uniquement dans votre navigateur."
+   ]
+  },
+  "ha": {
+   "t": "Saukar Trtel",
+   "p": [
+    "Saukarku ta kanku tana ajiye a burauzarku kaɗai."
+   ]
+  },
+  "he": {
+   "t": "ח׳תמת תרתיל",
+   "p": [
+    "הח׳תמה האישית שלך נשמרת בדפדפן שלך בלבד."
+   ]
+  },
+  "hi": {
+   "t": "ख़त्म-ए-तरतील",
+   "p": [
+    "आपका निजी ख़त्म केवल आपके ब्राउज़र में सुरक्षित रहता है।"
+   ]
+  },
+  "hr": {
+   "t": "Hatma Trtel",
+   "p": [
+    "Vaša osobna hatma čuva se samo u vašem pregledniku."
+   ]
+  },
+  "id": {
+   "t": "Khatam Trtel",
+   "p": [
+    "Khatam pribadi Anda hanya disimpan di peramban Anda."
+   ]
+  },
+  "it": {
+   "t": "Khatma Trtel",
+   "p": [
+    "La tua khatma personale è salvata solo nel tuo browser."
+   ]
+  },
+  "ja": {
+   "t": "タルティール ハトム",
+   "p": [
+    "個人のハトムはお使いのブラウザにのみ保存されます。"
+   ]
+  },
+  "kk": {
+   "t": "Тартил хатымы",
+   "p": [
+    "Жеке хатымыңыз тек браузеріңізде сақталады."
+   ]
+  },
+  "ko": {
+   "t": "타르틸 하틈",
+   "p": [
+    "개인 하틈은 사용 중인 브라우저에만 저장됩니다."
+   ]
+  },
+  "mk": {
+   "t": "Хатма Тартил",
+   "p": [
+    "Вашата лична хатма се чува само во вашиот прелистувач."
+   ]
+  },
+  "ml": {
+   "t": "തർതീൽ ഖത്മ്",
+   "p": [
+    "നിങ്ങളുടെ വ്യക്തിഗത ഖത്മ് നിങ്ങളുടെ ബ്രൗസറിൽ മാത്രം സൂക്ഷിക്കുന്നു."
+   ]
+  },
+  "ms": {
+   "t": "Khatam Trtel",
+   "p": [
+    "Khatam peribadi anda disimpan dalam pelayar anda sahaja."
+   ]
+  },
+  "nl": {
+   "t": "Trtel Khatma",
+   "p": [
+    "Je persoonlijke khatma wordt alleen in je browser bewaard."
+   ]
+  },
+  "ps": {
+   "t": "د ترتیل ختم",
+   "p": [
+    "ستاسو شخصي ختم یوازې ستاسو په براوزر کې ساتل کېږي."
+   ]
+  },
+  "pt": {
+   "t": "Khatm Trtel",
+   "p": [
+    "O seu khatm pessoal fica guardado apenas no seu navegador."
+   ]
+  },
+  "ro": {
+   "t": "Hatm Trtel",
+   "p": [
+    "Hatmul personal este păstrat doar în browserul dumneavoastră."
+   ]
+  },
+  "ru": {
+   "t": "Хатм Тартиль",
+   "p": [
+    "Ваш личный хатм хранится только в вашем браузере."
+   ]
+  },
+  "so": {
+   "t": "Khatmiga Trtel",
+   "p": [
+    "Khatmigaaga shakhsiga ah waxaa lagu kaydiyaa biraawsarkaaga oo keliya."
+   ]
+  },
+  "sq": {
+   "t": "Hatmja Trtel",
+   "p": [
+    "Hatmja juaj personale ruhet vetëm në shfletuesin tuaj."
+   ]
+  },
+  "sr": {
+   "t": "Хатма Тартил",
+   "p": [
+    "Ваша лична хатма чува се само у вашем прегледачу."
+   ]
+  },
+  "sv": {
+   "t": "Trtel Khatm",
+   "p": [
+    "Din personliga khatm sparas bara i din webbläsare."
+   ]
+  },
+  "sw": {
+   "t": "Khitma ya Trtel",
+   "p": [
+    "Khitma yako binafsi huhifadhiwa kwenye kivinjari chako pekee."
+   ]
+  },
+  "ta": {
+   "t": "தர்தீல் கத்ம்",
+   "p": [
+    "உங்கள் தனிப்பட்ட கத்ம் உங்கள் உலாவியில் மட்டுமே சேமிக்கப்படும்."
+   ]
+  },
+  "te": {
+   "t": "తర్తీల్ ఖత్మ్",
+   "p": [
+    "మీ వ్యక్తిగత ఖత్మ్ మీ బ్రౌజర్‌లో మాత్రమే భద్రపరచబడుతుంది."
+   ]
+  },
+  "th": {
+   "t": "คอตัมตัรตีล",
+   "p": [
+    "คอตัมส่วนตัวของท่านเก็บไว้ในเบราว์เซอร์ของท่านเท่านั้น"
+   ]
+  },
+  "tl": {
+   "t": "Khatm ng Trtel",
+   "p": [
+    "Sa browser mo lang naka-save ang pansarili mong khatm."
+   ]
+  },
+  "tr": {
+   "t": "Trtel Hatmi",
+   "p": [
+    "Kişisel hatminiz yalnızca tarayıcınızda saklanır."
+   ]
+  },
+  "uk": {
+   "t": "Хатм Тартіль",
+   "p": [
+    "Ваш особистий хатм зберігається лише у вашому браузері."
+   ]
+  },
+  "ur": {
+   "t": "ختمِ ترتیل",
+   "p": [
+    "آپ کا ذاتی ختم صرف آپ کے براؤزر میں محفوظ رہتا ہے۔"
+   ]
+  },
+  "uz": {
+   "t": "Trtel xatmi",
+   "p": [
+    "Shaxsiy xatmingiz faqat brauzeringizda saqlanadi."
+   ]
+  },
+  "vi": {
+   "t": "Khatm Trtel",
+   "p": [
+    "Khatm cá nhân của bạn chỉ được lưu trong trình duyệt của bạn."
+   ]
+  },
+  "zh": {
+   "t": "Trtel 通读",
+   "p": [
+    "您的个人通读仅保存在您的浏览器中。"
    ]
   }
  }

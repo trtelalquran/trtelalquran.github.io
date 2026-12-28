@@ -26,11 +26,19 @@ s, n = re.subn(r'<!--appar:start-->.*?<!--appar:end-->', lambda m: '<!--appar:st
 assert n == 1, 'appar markers not found'
 # أقسام التطبيقات الأخرى (2026-12-24): #<المعرّف> للعربية و#<المعرّف>-<اللغة> لغيرها، من i18n/privacy_apps.json
 A = json.load(open(os.path.join(ROOT, 'i18n', 'privacy_apps.json'), encoding='utf-8'))
+# قسم الموصل (MCP): نصه هو نص صفحة المطورين نفسه (dMH وdM4 في i18n/trust.json)، فلا يُكتب مرتين
+W = json.load(open(os.path.join(ROOT, 'i18n', 'trust.json'), encoding='utf-8'))
+A['mcp'] = {c: {'t': W[c]['dMH'], 'p': [W[c]['dM4']]} for c in W if 'dM4' in W[c]}
+A['_order'].append('mcp')
+# حفظ ومراجعة: سطر الخصوصية هو سطر صفحته نفسه (i18n/hifz.json)
+HZ = json.load(open(os.path.join(ROOT, 'i18n', 'hifz.json'), encoding='utf-8'))
+A['hifz'] = {c: {'t': HZ[c]['app'], 'p': [HZ[c]['privacy']]} for c in HZ if 'app' in HZ[c] and 'privacy' in HZ[c]}
+A['_order'].insert(A['_order'].index('khatma') + 1, 'hifz')
 def abody(a, c):
     e = html.escape
     return f"<h3>{e(A[a][c]['t'])}</h3><ul>" + ''.join(f'<li>{e(x)}</li>' for x in A[a][c]['p']) + '</ul>'
 # مخفية حتى تُنشر التطبيقات (طلب المالك 2026-12-24): لا يظهر إلا القسم المقصود في رابط التطبيق نفسه
-SHOWN = {'kids', 'salah', 'basir', 'dream', 'maani', 'wamda'}  # رُفعت إلى المتاجر (2026-12-25)
+SHOWN = {'kids', 'salah', 'basir', 'dream', 'maani', 'wamda', 'khatma', 'hifz', 'mcp'}  # رُفعت إلى المتاجر (2026-12-25)
 apps = ['<section id="apps"><h2>تطبيقات ترتيل الأخرى · Other Trtel apps</h2>']
 for a in A['_order']:
     hid = '' if a in SHOWN else ' hidden'

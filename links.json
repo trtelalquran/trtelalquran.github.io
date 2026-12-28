@@ -3,6 +3,9 @@
   "sites": [
     { "id": "kids", "name": "جزء عمّ للأطفال" },
     { "id": "maani", "name": "إذاعة معاني القرآن" },
+    { "id": "stations", "name": "محطات ترتيل" },
+    { "id": "khatma", "name": "ختمة ترتيل" },
+    { "id": "hifz", "name": "حفظ ومراجعة" },
     { "id": "salah", "name": "أول خطوة" },
     { "id": "basir", "name": "بصير" }
   ],
@@ -37,6 +40,12 @@
       "url": "https://podcasts.apple.com/podcast/id6835754365",
       "icon": "apple",
       "main": true
+    },
+    {
+      "name": "بث تليجرام المباشر",
+      "en": "Telegram Live",
+      "url": "https://t.me/trtelalquran?livestream",
+      "icon": "telegram"
     },
     {
       "name": "تليجرام المرئية",

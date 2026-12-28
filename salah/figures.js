@@ -59,6 +59,12 @@
 
   // الوضوء: صورة أمامية، والعضو المغسول بلون مميز مع قطرات ماء
   const drop = (x, y) => `<path class="water" d="M${x} ${y} q-7 10 0 14 q7 -4 0 -14z"/>`;
+  // المسح يُميَّز بخطوط مائلة لا بلون كامل، ليتبين أنه مسح لا غسل (ملاحظة المالك 2026-12-26)
+  const HATCH = '<defs><pattern id="wipe" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="hl" fill="none" stroke-width="2.4" d="M2.5 0 L2.5 5"/></pattern></defs>';
+  const wiped = (d) => `<path style="fill:var(--body,#b3a583)" d="${d}"/><path fill="url(#wipe)" d="${d}"/><path class="hl" fill="none" stroke-width="1.6" stroke-linejoin="round" d="${d}"/>`;
+  const wipeTop = () => HATCH + wiped('M80 30 A20 20 0 0 1 120 30 Z');
+  // الأذن نصف دائرة مخططة كلها، ليتبين مسح داخلها وخلفها (ملاحظة المالك 2026-12-26)
+  const wipeEars = () => wiped('M82.500 31.500 A10 7.500 0 0 0 82.500 46.500 Z') + wiped('M117.500 31.500 A10 7.500 0 0 1 117.500 46.500 Z');
   function front(hl, drops) {
     const c = (p) => (hl.indexOf(p) >= 0 ? 'hl' : 'body');
     const L = (p, d, w) => `<path class="${c(p)}" d="${d}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -71,8 +77,8 @@
       L('arms', 'M71 90 L66 100 L66 104 L62 120', 13) + L('arms', 'M129 90 L134 100 L134 104 L138 120', 13) +
       L('hands', 'M63.200 115 L62 120', 13) + L('hands', 'M136.800 115 L138 120', 13) +
       `<circle class="${c('face')}" cx="100" cy="34" r="${KID ? 24 : 20}"/>` + (KID && hl.indexOf('top') < 0 ? cap(100, 30, 24) : '') + stars() +
-      (hl.indexOf('top') >= 0 ? '<path class="hl" d="M80 30 A20 20 0 0 1 120 30 Z"/>' : '') +
-      (hl.indexOf('ears') >= 0 ? '<circle class="hl" cx="79" cy="36" r="6"/><circle class="hl" cx="121" cy="36" r="6"/>' : '') +
+      (hl.indexOf('top') >= 0 ? wipeTop() : '') +
+      (hl.indexOf('ears') >= 0 ? wipeEars() : '') +
       (hl.indexOf('mouth') >= 0 ? '<ellipse class="hl2" cx="100" cy="44" rx="8" ry="4"/><ellipse class="hl2" cx="100" cy="35" rx="4" ry="3"/>' : '') +
       (drops || []).map((p) => drop(p[0], p[1])).join('') + '</svg>';
   }
@@ -194,8 +200,8 @@
     const a = (m) => arm(m, T, [[0, null], [.5, null], [.8, mid], [1.2, fr], [1.7, top], [3.1, top], [3.6, fr], [4.1, ear], [4.7, ear], [5.2, null]], '', cut(1, 0));
     const b = (m) => arm(m, T, [[0, top], [1.7, top], [2.4, nape], [3.1, top], [T, top]], '', cut(0, 1));
     return svg(zoom(T, 100, 34, 1.9, b(false) + b(true) + lower() + feet() + face() + stars() +
-      `<path class="hl" style="${tl(T, [[0, 'opacity:0'], [1.2, 'opacity:0'], [3.1, 'opacity:1']])}" d="M80 30 A20 20 0 0 1 120 30 Z"/>` +
-      `<g style="${tl(T, [[0, 'opacity:0'], [4, 'opacity:0'], [4.5, 'opacity:1']])}"><circle class="hl" cx="79" cy="36" r="6"/><circle class="hl" cx="121" cy="36" r="6"/></g>` +
+      `<g style="${tl(T, [[0, 'opacity:0'], [1.2, 'opacity:0'], [3.1, 'opacity:1']])}">${wipeTop()}</g>` +
+      `<g style="${tl(T, [[0, 'opacity:0'], [4, 'opacity:0'], [4.5, 'opacity:1']])}">${wipeEars()}</g>` +
       a(false) + a(true) + end(5.3, [[100, 2]])));
   };
 

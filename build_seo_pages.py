@@ -189,6 +189,8 @@ def load_langs():
         for k, v in (L.get('s_fix') or {}).items(): s[int(k) - 1] = v
         L['s'] = s
         L['t'].setdefault('fatiha', s[0]) if 'fatiha' in json.load(open(f, encoding='utf-8')).get('t', {}) else L['t'].update(fatiha=s[0], nas=s[113])
+        kt, ht = J(f'khatma/i18n/{code}.json')['t'], J(f'hifz/i18n/{code}.json')['t']   # أزرار إشعار الورد: نصوص صفحتي الختمة والحفظ نفسها (2026-12-28)
+        L['t'].update(wrFin=kt['finish'], wrRead=kt['read'], wrRev=ht['rev_go'])
         L.setdefault('qe', code if code in SOWAR else 'en')
         L['rec'] = {} if L.get('script') in ARABIC_SCRIPT else {**NAMES['reciters_latin'], **(L.get('rec') or {})}
         if L.get('script') in ARABIC_SCRIPT: L['rec'] = dict(L.get('rec') or {})
@@ -375,6 +377,9 @@ def lang_links(C, path, up, langs=None):
         items = [x for x in items if (x[3] if len(x) > 3 else x[0]) in langs or x[0] == 'ar']
     full = [['ar', 'العربية', 'rtl']] + LANG_LIST
     items = [(full.index(x), x) for x in items]
+    if '/' in path and not path.endswith('/'):   # الصفحات الداخلية (نحو 19 ألفًا): يبني lg.js القائمة عند فتحها بدل تكرارها في كل صفحة (2026-12-27)
+        only = '' if langs is None else f' data-l="{" ".join(str(i) for i, x in items)}"'
+        return f'<details class="lg" data-u="{up}" data-p="{path}"{only}><summary>{GLOBE}{E(C.P["langs"])}</summary><div></div></details><script src="{up}lg.js?v={SHARED["lg.js"]}" defer></script>'
     a = ''.join(f'<a href="{up}{"" if (x[3] if len(x) > 3 else x[0]) == "ar" else (x[3] if len(x) > 3 else x[0]) + "/"}{path}" lang="{x[0]}"'
                 f'{"" if len(x) > 3 else f" hreflang=\"{x[0]}\""} data-i="{i}"{" aria-current=\"true\"" if x[0] == C.code else ""}>{E(x[1])}</a>'
                 for i, x in items)
@@ -382,12 +387,18 @@ def lang_links(C, path, up, langs=None):
 
 
 def shared_files():
-    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js، وتُرجع بصمة كل منهما للروابط."""
+    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js والمشغّل (play.js وplay-ay.js)، وتُرجع بصمة كل منها للروابط."""
     items = [['ar', 'العربية', 'rtl']] + LANG_LIST
     files = {'seo.css': CSS + QCSS.replace('FONT', 'mushaf/uthmanic_hafs_v22.ttf'),
-             'lg.js': "(function(){var A=" + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ";document.querySelector('.lg').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
+             'lg.js': "(function(){var A=" + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ",L=document.querySelector('.lg'),P=L.dataset.p;"
+                      # القائمة الفارغة تُبنى عند أول فتح، بنفس روابط lang_links وخصائصها
+                      "if(P)L.addEventListener('toggle',function(){var d=L.querySelector('div');if(d.firstChild)return;var K=L.dataset.l?L.dataset.l.split(' '):A.map(function(x,i){return i;});"
+                      "K.forEach(function(i){var x=A[+i],c=x[3]||x[0],a=document.createElement('a');a.href=L.dataset.u+(c==='ar'?'':c+'/')+P;a.lang=x[0];if(!x[3])a.hreflang=x[0];a.dataset.i=i;"
+                      "if(x[0]===document.documentElement.lang)a.setAttribute('aria-current','true');a.textContent=x[1];d.appendChild(a);});});"
+                      "L.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
                       "var x=A[+a.dataset.i],S=localStorage;try{S.setItem('lang',x[3]||x[0]);if(x[3]){S.setItem('lang2',x[0]);x[4]?S.setItem('mushaf:tr',x[4]):S.removeItem('mushaf:tr');x[5]?S.setItem('mushaf:tf',x[5]):S.removeItem('mushaf:tf');}"
-                      "else{S.removeItem('lang2');S.removeItem('mushaf:tr');S.removeItem('mushaf:tf');}}catch(z){}});})();\n"}
+                      "else{S.removeItem('lang2');S.removeItem('mushaf:tr');S.removeItem('mushaf:tf');}}catch(z){}});})();\n",
+             'play.js': PLAY_JS + '\n', 'play-ay.js': AY_PLAY_JS + '\n'}
     out = {}
     for n, c in files.items():
         open(os.path.join(ROOT, n), 'w', encoding='utf-8').write(c)
@@ -438,7 +449,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)}{ad_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
 {lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
 </div>
-{f'<script>{AY_PLAY_JS if player == "ay" else PLAY_JS}</script>' if player else ''}
+{f'<script src="{rup}{"play-ay.js" if player == "ay" else "play.js"}?v={SHARED["play-ay.js" if player == "ay" else "play.js"]}"></script>' if player else ''}
 <script src="{rup}offline.js?v={OFFV}" defer></script>
 </body>
 </html>
@@ -483,7 +494,9 @@ def build_pages(C):
                        SRV + it['u'][len(ARCH):] if it['u'].startswith(ARCH) else it['u']]
             os.makedirs(os.path.join(ROOT, C.pre + 'reciter'), exist_ok=True)
             open(os.path.join(ROOT, C.pre + 'reciter', p['slug'] + '.m3u'), 'w', encoding='utf-8', newline='\n').write('\n'.join(m3) + '\n')
-            links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>']
+            # القائمة ملف ثابت لا يتحول وحده، فيبقى بجانبها رابط قائمة الأرشيف: تعمل بعد توقف السيرفر بلا تدخل (2026-12-27)
+            links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>',
+                     f'<a href="{E(x["m3u"])}" rel="nofollow">{E(P["m3u"])} (archive.org)</a>' if x.get('m3u') else '']
         body = (f'<div class="chips">{"".join(l for l in links if l)}{chips}</div>'
                 f'<h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>')
         title = C.t('recTitle', name=name + C.alt(p))
@@ -571,6 +584,7 @@ def build_pages(C):
     written += build_ayat(C)
     written += build_adhkar(C)
     written += build_prayer(C)
+    written += build_ramadan(C)
     written += build_app_sites(C)
     written += build_learn(C)
     return written
@@ -861,6 +875,26 @@ AD_CSS = ('<style>.dk{border:1px solid var(--line);background:var(--bg2);border-
           '@media(max-width:480px){.dk .a{font-size:20px}}</style>')
 RTL_L = ('ar', 'fa', 'ur', 'ps', 'he', 'ug', 'ku', 'prs')
 
+def ad_card(C, U, EN, it, hisn):
+    """بطاقة ذكر واحد: نصه كما في مصدره، وترجمته المعتمدة (أو الإنجليزية)، وتخريجه ودرجته."""
+    iid, ar, n, h, att, gr = it[0], it[1], it[2] or 1, it[3] or 0, it[4] or '', it[5] or ''
+    tr, tl = None, None
+    if not C.ar:
+        for l, D in ((C.code, U), ('en', EN)):
+            r = (D.get('it') or {}).get(iid)
+            if r and r[0]: tr, tl = r, l; break
+    rows = [f'<p class="a" lang="ar" dir="rtl">{E(ad_text(ar))}</p>']
+    if tr: rows.append(f'<p class="m" lang="{tl}" dir="{"rtl" if tl in RTL_L else "ltr"}">{E(tr[0])}</p>')
+    if h:
+        a2, g2, ml = (tr[1], tr[2], tl) if tr and (tr[1] or tr[2]) else (att, gr, 'ar')
+        meta = ' · '.join(x for x in (a2, g2) if x)
+        rows.append(f'<small lang="{ml}" dir="{"rtl" if ml in RTL_L else "ltr"}">{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(meta)}{" · " if meta else ""}'
+                    f'<a href="https://hadeethenc.com/{ml if ml != "prs" else "fa"}/browse/hadith/{h}" rel="noopener">HadeethEnc.com</a></small>')
+    else:
+        rows.append(f'<small>{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(hisn)}</small>')
+    return f'<article class="dk" id="d{E(iid)}">{"".join(rows)}</article>'
+
+
 def build_adhkar(C):
     if C.code not in ADLANGS & AD_FULL: return []
     U = {} if C.ar else ad_data(C.code)
@@ -875,25 +909,9 @@ def build_adhkar(C):
     for c in chs:
         cid, name, slug = c[0], name_of(c), AD_SLUG[c[0]]
         body = [AD_CSS]
-        for it in c[2]:
-            iid, ar, n, h, att, gr = it[0], it[1], it[2] or 1, it[3] or 0, it[4] or '', it[5] or ''
-            tr, tl = None, None
-            if not C.ar:
-                for l, D in ((C.code, U), ('en', EN)):
-                    r = (D.get('it') or {}).get(iid)
-                    if r and r[0]: tr, tl = r, l; break
-            rows = [f'<p class="a" lang="ar" dir="rtl">{E(ad_text(ar))}</p>']
-            if tr: rows.append(f'<p class="m" lang="{tl}" dir="{"rtl" if tl in RTL_L else "ltr"}">{E(tr[0])}</p>')
-            if h:
-                a2, g2, ml = (tr[1], tr[2], tl) if tr and (tr[1] or tr[2]) else (att, gr, 'ar')
-                meta = ' · '.join(x for x in (a2, g2) if x)
-                rows.append(f'<small lang="{ml}" dir="{"rtl" if ml in RTL_L else "ltr"}">{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(meta)}{" · " if meta else ""}'
-                            f'<a href="https://hadeethenc.com/{ml if ml != "prs" else "fa"}/browse/hadith/{h}" rel="noopener">HadeethEnc.com</a></small>')
-            else:
-                rows.append(f'<small>{f"<span class=\"n\">×{n}</span>" if n > 1 else ""}{E(hisn)}</small>')
-            body.append(f'<article class="dk" id="d{E(iid)}">{"".join(rows)}</article>')
+        body += [ad_card(C, U, EN, it, hisn) for it in c[2]]
         body.append(f'<p class="src">{E(src)}</p>')
-        body.append(f'<div class="chips"><a href="../adhkar.html?l={C.code}#c{cid}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+        body.append(f'<div class="chips"><a href="{"" if C.ar else "../"}../adhkar.html?l={C.code}#c{cid}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
         g = AD_GOF.get(cid, 8)
         same = [x for x in chs if AD_GOF.get(x[0], 8) == g and x is not c][:12]
         if same:
@@ -911,7 +929,7 @@ def build_adhkar(C):
         if not its: continue
         a = ''.join(f'<a href="{AD_SLUG[x[0]]}.html">{E(name_of(x))}</a>' for x in its)
         secs.append(f'<h2>{E(ad_ui(C, "adG" + str(j + 1), ""))} ({len(its)})</h2><div class="grid">{a}</div>')
-    secs.append(f'<div class="chips"><a href="../adhkar.html?l={C.code}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
+    secs.append(f'<div class="chips"><a href="{"" if C.ar else "../"}../adhkar.html?l={C.code}">{E(hT)}</a><a href="../prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a></div>')
     written.append(page(C, 'adhkar/index.html', f'{ad_t(C, "idxTitle")} | {C.P["brand"]}', ad_t(C, 'idxDesc', n=len(chs)), hT, crumbs0, ''.join(secs), E(src), langs=ADLANGS & AD_FULL))
     return written
 
@@ -927,7 +945,7 @@ def build_prayer(C):
     lead = C.P.get('ab5') or ''
     times = ' · '.join(E(T(k)) for k in ('pr_fajr', 'pr_sunrise', 'pr_dhuhr', 'pr_asrN', 'pr_maghrib', 'pr_isha') if T(k))
     feats = ''.join(f'<li>{E(T(k))}</li>' for k in ('pr_here', 'pr_search', 'pr_method', 'pr_asr', 'pr_hjL', 'pr_ntf', 'pr_pre') if T(k))
-    body = (f'<div class="chips"><a href="./?pt=1">{E(T("pr_show"))}</a></div>'
+    body = (f'<div class="chips"><a href="./?pt=1">{E(T("pr_show"))}</a>' + (f'<a href="ramadan.html">{E(ad_ui(C, "nvRam", "رمضان"))}</a>' if C.code in RAM_LANGS else '') + '</div>'
             f'<p>{times}</p>'
             f'<ul>{feats}</ul><p class="src">{E(T("pr_note"))}</p>'
             f'<h2>{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</h2><div class="chips">'
@@ -938,12 +956,90 @@ def build_prayer(C):
     return [page(C, 'prayer-times.html', f'{ad_t(C, "prTitle")} | {C.P["brand"]}', ad_t(C, 'prDesc'), h1, [(h1, 'prayer-times.html')], body, E(lead), langs=ADLANGS & PR_LANGS, extra_ld=ld)]
 
 
+# ---------- صفحة رمضان (2026-12-28) ----------
+# الإمساكية تُحسب على جهاز الزائر (prayer/ramadan.js) والصف هنا بالتاريخ وحده ليُقرأ بلا تشغيل. نصوصها في prayer/i18n_ramadan.json، وتُبنى اللغة إذا اكتملت مفاتيحها.
+# أول رمضان وعدد أيامه في تقويم أم القرى (من prayer/events.js: uqStart)؛ تُبنى الصفحة لأول رمضان لم ينته، ويزاد الجدول قبل نهايته.
+RAM_UQ = {1448: ('2027-02-08', 29), 1449: ('2028-01-28', 29), 1450: ('2029-01-16', 29), 1451: ('2030-01-05', 30), 1452: ('2030-12-26', 29), 1453: ('2031-12-16', 29)}
+RAM_I = J('prayer/i18n_ramadan.json')
+RAM_LANGS = {'ar'} | {c for c in ADLANGS & PR_LANGS if all((RAM_I.get(c) or {}).get(k, '').strip() for k in RAM_I['ar'])}
+RAM_DUA = ['176', '186', '184', '185', '116', '117']      # من حصن المسلم، ما ثبت منها (روجعت أحكامها في الدرر السنية 2026-12-27)
+RAM_CAL = {'w': ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+           'gm': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], 'g': '{d} {m}'}
+RAM_CSS = ('<style>.rn{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px 16px;text-align:center;margin:12px 0}.rn b{display:block}.rn .cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}'
+           '.rt{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}.rt label{font-size:13px;color:var(--mut)}.rt select{display:block;margin-top:2px}'
+           '.rt button,.rt select{min-height:44px;font:500 15px var(--body);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 14px;max-width:100%}.rt button{cursor:pointer}'
+           '.rt button[aria-pressed="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}.rt .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--on);color:var(--on-ink);text-decoration:none;font-weight:600}'
+           '.im{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;table-layout:fixed}.im caption{display:none}.im th,.im td{padding:7px 2px;border-bottom:1px solid var(--line)}.im thead th{font-size:13px;font-weight:600;color:var(--gold);overflow-wrap:anywhere;line-height:1.4}'
+           '.im th:first-child{width:25%;text-align:start}.im tbody th{font-weight:400}.im tbody b{font-size:16px;float:inline-start;min-width:26px}.im small{display:block;font-size:12px;line-height:1.5;color:var(--mut);overflow:hidden}.im i{font-style:normal;color:var(--gold)}'
+           '.im .k{font-weight:700}.im .on{background:color-mix(in srgb,var(--gold) 16%,transparent)}'
+           '.kh{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.kh a{display:block;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;text-decoration:none}.kh b{display:block;font-size:13px;color:var(--gold)}.kh small{display:block;color:var(--mut);font-size:12.5px}.kh .on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}'
+           '.cty{position:fixed;inset:0;z-index:9;background:#0007;display:grid;place-items:center;padding:16px}.cty[hidden],.rt [hidden]{display:none!important}.cty>div{width:min(420px,100%);max-height:80vh;display:flex;flex-direction:column;gap:10px;background:var(--bg2);border-radius:18px;padding:14px}'
+           '.cty input,.cty .here{min-height:46px;font:400 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%}.cty ul{list-style:none;margin:0;padding:0;overflow:auto}'
+           '.cty li button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;font:400 15px var(--body);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);text-align:start;cursor:pointer}.cty small{color:var(--mut)}'
+           '@media(max-width:480px){.im td{font-size:14px}.im thead th{font-size:10.5px;padding-inline:0}.im th:first-child{width:30%}.im tbody b{min-width:22px;font-size:15px}.im small{font-size:11px;overflow-wrap:anywhere;hyphens:auto}.im td{padding-inline:0}}'
+           '@media print{@page{margin:9mm}:root,:root[data-theme],:root[data-skin]{--bg:#fff;--bg2:#fff;--ink:#000;--mut:#333;--gold:#000;--line:#999;color-scheme:light}.wrap{max-width:none;padding:0}'
+           '.wrap>*:not(.imw):not(h1),.imw>*:not(table){display:none!important}h1{text-align:center;font-size:20px;margin:0}.im caption{display:table-caption;font-weight:700;padding:2px}.im th,.im td{padding:2.5px;font-size:11.5px}.im small{font-size:10px;line-height:1.35}.im small br{display:none}.im tbody b{font-size:12px}.im .on{background:none}.im tr{break-inside:avoid}}</style>')
+
+
+def build_ramadan(C):
+    if C.code not in RAM_LANGS: return []
+    I = RAM_I[C.code]
+    def T(k, **kw):
+        s = I[k]
+        for a, b in kw.items(): s = s.replace('{' + a + '}', str(b))
+        return s
+    y, (s0, ln) = next((k, v) for k, v in RAM_UQ.items() if (datetime.date.fromisoformat(v[0]) + datetime.timedelta(v[1])).isoformat() > TODAY)
+    d0 = datetime.date.fromisoformat(s0)
+    pr = lambda k, ar: ar if C.ar else C.L['t'][k]
+    cal = RAM_CAL if C.ar else DATES[C.code]
+    g = re.sub(r'^\{y\}[^{]*|[,،]?\s*(?:de )?\{y\}.*$', '', cal['g'])
+    juz, js = 'الجزء' if C.ar else C.L['m']['juz'], J('mushaf/meta.json')['juz']
+    cols = [pr('pr_fajr', 'الفجر'), pr('pr_sunrise', 'الشروق'), pr('pr_dhuhr', 'الظهر'), pr('pr_asrN', 'العصر'), pr('pr_maghrib', 'المغرب'), pr('pr_isha', 'العشاء')]
+    rows = ''
+    for i in range(30):
+        d = d0 + datetime.timedelta(i)
+        rows += (f'<tr><th scope="row"><b>{i + 1}</b><small>{E(cal["w"][(d.weekday() + 1) % 7])} <br>{E(g.replace("{d}", str(d.day)).replace("{m}", cal["gm"][d.month - 1]))}'
+                 + (f' <br><i>{E(T("im30"))}</i>' if i == 29 and ln == 29 else '') + '</small></th>' + '<td>·</td>' * 6 + '</tr>')
+    kh = ''.join(f'<a href="mushaf.html#s={a}&amp;a={b}"><b>{E(T("day"))} {i}</b><span>{E(juz)} {i}</span><small>{E(T("khPg"))} {p}</small></a>' for i, (a, b, p) in enumerate(js, 1))
+    go = f'<a class="go" id="khGo" target="_blank" rel="noopener" data-h="{SITE}khatma/" href="{SITE}khatma/?d=30&amp;n=1&amp;lang={C.code}">{E(T("khGo"))}</a>' if os.path.exists(os.path.join(ROOT, 'khatma', 'index.html')) else ''
+    tar = [p for p in pages if p['kind'] == 'tarawih']
+    ys = sorted(int(re.search(r'\d{4}', p['slug']).group()) for p in tar); a, b = ys[0], ys[-1]
+    tg = ''.join(f'<a href="reciter/{p["slug"]}.html">{E(p["name"].replace("تراويح المسجد النبوي ", "") if C.ar else C.title(p["name"].replace("تراويح المسجد النبوي ", "")))}<small>{E(C.t("nRec", n=len(p["items"])))}</small></a>'
+                 for p in sorted(tar, key=lambda p: p['slug'], reverse=True))
+    U, EN = ({} if C.ar else ad_data(C.code)), ad_data('en')
+    by = {it[0]: it for c in AD_CH for it in c[2]}
+    nf = lambda c: J(f'app/notif/{c}.json')['t']['nAfw']
+    dua = ''.join(ad_card(C, U, EN, by[i], ad_ui(C, 'adHisn', 'المصدر: حصن المسلم')) for i in RAM_DUA)
+    dua += (f'<h3>{E(T("afwH"))}</h3><article class="dk" id="afw"><p class="a" lang="ar" dir="rtl">{E(nf("ar"))}</p>' + ('' if C.ar else f'<p class="m">{E(nf(C.code))}</p>')
+            + '<small lang="ar" dir="rtl">رواه الترمذي وابن ماجه · صحيح</small></article>')
+    cfg = {'lang': C.code, 'loc': 'ar' if C.ar else C.L['loc'], 'up': '' if C.ar else '../', 'y': y, 'w': cal['w'], 'gm': cal['gm'], 'g': g, 'juz': juz, 'j': js,
+           't': {**{k: I[k] for k in ('h1', 'day', 'im30', 'before', 'today', 'toIftar', 'toFajr', 'khPg')}, 'here': pr('pr_here', 'موقعي الحالي'), 'none': pr('pr_none', 'لا نتائج'), 'locFail': pr('pr_locFail', 'تعذّر تحديد موقعك')}}
+    up, v = cfg['up'], lambda f: hashlib.md5(open(os.path.join(ROOT, f), 'rb').read()).hexdigest()[:8]
+    body = (RAM_CSS + '<p class="rn" id="ramN" hidden></p>'
+            f'<div class="chips"><a href="#im">{E(T("imH"))}</a><a href="#kh">{E(T("khH"))}</a><a href="#tar">{E(C.P["kTarawih"])}</a><a href="#dh">{E(T("dhH"))}</a></div>'
+            f'<section class="imw" id="im"><h2>{E(T("imH"))}</h2>'
+            f'<div class="rt"><button type="button" id="imCb" aria-haspopup="dialog">{E(pr("pr_city", "المدينة"))}: <b id="imC"></b></button><label>{E(T("start"))}<select id="imS"></select></label><button type="button" id="imPr">{E(T("print"))}</button></div>'
+            f'<p>{E(T("imNote"))}</p>'
+            f'<table class="im"><caption id="imP"></caption><thead><tr><th scope="col">{E(T("day"))}</th>' + ''.join(f'<th scope="col">{E(x)}</th>' for x in cols) + f'</tr></thead><tbody id="imB">{rows}</tbody></table>'
+            f'<p class="src">{E(T("calNote"))} {E(pr("pr_note", "تُحسب الأوقات على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم مسجدك."))}</p></section>'
+            f'<h2 id="kh">{E(T("khH"))}</h2><p>{E(T("khLead"))}</p><div class="rt" id="khN" role="group" aria-label="{E(T("khN"))}"><span>{E(T("khN"))}:</span>'
+            + ''.join(f'<button type="button" value="{i}" aria-pressed="{"true" if i == 1 else "false"}">{i}</button>' for i in (1, 2, 3)) + f'{go}</div><div class="kh" id="khB">{kh}</div><p class="src">{E(T("kh29"))}</p>'
+            f'<h2 id="tar">{E(C.P["kTarawih"])}</h2><p>{E(T("tarLead", a=a, b=b))}</p><div class="grid">{tg}</div>'
+            f'<h2 id="dh">{E(T("dhH"))}</h2>{AD_CSS}{dua}<div class="chips"><a href="{ad_home(C, "", up)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a><a href="prayer-times.html">{E(pr("pr_h", "أوقات الصلاة"))}</a></div>'
+            f'<div class="cty" id="cty" hidden><div role="dialog" aria-modal="true" aria-label="{E(pr("pr_city", "المدينة"))}"><input type="search" autocomplete="off" placeholder="{E(pr("pr_search", "ابحث عن مدينتك"))}" aria-label="{E(pr("pr_search", "ابحث عن مدينتك"))}">'
+            f'<button type="button" class="here"><span>{E(cfg["t"]["here"])}</span></button><ul></ul></div></div>'
+            f'<script>window.RAM={json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
+            + ''.join(f'<script src="{up}prayer/{f}?v={v("prayer/" + f)}"></script>' for f in ('core.js', 'events.js', 'ramadan.js')))
+    h1 = T('h1', y=y)
+    return [page(C, 'ramadan.html', f'{T("title", y=y, g=d0.year)} | {C.P["brand"]}', T('desc', y=y, a=a, b=b), h1, [(h1, 'ramadan.html')], body, E(T('lead')), langs=RAM_LANGS)]
+
+
 # ---------- صفحات تعريفية لمواقع التطبيقات ودروس الوضوء والصلاة (2026-12-24) ----------
 # كل النصوص من ملفات التطبيقات المعتمدة نفسها (kids/i18n وsalah/content وmaani/i18n وi18n/apps.json)، وما زاد عليها في i18n/apps_pages.json.
 APPS_J = J('i18n/apps.json')
 APP_TX = J('i18n/apps_pages.json')
-APP_SITES = ('kids', 'maani', 'salah', 'basir')
-APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png'}
+APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'khatma', 'hifz')
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png'}
 SALAH_DH = J('salah/content/dhikr.json')
 LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
 APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
@@ -968,6 +1064,10 @@ def build_app_sites(C):
     ul = lambda xs: '<ul>' + ''.join(f'<li>{E(x)}</li>' for x in xs if x) + '</ul>'
     basir = next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')
     sur = ''.join(f'<a href="../surah/{n}.html">{E(C.surah(n))}</a>' for n in [1] + list(range(78, 115)))
+    Z, SD = STN_T.get(C.code) or STN_T['en'], J('stations/data/stations.json')['st']   # محطات ترتيل (2026-12-28)
+    sl = lambda i: f'{SITE}stations/?lang={C.code}#{i}'
+    Q = J(f'khatma/i18n/{C.code}.json'); W, qc = Q['t'], C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')   # ختمة ترتيل (2026-12-28)
+    HZ = J(f'hifz/i18n/{C.code}.json'); H = HZ['t']   # حفظ ومراجعة (2026-12-28)
     langs = ' · '.join(E(t['native']) for t in J('maani/data/app.json')['translations'])
     D = {
         'kids': (K['app'], K['app'], A['kids'], K['about_text'],
@@ -981,6 +1081,13 @@ def build_app_sites(C):
                   + ''.join(f'<p>{E(x)}</p>' for x in M['about_body'].split('\n\n')[:3])),
         'basir': (basir, f'{basir}: {A["basir"]}', A['basir'], X['b1'],
                   f'<p>{E(X["b2"])}</p>' + f'<p>{E(X["free"])}</p>'),
+        'stations': (Z['title'], f'{Z["title"]}: ' + (C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')).join(Z[k] for k in ('tarawih', 'mushaf', 'juz', 'ruqya')), Z['tag'], Z['src'],
+                     f'<h2>{E(Z["st"])}</h2><ul>' + ''.join(f'<li><a href="{sl(k)}">{E(Z[k])}</a><br>{E(Z[k + "D"])}</li>' for k in ('tarawih', 'mushaf', 'juz', 'ruqya', 'maani')) + '</ul>'
+                     f'<h2>{E(Z["rec"])}</h2><div class="chips">' + ''.join(f'<a href="{sl(s["id"])}">{E(C.who(s["r"]))}</a>' for s in SD if s.get('r')) + '</div>'),
+        'khatma': (W['app'], W['app'], W['tagline'], W['privacy'],
+                   ul([W['days'], W['today'] + ': ' + W['read'] + qc + W['listen'], W['spread'], W['cal'] + ': ' + W['cal_h'] + qc + W['cal_g']]) + f'<h2>{E(W["reciter"])}</h2>' + ul(Q['r'])),
+        'hifz': (H['app'], H['app'], H['tagline'], H['intro'],
+                 ul([H['rep'], H['lv'], H['rev'], H['keep'], H['move'], H['privacy']]) + f'<h2>{E(H["reciter"])}</h2>' + ul(HZ['r'])),
     }
     for k in APP_SITES:
         name, title, lead, about, body = D[k]
@@ -990,7 +1097,7 @@ def build_app_sites(C):
         html_ = (APP_CSS + f'<div class="ap"><img src="/app/logos/{k}.png" width="80" height="80" alt=""><a href="{E(url)}">{E(X["open"])}</a></div><p>{E(about)}</p>{body}'
                  f'<h2>{E(A["title"])}</h2><div class="chips">' + ''.join(f'<a href="../{o}/">{E(D[o][0])}</a>' for o in APP_SITES if o != k) + '</div>')
         img = APP_IMG.get(k) if os.path.exists(os.path.join(ROOT, APP_IMG.get(k, '-'))) else None
-        out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
+        out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।۔።' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
     return out
 
 
@@ -1028,7 +1135,7 @@ def build_learn(C):
 
 
 # ---------- نسخة الموقع والمصحف لكل لغة (من index.html و mushaf.html في الجذر) ----------
-LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'index.html', './'}
+LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'ramadan.html', 'index.html', './'}
 
 
 def set_block(s, name, content, anchor):
@@ -1062,12 +1169,14 @@ def seo_block(C, home_desc):
     if C.code in ADLANGS:   # 2026-12-22: روابط الأذكار والمواقيت والآيات المشهورة
         more = f'<p><a href="{ad_home(C, pre, SITE)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a>'
         if C.code in PR_LANGS: more += f' · <a href="{pre}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
+        if C.code in RAM_LANGS: more += f' · <a href="{pre}ramadan.html">{E(ad_ui(C, "nvRam", "رمضان"))}</a>'
         if C.code in AYLANGS: more += f' · <a href="{pre}ayat.html">{E(ay_t(C, "nav"))}</a>'
         more += '</p>'
     # تطبيقات ترتيل ومواقعها (2026-12-24): من i18n/apps.json، الاسم العربي للعربية والإنجليزي لغيرها
     AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
     more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
-             + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel') + '</p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
+             + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel')
+             + f' · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
@@ -1138,6 +1247,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     s = s.replace('<script>', f'<script src="../i18n/{code}.js?v={ver}"></script>\n<script>', 1)
     s = bake(s, L['t'] if fname == 'index.html' else L['m'])
     s = s.replace(' alt="ترتيل"', f' alt="{E(L["p"]["brand"])}"')
+    if fname == 'mushaf.html': s = re.sub(r'(<h1 id="seoH"[^>]*>)[^<]*', lambda m: m.group(1) + E(title.split(' | ')[0]), s, count=1)   # 2026-12-28
     if fname == 'index.html':                    # JSON-LD مترجم
         P = L['p']
         def ld(m):
@@ -1153,7 +1263,8 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
 def app_names(C):
     """أسماء المواقع بلغة الصفحة من نصوصها نفسها (مجلد «المواقع» في القنوات)."""
     return {'kids': J(f'kids/i18n/{C.code}.json')['app'], 'maani': J(f'maani/i18n/{C.code}.json')['s']['app_name'], 'salah': salah_c(C)['ui']['app'],
-            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir')}
+            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app']}
+STN_T = J('stations/strings.json')
 DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
 def write_lang_js(C):
     L = C.L
@@ -1200,9 +1311,9 @@ for code in ALL:
     C = Ctx(code)
     written = build_pages(C)
     fixed = list(FIXED)
-    if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly')]
+    if C.ar: fixed += [('privacy.html', '0.2', 'yearly'), ('terms.html', '0.2', 'yearly'), ('trust.html', '0.3', 'monthly'), ('embed.html', '0.5', 'monthly'), ('developers.html', '0.5', 'monthly')]
     # مواقع التطبيقات وصفحتها (2026-12-24): صفحة واحدة لكل اللغات، فتُذكر في خريطة العربية وحدها
-    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in ('kids', 'maani', 'salah', 'basir')]
+    if C.ar: fixed += [('apps.html', '0.6', 'monthly')] + [(a + '/', '0.7', 'monthly') for a in APP_SITES]
     else:
         write_lang_js(C); P = dict(C.L['p'])
         if code in ADLANGS: P['homeDesc'] = P['homeDesc'].rstrip() + ' ' + ADI[code]['homeX']   # 2026-12-22

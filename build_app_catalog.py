@@ -170,3 +170,5 @@ def build_i18n():
 if __name__ == "__main__":
     main()
     build_i18n()
+    import build_open_data  # البيانات المفتوحة data/v1 من الفهرس نفسه (2026-12-28)
+    build_open_data.main()

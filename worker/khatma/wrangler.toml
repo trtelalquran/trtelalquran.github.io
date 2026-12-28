@@ -1,0 +1,14 @@
+# الختمة الجماعية أُلغيت (2026-12-28)، انظر index.js. يُنشر من .github/workflows/khatma-worker.yml
+name = "trtel-khatma"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Khatma"]
+
+# يحذف الكائنات وبياناتها
+[[migrations]]
+tag = "v2"
+deleted_classes = ["Khatma"]

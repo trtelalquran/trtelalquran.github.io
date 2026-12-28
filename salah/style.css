@@ -138,6 +138,11 @@ details.book details.ex summary { font-weight: 600; color: var(--muted); padding
 .say { position: relative; }
 .say .play { float: left; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; font-size: 15px; margin: 4px 12px 4px 0; cursor: pointer; }
 .say .play.on { background: var(--gold); }
+/* سماع شرح الخطوة: زر بلغة المستخدم وزر بالعربية */
+.voice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.play.v { min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1px solid var(--brand); background: var(--soft); color: var(--brand); font: inherit; font-weight: 600; cursor: pointer; }
+.play.v i { font-style: normal; font-size: .8em; margin-inline-end: 4px; }
+.play.v.on { background: var(--gold); color: #fff; border-color: var(--gold); }
 .about small { color: var(--muted); }
 .say .lines, .say .ln { clear: both; }
 .say .play.sm { width: 32px; height: 32px; font-size: 12px; background: var(--soft); color: var(--brand); border: 1px solid var(--brand); }
@@ -360,16 +365,18 @@ svg.mo .mo-end { animation: mo-end .5s ease-out var(--d) backwards; }
   .nav { justify-content: center; } .nav .btn { flex: 0 1 320px; } .nav .btn.ghost { flex: 0 1 200px; }
   .sheet-box { border-radius: 26px; margin-bottom: 24px; max-width: 520px; }
   .lesson .fig svg, .done-view .fig svg { width: min(46vw, 400px); height: min(46vw, 400px); }
+  .lesson { min-height: calc(100vh - 112px); }
   .lesson h3 { font-size: 1.5em; }
 }
 /* الخطوة بعمودين حين يتسع العرض (تابلت بالعرض، جوال بالعرض، سطح المكتب): الرسمة ثابتة في جهة، والشرح والذكر في الجهة الأخرى */
 @media (min-width: 700px) and (orientation: landscape), (min-width: 1000px) {
-  .lesson { display: grid; grid-template-columns: minmax(240px, 42%) 1fr; grid-template-rows: auto auto repeat(30, auto) 1fr auto; column-gap: 32px; align-content: start; }
+  /* الرسمة تكبر حتى نصف العرض تقريبًا، وتصغر مع ارتفاع الشاشة فلا تخرج عنها (طلب المالك 2026-12-27) */
+  .lesson { display: grid; grid-template-columns: clamp(240px, calc(100vh - 254px), 54%) minmax(0, 1fr); grid-template-rows: auto auto repeat(30, auto) 1fr auto; column-gap: 32px; align-content: start; }
   .lesson > * { grid-column: 2; min-width: 0; }
   .lesson > .progress { grid-column: 1 / -1; grid-row: 1; } .lesson > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .lesson > .fig { grid-column: 1; grid-row: 3 / 34; align-self: start; position: sticky; top: 72px; margin-top: 10px; }
   .lesson > .nav { grid-column: 1 / -1; grid-row: 34; }
-  .lesson .fig svg { width: 100%; height: auto; max-width: 440px; max-height: calc(100vh - 220px); aspect-ratio: 1; }
+  .lesson .fig svg { width: 100%; height: auto; max-width: none; max-height: none; aspect-ratio: 1; }
   .lesson.nofig { grid-template-columns: minmax(0, 760px); justify-content: center; } .lesson.nofig > * { grid-column: 1; }
 }
 @media (min-width: 700px) and (max-height: 520px) { .lesson > .fig { margin-top: 0; padding: 6px; } .lesson .fig svg { max-height: none; height: calc(100vh - 215px); width: auto; } .card, .card.wide { min-height: 0; } }
