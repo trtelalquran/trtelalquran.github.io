@@ -13,10 +13,18 @@ class_name = "Channel"
 name = "WIRD"
 class_name = "Wird"
 
+[[durable_objects.bindings]]
+name = "DAILY"
+class_name = "Daily"
+
 # SQLite: المتاح في الخطة المجانية
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Channel", "Wird"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Daily"]
 
 # لا سجل للطلبات: الرسائل لا تُحفظ في أي مكان
 [observability]
