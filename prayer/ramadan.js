@@ -61,19 +61,25 @@
   const wd = d => R.w[new Date(d * DAY).getUTCDay()];
   const iso = d => new Date(d * DAY).toISOString().slice(0, 10);
 
-  function draw() {
-    const c = city(), s = start(), t = today(), L = len(hy), H = is24();
+  /* أيام الشهر بمواقيتها: للجدول وصيغ الطباعة وبطاقة المشاركة (ramadan_cal.js) */
+  function now() {
+    const c = city(), s = start(), H = is24();
     const pl = { lat: c.lat, lng: c.lng, ramadan: true, method: P && P.method && C.METHODS[P.method] ? P.method : (C.BY_CC[c.cc] || 'mwl'),
       hanafi: P && P.asr === 'hanafi' || (!P || !P.asr || P.asr === 'auto') && !!C.HANAFI_CC[c.cc] };
     let f; try { f = new Intl.DateTimeFormat((AR ? 'ar' : R.loc) + '-u-nu-latn', { timeZone: c.tz, hour: H ? '2-digit' : 'numeric', minute: '2-digit', hourCycle: H ? 'h23' : 'h12' }); } catch (e) { f = null; }
     const tm = ms => isNaN(ms) ? '–' : !f ? '' : f.formatToParts(new Date(ms)).filter(x => x.type !== 'dayPeriod').map(x => x.value).join('').replace(/[^\d:.٫h]/g, '').trim();
-    let h = '';
+    const days = [];
     for (let i = 0; i < 30; i++) {
       const d = s + i, u = new Date(d * DAY), T = C.times(pl, u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate());
-      h += '<tr' + (d === t ? ' class="on" aria-current="date"' : '') + '><th scope="row"><b>' + (i + 1) + '</b><small>' + esc(wd(d)) + ' <br>' + esc(dm(d)) + (i === 29 && L === 29 ? ' <br><i>' + esc(R.t.im30) + '</i>' : '') + '</small></th>' +
-        KEYS.map(k => '<td' + (k === 'fajr' || k === 'maghrib' ? ' class="k"' : '') + '>' + tm(T[k]) + '</td>').join('') + '</tr>';
+      days.push({ n: i + 1, d, w: wd(d), wi: u.getUTCDay(), g: dm(d), y: u.getUTCFullYear(), t: KEYS.map(k => tm(T[k])) });
     }
-    $('imB').innerHTML = h;
+    return { y: hy, len: len(hy), start: s, city: cname(c), gy: days[29].y, days };
+  }
+
+  function draw() {
+    const c = city(), t = today(), M = now(), s = M.start, L = M.len;
+    $('imB').innerHTML = M.days.map((x, i) => '<tr' + (x.d === t ? ' class="on" aria-current="date"' : '') + '><th scope="row"><button type="button" class="shd" value="' + x.n + '" aria-label="' + esc(R.t.share + ' ' + R.t.day + ' ' + x.n) + '"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><b>' + x.n + '</b><small>' + esc(x.w) + ' <br>' + esc(x.g) + (i === 29 && L === 29 ? ' <br><i>' + esc(R.t.im30) + '</i>' : '') + '</small></th>' +
+      x.t.map((v, k) => '<td' + (k === 0 || k === 4 ? ' class="k"' : '') + '>' + v + '</td>').join('') + '</tr>').join('');
     $('imC').textContent = cname(c); $('imP').textContent = cname(c) + ' · trtel.vip';
     if (hy !== R.y) document.querySelector('h1').textContent = R.t.h1.replace('{y}', hy);
     const b = uq(hy); $('imS').innerHTML = [-2, -1, 0, 1, 2].map(x => '<option value="' + (b + x) + '"' + (b + x === s ? ' selected' : '') + '>' + esc(wd(b + x) + ' ' + dm(b + x)) + '</option>').join('');
@@ -154,7 +160,13 @@
     const s = seen(hy); if (v !== (s == null ? uq(hy) : s) || (P && +P.hijri)) own.s[hy] = v;
     write('trtel:ram', own); draw();
   };
-  const pr = $('imPr'); if (window.TrtelNative) pr.hidden = true; else pr.onclick = () => print();
+  /* صيغ الطباعة وبطاقات المشاركة في ملف يُحمَّل عند أول ضغطة. الطباعة لا تعمل داخل التطبيق فتُخفى صيغها فيه */
+  R.now = now;
+  let cal = null;
+  const need = () => cal || (cal = new Promise((ok, no) => { const x = document.createElement('script'); x.src = R.up + 'prayer/ramadan_cal.js?v=' + R.cv; x.onload = () => ok(window.RamCal); x.onerror = () => { cal = null; no(); }; document.head.appendChild(x); }));
+  if (window.TrtelNative) $('imF').hidden = true; else $('imF').onclick = e => { const b = e.target.closest('button'); if (b) need().then(x => x.open(b.value)).catch(() => {}); };
+  $('imB').onclick = e => { const h = e.target.closest('th'), b = h && h.querySelector('.shd'); if (b) need().then(x => x.share(+b.value)).catch(() => {}); };
+  $('imSh').onclick = () => { const n = today() - start() + 1; need().then(x => x.share(n >= 1 && n <= 30 ? n : 1)).catch(() => {}); };
 
   function init() { pickYear(); draw(); }
   init();

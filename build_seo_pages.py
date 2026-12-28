@@ -966,6 +966,13 @@ RAM_DUA = ['176', '186', '184', '185', '116', '117']      # من حصن المس
 # رابط الصفحة في المواقيت مخفي إلا من 10 شعبان إلى آخر رمضان (مثل index.html، 2026-12-29)
 RAM_SHOW = ("<script>try{let p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value,m=g('month');"
             "if(m===9||m===8&&g('day')>=10)document.querySelector('[data-ram]').hidden=false}catch(e){}</script>")
+# أحاديث الصفحة بأقسامها (hadith/ram، من HadeethEnc بشرحها) وآيات كل قسم [السورة، من، إلى] (2026-12-29)
+RAM_SEC = [('sF', [[2, 183, 183], [2, 184, 184], [2, 185, 185]], '10107 4196 3546 3738 6179 3591 2753'), ('sS', [[2, 186, 186], [2, 187, 187]], '4498 4457 4438 6185 6271 4525 66270 4520'),
+           ('sQ', [[17, 79, 79], [25, 64, 64], [32, 16, 17], [51, 17, 18], [73, 1, 6]], '65512 11259 10412 3236 5520 4541'), ('sT', [[97, 1, 5], [44, 3, 4]], '4944 3755 4540 4202 4495')]
+# بطاقة كل يوم: حديث إن كان له ترجمة معتمدة باللغة، وإلا فالآية المذكورة معه؛ والآيات كاملة دائمًا
+RAM_DAYS = [('10107', '2:184'), '2:183', ('4196', '3:133'), '2:185', ('4498', '16:114'), '51:17-18', ('4438', '2:172'), '2:186', ('3738', '52:17'), '39:10',
+            ('4525', '64:16'), '17:9', ('6179', '2:261'), '2:274', ('3591', '11:114'), '40:60', ('10412', '73:6'), '32:16-17', ('5799', '7:199'), ('4944', '25:64'),
+            ('4540', '76:26'), '17:79', ('3755', '39:9'), '44:3', ('3236', '50:40'), '39:53', ('4202', '17:78'), ('4520', '2:43'), '97:1-5', '87:14-15']
 RAM_CAL = {'w': ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
            'gm': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], 'g': '{d} {m}'}
 RAM_CSS = ('<style>.rn{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px 16px;text-align:center;margin:12px 0}.rn b{display:block}.rn .cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}'
@@ -974,14 +981,77 @@ RAM_CSS = ('<style>.rn{border:1px solid var(--line);background:var(--bg2);border
            '.rt button[aria-pressed="true"]{background:var(--on);color:var(--on-ink);border-color:var(--on)}.rt .go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--on);color:var(--on-ink);text-decoration:none;font-weight:600}'
            '.im{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;table-layout:fixed}.im caption{display:none}.im th,.im td{padding:7px 2px;border-bottom:1px solid var(--line)}.im thead th{font-size:13px;font-weight:600;color:var(--gold);overflow-wrap:anywhere;line-height:1.4}'
            '.im th:first-child{width:25%;text-align:start}.im tbody th{font-weight:400}.im tbody b{font-size:16px;float:inline-start;min-width:26px}.im small{display:block;font-size:12px;line-height:1.5;color:var(--mut);overflow:hidden}.im i{font-style:normal;color:var(--gold)}'
+           '.rt .pri{background:var(--on);color:var(--on-ink);border-color:var(--on);font-weight:600}.fm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}.fm button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;font:400 13px/1.5 var(--body);color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:16px;cursor:pointer;text-align:center}.fm button:hover{border-color:var(--gold)}.fm svg{width:52px;height:52px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.fm b{font-size:15.5px;color:var(--ink)}'
+           '.im tbody th{cursor:pointer}.shd{float:inline-end;width:26px;height:40px;padding:4px;margin:0;background:none;border:0;cursor:pointer}.shd svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.8}.dk details{margin:6px 0}.dk summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:32px}.dk details p,.dk details li{font-size:15px;line-height:1.8}'
            '.im .k{font-weight:700}.im .on{background:color-mix(in srgb,var(--gold) 16%,transparent)}'
            '.kh{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.kh a{display:block;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;text-decoration:none}.kh b{display:block;font-size:13px;color:var(--gold)}.kh small{display:block;color:var(--mut);font-size:12.5px}.kh .on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}'
            '.cty{position:fixed;inset:0;z-index:9;background:#0007;display:grid;place-items:center;padding:16px}.cty[hidden],.rt [hidden]{display:none!important}.cty>div{width:min(420px,100%);max-height:80vh;display:flex;flex-direction:column;gap:10px;background:var(--bg2);border-radius:18px;padding:14px}'
            '.cty input,.cty .here{min-height:46px;font:400 16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 12px;width:100%}.cty ul{list-style:none;margin:0;padding:0;overflow:auto}'
            '.cty li button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;font:400 15px var(--body);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);text-align:start;cursor:pointer}.cty small{color:var(--mut)}'
-           '@media(max-width:480px){.im td{font-size:14px}.im thead th{font-size:10.5px;padding-inline:0}.im th:first-child{width:30%}.im tbody b{min-width:22px;font-size:15px}.im small{font-size:11px;overflow-wrap:anywhere;hyphens:auto}.im td{padding-inline:0}}'
-           '@media print{@page{margin:9mm}:root,:root[data-theme],:root[data-skin]{--bg:#fff;--bg2:#fff;--ink:#000;--mut:#333;--gold:#000;--line:#999;color-scheme:light}.wrap{max-width:none;padding:0}'
-           '.wrap>*:not(.imw):not(h1),.imw>*:not(table){display:none!important}h1{text-align:center;font-size:20px;margin:0}.im caption{display:table-caption;font-weight:700;padding:2px}.im th,.im td{padding:2.5px;font-size:11.5px}.im small{font-size:10px;line-height:1.35}.im small br{display:none}.im tbody b{font-size:12px}.im .on{background:none}.im tr{break-inside:avoid}}</style>')
+           '@media(max-width:480px){.im td{font-size:14px}.im thead th{font-size:10.5px;padding-inline:0}.im th:first-child{width:33%}.im tbody b{min-width:18px;font-size:15px}.im small{font-size:11px;overflow-wrap:anywhere;hyphens:auto}.im td{padding-inline:0}}'
+           '</style>')
+
+
+def ram_had(code):
+    p = os.path.join(ROOT, f'hadith/ram/{code}.json')
+    return {h[0]: h for h in json.load(open(p, encoding='utf-8'))['h']} if os.path.exists(p) else {}
+
+
+def ram_mean(C, s, a, b, tf=False):
+    """معنى الآيات: المختصر في التفسير بالعربية، وترجمة المعاني المعتمدة بغيرها (أو المختصر المترجم إن طُلب tf)."""
+    out, seen = [], set()
+    if C.ar:
+        t = J(f'mushaf/t/{s}.json')
+        for k in range(a, b + 1):
+            x = t[k - 1]
+            a0, a1, x = x if isinstance(x, list) else (k, k, x)
+            if (a0, a1) not in seen: seen.add((a0, a1)); out.append(x.replace('_', ''))
+        return out
+    key = C.L['tf'] if tf else (C.L['tr'] or C.L['tf'])
+    if not key: return []
+    t = TRF(key, s)
+    for k in range(a, b + 1):
+        x = t[k - 1]
+        if isinstance(x, int): x = t[x - 1]
+        x = re.sub(r'\[\d+\]', '', x[0] if isinstance(x, list) else x)      # أرقام الحواشي بلا حواشيها
+        if x not in out: out.append(x)
+    return out
+
+
+def ram_ref(C, s, a, b):
+    return (C.snames[s - 1] + ': ' if C.ar else C.surah(s) + ' ') + (str(a) if a == b else f'{a}-{b}')
+
+
+def ram_days(C):
+    H, out = ram_had(C.code), []
+    for x in RAM_DAYS:
+        hid, q = x if isinstance(x, tuple) else (None, x)
+        if hid in H:
+            h = H[hid]; t = h[1].replace('\r', '').strip(); g = f'{h[2]} · {h[3]}'
+            out.append({'k': 'h', 'a': t, 'm': re.sub(r'\s*\n\s*', ' ', h[4]), 'r': g, 's': 'HadeethEnc.com'} if C.ar else {'k': 'h', 'a': '', 'm': t, 'r': g, 's': 'HadeethEnc.com'})
+            continue
+        s, v = q.split(':'); s = int(s); a, b = (int(z) for z in (v.split('-') * 2)[:2])
+        out.append({'k': 'q', 'a': ' '.join(imlaei(s)[a - 1:b]), 'm': ' '.join(ram_mean(C, s, a, b)), 'r': f'[{ram_ref(C, s, a, b)}]', 's': 'Tanzil.net · ' + ('tafsir.net' if C.ar else 'QuranEnc.com')})
+    return out
+
+
+def ram_sections(C, T):
+    """آيات وأحاديث كل قسم مع معانيها وشرحها، كلها منقولة من مصادرها. ما لا ترجمة له يظهر بالعربية والإنجليزية."""
+    H, AR_, EN_, out = ram_had(C.code), ram_had('ar'), ram_had('en'), ''
+    tdir = 'rtl' if C.ar else TRIDX.get(C.L['tr'] or C.L['tf'] or '', {}).get('direction', C.dir)
+    for k, vs, hs in RAM_SEC:
+        out += f'<h3>{E(T(k))}</h3>'
+        for s, a, b in vs:
+            ex = [] if C.ar or not C.L['tr'] else ram_mean(C, s, a, b, True)
+            out += (f'<article class="dk"><p class="a" lang="ar" dir="rtl">' + ' '.join(f'﴿{E(imlaei(s)[n - 1])}﴾' for n in range(a, b + 1)) + f'</p><p class="m" dir="{tdir}">{E(" ".join(ram_mean(C, s, a, b)))}</p>'
+                    + (f'<details><summary>{E(T("expl"))}</summary><p dir="{tdir}">{E(" ".join(ex))}</p></details>' if ex else '') + f'<small><a href="mushaf.html#s={s}&amp;a={a}">{E(ram_ref(C, s, a, b))}</a></small></article>')
+        for i in hs.split():
+            h, l = (H[i], C.code) if i in H else (EN_[i], 'en') if i in EN_ else (AR_[i], 'ar')
+            dr = f' lang="{l}" dir="{"rtl" if l in RTL_L else "ltr"}"'
+            out += (f'<article class="dk">' + (f'<p class="a" lang="ar" dir="rtl">{E(AR_[i][1])}</p>') + ('' if l == 'ar' else f'<p class="m"{dr}>{E(h[1])}</p>')
+                    + f'<details><summary>{E(T("expl"))}</summary><div{dr}>' + ''.join(f'<p>{E(p)}</p>' for p in h[4].split('\n') if p.strip()) + (f'<b>{E(T("ben"))}</b><ul>' + ''.join(f'<li>{E(x)}</li>' for x in h[5]) + '</ul>' if h[5] else '') + '</div></details>'
+                    + f'<small{dr}>{E(h[2])} · {E(h[3])} · <a href="https://hadeethenc.com/{l}/browse/hadith/{i}" rel="noopener">HadeethEnc.com</a></small>' + (f'<small>{E(T("enFb"))}</small>' if l == 'en' and C.code != 'en' else '') + '</article>')
+    return out
 
 
 def build_ramadan(C):
@@ -1005,25 +1075,34 @@ def build_ramadan(C):
                  + (f' <br><i>{E(T("im30"))}</i>' if i == 29 and ln == 29 else '') + '</small></th>' + '<td>·</td>' * 6 + '</tr>')
     kh = ''.join(f'<a href="mushaf.html#s={a}&amp;a={b}"><b>{E(T("day"))} {i}</b><span>{E(juz)} {i}</span><small>{E(T("khPg"))} {p}</small></a>' for i, (a, b, p) in enumerate(js, 1))
     go = f'<a class="go" id="khGo" target="_blank" rel="noopener" data-h="{SITE}khatma/" href="{SITE}khatma/?d=30&amp;n=1&amp;lang={C.code}">{E(T("khGo"))}</a>' if os.path.exists(os.path.join(ROOT, 'khatma', 'index.html')) else ''
+    os.makedirs(os.path.join(ROOT, 'prayer/ram'), exist_ok=True)
+    dj = json.dumps({'d': ram_days(C)}, ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(ROOT, f'prayer/ram/{C.code}.json'), 'w', encoding='utf-8') as f: f.write(dj)
+    fmts = ''.join(f'<button type="button" value="{v}"><svg viewBox="0 0 60 60"><path d="{p}"/></svg><b>{E(T(k))}</b><small>{E(T(k + "D"))}</small></button>' for v, k, p in (
+        ('month', 'fMonth', 'M12 4h36v52H12zM12 16h36M18 23h24M18 29h24M18 35h24M18 41h24M18 47h24M28 10h4'), ('day', 'fDay', 'M30 12c-6-5-16-5-24-3v40c8-2 18-2 24 3 6-5 16-5 24-3V9c-8-2-18-2-24 3zv40M12 20h11M12 27h11M37 20h11M37 27h11M37 34h7'),
+        ('pocket', 'fPock', 'M8 6h20v22H8zM32 6h20v22H32zM8 32h20v22H8zM32 32h20v22H32zM12 14h12M36 14h12M12 40h12M36 40h12M12 20h12M36 20h12M12 46h12M36 46h12')))
     U, EN = ({} if C.ar else ad_data(C.code)), ad_data('en')
     by = {it[0]: it for c in AD_CH for it in c[2]}
     nf = lambda c: J(f'app/notif/{c}.json')['t']['nAfw']
     dua = ''.join(ad_card(C, U, EN, by[i], ad_ui(C, 'adHisn', 'المصدر: حصن المسلم')) for i in RAM_DUA)
     dua += (f'<h3>{E(T("afwH"))}</h3><article class="dk" id="afw"><p class="a" lang="ar" dir="rtl">{E(nf("ar"))}</p>' + ('' if C.ar else f'<p class="m">{E(nf(C.code))}</p>')
             + '<small lang="ar" dir="rtl">رواه الترمذي وابن ماجه · صحيح</small></article>')
-    cfg = {'lang': C.code, 'loc': 'ar' if C.ar else C.L['loc'], 'up': '' if C.ar else '../', 'y': y, 'w': cal['w'], 'gm': cal['gm'], 'g': g, 'juz': juz, 'j': js,
-           't': {**{k: I[k] for k in ('h1', 'day', 'im30', 'before', 'today', 'toIftar', 'toFajr', 'khPg')}, 'here': pr('pr_here', 'موقعي الحالي'), 'none': pr('pr_none', 'لا نتائج'), 'locFail': pr('pr_locFail', 'تعذّر تحديد موقعك')}}
+    cfg = {'lang': C.code, 'loc': 'ar' if C.ar else C.L['loc'], 'up': '' if C.ar else '../', 'y': y, 'w': cal['w'], 'gm': cal['gm'], 'g': g, 'juz': juz, 'j': js, 'cols': cols, 'v183': imlaei(2)[182],
+           'dv': hashlib.md5(dj.encode()).hexdigest()[:8], 'cv': hashlib.md5(open(os.path.join(ROOT, 'prayer/ramadan_cal.js'), 'rb').read()).hexdigest()[:8],
+           't': {**{k: I[k] for k in ('h1', 'day', 'im30', 'before', 'today', 'toIftar', 'toFajr', 'khPg', 'imH', 'fMonth', 'fDay', 'fPock', 'per', 'color', 'ink', 'paper', 'doPrint', 'close', 'share', 'sNight', 'sDay', 'dayOf', 'dV', 'dH', 'sFast', 'sIft', 'todo', 'note', 'vary')}, 'td': [I[f'td{i}'] for i in (8, 2, 1, 3, 4, 5, 6, 7)], 'here': pr('pr_here', 'موقعي الحالي'), 'none': pr('pr_none', 'لا نتائج'), 'locFail': pr('pr_locFail', 'تعذّر تحديد موقعك')}}
     up, v = cfg['up'], lambda f: hashlib.md5(open(os.path.join(ROOT, f), 'rb').read()).hexdigest()[:8]
     body = (RAM_CSS + '<p class="rn" id="ramN" hidden></p>'
-            f'<div class="chips"><a href="#im">{E(T("imH"))}</a><a href="#kh">{E(T("khH"))}</a><a href="#dh">{E(T("dhH"))}</a></div>'
+            f'<div class="chips"><a href="#im">{E(T("imH"))}</a><a href="#kh">{E(T("khH"))}</a><a href="#vh">{E(T("vhH"))}</a><a href="#dh">{E(T("dhH"))}</a></div>'
             f'<section class="imw" id="im"><h2>{E(T("imH"))}</h2>'
-            f'<div class="rt"><button type="button" id="imCb" aria-haspopup="dialog">{E(pr("pr_city", "المدينة"))}: <b id="imC"></b></button><label>{E(T("start"))}<select id="imS"></select></label><button type="button" id="imPr">{E(T("print"))}</button></div>'
+            f'<div class="rt"><button type="button" id="imCb" aria-haspopup="dialog">{E(pr("pr_city", "المدينة"))}: <b id="imC"></b></button><label>{E(T("start"))}<select id="imS"></select></label><button type="button" class="pri" id="imSh">{E(T("shareDay"))}</button></div>'
+            f'<div id="imF"><h3>{E(T("fmtH"))}</h3><p>{E(T("fmtLead"))}</p><div class="fm">{fmts}</div></div>'
             f'<p>{E(T("imNote"))}</p>'
             f'<table class="im"><caption id="imP"></caption><thead><tr><th scope="col">{E(T("day"))}</th>' + ''.join(f'<th scope="col">{E(x)}</th>' for x in cols) + f'</tr></thead><tbody id="imB">{rows}</tbody></table>'
             f'<p class="src">{E(T("calNote"))} {E(pr("pr_note", "تُحسب الأوقات على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم مسجدك."))}</p></section>'
             f'<h2 id="kh">{E(T("khH"))}</h2><p>{E(T("khLead"))}</p><div class="rt" id="khN" role="group" aria-label="{E(T("khN"))}"><span>{E(T("khN"))}:</span>'
             + ''.join(f'<button type="button" value="{i}" aria-pressed="{"true" if i == 1 else "false"}">{i}</button>' for i in (1, 2, 3)) + f'{go}</div><div class="kh" id="khB">{kh}</div><p class="src">{E(T("kh29"))}</p>'
-            f'<h2 id="dh">{E(T("dhH"))}</h2>{AD_CSS}{dua}<div class="chips"><a href="{ad_home(C, "", up)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a><a href="prayer-times.html">{E(pr("pr_h", "أوقات الصلاة"))}</a></div>'
+            f'<h2 id="vh">{E(T("vhH"))}</h2>{AD_CSS}<p>{E(T("vhLead"))}</p>{ram_sections(C, T)}'
+            f'<h2 id="dh">{E(T("dhH"))}</h2>{dua}<div class="chips"><a href="{ad_home(C, "", up)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a><a href="prayer-times.html">{E(pr("pr_h", "أوقات الصلاة"))}</a></div>'
             f'<div class="cty" id="cty" hidden><div role="dialog" aria-modal="true" aria-label="{E(pr("pr_city", "المدينة"))}"><input type="search" autocomplete="off" placeholder="{E(pr("pr_search", "ابحث عن مدينتك"))}" aria-label="{E(pr("pr_search", "ابحث عن مدينتك"))}">'
             f'<button type="button" class="here"><span>{E(cfg["t"]["here"])}</span></button><ul></ul></div></div>'
             f'<script>window.RAM={json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
