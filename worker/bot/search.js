@@ -151,13 +151,23 @@ export function sameFile(i, title, performer, diff = 0) {
   const first = i.r[0], last = i.sel ? first : i.r[i.r.length - 1], g = GROUPS[i.g];
   if (![first, last].every(q => has(head, norm(D.ar[q[0] - 1])))) return false;
   const nums = (head.match(/\d+/g) || []).map(Number), year = nums.find(n => n > 1300) || 0, ayat = nums.filter(n => n < 1300);
-  if (year ? year !== (g.y || i.year) : g.y) return false;
-  const ends = new Set(i.r.flatMap(q => [q[1], q[2]]));
-  if (ayat.length ? !ayat.every(n => ends.has(n)) || !ayat.includes(first[1]) || !ayat.includes(last[2]) : !i.r.every(q => q[1] === 1 && q[2] === AYAT[q[0] - 1])) return false;
+  if (year !== (g.y || i.year)) return false;
+  if (has(all, 'مصحف الحرمين') !== (g.id === 'mushaf-salah-al-budair-haramain')) return false;
+  if (!!i.sel !== has(head, 'مختارات')) return false;
+  if (i.sel) { if (ayat.length !== 2 || ayat[0] !== i.sel || ayat[1] !== first[1]) return false; } // «مختارات من 8 سورة - أولها هود 42»
+  else {
+    const ends = new Set(i.r.flatMap(q => [q[1], q[2]]));
+    const whole = i.r.every(q => q[1] === 1 && q[2] === AYAT[q[0] - 1]);
+    // من له مصحف وتلاوات: سورة مصحفه الكاملة بلا أرقام آيات، بخلاف تلاواته
+    if (g.k === 'm' && whole && ayat.length && GROUPS.some(o => o.t === g.t && o.k === 'r')) return false;
+    if (ayat.length ? !ayat.every(n => ends.has(n)) || !ayat.includes(first[1]) || !ayat.includes(last[2]) : !whole) return false;
+  }
   if (g.y) return has(all, 'تراويح');
   if (has(all, 'تراويح')) return false;
-  if (norm(performer) === 'تلاوات متنوعه') return diff <= 1 && ayat.length > 0; // بلا اسم قارئ: الآيات والمدة معًا
-  return i.perf.split('، ').some(p => has(all, norm(p).split(' ').pop()));
+  if (norm(performer) === 'تلاوات متنوعه') return g.id === 'reciter-khalid-al-jaleel' && diff <= 1 && ayat.length > 0; // تلاوات الجليل وحدها مسجلة في القناة بلا اسمه (تحقق 2026-12-28)
+  // «سعود الشريم» هو «د. سعود بن إبراهيم الشريم»: اسم العائلة، ولا كلمة ليست في الاسم الكامل
+  const who = norm(performer).replace('مصحف الحرمين', '').split(' ').filter(Boolean), full = norm(i.perf).split(' ');
+  return who.length > 0 && who.every(w => full.includes(w)) && i.perf.split('، ').every(p => who.includes(norm(p).split(' ').pop()));
 }
 const KEYS = new Map();
 ITEMS.forEach(i => KEYS.set(i.key, [...(KEYS.get(i.key) || []), i.d]));
