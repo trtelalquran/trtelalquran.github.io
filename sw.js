@@ -5,8 +5,8 @@
    - التلاوات: لا يُخزَّن منها شيء تلقائيًا. ما يحفظه المستخدم (offline.js) يُشغَّل من الجهاز، مع دعم التقديم والتأخير (Range).
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم cdn.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
-const V = 'v13';
-try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=2', 'wird/wird.js?v=1'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
+const V = 'v14';
+try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=2', 'wird/wird.js?v=2'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
 const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', CDN = 'https://cdn.trtel.vip/a/';
@@ -129,11 +129,23 @@ self.addEventListener('fetch', e => {
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') return e.respondWith(swr(e));
 });
 
+/* يُكتب المنجز لتأخذه الصفحة (wird/wird.js)، ويُحدَّث ما يقرؤه التذكير التالي إن بقي الموقع مغلقًا */
+async function wirdDone(k) {
+  if (!k) return; const c = await caches.open(KEEP), put = (u, o) => c.put(u, new Response(JSON.stringify(o), { headers: { 'Content-Type': 'application/json' } }));
+  await put(self.TrtelWird.DONE, { to: k.done + 1, n: k.n, i: k.i, d: k.d });
+  const s = await c.match('/__wird.json').then(r => r && r.json()).catch(() => null);
+  if (s && s.kh && s.kh.done === k.done && s.kh.n === k.n && s.kh.d === k.d) { s.kh.done++; await put('/__wird.json', s); }
+  (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).forEach(w => w.postMessage({ k: 'wird' }));
+}
+
 /* إشعار الأذان من الموقع (2026-12-04): الضغط عليه يفتح الموقع أو يعيد تبويبه المفتوح؛
    وإشعار فيه رابط (أذكار الصباح والمساء، آية الجمعة في المصحف) يفتح الرابط (2026-12-20) */
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = e.notification.data && e.notification.data.url;
+  let url = e.notification.data && e.notification.data.url;
+  // زرّا التذكير بالورد (2026-12-28): «أتممت الورد» يسجّله بلا فتح الموقع، و«اقرأ» يفتح المصحف عند الورد
+  if (e.action === 'done') return e.waitUntil(wirdDone(e.notification.data.kh));
+  if (e.action === 'read' || e.action === 'rev') url = url.replace('wird=1', 'wird=' + e.action);
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
     const w = l.find(c => c.url.startsWith(BASE));
     if (!url) return w ? w.focus() : self.clients.openWindow(BASE);
@@ -162,7 +174,7 @@ async function pushNote(cfg, ev, now) {
   if (ev.k === 'd') {
     const s = await caches.open(KEEP).then(c => c.match('/__wird.json')).then(r => r.json());
     const more = ev.dt !== cfg.dt, w = more && (s.x.xm || []).find(x => x[0] === ev.dt), l = self.TrtelWird.lines(s, self.TrtelWird.today(), s.x, w ? w[1] : 0);   // more: وقت مضاف، ومن أتم ما فيه يُغلق إشعاره فورًا
-    return [s.x.t, { body: l.length ? l.join('\n') : s.x.ok, silent: !l.length, tag: 'trtel-wird', renotify: l.length > 0, data: { url: s.x.u }, ...icon }, more && !l.length];   // المتصفح يلزم بإشعار لكل رسالة، فمن أتم ما عليه يصله سطر صامت
+    return [s.x.t, { body: l.length ? l.join('\n') : s.x.ok, silent: !l.length, tag: 'trtel-wird', renotify: l.length > 0, actions: self.TrtelWird.acts(s, self.TrtelWird.today(), s.x, w ? w[1] : 0), data: { url: s.x.u, kh: s.kh }, ...icon }, more && !l.length];   // المتصفح يلزم بإشعار لكل رسالة، فمن أتم ما عليه يصله سطر صامت
   }
   const [L, X, W] = await Promise.all([getJ('app/notif/' + (cfg.code || 'ar') + '.json'), getJ('app/notif/index.json'), getJ('prayer/notif_web.json')]);
   if (!L || !X || !W) return null;

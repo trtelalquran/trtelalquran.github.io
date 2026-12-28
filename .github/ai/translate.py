@@ -3,17 +3,20 @@
 
 يبحث عن كل نص موجود في الأصل (العربية والإنجليزية) وناقص في لغة من اللغات، فيترجمه بالمعنى من العربية
 (والإنجليزية مرجع)، ثم يراجعه مراجع ثانٍ مستقل، ثم يُفحص بقاء المتغيرات ووسوم HTML قبل الكتابة.
+قبل أي طلب مدفوع يُؤخذ النص من ترجمة معتمدة لنفس النص (العربي والإنجليزي حرفيًا) في أي صفحة، أو من الذاكرة المشتركة
+بين الفروع (ai_store.py)، فلا يُدفع ثمن النص نفسه مرتين. وما تركه المراجع لا يُعاد إلا بـ--retry-held.
 لا يغيّر نصًا موجودًا، ولا يترجم آية أو حديثًا أو ذكرًا (يُترك ويُذكر في التقرير).
 
 المصادر حسب المستودع (يكتشفها وحده):
   الموقع:  i18n/src/<code>.json (الأساس en.json والعربية _ar_reference.json)، وملفات الخرائط اللغوية في LANGMAPS.
   التطبيق: */src/main/res/values/strings.xml (الأساس) وvalues-ar والبقية values-<code>.
 
-التشغيل:  python .github/ai/translate.py [--check] [--report report.md]
+التشغيل:  python .github/ai/translate.py [--check | --fill] [--report report.md]
   --check  يعرض الناقص فقط بلا استدعاء نموذج (وهو الوضع التلقائي إن لم يوجد ANTHROPIC_API_KEY).
+  --fill   يملأ ما يوجد في الذاكرة فقط، بلا مفتاح ولا صرف.
 يخرج 0 دائمًا إلا إن بقي ناقص في وضع --strict.
 """
-import argparse, glob, html, json, os, re, sys, threading, time
+import argparse, collections, glob, html, json, os, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import trtel_ai as ai
@@ -223,6 +226,73 @@ def sources():
     return out
 
 
+# ---------------------------------------------------------------- الذاكرة: ما تُرجم لا يُدفع ثمنه مرتين
+def key_of(code, t):
+    """النص نفسه: العربي والإنجليزي معًا حرفيًا (وللإنجليزية العربي وحده)."""
+    return (code, t['ar'], None if code == 'en' else t['en'])
+
+
+class Memory:
+    def __init__(self, srcs, retry_held=False):
+        self.site = collections.defaultdict(collections.Counter)
+        self.retry_held = retry_held
+        self.shared, self.held = ai.store().memory()
+        for s in srcs:
+            if isinstance(s, SiteSrc):
+                en = s.load('en')
+                for code in s.codes:
+                    L = s.load(code)
+                    for sec in s.SECS:
+                        for k, v in (L.get(sec) or {}).items():
+                            self._learn(code, (s.ar.get(sec) or {}).get(k), (en.get(sec) or {}).get(k), v)
+        maps = [s.rel for s in srcs if isinstance(s, LangMap)]
+        # كل ملف في i18n بنفس الشكل {لغة: {مفتاح: نص}}، ولو لم يكن في LANGMAPS (مثل khatma.json)
+        maps += [r for r in sorted(os.path.relpath(f, ROOT).replace(os.sep, '/') for f in glob.glob(os.path.join(ROOT, 'i18n', '*.json'))) if r not in maps]
+        for rel in maps:
+            d = json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))
+            if not (isinstance(d, dict) and isinstance(d.get('ar'), dict) and isinstance(d.get('en'), dict)):
+                continue
+            for code, L in d.items():
+                if code in NAMES and isinstance(L, dict):
+                    for k, v in L.items():
+                        self._learn(code, d['ar'].get(k), d['en'].get(k), v)
+
+    def _learn(self, code, ar, en, text):
+        if all(isinstance(x, str) and x.strip() for x in (ar, en, text)):
+            self.site[(code, ar, None if code == 'en' else en)][text] += 1
+
+    def get(self, code, t):
+        k = key_of(code, t)
+        c = self.site.get(k)
+        if c:
+            text, n = c.most_common(1)[0]
+            # الإنجليزية من العربي وحده قد تختلف بالسياق فلا تُؤخذ إلا إن اتفقت كل المواضع، وغيرها بالأغلبية
+            if n == sum(c.values()) or (code != 'en' and n * 2 > sum(c.values())):
+                return text
+        return self.shared.get(k)
+
+    def why_held(self, code, t):
+        return None if self.retry_held else self.held.get(key_of(code, t))
+
+
+def fill(src, code, todo, mem, report):
+    """يكتب ما في الذاكرة ويعيد ما يحتاج ترجمة مدفوعة."""
+    found, rest = [], []
+    for t in todo:
+        text = mem.get(code, t)
+        if text and (code == 'en' or sig(t['en']) == sig(text)):
+            found.append({'id': t['id'], 'text': text}); continue
+        why = mem.why_held(code, t)
+        if why:
+            report['held'].append(f'{src.label} {code} {t["id"]}: من جولة سابقة، {why[0]}' + (f' (المقترح: {why[1]})' if why[1] else '')); continue
+        rest.append(t)
+    if found:
+        with LOCK:
+            src.write(code, found)
+            report['reused'] += len(found)
+    return rest, len(found)
+
+
 # ---------------------------------------------------------------- الترجمة والمراجعة
 SYSTEM_T = """You translate the user-interface text of "Trtel" (ترتيل, trtel.vip), a free, ad-free Quran recitation website,
 Android app and 24-hour Quran radio, run as a charitable endowment (waqf).
@@ -298,7 +368,9 @@ def translate_lang(src, code, todo, report):
     final = {}
     if rev_in:
         u2 = f'Target language: {lang} ({code}).\n\nGlossary:\n{gloss}\n\nItems to review:\n{json.dumps(rev_in, ensure_ascii=False, indent=0)}'
-        second = ai.ask_json(SYSTEM_R, u2, SCHEMA_R, effort='high')
+        second = ai.ask_json(SYSTEM_R, u2, SCHEMA_R, effort='high', closing=True)
+        if second is not None and second['checked'] < len(rev_in):  # تُعاد المراجعة وحدها بدل رمي الترجمة معها
+            second = ai.ask_json(SYSTEM_R, u2, SCHEMA_R, effort='high', closing=True)
         if second is None:
             report['refused'].append(f'{src.label} {code}: رفض المراجع'); return []
         if second['checked'] < len(rev_in):
@@ -307,10 +379,11 @@ def translate_lang(src, code, todo, report):
         final.update({i['id']: i['text'].strip() for i in second['items'] if i['id'] in final})
         hold.update({x: 'نص شرعي' for x in second['religious']})
         hold.update({x['id']: 'المراجع: ' + x['reason'] for x in second['unsure']})
-    out = []
+    out, kept = [], []
     for t in todo:
         tid = t['id']
         if tid in hold:
+            kept.append([*key_of(code, t), hold[tid], final.get(tid, '')])
             report['held'].append(f'{src.label} {code} {tid}: {hold[tid]}'); continue
         txt = final.get(tid)
         if not txt:
@@ -319,6 +392,8 @@ def translate_lang(src, code, todo, report):
         if code != 'en' and sig(ref) != sig(txt):
             report['held'].append(f'{src.label} {code} {tid}: المتغيرات أو الوسوم لا تطابق {sig(ref)}'); continue
         out.append({'id': tid, 'text': txt})
+    by = {t['id']: t for t in todo}
+    ai.store().add([[*key_of(code, by[o['id']]), o['text']] for o in out], kept)
     return out
 
 
@@ -328,23 +403,33 @@ CHUNK, WORKERS, DEADLINE = 70, 6, time.time() + 20 * 60
 LOCK = threading.Lock()
 
 
-def run_code(src, code, todo, report):
+def run_code(src, code, todo, mem, report):
     """يترجم ناقص لغة واحدة ويكتبه. يعيد عدد ما بقي."""
     left = len(todo); n = 0
+    todo, got = fill(src, code, todo, mem, report)
+    left -= got
+    same = collections.defaultdict(list)   # النص المكرر بمفتاحين يُترجم مرة
+    for t in todo: same[key_of(code, t)].append(t)
+    todo = [v[0] for v in same.values()]
     for i in range(0, len(todo), CHUNK):
         if time.time() > DEADLINE:
             report['refused'].append(f'{src.label} {code}: انتهى وقت الجولة، والباقي في التشغيل التالي'); break
+        part = todo[i:i + CHUNK]
         try:
-            done = translate_lang(src, code, todo[i:i + CHUNK], report)
+            done = translate_lang(src, code, part, report)
         except ai.BudgetExceeded as e:
             if str(e) not in report['refused']: report['refused'].append(str(e))
             break
         except Exception as e:   # خطأ في دفعة لا يضيّع ما قبلها
             report['refused'].append(f'{src.label} {code}: {type(e).__name__} {str(e)[:120]}'); continue
         if done:
-            with LOCK: src.write(code, done)
+            by = {t['id']: t for t in part}
+            with LOCK:
+                for d in done: mem.shared[key_of(code, by[d['id']])] = d['text']
+                done = [{'id': t['id'], 'text': d['text']} for d in done for t in same[key_of(code, by[d['id']])]]
+                src.write(code, done)
             n += len(done); left -= len(done)
-        ai.log(src.label, code, f'{n}/{len(todo)}', ai.summary())
+        ai.log(src.label, code, f'{n}/{left + n}', ai.summary())
     if n: report['done'].append(f'{src.label} {code}: {n}')
     return left
 
@@ -352,13 +437,17 @@ def run_code(src, code, todo, report):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='يعرض الناقص فقط بلا ترجمة')
+    ap.add_argument('--fill', action='store_true', help='يملأ من الذاكرة فقط بلا صرف')
+    ap.add_argument('--retry-held', action='store_true', help='يعيد ترجمة ما تركه المراجع في جولة سابقة')
     ap.add_argument('--strict', action='store_true', help='يخرج 1 إن بقي ناقص')
     ap.add_argument('--report', help='يكتب تقريرًا بصيغة Markdown')
     a = ap.parse_args()
-    check_only = a.check or not ai.available()
-    report = {'done': [], 'held': [], 'refused': [], 'missing': []}
+    check_only = a.check or not (a.fill or ai.available())
+    report = {'reused': 0, 'done': [], 'held': [], 'refused': [], 'missing': []}
     remaining = 0
-    for src in sources():
+    srcs = sources()
+    mem = None   # لا يُفتح الدفتر إلا إن وُجد ناقص
+    for src in srcs:
         codes = src.codes
         if isinstance(src, SiteSrc):  # الإنجليزية أولًا لأنها أساس بقية اللغات
             codes = ['en'] + [c for c in codes if c != 'en']
@@ -372,10 +461,13 @@ def main():
             if check_only:
                 report['missing'].append(f'{src.label} {code}: {len(todo)} ناقص ({", ".join(t["id"] for t in todo[:6])}{"…" if len(todo) > 6 else ""})')
                 remaining += len(todo); continue
-            if code == 'en': remaining += run_code(src, code, todo, report)   # أساس بقية اللغات: قبلها
+            mem = mem or Memory(srcs, a.retry_held)
+            if a.fill:
+                remaining += len(todo) - fill(src, code, todo, mem, report)[1]; continue
+            if code == 'en': remaining += run_code(src, code, todo, mem, report)   # أساس بقية اللغات: قبلها
             else: jobs.append(code)
         with ThreadPoolExecutor(WORKERS) as ex:
-            remaining += sum(ex.map(lambda c: run_code(src, c, src.missing(c), report), jobs))
+            remaining += sum(ex.map(lambda c: run_code(src, c, src.missing(c), mem, report), jobs))
         if isinstance(src, AndroidStrings) and not check_only:
             for old, new in src.ALIAS.items():
                 if os.path.exists(src.path(old)) and os.path.exists(src.path(new)):
@@ -389,18 +481,23 @@ def main():
         lines += ['- ' + x for x in report['missing']] or ['- لا شيء ناقص ✓']
     else:
         lines.append('## الترجمة التلقائية')
-        lines += ['- ' + x for x in report['done']] or ['- لم يُضف شيء']
+        if report['reused']: lines.append(f'- من الذاكرة بلا صرف: {report["reused"]}')
+        lines += ['- ' + x for x in report['done']]
+        if len(lines) == 1: lines.append('- لا شيء ناقص ✓' if mem is None else '- لم يُضف شيء')
         if report['held']:
             lines += ['', '### تُركت للمراجعة (لم تُكتب)'] + ['- ' + x for x in report['held']]
         if report['refused']:
             lines += ['', '### توقف'] + ['- ' + x for x in report['refused']]
         lines += ['', f'التكلفة: {ai.summary()}. النموذج {ai.MODEL}، ترجمة ثم مراجعة ثانية مستقلة.']
+        if mem:
+            st = ai.store(); lines.append(f'صرف الدورة منذ {st.cycle}: {st.spent():.2f}$ من {st.limit:g}$.')
     text = '\n'.join(lines) + '\n'
     print(text)
     if a.report:
         open(a.report, 'w', encoding='utf-8').write(text)
     if os.environ.get('GITHUB_OUTPUT'):
-        open(os.environ['GITHUB_OUTPUT'], 'a').write(f'remaining={remaining}\nwritten={len(report["done"])}\n')
+        open(os.environ['GITHUB_OUTPUT'], 'a').write(f'remaining={remaining}\nwritten={len(report["done"]) + report["reused"]}\n')
+    ai.finish()
     sys.exit(1 if (a.strict and remaining) else 0)
 
 

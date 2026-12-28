@@ -23,16 +23,19 @@
 <link rel="manifest" href="/hifz/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="/hifz/icon-192.png">
 <link rel="apple-touch-icon" href="/hifz/icon-180.png">
+<script>/* قبل أول رسم: مظهر المستخدم، وإخفاء النص التعريفي الذي يحل محله التطبيق، فلا تظهر صفحة عابرة (2026-12-28) */
+(function(h){var t;try{var d=parent!==window&&parent.document.documentElement.dataset;t=d?d.skin||d.theme:JSON.parse(localStorage.getItem('hifz.theme'))||localStorage.getItem('theme')}catch(e){}
+h.classList.add('js');h.dataset.theme=t==='blue'||t==='black'||t==='dark'?t:t==='gold'?'dark':'paper'})(document.documentElement)</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261220">
-<link rel="stylesheet" href="/hifz/app.css?v=2">
+<link rel="stylesheet" href="/hifz/app.css?v=3">
 </head>
 <body>
-<div id="app"><main class="col"><h1>حفظ ومراجعة</h1><p>احفظ القرآن مقطعًا كل يوم بالتكرار وإخفاء الكلمات، ثم راجعه في موعده. مجاني وبلا حساب.</p><p><a href="https://trtel.vip/">موقع ترتيل</a></p></main></div>
+<div id="app"><main class="col st"><h1>حفظ ومراجعة</h1><p>احفظ القرآن مقطعًا كل يوم بالتكرار وإخفاء الكلمات، ثم راجعه في موعده. مجاني وبلا حساب.</p><p><a href="https://trtel.vip/">موقع ترتيل</a></p></main></div>
 <div id="bar"></div>
 <dialog id="dlg"></dialog>
 <div id="say" role="status" aria-live="polite"></div>
-<script src="/wird/wird.js?v=1" defer></script>
+<script src="/wird/wird.js?v=2" defer></script>
 <script src="/hifz/core.js?v=1" defer></script>
-<script src="/hifz/app.js?v=2" defer></script>
+<script src="/hifz/app.js?v=3" defer></script>
 </body>
 </html>

@@ -168,7 +168,7 @@
   function listView() {
     const p = plan(); if (!p) return leave();
     const t = today();
-    app.innerHTML = head(T('all'), 1) + `<main class="col"><section class="card list">${Array.from({ length: size(p) }, (_, k) => {
+    app.innerHTML = head(T('all'), 1) + `<main class="col all"><section class="card list">${Array.from({ length: size(p) }, (_, k) => {
       const g = p.cuts[k], e = p.cuts[k + 1], ok = k < p.done;
       return `<button class="row${ok ? ' did' : ''}${k === p.done ? ' cur' : ''}" data-act="upto" data-k="${k}" aria-pressed="${ok}"><span class="n">${ok ? icon('check') : num.format(k + 1)}</span><span><b>${esc(juzText(g, e))}</b> <small>${esc(pageText(g, e))}</small><span class="rng">${ayat(g, e)}</span></span><small class="d${!ok && due(p, k) < t ? ' l' : ''}">${ok ? '' : esc(date(due(p, k)))}</small></button>`; }).join('')}</section>
       </main>` + foot();
@@ -312,7 +312,7 @@
     } catch (e) { const ar = pick() === 'ar'; app.innerHTML = `<main class="col"><section class="card c"><p>${ar ? 'تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.' : 'Could not connect. Check your internet connection and try again.'}</p><button class="btn main" onclick="location.reload()">${ar ? 'إعادة المحاولة' : 'Try again'}</button></section></main>`; return; }
     shownDay = today(); render();
     fetch('/app/audio-sources.json').then(r => r.json()).then(o => { const s = o.v === 1 && o.sets.everyayah; if (s && Array.isArray(s.urls) && s.urls.length && s.urls.every(u => /^https:\/\/.*\{s\}.*\{a\}/.test(u))) srcs = s; }).catch(() => {});
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/khatma/sw.js', { scope: '/khatma/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('khatma-v3')).then(c => { const u = `/khatma/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/khatma/sw.js', { scope: '/khatma/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('khatma-v5')).then(c => { const u = `/khatma/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
   }
   boot();
 })();

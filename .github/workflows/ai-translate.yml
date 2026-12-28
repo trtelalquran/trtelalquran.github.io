@@ -3,7 +3,9 @@ name: AI translate
 # في أي PR يغيّر نصوص اللغات: يترجم الناقص من العربية بالمعنى، ثم مراجع ثانٍ مستقل، ثم فحص المتغيرات (i18n/check.py)،
 # ثم يعيد بناء ملفات اللغات، ويضيف ذلك كله في نفس الـPR مع تعليق بما فعل وما تركه للمراجعة (آيات/أحاديث/غير مؤكد).
 # وبعد الدمج في main: إن بقي ناقص يفتح PR مستقلًا بالترجمة.
-# يحتاج سرّ ANTHROPIC_API_KEY (سرّ المنظمة)؛ بدونه يكتفي بعرض الناقص. سقف الجولة 3$.
+# يحتاج سرّ ANTHROPIC_API_KEY (سرّ المنظمة)؛ بدونه يكتفي بعرض الناقص. سقف الجولة 3$،
+# وحد الدورة لكل الجولات معًا في .github/ai/budget.json: عنده يتوقف الصرف ويُنبَّه المالك ببلاغ، ولا يُرفع إلا بكلمته.
+# والنص المترجم سابقًا في أي صفحة أو فرع يُؤخذ من الذاكرة المشتركة بلا صرف (ai_store.py).
 on:
   pull_request:
     paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json']
@@ -11,10 +13,13 @@ on:
     branches: [main]
     paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json']
   workflow_dispatch:
+    inputs:
+      retry_held: { description: 'إعادة ترجمة ما تركه المراجع سابقًا', type: boolean, default: false }
 permissions:
   contents: write
   pull-requests: write
-concurrency: { group: 'ai-translate-${{ github.head_ref || github.ref }}', cancel-in-progress: true }
+  issues: write
+concurrency: { group: 'ai-translate-${{ github.head_ref || github.ref }}', cancel-in-progress: false }   # إلغاء جولة جارية يضيّع ما دُفع ثمنه، والتالية تنتظر
 jobs:
   translate:
     # PR من نسخة خارجية لا يصل للأسرار ولا يُكتب فيه
@@ -32,7 +37,15 @@ jobs:
       - run: pip install -q "anthropic==2.20.0"
       - name: Translate missing texts
         id: tr
-        run: python .github/ai/translate.py --report /tmp/ai-report.md
+        run: python .github/ai/translate.py --report /tmp/ai-report.md ${{ inputs.retry_held && '--retry-held' || '' }}
+      - name: Budget alert
+        if: ${{ !cancelled() && steps.tr.outputs.stopped != '' }}
+        uses: actions/github-script@v7
+        env: { STOPPED: '${{ steps.tr.outputs.stopped }}', LIMIT: '${{ steps.tr.outputs.limit }}', SPENT: '${{ steps.tr.outputs.spent }}', CYCLE: '${{ steps.tr.outputs.cycle }}' }
+        with:
+          script: |
+            const e = process.env;
+            await require('./.github/ai/budget_alert.js')({ github, context, stopped: e.STOPPED, limit: e.LIMIT, spent: e.SPENT, cycle: e.CYCLE, kind: 'translate' });
       - name: Meaning translations for page rebuild
         if: steps.tr.outputs.written != '0'
         uses: actions/checkout@v4

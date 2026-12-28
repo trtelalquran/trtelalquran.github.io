@@ -12,13 +12,14 @@ concurrency: { group: bot-worker, cancel-in-progress: false }
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - name: Deploy
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "::warning::لم يُضف سر TELEGRAM_BOT_TOKEN بعد؛ لا نشر"; exit 0; fi
@@ -30,4 +31,6 @@ jobs:
           printf '%s' "$TELEGRAM_BOT_TOKEN" | npx --yes wrangler@4 secret put TELEGRAM_BOT_TOKEN --config wrangler.toml > secret.log 2>&1 || { tail -5 secret.log | sed 's/^/::error::/'; exit 1; }
           for i in 1 2 3 4 5 6 7 8 9 10; do C=$(curl -s -o /dev/null -w '%{http_code}' "$U/"); [ "$C" = 200 ] && break; sleep 15; done
           [ "$C" = 200 ] || { echo "::error::البوت لا يرد (HTTP $C)"; exit 1; }
-          python3 setup.py "$U"
+          # الوصف والأوامر بكل اللغات تُكتب إن تغيرت نصوصها أو شُغّل يدويًا فقط: تليجرام يبطئ إعادتها (2026-12-28)
+          T=--texts; [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet HEAD^ HEAD -- ../../i18n/bot.json setup.py && T=
+          python3 setup.py "$U" $T

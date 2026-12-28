@@ -147,13 +147,23 @@ export class Channel extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS posts (msg INTEGER PRIMARY KEY, k TEXT, d INTEGER, fid TEXT)');
     this.sql.exec('CREATE INDEX IF NOT EXISTS posts_k ON posts (k)');
+    this.sql.exec('CREATE INDEX IF NOT EXISTS posts_d ON posts (d)');
+    // العنوان والقارئ كما في القناة، لمن لم يطابق عنوانه playlist.json (أُضيفا 2026-12-28 بعد أول فهرسة)
+    if (!this.sql.exec('PRAGMA table_info(posts)').toArray().some(c => c.name === 't')) {
+      this.sql.exec('ALTER TABLE posts ADD COLUMN t TEXT');
+      this.sql.exec('ALTER TABLE posts ADD COLUMN p TEXT');
+    }
     this.sql.exec('CREATE TABLE IF NOT EXISTS stat (day TEXT PRIMARY KEY, n INTEGER)');
   }
   post(msg, a) {
     const k = S.fnv((a.title || '') + '|' + (a.performer || ''));
-    this.sql.exec('INSERT OR REPLACE INTO posts VALUES (?, ?, ?, ?)', msg, k, a.duration, a.file_id);
+    this.sql.exec('INSERT OR REPLACE INTO posts (msg, k, d, fid, t, p) VALUES (?, ?, ?, ?, ?, ?)', msg, k, a.duration, a.file_id, a.title || a.file_name || '', a.performer || '');
   }
-  find(i) { return this.sql.exec('SELECT msg, fid, d FROM posts WHERE k = ? AND abs(d - ?) <= 3 ORDER BY abs(d - ?), msg LIMIT 1', i.key, i.d, i.d).toArray()[0]; }
+  find(i) {
+    return this.sql.exec('SELECT msg, fid, d FROM posts WHERE k = ? AND abs(d - ?) <= 3 ORDER BY abs(d - ?), msg LIMIT 1', i.key, i.d, i.d).toArray()[0]
+      || this.sql.exec('SELECT msg, fid, k, d, t, p FROM posts WHERE d BETWEEN ? AND ? AND t IS NOT NULL ORDER BY abs(d - ?), msg', i.d - 2, i.d + 2, i.d).toArray()
+        .find(r => !S.claimed(r.k, r.d) && S.sameFile(i, r.t, r.p, Math.abs(r.d - i.d)));
+  }
   locate(ids, count) {
     if (count) this.sql.exec('INSERT INTO stat VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1', new Date().toISOString().slice(0, 10));
     const out = {};
@@ -161,8 +171,13 @@ export class Channel extends DurableObject {
     return out;
   }
   report() {
-    const missing = S.ITEMS.filter(i => !this.find(i));
-    return { posts: this.sql.exec('SELECT count(*) n FROM posts').one().n, missing: missing.length, sample: missing.slice(0, 15).map(i => i.p.split('/').pop()),
+    const missing = [], used = new Set(), by = new Map(); let shared = 0; // shared: ملف واحد لتلاوتين، ويجب أن يكون قليلًا
+    for (const i of S.ITEMS) { const r = this.find(i); if (r) { if (used.has(r.msg)) shared++; used.add(r.msg); } else { missing.push(i); by.set(i.g, (by.get(i.g) || 0) + 1); } }
+    const free = this.sql.exec('SELECT msg, k, d, t, p FROM posts').toArray().filter(r => !used.has(r.msg) && !S.claimed(r.k, r.d));
+    const sample = [...by].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([g, n]) => `${S.groupName('ar', g)}: ${n}`);
+    if (shared) sample.push(`تلاوات تشترك في ملف: ${shared}`);
+    if (free.length) sample.push('', `ملفات في القناة بلا تلاوة: ${free.length}`, ...free.slice(0, 12).map(r => `${r.msg}: ${r.t === null ? '(لم يُقرأ عنوانه بعد، أرسل /index)' : `${r.t} | ${r.p}`} | ${r.d}`.slice(0, 200)));
+    return { posts: this.sql.exec('SELECT count(*) n FROM posts').one().n, missing: missing.length, sample,
       stat: this.sql.exec('SELECT day, n FROM stat ORDER BY day DESC LIMIT 14').toArray() };
   }
   async index(chat) {
@@ -174,7 +189,10 @@ export class Channel extends DurableObject {
     const s = await this.ctx.storage.get('idx');
     if (!s) return;
     const sent = []; let wait = this.env.TEST_FAST ? 0 : 22;
+    /* الإعادة لا تمر إلا على ما لم يُعرف: ما طابق أو قُرئ عنوانه يُتخطى */
+    const known = new Set(this.sql.exec('SELECT msg, k, d, t FROM posts WHERE msg >= ?', s.cur).toArray().filter(r => r.t !== null || S.claimed(r.k, r.d)).map(r => r.msg));
     for (let n = 0; n < 20 && s.miss < 500; n++) {
+      while (known.has(s.cur)) { s.cur++; s.miss = 0; }
       const r = await tg(this.env, 'forwardMessage', { chat_id: s.chat, from_chat_id: CHANNEL, message_id: s.cur, disable_notification: true });
       if (r.ok) { sent.push(r.result.message_id); if (r.result.audio) this.post(s.cur, r.result.audio); s.miss = 0; }
       else if (r.error_code === 400) s.miss++;
@@ -241,7 +259,7 @@ async function onMessage(env, m) {
     if (r.ok && r.result.status === 'creator') {
       if (cmd === 'index') { await channel(env).index(chat); return send({ text: 'بدأت فهرسة القناة. تصلك رسائل محوّلة ثم تُحذف وحدها، وأخبرك عند الاكتمال.' }); }
       const s = await channel(env).report();
-      return send({ text: `ملفات القناة: ${s.posts}\nتلاوات بلا رسالة: ${s.missing}\n\nالتلاوات المرسلة يوميًا:\n${s.stat.map(x => `${x.day}: ${x.n}`).join('\n')}` });
+      return send({ text: `ملفات القناة: ${s.posts}\nتلاوات بلا رسالة: ${s.missing}\n${s.sample.join('\n')}\n\nالتلاوات المرسلة يوميًا:\n${s.stat.map(x => `${x.day}: ${x.n}`).join('\n')}` });
     }
   }
   return send(home(l));
