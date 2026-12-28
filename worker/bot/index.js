@@ -271,8 +271,13 @@ export class Daily extends DurableObject {
     const p = await this.pick(d, skip);
     if (!p) return { ok: false, description: 'no file' };
     const l = d.l, name = await botName(this.env);
-    const r = await tg(this.env, 'copyMessage', { chat_id: d.id, from_chat_id: CHANNEL, message_id: p.msg,
-      caption: S.t(l, 'ch_cap', { s: S.surah(l, d.n), r: S.reciter(l, p.i.g), n: S.AYAT[d.n - 1], d: mmss(p.i.d) }),
+    let caption = S.t(l, 'ch_cap', { s: S.surah(l, d.n), r: S.reciter(l, p.i.g), n: S.AYAT[d.n - 1], d: mmss(p.i.d) }), caption_entities;
+    if (d.keep) { // منشور سيُحذف: «رابط التلاوة» يفتح التلاوة الباقية في القناة الصوتية، فلا ينقطع على من حُوّل إليه
+      const w = S.t(l, 'ch_link'); caption += '\n\n';
+      caption_entities = [{ type: 'text_link', offset: caption.length, length: w.length, url: `https://t.me/${CHANNEL.slice(1)}/${p.msg}` }];
+      caption += w;
+    }
+    const r = await tg(this.env, 'copyMessage', { chat_id: d.id, from_chat_id: CHANNEL, message_id: p.msg, caption, caption_entities,
       reply_markup: kb([[{ text: S.t(l, 'other'), url: `https://t.me/${name}?start=s_${d.n}` }], [{ text: S.guide(l), url: guideUrl(l) }]]) });
     if (!r.ok) return /to copy/.test(r.description) && skip.length < 3 ? this.publish([...skip, p.msg]) : r; // حُذف الملف من قناة التلاوات: يُجرَّب غيره
     // يُحفظ الجديد قبل حذف القديم. ولا يُحذف إلا منشور نشره البوت هنا
