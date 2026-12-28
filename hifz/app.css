@@ -65,3 +65,6 @@ footer{text-align:center;padding:6px 14px 22px}footer a{color:var(--mut);font-si
 .mv{margin:0;padding-inline-start:22px;display:grid;gap:4px}.mean{white-space:pre-line}.sh a:not(.btn){color:var(--gold)}
 /* داخل قسم «الختمة والحفظ» في الموقع: عنوانه وزر رجوعه ظاهران فوق الصفحة */
 .in header.top0 img,.in header [data-act=back]{display:none}.in header.top0 h1{visibility:hidden}.in header{padding-block:2px}
+/* الشريط العلوي بعرض ما تحته، فلا يبتعد عنوانه وزر الإعدادات عن البطاقة في الشاشات العريضة (2026-12-28) */
+.js .st{visibility:hidden}header:has(+.col){max-width:560px}
+@media(min-width:820px){header:has(+.part),header:has(+.col .wait){max-width:1100px}}
