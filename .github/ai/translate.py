@@ -13,7 +13,8 @@
   --check  يعرض الناقص فقط بلا استدعاء نموذج (وهو الوضع التلقائي إن لم يوجد ANTHROPIC_API_KEY).
 يخرج 0 دائمًا إلا إن بقي ناقص في وضع --strict.
 """
-import argparse, glob, html, json, os, re, sys
+import argparse, glob, html, json, os, re, sys, threading, time
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import trtel_ai as ai
 
@@ -26,6 +27,7 @@ LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif
             'i18n/clip_meta.json',  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
             'i18n/trust.json',  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
             'i18n/bot.json',  # نصوص بوت تليجرام (worker/bot)، 2026-12-28
+            'i18n/hifz.json',  # حفظ ومراجعة (hifz/build.py، 2026-12-28)
             'stations/strings.json',  # محطات ترتيل (stations/build.py، 2026-12-28)
             'makan/strings.json',  # ترتيل لمكانك (makan/build.py، 2026-12-28)
             'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
@@ -143,7 +145,8 @@ class LangMap:
         # ملف جديد بلا ترجمات بعد: المسرد من مصطلحات الموقع المعتمدة (2026-12-28)
         L = json.load(open(os.path.join(ROOT, 'i18n', 'src', code + '.json'), encoding='utf-8'))
         T = L.get('t', {})
-        return {'brand': L.get('p', {}).get('brand'), **L.get('x', {}), **{k: T[k] for k in ('allTar', 'allTarSub', 'allImams', 'allImamsSub', 'surahW', 'tarY', 'play', 'pause') if k in T}}
+        K = json.load(open(os.path.join(ROOT, 'i18n', 'khatma.json'), encoding='utf-8')).get(code, {})
+        return {'brand': L.get('p', {}).get('brand'), **{k: K[k] for k in ('app', 'ayah', 'reciter', 'juz', 'wird_n', 'settings', 'theme', 'language', 'done_s', 'sources', 'home') if k in K}, **L.get('x', {}), **{k: T[k] for k in ('allTar', 'allTarSub', 'allImams', 'allImamsSub', 'surahW', 'tarY', 'play', 'pause') if k in T}}
 
     def write(self, code, items):
         self.d.setdefault(code, {}).update({it['id']: it['text'] for it in items})
@@ -229,6 +232,7 @@ Rules:
 - Write natural, short UI text a native speaker would expect in a modern app, in the target language's usual script.
 - Keep every placeholder and tag exactly: {x}, $1, %d, %s, %1$s, <b>, </b>, <small>, <span ...>, <q>, etc. Never translate inside {}.
 - Match the terminology and brand spelling of the existing translations given as a glossary (e.g. the app's name).
+- The brand ترتيل is written "Trtel" in Latin letters, unless the glossary spells it otherwise.
 - Islamic terms: use the established term in that language (e.g. Tarawih, Mushaf, Surah, Adhan), as the glossary does.
 - Do NOT translate or paraphrase any Quranic verse, hadith, or dhikr/supplication wording. If an item's text is or quotes
   such content, put its id in "religious" and leave it out of "items".
@@ -247,8 +251,8 @@ Word those sentences so they are correct for any number.
 SYSTEM_R = """You are the second, independent reviewer of user-interface translations for "Trtel" (ترتيل), a Quran recitation
 website and Android app. For each item you get the Arabic original, the English reference and a candidate translation.
 Check meaning against the Arabic, naturalness, length suitable for UI, terminology consistency with the glossary, and that
-every placeholder/tag ({x}, $1, %d, %1$s, <b>...) is kept exactly. Return the final text for every item (the candidate
-unchanged if it is good, or your corrected version). Put in "religious" any id whose text is or quotes a Quranic verse,
+every placeholder/tag ({x}, $1, %d, %1$s, <b>...) is kept exactly. Check every item, but return in "items" ONLY the ones you
+corrected, with their final text: an item you leave out is approved as it stands. Put in "checked" how many items you checked. Put in "religious" any id whose text is or quotes a Quranic verse,
 hadith or dhikr wording, and in "unsure" any id you cannot confirm (with a reason). Those two lists are not published.
 A wording choice you have already resolved yourself goes in "items", not in "unsure".
 
@@ -275,6 +279,10 @@ SCHEMA = {
 }
 
 
+# المراجع يعيد ما صححه فقط (2026-12-28): إعادة النصوص السليمة كانت نصف التكلفة. وchecked تؤكد أنه مر عليها كلها
+SCHEMA_R = {**SCHEMA, 'properties': {**SCHEMA['properties'], 'checked': {'type': 'integer'}}, 'required': SCHEMA['required'] + ['checked']}
+
+
 def translate_lang(src, code, todo, report):
     lang = NAMES.get(code, code)
     gloss = json.dumps(src.samples(code), ensure_ascii=False, indent=0)
@@ -290,10 +298,13 @@ def translate_lang(src, code, todo, report):
     final = {}
     if rev_in:
         u2 = f'Target language: {lang} ({code}).\n\nGlossary:\n{gloss}\n\nItems to review:\n{json.dumps(rev_in, ensure_ascii=False, indent=0)}'
-        second = ai.ask_json(SYSTEM_R, u2, SCHEMA, effort='high')
+        second = ai.ask_json(SYSTEM_R, u2, SCHEMA_R, effort='high')
         if second is None:
             report['refused'].append(f'{src.label} {code}: رفض المراجع'); return []
-        final = {i['id']: i['text'].strip() for i in second['items']}
+        if second['checked'] < len(rev_in):
+            report['refused'].append(f'{src.label} {code}: راجع {second["checked"]} من {len(rev_in)} فقط'); return []
+        final = {t['id']: cand[t['id']].strip() for t in rev_in}
+        final.update({i['id']: i['text'].strip() for i in second['items'] if i['id'] in final})
         hold.update({x: 'نص شرعي' for x in second['religious']})
         hold.update({x['id']: 'المراجع: ' + x['reason'] for x in second['unsure']})
     out = []
@@ -311,6 +322,33 @@ def translate_lang(src, code, todo, report):
     return out
 
 
+# الدفعات الكبيرة (2026-12-28): تُقسم النصوص، وتُترجم ست لغات معًا، وما أُنجز يُكتب أولًا بأول.
+# بعد DEADLINE يتوقف البدء بجديد ليُحفظ ما أُنجز قبل مهلة المهمة (30 دقيقة)، والباقي في التشغيل التالي.
+CHUNK, WORKERS, DEADLINE = 70, 6, time.time() + 20 * 60
+LOCK = threading.Lock()
+
+
+def run_code(src, code, todo, report):
+    """يترجم ناقص لغة واحدة ويكتبه. يعيد عدد ما بقي."""
+    left = len(todo); n = 0
+    for i in range(0, len(todo), CHUNK):
+        if time.time() > DEADLINE:
+            report['refused'].append(f'{src.label} {code}: انتهى وقت الجولة، والباقي في التشغيل التالي'); break
+        try:
+            done = translate_lang(src, code, todo[i:i + CHUNK], report)
+        except ai.BudgetExceeded as e:
+            if str(e) not in report['refused']: report['refused'].append(str(e))
+            break
+        except Exception as e:   # خطأ في دفعة لا يضيّع ما قبلها
+            report['refused'].append(f'{src.label} {code}: {type(e).__name__} {str(e)[:120]}'); continue
+        if done:
+            with LOCK: src.write(code, done)
+            n += len(done); left -= len(done)
+        ai.log(src.label, code, f'{n}/{len(todo)}', ai.summary())
+    if n: report['done'].append(f'{src.label} {code}: {n}')
+    return left
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='يعرض الناقص فقط بلا ترجمة')
@@ -324,6 +362,7 @@ def main():
         codes = src.codes
         if isinstance(src, SiteSrc):  # الإنجليزية أولًا لأنها أساس بقية اللغات
             codes = ['en'] + [c for c in codes if c != 'en']
+        jobs = []
         for code in codes:
             todo = src.missing(code)
             if not todo:
@@ -333,14 +372,10 @@ def main():
             if check_only:
                 report['missing'].append(f'{src.label} {code}: {len(todo)} ناقص ({", ".join(t["id"] for t in todo[:6])}{"…" if len(todo) > 6 else ""})')
                 remaining += len(todo); continue
-            try:
-                done = translate_lang(src, code, todo, report)
-            except ai.BudgetExceeded as e:
-                report['refused'].append(str(e)); remaining += len(todo); break
-            if done:
-                src.write(code, done)
-                report['done'].append(f'{src.label} {code}: {len(done)}')
-            remaining += len(todo) - len(done)
+            if code == 'en': remaining += run_code(src, code, todo, report)   # أساس بقية اللغات: قبلها
+            else: jobs.append(code)
+        with ThreadPoolExecutor(WORKERS) as ex:
+            remaining += sum(ex.map(lambda c: run_code(src, c, src.missing(c), report), jobs))
         if isinstance(src, AndroidStrings) and not check_only:
             for old, new in src.ALIAS.items():
                 if os.path.exists(src.path(old)) and os.path.exists(src.path(new)):

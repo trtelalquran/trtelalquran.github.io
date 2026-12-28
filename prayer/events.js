@@ -1,6 +1,6 @@
 /* مواعيد إشعارات الموقع من خادم ترتيل (2026-12-20): نفس أنواع التطبيق ومواعيده (Notif.kt)، ملف واحد يقرؤه
    الخادم (push/worker.js) ليعرف متى يرسل، وعامل الخدمة (sw.js) ليعرف ماذا يعرض. يحتاج prayer/core.js قبله.
-   الأنواع: p الأذان، a أذكار الصباح والمساء، g فضائل القرآن (آية الجمعة وليلة الجمعة)، e المناسبات، k تذكير الختمة.
+   الأنواع: p الأذان، a أذكار الصباح والمساء، g فضائل القرآن (آية الجمعة وليلة الجمعة)، e المناسبات، k تذكير الختمة، d التذكير اليومي بالختمة والحفظ (2026-12-28).
    الأوقات بالمنطقة الزمنية لمدينة المستخدم، والأشهر الهجرية من تقويم أم القرى أو من app/moon.json (الرؤية في المملكة). */
 (function (G) {
   'use strict';
@@ -48,7 +48,7 @@
   }
   const ok = v => typeof v === 'number' && isFinite(v);
 
-  /* o: {place:{lat,lng,tz,method,hanafi}, now, kinds:'pagek', hj: تعديل التاريخ الهجري −2…+2، moon: قسم m من moon.json}
+  /* o: {place:{lat,lng,tz,method,hanafi}, now, kinds:'pagekd', ds: [[دقيقة اليوم، منطقة الجهاز]] للنوع d، hj: تعديل التاريخ الهجري −2…+2، moon: قسم m من moon.json}
      يُرجع المواعيد من الأمس إلى ثمانية أيام قادمة، والمناسبات لهذه السنة الهجرية والتي بعدها:
      {id, k, at, until, ...} و x يحدد ما يُعرض (للمناسبات: نوع الإعلان ويومه). */
   function list(o) {
@@ -69,6 +69,8 @@
       // تذكير الختمة: الاثنين 8 مساءً، مرة في الأسبوع (خارج 10 مساءً - 7 صباحًا)
       if (has('k') && wd === 1) out.push({ id: 'kh-' + d, k: 'k', at: localAt(d, 20, 0, tz), until: localAt(d, 22, 0, tz), d });
     }
+    // التذكير اليومي: بمنطقة جهاز المستخدم لا بمنطقة مدينة الصلاة
+    if (has('d')) (o.ds || []).forEach(([dt, dz]) => { const t0 = civil(now, dz); for (let d = t0 - 1; d <= t0 + 2; d++) { const at = localAt(d, 0, dt, dz); out.push({ id: 'd-' + dt + '-' + dz + '-' + d, k: 'd', at, until: at + 3 * HOUR, dt, dz }); } });
     if (has('e')) {
       const adj = Math.max(-2, Math.min(2, Math.round(+o.hj || 0))), moon = o.moon || {}, hy0 = hijriOf(civil(now, RIYADH))[0];
       const ev = (id, day, h, x) => out.push({ id: id, k: 'e', at: localAt(day, h, 0, tz), until: localAt(day + 1, 0, 0, tz), x, hj: adj });

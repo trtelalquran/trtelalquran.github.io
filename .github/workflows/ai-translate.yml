@@ -6,10 +6,10 @@ name: AI translate
 # يحتاج سرّ ANTHROPIC_API_KEY (سرّ المنظمة)؛ بدونه يكتفي بعرض الناقص. سقف الجولة 3$.
 on:
   pull_request:
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'makan/strings.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json']
   push:
     branches: [main]
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'makan/strings.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -45,12 +45,14 @@ jobs:
           python build_trust.py
           python stations/build.py
           python makan/build.py
-          python i18n/check.py
+          python hifz/build.py
+          python build_privacy.py
+          python i18n/check.py || echo "::warning::بقي ناقص؛ يُحفظ ما تُرجم، وفحص ما قبل النشر يمنع الدمج حتى يكتمل"
           python build_seo_pages.py
           # إعادة البناء من هنا تغيّر lastmod الخرائط بلا سبب؛ الترجمة لا تضيف صفحات
           git checkout -- 'sitemap*.xml' sitemap-lastmod.json 2>/dev/null || true
-      - name: Commit
-        if: steps.tr.outputs.written != '0'
+      - name: Commit   # ولو فشلت إعادة البناء: الترجمة مدفوعة الثمن فلا تضيع (2026-12-28)
+        if: ${{ !cancelled() && steps.tr.outputs.written != '0' }}
         id: commit
         run: |
           git config user.name "trtel-ai"

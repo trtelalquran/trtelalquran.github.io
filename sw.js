@@ -5,8 +5,8 @@
    - التلاوات: لا يُخزَّن منها شيء تلقائيًا. ما يحفظه المستخدم (offline.js) يُشغَّل من الجهاز، مع دعم التقديم والتأخير (Range).
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم cdn.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
-const V = 'v12';
-try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=1'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
+const V = 'v13';
+try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=2', 'wird/wird.js?v=1'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
 const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', CDN = 'https://cdn.trtel.vip/a/';
@@ -144,6 +144,7 @@ self.addEventListener('notificationclick', e => {
 /* إشعارات خادم ترتيل والموقع مغلق: الرسالة بلا محتوى، فيحسب عامل الخدمة ما حان الآن من الأنواع التي فعّلها المستخدم
    (prayer/events.js، المواعيد نفسها التي يرسل بها الخادم) ويبني النص بلغة المستخدم من إعداده المحفوظ في /__prayer_push.json.
    الأذان (2026-12-04)، ومنذ 2026-12-20 أنواع التطبيق: أذكار الصباح والمساء، وفضائل القرآن، والمناسبات، وتذكير الختمة.
+   ومنذ 2026-12-28 التذكير اليومي بالختمة والحفظ (d): ما بقي على المستخدم من /__wird.json الذي تكتبه الصفحة (wird/wird.js).
    الآيات بالرسم الإملائي (prayer/notif_web.json) لأنها خارج المصحف، والنصوص والترجمات من app/notif نفسها التي في التطبيق. */
 const getJ = u => fetch(abs(u)).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => caches.match(abs(u), { ignoreSearch: true }).then(r => r ? r.json() : null)).catch(() => null);
 const SURAH = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
@@ -157,6 +158,11 @@ async function pushNote(cfg, ev, now) {
   if (ev.k === 'k') {
     if (!cfg.kh || !cfg.khT) return null;
     return [cfg.khT, { body: cfg.khL.replace('{s}', cfg.kh.s) + (cfg.kh.r ? '\n' + cfg.kh.r : ''), tag: 'trtel-khatma', data: { url: cfg.home }, ...icon }];
+  }
+  if (ev.k === 'd') {
+    const s = await caches.open(KEEP).then(c => c.match('/__wird.json')).then(r => r.json());
+    const more = ev.dt !== cfg.dt, w = more && (s.x.xm || []).find(x => x[0] === ev.dt), l = self.TrtelWird.lines(s, self.TrtelWird.today(), s.x, w ? w[1] : 0);   // more: وقت مضاف، ومن أتم ما فيه يُغلق إشعاره فورًا
+    return [s.x.t, { body: l.length ? l.join('\n') : s.x.ok, silent: !l.length, tag: 'trtel-wird', renotify: l.length > 0, data: { url: s.x.u }, ...icon }, more && !l.length];   // المتصفح يلزم بإشعار لكل رسالة، فمن أتم ما عليه يصله سطر صامت
   }
   const [L, X, W] = await Promise.all([getJ('app/notif/' + (cfg.code || 'ar') + '.json'), getJ('app/notif/index.json'), getJ('prayer/notif_web.json')]);
   if (!L || !X || !W) return null;
@@ -205,14 +211,17 @@ async function pushNote(cfg, ev, now) {
 }
 self.addEventListener('push', e => {
   e.waitUntil(caches.open(KEEP).then(c => c.match('/__prayer_push.json')).then(r => r ? r.json() : null).catch(() => null).then(async cfg => {
-    const now = Date.now(), show = n => n && self.registration.showNotification(n[0], n[1]);
+    const now = Date.now(), show = n => n && self.registration.showNotification(n[0], n[1]).then(() => n[2] && self.registration.getNotifications({ tag: n[1].tag }).then(l => l.forEach(x => x.close())));
     if (!cfg) return show(['ترتيل', { icon: 'icon-192.png', badge: 'icon-192.png' }]);
     // الإعداد القديم (قبل 2026-12-20) فيه on للأذان فقط
     const kinds = typeof cfg.k === 'string' ? cfg.k : (cfg.on ? 'p' : '');
     if (!kinds || !self.TrtelEvents) return;   // أوقفه المستخدم وما زال الاشتراك قائمًا لحظة الإيقاف
     const moon = kinds.includes('e') ? ((await getJ('app/moon.json')) || {}).m || {} : {};
     let evs = [];
-    try { evs = self.TrtelEvents.list({ place: cfg, now, kinds, hj: cfg.hj, moon }).filter(v => Math.abs(v.at - now) < 15 * 60000); } catch (err) {}
+    try { evs = self.TrtelEvents.list({ place: cfg, now, kinds, hj: cfg.hj, moon, ds: [cfg.dt, ...(cfg.dx || [])].map(t => [t, cfg.dz]) }).filter(v => v.k === 'd' ? now > v.at - 15 * 60000 && now < v.until : Math.abs(v.at - now) < 15 * 60000); } catch (err) {}
+    // التذكير اليومي: واحد فقط، وهو آخر ما حان (الأوقات قد تتقارب ربع ساعة)
+    const ds = evs.filter(v => v.k === 'd').sort((a, b) => a.at - b.at), d1 = ds.filter(v => v.at <= now + 120000).pop() || ds[0];
+    evs = evs.filter(v => v.k !== 'd' || v === d1);
     const notes = (await Promise.all(evs.map(v => pushNote(cfg, v, now).catch(() => null)))).filter(Boolean);
     // لا بد من إشعار ظاهر لكل رسالة (وإلا أظهر المتصفح إشعارًا عامًا): إن لم يُطابق شيء (ساعة الجهاز مختلفة) فإشعار باسم ترتيل كما كان
     return notes.length ? Promise.all(notes.map(show)) : show([cfg.brand || 'ترتيل', { icon: 'icon-192.png', badge: 'icon-192.png' }]);

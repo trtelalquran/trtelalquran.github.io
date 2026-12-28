@@ -62,3 +62,6 @@ footer{text-align:center;padding:6px 14px 22px}footer a{color:var(--mut);font-si
 .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rate .btn{display:block;padding:8px 4px}
 @media(min-width:820px){.duo{max-width:980px;grid-template-columns:1fr 1fr;align-items:start}.wide{grid-column:1/-1}.part{max-width:1100px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}.side{position:sticky;top:12px}.page{padding:22px 28px}dialog{margin:auto;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.mv{margin:0;padding-inline-start:22px;display:grid;gap:4px}.mean{white-space:pre-line}.sh a:not(.btn){color:var(--gold)}
+/* داخل قسم «الختمة والحفظ» في الموقع: عنوانه وزر رجوعه ظاهران فوق الصفحة */
+.in header.top0 img,.in header [data-act=back]{display:none}.in header.top0 h1{visibility:hidden}.in header{padding-block:2px}
