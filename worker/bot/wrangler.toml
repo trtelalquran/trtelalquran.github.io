@@ -1,0 +1,23 @@
+# بوت ترتيل في تليجرام (2026-12-28). يُنشر تلقائيًا من .github/workflows/bot-worker.yml
+# data.json يبنيه build.py قبل النشر. مفتاح البوت سر باسم TELEGRAM_BOT_TOKEN ولا يُكتب هنا.
+name = "trtel-bot"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "CHANNEL"
+class_name = "Channel"
+
+[[durable_objects.bindings]]
+name = "WIRD"
+class_name = "Wird"
+
+# SQLite: المتاح في الخطة المجانية
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Channel", "Wird"]
+
+# لا سجل للطلبات: الرسائل لا تُحفظ في أي مكان
+[observability]
+enabled = false
