@@ -42,7 +42,7 @@ def ranges(title):
     return out
 
 
-groups, items, ids, odd = [], [], set(), []
+groups, items, ids, odd, perf = [], [], set(), [], {}
 for sec in cat['sections']:
     for g in sec['groups']:
         gi = len(groups)
@@ -67,14 +67,14 @@ for sec in cat['sections']:
             note = re.search(r'برواية [^/.]*?(?= - |\.mp3$)', i['p'])
             hij = re.search(r'\((\d{4})هـ\)', i['t'])
             who = i['t'].split(' - ', 1)[1] if ' - ' in i['t'] and g['id'] == 'reciter-misc' else ''
-            items.append([key, gi, r, i['d'], i['p'], fnv(p['t'] + '|' + p['r']) if p else '', note[0] if note else '', int(hij[1]) if hij else 0, who, int(sel[1]) if sel else 0])
+            items.append([key, gi, r, i['d'], i['p'], fnv(p['t'] + '|' + p['r']) if p else '', note[0] if note else '', int(hij[1]) if hij else 0, who, int(sel[1]) if sel else 0, perf.setdefault(p['r'] if p else '', len(perf))])
 
 langs = {}
 for c, v in app.items():
     if c == '_fallback':
         continue
     langs[c] = {'s': v['s'], 'mushaf': v['ui']['mushaf'], 'rec': {k: n for k, n in v['rec'].items()}, 'x': {k: v['x'][k] for k in ('comma', 'ah', 'tarawih', 'haramain', 'incomplete', 'sel')}}
-data = {'ar': AR, 'ayat': AYAT, 'groups': groups, 'items': items, 'langs': langs, 'fallback': app['_fallback'], 'texts': texts}
+data = {'ar': AR, 'ayat': AYAT, 'groups': groups, 'items': items, 'perf': list(perf), 'langs': langs, 'fallback': app['_fallback'], 'texts': texts}
 out = os.path.join(ROOT, 'worker', 'bot', 'data.json')
 json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('groups', len(groups), 'items', len(items), 'in playlist', sum(1 for i in items if i[5]), 'KB', os.path.getsize(out) // 1024)

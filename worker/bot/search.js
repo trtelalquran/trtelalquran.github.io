@@ -10,7 +10,7 @@ export function fnv(s) {
   return h.toString(16).padStart(8, '0');
 }
 
-export const ITEMS = D.items.map(([id, g, r, d, p, key, note, year, who, sel]) => ({ id, g, r, d, p, key, note, year, who, sel }));
+export const ITEMS = D.items.map(([id, g, r, d, p, key, note, year, who, sel, perf]) => ({ id, g, r, d, p, key, note, year, who, sel, perf: D.perf[perf] }));
 export const BY_ID = new Map(ITEMS.map(i => [i.id, i]));
 export const G_ITEMS = GROUPS.map(() => []);
 ITEMS.forEach(i => G_ITEMS[i.g].push(i));
@@ -143,6 +143,19 @@ export function parse(l, text) {
   if (ayah && r.surah) { if (ayah > AYAT[r.surah - 1]) return null; r.ayah = ayah; }
   return r;
 }
+
+/* مطابقة ملف في القناة اختلف عنوانه أو اسم قارئه عن playlist.json: السورة الأولى والأخيرة في العنوان، واسم عائلة القارئ. والمدة يفحصها index.js */
+export function sameFile(i, title, performer) {
+  const head = ` ${norm(title)} `, all = ` ${norm(`${title} ${performer}`)} `, has = (s, w) => w && s.includes(` ${w} `);
+  const ends = i.sel ? [i.r[0]] : [i.r[0], i.r[i.r.length - 1]];
+  const nums = (head.match(/\d+/g) || []).map(Number).filter(n => n < 1000); // الآيات إن ذُكرت، لا السنة
+  if (nums.length && !nums.includes(i.r[0][1])) return false;
+  return ends.every(q => has(head, norm(D.ar[q[0] - 1]))) && i.perf.split('، ').some(p => has(all, norm(p).split(' ').pop()));
+}
+const KEYS = new Map();
+ITEMS.forEach(i => KEYS.set(i.key, [...(KEYS.get(i.key) || []), i.d]));
+/* هل للملف تلاوة تطابقه بالعنوان نفسه؟ */
+export const claimed = (k, d) => (KEYS.get(k) || []).some(x => Math.abs(x - d) <= 3);
 
 export const covers = (i, s, a) => i.r.some(q => q[0] === s && (!a || (a >= q[1] && a <= q[2])));
 const size = i => i.r.reduce((n, q) => n + q[2] - q[1] + 1, 0);
