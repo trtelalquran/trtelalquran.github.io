@@ -159,7 +159,10 @@
   "kh29": "ወሩ 29 ቀን ከሆነ የ30ኛውን ቀን ዊርድ ከ29ኛው ቀን ዊርድ ጋር ያንብቡ።",
   "khGo": "ኽትምዎን ይቀጥሉ",
   "dhH": "የጾመኛ እና የሌሊት ሶላት አዝካር",
-  "afwH": "የለይለተል ቀድር ዱዓ"
+  "afwH": "የለይለተል ቀድር ዱዓ",
+  "close": "ዝጋ",
+  "share": "አጋራ",
+  "expl": "ማብራሪያ"
  },
  "az": {
   "title": "Şəhəriniz üçün Ramazan {y} h. ({g}) imsak təqvimi və Quran xətmi cədvəli",
@@ -185,7 +188,10 @@
   "kh29": "Ay 29 gün olarsa, 30-cu günün virdini 29-cu günün virdi ilə birlikdə oxuyun.",
   "khGo": "Xətminizi davam etdirin",
   "dhH": "Oruc tutanın və gecə namazının zikrləri",
-  "afwH": "Qədr gecəsi duası"
+  "afwH": "Qədr gecəsi duası",
+  "close": "Bağla",
+  "share": "Paylaş",
+  "expl": "İzah"
  },
  "bg": {
   "title": "Разписание за Рамадан {y} г. по Хиджра ({g}) за вашия град и план за прочитане на целия Коран",
@@ -211,7 +217,9 @@
   "kh29": "Ако месецът е от 29 дни, прочетете дела за 30-ия ден заедно с дела за 29-ия ден.",
   "khGo": "Продължете прочитането на Корана",
   "dhH": "Зикрове на постещия и за нощната молитва",
-  "afwH": "Дуа за Лейлетул-Кадр"
+  "afwH": "Дуа за Лейлетул-Кадр",
+  "close": "Затвори",
+  "expl": "Обяснение"
  },
  "bn": {
   "title": "রমজান {y} হিজরি ({g}): আপনার শহরের সময়সূচি ও কুরআন খতমের পরিকল্পনা",
@@ -237,7 +245,9 @@
   "kh29": "মাস ২৯ দিনের হলে ৩০তম দিনের অংশটি ২৯তম দিনের অংশের সাথে পড়ে নিন।",
   "khGo": "আপনার খতম চালিয়ে যান",
   "dhH": "রোজাদার ও কিয়ামুল লাইলের জিকির",
-  "afwH": "লাইলাতুল কদরের দোয়া"
+  "afwH": "লাইলাতুল কদরের দোয়া",
+  "close": "বন্ধ করুন",
+  "expl": "ব্যাখ্যা"
  },
  "bs": {
   "title": "Ramazanska vaktija {y}. h.g. ({g}) za vaš grad i plan hatme Kur'ana",
@@ -263,7 +273,10 @@
   "kh29": "Ako mjesec ima 29 dana, proučite vird tridesetog dana zajedno s virdom dvadeset devetog dana.",
   "khGo": "Nastavite svoju hatmu",
   "dhH": "Zikrovi za postača i noćni namaz",
-  "afwH": "Dova u Lejletul-kadru"
+  "afwH": "Dova u Lejletul-kadru",
+  "close": "Zatvori",
+  "share": "Podijeli",
+  "expl": "Pojašnjenje"
  },
  "de": {
   "title": "Ramadan-Kalender {y} n. H. ({g}) für deine Stadt und Plan zum Lesen des ganzen Korans",
@@ -289,7 +302,10 @@
   "kh29": "Hat der Monat nur 29 Tage, dann lies den Abschnitt von Tag 30 zusammen mit dem von Tag 29.",
   "khGo": "Mit deiner Khatma fortfahren",
   "dhH": "Adhkar für Fastende und das Nachtgebet",
-  "afwH": "Bittgebet für Laylat al-Qadr"
+  "afwH": "Bittgebet für Laylat al-Qadr",
+  "close": "Schließen",
+  "share": "Teilen",
+  "expl": "Erläuterung"
  },
  "el": {
   "title": "Ωράριο Ραμαζανιού {y} μ.Ε. ({g}) για την πόλη σας και πρόγραμμα ολοκλήρωσης του Κορανίου",
@@ -315,7 +331,10 @@
   "kh29": "Αν ο μήνας έχει 29 ημέρες, διαβάστε την ενότητα της 30ής ημέρας μαζί με εκείνη της 29ης.",
   "khGo": "Συνεχίστε την ολοκλήρωση του Κορανίου",
   "dhH": "Αζκάρ του νηστεύοντος και της νυχτερινής προσευχής",
-  "afwH": "Ντουά για τη Λάιλατ αλ-Κάντρ"
+  "afwH": "Ντουά για τη Λάιλατ αλ-Κάντρ",
+  "close": "Κλείσιμο",
+  "share": "Κοινοποίηση",
+  "expl": "Επεξήγηση"
  },
  "es": {
   "title": "Horario de Ramadán {y} H ({g}) para tu ciudad y plan para completar el Corán",
@@ -341,7 +360,10 @@
   "kh29": "Si el mes tiene 29 días, lee la porción del día 30 junto con la del día 29.",
   "khGo": "Continúa tu jatma",
   "dhH": "Adhkar del ayunante y de la oración nocturna",
-  "afwH": "Dua de Laylat al-Qadr"
+  "afwH": "Dua de Laylat al-Qadr",
+  "close": "Cerrar",
+  "share": "Compartir",
+  "expl": "Explicación"
  },
  "fa": {
   "title": "اوقات شرعی رمضان {y} ه‍.ق ({g}) برای شهر شما و برنامه ختم قرآن",
@@ -367,7 +389,10 @@
   "kh29": "اگر ماه ۲۹ روزه بود، وِرد روز سی‌ام را همراه با وِرد روز بیست‌ونهم بخوانید.",
   "khGo": "ختمتان را ادامه دهید",
   "dhH": "اذکار روزه‌دار و نماز شب",
-  "afwH": "دعای شب قدر"
+  "afwH": "دعای شب قدر",
+  "close": "بستن",
+  "share": "اشتراک‌گذاری",
+  "expl": "شرح"
  },
  "fr": {
   "title": "Calendrier du Ramadan {y} H ({g}) pour votre ville et programme de lecture complète du Coran",
@@ -393,7 +418,10 @@
   "kh29": "Si le mois compte 29 jours, lisez la portion du 30e jour avec celle du 29e jour.",
   "khGo": "Poursuivez votre khatma",
   "dhH": "Invocations du jeûneur et de la prière de nuit",
-  "afwH": "Invocation pour Laylat al-Qadr"
+  "afwH": "Invocation pour Laylat al-Qadr",
+  "close": "Fermer",
+  "share": "Partager",
+  "expl": "Explication"
  },
  "ha": {
   "title": "Jadawalin Ramadan {y} H ({g}) na garinku da tsarin sauke Alƙur'ani",
@@ -419,7 +447,10 @@
   "kh29": "Idan watan ya kasance kwana 29, karanta karatun rana ta 30 tare da na rana ta 29.",
   "khGo": "Ci gaba da karatun saukarka",
   "dhH": "Azkar na mai azumi da sallar dare",
-  "afwH": "Addu'ar Lailatul Qadri"
+  "afwH": "Addu'ar Lailatul Qadri",
+  "close": "Rufe",
+  "share": "Raba",
+  "expl": "Bayani"
  },
  "he": {
   "title": "לוח זמני רמדאן {y} להג'רה ({g}) לעיר שלך ותוכנית לסיום קריאת הקוראן",
@@ -445,7 +476,10 @@
   "kh29": "אם החודש בן 29 יום, קרא את מנת היום ה-30 יחד עם מנת היום ה-29.",
   "khGo": "המשך בח'תמה שלך",
   "dhH": "אד'כאר לצם ולתפילת הלילה",
-  "afwH": "דועאא ללילת אל-קדר"
+  "afwH": "דועאא ללילת אל-קדר",
+  "close": "סגירה",
+  "share": "שיתוף",
+  "expl": "הסבר"
  },
  "hi": {
   "title": "रमज़ान {y} हिजरी ({g}): आपके शहर की समय-सारणी और क़ुरआन ख़त्म करने की योजना",
@@ -471,7 +505,9 @@
   "kh29": "अगर महीना 29 दिन का हो, तो 30वें दिन का हिस्सा 29वें दिन के हिस्से के साथ पढ़ें।",
   "khGo": "अपना ख़त्म जारी रखें",
   "dhH": "रोज़ेदार और रात की नमाज़ (क़ियाम) के अज़कार",
-  "afwH": "लैलतुल-क़द्र की दुआ"
+  "afwH": "लैलतुल-क़द्र की दुआ",
+  "close": "बंद करें",
+  "expl": "व्याख्या"
  },
  "hr": {
   "title": "Ramazanska vaktija {y}. h. g. ({g}.) za vaš grad i plan hatme Kur'ana",
@@ -497,7 +533,10 @@
   "kh29": "Ako mjesec ima 29 dana, pročitajte dio za 30. dan zajedno s dijelom za 29. dan.",
   "khGo": "Nastavite svoju hatmu",
   "dhH": "Zikrovi postača i noćnog namaza",
-  "afwH": "Dova u Lejletul-kadru"
+  "afwH": "Dova u Lejletul-kadru",
+  "close": "Zatvori",
+  "share": "Podijeli",
+  "expl": "Pojašnjenje"
  },
  "id": {
   "title": "Jadwal Imsakiyah Ramadan {y} H ({g}) untuk kota Anda dan jadwal khatam Al-Qur'an",
@@ -523,7 +562,10 @@
   "kh29": "Jika bulan berjumlah 29 hari, bacalah bagian hari ke-30 bersama bagian hari ke-29.",
   "khGo": "Lanjutkan khatam Anda",
   "dhH": "Zikir orang yang berpuasa dan salat malam",
-  "afwH": "Doa Lailatul Qadar"
+  "afwH": "Doa Lailatul Qadar",
+  "close": "Tutup",
+  "share": "Bagikan",
+  "expl": "Penjelasan"
  },
  "it": {
   "title": "Calendario del Ramadan {y} H ({g}) per la tua città e piano di lettura completa del Corano",
@@ -549,7 +591,10 @@
   "kh29": "Se il mese ha 29 giorni, leggi la porzione del giorno 30 insieme a quella del giorno 29.",
   "khGo": "Continua la tua lettura completa",
   "dhH": "Adhkar del digiunante e della preghiera notturna",
-  "afwH": "Dua per Laylat al-Qadr"
+  "afwH": "Dua per Laylat al-Qadr",
+  "close": "Chiudi",
+  "share": "Condividi",
+  "expl": "Spiegazione"
  },
  "ja": {
   "title": "ヒジュラ暦{y}年（{g}年）ラマダーン：お住まいの都市の時刻表とクルアーン通読計画",
@@ -575,7 +620,10 @@
   "kh29": "月が29日の場合は、30日目の読誦箇所を29日目の箇所と一緒に読んでください。",
   "khGo": "通読を続ける",
   "dhH": "断食と夜の礼拝のズィクル",
-  "afwH": "ライラトゥル・カドル（みいつの夜）のドゥアー"
+  "afwH": "ライラトゥル・カドル（みいつの夜）のドゥアー",
+  "close": "閉じる",
+  "share": "共有",
+  "expl": "解説"
  },
  "kk": {
   "title": "Рамазан {y} һ.ж. ({g}): қалаңызға арналған ораза кестесі және Құран хатым кестесі",
@@ -601,7 +649,10 @@
   "kh29": "Ай 29 күн болса, отызыншы күннің үлесін жиырма тоғызыншы күннің үлесімен бірге оқыңыз.",
   "khGo": "Хатымыңызды жалғастырыңыз",
   "dhH": "Ораза ұстаушының және түнгі намаздың зікірлері",
-  "afwH": "Қадір түнінің дұғасы"
+  "afwH": "Қадір түнінің дұғасы",
+  "close": "Жабу",
+  "share": "Бөлісу",
+  "expl": "Түсіндірме"
  },
  "ko": {
   "title": "내 도시의 라마단 {y} AH ({g}) 시간표와 꾸란 완독 계획",
@@ -627,7 +678,10 @@
   "kh29": "한 달이 29일이면 30일째 분량을 29일째 분량과 함께 읽으세요.",
   "khGo": "완독 이어가기",
   "dhH": "단식자와 밤 예배를 위한 아드카르",
-  "afwH": "라일라툴 까드르의 두아"
+  "afwH": "라일라툴 까드르의 두아",
+  "close": "닫기",
+  "share": "공유",
+  "expl": "해설"
  },
  "mk": {
   "title": "Рамазански календар {y} г. по Хиџра ({g}) за вашиот град и план за хатма на Куранот",
@@ -653,7 +707,10 @@
   "kh29": "Ако месецот има 29 дена, прочитајте го делот за 30-тиот ден заедно со делот за 29-тиот ден.",
   "khGo": "Продолжете ја хатмата",
   "dhH": "Зикрови за постот и ноќниот намаз",
-  "afwH": "Дова за Лејлетул-кадр"
+  "afwH": "Дова за Лејлетул-кадр",
+  "close": "Затвори",
+  "share": "Сподели",
+  "expl": "Објаснување"
  },
  "ml": {
   "title": "നിങ്ങളുടെ നഗരത്തിനുള്ള റമദാൻ {y} ഹിജ്റ ({g}) സമയപ്പട്ടികയും ഖുർആൻ ഖത്തം പദ്ധതിയും",
@@ -679,7 +736,10 @@
   "kh29": "മാസം 29 ദിവസമാണെങ്കിൽ, മുപ്പതാം ദിവസത്തെ ഭാഗം ഇരുപത്തൊമ്പതാം ദിവസത്തെ ഭാഗത്തോടൊപ്പം ഓതുക.",
   "khGo": "നിങ്ങളുടെ ഖത്തം തുടരുക",
   "dhH": "നോമ്പുകാരന്റെയും രാത്രി നമസ്കാരത്തിന്റെയും ദിക്റുകൾ",
-  "afwH": "ലൈലത്തുൽ ഖദ്‌റിലെ ദുആ"
+  "afwH": "ലൈലത്തുൽ ഖദ്‌റിലെ ദുആ",
+  "close": "അടയ്ക്കുക",
+  "share": "പങ്കിടുക",
+  "expl": "വിശദീകരണം"
  },
  "ms": {
   "title": "Jadual Imsakiah Ramadan {y} H ({g}) untuk bandar anda dan jadual khatam al-Quran",
@@ -705,7 +765,10 @@
   "kh29": "Jika bulan ini hanya 29 hari, baca bahagian hari ke-30 bersama bahagian hari ke-29.",
   "khGo": "Teruskan khatam anda",
   "dhH": "Zikir orang berpuasa dan qiamullail",
-  "afwH": "Doa Lailatulqadar"
+  "afwH": "Doa Lailatulqadar",
+  "close": "Tutup",
+  "share": "Kongsi",
+  "expl": "Penjelasan"
  },
  "nl": {
   "title": "Ramadanrooster {y} AH ({g}) voor jouw stad en Koran-leesschema",
@@ -731,7 +794,10 @@
   "kh29": "Telt de maand 29 dagen, lees dan het gedeelte van dag 30 samen met dat van dag 29.",
   "khGo": "Ga verder met je khatma",
   "dhH": "Adhkar voor de vastende en het nachtgebed",
-  "afwH": "Dua voor Laylat al-Qadr"
+  "afwH": "Dua voor Laylat al-Qadr",
+  "close": "Sluiten",
+  "share": "Delen",
+  "expl": "Uitleg"
  },
  "ps": {
   "title": "د رمضان {y} هـ ق ({g}) مهالویش ستاسو د ښار لپاره او د قرآن د ختم پلان",
@@ -757,7 +823,10 @@
   "kh29": "که میاشت 29 ورځې وي، د دېرشمې ورځې ورد د نهه ويشتمې ورځې له ورد سره یوځای ولولئ.",
   "khGo": "خپل ختم ته دوام ورکړئ",
   "dhH": "د روژه‌دار او د شپې د لمانځه (قیام) اذکار",
-  "afwH": "د قدر د شپې دعا"
+  "afwH": "د قدر د شپې دعا",
+  "close": "بندول",
+  "share": "شریکول",
+  "expl": "شرح"
  },
  "pt": {
   "title": "Calendário do Ramadã {y} H ({g}) para a sua cidade e plano de leitura completa do Alcorão",
@@ -783,7 +852,10 @@
   "kh29": "Se o mês tiver 29 dias, leia a parte do dia 30 junto com a do dia 29.",
   "khGo": "Continue a sua khatmah",
   "dhH": "Adhkar de quem jejua e da oração noturna",
-  "afwH": "Dua da Laylat al-Qadr"
+  "afwH": "Dua da Laylat al-Qadr",
+  "close": "Fechar",
+  "share": "Compartilhar",
+  "expl": "Explicação"
  },
  "ro": {
   "title": "Orarul de Ramadan {y} AH ({g}) pentru orașul tău și planul de parcurgere a Coranului",
@@ -809,7 +881,10 @@
   "kh29": "Dacă luna are 29 de zile, citește porțiunea zilei a 30-a împreună cu cea a zilei a 29-a.",
   "khGo": "Continuă parcurgerea Coranului",
   "dhH": "Adhkar-urile postitorului și ale rugăciunii de noapte",
-  "afwH": "Dua pentru Laylat al-Qadr"
+  "afwH": "Dua pentru Laylat al-Qadr",
+  "close": "Închide",
+  "share": "Distribuie",
+  "expl": "Explicație"
  },
  "ru": {
   "title": "Расписание Рамадана {y} г. х. ({g}) для вашего города и план хатма Корана",
@@ -835,7 +910,10 @@
   "kh29": "Если в месяце 29 дней, прочтите часть тридцатого дня вместе с частью двадцать девятого.",
   "khGo": "Продолжить хатм",
   "dhH": "Азкары постящегося и ночного намаза",
-  "afwH": "Дуа в Ночь предопределения (Ляйлят аль-Кадр)"
+  "afwH": "Дуа в Ночь предопределения (Ляйлят аль-Кадр)",
+  "close": "Закрыть",
+  "share": "Поделиться",
+  "expl": "Разъяснение"
  },
  "so": {
   "title": "Jadwalka Ramadaanka {y} H ({g}) ee magaaladaada iyo qorshaha khatmiga Qur'aanka",
@@ -861,7 +939,10 @@
   "kh29": "Haddii bishu noqoto 29 maalmood, akhri wirdiga maalinta 30-aad oo la socda kan maalinta 29-aad.",
   "khGo": "Sii wad khatmigaaga",
   "dhH": "Adkaarta qofka soomman iyo qiyaamka habeenka",
-  "afwH": "Ducada Laylatul Qadr"
+  "afwH": "Ducada Laylatul Qadr",
+  "close": "Xir",
+  "share": "La wadaag",
+  "expl": "Sharaxaad"
  },
  "sq": {
   "title": "Takvimi i Ramazanit {y} H ({g}) për qytetin tuaj dhe plani i hatmes së Kuranit",
@@ -887,7 +968,9 @@
   "kh29": "Nëse muaji ka 29 ditë, lexoni pjesën e ditës së 30-të së bashku me atë të ditës së 29-të.",
   "khGo": "Vazhdoni hatmen tuaj",
   "dhH": "Dhikrët e agjëruesit dhe të namazit të natës",
-  "afwH": "Duaja për Natën e Kadrit"
+  "afwH": "Duaja për Natën e Kadrit",
+  "close": "Mbyll",
+  "expl": "Shpjegimi"
  },
  "sr": {
   "title": "Рамазанска вактија {y}. х. г. ({g}) за ваш град и план хатме Курана",
@@ -913,7 +996,10 @@
   "kh29": "Ако месец има 29 дана, прочитајте део за тридесети дан заједно с делом за двадесет девети дан.",
   "khGo": "Наставите своју хатму",
   "dhH": "Зикрови за пост и ноћни намаз",
-  "afwH": "Дова за Лејлетул-кадр"
+  "afwH": "Дова за Лејлетул-кадр",
+  "close": "Затвори",
+  "share": "Подели",
+  "expl": "Објашњење"
  },
  "sv": {
   "title": "Ramadan {y} AH ({g}): tidtabell för din stad och plan för att läsa ut Koranen",
@@ -939,7 +1025,10 @@
   "kh29": "Om månaden har 29 dagar, läs dag 30:s avsnitt tillsammans med dag 29:s.",
   "khGo": "Fortsätt din genomläsning",
   "dhH": "Adhkar för den fastande och nattbönen",
-  "afwH": "Dua för Laylat al-Qadr"
+  "afwH": "Dua för Laylat al-Qadr",
+  "close": "Stäng",
+  "share": "Dela",
+  "expl": "Förklaring"
  },
  "sw": {
   "title": "Ratiba ya Ramadhani {y} H ({g}) kwa mji wako na mpango wa kuhitimisha Qur'ani",
@@ -965,7 +1054,10 @@
   "kh29": "Ikiwa mwezi una siku 29, soma sehemu ya siku ya 30 pamoja na sehemu ya siku ya 29.",
   "khGo": "Endelea na khitma yako",
   "dhH": "Adhkari za mfungaji na swala ya usiku",
-  "afwH": "Dua ya Laylatul Qadr"
+  "afwH": "Dua ya Laylatul Qadr",
+  "close": "Funga",
+  "share": "Shiriki",
+  "expl": "Maelezo"
  },
  "ta": {
   "title": "ரமலான் {y} ஹி. ({g}) – உங்கள் நகரத்திற்கான நேர அட்டவணை மற்றும் குர்ஆன் கத்ம் திட்டம்",
@@ -991,7 +1083,10 @@
   "kh29": "மாதம் 29 நாட்களாக இருந்தால், 30-ஆம் நாளின் பகுதியை 29-ஆம் நாளின் பகுதியுடன் சேர்த்து ஓதுங்கள்.",
   "khGo": "உங்கள் கத்மைத் தொடருங்கள்",
   "dhH": "நோன்பாளிக்கும் இரவுத் தொழுகைக்குமான அத்கார்",
-  "afwH": "லைலத்துல் கத்ர் துஆ"
+  "afwH": "லைலத்துல் கத்ர் துஆ",
+  "close": "மூடு",
+  "share": "பகிர்",
+  "expl": "விளக்கம்"
  },
  "te": {
   "title": "మీ నగరానికి రమజాన్ {y} హి. ({g}) సమయ పట్టిక మరియు ఖుర్ఆన్ ఖత్మ్ ప్రణాళిక",
@@ -1017,7 +1112,9 @@
   "kh29": "నెల 29 రోజులైతే, 30వ రోజు భాగాన్ని 29వ రోజు భాగంతో కలిపి చదవండి.",
   "khGo": "మీ ఖత్మ్‌ను కొనసాగించండి",
   "dhH": "ఉపవాసి మరియు రాత్రి నమాజ్ అజ్కార్",
-  "afwH": "లైలతుల్ ఖద్ర్ దుఆ"
+  "afwH": "లైలతుల్ ఖద్ర్ దుఆ",
+  "close": "మూసివేయి",
+  "expl": "వివరణ"
  },
  "th": {
   "title": "ตารางเวลารอมฎอน {y} ฮ.ศ. ({g}) สำหรับเมืองของคุณ และตารางอ่านอัลกุรอานจบเล่ม",
@@ -1043,7 +1140,10 @@
   "kh29": "หากเดือนมี 29 วัน ให้อ่านส่วนของวันที่ 30 ไปพร้อมกับส่วนของวันที่ 29",
   "khGo": "อ่านต่อจากที่ค้างไว้",
   "dhH": "อัซการของผู้ถือศีลอดและการละหมาดกิยาม",
-  "afwH": "ดุอาอ์ในคืนลัยละตุลก็อดร์"
+  "afwH": "ดุอาอ์ในคืนลัยละตุลก็อดร์",
+  "close": "ปิด",
+  "share": "แชร์",
+  "expl": "คำอธิบาย"
  },
  "tl": {
   "title": "Imsakiyah ng Ramadan {y} AH ({g}) para sa iyong lungsod at plano sa pagtatapos ng Quran",
@@ -1069,7 +1169,10 @@
   "kh29": "Kung 29 na araw ang buwan, basahin ang bahagi ng ika-30 araw kasabay ng bahagi ng ika-29 na araw.",
   "khGo": "Ituloy ang iyong khatmah",
   "dhH": "Mga adhkar ng nag-aayuno at ng qiyam",
-  "afwH": "Dua para sa Laylat al-Qadr"
+  "afwH": "Dua para sa Laylat al-Qadr",
+  "close": "Isara",
+  "share": "Ibahagi",
+  "expl": "Paliwanag"
  },
  "tr": {
   "title": "Şehriniz için Hicri {y} ({g}) Ramazan İmsakiyesi ve Hatim Çizelgesi",
@@ -1095,7 +1198,10 @@
   "kh29": "Ay 29 gün çekerse 30. günün virdini 29. günün virdiyle birlikte okuyun.",
   "khGo": "Hatminize devam edin",
   "dhH": "Oruç ve Gece Namazı Zikirleri",
-  "afwH": "Kadir Gecesi Duası"
+  "afwH": "Kadir Gecesi Duası",
+  "close": "Kapat",
+  "share": "Paylaş",
+  "expl": "Açıklama"
  },
  "uk": {
   "title": "Розклад Рамадану {y} р. х. ({g}) для вашого міста та план повного прочитання Корану",
@@ -1121,7 +1227,10 @@
   "kh29": "Якщо місяць триває 29 днів, прочитайте частину тридцятого дня разом із частиною двадцять дев’ятого.",
   "khGo": "Продовжити хатм",
   "dhH": "Азкари посту та нічної молитви",
-  "afwH": "Дуа в Ляйлят аль-Кадр"
+  "afwH": "Дуа в Ляйлят аль-Кадр",
+  "close": "Закрити",
+  "share": "Поділитися",
+  "expl": "Пояснення"
  },
  "ur": {
   "title": "آپ کے شہر کے لیے رمضان {y} ہجری ({g}) کا نظام الاوقات اور ختمِ قرآن کا جدول",
@@ -1147,7 +1256,9 @@
   "kh29": "اگر مہینہ 29 دن کا ہو تو تیسویں دن کا ورد انتیسویں دن کے ورد کے ساتھ پڑھ لیں۔",
   "khGo": "اپنا ختم جاری رکھیں",
   "dhH": "روزہ دار اور قیام اللیل کے اذکار",
-  "afwH": "شبِ قدر کی دعا"
+  "afwH": "شبِ قدر کی دعا",
+  "close": "بند کریں",
+  "expl": "شرح"
  },
  "uz": {
   "title": "Shahringiz uchun Ramazon {y} hijriy ({g}) taqvimi va Qur’on xatmi jadvali",
@@ -1173,7 +1284,10 @@
   "kh29": "Agar oy 29 kun bo‘lsa, o‘ttizinchi kun virdini yigirma to‘qqizinchi kun virdi bilan birga o‘qing.",
   "khGo": "Xatmingizni davom ettiring",
   "dhH": "Ro‘zador va qiyom zikrlari",
-  "afwH": "Qadr kechasi duosi"
+  "afwH": "Qadr kechasi duosi",
+  "close": "Yopish",
+  "share": "Ulashish",
+  "expl": "Sharh"
  },
  "vi": {
   "title": "Lịch Ramadan {y} H ({g}) cho thành phố của bạn và kế hoạch đọc trọn Qur'an",
@@ -1199,7 +1313,10 @@
   "kh29": "Nếu tháng chỉ có 29 ngày, hãy đọc phần của ngày 30 cùng với phần của ngày 29.",
   "khGo": "Tiếp tục đọc trọn Qur'an",
   "dhH": "Adhkar cho người nhịn chay và dâng lễ ban đêm",
-  "afwH": "Lời cầu xin trong đêm Laylat al-Qadr"
+  "afwH": "Lời cầu xin trong đêm Laylat al-Qadr",
+  "close": "Đóng",
+  "share": "Chia sẻ",
+  "expl": "Giải thích"
  },
  "zh": {
   "title": "伊历{y}年（公历{g}年）你所在城市的斋月时间表及古兰经通读计划",
@@ -1225,6 +1342,9 @@
   "kh29": "若本月为29天，请将第30天的诵读部分与第29天的一并诵读。",
   "khGo": "继续你的通读",
   "dhH": "斋戒与夜间礼拜的记主词",
-  "afwH": "盖德尔夜祈祷词"
+  "afwH": "盖德尔夜祈祷词",
+  "close": "关闭",
+  "share": "分享",
+  "expl": "讲解"
  }
 }
