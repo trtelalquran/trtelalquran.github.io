@@ -8,15 +8,17 @@
   const getJ = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
 
   /* ───── الإعدادات: على الجهاز فقط، والرابط الجاهز يسبقها ───── */
-  const S = Object.assign({ mode: 'audio', st: 'mushaf', ml: 'en', city: null, ad: 'stop', am: 20, hrs: 0, h1: '08:00', h2: '23:00', theme: 'navy', lang: '', run: 0 }, read('makan'));
+  const S = Object.assign({ mode: 'audio', st: 'trtel', ml: 'en', city: null, ad: 'stop', am: 20, hrs: 0, h1: '08:00', h2: '23:00', theme: 'navy', font: 0, ps: 1, lang: '', run: 0 }, read('makan'));
+  if (!S.v) { S.v = 2; if (S.st === 'mushaf') S.st = 'trtel'; }   // المحطة الافتراضية صارت إذاعة ترتيل (2026-12-28)
   const save = () => { try { localStorage.setItem('makan', JSON.stringify(S)); } catch (e) {} };
-  const HM = /^([01]\d|2[0-3]):[0-5]\d$/, LANGS = ['ar', 'en'], THEMES = ['light', 'navy', 'black', 'green'], MINS = [10, 15, 20, 30, 45];
+  const HM = /^([01]\d|2[0-3]):[0-5]\d$/, LANGS = ['ar', 'en'], THEMES = ['light', 'navy', 'green'], OLED = ['black', 'mono', 'emerald', 'blue', 'copper'], FONTS = [0, 1, 2, 3], PS = [1, 2, 3, 4], MINS = [10, 15, 20, 30, 45];
   const site = read('prayer');   // من ضبط مواقيته في موقع ترتيل تُؤخذ مدينته وطريقته
   if (!S.city && site.city && isFinite(site.city.lat) && site.city.tz) S.city = site.city;
   let wantCity = null;
   if (q.has('m')) {
     S.run = 0; S.mode = q.get('m') === 'silent' ? 'silent' : 'audio'; S.st = q.get('st') || S.st; S.ml = q.get('ml') || S.ml; S.ad = q.get('ad') === 'low' ? 'low' : 'stop';
-    if (MINS.includes(+q.get('am'))) S.am = +q.get('am'); if (THEMES.includes(q.get('th'))) S.theme = q.get('th');
+    if (MINS.includes(+q.get('am'))) S.am = +q.get('am'); if ([...THEMES, ...OLED].includes(q.get('th'))) S.theme = q.get('th');
+    if (q.has('f') && FONTS.includes(+q.get('f'))) S.font = +q.get('f'); if (PS.includes(+q.get('ps'))) S.ps = +q.get('ps');
     const h = (q.get('h') || '').split('-'); S.hrs = h.length === 2 && h.every(x => HM.test(x)) ? 1 : 0; if (S.hrs) [S.h1, S.h2] = h;
     wantCity = q.get('c');
   }
@@ -26,9 +28,9 @@
 
   /* ───── البيانات ───── */
   let A, D, L, N, CITIES;
-  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
+  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=2'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
   for (;;) {
-    try { [A, D] = await Promise.all([getJ('data/ayat.json?v=1'), getJ('/stations/data/stations.json?v=1')]); await loadLang(lang); break; }
+    try { [A, D] = await Promise.all([getJ('data/ayat.json?v=2'), getJ('/stations/data/stations.json?v=1')]); await loadLang(lang); break; }
     catch (e) { app.innerHTML = '<p>' + (lang === 'ar' ? 'تعذّر التحميل. نعيد المحاولة.' : 'Could not load. Retrying.') + '</p>'; await new Promise(f => setTimeout(f, 8000)); }
   }
   const cities = async () => CITIES || (CITIES = await getJ('/prayer/cities.json')), toCity = c => ({ ar: c[0], en: c[1], cc: c[2], lat: c[3], lng: c[4], tz: CITIES.tz[c[5]] });
@@ -44,16 +46,27 @@
   const surahW = n => N.n ? (N.w.includes('{s}') ? N.w.replace('{s}', surah(n)) : N.w + ' ' + surah(n)) : 'سورة ' + surah(n);
   const label = it => it.t ? title(it.t) : surahW(it.n);
   const who = it => it.m ? it.m.native : it.s.y ? N.s.year.replace('{y}', it.s.y) : rec(it.s.r) + (it.s.t ? ' · ' + N.s.haramain : '');
-  const MAIN = [...D.st.filter(s => !s.r).map(s => s.id), 'maani'], REC = D.st.filter(s => s.r);
-  if (!MAIN.includes(S.st) && !REC.some(s => s.id === S.st)) S.st = 'mushaf';
+  const MAIN = ['trtel', ...D.st.filter(s => !s.r).map(s => s.id), 'maani'], REC = D.st.filter(s => s.r);
+  if (!MAIN.includes(S.st) && !REC.some(s => s.id === S.st)) S.st = 'trtel';
   if (!D.maani.tr.some(t => t.iso === S.ml)) S.ml = 'en';
   const B = ['https://files.trtel.vip/a/', 'https://cdn.trtel.vip/a/', 'https://archive.org/download/'], pad = n => String(n).padStart(3, '0');
   let relay = false, relayAt = 0;
   function relayCheck() { if (Date.now() - relayAt < MIN) return; relayAt = Date.now(); fetch('https://live.trtel.vip/relay.json', { cache: 'no-store' }).then(r => r.json()).then(j => { relay = !!(j && j.on); }).catch(() => {}); }
   const urls = it => { if (it.m) return D.maani.urls.map(u => u.replace('{slug}', it.m.slug).replace('{iso}', it.m.iso).replace('{n}', pad(it.n)));
-    const p = 'trtel-alquran-' + it.s.p + '/' + encodeURIComponent(it.f || pad(it.n) + ' ' + D.sur[it.n - 1] + '.mp3'), u = B.map(b => b + p); return relay ? [u[1], u[2], u[0]] : u; };
+    const p = it.u || 'trtel-alquran-' + it.s.p + '/' + encodeURIComponent(it.f || pad(it.n) + ' ' + D.sur[it.n - 1] + '.mp3'), u = B.map(b => b + p); return relay ? [u[1], u[2], u[0]] : u; };
   const sch = new Map();
+  /* إذاعة ترتيل: جدول الموقع نفسه (playlist.json)، فالمسموع هنا هو المسموع في الصفحة الرئيسية. يُجلب مرة عند اختيارها */
+  const ARC = B[2]; let radioing = false, radioAt = 0;
+  function radio() {
+    if (sch.has('trtel') || radioing || Date.now() < radioAt) return; radioing = true;
+    getJ('/playlist.json').then(j => {
+      sch.set('trtel', new Stations.Schedule(j.items.map(i => { const m = /^(.*) - تراويح المسجد النبوي (\d+)هـ$/.exec(i.t); let n = 1; try { n = parseInt(decodeURIComponent(i.u.split('/').pop()), 10) || 1; } catch (e) {}
+        return { u: i.u.replace(ARC, ''), n, d: i.d, t: (t => t === 'سورة ' + D.sur[n - 1] ? 0 : t)(m ? m[1] : i.t), s: { r: i.r, y: m && +m[2] } }; }), Date.parse(j.epoch)));
+      tick();
+    }).catch(() => { radioAt = Date.now() + 15000; }).finally(() => { radioing = false; });
+  }
   function schedule() {
+    if (S.st === 'trtel') { radio(); return sch.get('trtel'); }
     const k = S.st === 'maani' ? 'maani' + S.ml : S.st;
     if (!sch.has(k)) {
       if (S.st === 'maani') { const m = D.maani.tr.find(t => t.iso === S.ml); sch.set(k, new Stations.Schedule(m.dur.map((d, i) => ({ n: i + 1, d, m, k: m.scale })), Date.parse(D.maani.epoch))); }
@@ -90,7 +103,8 @@
     }
     return EV.sort((a, b) => a.t - b.t);
   }
-  const inWindow = now => events(now).find(e => now >= e.t && now < e.t + S.am * MIN), nextEv = now => events(now).find(e => e.t > now);
+  let demo = null;   // معاينة شاشة وقت الصلاة من الإعدادات
+  const inWindow = now => demo || events(now).find(e => now >= e.t && now < e.t + S.am * MIN), nextEv = now => events(now).find(e => e.t > now);
   function working(now) {
     if (!S.hrs || S.h1 === S.h2) return true;
     const x = dtf('en-GB-u-nu-latn', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
@@ -103,36 +117,39 @@
   P.a.volume = .5; const canVol = P.a.volume === .5; P.a.volume = 1;   // آيفون لا يسمح للصفحة بتغيير الصوت، فالخفض فيه إيقاف
   const quiet = now => { const w = inWindow(now); return w && (S.ad === 'stop' || !canVol) ? w : null; };
   function sync(now) {
-    const on = !!S.run && S.mode === 'audio' && !paused && working(now) && !quiet(now);
+    const on = !!S.run && S.mode === 'audio' && !demo && !paused && working(now) && !quiet(now);
     P.a.volume = on && canVol && inWindow(now) ? .15 : 1;
     if (!on) { exp = blocked = false; if (P.want) P.stop(); return; }
-    if (!P.want && !blocked) { exp = true; relayCheck(); P.play(schedule()); }
+    const s = !P.want && !blocked && schedule(); if (s) { exp = true; relayCheck(); P.play(s); }
   }
   const resume = () => { blocked = paused = false; sync(Date.now()); paint(); };
 
   /* ───── صفحة الإعداد ───── */
   const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   const IC = { play: '<path d="M8 5.200v13.600L19 12z" fill="currentColor"/>', pause: '<path d="M8 5v14M16 5v14"/>', set: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>', full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>' };
-  const theme = () => { root.dataset.theme = S.theme; $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); };
+  const theme = () => { root.dataset.theme = S.theme; root.dataset.f = S.font; $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); };
   const opt = (v, t, sel) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(t)}</option>`;
   const head = () => { root.lang = lang; root.dir = N.dir || 'rtl'; document.title = T('title'); theme(); };
   function setup() {
-    S.run = 0; save(); sync(Date.now()); awake(); head(); root.classList.remove('scr', 'idle', 'off');
+    demo = null; S.run = 0; save(); sync(Date.now()); awake(); head(); root.classList.remove('scr', 'idle', 'off');
     const radio = (n, v, t, d) => `<label class="r"><input type="radio" name="${n}" value="${v}"${S[n] === v ? ' checked' : ''}><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`;
     app.innerHTML = `<form class="set" id="f"><header><h1>${esc(T('title'))}</h1><select id="lg" aria-label="${esc(T('lang'))}">${opt('ar', 'العربية', lang)}${opt('en', 'English', lang)}</select></header><p class="tag">${esc(T('tag'))}</p>
 <fieldset><legend>${esc(T('mode'))}</legend><div class="two">${radio('mode', 'audio', T('audio'), T('audioD'))}${radio('mode', 'silent', T('silent'), T('silentD'))}</div></fieldset>
-<label class="w au">${esc(T('station'))}<select name="st">${MAIN.map(i => opt(i, N.s[i], S.st)).join('')}<optgroup label="${esc(T('rec'))}">${REC.map(s => opt(s.id, rec(s.r), S.st)).join('')}</optgroup></select></label>
+<label class="w au">${esc(T('station'))}<select name="st">${MAIN.map(i => opt(i, i === 'trtel' ? T(i) : N.s[i], S.st)).join('')}<optgroup label="${esc(T('rec'))}">${REC.map(s => opt(s.id, rec(s.r), S.st)).join('')}</optgroup></select></label>
 <label class="w au ml">${esc(T('mlang'))}<select name="ml">${D.maani.tr.map(t => opt(t.iso, t.native, S.ml)).join('')}</select></label>
 <label class="w">${esc(T('city'))}<input id="ct" type="search" autocomplete="off" placeholder="${esc(T('search'))}" value="${S.city ? esc(cname(S.city)) : ''}"></label><div id="cl" class="cl" role="listbox"></div>
-<fieldset class="au"><legend>${esc(T('adhan'))}</legend><div class="two">${radio('ad', 'stop', T('stop'))}${radio('ad', 'low', T('low'))}</div><label class="w">${esc(T('back'))}<select name="am">${MINS.map(m => opt(m, T('min', m), S.am)).join('')}</select></label></fieldset>
+<fieldset class="au"><legend>${esc(T('adhan'))}</legend><div class="two">${radio('ad', 'stop', T('stop'))}${radio('ad', 'low', T('low'))}</div></fieldset>
+<label class="w"><span class="au">${esc(T('back'))}</span><span class="so">${esc(T('pdur'))}</span><select name="am">${MINS.map(m => opt(m, T('min', m), S.am)).join('')}</select></label>
+<label class="w">${esc(T('ps'))}<select name="ps">${PS.map(i => opt(i, T('ps' + i), S.ps)).join('')}</select></label><button class="ln" type="button" id="pv1">${esc(T('prev'))}</button>
 <label class="r"><input type="checkbox" name="hrs"${S.hrs ? ' checked' : ''}><span><b>${esc(T('hours'))}</b><small>${esc(T('hoursD'))}</small></span></label>
 <div class="two hr"><label class="w">${esc(T('from'))}<input type="time" name="h1" value="${S.h1}"></label><label class="w">${esc(T('to'))}<input type="time" name="h2" value="${S.h2}"></label></div>
-<label class="w">${esc(T('theme'))}<select name="theme">${THEMES.map(t => opt(t, T(t), S.theme)).join('')}</select></label>
+<label class="w">${esc(T('theme'))}<select name="theme">${THEMES.map(t => opt(t, T(t), S.theme)).join('')}<optgroup label="${esc(T('oled'))}">${OLED.map(t => opt(t, T(t), S.theme)).join('')}</optgroup></select></label>
+<label class="w">${esc(T('font'))}<select name="font">${FONTS.map(i => opt(i, T('f' + i), S.font)).join('')}</select><span class="fs ay" lang="ar" dir="rtl">﴿${esc(A.p)}﴾</span></label>
 <p class="msg" id="msg" role="status"></p><button class="go" type="submit">${esc(T('start'))}</button><button class="ln" type="button" id="cp">${esc(T('copy'))}</button><p class="tip au">${esc(T('tip'))}</p>
 <p class="ft">${esc(N.s.src)} ${lang === 'ar' ? '' : esc(L.src) + '. '}<a href="https://tanzil.net/" dir="ltr">Tanzil.net</a> · <a href="https://trtel.vip/" dir="ltr">trtel.vip</a></p></form>`;
     const f = $('#f'), ct = $('#ct'), cl = $('#cl'), msg = $('#msg');
     const show = () => { f.classList.toggle('sil', S.mode === 'silent'); f.classList.toggle('nm', S.st !== 'maani'); f.classList.toggle('nh', !S.hrs); }; show();
-    f.onchange = e => { const x = e.target; if (!x.name) return; if (x.type === 'time' && !HM.test(x.value)) { x.value = S[x.name]; return; } S[x.name] = x.type === 'checkbox' ? +x.checked : x.name === 'am' ? +x.value : x.value; save(); show(); theme(); };
+    f.onchange = e => { const x = e.target; if (!x.name) return; if (x.type === 'time' && !HM.test(x.value)) { x.value = S[x.name]; return; } S[x.name] = x.type === 'checkbox' ? +x.checked : /^(am|font|ps)$/.test(x.name) ? +x.value : x.value; save(); show(); theme(); };
     $('#lg').onchange = async e => { try { await loadLang(e.target.value); } catch (x) { e.target.value = lang; return; } S.lang = lang; setup(); };
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').trim();
     ct.onfocus = () => { cities().catch(() => {}); ct.select(); };
@@ -146,9 +163,10 @@
     cl.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; S.city = toCity(CITIES.c[b.dataset.i]); save(); ct.value = cname(S.city); cl.innerHTML = msg.textContent = ''; };
     ct.onblur = () => setTimeout(() => { if (!cl.contains(document.activeElement)) { cl.innerHTML = ''; if (S.city) ct.value = cname(S.city); } }, 200);
     f.onsubmit = e => { e.preventDefault(); if (!S.city) { msg.textContent = T('needCity'); ct.focus(); return; } const fs = root.requestFullscreen; if (fs) fs.call(root).catch(() => {}); S.run = 1; save(); screen(); };
+    $('#pv1').onclick = () => { const now = Date.now(); demo = { p: (nextEv(now) || { p: 'dhuhr' }).p, t: now, end: now + 15000 }; S.run = 1; screen(); };
     $('#cp').onclick = async () => {
       if (!S.city) { msg.textContent = T('needCity'); ct.focus(); return; }
-      const u = new URLSearchParams({ m: S.mode, lang, c: S.city.cc + '.' + S.city.en, th: S.theme }); if (S.mode === 'audio') { u.set('st', S.st); if (S.st === 'maani') u.set('ml', S.ml); u.set('ad', S.ad); u.set('am', S.am); } if (S.hrs) u.set('h', S.h1 + '-' + S.h2);
+      const u = new URLSearchParams({ m: S.mode, lang, c: S.city.cc + '.' + S.city.en, th: S.theme, f: S.font, ps: S.ps, am: S.am }); if (S.mode === 'audio') { u.set('st', S.st); if (S.st === 'maani') u.set('ml', S.ml); u.set('ad', S.ad); } if (S.hrs) u.set('h', S.h1 + '-' + S.h2);
       const link = location.origin + location.pathname + '?' + u;
       try { await navigator.clipboard.writeText(link); msg.textContent = T('copied'); } catch (e) { msg.innerHTML = `<input readonly dir="ltr" value="${esc(link)}">`; $('input', msg).select(); }
     };
@@ -158,9 +176,9 @@
   const set = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
   const TURN = 3 * MIN; let shown = '', qrFor = '', vi = 0, skip = new Set();
   function screen() {
-    head(); root.classList.add('scr'); shown = qrFor = ''; skip.clear(); paused = blocked = false;
+    head(); root.classList.add('scr'); shown = qrFor = pwFor = ''; skip.clear(); paused = blocked = false;
     app.innerHTML = `<div class="sc" id="sc"><header><div class="ck"><b id="ck"></b><span id="d1"></span><span id="d2"></span></div><div class="pr"><b id="pn"></b><span id="pt"></span><span id="pl"></span></div></header>
-<main id="v"><div id="vb"></div></main>
+<main id="v"><div id="vb"></div></main><section id="pw" hidden></section>
 <footer><div class="np"><small id="n0"></small><b id="n1"></b><span id="n2"></span></div><div class="q"><span id="qt"></span><i id="qr"></i></div></footer></div>
 <button class="tap" id="tap" hidden>${svg(IC.play)}<span>${esc(T('tap'))}</span></button>
 <div class="ctl" id="ctl">${S.mode === 'audio' ? '<button id="pp"></button>' : ''}<button id="fs" aria-label="${esc(T('full'))}">${svg(IC.full)}</button><button id="st" aria-label="${esc(T('settings'))}">${svg(IC.set)}</button></div>`;
@@ -183,7 +201,7 @@
     return false;
   }
   function turn(now) {
-    const base = order(now), k = base + '|' + innerWidth + 'x' + innerHeight; if (k === shown) return; shown = k;
+    const base = order(now), k = base + '|' + innerWidth + 'x' + innerHeight + '.' + $('#v').clientHeight; if (k === shown) return; shown = k;
     for (let j = 0; j < A.a.length; j++) { vi = (base + j) % A.a.length; if (skip.has(vi)) continue; verse(vi); if (fit()) return; skip.add(vi); }
     skip.clear(); vi = A.a.findIndex(x => x[0] === 'fadhkuruni'); verse(vi); fit();
   }
@@ -198,24 +216,40 @@
     const t = clock(now), ck = $('#ck'); if (t !== hm || !ck.firstChild) { hm = t; ck.innerHTML = esc(t).replace(/\d+\D\d+/, '<bdi dir="ltr">$&<i id="cs"></i></bdi>'); }
     set($('#cs'), ':' + String(new Date(now).getSeconds()).padStart(2, '0'));
   }
+  /* شاشة وقت الصلاة: اسمها كبيرًا في الوسط وفوقه ما مضى على الأذان بالثواني، ووقتها الفعلي يبقى في الطرف */
+  let pwFor = '';
+  const RING = 2 * Math.PI * 47;
+  function pray(w, now) {
+    const s = Math.max(0, Math.floor((now - w.t) / 1000)), k = [w.p, w.t, S.ps, lang].join();
+    if (k !== pwFor) { pwFor = k;
+      const day = () => { const e = events(now), i = Math.max(0, e.findIndex(x => x.p === w.p && (demo || x.t === w.t))), f = i - PK.indexOf(w.p); return e.slice(Math.max(0, f), Math.max(0, f) + 5); };
+      $('#pw').className = 'p' + S.ps;
+      $('#pw').innerHTML = `${S.ps === 2 ? '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle id="rg" cx="50" cy="50" r="47" transform="rotate(-90 50 50)"/></svg>' : ''}<div class="pc"><small>${esc(T('since'))}</small><i id="pe" dir="ltr"></i><b>${esc(T(w.p))}</b></div>`
+        + (S.ps === 3 ? `<div class="pa"><p class="ay" lang="ar" dir="rtl">﴿${esc(A.p)}﴾</p><p class="rf">${esc(surahW(2))} · <bdi>238</bdi></p>${lang === 'ar' ? '' : `<p class="mn" dir="${L.md || root.dir}">${esc(L.pm)}</p>`}</div>` : '')
+        + (S.ps === 4 ? `<ul>${day().map(e => `<li${e.p === w.p ? ' class="on"' : ''}><span>${esc(T(e.p))}</span><b>${clock(e.t, true)}</b></li>`).join('')}</ul>` : ''); }
+    set($('#pe'), Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'));
+    if ($('#rg')) $('#rg').style.strokeDasharray = RING * Math.min(1, s * 1000 / (demo ? demo.end - demo.t : S.am * MIN)) + ' ' + RING;
+  }
   const left = ms => { const m = Math.ceil(ms / MIN); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
   function paint() {
     if (!S.run || !$('#sc')) return;
-    const now = Date.now(), on = working(now), w = inWindow(now), stop = quiet(now), audio = S.mode === 'audio', nx = nextEv(now);
+    const now = Date.now(); if (demo && now >= demo.end) { setup(); return; }
+    const on = working(now) || !!demo, w = inWindow(now), stop = quiet(now), audio = S.mode === 'audio', nx = nextEv(now);
     root.classList.toggle('off', !on);
     face(now); const d = dates(now); set($('#d1'), d[0]); set($('#d2'), d[1]);
-    if (w) { set($('#pn'), T('nowT', T(w.p))); set($('#pt'), ''); set($('#pl'), audio && stop && on ? T('resume', clock(w.t + S.am * MIN, true)) : ''); }
+    if (w) { set($('#pn'), T(w.p)); set($('#pt'), clock(w.t, true)); set($('#pl'), audio && stop && on ? T('resume', clock(w.t + S.am * MIN, true)) : ''); }
     else if (nx) { set($('#pn'), T(nx.p)); set($('#pt'), clock(nx.t, true)); set($('#pl'), T('left', left(nx.t - now))); }
-    turn(now);
+    $('#v').hidden = !!w; $('#pw').hidden = !w; if (w) { pray(w, now); shown = ''; } else turn(now);
     const pre = 'https://trtel.vip/' + (lang === 'ar' ? '' : lang + '/');
-    if (audio && P.want && P.sch) {
+    const talk = audio && P.want && P.sch; $('.q').classList.toggle('no', !!w && !talk);
+    if (talk) {
       const it = P.item; set($('#n0'), T('now')); set($('#n1'), label(it));
       set($('#n2'), P.lost ? N.s[navigator.onLine === false ? 'off' : 'err'] : who(it)); set($('#qt'), T('scanS')); qr(pre + 'surah/' + it.n + '.html');
     } else { set($('#n0'), ''); set($('#n1'), ''); set($('#n2'), 'www.Trtel.Vip'); set($('#qt'), T('scanA')); qr(pre + 'ayat/' + A.a[vi][0] + '.html'); }
     const tap = $('#tap'), hide = !(audio && blocked && !paused); if (tap.hidden !== hide) { tap.hidden = hide; if (!hide) tap.focus(); }
     const pp = $('#pp'), x = paused || blocked ? 'play' : 'pause'; if (pp && pp.dataset.x !== x) { pp.dataset.x = x; pp.innerHTML = svg(IC[x]); pp.setAttribute('aria-label', T(x)); }
-    // إزاحة خفيفة كل دقيقة حتى لا يبقى أثر ثابت على الشاشة
-    const m = Math.floor(now / MIN); $('#sc').style.transform = `translate(${[0, 6, 0, -6][m % 4]}px,${[0, 0, 5, -5][(m >> 2) % 4]}px)`;
+    // إزاحة خفيفة كل دقيقة حتى لا يبقى أثر ثابت على شاشات OLED
+    const m = Math.floor(now / MIN); $('#sc').style.transform = `translate(calc(var(--u)*${[0, .3, .5, .3, 0, -.3, -.5, -.3][m % 8]}),calc(var(--u)*${[0, .25, .4, .25, 0, -.25, -.4, -.25][(m >> 3) % 8]}))`;
   }
   /* الأزرار تظهر عند اللمس أو تحريك المؤشر أو زر الريموت ثم تختفي */
   let idle; const poke = () => { if (!S.run) return; root.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { root.classList.add('idle'); const a = document.activeElement; if (a && $('#ctl') && $('#ctl').contains(a)) a.blur(); }, 4000); };
@@ -239,6 +273,7 @@
     if (S.mode === 'silent' || (!working(now) && matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches)) fetch('/makan/', { cache: 'no-store' }).then(r => { if (r.ok) location.reload(); }).catch(() => {});
   }
   let last = 0;
+  addEventListener('click', e => { if (demo && Date.now() - demo.t > 400) { e.preventDefault(); e.stopPropagation(); setup(); } }, true);
   function tick() { if (!S.run) return; const now = Date.now(); sync(now); if (!document.hidden) { paint(); if (now - last > 30000) { last = now; awake(); } } fresh(now); }
   // مع بداية كل ثانية، فلا تقفز الثواني
   const beat = () => { setTimeout(beat, 1005 - Date.now() % 1000); tick(); }; setTimeout(beat, 1000);
