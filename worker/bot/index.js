@@ -162,7 +162,7 @@ export class Channel extends DurableObject {
   find(i) {
     return this.sql.exec('SELECT msg, fid, d FROM posts WHERE k = ? AND abs(d - ?) <= 3 ORDER BY abs(d - ?), msg LIMIT 1', i.key, i.d, i.d).toArray()[0]
       || this.sql.exec('SELECT msg, fid, k, d, t, p FROM posts WHERE d BETWEEN ? AND ? AND t IS NOT NULL ORDER BY abs(d - ?), msg', i.d - 2, i.d + 2, i.d).toArray()
-        .find(r => !S.claimed(r.k, r.d) && S.sameFile(i, r.t, r.p));
+        .find(r => !S.claimed(r.k, r.d) && S.sameFile(i, r.t, r.p, Math.abs(r.d - i.d)));
   }
   locate(ids, count) {
     if (count) this.sql.exec('INSERT INTO stat VALUES (?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1', new Date().toISOString().slice(0, 10));
@@ -171,10 +171,11 @@ export class Channel extends DurableObject {
     return out;
   }
   report() {
-    const missing = [], used = new Set(), by = new Map();
-    for (const i of S.ITEMS) { const r = this.find(i); if (r) used.add(r.msg); else { missing.push(i); by.set(i.g, (by.get(i.g) || 0) + 1); } }
+    const missing = [], used = new Set(), by = new Map(); let shared = 0; // shared: ملف واحد لتلاوتين، ويجب أن يكون قليلًا
+    for (const i of S.ITEMS) { const r = this.find(i); if (r) { if (used.has(r.msg)) shared++; used.add(r.msg); } else { missing.push(i); by.set(i.g, (by.get(i.g) || 0) + 1); } }
     const free = this.sql.exec('SELECT msg, k, d, t, p FROM posts').toArray().filter(r => !used.has(r.msg) && !S.claimed(r.k, r.d));
     const sample = [...by].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([g, n]) => `${S.groupName('ar', g)}: ${n}`);
+    if (shared) sample.push(`تلاوات تشترك في ملف: ${shared}`);
     if (free.length) sample.push('', `ملفات في القناة بلا تلاوة: ${free.length}`, ...free.slice(0, 12).map(r => `${r.msg}: ${r.t === null ? '(لم يُقرأ عنوانه بعد، أرسل /index)' : `${r.t} | ${r.p}`} | ${r.d}`.slice(0, 200)));
     return { posts: this.sql.exec('SELECT count(*) n FROM posts').one().n, missing: missing.length, sample,
       stat: this.sql.exec('SELECT day, n FROM stat ORDER BY day DESC LIMIT 14').toArray() };

@@ -60,6 +60,10 @@ try {
   a = find(await run(msg('/start i_' + har[0]), 'sendMessage'), 'sendMessage'); ok(FAST || /files\.trtel\.vip/.test(JSON.stringify(a)), 'سورة أخرى بالمدة نفسها لا تُطابق');
   await run({ channel_post: { message_id: 7001, chat: { username: 'trtelalquran_r' }, audio: { file_id: 'H', title: 'سورة الكهف', performer: 'د. صلاح بن محمد البدير', duration: har[3] + 1 } } }, 'none');
   a = find(await run(msg('/start i_' + har[0]), 'copyMessage'), 'copyMessage'); ok(a && (FAST || a.message_id === 7001), 'عنوان مختلف عن القائمة يُطابق بالسورة والقارئ والمدة');
+  const tar = y => D.items.find(i => i[2][0][0] === 44 && D.groups[i[1]].id === 'tarawih-' + y), [t44, t33] = [tar(1444), tar(1433)];
+  const post = (id, y, d) => run({ channel_post: { message_id: id, chat: { username: 'trtelalquran_r' }, audio: { file_id: 'T' + y, title: `سورة الدخان - تراويح المسجد النبوي ${y}هـ`, performer: 'أحمد بن طالب حميد', duration: d } } }, 'none');
+  await post(7010, 1433, t44[3]); await post(7011, 1444, t44[3] - 1);
+  a = find(await run(msg('/start i_' + t44[0]), 'copyMessage'), 'copyMessage'); ok(a && a.message_id === 7011, 'التراويح باسم الإمام: السنة نفسها ولو كانت مدة سنة أخرى أقرب');
   a = find(await run(msg('/stats', 'ar', 1), 'sendMessage'), 'sendMessage'); ok(/ملفات القناة: \d+/.test(a.text) && a.text.length < 4096, '/stats: ' + a.text.length);
   copyOk = false; c = await run(msg('الكهف المعيقلي'), 'sendMessage'); ok(find(c, 'sendAudio').audio === 'F' + target[0] && find(c, 'sendMessage'), 'عند تعذر النسخ: الملف ثم الرابط'); copyOk = true;
   c = await run({ inline_query: { id: 'q', from: user('ar'), query: '#' + target[0] } }, 'answerInlineQuery'); ok(find(c, 'answerInlineQuery').results[0].audio_file_id === 'F' + target[0], 'المشاركة داخل المحادثات');
@@ -85,7 +89,7 @@ try {
   if (FAST) {
     c = [];
     for (let i = 0; i < 100 && !c.length; i++) { await run(msg('/index', 'ar', 1), 'sendMessage'); for (let j = 0; j < 80; j++) { await sleep(500); c = calls.filter(x => x[0] === 'sendMessage' && /اكتملت/.test(x[1].text)); if (c.length) break; } }
-    ok(/ملفات القناة: 63/.test(c[0][1].text) && deleted.length === 60 && new Set(deleted).size === 60, 'الفهرسة: ' + c[0][1].text.split('\n').slice(0, 3).join(' '));
+    ok(/ملفات القناة: 65/.test(c[0][1].text) && deleted.length === 60 && new Set(deleted).size === 60, 'الفهرسة: ' + c[0][1].text.split('\n').slice(0, 3).join(' '));
     await run(press(`wh:${g}:180:5`), 'answerCallbackQuery'); calls.length = 0; await sleep(4000);
     ok(calls.filter(x => /wd:0/.test(JSON.stringify(x[1]))).length >= 2, 'منبّه الورد يرسل كل موعد ويعيد ما لم يُتم');
     blocked = true; await sleep(3000); blocked = false; calls.length = 0; await sleep(3000); ok(!calls.length, 'رفض تليجرام للمحادثة يوقف الورد ويحذفه');

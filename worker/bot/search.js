@@ -144,13 +144,20 @@ export function parse(l, text) {
   return r;
 }
 
-/* مطابقة ملف في القناة اختلف عنوانه أو اسم قارئه عن playlist.json: السورة الأولى والأخيرة في العنوان، واسم عائلة القارئ. والمدة يفحصها index.js */
-export function sameFile(i, title, performer) {
+/* مطابقة ملف في القناة اختلف عنوانه أو اسم قارئه عن playlist.json (والمدة يفحصها index.js). كلها لازمة:
+   السورة الأولى والأخيرة، وأرقام الآيات إن ذُكرت، والسنة، والقارئ. ملفات التراويح في القناة باسم إمامها، فسنتها في العنوان هي الفارق. */
+export function sameFile(i, title, performer, diff = 0) {
   const head = ` ${norm(title)} `, all = ` ${norm(`${title} ${performer}`)} `, has = (s, w) => w && s.includes(` ${w} `);
-  const ends = i.sel ? [i.r[0]] : [i.r[0], i.r[i.r.length - 1]];
-  const nums = (head.match(/\d+/g) || []).map(Number).filter(n => n < 1000); // الآيات إن ذُكرت، لا السنة
-  if (nums.length && !nums.includes(i.r[0][1])) return false;
-  return ends.every(q => has(head, norm(D.ar[q[0] - 1]))) && i.perf.split('، ').some(p => has(all, norm(p).split(' ').pop()));
+  const first = i.r[0], last = i.sel ? first : i.r[i.r.length - 1], g = GROUPS[i.g];
+  if (![first, last].every(q => has(head, norm(D.ar[q[0] - 1])))) return false;
+  const nums = (head.match(/\d+/g) || []).map(Number), year = nums.find(n => n > 1300) || 0, ayat = nums.filter(n => n < 1300);
+  if (year ? year !== (g.y || i.year) : g.y) return false;
+  const ends = new Set(i.r.flatMap(q => [q[1], q[2]]));
+  if (ayat.length ? !ayat.every(n => ends.has(n)) || !ayat.includes(first[1]) || !ayat.includes(last[2]) : !i.r.every(q => q[1] === 1 && q[2] === AYAT[q[0] - 1])) return false;
+  if (g.y) return has(all, 'تراويح');
+  if (has(all, 'تراويح')) return false;
+  if (norm(performer) === 'تلاوات متنوعه') return diff <= 1 && ayat.length > 0; // بلا اسم قارئ: الآيات والمدة معًا
+  return i.perf.split('، ').some(p => has(all, norm(p).split(' ').pop()));
 }
 const KEYS = new Map();
 ITEMS.forEach(i => KEYS.set(i.key, [...(KEYS.get(i.key) || []), i.d]));
