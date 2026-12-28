@@ -1,6 +1,7 @@
 /* فهرس البوت والبحث فيه (2026-12-28): دوال بلا شبكة ولا تخزين، يستعملها index.js وtest.mjs. */
 import D from './data.json' with { type: 'json' };
 
+export const guide = l => D.guide[l] || D.guide.en;
 export const T = D.texts, AYAT = D.ayat, GROUPS = D.groups;
 const LG = D.langs;
 

@@ -28,6 +28,7 @@ li h2::before{content:counter(s) ". ";color:var(--gold)}
 .start{background:var(--fill);color:var(--on);text-align:center;font-weight:600}
 .file{display:flex;align-items:center;gap:12px}
 .file span{color:var(--mut);font-size:14px}
+.file em{font-style:normal}
 .file b{display:block;color:var(--ink);font-size:16px;font-weight:600}
 .file i{width:42px;height:42px;border-radius:50%;background:var(--fill);flex:none;display:grid;place-items:center}
 .file i::before{content:"";margin-left:3px;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--on)}
@@ -39,3 +40,5 @@ summary{cursor:pointer;font-weight:600;padding:12px 0}
 details p{padding-bottom:14px;color:var(--mut)}
 footer{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
 @media(max-width:480px){.btn{width:100%}}
+#lang{justify-self:end;min-height:44px;margin-bottom:-32px;padding:6px 12px;font:inherit;font-size:15px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;max-width:100%}
+h1,h2,p,dt,dd,summary,.chat span{overflow-wrap:anywhere}
