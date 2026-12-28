@@ -29,6 +29,7 @@
   const json = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const app = $('#app'), bar = $('#bar'), dlg = $('#dlg'), say = $('#say');
 
+  const IN = window.parent !== window; // داخل قسم «الختمة والحفظ» في الموقع، فاللغة والمظهر والرجوع منه
   let L, lang, num, META, AT = [0], srcs = null; // AT[s] = عدد الآيات قبل نهاية السورة s
   const T = (k, o = {}) => L.t[k].replace(/\{(\w)\}/g, (m, x) => o[x] === undefined ? m : typeof o[x] === 'number' ? num.format(o[x]) : o[x]);
   const query = new URLSearchParams(location.search);
@@ -94,7 +95,7 @@
   }
   function actions(g, e, tag) {
     const r = readAt(g, e), ps = st.get('pos', null), on = ps && ps.g > g && ps.g < e;
-    return `<div class="two"><a class="btn" href="${mushaf(...r.to)}" target="_blank" rel="opener">${icon('book')}${esc(T(r.on ? 'read_on' : 'read'))}</a>
+    return `<div class="two"><a class="btn" href="${mushaf(...r.to)}"${IN ? '' : ' target="_blank" rel="opener"'}>${icon('book')}${esc(T(r.on ? 'read_on' : 'read'))}</a>
       <button class="btn" data-act="listen" data-g="${g}" data-e="${e}" data-tag="${tag}">${icon('play')}${esc(T(on ? 'listen_on' : 'listen'))}</button></div>`;
   }
 
@@ -158,7 +159,7 @@
       <button class="btn main" data-act="finish">${icon('check')}${esc(T('finish'))}</button>
       <button class="lnk" data-act="go" data-to="plan">${esc(T('all'))}</button></section>`;
   }
-  const head = (title, back) => `<header>${back ? `<button class="ib" data-act="go" data-to="" aria-label="${esc(T('back'))}">${icon('back', 'flip')}</button>` : '<img src="/khatma/icon-192.png" width="36" height="36" alt="">'}<h1>${esc(title)}</h1><button class="ib" data-act="settings" aria-label="${esc(T('settings'))}">${icon('gear')}</button></header>`;
+  const head = (title, back) => `<header${back ? '' : ' class="top0"'}>${back ? `<button class="ib bk" data-act="go" data-to="" aria-label="${esc(T('back'))}">${icon('back', 'flip')}</button>` : '<img src="/khatma/icon-192.png" width="36" height="36" alt="">'}<h1>${esc(title)}</h1><button class="ib" data-act="settings" aria-label="${esc(T('settings'))}">${icon('gear')}</button></header>`;
   const foot = () => `<footer><a href="https://trtel.vip/${lang === 'ar' ? '' : lang + '/'}">${esc(T('home'))}</a></footer>`;
 
   // ───── كل الأوراد ─────
@@ -173,7 +174,7 @@
   }
 
   // ───── التلاوة: آية بآية بعنصر صوت واحد ─────
-  const au = new Audio(), warm = new Audio(); au.preload = 'auto'; warm.preload = 'auto';
+  const au = new Audio(), warm = new Audio(); au.preload = 'auto'; warm.preload = 'auto'; document.body.append(au); // في الصفحة ليراه الموقع، فلا يعمل صوتان معًا
   let P = null; // {g الموضع, e النهاية, b البسملة الآن, tag, on, lv مصدر الصوت}
   const urls = f => srcs && (srcs.only && srcs.only[f] || srcs.urls) || ['https://everyayah.com/data/{folder}/{s}{a}.mp3', 'https://cdn.trtel.vip/everyayah/{folder}/{s}{a}.mp3'];
   const p3 = n => String(n).padStart(3, '0');
@@ -231,14 +232,15 @@
   let undone = null;
   function settings() {
     const opt = (v, t, c) => `<option value="${v}"${c ? ' selected' : ''}>${esc(t)}</option>`;
-    sheet(T('settings'), `<label class="lb" for="sl">${esc(T('language'))}</label><select id="sl">${Object.keys(NAMES).filter(k => LANGS.includes(k)).map(k => opt(k, NAMES[k], k === lang)).join('')}</select>
-      <div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" aria-pressed="${k === theme()}"><i style="background:${THEMES[k]}"></i>${esc(T('th_' + k))}</button>`).join('')}</div>
+    sheet(T('settings'), `${IN ? '' : `<label class="lb" for="sl">${esc(T('language'))}</label><select id="sl">${Object.keys(NAMES).filter(k => LANGS.includes(k)).map(k => opt(k, NAMES[k], k === lang)).join('')}</select>
+      <div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" aria-pressed="${k === theme()}"><i style="background:${THEMES[k]}"></i>${esc(T('th_' + k))}</button>`).join('')}</div>`}
       <label class="lb" for="sr">${esc(T('reciter'))}</label><select id="sr">${L.r.map((n, i) => opt(i, n, i === rec())).join('')}</select>
       ${HF ? `<label class="lb" for="sc">${esc(T('cal'))}</label><select id="sc">${['h', 'g'].map(c => opt(c, T('cal_' + c), hijri() === (c === 'h'))).join('')}</select>` : ''}
       ${plan() ? `<button class="btn dl" data-act="stop">${esc(T('stop'))}</button>` : ''}
       <p class="mut">${esc(T('privacy'))}</p><p class="mut">${esc(T('sources'))}</p>`);
   }
-  const theme = () => { const s = st.get('theme', null) || raw('theme'); return s === 'blue' || s === 'black' || s === 'dark' ? s : s === 'gold' ? 'dark' : 'paper'; };
+  const site = () => { try { const h = parent.document.documentElement.dataset; return h.skin || h.theme; } catch (e) { return raw('theme'); } };
+  const theme = () => { const s = IN ? site() : st.get('theme', null) || raw('theme'); return s === 'blue' || s === 'black' || s === 'dark' ? s : s === 'gold' ? 'dark' : 'paper'; };
   function paint() { const t = theme(); document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = THEMES[t]; }
 
   // ───── التنقل والأحداث ─────
@@ -249,7 +251,8 @@
   addEventListener('hashchange', () => { if (dlg.open) dlg.close(); render(); scrollTo(0, 0); });
   let shownDay = 0;
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (!dlg.open && (!form || !$('#fl') || shownDay !== today())) { shownDay = today(); render(); } });
-  addEventListener('storage', e => { if (/^khatma\.(plan|cal)$/.test(e.key || '') && L && !dlg.open) render(); });
+  if (IN) try { new MutationObserver(paint).observe(parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-skin'] }); document.documentElement.classList.add('in'); } catch (e) {}
+  addEventListener('storage', e => { if (/^(khatma\.(plan|cal)|mushaf:last)$/.test(e.key || '') && L && !dlg.open) render(); });
   const ACT = {
     go: d => { d.to ? location.hash = d.to : history.length > 1 && location.hash ? location.hash = '' : render(); },
     settings, close: () => dlg.close(),
@@ -304,7 +307,7 @@
     } catch (e) { const ar = pick() === 'ar'; app.innerHTML = `<main class="col"><section class="card c"><p>${ar ? 'تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.' : 'Could not connect. Check your internet connection and try again.'}</p><button class="btn main" onclick="location.reload()">${ar ? 'إعادة المحاولة' : 'Try again'}</button></section></main>`; return; }
     shownDay = today(); render();
     fetch('/app/audio-sources.json').then(r => r.json()).then(o => { const s = o.v === 1 && o.sets.everyayah; if (s && Array.isArray(s.urls) && s.urls.length && s.urls.every(u => /^https:\/\/.*\{s\}.*\{a\}/.test(u))) srcs = s; }).catch(() => {});
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/khatma/sw.js', { scope: '/khatma/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('khatma-v2')).then(c => { const u = `/khatma/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/khatma/sw.js', { scope: '/khatma/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('khatma-v3')).then(c => { const u = `/khatma/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
   }
   boot();
 })();

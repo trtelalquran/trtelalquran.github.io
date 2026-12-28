@@ -843,13 +843,18 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const IOS_TAB = IOS && !(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches));
   const wpPlace = () => { const c = city(); return { lat: c.lat, lng: c.lng, tz: c.tz, method: method(c), hanafi: hanafi(c) }; };
+  /* لمن فعّل التذكير اليومي وحده: لا تُرسل مدينته، بل واحد من 40 مكانًا ثابتًا بالقرعة (التذكير بمنطقة جهازه)، فلا تجتمع رسائل الجميع
+     في تشغيل واحد للخادم (الخطة المجانية 50 طلبًا لكل تشغيل) */
+  const wpAt = k => k === 'd' ? { lat: 21 + (P.wrS = P.wrS >= 0 ? P.wrS : Math.floor(Math.random() * 40)) / 100, lng: 39.83, tz: 'Asia/Riyadh', method: 'umm', hanafi: false } : wpPlace();
+  const wrM = () => { const m = Math.round(+P.wrM / 15) * 15; return m >= 0 && m < 1440 && P.wrM != null ? m : 1200; };
+  const wrKey = k => k.includes('d') ? wrM() + '|' + devTz() : '';
   const wpKey = pl => [(+pl.lat).toFixed(2), (+pl.lng).toFixed(2), pl.method, pl.hanafi ? 1 : 0, pl.tz].join('|');
   const post = (path, body) => fetch(PUSH + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(r => { if (!r.ok) throw 0; });
   const b64 = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
   /* الختمة الجارية من المشغّل (index.html): {s: اسم السورة بلغة الواجهة، r: القارئ} أو null */
   const khNow = () => { try { return window.TrtelKh ? TrtelKh() : null; } catch (e) { return null; } };
   /* أنواع إشعار الخادم المفعّلة (2026-12-20): p الأذان وa الأذكار (مع «حتى لو كان الموقع مغلقًا»)، وe المناسبات وg فضائل القرآن وk الختمة (من الخادم دائمًا) */
-  const wpKinds = () => (P.on && P.notify && P.wp ? 'p' : '') + (P.adh && P.wp ? 'a' : '') + (P.we ? 'e' : '') + (P.wg ? 'g' : '') + (P.wk && khNow() ? 'k' : '');
+  const wpKinds = () => (P.on && P.notify && P.wp ? 'p' : '') + (P.adh && P.wp ? 'a' : '') + (P.we ? 'e' : '') + (P.wg ? 'g' : '') + (P.wk && khNow() ? 'k' : '') + (P.wr ? 'd' : '');
   /* ما يحتاجه عامل الخدمة ليعرض الإشعار بلغة المستخدم (يُحفظ في التخزين المؤقت لا في الخادم) */
   function wpCfg() {
     if (!WP || !window.caches) return;
@@ -859,7 +864,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     const c = city(), n = {}; FIVE.forEach(k => { n[k] = t(NAMES[k]); });
     const cfg = { on: !!(P.on && P.notify && P.wp), ...wpPlace(), city: cname(c), title: t('nowT'), names: n, loc: AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', h24: is24(), lang: AR ? 'ar' : TRL.loc, dir: AR ? 'rtl' : 'auto',
       k: wpKinds(), hj: hj(), code: AR ? 'ar' : TRL.code, brand: AR ? 'ترتيل' : (TRL.brand || 'Trtel'), sn: AR ? null : TRL.s, home: new URL('./', location.href).href,
-      kh: khNow(), khT: t('khT'), khL: t('khL') };
+      kh: khNow(), khT: t('khT'), khL: t('khL'), dt: wrM(), dz: devTz() };
     caches.open('trtel-keep-v1').then(k => k.put('/__prayer_push.json', new Response(JSON.stringify(cfg), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
   /* يطابق الاشتراك في الخادم مع الإعداد: اشتراك، أو نقل لمدينة أخرى، أو إلغاء */
@@ -867,22 +872,23 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   function wpSync() {
     if (!WP || wpBusy || wpHold) return;
     const kinds = wpKinds(), hjv = kinds.includes('e') ? hj() : 0;
-    const want = !!kinds && Notification.permission === 'granted', pl = wpPlace(), key = wpKey(pl);
-    if (want === !!P.wpAt && (!want || (P.wpPlace === key && (P.wpK || 'p') === kinds && (+P.wpHj || 0) === hjv))) return;
+    const want = !!kinds && Notification.permission === 'granted', pl = wpAt(kinds), key = wpKey(pl), wd = wrKey(kinds);
+    if (want === !!P.wpAt && (!want || (P.wpPlace === key && (P.wpK || 'p') === kinds && (+P.wpHj || 0) === hjv && (P.wpD || '') === wd))) return;
     wpBusy = true;
     navigator.serviceWorker.ready.then(async reg => {
       let sub = await reg.pushManager.getSubscription();
       if (P.wpAt && P.wpPlace && sub) { const old = P.wpPlace.split('|'); await post('/unsub', { endpoint: sub.endpoint, lat: +old[0], lng: +old[1], method: old[2], hanafi: old[3] === '1', tz: old[4] }).catch(() => {}); }
-      delete P.wpAt; delete P.wpPlace; delete P.wpK; delete P.wpHj;
+      delete P.wpAt; delete P.wpPlace; delete P.wpK; delete P.wpHj; delete P.wpD;
       if (want) {
         if (!sub) { const k = await (await fetch(PUSH + '/key')).json(); sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) }); }
-        await post('/sub', { sub: { endpoint: sub.endpoint }, ...pl, k: kinds, hj: hjv });
-        P.wpAt = Date.now(); P.wpPlace = key; P.wpK = kinds; P.wpHj = hjv;
+        await post('/sub', { sub: { endpoint: sub.endpoint }, ...pl, k: kinds, hj: hjv, ...(wd ? { dt: wrM(), dz: devTz() } : {}) });
+        P.wpAt = Date.now(); P.wpPlace = key; P.wpK = kinds; P.wpHj = hjv; if (wd) P.wpD = wd;
       } else if (sub) await sub.unsubscribe().catch(() => {});
-    }).catch(() => { if (!P.wpAt) { if (P.wp) P.wp = false; P.wpErr = 1; } }).finally(() => { wpBusy = false; wpHold = true; save(); wpHold = false; });
+    }).catch(() => { if (!P.wpAt) { if (P.wp) P.wp = false; if (P.wr) P.wr = false; P.wpErr = 1; } }).finally(() => { wpBusy = false; wpHold = true; save(); wpHold = false; wrTell(); });
   }
+  const wrTell = () => { try { window.dispatchEvent(new Event('trtel:notify')); } catch (e) {} };   // قسم الختمة والحفظ يعيد رسم خياره
   function webAsk(k) {
-    Notification.requestPermission().then(p => { if (p !== 'granted') { P[k || 'notify'] = false; P.wnBlk = 1; } else delete P.wnBlk; save(); }).catch(() => {});
+    Notification.requestPermission().then(p => { if (p !== 'granted') { P[k || 'notify'] = false; P.wnBlk = 1; } else delete P.wnBlk; save(); wrTell(); }).catch(() => {});
   }
   /* أذكار الصباح والمساء وومضة ذكر في الموقع (2026-12-11، «كلها والموقع مفتوح»): مغلقتان افتراضيًا، بلا خادم ولا بيانات.
      لكلٍّ مؤقت واحد للموعد القادم فقط. إشعار الأذكار عند بداية نافذتها (قبل الشروق/المغرب بنصف ساعة) ويُغلق بنهايتها. */
@@ -1010,7 +1016,10 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {}
     /* رابط صفحة «أوقات الصلاة» التعريفية (?pt=1، 2026-12-22): يفتح التبويب إن كانت المدينة محددة، وإلا اختيار المدينة */
     try { if (/[?&]pt=1\b/.test(location.search)) { if (P.on && window.TrNav) TrNav('prayer'); else openCity(); } } catch (e) {} }
-  window.TrtelPrayer = { next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn,
+  /* التذكير اليومي بالختمة والحفظ (2026-12-28)، خياره في قسمهما (index.html): st حالته، وset يفعّله أو يغيّر وقته */
+  const wr = { st: () => ({ can: WP && !IOS_TAB, on: !!P.wr && WP && Notification.permission === 'granted', m: wrM(), note: IOS_TAB ? t('wpIos') : !WP ? '' : Notification.permission === 'denied' ? t('ntBlk') : P.wpErr ? t('wpFail') : '' }),
+    set: (on, m) => { P.wr = !!on; if (m != null) P.wrM = m; delete P.wpErr; const ask = on && WP && Notification.permission !== 'granted'; save(); wpCfg(); if (ask) webAsk('wr'); } };
+  window.TrtelPrayer = { wr, next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn,
     kh: () => { if (!WP || !P.wk) return; wpCfg(); if (!!khNow() !== (P.wpK || '').includes('k')) wpSync(); } };   // يستدعيه المشغّل عند تغيّر السورة: يحدّث نص التذكير، ويشترك أو يلغي إن بدأت الختمة أو انتهت
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -1,0 +1,54 @@
+/* الختمة والحفظ معًا (2026-12-28): ما بقي على المستخدم اليوم من «ختمة ترتيل» و«حفظ ومراجعة»، والتذكير اليومي به.
+   يقرؤه الموقع (بطاقتا القسم) والصفحتان وعامل الخدمة sw.js. الحساب كله في جهاز المستخدم، ولا يصل الخادم إلا وقت التذكير.
+   اليوم = رقم اليوم المدني بساعة الجهاز (منذ 1970). */
+(function (G) {
+  'use strict';
+  const DAY = 864e5, TOTAL = 6236;
+  const J = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY; };
+
+  /* لقطة من تخزين الصفحتين. kh: n عدد الأوراد، done المنجز، والورد i موعده اليوم d.
+     hz: due [[اليوم، العدد]]، cap حد اليوم، rd/r يوم آخر مراجعة وما أُنجز فيه (بعد طرح الزيادة)، nd يوم آخر حفظ جديد، nw بقي ما يُحفظ، sk أجّل الجديد لكثرة المتأخر */
+  function read() {
+    const p = J('khatma.plan'), c = J('hifz.cfg'), l = J('hifz.log'), it = J('hifz.items') || [], m = {};
+    let kh = null, hz = null;
+    if (p && Array.isArray(p.cuts) && p.cuts.length > 1 && p.base) kh = { n: p.cuts.length - 1, done: p.done || 0, i: p.base.i, d: p.base.d };
+    if (c && Array.isArray(it)) {
+      it.forEach(x => { m[x.due] = (m[x.due] || 0) + 1; });
+      hz = { due: Object.keys(m).map(d => [+d, m[d]]).sort((a, b) => a[0] - b[0]), cap: c.cap || 10, rd: l ? l.d : 0, r: l ? l.r - l.x : 0, nd: l && l.n ? l.d : 0, nw: it.reduce((n, x) => n + x.e - x.g, 0) < TOTAL ? 1 : 0, sk: J('hifz.any') ? 0 : 1 };
+    }
+    return { kh, hz };
+  }
+  /* ما على المستخدم في يوم: k رقم ورده، b عدد الأوراد، l المتأخر قبله، r المقاطع التي تُراجع، n حفظ جديد */
+  function left(s, day) {
+    const o = { k: 0, b: 0, l: 0, r: 0, n: 0 }, k = s.kh, h = s.hz;
+    if (k && k.done < k.n) { const miss = Math.min(k.n, k.i + day - k.d) - k.done; o.b = k.n; if (miss >= 0) { o.k = k.done + 1; o.l = miss; } }
+    if (h) {
+      const all = h.due.reduce((n, x) => n + (x[0] <= day ? x[1] : 0), 0);
+      o.r = Math.min(all, Math.max(0, h.cap - (h.rd === day ? h.r : 0)));
+      o.n = h.nw && h.nd !== day && !(h.sk && all > h.cap * 2) ? 1 : 0;
+    }
+    return o;
+  }
+  const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, x) => o[x] === undefined ? m : o[x]);
+  /* أسطر التذكير بلغة المستخدم (x من نصوص الموقع). بلا أسطر = لا شيء عليه */
+  function lines(s, day, x) {
+    const o = left(s, day);
+    return [o.k && x.k + x.c + fill(x.kn, { a: o.k, b: o.b }), o.r && fill(x.r, { n: o.r }), o.n && x.n].filter(Boolean);
+  }
+  /* تحفظ الصفحة ما يعرضه التذكير، عند تفعيله وعند كل خروج من الصفحة بعد تغيّر */
+  let sent = '';
+  function save() {
+    const x = J('trtel:wr'); if (!x) return;
+    const s = read(), day = today(), N = G.TrtelNative, key = JSON.stringify([s, x, day]);
+    if (key === sent) return; sent = key;
+    if (N && N.wird) {   // التطبيق: منبّه واحد ونصوص الأيام جاهزة (الفارغ = لا تذكير في ذلك اليوم)
+      try { N.wird(JSON.stringify({ on: !!x.on, t: x.m, title: x.t, ch: x.t, url: x.u, from: day, days: Array.from({ length: 60 }, (_, i) => lines(s, day + i, x).join('\n')) })); } catch (e) {}
+    } else if (!N && G.caches) caches.open('trtel-keep-v1').then(c => c.put('/__wird.json', new Response(JSON.stringify({ ...s, x }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
+  }
+  G.TrtelWird = { read, left, lines, save, today };
+  if (typeof document === 'undefined') return;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+  addEventListener('pagehide', save);
+  addEventListener('storage', e => { if (!e.key || /^(khatma\.plan|hifz\.|trtel:wr$)/.test(e.key)) { clearTimeout(save.t); save.t = setTimeout(save, 400); } });   // تغيّر في إطار الصفحة أو في تبويب آخر
+})(typeof window === 'object' ? window : self);
