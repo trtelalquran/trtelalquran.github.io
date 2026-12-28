@@ -4,7 +4,9 @@
 (function () {
   'use strict';
   const C = window.TrtelPrayerCore; if (!C) return;
-  const TRL = window.TRL || null, AR = !TRL, B = TRL ? '../' : '';
+  /* LITE (محطات ترتيل، 2026-12-28): صفحة مستقلة تأخذ من هنا المواقيت واختيار المدينة والشاشة الخافتة بالإعدادات نفسها، بلا شريط ولا إشعارات.
+     window.TrLite = { save() } يُستدعى بعد حفظ أي إعداد */
+  const LITE = window.TrLite || null, TRL = window.TRL || null, AR = !TRL, B = TRL || LITE ? '../' : '';
   const S_AR = {
     h: 'أوقات الصلاة', hIn: 'مواقيت الصلاة في {c}', show: 'إظهار مواقيت الصلوات', city: 'المدينة', change: 'تغيير', here: 'موقعي الحالي', search: 'ابحث عن مدينتك', none: 'لا نتائج',
     asr: 'وقت العصر', asrStd: 'الجمهور (شافعي، مالكي، حنبلي)', asrHan: 'الحنفي', method: 'طريقة الحساب', auto: 'تلقائي حسب البلد',
@@ -73,7 +75,7 @@
   const hanafi = c => P.asr === 'hanafi' || (P.asr === 'auto' && !!C.HANAFI_CC[c.cc]);
   function save() {
     try { localStorage.setItem('prayer', JSON.stringify(P)); } catch (e) {}
-    window.TrHijri = hj(); push(); if (window.TrCmp) TrCmp(); draw(true); drawCard(true); drawTab(true); drawSet(); hjNote(); webNotify(); wpSync(); webAdh(); webDhikr();
+    window.TrHijri = hj(); if (LITE) return LITE.save && LITE.save(); push(); if (window.TrCmp) TrCmp(); draw(true); drawCard(true); drawTab(true); drawSet(); hjNote(); webNotify(); wpSync(); webAdh(); webDhikr();
   }
   /* للتطبيق: كل ما يلزمه ليحسب بنفسه (المدينة والطريقة والعصر) مع خيارات الإشعار وأسماء الصلوات بلغة الواجهة */
   function push() {
@@ -116,8 +118,8 @@
     try { if (window.TrtelNative && TrtelNative.is24h) return !!TrtelNative.is24h(); } catch (e) {}
     try { return /^h2/.test(new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle || ''); } catch (e) { return false; }
   }
-  function fmt(ms, ap) {
-    const c = city(), loc = AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', H = is24();
+  function fmt(ms, ap, tz) {
+    const c = tz ? { tz } : city(), loc = AR ? 'ar-u-nu-latn' : TRL.loc + '-u-nu-latn', H = is24();
     try {
       const p = new Intl.DateTimeFormat(loc, { timeZone: c.tz, hour: H ? '2-digit' : 'numeric', minute: '2-digit', hour12: !H }).formatToParts(new Date(ms));
       return (ap ? p : p.filter(x => x.type !== 'dayPeriod')).map(x => x.value).join('').trim();
@@ -508,10 +510,21 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     try { if (on && navigator.wakeLock && !wl) navigator.wakeLock.request('screen').then(x => { wl = x; x.addEventListener('release', () => { wl = null; }); }).catch(() => {});
       else if (!on && wl) { wl.release(); wl = null; } } catch (e) {}
   }
+  /* التاريخان لصفحة بلا سطر تاريخ (LITE)، بصيغة سطر الصفحة الرئيسية نفسها (tick في index.html) */
+  function dates(ms) {
+    const d = new Date(ms), one = (k, adj) => { const D = TRL.dt, p = {};
+      new Intl.DateTimeFormat('en-US-u-ca-' + (k === 'g' ? 'gregory' : 'islamic-umalqura') + '-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(ms + adj * 864e5)).forEach(x => { p[x.type] = x.value; });
+      return D[k].replace('{w}', D.w[d.getDay()]).replace('{d}', p.day).replace('{m}', (k === 'g' ? D.gm : D.hm)[p.month - 1]).replace('{y}', p.year); };
+    try {
+      if (!AR) return [one('h', hj()), TRL.t.corr.replace('{d}', one('g', 0))];
+      const f = (ca, x, o) => new Intl.DateTimeFormat('ar-SA-u-ca-' + ca + '-nu-latn', o).format(x), o = { day: 'numeric', month: 'long', year: 'numeric' };
+      return [f('gregory', d, { weekday: 'long' }) + ' ' + f('islamic-umalqura', new Date(ms + hj() * 864e5), o).replace(/\s*هـ/, '') + 'هـ', 'الموافق ' + f('gregory', d, o).replace(/\s*م$/, '') + 'م'];
+    } catch (e) { return [d.toDateString(), '']; }
+  }
   function dimDraw() {
     clearTimeout(dimT); if (!dimEl || document.hidden) return;
-    const now = Date.now(), ph = phase6(now), d = $('date');
-    dimEl.innerHTML = '<div class="dc"><b class="ck">' + esc(fmt(now)) + '</b>' + (d && d.textContent.trim() ? '<span class="dt">' + esc(d.textContent.trim()) + '</span>' : '') +
+    const now = Date.now(), ph = phase6(now), d = $('date'), dt = d ? d.textContent.trim() : LITE ? dates(now).join(AR ? ' ' : ', ') : '';
+    dimEl.innerHTML = '<div class="dc"><b class="ck">' + esc(fmt(now, false, devTz())) + '</b>' + (dt ? '<span class="dt">' + esc(dt) + '</span>' : '') +
       (P.on ? '<span class="np"><b>' + esc(t(NAMES[ph.k])) + '</b> · ' + esc(t(ph.ago ? 'ago' : 'left').replace('{t}', ph.ago ? hm(ph.ms - 59999) : hm(ph.ms))) + '</span>' : '') + '</div>';
     const r = () => (Math.random() * 2 - 1).toFixed(2);
     dimEl.firstChild.style.transform = 'translate(' + r() * 7 + 'vw,' + r() * 9 + 'vh)';
@@ -733,6 +746,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
         const c = DATA.c[+li.dataset.i];
         P.city = { ar: c[0], en: c[1], cc: c[2], lat: c[3], lng: c[4], tz: DATA.tz[c[5]] }; dlg.hidden = true; save();
       };
+      dlg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.i) { e.preventDefault(); e.target.click(); } });   // لوحة المفاتيح والريموت
       addEventListener('keydown', e => { if (e.key === 'Escape' && dlg && !dlg.hidden) dlg.hidden = true; });
       new MutationObserver(() => { if (dlg.hidden && ovOff) { ovOff(); ovOff = null; } }).observe(dlg, { attributes: true, attributeFilter: ['hidden'] });
     }
@@ -744,7 +758,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
     const q = fold(dlg.querySelector('input').value), ul = dlg.querySelector('ul'), out = [];
     for (let i = 0; i < DATA.c.length && out.length < 60; i++) { const c = DATA.c[i]; if (!q || c[6].includes(q)) out.push(i); }
     if (q) out.sort((a, b) => (DATA.c[b][6].split(' ').some(w => w.startsWith(q)) ? 1 : 0) - (DATA.c[a][6].split(' ').some(w => w.startsWith(q)) ? 1 : 0));
-    ul.innerHTML = out.length ? out.map(i => { const c = DATA.c[i]; return '<li data-i="' + i + '"><span>' + esc((AR && c[0]) || c[1] || c[0]) + '</span><small>' + esc(country(c[2])) + '</small></li>'; }).join('') : '<li><small>' + esc(t('none')) + '</small></li>';
+    ul.innerHTML = out.length ? out.map(i => { const c = DATA.c[i]; return '<li data-i="' + i + '" tabindex="0"><span>' + esc((AR && c[0]) || c[1] || c[0]) + '</span><small>' + esc(country(c[2])) + '</small></li>'; }).join('') : '<li><small>' + esc(t('none')) + '</small></li>';
   }
   /* «موقعي الحالي»: الإحداثيات من الجهاز، والاسم والبلد من أقرب مدينة في القائمة، والتوقيت توقيت الجهاز */
   function locate(silent) {
@@ -1011,7 +1025,7 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
       });
     }).catch(() => {});
   }
-  function start() { dimSw(); if (window.TrCmp) TrCmp(); draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); webNotify(); webAdh(); webDhikr(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
+  function start() { if (LITE) return; dimSw(); if (window.TrCmp) TrCmp(); draw(true); hjNote(); setInterval(hjNote, 600000); drawCard(true); drawTab(true); drawSet(); push(); webNotify(); webAdh(); webDhikr(); setInterval(() => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); } }, 5000); setInterval(() => { if (!document.hidden) tickCard(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) { draw(false); drawCard(false); drawTab(false); tickCard(); } }); relocate();
     /* من أغلق التطبيق أو الموقع وهو على تبويب الصلاة يفتح عليه (2026-12-01)، إلا إن فُتح برابط لشيء بعينه */
     try { if (P.on && localStorage.getItem('trtel:tab') === 'prayer' && window.TrNav && !location.hash && !/[?&](s|l|r|q)=/.test(location.search) && document.documentElement.dataset.v === 'listen' && !document.documentElement.classList.contains('cmp')) TrNav('prayer'); } catch (e) {}
@@ -1020,7 +1034,8 @@ html.dimmed body>*:not(.prdim){visibility:hidden}`;
   /* التذكير اليومي بالختمة والحفظ (2026-12-28)، خياره في قسمهما (index.html): st حالته، وset يفعّله أو يغيّر وقته */
   const wr = { st: () => ({ can: WP && !IOS_TAB, on: !!P.wr && WP && Notification.permission === 'granted', m: wrM(), xm: wrX(), note: IOS_TAB ? t('wpIos') : !WP ? '' : Notification.permission === 'denied' ? t('ntBlk') : P.wpErr ? t('wpFail') : '' }),
     set: (on, m, xm) => { P.wr = !!on; if (m != null) P.wrM = m; if (xm) P.wrX = xm; delete P.wpErr; const ask = on && WP && Notification.permission !== 'granted'; save(); wpCfg(); if (ask) webAsk('wr'); } };
-  window.TrtelPrayer = { wr, next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn,
+  window.TrtelPrayer = { wr, next: () => next(Date.now()), adh: () => adhWin(Date.now()).k, city, open: openCity, tab: () => drawTab(true), on: () => !!P.on, dim: dimOn, dimOff, wake, dates, fmt, hm, t, phase: () => phase(Date.now()), day: () => { const n = next(Date.now()); return n.tomorrow ? day(Date.now() + 864e5) : n.T; },
+    name: k => t(NAMES[k]), cname: () => cname(city()), h24: v => { if (v === undefined) return P.h24; P.h24 = v; save(); }, tz: devTz,
     kh: () => { if (!WP || !P.wk) return; wpCfg(); if (!!khNow() !== (P.wpK || '').includes('k')) wpSync(); } };   // يستدعيه المشغّل عند تغيّر السورة: يحدّث نص التذكير، ويشترك أو يلغي إن بدأت الختمة أو انتهت
   if (document.readyState === 'loading') addEventListener('DOMContentLoaded', start); else start();
 })();
