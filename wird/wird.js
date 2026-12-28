@@ -31,9 +31,9 @@
     return o;
   }
   const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, x) => o[x] === undefined ? m : o[x]);
-  /* أسطر التذكير بلغة المستخدم (x من نصوص الموقع). بلا أسطر = لا شيء عليه */
-  function lines(s, day, x) {
-    const o = left(s, day);
+  /* أسطر التذكير بلغة المستخدم (x من نصوص الموقع). بلا أسطر = لا شيء عليه. kh: وقت مضاف للختمة وحدها */
+  function lines(s, day, x, kh) {
+    const o = left(kh ? { kh: s.kh, hz: null } : s, day);
     return [o.k && x.k + x.c + fill(x.kn, { a: o.k, b: o.b }), o.r && fill(x.r, { n: o.r }), o.n && x.n].filter(Boolean);
   }
   /* تحفظ الصفحة ما يعرضه التذكير، عند تفعيله وعند كل خروج من الصفحة بعد تغيّر */
@@ -42,8 +42,9 @@
     const x = J('trtel:wr'); if (!x) return;
     const s = read(), day = today(), N = G.TrtelNative, key = JSON.stringify([s, x, day]);
     if (key === sent) return; sent = key;
-    if (N && N.wird) {   // التطبيق: منبّه واحد ونصوص الأيام جاهزة (الفارغ = لا تذكير في ذلك اليوم)
-      try { N.wird(JSON.stringify({ on: !!x.on, t: x.m, title: x.t, ch: x.t, url: x.u, from: day, days: Array.from({ length: 60 }, (_, i) => lines(s, day + i, x).join('\n')) })); } catch (e) {}
+    if (N && N.wird) {   // التطبيق: نصوص الأيام جاهزة (الفارغ = لا تذكير في ذلك اليوم)، والأوقات المضافة xm نصها الختمة وحدها
+      const days = kh => Array.from({ length: 60 }, (_, i) => lines(s, day + i, x, kh).join('\n')), xm = x.xm || [], kd = xm.length ? days(1) : 0;
+      try { N.wird(JSON.stringify({ on: !!x.on, t: x.m, times: [{ t: x.m }, ...xm.map(t => ({ t, days: kd }))], title: x.t, ch: x.t, url: x.u, from: day, days: days() })); } catch (e) {}
     } else if (!N && G.caches) caches.open('trtel-keep-v1').then(c => c.put('/__wird.json', new Response(JSON.stringify({ ...s, x }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
   G.TrtelWird = { read, left, lines, save, today };

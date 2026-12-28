@@ -4,7 +4,7 @@
    - الرسالة بلا محتوى (لا نحتاج تشفير المحتوى): عامل الخدمة في المتصفح يحسب الصلاة ويعرض الإشعار بلغة المستخدم.
    - المحفوظ: عنوان الاشتراك ومفاتيحه والمكان فقط، ويُحذف عند الإيقاف أو إذا رفضه مزوّد الإشعارات (404/410).
    - مفاتيح VAPID تُولَّد أول مرة داخل الخادم وتبقى فيه (لا أسرار في المستودع).
-   - (2026-12-20) أنواع إشعارات التطبيق نفسها للموقع: لكل اشتراك أنواعه k (p الأذان، a الأذكار، g فضائل القرآن، e المناسبات، k الختمة، d التذكير اليومي بالختمة والحفظ ومعه dt دقيقة اليوم وdz منطقة الجهاز)
+   - (2026-12-20) أنواع إشعارات التطبيق نفسها للموقع: لكل اشتراك أنواعه k (p الأذان، a الأذكار، g فضائل القرآن، e المناسبات، k الختمة، d التذكير اليومي بالختمة والحفظ ومعه dt دقائق اليوم (حتى 10 أوقات) وdz منطقة الجهاز)
      وتعديل التاريخ الهجري hj، والمواعيد من prayer/events.js الذي يقرؤه عامل الخدمة أيضًا فيعرض ما حان. الاشتراك القديم بلا k = الأذان. */
 import '../prayer/core.js';
 import '../prayer/events.js';
@@ -36,13 +36,13 @@ const placeId = p => [p.lat.toFixed(2), p.lng.toFixed(2), p.method, p.hanafi ? 1
 const kindsOf = s => (s && typeof s.k === 'string' ? s.k : 'p');
 const hjOf = s => (s && s.hj) || 0;
 /* هل هذا الموعد لهذا الاشتراك؟ */
-const forSub = (s, e) => kindsOf(s).includes(e.k) && (e.k !== 'e' || e.hj === hjOf(s)) && (e.k !== 'd' || (e.dt === s.dt && e.dz === s.dz));
+const forSub = (s, e) => kindsOf(s).includes(e.k) && (e.k !== 'e' || e.hj === hjOf(s)) && (e.k !== 'd' || (s.dt.includes(e.dt) && e.dz === s.dz));
 const okTz = z => { try { new Intl.DateTimeFormat('en', { timeZone: z }); return typeof z === 'string' && !!z; } catch (e) { return false; } };
 /* المواعيد القادمة لمشتركي هذا المكان: اتحاد أنواعهم، والمناسبات لكل تعديل هجري عندهم */
 function events(p, subs, now, moon) {
   const kinds = [...new Set(subs.map(kindsOf).join(''))].join('');
   const hjs = [...new Set(subs.filter(s => kindsOf(s).includes('e')).map(hjOf))];
-  const ds = [...new Map(subs.filter(s => kindsOf(s).includes('d')).map(s => [s.dt + '|' + s.dz, [s.dt, s.dz]])).values()];
+  const ds = [...new Map(subs.filter(s => kindsOf(s).includes('d')).flatMap(s => s.dt.map(t => [t + '|' + s.dz, [t, s.dz]]))).values()];
   const out = [];
   if (ds.length) out.push(...E.list({ place: p, now, kinds: 'd', ds }));
   (hjs.length ? hjs : [0]).forEach(hj => out.push(...E.list({ place: p, now, kinds, hj, moon })));
@@ -131,7 +131,8 @@ export class Place {
       await Promise.all(list.slice(i, i + 50).map(async s => {
         try {
           const ttl = due.some(e => e.k === 'd' && forSub(s, e)) ? '10800' : '900';   // التذكير اليومي ينفع بعد ساعات، والأذان لا
-          const r = await fetch(s.endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(keys, s.endpoint), TTL: ttl, Urgency: 'high', 'Content-Length': '0' } });
+          const only = due.every(e => e.k === 'd' || !forSub(s, e)) ? { Topic: 'wird' } : {};   // الجهاز المقفل ساعات يستلم آخر تذكير وحده لا كلها
+          const r = await fetch(s.endpoint, { method: 'POST', headers: { Authorization: await vapidHeader(keys, s.endpoint), TTL: ttl, Urgency: 'high', ...only, 'Content-Length': '0' } });
           if (r.status === 404 || r.status === 410) dead.push('s:' + s.endpoint);
           console.log('push', r.status);
         } catch (e) {}
@@ -157,7 +158,7 @@ export default {
       let host = ''; try { const u = new URL(ep); host = u.protocol === 'https:' ? u.hostname : ''; } catch (e) {}
       if (!p || !PUSH_HOSTS.test(host)) return json(req, { ok: false }, 400);
       const stub = env.PLACE.get(env.PLACE.idFromName(placeId(p)));
-      const dt = Math.round(+b.dt / 15) * 15, dz = b.dz, day = dt >= 0 && dt < 1440 && okTz(dz);
+      const dt = [...new Set([].concat(b.dt).map(t => Math.round(+t / 15) * 15).filter(t => t >= 0 && t < 1440))].slice(0, 10), dz = b.dz, day = dt.length > 0 && okTz(dz);
       const k = typeof b.k === 'string' ? [...new Set(b.k.replace(day ? /[^pgeakd]/g : /[^pgeak]/g, ''))].join('') : 'p', hj = Math.max(-2, Math.min(2, Math.round(+b.hj || 0)));
       const r = await stub.fetch('https://p/', { method: 'POST', body: JSON.stringify(url.pathname === '/sub' ? { op: 'sub', place: p, sub: { endpoint: ep }, k, hj, ...(k.includes('d') ? { dt, dz } : {}) } : url.pathname === '/test' ? { op: 'test', endpoint: ep, delay: b.delay } : { op: 'unsub', endpoint: ep }) });
       return json(req, { ok: r.ok }, r.ok ? 200 : 503);

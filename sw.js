@@ -161,8 +161,8 @@ async function pushNote(cfg, ev, now) {
   }
   if (ev.k === 'd') {
     const s = await caches.open(KEEP).then(c => c.match('/__wird.json')).then(r => r.json());
-    const l = self.TrtelWird.lines(s, self.TrtelWird.today(), s.x);
-    return [s.x.t, { body: l.length ? l.join('\n') : s.x.ok, silent: !l.length, tag: 'trtel-wird', data: { url: s.x.u }, ...icon }];   // المتصفح يلزم بإشعار لكل رسالة، فمن أتم ما عليه يصله سطر صامت
+    const more = ev.dt !== cfg.dt, l = self.TrtelWird.lines(s, self.TrtelWird.today(), s.x, more);   // more: وقت مضاف للختمة وحدها، ومن أتم ورده يُغلق إشعاره فورًا
+    return [s.x.t, { body: l.length ? l.join('\n') : s.x.ok, silent: !l.length, tag: 'trtel-wird', renotify: l.length > 0, data: { url: s.x.u }, ...icon }, more && !l.length];   // المتصفح يلزم بإشعار لكل رسالة، فمن أتم ما عليه يصله سطر صامت
   }
   const [L, X, W] = await Promise.all([getJ('app/notif/' + (cfg.code || 'ar') + '.json'), getJ('app/notif/index.json'), getJ('prayer/notif_web.json')]);
   if (!L || !X || !W) return null;
@@ -211,14 +211,17 @@ async function pushNote(cfg, ev, now) {
 }
 self.addEventListener('push', e => {
   e.waitUntil(caches.open(KEEP).then(c => c.match('/__prayer_push.json')).then(r => r ? r.json() : null).catch(() => null).then(async cfg => {
-    const now = Date.now(), show = n => n && self.registration.showNotification(n[0], n[1]);
+    const now = Date.now(), show = n => n && self.registration.showNotification(n[0], n[1]).then(() => n[2] && self.registration.getNotifications({ tag: n[1].tag }).then(l => l.forEach(x => x.close())));
     if (!cfg) return show(['ترتيل', { icon: 'icon-192.png', badge: 'icon-192.png' }]);
     // الإعداد القديم (قبل 2026-12-20) فيه on للأذان فقط
     const kinds = typeof cfg.k === 'string' ? cfg.k : (cfg.on ? 'p' : '');
     if (!kinds || !self.TrtelEvents) return;   // أوقفه المستخدم وما زال الاشتراك قائمًا لحظة الإيقاف
     const moon = kinds.includes('e') ? ((await getJ('app/moon.json')) || {}).m || {} : {};
     let evs = [];
-    try { evs = self.TrtelEvents.list({ place: cfg, now, kinds, hj: cfg.hj, moon, ds: [[cfg.dt, cfg.dz]] }).filter(v => v.k === 'd' ? now > v.at - 15 * 60000 && now < v.until : Math.abs(v.at - now) < 15 * 60000); } catch (err) {}
+    try { evs = self.TrtelEvents.list({ place: cfg, now, kinds, hj: cfg.hj, moon, ds: [cfg.dt, ...(cfg.dx || [])].map(t => [t, cfg.dz]) }).filter(v => v.k === 'd' ? now > v.at - 15 * 60000 && now < v.until : Math.abs(v.at - now) < 15 * 60000); } catch (err) {}
+    // التذكير اليومي: واحد فقط، وهو آخر ما حان (الأوقات قد تتقارب ربع ساعة)
+    const ds = evs.filter(v => v.k === 'd').sort((a, b) => a.at - b.at), d1 = ds.filter(v => v.at <= now + 120000).pop() || ds[0];
+    evs = evs.filter(v => v.k !== 'd' || v === d1);
     const notes = (await Promise.all(evs.map(v => pushNote(cfg, v, now).catch(() => null)))).filter(Boolean);
     // لا بد من إشعار ظاهر لكل رسالة (وإلا أظهر المتصفح إشعارًا عامًا): إن لم يُطابق شيء (ساعة الجهاز مختلفة) فإشعار باسم ترتيل كما كان
     return notes.length ? Promise.all(notes.map(show)) : show([cfg.brand || 'ترتيل', { icon: 'icon-192.png', badge: 'icon-192.png' }]);
