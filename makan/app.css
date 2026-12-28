@@ -1,0 +1,85 @@
+/* ترتيل لمكانك (2026-12-28): ألوان تطبيقات ترتيل وخطها */
+:root{--bg:#F6F1E6;--card:#fff;--accent:#8A6A1F;--dim:#CDBB8C;--ink:#1C2536;--muted:#5F6B7E;--on:#fff;--hero:#F3E7C6;color-scheme:light}
+[data-theme=navy]{--bg:#0F1F36;--card:#182B4A;--accent:#D4B26A;--dim:#6B5A35;--ink:#F5EFE2;--muted:#A9B4C6;--on:#0F1F36;--hero:#27416C;color-scheme:dark}
+[data-theme=black]{--bg:#000;--card:#121212;--accent:#D4B26A;--dim:#5A4B2A;--ink:#EDE7DA;--muted:#9A9A9A;--on:#000;--hero:#1E1A10;color-scheme:dark}
+/* أسود كامل لشاشات OLED: النقطة السوداء مطفأة، والنص أخف من الأبيض */
+[data-theme=mono]{--bg:#000;--card:#121212;--accent:#D8D8D8;--dim:#3A3A3A;--ink:#E2E2E2;--muted:#8F8F8F;--on:#000;--hero:#1E1E1E;--qr:216,216,216;color-scheme:dark}
+[data-theme=emerald]{--bg:#000;--card:#0F1412;--accent:#5CC9A0;--dim:#20493B;--ink:#E3EAE6;--muted:#8D9A94;--on:#000;--hero:#0D261D;--qr:92,201,160;color-scheme:dark}
+[data-theme=blue]{--bg:#000;--card:#0F1318;--accent:#86B4F0;--dim:#28405F;--ink:#E3E7EC;--muted:#8E97A3;--on:#000;--hero:#101F33;--qr:134,180,240;color-scheme:dark}
+[data-theme=copper]{--bg:#000;--card:#151110;--accent:#DD9A78;--dim:#553526;--ink:#ECE4DF;--muted:#9C918B;--on:#000;--hero:#2A170F;--qr:221,154,120;color-scheme:dark}
+[data-theme=green]{--bg:#0E2A22;--card:#17392F;--accent:#D4B26A;--dim:#6B5A35;--ink:#F2EFE4;--muted:#A8BCB2;--on:#0E2A22;--hero:#1F4D3F;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,p{margin:0}h1,b{font-weight:600}
+svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+/* الإعداد */
+.set{max-width:640px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:grid;gap:16px}
+.set>*{min-width:0}
+.set header{display:flex;align-items:center;gap:12px}.set h1{flex:1;font-size:24px;color:var(--accent)}
+.tag{margin-top:-10px;color:var(--muted)}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}legend{padding:0;margin-bottom:8px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.r{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--dim);border-radius:16px;padding:12px 14px;cursor:pointer}
+.r:has(:checked){border-color:var(--accent);background:var(--hero)}
+.r input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}.r b,.r small{display:block}.r small{color:var(--muted);font-size:14px;margin-top:2px}
+.w{display:grid;gap:6px;font-weight:600}.w select,.w input,.set header select,.msg input{width:100%;min-height:48px;padding:8px 12px;background:var(--card);border:1px solid var(--dim);border-radius:12px;font-weight:400}
+.set header select{width:auto;min-height:44px}
+.cl{display:grid;gap:6px;margin-top:-8px}.cl:empty{display:none}.cl button{text-align:start;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--dim);background:var(--card)}.cl small,.cl p{color:var(--muted)}
+.set:not(.sil) .so,.sil .au,.nm .ml,.nh .hr{display:none}
+.msg{color:var(--accent)}.msg:empty{display:none}
+.go{min-height:56px;border:0;border-radius:16px;background:var(--accent);color:var(--on);font-weight:600;font-size:19px}
+.ln{min-height:44px;border:0;background:none;color:var(--accent)}
+.tip,.ft{font-size:14px;color:var(--muted)}.ft a{color:var(--accent)}
+@media (max-width:480px){.two:not(.hr){grid-template-columns:1fr}}
+/* خط الآيات: من خطوط الموقع نفسها، ولا يُنزَّل إلا المختار. المركزي والمسيري والرقعة لا تصلح: تنزاح فيها الشدة أو تتغير الأقواس */
+@font-face{font-family:MkSchehera;font-weight:400;font-display:swap;src:url(/fonts/scheherazade-new-700.woff2) format("woff2")}
+@font-face{font-family:MkLateef;font-weight:400;font-display:swap;src:url(/fonts/lateef-700.woff2) format("woff2")}
+@font-face{font-family:MkNaskh;font-weight:400;font-display:swap;src:url(/fonts/noto-naskh-arabic-700.woff2) format("woff2")}
+:root{--af:Amiri;--as:1em}[data-f="1"]{--af:MkSchehera;--as:1.05em}[data-f="2"]{--af:MkLateef;--as:1.3em}[data-f="3"]{--af:MkNaskh;--as:.92em}
+.set .fs{font-size:calc(var(--as)*1.5);text-align:center;padding:6px 0}
+/* الشاشة: المقاسات من أصغر بُعد لتُقرأ من بعيد على التلفاز */
+.scr,.scr body{height:100%;overflow:hidden}
+.scr{--u:clamp(12px,2.5vmin,60px)}
+.sc{position:fixed;inset:0;display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:max(calc(var(--u)*1.3),env(safe-area-inset-top)) max(calc(var(--u)*1.8),env(safe-area-inset-right)) max(calc(var(--u)*1.3),env(safe-area-inset-bottom)) max(calc(var(--u)*1.8),env(safe-area-inset-left));font-size:var(--u);line-height:1.4;transition:opacity 1s}
+.sc header,.sc footer{display:flex;justify-content:space-between;gap:calc(var(--u)*1.5);flex:none}
+.ck,.pr{display:grid;align-content:start}.pr{text-align:end}
+.ck{flex:none}.ck b{white-space:nowrap}
+.ck b,.pr b{font-size:3.2em;line-height:1.2;font-variant-numeric:tabular-nums}.pr b{color:var(--accent);font-size:1.7em;line-height:1.35}
+.ck span,.pr #pl{color:var(--muted)}#pt{font-size:1.5em;font-weight:600;font-variant-numeric:tabular-nums}.sc span:empty,.sc b:empty,.sc small:empty{display:none}
+.sc main{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+#vb{width:100%;max-width:26em;text-align:center}
+.bs{font:400 .7em/1.7 Amiri,serif;color:var(--muted)}.ay{font:400 var(--as)/1.85 var(--af),Amiri,"Traditional Arabic",serif;text-wrap:balance}.ay small{font-size:.55em;color:var(--accent)}
+.rf{font-size:max(.42em,13px);color:var(--accent);margin:.3em 0 .7em}.mn{font-size:.5em;line-height:1.65;text-wrap:pretty}.sr{font-size:max(.3em,11px);color:var(--muted);margin-top:.6em}
+.sc footer{align-items:flex-end;border-top:1px solid var(--dim);padding-top:calc(var(--u)*.8)}
+.np{display:grid;min-width:0}.np small{color:var(--accent);font-size:.9em}.np b{font-size:1.5em;line-height:1.35;overflow-wrap:anywhere}.np span{color:var(--muted)}
+.q{display:flex;align-items:center;gap:calc(var(--u)*.7);color:var(--muted);font-size:.85em;text-align:end;flex:none;max-width:50%}#qr{display:block;width:calc(var(--u)*7.4);height:calc(var(--u)*7.4)}#qr svg{width:100%;height:100%;display:block;stroke:none;fill:var(--bg);background:rgba(var(--qr,233,214,168),.72)}
+/* الرمز بشكل المقاطع المعتمد: وحدات بلون الثيم على مربع زجاجي، بلا خلفية بيضاء */
+:root:not([data-theme]) #qr svg,[data-theme=light] #qr svg{fill:var(--ink);background:none}
+#cs{font-style:normal;font-size:.55em;color:var(--muted)}
+.q{position:relative;margin-inline-start:auto}.q>*{transition:opacity 1s}.q b{position:absolute;inset-inline-end:0;bottom:0;font-size:1.5em;font-weight:400;line-height:1.2;white-space:nowrap;opacity:0}
+.q.hid>*,.q.no>*{opacity:0}.q.hid b,.q.no b{opacity:1}.q.no #qr{height:1.8em}   /* الرابط مكان الرمز حين يختفي */
+/* أشكال الساعة */
+.ck .k3,.ck .k4{grid-row:1/3;position:relative;width:calc(var(--u)*7.4);height:calc(var(--u)*7.4)}.ck:has(.k3),.ck:has(.k4){flex:0 1 auto;min-width:0;grid-template-columns:auto auto;column-gap:calc(var(--u)*.9)}.ck:has(.k3) #d1,.ck:has(.k4) #d1{align-self:end}
+.ck .k3 svg,.ck .k4 svg{width:100%;height:100%;stroke:var(--ink)}.k3 .h{stroke-width:3}.k3 .m{stroke:var(--muted);stroke-width:1.6}.k3 #sh{stroke:var(--accent)}.k3 circle{fill:var(--accent);stroke:none}
+.k4 circle{stroke:var(--dim);stroke-width:2}.k4 #sr{stroke:var(--accent);stroke-width:4;stroke-linecap:butt}.k4 span{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;font-size:.62em;line-height:1.1;color:var(--ink)}
+.ck b small{font-size:.4em;font-weight:400;color:var(--muted)}.k4 small{font-size:.5em!important}.k5{display:flex;align-items:flex-end;gap:.18em}.k5 bdi{display:flex;gap:.12em}.k5 i{font-style:normal;background:var(--card);border:1px solid var(--dim);border-radius:.16em;padding:0 .16em;min-width:1.5em;text-align:center}
+.k6 #cs{font-size:1em;color:var(--accent)}
+.cv{--u:14px;font-size:14px;font-weight:400;justify-content:center;min-height:104px;align-content:center!important}
+/* شاشة وقت الصلاة: المقاسات من مساحة الوسط نفسها */
+#pw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;position:relative;text-align:center;container-type:size}
+.pc{--n:min(17vw,24vh);display:grid;justify-items:center;line-height:1.25}
+.pc small{color:var(--muted);font-size:calc(var(--n)*.17)}.pc i{font-style:normal;font-weight:600;color:var(--accent);font-size:calc(var(--n)*.5);line-height:1.2;font-variant-numeric:tabular-nums}.pc b{font-size:var(--n)}
+@supports (width:1cqw){.pc{--n:min(21cqw,42cqh)}.p2 .pc{--n:min(17cqw,25cqh)}.p3 .pc{--n:min(17cqw,26cqh)}.p4 .pc{--n:min(19cqw,32cqh)}}
+.p2 svg{position:absolute;inset:0;margin:auto;width:100%;height:100%}.p2 circle{fill:none;stroke:var(--dim);stroke-width:1.1;opacity:.6}.p2 #rg{stroke:var(--accent);stroke-width:2;opacity:1}
+.pa{border-top:1px solid var(--dim);padding-top:2vh;max-width:92%;font-size:min(5.2vw,5.6vh)}.pa .ay{line-height:1.7}.pa .rf{margin:0}.pa .mn{margin-top:.4em}
+#pw ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:calc(var(--u)*.6);width:100%}#pw li{flex:0 1 7.5em;padding:.5em .2em;border:1px solid var(--dim);border-radius:.7em;color:var(--muted);display:grid}#pw li b{color:var(--ink);font-size:1.35em;line-height:1.3;font-variant-numeric:tabular-nums}#pw li.on{border-color:var(--accent);background:var(--hero)}#pw li.on span{color:var(--accent)}
+.off .sc{opacity:.22}.off .sc footer,.off .sc main,.off #pw{visibility:hidden}
+.tap{position:fixed;inset:0;margin:auto;width:min(86vw,420px);height:max-content;border:0;border-radius:24px;padding:28px;background:var(--accent);color:var(--on);display:grid;justify-items:center;gap:10px;font-size:22px;font-weight:600;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}.tap svg{width:64px;height:64px}
+.ctl{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:8px;border-radius:20px;background:var(--card);border:1px solid var(--dim);transition:opacity .3s}
+.ctl button{width:52px;height:52px;border:0;border-radius:14px;background:var(--hero);color:var(--accent);display:grid;place-items:center}
+.idle .ctl{opacity:0;pointer-events:none}.idle{cursor:none}
+@media (max-width:480px),(max-height:480px){.q #qt,.q #qr{display:none}.q b{position:static;opacity:1}}   /* الجوال نفسه لا يحتاج الرمز */
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

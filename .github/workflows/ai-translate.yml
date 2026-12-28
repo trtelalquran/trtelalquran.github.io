@@ -8,10 +8,10 @@ name: AI translate
 # والنص المترجم سابقًا في أي صفحة أو فرع يُؤخذ من الذاكرة المشتركة بلا صرف (ai_store.py).
 on:
   pull_request:
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'i18n/bot_page.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json']
   push:
     branches: [main]
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'i18n/bot_page.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json']
   workflow_dispatch:
     inputs:
       retry_held: { description: 'إعادة ترجمة ما تركه المراجع سابقًا', type: boolean, default: false }
@@ -57,6 +57,8 @@ jobs:
           python prayer/i18n_prayer.py
           python build_trust.py
           python stations/build.py
+          python makan/build.py
+          python bot/build.py
           python hifz/build.py
           python build_privacy.py
           python i18n/check.py || echo "::warning::بقي ناقص؛ يُحفظ ما تُرجم، وفحص ما قبل النشر يمنع الدمج حتى يكتمل"

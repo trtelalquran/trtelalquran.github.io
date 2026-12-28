@@ -29,9 +29,11 @@ LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif
             'prayer/i18n_ramadan.json',  # صفحة رمضان (2026-12-28)
             'i18n/clip_meta.json',  # قوالب أوصاف نشر المقاطع (clip_meta.py على جهاز النشر)
             'i18n/trust.json',  # صفحة الثقة والمشغّل المضمَّن (build_trust.py)
+            'i18n/bot_page.json',  # صفحة شرح البوت (bot/build.py)، 2026-12-29
             'i18n/bot.json',  # نصوص بوت تليجرام (worker/bot)، 2026-12-28
             'i18n/hifz.json',  # حفظ ومراجعة (hifz/build.py، 2026-12-28)
             'stations/strings.json',  # محطات ترتيل (stations/build.py، 2026-12-28)
+            'makan/strings.json',  # ترتيل لمكانك (makan/build.py، 2026-12-28)
             'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
 # مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
 # اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['worker/bot/**', 'i18n/bot.json', 'app/catalog.json', 'app/i18n.json', 'playlist.json', '.github/workflows/bot-worker.yml']
+    paths: ['worker/bot/**', 'i18n/bot.json', 'i18n/bot_page.json', 'app/catalog.json', 'app/i18n.json', 'playlist.json', '.github/workflows/bot-worker.yml']
 permissions:
   contents: read
 concurrency: { group: bot-worker, cancel-in-progress: false }

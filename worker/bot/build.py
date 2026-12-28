@@ -15,6 +15,7 @@ def fnv(s):
 
 
 cat, app, texts = rd('app/catalog.json'), rd('app/i18n.json'), rd('i18n/bot.json')
+guide = {c: v['help'] for c, v in rd('i18n/bot_page.json').items()}  # اسم زر صفحة الشرح
 playlist = {}
 for i in rd('playlist.json')['items']:
     playlist.setdefault(urllib.parse.unquote(i['u'].split('/download/', 1)[1]), i)
@@ -74,7 +75,7 @@ for c, v in app.items():
     if c == '_fallback':
         continue
     langs[c] = {'s': v['s'], 'mushaf': v['ui']['mushaf'], 'rec': {k: n for k, n in v['rec'].items()}, 'x': {k: v['x'][k] for k in ('comma', 'ah', 'tarawih', 'haramain', 'incomplete', 'sel')}}
-data = {'ar': AR, 'ayat': AYAT, 'groups': groups, 'items': items, 'perf': list(perf), 'langs': langs, 'fallback': app['_fallback'], 'texts': texts}
+data = {'ar': AR, 'ayat': AYAT, 'groups': groups, 'items': items, 'perf': list(perf), 'langs': langs, 'fallback': app['_fallback'], 'texts': texts, 'guide': guide}
 out = os.path.join(ROOT, 'worker', 'bot', 'data.json')
 json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('groups', len(groups), 'items', len(items), 'in playlist', sum(1 for i in items if i[5]), 'KB', os.path.getsize(out) // 1024)

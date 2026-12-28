@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://trtel.vip/bot/">
 <title>بوت ترتيل في تليجرام</title>
 <meta name="description" content="اكتب اسم السورة أو القارئ في تليجرام، وتصلك التلاوة لتسمعها أو تحفظها أو ترسلها لغيرك.">
@@ -20,64 +19,79 @@
 (function(h){var t;try{t=localStorage.getItem('theme')}catch(e){}
 h.dataset.theme=t==='blue'||t==='black'||t==='dark'?t:t==='gold'?'dark':'paper'})(document.documentElement)</script>
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261220">
-<link rel="stylesheet" href="/bot/app.css?v=1">
+<link rel="stylesheet" href="/bot/app.css?v=3">
 </head>
 <body>
 <main>
+<select id="lang" aria-label="Language" hidden></select>
 <header>
-<h1>بوت ترتيل في تليجرام</h1>
-<p>اكتب اسم السورة أو القارئ، وتصلك التلاوة في المحادثة لتسمعها أو تحفظها أو ترسلها لغيرك.</p>
-<a class="btn" href="https://t.me/trtelvip_bot">افتح البوت في تليجرام</a>
-<small>مجاني، بلا إعلانات ولا تسجيل. وإن لم يكن تليجرام في جهازك فنزّله من <a href="https://telegram.org/apps">موقعه الرسمي</a> أولًا.</small>
+<h1 data-k="title">بوت ترتيل في تليجرام</h1>
+<p data-k="lead">اكتب اسم السورة أو القارئ، وتصلك التلاوة في المحادثة لتسمعها أو تحفظها أو ترسلها لغيرك.</p>
+<a class="btn" data-k="open" href="https://t.me/trtelvip_bot">افتح البوت في تليجرام</a>
+<small id="free">مجاني، بلا إعلانات ولا تسجيل. وإن لم يكن تليجرام في جهازك فنزّله من <a href="https://telegram.org/apps">موقعه الرسمي</a> أولًا.</small>
 </header>
 
 <ol>
 <li>
-<div><h2>ابدأ المحادثة</h2>
-<p>افتح البوت واضغط «ابدأ» أسفل الشاشة. تظهر لك رسالة ترحيب وأزرار للسور والقرّاء والتراويح.</p></div>
-<div class="chat" aria-hidden="true"><span class="start">ابدأ</span></div>
+<div><h2 data-k="s1h">ابدأ المحادثة</h2>
+<p data-k="s1p">افتح البوت واضغط «ابدأ» أسفل الشاشة. تظهر لك رسالة ترحيب وأزرار للسور والقرّاء والتراويح.</p></div>
+<div class="chat" aria-hidden="true"><span class="start" data-k="start">ابدأ</span></div>
 </li>
 <li>
-<div><h2>اكتب اسم السورة</h2>
-<p>اكتبها كأنك تراسل شخصًا، ثم اختر القارئ من القائمة. ولا يضر الخطأ البسيط في الإملاء.</p></div>
-<div class="chat" aria-hidden="true"><span class="me">الكهف</span><span class="it">التلاوات المتاحة: الكهف</span><span class="key">د. ماهر بن حمد المعيقلي</span><span class="key">د. علي بن عبدالرحمن الحذيفي</span></div>
+<div><h2 data-k="s2h">اكتب اسم السورة</h2>
+<p data-k="s2p">اكتبها كأنك تراسل شخصًا، ثم اختر القارئ من القائمة. ولا يضر الخطأ البسيط في الإملاء.</p></div>
+<div class="chat" aria-hidden="true"><span class="me" data-k="x18">الكهف</span><span class="it" data-k="who">التلاوات المتاحة: الكهف</span><span class="key" data-k="mq">د. ماهر بن حمد المعيقلي</span><span class="key" data-k="hd">د. علي بن عبدالرحمن الحذيفي</span></div>
 </li>
 <li>
-<div><h2>أو اكتب السورة والقارئ معًا</h2>
-<p>تصلك التلاوة مباشرة. اضغط زر التشغيل، وتستمر معك ولو خرجت من المحادثة.</p></div>
-<div class="chat" aria-hidden="true"><span class="me">الكهف المعيقلي</span><span class="it file"><i></i><span><b>سورة الكهف</b>د. ماهر بن حمد المعيقلي</span></span></div>
+<div><h2 data-k="s3h">أو اكتب السورة والقارئ معًا</h2>
+<p data-k="s3p">تصلك التلاوة مباشرة. اضغط زر التشغيل، وتستمر معك ولو خرجت من المحادثة.</p></div>
+<div class="chat" aria-hidden="true"><span class="me" data-k="xs">الكهف المعيقلي</span><span class="it file"><i></i><span><b data-k="n18">سورة الكهف</b><em data-k="mq">د. ماهر بن حمد المعيقلي</em></span></span></div>
 </li>
 <li>
-<div><h2>فعّل وردك اليومي</h2>
-<p>اضغط «الورد اليومي»، واختر القارئ والوقت. تصلك سورة كل يوم بترتيب المصحف، ولا ينتقل إلى التي بعدها حتى تضغط «أتممتها».</p></div>
-<div class="chat" aria-hidden="true"><span class="it file"><i></i><span><b>سورة يس</b>وردك اليوم</span></span><span class="key">أتممتها</span></div>
+<div><h2 data-k="s4h">فعّل وردك اليومي</h2>
+<p data-k="s4p">اضغط «الورد اليومي»، واختر القارئ والوقت. تصلك سورة كل يوم بترتيب المصحف، ولا ينتقل إلى التي بعدها حتى تضغط «أتممتها».</p></div>
+<div class="chat" aria-hidden="true"><span class="it file"><i></i><span><b data-k="n36">سورة يس</b><em data-k="wird">الورد اليومي</em></span></span><span class="key" data-k="done">أتممتها</span></div>
 </li>
 <li>
-<div><h2>شارك التلاوة</h2>
-<p>اضغط «مشاركة» تحت أي تلاوة، واختر من ترسلها إليه. تصله ملفًا جاهزًا للاستماع.</p></div>
-<div class="chat" aria-hidden="true"><span class="it file"><i></i><span><b>سورة الملك</b>د. علي بن عبدالرحمن الحذيفي</span></span><span class="key">مشاركة</span></div>
+<div><h2 data-k="s5h">شارك التلاوة</h2>
+<p data-k="s5p">اضغط «مشاركة» تحت أي تلاوة، واختر من ترسلها إليه. تصله ملفًا جاهزًا للاستماع.</p></div>
+<div class="chat" aria-hidden="true"><span class="it file"><i></i><span><b data-k="n67">سورة الملك</b><em data-k="hd">د. علي بن عبدالرحمن الحذيفي</em></span></span><span class="key" data-k="share">مشاركة</span></div>
 </li>
 </ol>
 
 <section>
-<h2>أمثلة تكتبها للبوت</h2>
+<h2 data-k="exh">أمثلة تكتبها للبوت</h2>
 <dl>
-<div><dt>يس</dt><dd>كل تلاوات السورة</dd></div>
-<div><dt>الحذيفي</dt><dd>كل تلاوات القارئ</dd></div>
-<div><dt>البقرة 255</dt><dd>التلاوات التي فيها هذه الآية</dd></div>
-<div><dt>الدخان 1444</dt><dd>السورة من تراويح المسجد النبوي في تلك السنة</dd></div>
+<div><dt data-k="x1">يس</dt><dd data-k="e1">كل تلاوات السورة</dd></div>
+<div><dt data-k="x2">الحذيفي</dt><dd data-k="e2">كل تلاوات القارئ</dd></div>
+<div><dt data-k="x3">البقرة 255</dt><dd data-k="e3">التلاوات التي فيها هذه الآية</dd></div>
+<div><dt data-k="x4">الدخان 1444</dt><dd data-k="e4">السورة من تراويح المسجد النبوي في تلك السنة</dd></div>
 </dl>
 </section>
 
-<section>
-<h2>أسئلة</h2>
-<details><summary>كيف أوقف الورد اليومي؟</summary><p>اضغط «الورد اليومي» ثم «إيقاف الورد». يتوقف فورًا وتُحذف بياناته.</p></details>
-<details><summary>لماذا وصلني رابط بدل الملف؟</summary><p>تلاوات قليلة لا ملف لها في القناة، فيعطيك البوت رابطين للاستماع إليها.</p></details>
-<details><summary>ماذا يحفظ البوت عني؟</summary><p>لا يحفظ رسائلك ولا ما تبحث عنه. وإذا فعّلت الورد حُفظ رقم المحادثة ولغتك والقارئ والوقت وموضعك في المصحف، وتُحذف كلها عند إيقافه أو حظر البوت.</p></details>
+<section id="channels">
+<h2 data-k="own">لأصحاب القنوات</h2>
+<p data-k="ownp">ينشر البوت في قناتك سورة كل يوم وحده، ولا يلزم أن يبقى جهازك متصلًا.</p>
+<ol class="own">
+<li data-k="c1">افتح البوت واضغط «النشر في قناتك»، ثم «إضافة البوت إلى قناة».</li>
+<li data-k="c2">اختر قناتك، وأبقِ صلاحية نشر الرسائل مفعّلة. لا يحتاج البوت غيرها.</li>
+<li data-k="c3">اختر ساعات النشر، مرة واحدة في اليوم أو أكثر.</li>
+<li data-k="c4">اختر ما يحدث للسورة بعد نشرها: تبقى دائمًا، أو تُحذف عند نشر التالية، أو تُحذف بعد عدد من الساعات.</li>
+</ol>
+<p data-k="c5">تحت كل سورة زر يفتح البوت لمن يريد قارئًا آخر. ولتغيير الإعدادات أو إيقاف النشر، اضغط «النشر في قناتك» مرة أخرى.</p>
+<a class="btn" data-k="cbtn" href="https://t.me/trtelvip_bot?start=channel">النشر في قناتك</a>
 </section>
 
-<footer><a class="btn" href="https://t.me/trtelvip_bot">افتح البوت في تليجرام</a>
-<a href="https://t.me/trtelalquran_r">قناة التلاوات الصوتية</a><a href="/">موقع ترتيل</a></footer>
+<section>
+<h2 data-k="qh">أسئلة</h2>
+<details><summary data-k="q1">كيف أوقف الورد اليومي؟</summary><p data-k="a1">اضغط «الورد اليومي» ثم «إيقاف الورد». يتوقف فورًا وتُحذف بياناته.</p></details>
+<details><summary data-k="q2">لماذا وصلني رابط بدل الملف؟</summary><p data-k="a2">تلاوات قليلة لا ملف لها في القناة، فيعطيك البوت رابطين للاستماع إليها.</p></details>
+<details><summary data-k="q3">ماذا يحفظ البوت عني؟</summary><p data-k="privacy">بلا إعلانات ولا حسابات. لا يحفظ البوت رسائلك ولا ما تبحث عنه، ويعدّ مجموع الطلبات في اليوم فقط دون ربطها بأحد. وإذا فعّلت الورد اليومي حُفظ رقم المحادثة ولغتك والقارئ والوقت وموضعك في المصحف، وتُحذف كلها عند إيقافه أو حظر البوت. إذا فعّلت النشر في قناتك حُفظ معرّف القناة واسمها ورقم محادثتك وإعدادات النشر، وتُحذف كلها عند الإيقاف أو إزالة البوت من القناة. وإذا اخترت لغة من قائمة اللغات حُفظ اختيارك مع رقم المحادثة، ويُحذف عند حظر البوت.</p></details>
+</section>
+
+<footer><a class="btn" data-k="open" href="https://t.me/trtelvip_bot">افتح البوت في تليجرام</a>
+<a data-k="ch" href="https://t.me/trtelalquran_r">قناة التلاوات الصوتية</a><a id="home" data-k="site" href="/">موقع ترتيل</a></footer>
 </main>
+<script src="/bot/app.js?v=2" defer></script>
 </body>
 </html>
