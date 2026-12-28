@@ -188,16 +188,22 @@
     skip.clear(); vi = A.a.findIndex(x => x[0] === 'fadhkuruni'); verse(vi); fit();
   }
   function qr(u) {
-    if (u === qrFor) return; qrFor = u; const m = QR(u), n = m.length + 8;
-    let p = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) p += `M${x + 4} ${y + 4}h1v1h-1z`; }));
-    $('#qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(u)}"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path fill="#000" shape-rendering="crispEdges" d="${p}"/></svg>`;
+    if (u === qrFor) return; qrFor = u; const m = QR(u), n = m.length + 6;
+    let p = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) p += `M${x + 3} ${y + 3}h1v1h-1z`; }));
+    $('#qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(u)}"><path shape-rendering="crispEdges" d="${p}"/></svg>`;
+  }
+  // الثواني عنصر وحده، فلا يُعاد كل ثانية إلا رقمها
+  let hm = '';
+  function face(now) {
+    const t = clock(now), ck = $('#ck'); if (t !== hm || !ck.firstChild) { hm = t; ck.innerHTML = esc(t).replace(/\d+\D\d+/, '<bdi dir="ltr">$&<i id="cs"></i></bdi>'); }
+    set($('#cs'), ':' + String(new Date(now).getSeconds()).padStart(2, '0'));
   }
   const left = ms => { const m = Math.ceil(ms / MIN); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
   function paint() {
     if (!S.run || !$('#sc')) return;
     const now = Date.now(), on = working(now), w = inWindow(now), stop = quiet(now), audio = S.mode === 'audio', nx = nextEv(now);
     root.classList.toggle('off', !on);
-    set($('#ck'), clock(now)); const d = dates(now); set($('#d1'), d[0]); set($('#d2'), d[1]);
+    face(now); const d = dates(now); set($('#d1'), d[0]); set($('#d2'), d[1]);
     if (w) { set($('#pn'), T('nowT', T(w.p))); set($('#pt'), ''); set($('#pl'), audio && stop && on ? T('resume', clock(w.t + S.am * MIN, true)) : ''); }
     else if (nx) { set($('#pn'), T(nx.p)); set($('#pt'), clock(nx.t, true)); set($('#pl'), T('left', left(nx.t - now))); }
     turn(now);
@@ -234,7 +240,8 @@
   }
   let last = 0;
   function tick() { if (!S.run) return; const now = Date.now(); sync(now); if (!document.hidden) { paint(); if (now - last > 30000) { last = now; awake(); } } fresh(now); }
-  setInterval(tick, 1000);
+  // مع بداية كل ثانية، فلا تقفز الثواني
+  const beat = () => { setTimeout(beat, 1005 - Date.now() % 1000); tick(); }; setTimeout(beat, 1000);
   document.addEventListener('visibilitychange', () => { awake(); if (!document.hidden && S.run) { if (blocked) blocked = false; tick(); } });
   addEventListener('resize', () => { if (S.run) { skip.clear(); shown = ''; paint(); } });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { if (S.run) { skip.clear(); shown = ''; paint(); } });
