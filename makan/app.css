@@ -55,11 +55,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}legend{pa
 .rf{font-size:max(.42em,13px);color:var(--accent);margin:.3em 0 .7em}.mn{font-size:.5em;line-height:1.65;text-wrap:pretty}.sr{font-size:max(.3em,11px);color:var(--muted);margin-top:.6em}
 .sc footer{align-items:flex-end;border-top:1px solid var(--dim);padding-top:calc(var(--u)*.8)}
 .np{display:grid;min-width:0}.np small{color:var(--accent);font-size:.9em}.np b{font-size:1.5em;line-height:1.35;overflow-wrap:anywhere}.np span{color:var(--muted)}
-.q{display:flex;align-items:center;gap:calc(var(--u)*.7);color:var(--muted);font-size:.85em;text-align:end;flex:none;max-width:50%}#qr{display:block;width:calc(var(--u)*7.4);height:calc(var(--u)*7.4)}#qr svg{width:100%;height:100%;border-radius:12%;stroke:none;fill:var(--bg);background:rgba(var(--qr,233,214,168),.72);border:1px solid rgba(255,255,255,.27)}
+.q{display:flex;align-items:center;gap:calc(var(--u)*.7);color:var(--muted);font-size:.85em;text-align:end;flex:none;max-width:50%}#qr{display:block;width:calc(var(--u)*7.4);height:calc(var(--u)*7.4)}#qr svg{width:100%;height:100%;display:block;stroke:none;fill:var(--bg);background:rgba(var(--qr,233,214,168),.72)}
 /* الرمز بشكل المقاطع المعتمد: وحدات بلون الثيم على مربع زجاجي، بلا خلفية بيضاء */
-:root:not([data-theme]) #qr svg,[data-theme=light] #qr svg{fill:var(--ink);background:var(--hero);border-color:var(--dim)}
+:root:not([data-theme]) #qr svg,[data-theme=light] #qr svg{fill:var(--ink);background:none}
 #cs{font-style:normal;font-size:.55em;color:var(--muted)}
-.q.no{display:none}
+.q{transition:opacity 1s}.q.hid{opacity:0}.q.no{display:none}
 /* شاشة وقت الصلاة: المقاسات من مساحة الوسط نفسها */
 #pw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;position:relative;text-align:center;container-type:size}
 .pc{--n:min(17vw,24vh);display:grid;justify-items:center;line-height:1.25}

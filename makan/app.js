@@ -8,10 +8,10 @@
   const getJ = u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); });
 
   /* ───── الإعدادات: على الجهاز فقط، والرابط الجاهز يسبقها ───── */
-  const S = Object.assign({ mode: 'audio', st: 'trtel', ml: 'en', city: null, ad: 'stop', am: 20, hrs: 0, h1: '08:00', h2: '23:00', theme: 'navy', font: 0, ps: 1, lang: '', run: 0 }, read('makan'));
-  if (!S.v) { S.v = 2; if (S.st === 'mushaf') S.st = 'trtel'; }   // المحطة الافتراضية صارت إذاعة ترتيل (2026-12-28)
+  const S = Object.assign({ mode: 'audio', st: 'trtel', ml: 'en', city: null, ad: 'stop', am: 20, hrs: 0, h1: '08:00', h2: '23:00', theme: 'navy', font: 0, ps: 3, lang: '', run: 0 }, read('makan'));
+  if ((S.v || 0) < 3) { if (!S.v && S.st === 'mushaf') S.st = 'trtel'; S.v = 3; S.ps = 3; }   // الافتراضي صار إذاعة ترتيل، وشاشة الصلاة مع الآية (2026-12-28)
   const save = () => { try { localStorage.setItem('makan', JSON.stringify(S)); } catch (e) {} };
-  const HM = /^([01]\d|2[0-3]):[0-5]\d$/, LANGS = ['ar', 'en'], THEMES = ['light', 'navy', 'green'], OLED = ['black', 'mono', 'emerald', 'blue', 'copper'], FONTS = [0, 1, 2, 3], PS = [1, 2, 3, 4], MINS = [10, 15, 20, 30, 45];
+  const HM = /^([01]\d|2[0-3]):[0-5]\d$/, THEMES = ['light', 'navy', 'green'], OLED = ['black', 'mono', 'emerald', 'blue', 'copper'], FONTS = [0, 1, 2, 3], PS = [1, 2, 3, 4], MINS = [10, 15, 20, 30, 45];
   const site = read('prayer');   // من ضبط مواقيته في موقع ترتيل تُؤخذ مدينته وطريقته
   if (!S.city && site.city && isFinite(site.city.lat) && site.city.tz) S.city = site.city;
   let wantCity = null;
@@ -22,16 +22,17 @@
     const h = (q.get('h') || '').split('-'); S.hrs = h.length === 2 && h.every(x => HM.test(x)) ? 1 : 0; if (S.hrs) [S.h1, S.h2] = h;
     wantCity = q.get('c');
   }
-  const pick = l => LANGS.includes(l) ? l : null;
-  let lang = pick(q.get('lang')) || pick(S.lang) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en';
+  let LANGS = [], lang = '';
+  const pick = l => l === 'fil' ? pick('tl') : l === 'iw' ? pick('he') : l === 'in' ? pick('id') : LANGS.includes(l) ? l : null, wantLang = q.get('lang');
   if (q.has('m')) history.replaceState(null, '', location.pathname);
 
   /* ───── البيانات ───── */
   let A, D, L, N, CITIES;
   const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=2'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
   for (;;) {
-    try { [A, D] = await Promise.all([getJ('data/ayat.json?v=2'), getJ('/stations/data/stations.json?v=1')]); await loadLang(lang); break; }
-    catch (e) { app.innerHTML = '<p>' + (lang === 'ar' ? 'تعذّر التحميل. نعيد المحاولة.' : 'Could not load. Retrying.') + '</p>'; await new Promise(f => setTimeout(f, 8000)); }
+    try { [A, D] = await Promise.all([getJ('data/ayat.json?v=3'), getJ('/stations/data/stations.json?v=1')]); LANGS = A.langs.map(l => l[0]);
+      await loadLang(lang || pick(wantLang) || pick(S.lang) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en'); break; }
+    catch (e) { app.innerHTML = '<p>' + (/^ar/.test(navigator.language) ? 'تعذّر التحميل. نعيد المحاولة.' : 'Could not load. Retrying.') + '</p>'; await new Promise(f => setTimeout(f, 8000)); }
   }
   const cities = async () => CITIES || (CITIES = await getJ('/prayer/cities.json')), toCity = c => ({ ar: c[0], en: c[1], cc: c[2], lat: c[3], lng: c[4], tz: CITIES.tz[c[5]] });
   if (wantCity) try { await cities(); const c = CITIES.c.find(c => c[2] + '.' + c[1] === wantCity); if (c) S.city = toCity(c); } catch (e) {}
@@ -76,7 +77,7 @@
   }
 
   /* ───── الوقت والمواقيت بتوقيت المدينة ───── */
-  const loc = lang => lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-GB' : lang, tz = () => S.city ? S.city.tz : undefined;
+  const loc = lang => lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-GB' : lang === 'tl' ? 'fil' : lang, tz = () => S.city ? S.city.tz : undefined;
   const F = {}, dtf = (l, o) => { const k = l + JSON.stringify(o) + tz(); return F[k] || (F[k] = new Intl.DateTimeFormat(l, { ...o, timeZone: tz() })); };
   const h12 = () => site.h24 == null || site.h24 === 'auto' ? undefined : !+site.h24;
   // «ص/م» لساعة الآن فقط، ولا تُكتب مع مواقيت الصلاة
@@ -133,7 +134,7 @@
   function setup() {
     demo = null; S.run = 0; save(); sync(Date.now()); awake(); head(); root.classList.remove('scr', 'idle', 'off');
     const radio = (n, v, t, d) => `<label class="r"><input type="radio" name="${n}" value="${v}"${S[n] === v ? ' checked' : ''}><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`;
-    app.innerHTML = `<form class="set" id="f"><header><h1>${esc(T('title'))}</h1><select id="lg" aria-label="${esc(T('lang'))}">${opt('ar', 'العربية', lang)}${opt('en', 'English', lang)}</select></header><p class="tag">${esc(T('tag'))}</p>
+    app.innerHTML = `<form class="set" id="f"><header><h1>${esc(T('title'))}</h1><select id="lg" aria-label="${esc(T('lang'))}">${A.langs.map(l => opt(l[0], l[1], lang)).join('')}</select></header><p class="tag">${esc(T('tag'))}</p>
 <fieldset><legend>${esc(T('mode'))}</legend><div class="two">${radio('mode', 'audio', T('audio'), T('audioD'))}${radio('mode', 'silent', T('silent'), T('silentD'))}</div></fieldset>
 <label class="w au">${esc(T('station'))}<select name="st">${MAIN.map(i => opt(i, i === 'trtel' ? T(i) : N.s[i], S.st)).join('')}<optgroup label="${esc(T('rec'))}">${REC.map(s => opt(s.id, rec(s.r), S.st)).join('')}</optgroup></select></label>
 <label class="w au ml">${esc(T('mlang'))}<select name="ml">${D.maani.tr.map(t => opt(t.iso, t.native, S.ml)).join('')}</select></label>
@@ -205,9 +206,10 @@
     for (let j = 0; j < A.a.length; j++) { vi = (base + j) % A.a.length; if (skip.has(vi)) continue; verse(vi); if (fit()) return; skip.add(vi); }
     skip.clear(); vi = A.a.findIndex(x => x[0] === 'fadhkuruni'); verse(vi); fit();
   }
+  /* الحد عند الرمز نفسه: إطار بعرض نقطة واحدة، وبدونه لا يُقرأ الرمز على الخلفية الداكنة (فُحص 2026-12-28) */
   function qr(u) {
-    if (u === qrFor) return; qrFor = u; const m = QR(u), n = m.length + 6;
-    let p = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) p += `M${x + 3} ${y + 3}h1v1h-1z`; }));
+    if (u === qrFor) return; qrFor = u; const m = QR(u), n = m.length + 2;
+    let p = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) p += `M${x + 1} ${y + 1}h1v1h-1z`; }));
     $('#qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(u)}"><path shape-rendering="crispEdges" d="${p}"/></svg>`;
   }
   // الثواني عنصر وحده، فلا يُعاد كل ثانية إلا رقمها
@@ -241,7 +243,7 @@
     else if (nx) { set($('#pn'), T(nx.p)); set($('#pt'), clock(nx.t, true)); set($('#pl'), T('left', left(nx.t - now))); }
     $('#v').hidden = !!w; $('#pw').hidden = !w; if (w) { pray(w, now); shown = ''; } else turn(now);
     const pre = 'https://trtel.vip/' + (lang === 'ar' ? '' : lang + '/');
-    const talk = audio && P.want && P.sch; $('.q').classList.toggle('no', !!w && !talk);
+    const talk = audio && P.want && P.sch; const q = $('.q').classList; q.toggle('no', !!w && !talk); q.toggle('hid', now % TURN >= MIN);   // الرمز دقيقة، ثم يختفي دقيقتين
     if (talk) {
       const it = P.item; set($('#n0'), T('now')); set($('#n1'), label(it));
       set($('#n2'), P.lost ? N.s[navigator.onLine === false ? 'off' : 'err'] : who(it)); set($('#qt'), T('scanS')); qr(pre + 'surah/' + it.n + '.html');
