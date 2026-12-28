@@ -63,7 +63,7 @@ class Store:
         if head == self.head:
             return
         files = {}
-        for row in git('ls-tree', '-r', '-z', head).decode('utf-8').split('\0'):
+        for row in git('ls-tree', '-r', '-z', '--full-tree', head).decode('utf-8').split('\0'):
             if not row: continue
             meta, name = row.split('\t', 1); sha = meta.split()[2]
             if sha not in self.blobs:
@@ -73,7 +73,9 @@ class Store:
 
     def _limit(self):
         """الحد من main لا من الفرع. النسخة المحلية تُقرأ فقط إن لم يصل الملف إلى main بعد."""
-        git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/trtel/main')
+        # النسخة الضحلة (checkout في GitHub) تكفيها لقطة واحدة؛ بلا ذلك يُنزّل تاريخ الموقع كله
+        depth = ['--depth=1'] if git('rev-parse', '--is-shallow-repository').strip() == b'true' else []
+        git('fetch', '-q', '--no-tags', *depth, 'origin', '+refs/heads/main:refs/trtel/main')
         raw = git('show', 'refs/trtel/main:.github/ai/budget.json', check=False)
         b = json.loads(raw) if raw else json.load(open(os.path.join(HERE, 'budget.json'), encoding='utf-8'))
         key = self.kind + '_usd'

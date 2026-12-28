@@ -37,7 +37,7 @@ jobs:
       - run: pip install -q "anthropic==2.20.0"
       - name: Store live test (temporary)
         run: |
-          cd .github/ai && python -c "import ai_store as a; s=a.Store(run='livetest'); s.flush(force=True); t=a.Store(run='x'); print('STORE OK', t.head, list(t.files), t.spent(), t.limit)"
+          cd .github/ai && time python -c "import ai_store as a; s=a.Store(run='livetest'); s.flush(force=True); t=a.Store(run='x'); print('STORE OK', t.head, list(t.files), t.spent(), t.limit)"
       - name: Translate missing texts
         id: tr
         run: python .github/ai/translate.py --report /tmp/ai-report.md ${{ inputs.retry_held && '--retry-held' || '' }}
