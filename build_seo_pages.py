@@ -945,7 +945,7 @@ def build_prayer(C):
     lead = C.P.get('ab5') or ''
     times = ' · '.join(E(T(k)) for k in ('pr_fajr', 'pr_sunrise', 'pr_dhuhr', 'pr_asrN', 'pr_maghrib', 'pr_isha') if T(k))
     feats = ''.join(f'<li>{E(T(k))}</li>' for k in ('pr_here', 'pr_search', 'pr_method', 'pr_asr', 'pr_hjL', 'pr_ntf', 'pr_pre') if T(k))
-    body = (f'<div class="chips"><a href="./?pt=1">{E(T("pr_show"))}</a>' + (f'<a href="ramadan.html">{E(ad_ui(C, "nvRam", "رمضان"))}</a>' if C.code in RAM_LANGS else '') + '</div>'
+    body = (f'<div class="chips"><a href="./?pt=1">{E(T("pr_show"))}</a>' + (f'<a href="ramadan.html" data-ram hidden>{E(ad_ui(C, "nvRam", "رمضان"))}</a>{RAM_SHOW}' if C.code in RAM_LANGS else '') + '</div>'
             f'<p>{times}</p>'
             f'<ul>{feats}</ul><p class="src">{E(T("pr_note"))}</p>'
             f'<h2>{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</h2><div class="chips">'
@@ -963,6 +963,9 @@ RAM_UQ = {1448: ('2027-02-08', 29), 1449: ('2028-01-28', 29), 1450: ('2029-01-16
 RAM_I = J('prayer/i18n_ramadan.json')
 RAM_LANGS = {'ar'} | {c for c in ADLANGS & PR_LANGS if all((RAM_I.get(c) or {}).get(k, '').strip() for k in RAM_I['ar'])}
 RAM_DUA = ['176', '186', '184', '185', '116', '117']      # من حصن المسلم، ما ثبت منها (روجعت أحكامها في الدرر السنية 2026-12-27)
+# رابط الصفحة في المواقيت مخفي إلا من 10 شعبان إلى آخر رمضان (مثل index.html، 2026-12-29)
+RAM_SHOW = ("<script>try{let p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value,m=g('month');"
+            "if(m===9||m===8&&g('day')>=10)document.querySelector('[data-ram]').hidden=false}catch(e){}</script>")
 RAM_CAL = {'w': ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
            'gm': ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], 'g': '{d} {m}'}
 RAM_CSS = ('<style>.rn{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:12px 16px;text-align:center;margin:12px 0}.rn b{display:block}.rn .cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold)}'
@@ -1002,10 +1005,6 @@ def build_ramadan(C):
                  + (f' <br><i>{E(T("im30"))}</i>' if i == 29 and ln == 29 else '') + '</small></th>' + '<td>·</td>' * 6 + '</tr>')
     kh = ''.join(f'<a href="mushaf.html#s={a}&amp;a={b}"><b>{E(T("day"))} {i}</b><span>{E(juz)} {i}</span><small>{E(T("khPg"))} {p}</small></a>' for i, (a, b, p) in enumerate(js, 1))
     go = f'<a class="go" id="khGo" target="_blank" rel="noopener" data-h="{SITE}khatma/" href="{SITE}khatma/?d=30&amp;n=1&amp;lang={C.code}">{E(T("khGo"))}</a>' if os.path.exists(os.path.join(ROOT, 'khatma', 'index.html')) else ''
-    tar = [p for p in pages if p['kind'] == 'tarawih']
-    ys = sorted(int(re.search(r'\d{4}', p['slug']).group()) for p in tar); a, b = ys[0], ys[-1]
-    tg = ''.join(f'<a href="reciter/{p["slug"]}.html">{E(p["name"].replace("تراويح المسجد النبوي ", "") if C.ar else C.title(p["name"].replace("تراويح المسجد النبوي ", "")))}<small>{E(C.t("nRec", n=len(p["items"])))}</small></a>'
-                 for p in sorted(tar, key=lambda p: p['slug'], reverse=True))
     U, EN = ({} if C.ar else ad_data(C.code)), ad_data('en')
     by = {it[0]: it for c in AD_CH for it in c[2]}
     nf = lambda c: J(f'app/notif/{c}.json')['t']['nAfw']
@@ -1016,7 +1015,7 @@ def build_ramadan(C):
            't': {**{k: I[k] for k in ('h1', 'day', 'im30', 'before', 'today', 'toIftar', 'toFajr', 'khPg')}, 'here': pr('pr_here', 'موقعي الحالي'), 'none': pr('pr_none', 'لا نتائج'), 'locFail': pr('pr_locFail', 'تعذّر تحديد موقعك')}}
     up, v = cfg['up'], lambda f: hashlib.md5(open(os.path.join(ROOT, f), 'rb').read()).hexdigest()[:8]
     body = (RAM_CSS + '<p class="rn" id="ramN" hidden></p>'
-            f'<div class="chips"><a href="#im">{E(T("imH"))}</a><a href="#kh">{E(T("khH"))}</a><a href="#tar">{E(C.P["kTarawih"])}</a><a href="#dh">{E(T("dhH"))}</a></div>'
+            f'<div class="chips"><a href="#im">{E(T("imH"))}</a><a href="#kh">{E(T("khH"))}</a><a href="#dh">{E(T("dhH"))}</a></div>'
             f'<section class="imw" id="im"><h2>{E(T("imH"))}</h2>'
             f'<div class="rt"><button type="button" id="imCb" aria-haspopup="dialog">{E(pr("pr_city", "المدينة"))}: <b id="imC"></b></button><label>{E(T("start"))}<select id="imS"></select></label><button type="button" id="imPr">{E(T("print"))}</button></div>'
             f'<p>{E(T("imNote"))}</p>'
@@ -1024,14 +1023,13 @@ def build_ramadan(C):
             f'<p class="src">{E(T("calNote"))} {E(pr("pr_note", "تُحسب الأوقات على جهازك، وقد تختلف دقيقة أو دقيقتين عن تقويم مسجدك."))}</p></section>'
             f'<h2 id="kh">{E(T("khH"))}</h2><p>{E(T("khLead"))}</p><div class="rt" id="khN" role="group" aria-label="{E(T("khN"))}"><span>{E(T("khN"))}:</span>'
             + ''.join(f'<button type="button" value="{i}" aria-pressed="{"true" if i == 1 else "false"}">{i}</button>' for i in (1, 2, 3)) + f'{go}</div><div class="kh" id="khB">{kh}</div><p class="src">{E(T("kh29"))}</p>'
-            f'<h2 id="tar">{E(C.P["kTarawih"])}</h2><p>{E(T("tarLead", a=a, b=b))}</p><div class="grid">{tg}</div>'
             f'<h2 id="dh">{E(T("dhH"))}</h2>{AD_CSS}{dua}<div class="chips"><a href="{ad_home(C, "", up)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a><a href="prayer-times.html">{E(pr("pr_h", "أوقات الصلاة"))}</a></div>'
             f'<div class="cty" id="cty" hidden><div role="dialog" aria-modal="true" aria-label="{E(pr("pr_city", "المدينة"))}"><input type="search" autocomplete="off" placeholder="{E(pr("pr_search", "ابحث عن مدينتك"))}" aria-label="{E(pr("pr_search", "ابحث عن مدينتك"))}">'
             f'<button type="button" class="here"><span>{E(cfg["t"]["here"])}</span></button><ul></ul></div></div>'
             f'<script>window.RAM={json.dumps(cfg, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
             + ''.join(f'<script src="{up}prayer/{f}?v={v("prayer/" + f)}"></script>' for f in ('core.js', 'events.js', 'ramadan.js')))
     h1 = T('h1', y=y)
-    return [page(C, 'ramadan.html', f'{T("title", y=y, g=d0.year)} | {C.P["brand"]}', T('desc', y=y, a=a, b=b), h1, [(h1, 'ramadan.html')], body, E(T('lead')), langs=RAM_LANGS)]
+    return [page(C, 'ramadan.html', f'{T("title", y=y, g=d0.year)} | {C.P["brand"]}', T('desc', y=y), h1, [(h1, 'ramadan.html')], body, E(T('lead')), langs=RAM_LANGS)]
 
 
 # ---------- صفحات تعريفية لمواقع التطبيقات ودروس الوضوء والصلاة (2026-12-24) ----------
@@ -1169,7 +1167,7 @@ def seo_block(C, home_desc):
     if C.code in ADLANGS:   # 2026-12-22: روابط الأذكار والمواقيت والآيات المشهورة
         more = f'<p><a href="{ad_home(C, pre, SITE)}">{E(ad_ui(C, "adT", "الأدعية والأذكار"))}</a>'
         if C.code in PR_LANGS: more += f' · <a href="{pre}prayer-times.html">{E(ad_ui(C, "pr_h", "أوقات الصلاة"))}</a>'
-        if C.code in RAM_LANGS: more += f' · <a href="{pre}ramadan.html">{E(ad_ui(C, "nvRam", "رمضان"))}</a>'
+        if C.code in RAM_LANGS: more += f'<span data-ram hidden> · <a href="{pre}ramadan.html">{E(ad_ui(C, "nvRam", "رمضان"))}</a></span>'   # يظهر في موسمه (index.html)
         if C.code in AYLANGS: more += f' · <a href="{pre}ayat.html">{E(ay_t(C, "nav"))}</a>'
         more += '</p>'
     # تطبيقات ترتيل ومواقعها (2026-12-24): من i18n/apps.json، الاسم العربي للعربية والإنجليزي لغيرها
