@@ -17,10 +17,15 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #app{position:fixed;inset:0;overflow:hidden}
 #app>h1,#app>p,#app>button{margin:16px;font-size:18px}#app>button.c{width:auto}
 /* الشاشة */
-.sc{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(3.2vmin,env(safe-area-inset-top)) max(5vmin,env(safe-area-inset-right)) max(calc(var(--u)*8.6),env(safe-area-inset-bottom)) max(5vmin,env(safe-area-inset-left));transition:transform 2s ease;font-size:var(--u)}
+.sc{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(3.2vmin,env(safe-area-inset-top)) max(5vmin,env(safe-area-inset-right)) max(calc(var(--u)*8.6),env(safe-area-inset-bottom)) max(5vmin,env(safe-area-inset-left));transform:translate(var(--sx,0),var(--sy,0));transition:transform 2s ease;font-size:var(--u)}
+/* شعار ترتيل من نسيج الشاشة: قناع يأخذ لون الثيم خلف التلاوة، لا صورة فوقها */
+.lg{position:absolute;inset:0;background:var(--accent);opacity:var(--lg,.13);-webkit-mask:url(icons/logo.webp) center/auto min(86%,96vw) no-repeat;mask:url(icons/logo.webp) center/auto min(86%,96vw) no-repeat;pointer-events:none}
+.sc>:not(.lg){position:relative}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:2em;font-variant-numeric:tabular-nums}
 .ck{color:var(--muted);line-height:1.45}.ck span{display:block;font-size:.95em}
-.ck b{display:block;width:max-content;font-size:1.2em;font-weight:500;line-height:1.15;color:var(--muted)}.ck bdi{font-size:2.4em;color:var(--ink)}
+.ck .fc{font-size:1.2em;margin-bottom:.15em}/* الساعة المستديرة بجانبها التاريخ، فلا تزاحم ما تحتها */
+.ck:has(.fc3,.fc4){display:grid;grid-template-columns:auto auto;gap:0 .9em;text-align:start}.ck .fc3,.ck .fc4{grid-row:1/3;margin-bottom:0}.ck:has(.fc3,.fc4) #d1{align-self:end}
+.cv{display:grid;place-items:center;min-height:7.4em;border-bottom:1px solid var(--dim)}
 .py{text-align:end;line-height:1.45}.py>b{font-size:1.5em;color:var(--accent)}.py>span{color:var(--muted);margin-inline-start:.6em}
 .py ul{display:flex;gap:1.3em;margin-top:.35em;color:var(--muted);font-size:.9em}.py li{text-align:center}.py li b{display:block;font-weight:500;color:var(--ink);font-size:1.1em}.py .on,.py .on b{color:var(--accent)}
 .mid{align-self:center;justify-self:center;width:min(100%,46em);text-align:center;min-width:0}
@@ -38,7 +43,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .nx{color:var(--muted);margin-top:.7em}.msg{color:var(--accent);margin-top:.5em;min-height:1.5em}
 .no .bar,.no .tm{visibility:hidden}
 /* شريط التحكم: يختفي وحده والتلاوة تعمل */
-.ft{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 1.5em;padding:0 max(5vmin,env(safe-area-inset-right)) max(3.2vmin,env(safe-area-inset-bottom)) max(5vmin,env(safe-area-inset-left));font-size:var(--u)}
+.ft{position:absolute;inset:auto 0 0;transform:translate(var(--sx,0),var(--sy,0));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 1.5em;padding:0 max(5vmin,env(safe-area-inset-right)) max(3.2vmin,env(safe-area-inset-bottom)) max(5vmin,env(safe-area-inset-left));font-size:var(--u)}
 .idle .ft{opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.idle,.idle *{cursor:none!important}
 .ft h1{font-size:1.15em;color:var(--accent);word-break:keep-all}
 .tp{display:flex;align-items:center;justify-content:center;gap:1.1em;grid-column:2}
@@ -85,7 +90,7 @@ option{color:var(--ink);background:var(--card)}
 @media (orientation:portrait){
  :root{--u:clamp(14px,2.15vmin + .42vh,30px)}
  .sc{padding-bottom:max(calc(var(--u)*13.5),calc(env(safe-area-inset-bottom) + 190px))}
- .hd{flex-direction:column;align-items:center;gap:.7em;text-align:center}.ck b{margin:auto;font-size:1.4em}
+ .hd{flex-direction:column;align-items:center;gap:.7em;text-align:center}.ck .fc{margin-inline:auto;font-size:1.4em}.ck .fc3,.ck .fc4{font-size:1.15em}
  .py{text-align:center}.py ul{justify-content:center;gap:min(1.3em,3.4vw);flex-wrap:wrap}
  .mid h2{font-size:min(4em,11.8vw)}
  .ft{grid-template-columns:1fr;gap:.9em}.ft h1{display:none}.tp{grid-column:1}nav{justify-content:center;gap:0}nav button{flex:1 1 auto;min-width:0;max-width:9em;font-size:.8em;padding:.5em .2em}nav button span{overflow-wrap:anywhere}
@@ -93,12 +98,12 @@ option{color:var(--ink);background:var(--card)}
  .pn header{padding-top:10px}
 }
 @media (orientation:portrait) and (max-height:700px){
- .sc{padding-top:10px;padding-bottom:166px}.ck b{font-size:1.1em}.hd{gap:.2em}.py ul,#d2{display:none}.bar{margin-top:.7em}.nx{margin-top:.3em}.msg:empty{display:none}.mid h2{font-size:min(3.2em,11.8vw)}.mid h2.long{font-size:min(2em,7vw)}
+ .sc{padding-top:10px;padding-bottom:166px}.ck .fc{font-size:1.1em}.ck .fc3,.ck .fc4{font-size:.8em}.ck:has(.fc3,.fc4) #d1{align-self:center;grid-row:1/3}.ck .fc5,.ck .fc6{font-size:.95em}.hd{gap:.2em}.py ul,#d2{display:none}.bar{margin-top:.7em}.nx{margin-top:.3em}.msg:empty{display:none}.mid h2{font-size:min(3.2em,11.8vw)}.mid h2.long{font-size:min(2em,7vw)}
  .ft{gap:.3em;padding-bottom:8px}.tp .big{width:64px;height:64px}
 }
 /* الجوال بالعرض */
 @media (max-height:480px) and (orientation:landscape){
- :root{--u:13px}.sc{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:78px}.ck b{font-size:.9em}.mid h2{font-size:2.7em}.mid h2.long{font-size:1.8em}.bar{margin-top:.6em}.nx{margin-top:.2em}.msg:empty{display:none}.who{font-size:1.2em}
+ :root{--u:13px}.sc{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:78px}.ck .fc{font-size:.9em}.mid h2{font-size:2.7em}.mid h2.long{font-size:1.8em}.bar{margin-top:.6em}.nx{margin-top:.2em}.msg:empty{display:none}.who{font-size:1.2em}
  .ft{padding-bottom:8px}.tp .big{width:60px;height:60px}.ft h1{font-size:1em}nav button{padding:.2em}
 }
 @media (max-width:1100px) and (orientation:landscape){.ft h1{display:none}.ft{grid-template-columns:auto auto 1fr}.tp{grid-column:2}}
