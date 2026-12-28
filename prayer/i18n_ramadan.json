@@ -160,7 +160,8 @@
   "afwH": "የለይለተል ቀድር ዱዓ",
   "close": "ዝጋ",
   "share": "አጋራ",
-  "expl": "ማብራሪያ"
+  "expl": "ማብራሪያ",
+  "sDay": "ብሩህ"
  },
  "az": {
   "title": "Şəhəriniz üçün Ramazan {y} h. ({g}) imsak təqvimi və Quran xətmi cədvəli",
@@ -189,7 +190,8 @@
   "afwH": "Qədr gecəsi duası",
   "close": "Bağla",
   "share": "Paylaş",
-  "expl": "İzah"
+  "expl": "İzah",
+  "sDay": "Açıq"
  },
  "bg": {
   "title": "Разписание за Рамадан {y} г. по Хиджра ({g}) за вашия град и план за прочитане на целия Коран",
@@ -217,7 +219,8 @@
   "dhH": "Зикрове на постещия и за нощната молитва",
   "afwH": "Дуа за Лейлетул-Кадр",
   "close": "Затвори",
-  "expl": "Обяснение"
+  "expl": "Обяснение",
+  "sDay": "Светла"
  },
  "bn": {
   "title": "রমজান {y} হিজরি ({g}): আপনার শহরের সময়সূচি ও কুরআন খতমের পরিকল্পনা",
@@ -245,7 +248,8 @@
   "dhH": "রোজাদার ও কিয়ামুল লাইলের জিকির",
   "afwH": "লাইলাতুল কদরের দোয়া",
   "close": "বন্ধ করুন",
-  "expl": "ব্যাখ্যা"
+  "expl": "ব্যাখ্যা",
+  "sDay": "হালকা"
  },
  "bs": {
   "title": "Ramazanska vaktija {y}. h.g. ({g}) za vaš grad i plan hatme Kur'ana",
@@ -274,7 +278,8 @@
   "afwH": "Dova u Lejletul-kadru",
   "close": "Zatvori",
   "share": "Podijeli",
-  "expl": "Pojašnjenje"
+  "expl": "Pojašnjenje",
+  "sDay": "Svijetla"
  },
  "de": {
   "title": "Ramadan-Kalender {y} n. H. ({g}) für deine Stadt und Plan zum Lesen des ganzen Korans",
@@ -303,7 +308,8 @@
   "afwH": "Bittgebet für Laylat al-Qadr",
   "close": "Schließen",
   "share": "Teilen",
-  "expl": "Erläuterung"
+  "expl": "Erläuterung",
+  "sDay": "Hell"
  },
  "el": {
   "title": "Ωράριο Ραμαζανιού {y} μ.Ε. ({g}) για την πόλη σας και πρόγραμμα ολοκλήρωσης του Κορανίου",
@@ -332,7 +338,8 @@
   "afwH": "Ντουά για τη Λάιλατ αλ-Κάντρ",
   "close": "Κλείσιμο",
   "share": "Κοινοποίηση",
-  "expl": "Επεξήγηση"
+  "expl": "Επεξήγηση",
+  "sDay": "Ανοιχτό"
  },
  "es": {
   "title": "Horario de Ramadán {y} H ({g}) para tu ciudad y plan para completar el Corán",
@@ -361,7 +368,8 @@
   "afwH": "Dua de Laylat al-Qadr",
   "close": "Cerrar",
   "share": "Compartir",
-  "expl": "Explicación"
+  "expl": "Explicación",
+  "sDay": "Claro"
  },
  "fa": {
   "title": "اوقات شرعی رمضان {y} ه‍.ق ({g}) برای شهر شما و برنامه ختم قرآن",
@@ -390,7 +398,8 @@
   "afwH": "دعای شب قدر",
   "close": "بستن",
   "share": "اشتراک‌گذاری",
-  "expl": "شرح"
+  "expl": "شرح",
+  "sDay": "روشن"
  },
  "fr": {
   "title": "Calendrier du Ramadan {y} H ({g}) pour votre ville et programme de lecture complète du Coran",
@@ -419,7 +428,8 @@
   "afwH": "Invocation pour Laylat al-Qadr",
   "close": "Fermer",
   "share": "Partager",
-  "expl": "Explication"
+  "expl": "Explication",
+  "sDay": "Clair"
  },
  "ha": {
   "title": "Jadawalin Ramadan {y} H ({g}) na garinku da tsarin sauke Alƙur'ani",
@@ -448,7 +458,8 @@
   "afwH": "Addu'ar Lailatul Qadri",
   "close": "Rufe",
   "share": "Raba",
-  "expl": "Bayani"
+  "expl": "Bayani",
+  "sDay": "Mai haske"
  },
  "he": {
   "title": "לוח זמני רמדאן {y} להג'רה ({g}) לעיר שלך ותוכנית לסיום קריאת הקוראן",
@@ -477,7 +488,8 @@
   "afwH": "דועאא ללילת אל-קדר",
   "close": "סגירה",
   "share": "שיתוף",
-  "expl": "הסבר"
+  "expl": "הסבר",
+  "sDay": "בהיר"
  },
  "hi": {
   "title": "रमज़ान {y} हिजरी ({g}): आपके शहर की समय-सारणी और क़ुरआन ख़त्म करने की योजना",
@@ -505,7 +517,8 @@
   "dhH": "रोज़ेदार और रात की नमाज़ (क़ियाम) के अज़कार",
   "afwH": "लैलतुल-क़द्र की दुआ",
   "close": "बंद करें",
-  "expl": "व्याख्या"
+  "expl": "व्याख्या",
+  "sDay": "हल्का"
  },
  "hr": {
   "title": "Ramazanska vaktija {y}. h. g. ({g}.) za vaš grad i plan hatme Kur'ana",
@@ -534,7 +547,8 @@
   "afwH": "Dova u Lejletul-kadru",
   "close": "Zatvori",
   "share": "Podijeli",
-  "expl": "Pojašnjenje"
+  "expl": "Pojašnjenje",
+  "sDay": "Svijetla"
  },
  "id": {
   "title": "Jadwal Imsakiyah Ramadan {y} H ({g}) untuk kota Anda dan jadwal khatam Al-Qur'an",
@@ -563,7 +577,8 @@
   "afwH": "Doa Lailatul Qadar",
   "close": "Tutup",
   "share": "Bagikan",
-  "expl": "Penjelasan"
+  "expl": "Penjelasan",
+  "sDay": "Terang"
  },
  "it": {
   "title": "Calendario del Ramadan {y} H ({g}) per la tua città e piano di lettura completa del Corano",
@@ -592,7 +607,8 @@
   "afwH": "Dua per Laylat al-Qadr",
   "close": "Chiudi",
   "share": "Condividi",
-  "expl": "Spiegazione"
+  "expl": "Spiegazione",
+  "sDay": "Chiaro"
  },
  "ja": {
   "title": "ヒジュラ暦{y}年（{g}年）ラマダーン：お住まいの都市の時刻表とクルアーン通読計画",
@@ -621,7 +637,8 @@
   "afwH": "ライラトゥル・カドル（みいつの夜）のドゥアー",
   "close": "閉じる",
   "share": "共有",
-  "expl": "解説"
+  "expl": "解説",
+  "sDay": "ライト"
  },
  "kk": {
   "title": "Рамазан {y} һ.ж. ({g}): қалаңызға арналған ораза кестесі және Құран хатым кестесі",
@@ -650,7 +667,8 @@
   "afwH": "Қадір түнінің дұғасы",
   "close": "Жабу",
   "share": "Бөлісу",
-  "expl": "Түсіндірме"
+  "expl": "Түсіндірме",
+  "sDay": "Ашық"
  },
  "ko": {
   "title": "내 도시의 라마단 {y} AH ({g}) 시간표와 꾸란 완독 계획",
@@ -679,7 +697,8 @@
   "afwH": "라일라툴 까드르의 두아",
   "close": "닫기",
   "share": "공유",
-  "expl": "해설"
+  "expl": "해설",
+  "sDay": "밝은색"
  },
  "mk": {
   "title": "Рамазански календар {y} г. по Хиџра ({g}) за вашиот град и план за хатма на Куранот",
@@ -708,7 +727,8 @@
   "afwH": "Дова за Лејлетул-кадр",
   "close": "Затвори",
   "share": "Сподели",
-  "expl": "Објаснување"
+  "expl": "Објаснување",
+  "sDay": "Светла"
  },
  "ml": {
   "title": "നിങ്ങളുടെ നഗരത്തിനുള്ള റമദാൻ {y} ഹിജ്റ ({g}) സമയപ്പട്ടികയും ഖുർആൻ ഖത്തം പദ്ധതിയും",
@@ -737,7 +757,8 @@
   "afwH": "ലൈലത്തുൽ ഖദ്‌റിലെ ദുആ",
   "close": "അടയ്ക്കുക",
   "share": "പങ്കിടുക",
-  "expl": "വിശദീകരണം"
+  "expl": "വിശദീകരണം",
+  "sDay": "ലൈറ്റ്"
  },
  "ms": {
   "title": "Jadual Imsakiah Ramadan {y} H ({g}) untuk bandar anda dan jadual khatam al-Quran",
@@ -766,7 +787,8 @@
   "afwH": "Doa Lailatulqadar",
   "close": "Tutup",
   "share": "Kongsi",
-  "expl": "Penjelasan"
+  "expl": "Penjelasan",
+  "sDay": "Cerah"
  },
  "nl": {
   "title": "Ramadanrooster {y} AH ({g}) voor jouw stad en Koran-leesschema",
@@ -795,7 +817,8 @@
   "afwH": "Dua voor Laylat al-Qadr",
   "close": "Sluiten",
   "share": "Delen",
-  "expl": "Uitleg"
+  "expl": "Uitleg",
+  "sDay": "Licht"
  },
  "ps": {
   "title": "د رمضان {y} هـ ق ({g}) مهالویش ستاسو د ښار لپاره او د قرآن د ختم پلان",
@@ -824,7 +847,8 @@
   "afwH": "د قدر د شپې دعا",
   "close": "بندول",
   "share": "شریکول",
-  "expl": "شرح"
+  "expl": "شرح",
+  "sDay": "روښانه"
  },
  "pt": {
   "title": "Calendário do Ramadã {y} H ({g}) para a sua cidade e plano de leitura completa do Alcorão",
@@ -853,7 +877,8 @@
   "afwH": "Dua da Laylat al-Qadr",
   "close": "Fechar",
   "share": "Compartilhar",
-  "expl": "Explicação"
+  "expl": "Explicação",
+  "sDay": "Claro"
  },
  "ro": {
   "title": "Orarul de Ramadan {y} AH ({g}) pentru orașul tău și planul de parcurgere a Coranului",
@@ -882,7 +907,8 @@
   "afwH": "Dua pentru Laylat al-Qadr",
   "close": "Închide",
   "share": "Distribuie",
-  "expl": "Explicație"
+  "expl": "Explicație",
+  "sDay": "Deschis"
  },
  "ru": {
   "title": "Расписание Рамадана {y} г. х. ({g}) для вашего города и план хатма Корана",
@@ -911,7 +937,8 @@
   "afwH": "Дуа в Ночь предопределения (Ляйлят аль-Кадр)",
   "close": "Закрыть",
   "share": "Поделиться",
-  "expl": "Разъяснение"
+  "expl": "Разъяснение",
+  "sDay": "Светлое"
  },
  "so": {
   "title": "Jadwalka Ramadaanka {y} H ({g}) ee magaaladaada iyo qorshaha khatmiga Qur'aanka",
@@ -940,7 +967,8 @@
   "afwH": "Ducada Laylatul Qadr",
   "close": "Xir",
   "share": "La wadaag",
-  "expl": "Sharaxaad"
+  "expl": "Sharaxaad",
+  "sDay": "Iftiin leh"
  },
  "sq": {
   "title": "Takvimi i Ramazanit {y} H ({g}) për qytetin tuaj dhe plani i hatmes së Kuranit",
@@ -968,7 +996,8 @@
   "dhH": "Dhikrët e agjëruesit dhe të namazit të natës",
   "afwH": "Duaja për Natën e Kadrit",
   "close": "Mbyll",
-  "expl": "Shpjegimi"
+  "expl": "Shpjegimi",
+  "sDay": "E çelët"
  },
  "sr": {
   "title": "Рамазанска вактија {y}. х. г. ({g}) за ваш град и план хатме Курана",
@@ -997,7 +1026,8 @@
   "afwH": "Дова за Лејлетул-кадр",
   "close": "Затвори",
   "share": "Подели",
-  "expl": "Објашњење"
+  "expl": "Објашњење",
+  "sDay": "Светла"
  },
  "sv": {
   "title": "Ramadan {y} AH ({g}): tidtabell för din stad och plan för att läsa ut Koranen",
@@ -1026,7 +1056,8 @@
   "afwH": "Dua för Laylat al-Qadr",
   "close": "Stäng",
   "share": "Dela",
-  "expl": "Förklaring"
+  "expl": "Förklaring",
+  "sDay": "Ljust"
  },
  "sw": {
   "title": "Ratiba ya Ramadhani {y} H ({g}) kwa mji wako na mpango wa kuhitimisha Qur'ani",
@@ -1055,7 +1086,8 @@
   "afwH": "Dua ya Laylatul Qadr",
   "close": "Funga",
   "share": "Shiriki",
-  "expl": "Maelezo"
+  "expl": "Maelezo",
+  "sDay": "Angavu"
  },
  "ta": {
   "title": "ரமலான் {y} ஹி. ({g}) – உங்கள் நகரத்திற்கான நேர அட்டவணை மற்றும் குர்ஆன் கத்ம் திட்டம்",
@@ -1084,7 +1116,8 @@
   "afwH": "லைலத்துல் கத்ர் துஆ",
   "close": "மூடு",
   "share": "பகிர்",
-  "expl": "விளக்கம்"
+  "expl": "விளக்கம்",
+  "sDay": "வெளிர்"
  },
  "te": {
   "title": "మీ నగరానికి రమజాన్ {y} హి. ({g}) సమయ పట్టిక మరియు ఖుర్ఆన్ ఖత్మ్ ప్రణాళిక",
@@ -1112,7 +1145,8 @@
   "dhH": "ఉపవాసి మరియు రాత్రి నమాజ్ అజ్కార్",
   "afwH": "లైలతుల్ ఖద్ర్ దుఆ",
   "close": "మూసివేయి",
-  "expl": "వివరణ"
+  "expl": "వివరణ",
+  "sDay": "లేత రంగు"
  },
  "th": {
   "title": "ตารางเวลารอมฎอน {y} ฮ.ศ. ({g}) สำหรับเมืองของคุณ และตารางอ่านอัลกุรอานจบเล่ม",
@@ -1141,7 +1175,8 @@
   "afwH": "ดุอาอ์ในคืนลัยละตุลก็อดร์",
   "close": "ปิด",
   "share": "แชร์",
-  "expl": "คำอธิบาย"
+  "expl": "คำอธิบาย",
+  "sDay": "สว่าง"
  },
  "tl": {
   "title": "Imsakiyah ng Ramadan {y} AH ({g}) para sa iyong lungsod at plano sa pagtatapos ng Quran",
@@ -1170,7 +1205,8 @@
   "afwH": "Dua para sa Laylat al-Qadr",
   "close": "Isara",
   "share": "Ibahagi",
-  "expl": "Paliwanag"
+  "expl": "Paliwanag",
+  "sDay": "Maliwanag"
  },
  "tr": {
   "title": "Şehriniz için Hicri {y} ({g}) Ramazan İmsakiyesi ve Hatim Çizelgesi",
@@ -1199,7 +1235,8 @@
   "afwH": "Kadir Gecesi Duası",
   "close": "Kapat",
   "share": "Paylaş",
-  "expl": "Açıklama"
+  "expl": "Açıklama",
+  "sDay": "Açık"
  },
  "uk": {
   "title": "Розклад Рамадану {y} р. х. ({g}) для вашого міста та план повного прочитання Корану",
@@ -1228,7 +1265,8 @@
   "afwH": "Дуа в Ляйлят аль-Кадр",
   "close": "Закрити",
   "share": "Поділитися",
-  "expl": "Пояснення"
+  "expl": "Пояснення",
+  "sDay": "Світла"
  },
  "ur": {
   "title": "آپ کے شہر کے لیے رمضان {y} ہجری ({g}) کا نظام الاوقات اور ختمِ قرآن کا جدول",
@@ -1256,7 +1294,8 @@
   "dhH": "روزہ دار اور قیام اللیل کے اذکار",
   "afwH": "شبِ قدر کی دعا",
   "close": "بند کریں",
-  "expl": "شرح"
+  "expl": "شرح",
+  "sDay": "ہلکا"
  },
  "uz": {
   "title": "Shahringiz uchun Ramazon {y} hijriy ({g}) taqvimi va Qur’on xatmi jadvali",
@@ -1285,7 +1324,8 @@
   "afwH": "Qadr kechasi duosi",
   "close": "Yopish",
   "share": "Ulashish",
-  "expl": "Sharh"
+  "expl": "Sharh",
+  "sDay": "Yorugʻ"
  },
  "vi": {
   "title": "Lịch Ramadan {y} H ({g}) cho thành phố của bạn và kế hoạch đọc trọn Qur'an",
@@ -1314,7 +1354,8 @@
   "afwH": "Lời cầu xin trong đêm Laylat al-Qadr",
   "close": "Đóng",
   "share": "Chia sẻ",
-  "expl": "Giải thích"
+  "expl": "Giải thích",
+  "sDay": "Sáng"
  },
  "zh": {
   "title": "伊历{y}年（公历{g}年）你所在城市的斋月时间表及古兰经通读计划",
@@ -1343,6 +1384,7 @@
   "afwH": "盖德尔夜祈祷词",
   "close": "关闭",
   "share": "分享",
-  "expl": "讲解"
+  "expl": "讲解",
+  "sDay": "浅色"
  }
 }
