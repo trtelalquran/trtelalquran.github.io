@@ -42,7 +42,9 @@ def mean_tr(key, s, a, b):
         x = t[k - 1]
         if isinstance(x, int): x = t[x - 1]                       # «نفس تفسير الآية رقم كذا»
         x = x[0] if isinstance(x, list) else x
-        x = re.sub(r'\s*\[\d+\]', '', x)                          # أرقام الحواشي كما في إذاعة المعاني، والحواشي في صفحة الآية (رمز QR)
+        if not (x or '').strip(): return ''                       # آية لم تُترجم بعد في هذه اللغة: تتجاوزها الشاشة
+        # علامات الحواشي ([1] و(1) و*) ورقم الآية في أول نصها تُحذف، والحواشي في صفحة الآية (رمز QR)
+        x = re.sub(r'\s*(?:\[\d+\]|\(\d+\))|\*', '', re.sub(r'^\s*%d\b\.?\s*' % k, '', x)).strip()
         if x not in out: out.append(x)
     return ' '.join(out)
 
@@ -55,5 +57,8 @@ for l in LG:
         assert key, l + ': بلا ترجمة معتمدة'
         o = {'s': s, 'src': IDX[key]['title'], 'm': [mean_tr(key, *x[1:4]) for x in A], 'pm': mean_tr(key, *PR)}
         if IDX[key].get('direction'): o['md'] = IDX[key]['direction']
-    assert all(o['m']) and o['pm']; save('i18n/%s.json' % l, o); n += 1
+    miss = [x[0] for x, m in zip(A, o['m']) if not m]
+    assert o['pm'] and len(miss) < len(A) / 2 and 'fadhkuruni' not in miss, (l, miss)
+    if miss: print(l, 'بلا ترجمة:', *miss)
+    save('i18n/%s.json' % l, o); n += 1
 print(len(A), 'آية ومقطع،', n, 'لغة')

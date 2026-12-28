@@ -28,7 +28,7 @@
 
   /* ───── البيانات ───── */
   let A, D, L, N, CITIES;
-  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=2'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
+  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=3'), getJ('/stations/i18n/' + l + '.json')]); lang = l; };
   for (;;) {
     try { [A, D] = await Promise.all([getJ('data/ayat.json?v=3'), getJ('/stations/data/stations.json?v=1')]); LANGS = A.langs.map(l => l[0]);
       await loadLang(lang || pick(wantLang) || pick(S.lang) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en'); break; }
@@ -203,7 +203,7 @@
   }
   function turn(now) {
     const base = order(now), k = base + '|' + innerWidth + 'x' + innerHeight + '.' + $('#v').clientHeight; if (k === shown) return; shown = k;
-    for (let j = 0; j < A.a.length; j++) { vi = (base + j) % A.a.length; if (skip.has(vi)) continue; verse(vi); if (fit()) return; skip.add(vi); }
+    for (let j = 0; j < A.a.length; j++) { vi = (base + j) % A.a.length; if (skip.has(vi) || !L.m[vi]) continue; verse(vi); if (fit()) return; skip.add(vi); }
     skip.clear(); vi = A.a.findIndex(x => x[0] === 'fadhkuruni'); verse(vi); fit();
   }
   /* الحد عند الرمز نفسه: إطار بعرض نقطة واحدة، وبدونه لا يُقرأ الرمز على الخلفية الداكنة (فُحص 2026-12-28) */

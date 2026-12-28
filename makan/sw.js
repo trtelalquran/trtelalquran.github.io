@@ -1,7 +1,7 @@
 /* عامل خدمة «ترتيل لمكانك» (2026-12-28)، نطاقه /makan/ وحده: تفتح الشاشة ولو عاد الجهاز بعد انقطاع الكهرباء قبل الشبكة.
    الشبكة أولًا فيصل التحديث، والمحفوظ عند الانقطاع أو بعد 4 ثوانٍ. الصوت لا يمر من هنا. */
-const RUN = 'makan-run-v4';
-const CORE = ['/makan/', '/makan/app.css?v=4', '/makan/app.js?v=4', '/makan/qr.js?v=1', '/makan/data/ayat.json?v=3', '/prayer/core.js?v=1', '/stations/player.js?v=1', '/stations/data/stations.json?v=1', '/fonts/fonts.css?v=20261220'];
+const RUN = 'makan-run-v5';
+const CORE = ['/makan/', '/makan/app.css?v=4', '/makan/app.js?v=5', '/makan/qr.js?v=1', '/makan/data/ayat.json?v=3', '/prayer/core.js?v=1', '/stations/player.js?v=1', '/stations/data/stations.json?v=1', '/fonts/fonts.css?v=20261220'];
 self.addEventListener('install', e => e.waitUntil(caches.open(RUN).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('makan-') && k !== RUN).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
