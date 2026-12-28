@@ -24,7 +24,7 @@
 <nav class="crumb" aria-label="页面路径"><a href="./">Trtel</a> › 礼拜时间</nav>
 <h1>礼拜时间</h1>
 <p class="lead">显示您所在城市的礼拜时间，附下次礼拜倒计时和宣礼提醒；早晚记念词与祈祷词另设专栏。</p>
-<div class="chips"><a href="./?pt=1">显示礼拜时间</a><a href="ramadan.html">斋月</a></div><p>晨礼 · 日出 · 晌礼 · 晡礼 · 昏礼 · 宵礼</p><ul><li>我的当前位置</li><li>搜索您的城市</li><li>计算方法</li><li>晡礼时间</li><li>伊斯兰历日期调整（天）</li><li>礼拜时间提醒</li><li>礼拜前的实时通知</li></ul><p class="src">时间在您的设备上计算，可能与您所在清真寺的时间表相差一两分钟。</p><h2>祈祷词与记念词</h2><div class="chips"><a href="adhkar/morning-and-evening-adhkar.html">早晨记念词 · 傍晚记念词</a><a href="adhkar/">祈祷词与记念词</a></div>
+<div class="chips"><a href="./?pt=1">显示礼拜时间</a><a href="ramadan.html" data-ram hidden>斋月</a><script>try{let p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value,m=g('month');if(m===9||m===8&&g('day')>=10)document.querySelector('[data-ram]').hidden=false}catch(e){}</script></div><p>晨礼 · 日出 · 晌礼 · 晡礼 · 昏礼 · 宵礼</p><ul><li>我的当前位置</li><li>搜索您的城市</li><li>计算方法</li><li>晡礼时间</li><li>伊斯兰历日期调整（天）</li><li>礼拜时间提醒</li><li>礼拜前的实时通知</li></ul><p class="src">时间在您的设备上计算，可能与您所在清真寺的时间表相差一两分钟。</p><h2>祈祷词与记念词</h2><div class="chips"><a href="adhkar/morning-and-evening-adhkar.html">早晨记念词 · 傍晚记念词</a><a href="adhkar/">祈祷词与记念词</a></div>
 
 <footer><p>本电台是为安拉而设的瓦格夫（宗教捐献）。请帮助传播它，因为引人行善者，如同亲自行善者。</p>
 <p><a href="./">电台直播</a> · <a href="reciters.html">诵读者与通读本</a> · <a href="surahs.html">章节</a> · <a href="mushaf.html">古兰经</a> · <a href="ayat.html">著名经文</a> · <a href="adhkar/">祈祷词与记念词</a> · <a href="prayer-times.html">礼拜时间</a> · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>

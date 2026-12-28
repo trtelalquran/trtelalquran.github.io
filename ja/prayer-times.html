@@ -24,7 +24,7 @@
 <nav class="crumb" aria-label="パンくずリスト"><a href="./">タルティール</a> › 礼拝時刻</nav>
 <h1>礼拝時刻</h1>
 <p class="lead">お住まいの都市の礼拝時刻と、次の礼拝までのカウントダウン、アザーンの通知。さらに専用のタブで、朝と夕方のズィクルやドゥアーを用意しています。</p>
-<div class="chips"><a href="./?pt=1">礼拝時刻を表示</a><a href="ramadan.html">ラマダーン</a></div><p>ファジュル · 日の出 · ズフル · アスル · マグリブ · イシャー</p><ul><li>現在地</li><li>都市を検索</li><li>計算方法</li><li>アスルの時刻</li><li>ヒジュラ暦の日付の調整（日）</li><li>礼拝時刻のお知らせ</li><li>礼拝前のライブ通知</li></ul><p class="src">時刻は端末上で計算され、お近くのモスクの時刻表と1〜2分異なる場合があります。</p><h2>ドゥアーとズィクル</h2><div class="chips"><a href="../adhkar.html?l=ja">ドゥアーとズィクル</a></div>
+<div class="chips"><a href="./?pt=1">礼拝時刻を表示</a><a href="ramadan.html" data-ram hidden>ラマダーン</a><script>try{let p=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura-nu-latn',{month:'numeric',day:'numeric'}).formatToParts(new Date()),g=k=>+p.find(x=>x.type===k).value,m=g('month');if(m===9||m===8&&g('day')>=10)document.querySelector('[data-ram]').hidden=false}catch(e){}</script></div><p>ファジュル · 日の出 · ズフル · アスル · マグリブ · イシャー</p><ul><li>現在地</li><li>都市を検索</li><li>計算方法</li><li>アスルの時刻</li><li>ヒジュラ暦の日付の調整（日）</li><li>礼拝時刻のお知らせ</li><li>礼拝前のライブ通知</li></ul><p class="src">時刻は端末上で計算され、お近くのモスクの時刻表と1〜2分異なる場合があります。</p><h2>ドゥアーとズィクル</h2><div class="chips"><a href="../adhkar.html?l=ja">ドゥアーとズィクル</a></div>
 
 <footer><p>このラジオはアッラーのためのワクフ（寄進）です。広めるのにご協力ください。善へと導く者は、それを行う者と同じ報いを得ます。</p>
 <p><a href="./">ライブラジオ</a> · <a href="reciters.html">読誦者とムスハフ</a> · <a href="surahs.html">スーラ</a> · <a href="mushaf.html">ムスハフ</a> · <a href="ayat.html">有名なアーヤ</a> · <a href="../adhkar.html?l=ja">ドゥアーとズィクル</a> · <a href="prayer-times.html">礼拝時刻</a> · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
