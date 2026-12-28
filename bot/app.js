@@ -17,7 +17,7 @@
   let now = 'ar', want = 'ar';
   async function show(l) {
     want = l; if (l === now) return;
-    let t; try { const r = await fetch('/bot/i18n/' + l + '.json?v=1'); if (!r.ok) throw 0; t = await r.json(); } catch (e) { sel.value = now; return; }
+    let t; try { const r = await fetch('/bot/i18n/' + l + '.json?v=2'); if (!r.ok) throw 0; t = await r.json(); } catch (e) { sel.value = now; return; }
     if (want !== l) return;
     now = l; root.lang = l; root.dir = RTL.includes(l) ? 'rtl' : 'ltr'; document.title = t.title; sel.value = l;
     document.querySelectorAll('[data-k]').forEach(e => { e.textContent = t[e.dataset.k]; });

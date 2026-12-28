@@ -18,7 +18,7 @@ for l, t in T.items():
     name = lambda n: s(n) if v else 'سورة ' + s(n)
     out = {k: re.sub(r'\{(\w+)\}', lambda m: b[{'stop': 'w_stop', 'done': 'w_done'}.get(m[1], m[1])], x) for k, x in t.items()}
     last = lambda n: r(n).split(' ')[-1]
-    out.update(privacy=b['privacy'], site=b['site'], wird=b['wird'], done=b['w_done'], share=b['share'], who=b['who'].replace('{s}', s(18)),
+    out.update(privacy=b['privacy'] + ('' if l in ('zh', 'ja') else ' ') + b['ch_priv'] + ('' if l in ('zh', 'ja') else ' ') + b['lang_priv'], cbtn=b['ch_btn'], site=b['site'], wird=b['wird'], done=b['w_done'], share=b['share'], who=b['who'].replace('{s}', s(18)),
                mq=r(MQ), hd=r(HD), n18=name(18), n36=name(36), n67=name(67), x18=s(18), xs=f'{s(18)} {last(MQ)}', x1=s(36), x2=last(HD), x3=f'{s(2)} 255', x4=f'{s(44)} 1444',
                start=re.search(r'[«“„”"‘「](?:\s|\u00a0|\u202f)?(.+?)(?:\s|\u00a0|\u202f)?[»”“"’」]', t['s1p'])[1])
     json.dump(out, open(os.path.join(ROOT, 'bot', 'i18n', l + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

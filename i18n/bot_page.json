@@ -26,7 +26,14 @@
   "a2": "تلاوات قليلة لا ملف لها في القناة، فيعطيك البوت رابطين للاستماع إليها.",
   "q3": "ماذا يحفظ البوت عني؟",
   "ch": "قناة التلاوات الصوتية",
-  "help": "طريقة الاستخدام"
+  "help": "طريقة الاستخدام",
+  "own": "لأصحاب القنوات",
+  "ownp": "ينشر البوت في قناتك سورة كل يوم وحده، ولا يلزم أن يبقى جهازك متصلًا.",
+  "c1": "افتح البوت واضغط «{ch_btn}»، ثم «{ch_add}».",
+  "c2": "اختر قناتك، وأبقِ صلاحية نشر الرسائل مفعّلة. لا يحتاج البوت غيرها.",
+  "c3": "اختر ساعات النشر، مرة واحدة في اليوم أو أكثر.",
+  "c4": "اختر ما يحدث للسورة بعد نشرها: تبقى دائمًا، أو تُحذف عند نشر التالية، أو تُحذف بعد عدد من الساعات.",
+  "c5": "تحت كل سورة زر يفتح البوت لمن يريد قارئًا آخر. ولتغيير الإعدادات أو إيقاف النشر، اضغط «{ch_btn}» مرة أخرى."
  },
  "en": {
   "title": "Trtel bot on Telegram",
@@ -55,7 +62,14 @@
   "a2": "A few recitations have no file in the channel, so the bot gives you two links to listen to them.",
   "q3": "What does the bot store about me?",
   "ch": "Audio recitations channel",
-  "help": "How to use"
+  "help": "How to use",
+  "own": "For channel owners",
+  "ownp": "The bot posts a surah in your channel every day by itself, and your device does not need to stay online.",
+  "c1": "Open the bot and tap “{ch_btn}”, then “{ch_add}”.",
+  "c2": "Choose your channel and keep the permission to post messages turned on. The bot needs nothing else.",
+  "c3": "Choose the posting hours, once a day or more.",
+  "c4": "Choose what happens to a surah after it is posted: it stays permanently, is deleted when the next one is posted, or is deleted after a number of hours.",
+  "c5": "Under every surah there is a button that opens the bot for anyone who wants another reciter. To change the settings or stop posting, tap “{ch_btn}” again."
  },
  "am": {
   "title": "የTrtel ቦት በቴሌግራም",
@@ -84,7 +98,14 @@
   "a2": "ጥቂት ቲላዋዎች በቻናሉ ውስጥ ፋይል የላቸውም፤ ስለዚህ ቦቱ ለማዳመጥ ሁለት አገናኞችን ይሰጥዎታል።",
   "q3": "ቦቱ ስለ እኔ ምን ያስቀምጣል?",
   "ch": "የድምፅ ቲላዋዎች ቻናል",
-  "help": "የአጠቃቀም መመሪያ"
+  "help": "የአጠቃቀም መመሪያ",
+  "own": "ለቻናል ባለቤቶች",
+  "ownp": "ቦቱ በየቀኑ አንድ ሱራ በቻናልዎ በራሱ ይለጥፋል፤ መሣሪያዎ እንደተገናኘ መቆየት አያስፈልገውም።",
+  "c1": "ቦቱን ይክፈቱና «{ch_btn}» ከዚያ «{ch_add}» ይንኩ።",
+  "c2": "ቻናልዎን ይምረጡና መልእክት የመለጠፍ ፈቃዱን እንደበራ ይተዉት። ቦቱ ሌላ ምንም አያስፈልገውም።",
+  "c3": "የመለጠፊያ ሰዓቶችን ይምረጡ፤ በቀን አንድ ጊዜ ወይም ከዚያ በላይ።",
+  "c4": "ሱራው ከተለጠፈ በኋላ የሚሆነውን ይምረጡ፦ ሁልጊዜ ይቆያል፣ ቀጣዩ ሲለጠፍ ይሰረዛል ወይም ከተወሰኑ ሰዓታት በኋላ ይሰረዛል።",
+  "c5": "ሌላ ቃሪእ ለሚፈልግ ከእያንዳንዱ ሱራ በታች ቦቱን የሚከፍት አዝራር አለ። ቅንብሮቹን ለመቀየር ወይም መለጠፍን ለማቆም እንደገና «{ch_btn}» ይንኩ።"
  },
  "az": {
   "title": "Telegram-da Trtel botu",
@@ -113,7 +134,14 @@
   "a2": "Az sayda tilavətin kanalda faylı yoxdur, buna görə bot onları dinləmək üçün sizə iki keçid verir.",
   "q3": "Bot haqqımda nəyi saxlayır?",
   "ch": "Səsli tilavətlər kanalı",
-  "help": "İstifadə qaydası"
+  "help": "İstifadə qaydası",
+  "own": "Kanal sahibləri üçün",
+  "ownp": "Bot hər gün kanalınızda özü bir surə paylaşır, cihazınızın onlayn qalması lazım deyil.",
+  "c1": "Botu açın, “{ch_btn}”, sonra “{ch_add}” düyməsinə toxunun.",
+  "c2": "Kanalınızı seçin və mesaj göndərmə icazəsini açıq saxlayın. Bota başqa heç nə lazım deyil.",
+  "c3": "Paylaşım saatlarını seçin: gündə bir dəfə və ya daha çox.",
+  "c4": "Paylaşıldıqdan sonra surənin nə olacağını seçin: həmişəlik qalır, növbəti paylaşılanda silinir və ya bir neçə saatdan sonra silinir.",
+  "c5": "Hər surənin altında başqa qari istəyənlər üçün botu açan düymə var. Parametrləri dəyişmək və ya paylaşımı dayandırmaq üçün yenidən “{ch_btn}” düyməsinə toxunun."
  },
  "bg": {
   "title": "Ботът на Trtel в Telegram",
@@ -142,7 +170,14 @@
   "a2": "Малко рецитации нямат файл в канала, затова ботът ви дава две връзки за слушане.",
   "q3": "Какво съхранява ботът за мен?",
   "ch": "Канал с аудиорецитации",
-  "help": "Как се използва"
+  "help": "Как се използва",
+  "own": "За собственици на канали",
+  "ownp": "Всеки ден ботът сам публикува сура в канала ви, без устройството ви да остава онлайн.",
+  "c1": "Отворете бота и докоснете „{ch_btn}“, после „{ch_add}“.",
+  "c2": "Изберете канала си и оставете включено разрешението за публикуване на съобщения. Ботът не се нуждае от друго.",
+  "c3": "Изберете часовете за публикуване, веднъж на ден или повече.",
+  "c4": "Изберете какво да стане със сурата след публикуването: да остане завинаги, да се изтрие при публикуването на следващата или след определен брой часове.",
+  "c5": "Под всяка сура има бутон, който отваря бота за всеки, който иска друг рецитатор. За да промените настройките или да спрете публикуването, докоснете отново „{ch_btn}“."
  },
  "bn": {
   "title": "টেলিগ্রামে Trtel বট",
@@ -171,7 +206,14 @@
   "a2": "অল্প কিছু তিলাওয়াতের ফাইল চ্যানেলে নেই, তাই শোনার জন্য বট আপনাকে দুটি লিংক দেয়।",
   "q3": "বট আমার সম্পর্কে কী সংরক্ষণ করে?",
   "ch": "অডিও তিলাওয়াতের চ্যানেল",
-  "help": "ব্যবহারের নিয়ম"
+  "help": "ব্যবহারের নিয়ম",
+  "own": "চ্যানেল মালিকদের জন্য",
+  "ownp": "বট নিজেই প্রতিদিন আপনার চ্যানেলে একটি সূরা প্রকাশ করে; আপনার ডিভাইস অনলাইনে থাকার দরকার নেই।",
+  "c1": "বট খুলে “{ch_btn}”, তারপর “{ch_add}” চাপুন।",
+  "c2": "আপনার চ্যানেল বেছে নিন এবং বার্তা প্রকাশের অনুমতি চালু রাখুন। বটের আর কিছু দরকার নেই।",
+  "c3": "প্রকাশের সময় বেছে নিন, দিনে একবার বা তার বেশি।",
+  "c4": "প্রকাশের পর সূরাটির কী হবে বেছে নিন: সব সময় থাকবে, পরেরটি প্রকাশ হলে মুছে যাবে, অথবা কয়েক ঘণ্টা পর মুছে যাবে।",
+  "c5": "যিনি অন্য কারী চান, তাঁর জন্য প্রতিটি সূরার নিচে বট খোলার একটি বোতাম থাকে। সেটিংস বদলাতে বা প্রকাশ বন্ধ করতে আবার “{ch_btn}” চাপুন।"
  },
  "bs": {
   "title": "Trtel bot na Telegramu",
@@ -200,7 +242,14 @@
   "a2": "Mali broj učenja nema datoteku na kanalu, pa vam bot daje dva linka za slušanje.",
   "q3": "Šta bot čuva o meni?",
   "ch": "Kanal s audio učenjima",
-  "help": "Kako se koristi"
+  "help": "Kako se koristi",
+  "own": "Za vlasnike kanala",
+  "ownp": "Bot svaki dan sam objavljuje suru na vašem kanalu, a vaš uređaj ne mora ostati na mreži.",
+  "c1": "Otvorite bota i dodirnite „{ch_btn}“, pa „{ch_add}“.",
+  "c2": "Izaberite svoj kanal i ostavite uključenu dozvolu za objavljivanje poruka. Botu ne treba ništa drugo.",
+  "c3": "Izaberite sate objavljivanja, jednom dnevno ili više puta.",
+  "c4": "Izaberite šta da bude sa surom nakon objave: ostaje trajno, briše se kad se objavi sljedeća ili se briše nakon određenog broja sati.",
+  "c5": "Ispod svake sure je dugme koje otvara bota za one koji žele drugog učača. Za promjenu postavki ili zaustavljanje objavljivanja ponovo dodirnite „{ch_btn}“."
  },
  "de": {
   "title": "Trtel-Bot in Telegram",
@@ -229,7 +278,14 @@
   "a2": "Für einige wenige Rezitationen gibt es im Kanal keine Datei. Der Bot gibt dir dann zwei Links zum Anhören.",
   "q3": "Was speichert der Bot über mich?",
   "ch": "Kanal mit Audio-Rezitationen",
-  "help": "So funktioniert es"
+  "help": "So funktioniert es",
+  "own": "Für Kanalinhaber",
+  "ownp": "Der Bot postet jeden Tag von selbst eine Sure in deinem Kanal. Dein Gerät muss dafür nicht online bleiben.",
+  "c1": "Öffne den Bot und tippe auf „{ch_btn}“ und dann auf „{ch_add}“.",
+  "c2": "Wähle deinen Kanal und lass die Berechtigung zum Posten von Nachrichten aktiv. Mehr braucht der Bot nicht.",
+  "c3": "Wähle die Uhrzeiten, einmal am Tag oder öfter.",
+  "c4": "Wähle, was nach dem Posten mit der Sure passiert: Sie bleibt dauerhaft, wird beim nächsten Beitrag gelöscht oder nach einigen Stunden gelöscht.",
+  "c5": "Unter jeder Sure öffnet eine Schaltfläche den Bot für alle, die einen anderen Rezitator hören möchten. Um die Einstellungen zu ändern oder das Posten zu beenden, tippe erneut auf „{ch_btn}“."
  },
  "el": {
   "title": "Το bot του Trtel στο Telegram",
@@ -258,7 +314,14 @@
   "a2": "Λίγες απαγγελίες δεν έχουν αρχείο στο κανάλι, οπότε το bot σας δίνει δύο συνδέσμους για να τις ακούσετε.",
   "q3": "Τι αποθηκεύει το bot για εμένα;",
   "ch": "Κανάλι ηχητικών απαγγελιών",
-  "help": "Οδηγίες χρήσης"
+  "help": "Οδηγίες χρήσης",
+  "own": "Για ιδιοκτήτες καναλιών",
+  "ownp": "Το bot δημοσιεύει μόνο του μία σούρα κάθε μέρα στο κανάλι σας, χωρίς να χρειάζεται να μένει συνδεδεμένη η συσκευή σας.",
+  "c1": "Ανοίξτε το bot και πατήστε «{ch_btn}» και μετά «{ch_add}».",
+  "c2": "Επιλέξτε το κανάλι σας και αφήστε ενεργό το δικαίωμα δημοσίευσης μηνυμάτων. Το bot δεν χρειάζεται τίποτε άλλο.",
+  "c3": "Επιλέξτε τις ώρες δημοσίευσης, μία φορά την ημέρα ή περισσότερες.",
+  "c4": "Επιλέξτε τι θα γίνεται με τη σούρα μετά τη δημοσίευση: παραμένει μόνιμα, διαγράφεται με την επόμενη ή διαγράφεται μετά από μερικές ώρες.",
+  "c5": "Κάτω από κάθε σούρα υπάρχει κουμπί που ανοίγει το bot για όποιον θέλει άλλον αναγνώστη. Για να αλλάξετε τις ρυθμίσεις ή να σταματήσετε τη δημοσίευση, πατήστε ξανά «{ch_btn}»."
  },
  "es": {
   "title": "El bot de Trtel en Telegram",
@@ -287,7 +350,14 @@
   "a2": "Unas pocas recitaciones no tienen archivo en el canal, así que el bot te da dos enlaces para escucharlas.",
   "q3": "¿Qué guarda el bot sobre mí?",
   "ch": "Canal de recitaciones en audio",
-  "help": "Cómo se usa"
+  "help": "Cómo se usa",
+  "own": "Para dueños de canales",
+  "ownp": "El bot publica por sí solo una sura cada día en tu canal, sin que tu dispositivo tenga que estar conectado.",
+  "c1": "Abre el bot y toca «{ch_btn}» y luego «{ch_add}».",
+  "c2": "Elige tu canal y mantén activado el permiso para publicar mensajes. El bot no necesita nada más.",
+  "c3": "Elige las horas de publicación, una vez al día o más.",
+  "c4": "Elige qué pasa con la sura después de publicarla: se conserva siempre, se borra al publicar la siguiente o se borra después de unas horas.",
+  "c5": "Debajo de cada sura hay un botón que abre el bot para quien quiera otro recitador. Para cambiar los ajustes o detener la publicación, toca «{ch_btn}» de nuevo."
  },
  "fa": {
   "title": "ربات ترتیل در تلگرام",
@@ -316,7 +386,14 @@
   "a2": "شمار کمی از تلاوت‌ها در کانال فایل ندارند، پس ربات دو پیوند برای شنیدن آن‌ها به شما می‌دهد.",
   "q3": "ربات چه چیزی دربارهٔ من ذخیره می‌کند؟",
   "ch": "کانال تلاوت‌های صوتی",
-  "help": "راهنمای استفاده"
+  "help": "راهنمای استفاده",
+  "own": "برای صاحبان کانال",
+  "ownp": "ربات هر روز خودش یک سوره در کانالتان منتشر می‌کند و لازم نیست دستگاهتان آنلاین بماند.",
+  "c1": "ربات را باز کنید و «{ch_btn}» و سپس «{ch_add}» را بزنید.",
+  "c2": "کانالتان را انتخاب کنید و اجازهٔ ارسال پیام را فعال نگه دارید. ربات به چیز دیگری نیاز ندارد.",
+  "c3": "ساعت‌های انتشار را انتخاب کنید؛ یک بار در روز یا بیشتر.",
+  "c4": "انتخاب کنید پس از انتشار، سوره چه شود: همیشه بماند، با انتشار بعدی حذف شود یا پس از چند ساعت حذف شود.",
+  "c5": "زیر هر سوره دکمه‌ای هست که ربات را برای کسی که قاری دیگری می‌خواهد باز می‌کند. برای تغییر تنظیمات یا توقف انتشار، دوباره «{ch_btn}» را بزنید."
  },
  "fr": {
   "title": "Le bot Trtel sur Telegram",
@@ -345,7 +422,14 @@
   "a2": "Quelques récitations n’ont pas de fichier dans le canal ; le bot vous donne alors deux liens pour les écouter.",
   "q3": "Que conserve le bot à mon sujet ?",
   "ch": "Canal des récitations audio",
-  "help": "Mode d’emploi"
+  "help": "Mode d’emploi",
+  "own": "Pour les propriétaires de canaux",
+  "ownp": "Le bot publie seul une sourate chaque jour dans votre canal, sans que votre appareil doive rester connecté.",
+  "c1": "Ouvrez le bot et touchez « {ch_btn} », puis « {ch_add} ».",
+  "c2": "Choisissez votre canal et gardez activée l’autorisation de publier des messages. Le bot n’a besoin de rien d’autre.",
+  "c3": "Choisissez les heures de publication, une fois par jour ou plus.",
+  "c4": "Choisissez ce que devient la sourate après sa publication : elle reste définitivement, elle est supprimée à la publication suivante ou après quelques heures.",
+  "c5": "Sous chaque sourate, un bouton ouvre le bot pour ceux qui veulent un autre récitateur. Pour modifier les réglages ou arrêter la publication, touchez de nouveau « {ch_btn} »."
  },
  "ha": {
   "title": "Bot ɗin Trtel a Telegram",
@@ -374,7 +458,14 @@
   "a2": "Karatu kaɗan ba su da fayil a tashar, don haka bot ɗin yana ba ka mahaɗai biyu don saurarensu.",
   "q3": "Me bot ɗin yake adanawa game da ni?",
   "ch": "Tashar karatun sauti",
-  "help": "Yadda ake amfani"
+  "help": "Yadda ake amfani",
+  "own": "Ga masu tashoshi",
+  "ownp": "Bot ɗin yana wallafa sura kowace rana a tasharka da kansa, ba sai na’urarka ta kasance a kan layi ba.",
+  "c1": "Buɗe bot ɗin ka taɓa “{ch_btn}”, sannan “{ch_add}”.",
+  "c2": "Zaɓi tasharka ka bar izinin wallafa saƙonni a kunne. Bot ɗin ba ya buƙatar wani abu dabam.",
+  "c3": "Zaɓi lokutan wallafawa, sau ɗaya a rana ko fiye.",
+  "c4": "Zaɓi abin da zai faru da surar bayan an wallafa ta: ta kasance har abada, a goge ta idan an wallafa ta gaba, ko a goge ta bayan wasu awanni.",
+  "c5": "A ƙarƙashin kowace sura akwai maɓallin da ke buɗe bot ɗin ga mai son wani mai karatu. Don canza saituna ko dakatar da wallafawa, sake taɓa “{ch_btn}”."
  },
  "he": {
   "title": "הבוט של Trtel בטלגרם",
@@ -403,7 +494,14 @@
   "a2": "למספר קטן של קריאות אין קובץ בערוץ, ולכן הבוט נותן שני קישורים להאזנה.",
   "q3": "איזה מידע הבוט שומר עליי?",
   "ch": "ערוץ הקריאות הקוליות",
-  "help": "איך משתמשים"
+  "help": "איך משתמשים",
+  "own": "לבעלי ערוצים",
+  "ownp": "הבוט מפרסם בעצמו סורה בכל יום בערוץ שלכם, והמכשיר שלכם לא צריך להישאר מחובר.",
+  "c1": "פתחו את הבוט והקישו על \"{ch_btn}\" ואז על \"{ch_add}\".",
+  "c2": "בחרו את הערוץ שלכם והשאירו את ההרשאה לפרסום הודעות פעילה. הבוט לא צריך דבר נוסף.",
+  "c3": "בחרו את שעות הפרסום, פעם ביום או יותר.",
+  "c4": "בחרו מה יקרה לסורה אחרי הפרסום: היא נשארת תמיד, נמחקת בפרסום הבא או נמחקת אחרי כמה שעות.",
+  "c5": "מתחת לכל סורה יש כפתור שפותח את הבוט למי שרוצה קורא אחר. כדי לשנות את ההגדרות או להפסיק את הפרסום, הקישו שוב על \"{ch_btn}\"."
  },
  "hi": {
   "title": "टेलीग्राम पर Trtel बॉट",
@@ -432,7 +530,14 @@
   "a2": "कुछ ही तिलावतों की फ़ाइल चैनल में नहीं है, इसलिए बॉट उन्हें सुनने के लिए दो लिंक देता है।",
   "q3": "बॉट मेरे बारे में क्या सहेजता है?",
   "ch": "ऑडियो तिलावतों का चैनल",
-  "help": "इस्तेमाल का तरीक़ा"
+  "help": "इस्तेमाल का तरीक़ा",
+  "own": "चैनल मालिकों के लिए",
+  "ownp": "बॉट हर दिन आपके चैनल में अपने आप एक सूरह पोस्ट करता है; आपके डिवाइस का ऑनलाइन रहना ज़रूरी नहीं।",
+  "c1": "बॉट खोलें और “{ch_btn}”, फिर “{ch_add}” दबाएँ।",
+  "c2": "अपना चैनल चुनें और संदेश पोस्ट करने की अनुमति चालू रखें। बॉट को और कुछ नहीं चाहिए।",
+  "c3": "पोस्ट करने का समय चुनें, दिन में एक बार या ज़्यादा।",
+  "c4": "चुनें कि पोस्ट होने के बाद सूरह का क्या हो: हमेशा रहे, अगली पोस्ट होने पर हट जाए, या कुछ घंटों बाद हट जाए।",
+  "c5": "हर सूरह के नीचे एक बटन होता है, जो दूसरा क़ारी चाहने वालों के लिए बॉट खोलता है। सेटिंग बदलने या पोस्ट बंद करने के लिए फिर “{ch_btn}” दबाएँ।"
  },
  "hr": {
   "title": "Trtel bot na Telegramu",
@@ -461,7 +566,14 @@
   "a2": "Mali broj učenja nema datoteku na kanalu, pa ti bot daje dvije poveznice za slušanje.",
   "q3": "Što bot sprema o meni?",
   "ch": "Kanal s audio učenjima",
-  "help": "Kako se koristi"
+  "help": "Kako se koristi",
+  "own": "Za vlasnike kanala",
+  "ownp": "Bot svaki dan sam objavljuje suru na tvom kanalu, a tvoj uređaj ne mora ostati na mreži.",
+  "c1": "Otvori bota i dodirni „{ch_btn}“, pa „{ch_add}“.",
+  "c2": "Odaberi svoj kanal i ostavi uključeno dopuštenje za objavljivanje poruka. Botu ne treba ništa drugo.",
+  "c3": "Odaberi sate objavljivanja, jednom dnevno ili više puta.",
+  "c4": "Odaberi što će biti sa surom nakon objave: ostaje trajno, briše se kad se objavi sljedeća ili se briše nakon određenog broja sati.",
+  "c5": "Ispod svake sure je gumb koji otvara bota za one koji žele drugog učača. Za promjenu postavki ili zaustavljanje objavljivanja ponovno dodirni „{ch_btn}“."
  },
  "id": {
   "title": "Bot Trtel di Telegram",
@@ -490,7 +602,14 @@
   "a2": "Ada sedikit bacaan yang tidak memiliki berkas di kanal, jadi bot memberi Anda dua tautan untuk mendengarkannya.",
   "q3": "Apa yang disimpan bot tentang saya?",
   "ch": "Kanal bacaan audio",
-  "help": "Cara penggunaan"
+  "help": "Cara penggunaan",
+  "own": "Untuk pemilik kanal",
+  "ownp": "Bot memposting satu surah di kanal Anda setiap hari dengan sendirinya, tanpa perangkat Anda harus tetap daring.",
+  "c1": "Buka bot lalu ketuk “{ch_btn}”, kemudian “{ch_add}”.",
+  "c2": "Pilih kanal Anda dan biarkan izin memposting pesan tetap aktif. Bot tidak memerlukan yang lain.",
+  "c3": "Pilih jam posting, sekali sehari atau lebih.",
+  "c4": "Pilih apa yang terjadi pada surah setelah diposting: tetap ada selamanya, dihapus saat yang berikutnya diposting, atau dihapus setelah beberapa jam.",
+  "c5": "Di bawah setiap surah ada tombol yang membuka bot bagi yang menginginkan qari lain. Untuk mengubah pengaturan atau menghentikan posting, ketuk “{ch_btn}” lagi."
  },
  "it": {
   "title": "Il bot di Trtel su Telegram",
@@ -519,7 +638,14 @@
   "a2": "Poche recitazioni non hanno un file nel canale, quindi il bot ti dà due link per ascoltarle.",
   "q3": "Che cosa conserva il bot su di me?",
   "ch": "Canale delle recitazioni audio",
-  "help": "Come si usa"
+  "help": "Come si usa",
+  "own": "Per i proprietari di canali",
+  "ownp": "Il bot pubblica da solo una sura al giorno nel tuo canale, senza che il tuo dispositivo debba restare collegato.",
+  "c1": "Apri il bot e tocca «{ch_btn}», poi «{ch_add}».",
+  "c2": "Scegli il tuo canale e lascia attivo il permesso di pubblicare messaggi. Al bot non serve altro.",
+  "c3": "Scegli gli orari di pubblicazione, una volta al giorno o più.",
+  "c4": "Scegli che cosa succede alla sura dopo la pubblicazione: resta per sempre, viene eliminata quando esce la successiva o dopo alcune ore.",
+  "c5": "Sotto ogni sura c’è un pulsante che apre il bot per chi vuole un altro recitatore. Per cambiare le impostazioni o interrompere la pubblicazione, tocca di nuovo «{ch_btn}»."
  },
  "ja": {
   "title": "TelegramのTrtelボット",
@@ -548,7 +674,14 @@
   "a2": "ごく一部の読誦はチャンネルにファイルがないため、聴くためのリンクをボットが2つお送りします。",
   "q3": "ボットは私について何を保存しますか？",
   "ch": "音声読誦チャンネル",
-  "help": "使い方"
+  "help": "使い方",
+  "own": "チャンネルの所有者の方へ",
+  "ownp": "ボットが毎日自動でスーラをチャンネルに投稿します。お使いの端末をオンラインにしておく必要はありません。",
+  "c1": "ボットを開き、「{ch_btn}」、続いて「{ch_add}」をタップします。",
+  "c2": "チャンネルを選び、メッセージ投稿の権限をオンのままにします。ボットに必要なのはこれだけです。",
+  "c3": "投稿時刻を選びます。1日1回でも、複数回でもかまいません。",
+  "c4": "投稿後のスーラをどうするか選びます。ずっと残す、次の投稿時に削除する、または数時間後に削除する、から選べます。",
+  "c5": "各スーラの下には、別の読誦者で聴きたい人のためにボットを開くボタンがあります。設定の変更や投稿の停止は、もう一度「{ch_btn}」をタップしてください。"
  },
  "kk": {
   "title": "Telegram-дағы Trtel боты",
@@ -577,7 +710,14 @@
   "a2": "Аз ғана тілауаттың арнада файлы жоқ, сондықтан бот оларды тыңдау үшін екі сілтеме береді.",
   "q3": "Бот мен туралы не сақтайды?",
   "ch": "Аудио тілауаттар арнасы",
-  "help": "Қолдану тәсілі"
+  "help": "Қолдану тәсілі",
+  "own": "Арна иелеріне",
+  "ownp": "Бот күн сайын арнаңызда өзі бір сүре жариялайды, құрылғыңыздың желіде болуы қажет емес.",
+  "c1": "Ботты ашып, «{ch_btn}», содан кейін «{ch_add}» түймесін басыңыз.",
+  "c2": "Арнаңызды таңдап, хабар жариялау рұқсатын қосулы қалдырыңыз. Ботқа басқа ештеңе қажет емес.",
+  "c3": "Жариялау сағаттарын таңдаңыз: күніне бір рет немесе одан көп.",
+  "c4": "Жарияланғаннан кейін сүреге не болатынын таңдаңыз: әрдайым қалады, келесісі жарияланғанда жойылады немесе бірнеше сағаттан кейін жойылады.",
+  "c5": "Әр сүренің астында басқа қариді қалайтындарға ботты ашатын түйме бар. Баптауларды өзгерту немесе жариялауды тоқтату үшін «{ch_btn}» түймесін қайта басыңыз."
  },
  "ko": {
   "title": "텔레그램 Trtel 봇",
@@ -606,7 +746,14 @@
   "a2": "일부 낭송은 채널에 파일이 없어서 봇이 들을 수 있는 링크 두 개를 드립니다.",
   "q3": "봇은 저에 대해 무엇을 저장하나요?",
   "ch": "음성 낭송 채널",
-  "help": "사용 방법"
+  "help": "사용 방법",
+  "own": "채널 소유자 안내",
+  "ownp": "봇이 매일 스스로 채널에 수라를 게시하므로 기기를 온라인 상태로 둘 필요가 없습니다.",
+  "c1": "봇을 열고 ‘{ch_btn}’를 누른 다음 ‘{ch_add}’를 누르세요.",
+  "c2": "채널을 선택하고 메시지 게시 권한을 켜 두세요. 봇에는 다른 권한이 필요 없습니다.",
+  "c3": "게시 시간을 고르세요. 하루 한 번도, 여러 번도 됩니다.",
+  "c4": "게시한 뒤 수라를 어떻게 할지 고르세요. 계속 유지하거나, 다음 게시 때 삭제하거나, 몇 시간 후 삭제할 수 있습니다.",
+  "c5": "수라마다 아래에 다른 낭송자를 원하는 사람을 위해 봇을 여는 버튼이 있습니다. 설정을 바꾸거나 게시를 중지하려면 ‘{ch_btn}’를 다시 누르세요."
  },
  "mk": {
   "title": "Ботот на Trtel во Telegram",
@@ -635,7 +782,14 @@
   "a2": "Мал број рецитации немаат датотека на каналот, па ботот ви дава две врски за слушање.",
   "q3": "Што чува ботот за мене?",
   "ch": "Канал со аудиорецитации",
-  "help": "Како се користи"
+  "help": "Како се користи",
+  "own": "За сопственици на канали",
+  "ownp": "Ботот секој ден сам објавува сура на вашиот канал, а вашиот уред не мора да остане на интернет.",
+  "c1": "Отворете го ботот и допрете „{ch_btn}“, па „{ch_add}“.",
+  "c2": "Изберете го вашиот канал и оставете ја вклучена дозволата за објавување пораки. На ботот не му треба ништо друго.",
+  "c3": "Изберете ги часовите за објавување, еднаш дневно или повеќе.",
+  "c4": "Изберете што ќе се случи со сурата по објавувањето: останува трајно, се брише со следната објава или се брише по неколку часа.",
+  "c5": "Под секоја сура има копче што го отвора ботот за тие што сакаат друг рецитатор. За да ги промените поставките или да го запрете објавувањето, повторно допрете „{ch_btn}“."
  },
  "ml": {
   "title": "ടെലഗ്രാമിലെ Trtel ബോട്ട്",
@@ -664,7 +818,14 @@
   "a2": "വളരെ കുറച്ച് പാരായണങ്ങൾക്ക് ചാനലിൽ ഫയൽ ഇല്ല; അതിനാൽ അവ കേൾക്കാൻ ബോട്ട് രണ്ട് ലിങ്കുകൾ നൽകുന്നു.",
   "q3": "ബോട്ട് എന്നെക്കുറിച്ച് എന്താണ് സൂക്ഷിക്കുന്നത്?",
   "ch": "ഓഡിയോ പാരായണങ്ങളുടെ ചാനൽ",
-  "help": "ഉപയോഗിക്കേണ്ട വിധം"
+  "help": "ഉപയോഗിക്കേണ്ട വിധം",
+  "own": "ചാനൽ ഉടമകൾക്ക്",
+  "ownp": "ബോട്ട് ദിവസവും സ്വയം ഒരു സൂറ നിങ്ങളുടെ ചാനലിൽ പോസ്റ്റ് ചെയ്യുന്നു; നിങ്ങളുടെ ഉപകരണം ഓൺലൈനിൽ തുടരേണ്ടതില്ല.",
+  "c1": "ബോട്ട് തുറന്ന് “{ch_btn}”, പിന്നെ “{ch_add}” അമർത്തുക.",
+  "c2": "നിങ്ങളുടെ ചാനൽ തിരഞ്ഞെടുത്ത് സന്ദേശങ്ങൾ പോസ്റ്റ് ചെയ്യാനുള്ള അനുമതി ഓണാക്കി വെക്കുക. ബോട്ടിന് മറ്റൊന്നും ആവശ്യമില്ല.",
+  "c3": "പോസ്റ്റ് ചെയ്യേണ്ട സമയങ്ങൾ തിരഞ്ഞെടുക്കുക; ദിവസം ഒരു തവണയോ അതിലധികമോ.",
+  "c4": "പോസ്റ്റ് ചെയ്ത ശേഷം സൂറക്ക് എന്ത് സംഭവിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക: എപ്പോഴും നിലനിൽക്കുക, അടുത്തത് പോസ്റ്റ് ചെയ്യുമ്പോൾ മായ്ക്കുക, അല്ലെങ്കിൽ ഏതാനും മണിക്കൂറിന് ശേഷം മായ്ക്കുക.",
+  "c5": "മറ്റൊരു ഖാരിഇനെ ആഗ്രഹിക്കുന്നവർക്കായി ഓരോ സൂറയുടെയും താഴെ ബോട്ട് തുറക്കുന്ന ഒരു ബട്ടൺ ഉണ്ട്. ക്രമീകരണങ്ങൾ മാറ്റാനോ പോസ്റ്റിംഗ് നിർത്താനോ വീണ്ടും “{ch_btn}” അമർത്തുക."
  },
  "ms": {
   "title": "Bot Trtel di Telegram",
@@ -693,7 +854,14 @@
   "a2": "Sebilangan kecil bacaan tiada fail dalam saluran, jadi bot memberi anda dua pautan untuk mendengarnya.",
   "q3": "Apa yang disimpan oleh bot tentang saya?",
   "ch": "Saluran bacaan audio",
-  "help": "Cara penggunaan"
+  "help": "Cara penggunaan",
+  "own": "Untuk pemilik saluran",
+  "ownp": "Bot menyiarkan satu surah di saluran anda setiap hari dengan sendirinya, dan peranti anda tidak perlu kekal dalam talian.",
+  "c1": "Buka bot dan ketik “{ch_btn}”, kemudian “{ch_add}”.",
+  "c2": "Pilih saluran anda dan biarkan kebenaran menyiarkan mesej dihidupkan. Bot tidak memerlukan yang lain.",
+  "c3": "Pilih waktu siaran, sekali sehari atau lebih.",
+  "c4": "Pilih apa yang berlaku pada surah selepas disiarkan: kekal selamanya, dipadam apabila yang seterusnya disiarkan, atau dipadam selepas beberapa jam.",
+  "c5": "Di bawah setiap surah ada butang yang membuka bot untuk sesiapa yang mahukan qari lain. Untuk menukar tetapan atau menghentikan siaran, ketik “{ch_btn}” sekali lagi."
  },
  "nl": {
   "title": "Trtel-bot in Telegram",
@@ -722,7 +890,14 @@
   "a2": "Een paar recitaties hebben geen bestand in het kanaal. De bot geeft je dan twee links om ze te beluisteren.",
   "q3": "Wat bewaart de bot over mij?",
   "ch": "Kanaal met audiorecitaties",
-  "help": "Hoe het werkt"
+  "help": "Hoe het werkt",
+  "own": "Voor kanaaleigenaren",
+  "ownp": "De bot plaatst elke dag vanzelf een soera in je kanaal; je apparaat hoeft niet online te blijven.",
+  "c1": "Open de bot en tik op ‘{ch_btn}’ en daarna op ‘{ch_add}’.",
+  "c2": "Kies je kanaal en laat de toestemming om berichten te plaatsen aan staan. Meer heeft de bot niet nodig.",
+  "c3": "Kies de uren waarop wordt geplaatst, één keer per dag of vaker.",
+  "c4": "Kies wat er na het plaatsen met de soera gebeurt: altijd laten staan, verwijderen bij de volgende of verwijderen na een aantal uren.",
+  "c5": "Onder elke soera staat een knop die de bot opent voor wie een andere reciteur wil. Tik opnieuw op ‘{ch_btn}’ om de instellingen te wijzigen of te stoppen met plaatsen."
  },
  "ps": {
   "title": "په ټلیګرام کې د Trtel بوټ",
@@ -751,7 +926,14 @@
   "a2": "لږ شمېر تلاوتونه په چینل کې فایل نه لري، نو بوټ یې د اورېدو لپاره دوه لینکونه درکوي.",
   "q3": "بوټ زما په اړه څه خوندي کوي؟",
   "ch": "د غږیزو تلاوتونو چینل",
-  "help": "د کارولو لارښود"
+  "help": "د کارولو لارښود",
+  "own": "د چینلونو خاوندانو ته",
+  "ownp": "بوټ هره ورځ پخپله ستاسو په چینل کې یو سورت خپروي او اړتیا نشته چې ستاسو وسیله آنلاین پاتې شي.",
+  "c1": "بوټ پرانیزئ او «{ch_btn}» او بیا «{ch_add}» ټک کړئ.",
+  "c2": "خپل چینل وټاکئ او د پیغام خپرولو اجازه فعاله پرېږدئ. بوټ بل څه ته اړتیا نه لري.",
+  "c3": "د خپرولو ساعتونه وټاکئ، په ورځ کې یو ځل یا ډېر.",
+  "c4": "وټاکئ چې له خپرېدو وروسته له سورت سره څه وشي: تل پاتې شي، د بل په خپرېدو سره ړنګ شي، یا له څو ساعتونو وروسته ړنګ شي.",
+  "c5": "د هر سورت لاندې یوه تڼۍ ده چې د بل قاري غوښتونکو ته بوټ پرانیزي. د تنظیماتو د بدلولو یا د خپرولو د درولو لپاره بیا «{ch_btn}» ټک کړئ."
  },
  "pt": {
   "title": "O bot do Trtel no Telegram",
@@ -780,7 +962,14 @@
   "a2": "Poucas recitações não têm arquivo no canal, então o bot dá a você dois links para ouvi-las.",
   "q3": "O que o bot guarda sobre mim?",
   "ch": "Canal de recitações em áudio",
-  "help": "Como usar"
+  "help": "Como usar",
+  "own": "Para donos de canais",
+  "ownp": "O bot publica sozinho uma surata por dia no seu canal, sem que o seu aparelho precise ficar conectado.",
+  "c1": "Abra o bot e toque em “{ch_btn}” e depois em “{ch_add}”.",
+  "c2": "Escolha o seu canal e mantenha ativada a permissão para publicar mensagens. O bot não precisa de mais nada.",
+  "c3": "Escolha os horários de publicação, uma vez por dia ou mais.",
+  "c4": "Escolha o que acontece com a surata depois de publicada: fica para sempre, é apagada quando sair a próxima ou é apagada após algumas horas.",
+  "c5": "Embaixo de cada surata há um botão que abre o bot para quem quiser outro recitador. Para mudar as configurações ou parar a publicação, toque de novo em “{ch_btn}”."
  },
  "ro": {
   "title": "Botul Trtel pe Telegram",
@@ -809,7 +998,14 @@
   "a2": "Câteva recitări nu au fișier în canal, așa că botul îți dă două linkuri ca să le asculți.",
   "q3": "Ce păstrează botul despre mine?",
   "ch": "Canalul de recitări audio",
-  "help": "Cum se folosește"
+  "help": "Cum se folosește",
+  "own": "Pentru proprietarii de canale",
+  "ownp": "Botul publică singur o sură pe zi în canalul tău, fără să fie nevoie ca dispozitivul tău să rămână conectat.",
+  "c1": "Deschide botul și atinge „{ch_btn}”, apoi „{ch_add}”.",
+  "c2": "Alege canalul tău și păstrează activată permisiunea de a publica mesaje. Botul nu are nevoie de altceva.",
+  "c3": "Alege orele de publicare, o dată pe zi sau mai des.",
+  "c4": "Alege ce se întâmplă cu sura după publicare: rămâne mereu, se șterge la publicarea următoarei sau se șterge după câteva ore.",
+  "c5": "Sub fiecare sură există un buton care deschide botul pentru cei care vor alt recitator. Pentru a schimba setările sau a opri publicarea, atinge din nou „{ch_btn}”."
  },
  "ru": {
   "title": "Бот Trtel в Telegram",
@@ -838,7 +1034,14 @@
   "a2": "Для немногих чтений в канале нет файла, поэтому бот даёт две ссылки для прослушивания.",
   "q3": "Что бот хранит обо мне?",
   "ch": "Канал с аудиочтениями",
-  "help": "Как пользоваться"
+  "help": "Как пользоваться",
+  "own": "Владельцам каналов",
+  "ownp": "Бот каждый день сам публикует суру в вашем канале, и вашему устройству не нужно оставаться в сети.",
+  "c1": "Откройте бота и нажмите «{ch_btn}», затем «{ch_add}».",
+  "c2": "Выберите свой канал и оставьте включённым разрешение на публикацию сообщений. Больше боту ничего не нужно.",
+  "c3": "Выберите часы публикации: один раз в день или чаще.",
+  "c4": "Выберите, что делать с сурой после публикации: оставлять навсегда, удалять при выходе следующей или удалять через несколько часов.",
+  "c5": "Под каждой сурой есть кнопка, которая открывает бота для тех, кто хочет другого чтеца. Чтобы изменить настройки или остановить публикацию, снова нажмите «{ch_btn}»."
  },
  "so": {
   "title": "Bot-ka Trtel ee Telegram",
@@ -867,7 +1070,14 @@
   "a2": "Akhrisyo yar ayaan fayl ku lahayn kanaalka, markaa bot-ku wuxuu ku siinayaa laba xiriiriye oo aad ka dhegeysato.",
   "q3": "Muxuu bot-ku iga kaydiyaa?",
   "ch": "Kanaalka akhrisyada codka ah",
-  "help": "Sida loo isticmaalo"
+  "help": "Sida loo isticmaalo",
+  "own": "Milkiilayaasha kanaallada",
+  "ownp": "Bot-ku iskiis ayuu maalin kasta suurad ugu daabacaa kanaalkaaga, qalabkaaguna uma baahna inuu khadka ku jiro.",
+  "c1": "Fur bot-ka oo taabo “{ch_btn}”, kaddibna “{ch_add}”.",
+  "c2": "Dooro kanaalkaaga oo daa oggolaanshaha daabacaadda farriimaha isagoo shidan. Bot-ku wax kale uma baahna.",
+  "c3": "Dooro saacadaha daabacaadda, hal mar maalintii ama ka badan.",
+  "c4": "Dooro waxa ku dhacaya suuradda marka la daabaco kaddib: inay had iyo jeer joogto, in la tirtiro marka tan xigta la daabaco, ama in la tirtiro dhowr saacadood kaddib.",
+  "c5": "Suurad kasta hoosteeda waxaa ku yaal badhan bot-ka u furaya qofka doonaya qaari kale. Si aad u beddesho dejinta ama u joojiso daabacaadda, mar kale taabo “{ch_btn}”."
  },
  "sq": {
   "title": "Boti i Trtel në Telegram",
@@ -896,7 +1106,14 @@
   "a2": "Pak recitime nuk kanë skedar në kanal, prandaj boti ju jep dy lidhje për t’i dëgjuar.",
   "q3": "Çfarë ruan boti për mua?",
   "ch": "Kanali i recitimeve audio",
-  "help": "Si përdoret"
+  "help": "Si përdoret",
+  "own": "Për pronarët e kanaleve",
+  "ownp": "Boti publikon vetë çdo ditë një sure në kanalin tuaj, pa qenë nevoja që pajisja juaj të qëndrojë në linjë.",
+  "c1": "Hapeni botin dhe prekni «{ch_btn}», pastaj «{ch_add}».",
+  "c2": "Zgjidhni kanalin tuaj dhe lëreni aktive lejen për të publikuar mesazhe. Botit nuk i duhet asgjë tjetër.",
+  "c3": "Zgjidhni orët e publikimit, një herë në ditë ose më shumë.",
+  "c4": "Zgjidhni çfarë ndodh me suren pas publikimit: mbetet përgjithmonë, fshihet kur publikohet tjetra ose fshihet pas disa orësh.",
+  "c5": "Nën çdo sure ka një buton që e hap botin për këdo që dëshiron një recitues tjetër. Për të ndryshuar cilësimet ose për të ndalur publikimin, prekni përsëri «{ch_btn}»."
  },
  "sr": {
   "title": "Trtel бот на Телеграму",
@@ -925,7 +1142,14 @@
   "a2": "Мали број учења нема датотеку на каналу, па вам бот даје две везе за слушање.",
   "q3": "Шта бот чува о мени?",
   "ch": "Канал са аудио-учењима",
-  "help": "Како се користи"
+  "help": "Како се користи",
+  "own": "За власнике канала",
+  "ownp": "Бот сваког дана сам објављује суру на вашем каналу, а ваш уређај не мора да остане на мрежи.",
+  "c1": "Отворите бота и додирните „{ch_btn}“, па „{ch_add}“.",
+  "c2": "Изаберите свој канал и оставите укључену дозволу за објављивање порука. Боту не треба ништа друго.",
+  "c3": "Изаберите сате објављивања, једном дневно или више пута.",
+  "c4": "Изаберите шта да буде са суром после објаве: остаје трајно, брише се кад се објави следећа или се брише после одређеног броја сати.",
+  "c5": "Испод сваке суре је дугме које отвара бота за оне који желе другог учача. Да бисте променили подешавања или зауставили објављивање, поново додирните „{ch_btn}“."
  },
  "sv": {
   "title": "Trtels bot i Telegram",
@@ -954,7 +1178,14 @@
   "a2": "Ett fåtal recitationer har ingen fil i kanalen, så boten ger dig två länkar för att lyssna på dem.",
   "q3": "Vad sparar boten om mig?",
   "ch": "Kanal med ljudrecitationer",
-  "help": "Så använder du boten"
+  "help": "Så använder du boten",
+  "own": "För kanalägare",
+  "ownp": "Boten publicerar själv en sura i din kanal varje dag, och din enhet behöver inte vara uppkopplad.",
+  "c1": "Öppna boten och tryck på ”{ch_btn}” och sedan ”{ch_add}”.",
+  "c2": "Välj din kanal och låt behörigheten att publicera meddelanden vara på. Boten behöver inget annat.",
+  "c3": "Välj tider för publicering, en gång om dagen eller oftare.",
+  "c4": "Välj vad som ska hända med suran efter publiceringen: den ligger kvar för alltid, tas bort när nästa publiceras eller tas bort efter ett antal timmar.",
+  "c5": "Under varje sura finns en knapp som öppnar boten för den som vill ha en annan recitatör. Tryck på ”{ch_btn}” igen om du vill ändra inställningarna eller sluta publicera."
  },
  "sw": {
   "title": "Boti ya Trtel kwenye Telegram",
@@ -983,7 +1214,14 @@
   "a2": "Visomo vichache havina faili kwenye chaneli, hivyo boti hukupa viungo viwili vya kuvisikiliza.",
   "q3": "Boti huhifadhi nini kunihusu?",
   "ch": "Chaneli ya visomo vya sauti",
-  "help": "Jinsi ya kutumia"
+  "help": "Jinsi ya kutumia",
+  "own": "Kwa wamiliki wa chaneli",
+  "ownp": "Boti huchapisha yenyewe sura moja kila siku kwenye chaneli yako; si lazima kifaa chako kibaki mtandaoni.",
+  "c1": "Fungua boti kisha gusa “{ch_btn}”, halafu “{ch_add}”.",
+  "c2": "Chagua chaneli yako na uache ruhusa ya kuchapisha ujumbe ikiwa imewashwa. Boti haihitaji kitu kingine.",
+  "c3": "Chagua saa za kuchapisha, mara moja kwa siku au zaidi.",
+  "c4": "Chagua sura ifanyweje baada ya kuchapishwa: ibaki daima, ifutwe inayofuata ikichapishwa, au ifutwe baada ya saa kadhaa.",
+  "c5": "Chini ya kila sura kuna kitufe kinachofungua boti kwa anayetaka msomaji mwingine. Ili kubadilisha mipangilio au kusimamisha uchapishaji, gusa tena “{ch_btn}”."
  },
  "ta": {
   "title": "டெலிகிராமில் Trtel பாட்",
@@ -1012,7 +1250,14 @@
   "a2": "சில ஓதல்களுக்கு மட்டும் சேனலில் கோப்பு இல்லை; எனவே அவற்றைக் கேட்க பாட் இரண்டு இணைப்புகளைத் தருகிறது.",
   "q3": "பாட் என்னைப் பற்றி எதைச் சேமிக்கிறது?",
   "ch": "ஒலி ஓதல்கள் சேனல்",
-  "help": "பயன்படுத்தும் முறை"
+  "help": "பயன்படுத்தும் முறை",
+  "own": "சேனல் உரிமையாளர்களுக்கு",
+  "ownp": "பாட் தினமும் தானாகவே உங்கள் சேனலில் ஒரு சூராவை வெளியிடும்; உங்கள் சாதனம் இணைப்பில் இருக்க வேண்டியதில்லை.",
+  "c1": "பாட்டைத் திறந்து “{ch_btn}”, பிறகு “{ch_add}” என்பதைத் தட்டவும்.",
+  "c2": "உங்கள் சேனலைத் தேர்ந்தெடுத்து, செய்திகளை வெளியிடும் அனுமதியை இயக்கத்திலேயே வைத்திருங்கள். பாட்-க்கு வேறெதுவும் தேவையில்லை.",
+  "c3": "வெளியிடும் நேரங்களைத் தேர்ந்தெடுக்கவும்; நாளுக்கு ஒரு முறை அல்லது அதற்கு மேல்.",
+  "c4": "வெளியிட்ட பிறகு சூராவை என்ன செய்ய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்: எப்போதும் இருக்கும், அடுத்தது வெளியாகும்போது நீக்கப்படும், அல்லது சில மணி நேரத்திற்குப் பிறகு நீக்கப்படும்.",
+  "c5": "வேறு ஓதுபவரை விரும்புவோருக்காக ஒவ்வொரு சூராவின் கீழும் பாட்டைத் திறக்கும் பொத்தான் இருக்கும். அமைப்புகளை மாற்ற அல்லது வெளியீட்டை நிறுத்த, மீண்டும் “{ch_btn}” என்பதைத் தட்டவும்."
  },
  "te": {
   "title": "టెలిగ్రామ్‌లో Trtel బాట్",
@@ -1041,7 +1286,14 @@
   "a2": "కొన్ని పారాయణాలకు మాత్రమే ఛానెల్‌లో ఫైల్ లేదు; అందుకే వాటిని వినడానికి బాట్ రెండు లింక్‌లు ఇస్తుంది.",
   "q3": "బాట్ నా గురించి ఏమి భద్రపరుస్తుంది?",
   "ch": "ఆడియో పారాయణాల ఛానెల్",
-  "help": "ఎలా ఉపయోగించాలి"
+  "help": "ఎలా ఉపయోగించాలి",
+  "own": "ఛానెల్ యజమానులకు",
+  "ownp": "బాట్ ప్రతిరోజూ తానే మీ ఛానెల్‌లో ఒక సూరాను ప్రచురిస్తుంది; మీ పరికరం ఆన్‌లైన్‌లో ఉండాల్సిన అవసరం లేదు.",
+  "c1": "బాట్‌ను తెరిచి “{ch_btn}”, ఆపై “{ch_add}” నొక్కండి.",
+  "c2": "మీ ఛానెల్‌ను ఎంచుకుని, సందేశాలు ప్రచురించే అనుమతిని ఆన్‌లోనే ఉంచండి. బాట్‌కు ఇంకేమీ అవసరం లేదు.",
+  "c3": "ప్రచురించే సమయాలను ఎంచుకోండి; రోజుకు ఒకసారి లేదా అంతకంటే ఎక్కువ.",
+  "c4": "ప్రచురించిన తర్వాత సూరాను ఏమి చేయాలో ఎంచుకోండి: ఎప్పటికీ ఉంటుంది, తదుపరిది ప్రచురించినప్పుడు తొలగించబడుతుంది, లేదా కొన్ని గంటల తర్వాత తొలగించబడుతుంది.",
+  "c5": "మరో ఖారీని కోరుకునే వారి కోసం ప్రతి సూరా కింద బాట్‌ను తెరిచే బటన్ ఉంటుంది. సెట్టింగులు మార్చడానికి లేదా ప్రచురణ ఆపడానికి “{ch_btn}” మళ్లీ నొక్కండి."
  },
  "th": {
   "title": "บอต Trtel ใน Telegram",
@@ -1070,7 +1322,14 @@
   "a2": "เสียงอ่านจำนวนน้อยไม่มีไฟล์ในช่อง บอตจึงส่งลิงก์สองลิงก์ให้ฟังแทน",
   "q3": "บอตเก็บข้อมูลอะไรเกี่ยวกับฉันบ้าง",
   "ch": "ช่องเสียงอ่านอัลกุรอาน",
-  "help": "วิธีใช้"
+  "help": "วิธีใช้",
+  "own": "สำหรับเจ้าของช่อง",
+  "ownp": "บอตจะโพสต์วันละหนึ่งซูเราะฮ์ในช่องของคุณโดยอัตโนมัติ อุปกรณ์ของคุณไม่จำเป็นต้องออนไลน์อยู่",
+  "c1": "เปิดบอตแล้วแตะ “{ch_btn}” จากนั้นแตะ “{ch_add}”",
+  "c2": "เลือกช่องของคุณและเปิดสิทธิ์โพสต์ข้อความไว้ บอตไม่ต้องการสิทธิ์อื่น",
+  "c3": "เลือกเวลาโพสต์ วันละครั้งหรือมากกว่านั้น",
+  "c4": "เลือกว่าจะทำอย่างไรกับซูเราะฮ์หลังโพสต์แล้ว: คงอยู่ตลอดไป ลบเมื่อโพสต์ซูเราะฮ์ถัดไป หรือลบหลังผ่านไปตามจำนวนชั่วโมงที่เลือก",
+  "c5": "ใต้ทุกซูเราะฮ์มีปุ่มเปิดบอตสำหรับผู้ที่ต้องการกอรีท่านอื่น หากต้องการเปลี่ยนการตั้งค่าหรือหยุดโพสต์ ให้แตะ “{ch_btn}” อีกครั้ง"
  },
  "tl": {
   "title": "Bot ng Trtel sa Telegram",
@@ -1099,7 +1358,14 @@
   "a2": "May iilang pagbigkas na walang file sa channel, kaya binibigyan ka ng bot ng dalawang link para mapakinggan ang mga ito.",
   "q3": "Ano ang iniimbak ng bot tungkol sa akin?",
   "ch": "Channel ng mga audio na pagbigkas",
-  "help": "Paano gamitin"
+  "help": "Paano gamitin",
+  "own": "Para sa mga may-ari ng channel",
+  "ownp": "Kusang nagpo-post ang bot ng isang surah sa iyong channel araw-araw, at hindi kailangang manatiling online ang iyong device.",
+  "c1": "Buksan ang bot at i-tap ang “{ch_btn}”, pagkatapos ay “{ch_add}”.",
+  "c2": "Piliin ang iyong channel at panatilihing naka-on ang pahintulot na mag-post ng mga mensahe. Wala nang ibang kailangan ang bot.",
+  "c3": "Piliin ang mga oras ng pag-post, isang beses sa isang araw o higit pa.",
+  "c4": "Piliin kung ano ang mangyayari sa surah pagkatapos i-post: mananatili palagi, buburahin kapag na-post ang susunod, o buburahin pagkalipas ng ilang oras.",
+  "c5": "Sa ilalim ng bawat surah ay may button na nagbubukas ng bot para sa gusto ng ibang qari. Para baguhin ang mga setting o itigil ang pag-post, i-tap ulit ang “{ch_btn}”."
  },
  "tr": {
   "title": "Telegram’da Trtel botu",
@@ -1128,7 +1394,14 @@
   "a2": "Az sayıda tilavetin kanalda dosyası yoktur; bot bunları dinlemeniz için iki bağlantı verir.",
   "q3": "Bot hakkımda ne saklıyor?",
   "ch": "Sesli tilavet kanalı",
-  "help": "Nasıl kullanılır"
+  "help": "Nasıl kullanılır",
+  "own": "Kanal sahipleri için",
+  "ownp": "Bot her gün kanalınızda kendiliğinden bir sure yayınlar; cihazınızın çevrimiçi kalması gerekmez.",
+  "c1": "Botu açıp “{ch_btn}”, ardından “{ch_add}” düğmesine dokunun.",
+  "c2": "Kanalınızı seçin ve mesaj yayınlama iznini açık bırakın. Botun başka bir şeye ihtiyacı yoktur.",
+  "c3": "Yayın saatlerini seçin; günde bir kez veya daha fazla.",
+  "c4": "Sure yayınlandıktan sonra ne olacağını seçin: hep kalır, sonraki yayınlanınca silinir veya birkaç saat sonra silinir.",
+  "c5": "Her surenin altında, başka bir kâri isteyenler için botu açan bir düğme vardır. Ayarları değiştirmek veya yayını durdurmak için yeniden “{ch_btn}” düğmesine dokunun."
  },
  "uk": {
   "title": "Бот Trtel у Telegram",
@@ -1157,7 +1430,14 @@
   "a2": "Для небагатьох читань у каналі немає файлу, тому бот дає два посилання для прослуховування.",
   "q3": "Що бот зберігає про мене?",
   "ch": "Канал з аудіочитаннями",
-  "help": "Як користуватися"
+  "help": "Як користуватися",
+  "own": "Власникам каналів",
+  "ownp": "Бот щодня сам публікує суру у вашому каналі, і вашому пристрою не потрібно залишатися в мережі.",
+  "c1": "Відкрийте бота й натисніть «{ch_btn}», потім «{ch_add}».",
+  "c2": "Виберіть свій канал і залиште ввімкненим дозвіл на публікацію повідомлень. Більше боту нічого не потрібно.",
+  "c3": "Виберіть години публікації: один раз на день або частіше.",
+  "c4": "Виберіть, що робити із сурою після публікації: залишати назавжди, видаляти з виходом наступної або видаляти через кілька годин.",
+  "c5": "Під кожною сурою є кнопка, яка відкриває бота для тих, хто хоче іншого читця. Щоб змінити налаштування або зупинити публікацію, знову натисніть «{ch_btn}»."
  },
  "ur": {
   "title": "ٹیلیگرام پر Trtel بوٹ",
@@ -1186,7 +1466,14 @@
   "a2": "چند تلاوتوں کی فائل چینل میں نہیں ہے، اس لیے بوٹ انہیں سننے کے لیے دو لنک دیتا ہے۔",
   "q3": "بوٹ میرے بارے میں کیا محفوظ کرتا ہے؟",
   "ch": "صوتی تلاوتوں کا چینل",
-  "help": "استعمال کا طریقہ"
+  "help": "استعمال کا طریقہ",
+  "own": "چینل مالکان کے لیے",
+  "ownp": "بوٹ ہر روز خود آپ کے چینل میں ایک سورت نشر کرتا ہے، اور آپ کے آلے کا آن لائن رہنا ضروری نہیں۔",
+  "c1": "بوٹ کھولیں اور ”{ch_btn}“، پھر ”{ch_add}“ دبائیں۔",
+  "c2": "اپنا چینل منتخب کریں اور پیغامات نشر کرنے کی اجازت فعال رکھیں۔ بوٹ کو اور کچھ نہیں چاہیے۔",
+  "c3": "نشر کرنے کے اوقات منتخب کریں، دن میں ایک بار یا زیادہ۔",
+  "c4": "منتخب کریں کہ نشر ہونے کے بعد سورت کا کیا ہو: ہمیشہ رہے، اگلی نشر ہونے پر حذف ہو، یا چند گھنٹوں بعد حذف ہو۔",
+  "c5": "ہر سورت کے نیچے ایک بٹن ہے جو دوسرا قاری چاہنے والوں کے لیے بوٹ کھولتا ہے۔ ترتیبات بدلنے یا نشر بند کرنے کے لیے دوبارہ ”{ch_btn}“ دبائیں۔"
  },
  "uz": {
   "title": "Telegramdagi Trtel boti",
@@ -1215,7 +1502,14 @@
   "a2": "Oz sonli tilovatlarning kanalda fayli yoʻq, shuning uchun bot ularni tinglash uchun ikkita havola beradi.",
   "q3": "Bot men haqimda nimani saqlaydi?",
   "ch": "Audio tilovatlar kanali",
-  "help": "Foydalanish tartibi"
+  "help": "Foydalanish tartibi",
+  "own": "Kanal egalari uchun",
+  "ownp": "Bot har kuni kanalingizda oʻzi bitta sura eʼlon qiladi, qurilmangiz onlayn turishi shart emas.",
+  "c1": "Botni oching va “{ch_btn}”, soʻng “{ch_add}” tugmasini bosing.",
+  "c2": "Kanalingizni tanlang va xabar joylash ruxsatini yoqilgan holda qoldiring. Botga boshqa hech narsa kerak emas.",
+  "c3": "Eʼlon soatlarini tanlang: kuniga bir marta yoki undan koʻp.",
+  "c4": "Eʼlon qilingandan keyin sura bilan nima qilinishini tanlang: doim qoladi, keyingisi chiqqanda oʻchiriladi yoki bir necha soatdan keyin oʻchiriladi.",
+  "c5": "Har bir sura ostida boshqa qorini istaganlar uchun botni ochadigan tugma bor. Sozlamalarni oʻzgartirish yoki eʼlon qilishni toʻxtatish uchun yana “{ch_btn}” tugmasini bosing."
  },
  "vi": {
   "title": "Bot Trtel trên Telegram",
@@ -1244,7 +1538,14 @@
   "a2": "Một số ít bản đọc không có tệp trong kênh, nên bot gửi bạn hai liên kết để nghe.",
   "q3": "Bot lưu gì về tôi?",
   "ch": "Kênh bản đọc âm thanh",
-  "help": "Cách sử dụng"
+  "help": "Cách sử dụng",
+  "own": "Dành cho chủ kênh",
+  "ownp": "Bot tự đăng một surah mỗi ngày trong kênh của bạn, thiết bị của bạn không cần luôn trực tuyến.",
+  "c1": "Mở bot và nhấn “{ch_btn}”, rồi “{ch_add}”.",
+  "c2": "Chọn kênh của bạn và giữ quyền đăng tin nhắn luôn bật. Bot không cần gì khác.",
+  "c3": "Chọn giờ đăng, một lần mỗi ngày hoặc nhiều hơn.",
+  "c4": "Chọn điều sẽ xảy ra với surah sau khi đăng: giữ lại mãi, xóa khi đăng surah tiếp theo, hoặc xóa sau một số giờ.",
+  "c5": "Dưới mỗi surah có một nút mở bot cho người muốn nghe người đọc khác. Để đổi cài đặt hoặc ngừng đăng, hãy nhấn lại “{ch_btn}”."
  },
  "zh": {
   "title": "Telegram 上的 Trtel 机器人",
@@ -1273,6 +1574,13 @@
   "a2": "少数诵读在频道中没有文件，因此机器人会给出两个收听链接。",
   "q3": "机器人会保存关于我的哪些信息？",
   "ch": "音频诵读频道",
-  "help": "使用方法"
+  "help": "使用方法",
+  "own": "频道所有者",
+  "ownp": "机器人每天自动在您的频道发布一章苏拉，您的设备无需保持在线。",
+  "c1": "打开机器人，点按“{ch_btn}”，然后点按“{ch_add}”。",
+  "c2": "选择您的频道，并保持发布消息的权限开启。机器人不需要其他权限。",
+  "c3": "选择发布时间，每天一次或多次。",
+  "c4": "选择苏拉发布后如何处理：永久保留、发布下一章时删除，或在若干小时后删除。",
+  "c5": "每章苏拉下方都有一个按钮，想听其他诵读者的人可以点按打开机器人。如需更改设置或停止发布，请再次点按“{ch_btn}”。"
  }
 }
