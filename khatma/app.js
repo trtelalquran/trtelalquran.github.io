@@ -14,6 +14,7 @@
     back: 'M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z', gear: 'M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.500h-4l-.4 2.500a7 7 0 0 0-1.700 1l-2.400-1-2 3.400 2 1.600a7.800 7.800 0 0 0 0 2l-2 1.600 2 3.400 2.400-1a7 7 0 0 0 1.700 1l.4 2.500h4l.4-2.500a7 7 0 0 0 1.700-1l2.400 1 2-3.400zM13 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z',
     check: 'M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400z', book: 'M12 6.500C10.500 5.200 8.300 4.500 5.500 4.500c-1.200 0-2.400.2-3.500.5v14c1.100-.3 2.300-.5 3.500-.5 2.800 0 5 .7 6.500 2 1.500-1.300 3.700-2 6.500-2 1.200 0 2.400.2 3.500.5V5c-1.100-.3-2.300-.5-3.500-.5-2.800 0-5 .7-6.500 2zm8 10.200c-.5-.1-1-.1-1.500-.1-2 0-4 .4-5.500 1.300V8c1.200-1 3.200-1.500 5.500-1.500.5 0 1 0 1.500.1z',
     play: 'M8 5v14l11-7z', pause: 'M6 19h4V5H6zm8-14v14h4V5z', prev: 'M6 6h2v12H6zm3.500 6 8.500 6V6z', next: 'M16 6h2v12h-2zM6 18l8.500-6L6 6z', x: 'M19 6.400 17.600 5 12 10.600 6.400 5 5 6.400 10.600 12 5 17.600 6.400 19 12 13.400 17.600 19 19 17.600 13.400 12z',
+    prev1: 'M14 6l1.400 1.400L10.800 12l4.600 4.600L14 18l-6-6z', cal: 'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z',
     chev: 'M10 6 8.600 7.400 13.200 12l-4.600 4.600L10 18l6-6z' };
 
   const st = {
@@ -124,22 +125,23 @@
       <div class="chips" role="group" aria-labelledby="dl">${sets.map(x => `<button data-act="days" data-d="${x}" aria-pressed="${!own && x === form.d}">${num.format(x)}</button>`).join('')}<button class="w" data-act="own" aria-pressed="${own}">${esc(T('other'))}</button></div>
       ${own ? `<input id="own" type="number" inputmode="numeric" min="1" max="365" value="${form.d}" aria-label="${esc(T('days'))}">` : ''}
       <div class="lbs"><span class="lb" id="fl">${esc(T('from'))}</span>${HF ? `<span class="seg" role="group" aria-label="${esc(T('cal'))}">${['h', 'g'].map(c => `<button data-act="cal" data-v="${c}" aria-pressed="${hijri() === (c === 'h')}">${esc(T('cal_' + c))}</button>`).join('')}</span>` : ''}</div>
-      ${hijri() ? hijriPick() : `<input id="from" type="date" aria-labelledby="fl" min="${iso(today())}" value="${iso(form.s)}">`}
+      <button class="btn from" id="from" data-act="calendar" aria-labelledby="fl from">${icon('cal')}${esc(date(form.s))}</button>
       <p class="sum" id="sum">${sum(n, whole)}</p>
       <button class="btn main" data-act="begin">${esc(T('start'))}</button>
       ${c ? `<p class="mut c">${esc(T('count', { n: c }))}</p>` : ''}</section>`;
   }
-  /* اختيار اليوم والشهر الهجريين: من اليوم إلى سنة، أو إلى ما في الرابط إن كان أبعد */
-  let months = null;
-  function hijriPick() {
-    const t = today(), end = Math.max(t + 354, form.s);
-    if (!months || months.t !== t || months.end < end) {
-      months = { t, end, l: [] };
-      for (let n = t; n <= end;) { const h = hij(n), x = { y: h.y, m: h.m, n, d: h.d }; let k = n + 30 - h.d; if (hij(k).m !== h.m) k--; x.last = k; months.l.push(x); n = k + 1; }
-    }
-    const at = months.l.findIndex(x => form.s >= x.n && form.s <= x.last), x = months.l[at], opt = (v, w, on) => `<option value="${v}"${on ? ' selected' : ''}>${esc(w)}</option>`;
-    return `<div class="hp" role="group" aria-labelledby="fl"><select id="hd" aria-label="${esc(T('day'))}">${Array.from({ length: x.last - x.n + 1 }, (_, i) => opt(x.n + i, num.format(x.d + i), x.n + i === form.s)).join('')}</select>
-      <select id="hm" aria-label="${esc(T('month'))}">${months.l.map((y, i) => opt(i, L.d.my.replace('{m}', L.d.hm[y.m - 1]).replace('{y}', num.format(y.y)), i === at)).join('')}</select></div>`;
+  /* التقويم: شهر كامل في شبكة، بالهجري أو الميلادي. m رقم اليوم الأول من الشهر المعروض */
+  const LAST = 400, W0 = l => /^(ar|en|he|hi|ja|ko|zh|pt|th|tl|bn|ml|ta|te|ur|am|id)$/.test(l) ? 0 : /^(fa|ps)$/.test(l) ? 6 : 1; // أول الأسبوع
+  const first = n => n + 1 - (hijri() ? hij(n).d : new Date(n * DAY).getUTCDate());
+  const days = m => { if (hijri()) return hij(m + 29).d === 30 ? 30 : 29; const d = new Date(m * DAY); return Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) - d) / DAY); };
+  const monthName = m => { if (hijri()) { const h = hij(m); return put3(L.d.my, 0, L.d.hm[h.m - 1], h.y); } const d = new Date(m * DAY); return put3(L.d.gy, 0, (L.d.gn || L.d.gm)[d.getUTCMonth()], d.getUTCFullYear()); };
+  function calendar(m) {
+    const t = today(), end = Math.max(t + LAST, form.s), n = days(m), w0 = W0(lang), wf = new Intl.DateTimeFormat(loc(), { weekday: 'narrow', timeZone: 'UTC' });
+    const pad = ((m + 4) % 7 - w0 + 7) % 7; // اليوم 0 (1970-01-01) خميس
+    const to = (x, ic, ok) => `<button class="ib" data-act="month" data-m="${x}" aria-label="${esc(monthName(x))}"${ok ? '' : ' disabled'}>${icon(ic, 'flip')}</button>`;
+    const cell = (_, i) => { const x = m + i; return `<button data-act="pick" data-n="${x}"${i ? '' : ` style="grid-column-start:${pad + 1}"`} aria-label="${esc(date(x))}" aria-pressed="${x === form.s}"${x === t ? ' class="now" aria-current="date"' : ''}${x < t || x > end ? ' disabled' : ''}>${num.format(i + 1)}</button>`; };
+    sheet(T('from'), `<div class="mh">${to(first(m - 1), 'prev1', m > t)}<b aria-live="polite">${esc(monthName(m))}</b>${to(m + n, 'chev', m + n <= end)}</div>
+      <div class="cg">${Array.from({ length: 7 }, (_, i) => `<i aria-hidden="true">${esc(L.d.wd ? L.d.wd[(w0 + i) % 7] : wf.format(new Date((3 + w0 + i) * DAY)))}</i>`).join('')}${Array.from({ length: n }, cell).join('')}</div>`);
   }
   const sum = (n, whole) => `<b>${esc(whole ? T('per_juz', { n: 30 / n }) : T('per_pages', { n: Math.max(1, Math.round(604 / n)) }))}</b><br>${esc(T('ends', { d: date(form.s + n - 1) }))}`;
   function planView() {
@@ -163,7 +165,7 @@
 
   // ───── كل الأوراد ─────
   function listView() {
-    const p = plan(); if (!p) return location.replace('#');
+    const p = plan(); if (!p) return leave();
     const t = today();
     app.innerHTML = head(T('all'), 1) + `<main class="col"><section class="card list">${Array.from({ length: size(p) }, (_, k) => {
       const g = p.cuts[k], e = p.cuts[k + 1], ok = k < p.done;
@@ -242,6 +244,8 @@
   function paint() { const t = theme(); document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = THEMES[t]; }
 
   // ───── التنقل والأحداث ─────
+  /* خطوة واحدة في السجل عند فتح «كل الأوراد»، والعودة ترجع إليها ولا تضيف غيرها: سحبة واحدة بعدها تخرج من الصفحة */
+  function leave() { if (history.state && history.state.in) history.back(); else { history.replaceState(null, '', location.pathname + location.search); render(); } }
   function render() {
     if (location.hash === '#plan') return listView();
     app.innerHTML = head(T('app')) + `<main class="col">${planView()}</main>` + foot();
@@ -251,24 +255,27 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (!dlg.open && (!form || !$('#fl') || shownDay !== today())) { shownDay = today(); render(); } });
   addEventListener('storage', e => { if (/^khatma\.(plan|cal)$/.test(e.key || '') && L && !dlg.open) render(); });
   const ACT = {
-    go: d => { d.to ? location.hash = d.to : history.length > 1 && location.hash ? location.hash = '' : render(); },
+    go: d => { if (!d.to) return leave(); history.pushState({ in: 1 }, '', '#' + d.to); render(); scrollTo(0, 0); },
     settings, close: () => dlg.close(),
     days: d => { form.d = +d.d; form.own = false; render(); }, own: () => { form.own = true; render(); const i = $('#own'); i.focus(); i.select(); },
     begin: () => { begin(form.d, form.s); form = null; if (query.get('lang')) st.set('lang', lang); if (location.search) history.replaceState(null, '', location.pathname); ['d', 'n', 's', 'lang'].forEach(k => query.delete(k)); render(); scrollTo(0, 0); },
     finish: () => { const k = plan().done; setDone(k + 1); render(); toast(T('marked', { n: k + 1 }), k); scrollTo(0, 0); },
     back1: () => { const k = undone; say.innerHTML = ''; if (k !== null) { setDone(k); render(); } },
     undo1: () => { setDone(plan().done - 1); render(); }, fresh: () => { st.set('plan', null); render(); },
-    upto: d => { const p = plan(), was = p.done, k = +d.k < was ? +d.k : +d.k + 1, y = scrollY; setDone(k); if (k >= size(p)) { location.hash = ''; return; } render(); scrollTo(0, y); toast(T('marked', { n: k }), was); },
+    upto: d => { const p = plan(), was = p.done, k = +d.k < was ? +d.k : +d.k + 1, y = scrollY; setDone(k); if (k >= size(p)) return leave(); render(); scrollTo(0, y); toast(T('marked', { n: k }), was); },
     stop: () => sheet(T('stop'), `<p>${esc(T('stop_q'))}</p><button class="btn danger" data-act="stop2">${esc(T('stop_yes'))}</button><button class="btn" data-act="close">${esc(T('cancel'))}</button>`),
-    stop2: () => { st.set('plan', null); dlg.close(); au.pause(); P = null; mini(); location.hash ? location.hash = '' : render(); }, spread, shift,
+    stop2: () => { st.set('plan', null); dlg.close(); au.pause(); P = null; mini(); location.hash ? leave() : render(); }, spread, shift,
     listen: d => { if (dlg.open) dlg.close(); start(+d.g, +d.e, d.tag); }, toggle, anext: () => step(1), aprev: () => step(-1), aclose: () => { au.pause(); P = null; mini(); render(); },
     cal: d => { st.set('cal', d.v); render(); },
+    calendar: () => { calendar(first(form.s)); const b = $('.cg [aria-pressed=true]', dlg); if (b) b.focus(); },
+    month: d => { const back = +d.m < +$('.cg button', dlg).dataset.n; calendar(+d.m); const b = $$('.mh button', dlg)[back ? 0 : 1]; (b.disabled ? $('.cg button:enabled', dlg) : b).focus(); },
+    pick: d => { form.s = +d.n; dlg.close(); render(); $('#from').focus(); },
     theme: d => { st.set('theme', d.v); paint(); settings(); } };
   document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset, b); else if (e.target === dlg) dlg.close(); });
   document.addEventListener('input', e => {
     const x = e.target;
-    if (x.id === 'own' || x.id === 'from') {
-      if (x.id === 'own') { const n = parseInt(x.value, 10); if (!(n >= 1 && n <= 365)) return; form.d = n; } else { const n = day(x.value); if (n === null || n < today()) return; form.s = n; }
+    if (x.id === 'own') {
+      const v = parseInt(x.value, 10); if (!(v >= 1 && v <= 365)) return; form.d = v;
       const n = split(0, form.d).length; $('#sum').innerHTML = sum(n, 30 % n === 0);
     }
   });
@@ -276,8 +283,6 @@
     const x = e.target;
     if (x.id === 'sl') { st.set('lang', x.value); query.delete('lang'); await loadLang(x.value); render(); mini(); settings(); }
     if (x.id === 'sc') { st.set('cal', x.value); render(); }
-    if (x.id === 'hd') { form.s = +x.value; render(); $('#hd').focus(); }
-    if (x.id === 'hm') { const m = months.l[+x.value], d = hij(form.s).d; form.s = Math.min(m.last, Math.max(m.n, m.n + d - m.d)); render(); $('#hm').focus(); }
     if (x.id === 'sr') { st.set('who', RECS[+x.value]); if (P) { P.lv = 0; put(P.on); } }
   });
 
@@ -304,7 +309,7 @@
     } catch (e) { const ar = pick() === 'ar'; app.innerHTML = `<main class="col"><section class="card c"><p>${ar ? 'تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.' : 'Could not connect. Check your internet connection and try again.'}</p><button class="btn main" onclick="location.reload()">${ar ? 'إعادة المحاولة' : 'Try again'}</button></section></main>`; return; }
     shownDay = today(); render();
     fetch('/app/audio-sources.json').then(r => r.json()).then(o => { const s = o.v === 1 && o.sets.everyayah; if (s && Array.isArray(s.urls) && s.urls.length && s.urls.every(u => /^https:\/\/.*\{s\}.*\{a\}/.test(u))) srcs = s; }).catch(() => {});
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/khatma/sw.js', { scope: '/khatma/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('khatma-v2')).then(c => { const u = `/khatma/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/khatma/sw.js', { scope: '/khatma/' }).then(() => navigator.serviceWorker.ready).then(() => caches.open('khatma-v3')).then(c => { const u = `/khatma/i18n/${lang}.json`; return c.match(u).then(x => x || c.add(u)); }).catch(() => {});
   }
   boot();
 })();
