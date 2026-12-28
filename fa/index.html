@@ -914,6 +914,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="nb" type="button" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">کتابخانه</span></button>
     <button class="nb" type="button" data-v="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">آیات مشهور</span></button>
     <button class="nb" type="button" data-v="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">رمضان</span></button>
+    <button class="nb" type="button" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
     <button class="nb" type="button" data-v="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">راه‌های شنیدن</span></button>
     <div class="nvic">
       <button class="nb" type="button" data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span data-i18n="nvSet">تنظیمات</span></button>
@@ -1109,6 +1110,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <button type="button" data-go="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">کتابخانه</span></button>
       <button type="button" data-go="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">آیات مشهور</span></button>
       <button type="button" data-go="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">رمضان</span></button>
+      <button type="button" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
       <button type="button" data-go="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">راه‌های شنیدن</span></button>
     </div>
     <div class="mic">
@@ -2073,6 +2075,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     // المواقع (sites في links.json) بشعارها وباسمها بلغة الصفحة، وتفتح باللغة نفسها، من النطاق نفسه (تعمل في الروابط البديلة)
     const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png',
       go: NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
+    // «محطات ترتيل» بندًا ظاهرًا في القائمة و«المزيد» أيضًا (المالك 2026-12-28)، ويُفتح كما في مجلد المواقع
+    const sn = sites[SITES.findIndex(l => l.id === 'stations')];
+    document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (!sn) return; b.querySelector('[data-stn]').textContent = sn.name;
+      b.onclick = () => { const a = document.createElement('a'); a.href = sn.url; a.target = '_blank'; a.rel = sn.rel; a.click(); }; });
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
     // المجلدات بالترتيب: المواقع وتحتها التطبيقات، ثم الصوتية وتحتها المرئية (v:true)
@@ -2667,6 +2673,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
 <script src="../offline.js?v=cb49008f" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
 <script src="../wird/wird.js?v=2" defer></script>
-<script src="../prayer/prayer.js?v=40" defer></script>
+<script src="../prayer/prayer.js?v=41" defer></script>
 </body>
 </html>
