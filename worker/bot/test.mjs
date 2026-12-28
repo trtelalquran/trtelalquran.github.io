@@ -8,7 +8,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const DIR = dirname(fileURLToPath(import.meta.url)), D = JSON.parse(readFileSync(DIR + '/data.json'));
 const PORT = 8791, TOKEN = '1:TEST', calls = [], deleted = []; // deleted: كل ما حُذف طوال الاختبار
-let copyOk = true, blocked = false, waiter = null;
+let canPost = false, copyOk = true, blocked = false, waiter = null;
 const pl = JSON.parse(readFileSync(DIR + '/../../playlist.json')).items;
 const byPath = new Map(pl.map(i => [decodeURIComponent(i.u.split('/download/')[1]), i]));
 /* قناة وهمية: 60 تلاوة في رسائل متفرقة */
@@ -17,7 +17,7 @@ const audio = it => { const p = byPath.get(it[4]); return { file_id: 'F' + it[0]
 const mock = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c); q.on('end', () => {
   const m = q.url.split('/').pop(), a = JSON.parse(b || '{}'); let o = { ok: true, result: { message_id: 999 } };
   if (m === 'getMe') o.result = { username: 'trtel_test_bot' };
-  if (m === 'getChatMember') o.result = { status: a.user_id === 1 ? 'creator' : 'left' };
+  if (m === 'getChatMember') o.result = a.chat_id === '@trtelalquran' ? { status: 'administrator', can_post_messages: canPost } : { status: a.user_id === 1 && a.chat_id === '@trtelalquran_r' ? 'creator' : 'left' };
   if (m === 'copyMessage' && !copyOk) o = { ok: false, error_code: 400 };
   if (m === 'sendAudio' && !copyOk) o = { ok: false, error_code: 400 };
   if (blocked && a.chat_id) o = { ok: false, error_code: 403 };
@@ -45,7 +45,7 @@ try {
   for (let i = 0; i < 120; i++) { try { if ((await fetch(`http://127.0.0.1:${PORT}/`)).ok) break; } catch (e) {} await sleep(500); if (i === 119) throw new Error(log); }
   ok((await hook(msg('الكهف'), 'wrong')).status === 403, 'طلب بلا سر صحيح يُرفض');
   let c = await run(msg('/start'), 'sendMessage'), a = find(c, 'sendMessage');
-  ok(a.text.startsWith(W('ar')) && /المعيقلي/.test(a.text) && btn(a).length === 7, 'الترحيب وأزراره');
+  ok(a.text.startsWith(W('ar')) && /المعيقلي/.test(a.text) && btn(a).length === 8, 'الترحيب وأزراره');
   a = find(await run(msg('/start', 'en-US'), 'sendMessage'), 'sendMessage'); ok(a.text.startsWith(W('en')), 'الإنجليزية');
   a = find(await run(msg('الكهف'), 'sendMessage'), 'sendMessage'); ok(btn(a).filter(b => b.callback_data.startsWith('i:')).length === 8, 'نتائج السورة');
   c = await run(msg('/index', 'ar', 5), 'sendMessage'); ok(find(c, 'sendMessage').text.startsWith(W('ar')), 'الفهرسة لغير المالك مرفوضة');
@@ -88,12 +88,33 @@ try {
   await run(press(`wh:${g}:180:5`), 'answerCallbackQuery');
   await run({ my_chat_member: { chat: { id: 7, type: 'private' }, new_chat_member: { status: 'kicked' } } }, 'none');
   a = find(await run(press('w'), 'answerCallbackQuery'), 'editMessageText'); ok(a.text === D.texts.ar.w_intro, 'حظر البوت يحذف الورد');
+  /* سورة كل يوم: المستخدم 1 هو المالك */
+  const own = d => { const u = press(d); u.callback_query.from.id = 1; return u; };
+  c = await run(msg('/daily'), 'sendMessage'); ok(find(c, 'sendMessage').text.startsWith(W('ar')), '/daily لغير المالك مرفوض');
+  c = await run(press('ds'), 'answerCallbackQuery'); ok(!find(c, 'editMessageText'), 'أزرار النشر لغير المالك لا تعمل');
+  a = find(await run(msg('/daily', 'ar', 1), 'sendMessage'), 'sendMessage'); ok(/مشرفًا/.test(a.text), '/daily قبل الصلاحية يشرح المطلوب'); canPost = true;
+  a = find(await run(msg('/daily', 'ar', 1), 'sendMessage'), 'sendMessage'); ok(/متوقف/.test(a.text), '/daily متوقف حتى يُشغَّل');
+  if (!FAST) { // المنبّه السريع يسبق الخطوات اليدوية
+  a = find(await run(own('ds'), 'answerCallbackQuery'), 'editMessageText'); ok(/يعمل/.test(a.text) && /الفاتحة/.test(a.text), 'تشغيل النشر اليومي');
+  for (const [id, s] of [[8001, 1], [8002, 2]]) { const it = D.items.find(i => i[2][0][0] === s && D.groups[i[1]].id === 'mushaf-maher-al-muaiqly');
+    await run({ channel_post: { message_id: id, chat: { username: 'trtelalquran_r' }, audio: audio(it) } }, 'none'); }
+  c = await run(own('dn'), 'answerCallbackQuery'); a = find(c, 'copyMessage');
+  ok(a && a.chat_id === '@trtelalquran' && a.message_id === 8001 && /الفاتحة/.test(a.caption) && /عدد الآيات: 7/.test(a.caption) && !find(c, 'deleteMessage'), 'أول سورة: ' + (a && a.caption.replace(/\n+/g, ' | ')));
+  c = await run(own('dn'), 'answerCallbackQuery'); ok(find(c, 'copyMessage').message_id === 8002 && find(c, 'deleteMessage').message_id === 999 && find(c, 'deleteMessage').chat_id === '@trtelalquran', 'الثانية تمسح الأولى بعد نشرها');
+  c = await run(own('dn'), 'answerCallbackQuery'); ok(!find(c, 'deleteMessage') && /آل عمران/.test(find(c, 'editMessageText').text), 'إن لم تُنشر الجديدة لا تُمسح القديمة ولا يتقدم الموضع');
+  a = find(await run(msg('/start s_18'), 'sendMessage'), 'sendMessage'); ok(btn(a).some(b => b.callback_data.startsWith('i:')), 'زر «استمع لقارئ آخر» يفتح قرّاء السورة');
+  await run(own('dx'), 'answerCallbackQuery'); a = find(await run(own('ds'), 'answerCallbackQuery'), 'editMessageText'); ok(/يعمل/.test(a.text) && /آل عمران/.test(a.text), 'الإيقاف ثم التشغيل يبقي الموضع');
+  await run(own('dx'), 'answerCallbackQuery');
+  }
   if (FAST) {
     c = [];
     for (let i = 0; i < 100 && !c.length; i++) { await run(msg('/index', 'ar', 1), 'sendMessage'); for (let j = 0; j < 80; j++) { await sleep(500); c = calls.filter(x => x[0] === 'sendMessage' && /اكتملت/.test(x[1].text)); if (c.length) break; } }
     ok(/ملفات القناة: 66/.test(c[0][1].text) && deleted.length === 60 && new Set(deleted).size === 60, 'الفهرسة: ' + c[0][1].text.split('\n').slice(0, 3).join(' '));
     await run(press(`wh:${g}:180:5`), 'answerCallbackQuery'); calls.length = 0; await sleep(4000);
     ok(calls.filter(x => /wd:0/.test(JSON.stringify(x[1]))).length >= 2, 'منبّه الورد يرسل كل موعد ويعيد ما لم يُتم');
+    await run(own('ds'), 'answerCallbackQuery'); calls.length = 0; await sleep(4000); c = calls.slice(); await run(own('dx'), 'answerCallbackQuery');
+    ok(c.some(x => x[0] === 'sendMessage' && /لم تُنشر سورة الفاتحة/.test(x[1].text)), 'منبّه النشر اليومي يعمل ويبلّغ المالك إن تعذّر');
+    calls.length = 0; await sleep(2500); ok(!calls.some(x => /لم تُنشر/.test(x[1].text)), 'الإيقاف يوقف المنبّه');
     blocked = true; await sleep(3000); blocked = false; calls.length = 0; await sleep(3000); ok(!calls.length, 'رفض تليجرام للمحادثة يوقف الورد ويحذفه');
   }
 } catch (e) { fail(e.stack); } finally { try { process.kill(-w.pid); } catch (e) {} mock.close(); }

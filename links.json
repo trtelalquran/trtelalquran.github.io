@@ -21,6 +21,12 @@
       "main": true
     },
     {
+      "name": "بوت ترتيل في تليجرام",
+      "en": "Trtel Telegram Bot",
+      "url": "https://t.me/trtelvip_bot",
+      "icon": "telegram"
+    },
+    {
       "name": "بودكاست يوتيوب",
       "en": "YouTube Podcast",
       "url": "https://www.youtube.com/@trtelalquran/podcasts",

@@ -2,11 +2,14 @@
    - يرسل التلاوة بنسخ رسالتها من القناة الصوتية (copyMessage)، فلا رفع ولا مرور بالسيرفر. وإن تعذّر أعطى رابطي استماع.
    - Channel: كائن واحد يعرف رقم كل رسالة في القناة وملفها. يُملأ مرة بأمر /index من مالك القناة، ثم وحده من منشورات القناة وتعديلاتها.
    - Wird: كائن لكل محادثة فعّلت الورد اليومي، فيه رقمها والقارئ والوقت والموضع فقط، ويُحذف كله عند الإيقاف أو حظر البوت.
+   - Daily: سورتان كل يوم في القناة العامة (6:00 صباحًا و9:00 مساءً بتوقيت الرياض)، كل واحدة تمسح التي قبلها. لا يعمل إلا بعد أن يشغّله مالك القناة بأمر /daily.
    - لا تُحفظ رسالة ولا بحث ولا اسم. العدّاد مجموع التلاوات المرسلة في اليوم فقط. */
 import { DurableObject } from 'cloudflare:workers';
 import * as S from './search.js';
 
 const CHANNEL = '@trtelalquran_r';
+const PUBLIC = '@trtelalquran';
+const GUIDE = 'https://trtel.vip/bot/';
 const PAGE = 8;
 const FILES = ['https://files.trtel.vip/a/', 'https://archive.org/download/'];
 
@@ -22,6 +25,7 @@ async function hookSecret(token) {
   return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 const channel = env => env.CHANNEL.get(env.CHANNEL.idFromName('main'));
+const daily = env => env.DAILY.get(env.DAILY.idFromName('main'));
 const wird = (env, chat) => env.WIRD.get(env.WIRD.idFromName(String(chat)));
 
 /* ---------- الأزرار ---------- */
@@ -46,7 +50,8 @@ const homeKb = l => kb([
   [cb(S.t(l, 'surahs'), 'q:0'), cb(S.t(l, 'reciters'), 'r:0')],
   [cb(S.t(l, 'tarawih'), 'y'), cb(S.t(l, 'random'), 'z')],
   [cb(S.t(l, 'wird'), 'w')],
-  [{ text: S.t(l, 'radio'), url: 'https://radio.trtel.vip' }, { text: S.t(l, 'site'), url: siteUrl(l) }]]);
+  [{ text: S.t(l, 'radio'), url: 'https://radio.trtel.vip' }, { text: S.t(l, 'site'), url: siteUrl(l) }],
+  l === 'ar' ? [{ text: 'طريقة الاستخدام', url: GUIDE }] : []]); // الصفحة عربية فقط الآن
 
 const surahList = (l, page) => {
   const per = 24, n = Math.ceil(114 / per); page = Math.max(0, Math.min(page | 0, n - 1));
@@ -106,15 +111,19 @@ async function wirdView(env, chat, l) {
 }
 const sendWird = (env, w) => sendItem(env, w.chat, w.l, wirdItem(w), kb([[cb(S.t(w.l, 'w_done'), 'wd:' + w.pos)], [cb(S.t(w.l, 'wird'), 'w')]]));
 
+/* أقرب موعد قادم للساعة hour في توقيت يسبق العالمي بـoff دقيقة */
+function nextAt(off, hour) {
+  const day = 86400000, local = Date.now() + off * 60000;
+  let at = Math.floor(local / day) * day + hour * 3600000;
+  if (at <= local + 30000) at += day;
+  return at - off * 60000;
+}
+
 export class Wird extends DurableObject {
   async get() { const w = await this.ctx.storage.get('w'); return w && S.G_IDX.has(w.g) ? w : null; }
   next(w) {
     if (this.env.TEST_FAST) return Date.now() + 1500; // test.mjs فقط
-    // أقرب موعد قادم للساعة المختارة بتوقيت المستخدم
-    const day = 86400000, local = Date.now() + w.off * 60000;
-    let at = Math.floor(local / day) * day + w.hour * 3600000;
-    if (at <= local + 30000) at += day;
-    return at - w.off * 60000;
+    return nextAt(w.off, w.hour);
   }
   async set(v) {
     const old = await this.get();
@@ -137,6 +146,67 @@ export class Wird extends DurableObject {
     await this.ctx.storage.setAlarm(this.next(w));
     const r = await sendWird(this.env, w);
     if (!r.ok && r.error_code === 403) await this.stop();
+  }
+}
+
+/* ---------- سورتان كل يوم في القناة العامة (طلب المالك 2026-12-29) ---------- */
+const HOURS = [6, 21]; // بتوقيت الرياض
+const mmss = d => { const p = n => String(n).padStart(2, '0'), h = d / 3600 | 0; return (h ? h + ':' : '') + p((d % 3600) / 60 | 0) + ':' + p(d % 60); };
+const dailyStatus = d => (d ? {
+  text: `النشر اليومي: يعمل.\nالموعدان: 6:00 صباحًا و9:00 مساءً بتوقيت الرياض.\nالقادمة: سورة ${S.surah('ar', d.n)}.\nكل سورة جديدة تمسح التي قبلها.`,
+  reply_markup: kb([[cb('انشرها الآن', 'dn')], [cb('إيقاف النشر', 'dx')]]) } : {
+  text: 'النشر اليومي في القناة العامة متوقف.\nعند تشغيله تُنشر سورتان كل يوم، 6:00 صباحًا و9:00 مساءً بتوقيت الرياض، وكل سورة تمسح التي قبلها.', reply_markup: kb([[cb('تشغيل النشر', 'ds')]]) });
+/* '' إن كان الطلب من مالك القناة والبوت يقدر ينشر فيها، وإلا السبب. null لغير المالك */
+async function dailyCheck(env, user) {
+  const own = await tg(env, 'getChatMember', { chat_id: CHANNEL, user_id: user });
+  if (!own.ok || own.result.status !== 'creator') return null;
+  const bot = await tg(env, 'getChatMember', { chat_id: PUBLIC, user_id: +env.TELEGRAM_BOT_TOKEN.split(':')[0] });
+  return bot.ok && bot.result.can_post_messages ? '' : `أضف البوت مشرفًا في ${PUBLIC} بصلاحية «نشر الرسائل» فقط، ثم أرسل /daily مرة أخرى.`;
+}
+
+export class Daily extends DurableObject {
+  async get() { return (await this.ctx.storage.get('d')) || null; }
+  next() { return this.env.TEST_FAST ? Date.now() + 1500 : Math.min(...HOURS.map(h => nextAt(180, h))); }
+  async start(chat) {
+    const d = { n: 1, msg: 0, recent: [], ...(await this.ctx.storage.get('off')), ...(await this.get()), chat };
+    await this.ctx.storage.put('d', d);
+    await this.ctx.storage.setAlarm(this.next());
+    return d;
+  }
+  async stop() { // يبقى الموضع لو أُعيد التشغيل
+    const d = await this.get();
+    await this.ctx.storage.deleteAlarm();
+    if (d) { await this.ctx.storage.put('off', d); await this.ctx.storage.delete('d'); }
+  }
+  /* السورة كاملة وحدها من غير التراويح، ولها ملف في القناة، ولا يتكرر قارئ في خمس سور متتالية */
+  async pick(d) {
+    const all = S.forSurah(d.n).filter(i => i.r.length === 1 && !i.sel && !i.note && i.r[0][1] === 1 && i.r[0][2] === S.AYAT[d.n - 1] && !S.GROUPS[i.g].y);
+    const at = await channel(this.env).locate(all.map(i => i.id), false), have = all.filter(i => at[i.id]);
+    const fresh = have.filter(i => !d.recent.includes(S.whoName('ar', i))), from = fresh.length ? fresh : have;
+    const i = from[Math.floor(Math.random() * from.length)];
+    return i && { i, msg: at[i.id].msg };
+  }
+  async publish() {
+    const d = await this.get();
+    if (!d) return { ok: false };
+    const p = await this.pick(d);
+    if (!p) return { ok: false, description: 'لا ملف لهذه السورة' };
+    const name = await botName(this.env), who = S.whoName('ar', p.i);
+    const r = await tg(this.env, 'copyMessage', { chat_id: PUBLIC, from_chat_id: CHANNEL, message_id: p.msg,
+      caption: `سورة ${S.surah('ar', d.n)}\n\nالقارئ: ${who.replace(/ - المصحف$/, '')}\nعدد الآيات: ${S.AYAT[d.n - 1]}\nالمدة: ${mmss(p.i.d)}`,
+      reply_markup: kb([[{ text: 'استمع لقارئ آخر', url: `https://t.me/${name}?start=s_${d.n}` }], [{ text: 'طريقة استخدام البوت', url: GUIDE }]]) });
+    if (!r.ok) return r;
+    // يُحفظ الجديد قبل مسح القديم. ولا يُمسح إلا منشور نشره البوت هنا
+    await this.ctx.storage.put('d', { ...d, n: d.n % 114 + 1, msg: r.result.message_id, recent: [who, ...d.recent].slice(0, 5) });
+    if (d.msg) await tg(this.env, 'deleteMessage', { chat_id: PUBLIC, message_id: d.msg });
+    return r;
+  }
+  async alarm() {
+    const d = await this.get();
+    if (!d) return;
+    await this.ctx.storage.setAlarm(this.next());
+    const r = await this.publish();
+    if (!r.ok) await tg(this.env, 'sendMessage', { chat_id: d.chat, text: `لم تُنشر سورة ${S.surah('ar', d.n)} في ${PUBLIC}: ${r.description || ''}\nأعيد المحاولة في الموعد القادم، أو أرسل /daily لنشرها الآن.` });
   }
 }
 
@@ -251,6 +321,11 @@ async function onMessage(env, m) {
   if (c[2] && c[2].toLowerCase() !== (await botName(env)).toLowerCase()) return;
   const cmd = c[1].toLowerCase(), arg = c[3] || '';
   if (cmd === 'start' && arg.startsWith('i_') && S.BY_ID.has(arg.slice(2))) return sendItem(env, chat, l, S.BY_ID.get(arg.slice(2)));
+  if (cmd === 'start' && /^s_\d+$/.test(arg) && +arg.slice(2) >= 1 && +arg.slice(2) <= 114) return send(surahResults(l, +arg.slice(2), 0, 0));
+  if (cmd === 'daily' && priv) { // لمالك القناة وحده
+    const no = await dailyCheck(env, m.from.id);
+    if (no !== null) return send(no ? { text: no } : dailyStatus(await daily(env).get()));
+  }
   if (cmd === 'random') return sendItem(env, chat, l, randomItem());
   if (cmd === 'privacy') return send({ text: S.t(l, 'privacy') });
   if (cmd === 'wird' || (cmd === 'start' && arg === 'wird')) return send(priv ? await wirdView(env, chat, l) : { text: S.t(l, 'w_private') });
@@ -283,6 +358,15 @@ async function onButton(env, q) {
     else if (op === 'z') await sendItem(env, chat, l, randomItem());
     else if (op === 'i' && item) await sendItem(env, chat, l, item);
     else if (op === 'n' && item) await sendItem(env, chat, l, S.nextItem(item));
+    else if (op === 'ds' || op === 'dn' || op === 'dx') {
+      const no = priv ? await dailyCheck(env, q.from.id) : null, DY = daily(env);
+      if (no === null) return;
+      if (op === 'dx') await DY.stop();
+      else if (no) { await show({ text: no }); return; }
+      else if (op === 'ds') await DY.start(chat);
+      else if (op === 'dn') { const r = await DY.publish(); note = r.ok ? 'نُشرت في القناة.' : `لم تُنشر: ${r.description || ''}`.slice(0, 190); }
+      await show(dailyStatus(await DY.get()));
+    }
     else if (op[0] === 'w') {
       if (!priv) { note = S.t(l, 'w_private'); return; }
       const W = wird(env, chat), full = gi !== undefined && S.GROUPS[gi].full;
