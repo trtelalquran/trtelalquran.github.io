@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 300
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      TRTEL_AI_KIND: review   # حدها الشهري review_usd في budget.json، مستقل عن الترجمة
       TRTEL_AI_MAX_USD: ${{ inputs.max_usd || '50' }}
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +33,14 @@ jobs:
       - name: Review translations
         id: rv
         run: python .github/ai/review.py --report /tmp/ai-review.md ${{ inputs.lang && format('--lang {0}', inputs.lang) || '' }}
+      - name: Budget alert
+        if: ${{ !cancelled() && steps.rv.outputs.stopped != '' }}
+        uses: actions/github-script@v7
+        env: { STOPPED: '${{ steps.rv.outputs.stopped }}', LIMIT: '${{ steps.rv.outputs.limit }}', SPENT: '${{ steps.rv.outputs.spent }}', CYCLE: '${{ steps.rv.outputs.cycle }}' }
+        with:
+          script: |
+            const e = process.env;
+            await require('./.github/ai/budget_alert.js')({ github, context, stopped: e.STOPPED, limit: e.LIMIT, spent: e.SPENT, cycle: e.CYCLE, kind: 'review' });
       - name: Meaning translations for page rebuild
         if: steps.rv.outputs.written != '0'
         uses: actions/checkout@v4
