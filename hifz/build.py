@@ -19,6 +19,7 @@ for l in LANGS:
     t = T[l] if l == 'ar' else {**T['en'], **T.get(l, {})}   # ما لم يُترجم بعد يظهر بالإنجليزية
     bad = [k for k in T['ar'] if k not in t or holes(t[k]) != holes(T['ar'][k])] + [k for k in t if k not in T['ar']]
     if bad: raise SystemExit(f'{l}: {bad}')
+    if l == 'ar': t = {**t, 'sources': t['sources'].replace('معاني الآيات: QuranEnc.com', 'التفسير: المختصر، مركز تفسير، CC BY 4.0')}
     out = {'t': t, 's': J(f'maani/i18n/{l}.json')['n'], 'r': {'ar': AR_REC, 'en': EN_REC}.get(l) or J(f'basir/i18n/{l}.json')['r']}
     if l != 'ar': out['m'] = mean(l)
     assert len(out['s']) == 114 and len(out['r']) == 7, l
