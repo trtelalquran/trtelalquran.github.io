@@ -59,7 +59,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}legend{pa
 /* الرمز بشكل المقاطع المعتمد: وحدات بلون الثيم على مربع زجاجي، بلا خلفية بيضاء */
 :root:not([data-theme]) #qr svg,[data-theme=light] #qr svg{fill:var(--ink);background:var(--hero);border-color:var(--dim)}
 #cs{font-style:normal;font-size:.55em;color:var(--muted)}
-.q.no{visibility:hidden}
+.q.no{display:none}
 /* شاشة وقت الصلاة: المقاسات من مساحة الوسط نفسها */
 #pw{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;position:relative;text-align:center;container-type:size}
 .pc{--n:min(17vw,24vh);display:grid;justify-items:center;line-height:1.25}
