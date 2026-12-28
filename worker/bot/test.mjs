@@ -120,10 +120,10 @@ try {
   for (const [id, s] of [[8001, 1], [8002, 2], [8003, 3]]) { const it = D.items.find(i => i[2][0][0] === s && D.groups[i[1]].id === 'mushaf-maher-al-muaiqly');
     await run({ channel_post: { message_id: id, chat: { username: 'trtelalquran_r' }, audio: audio(it) } }, 'none'); }
   c = await run(press(`c:n:${CH}`), 'answerCallbackQuery'); a = find(c, 'copyMessage');
-  ok(a && a.chat_id === CH && a.message_id === 8001 && /الفاتحة/.test(a.caption) && /عدد الآيات: 7/.test(a.caption) && !find(c, 'deleteMessage') && /نُشرت/.test(find(c, 'answerCallbackQuery').text), 'أول سورة: ' + (a && a.caption.replace(/\n+/g, ' | ')));
+  ok(a && a.chat_id === CH && a.message_id === 8001 && /الفاتحة/.test(a.caption) && /عدد الآيات: 7/.test(a.caption) && !a.caption_entities && !find(c, 'deleteMessage') && /نُشرت/.test(find(c, 'answerCallbackQuery').text), 'أول سورة: ' + (a && a.caption.replace(/\n+/g, ' | ')));
   a = await edit(press(`c:s:${CH}:-1`)); ok(/تُحذف عند نشر التالية/.test(a.text), 'اختيار الحذف');
   canPost = false; c = await run(press(`c:n:${CH}`), 'answerCallbackQuery'); ok(/لا يستطيع البوت/.test(find(c, 'answerCallbackQuery').text) && !find(c, 'deleteMessage') && /البقرة/.test(find(c, 'editMessageText').text), 'إن لم تُنشر الجديدة لا تُحذف القديمة ولا يتقدم الموضع'); canPost = true;
-  c = await run(press(`c:n:${CH}`), 'answerCallbackQuery'); ok(find(c, 'copyMessage').message_id === 8002 && find(c, 'deleteMessage').message_id === 999 && find(c, 'deleteMessage').chat_id === CH, 'الثانية تحذف الأولى بعد نشرها');
+  c = await run(press(`c:n:${CH}`), 'answerCallbackQuery'); a = find(c, 'copyMessage'); { const e = a.caption_entities[0]; ok(e.url === 'https://t.me/trtelalquran_r/8002' && a.caption.substr(e.offset, e.length) === 'رابط التلاوة' && a.caption.endsWith('رابط التلاوة'), 'منشور سيُحذف: «رابط التلاوة» يفتح رابطه الدائم'); } ok(find(c, 'copyMessage').message_id === 8002 && find(c, 'deleteMessage').message_id === 999 && find(c, 'deleteMessage').chat_id === CH, 'الثانية تحذف الأولى بعد نشرها');
   a = await edit(press(`c:s:${CH}:0`)); c = await run(press(`c:n:${CH}`), 'answerCallbackQuery'); ok(find(c, 'copyMessage').message_id === 8003 && !find(c, 'deleteMessage'), 'الإبقاء لا يحذف شيئًا');
   a = find(await run(msg('/start s_18'), 'sendMessage'), 'sendMessage'); ok(btn(a).some(b => b.callback_data.startsWith('i:')), 'زر «قارئ آخر» يفتح قرّاء السورة');
   a = await edit(press(`c:x:${CH}`)); ok(/توقف النشر/.test(a.text), 'الإيقاف'); a = await edit(press('c')); ok(btn(a).length === 2, 'والقناة تخرج من القائمة');

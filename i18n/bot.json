@@ -60,7 +60,8 @@
   "ch_fail": "تعذّر نشر السورة في «{c}». نحاول مرة أخرى في الموعد القادم.",
   "ch_cap": "سورة {s}\n\nالقارئ: {r}\nعدد الآيات: {n}\nالمدة: {d}",
   "ch_priv": "إذا فعّلت النشر في قناتك حُفظ معرّف القناة واسمها ورقم محادثتك وإعدادات النشر، وتُحذف كلها عند الإيقاف أو إزالة البوت من القناة.",
-  "lang_priv": "وإذا اخترت لغة من قائمة اللغات حُفظ اختيارك مع رقم المحادثة، ويُحذف عند حظر البوت."
+  "lang_priv": "وإذا اخترت لغة من قائمة اللغات حُفظ اختيارك مع رقم المحادثة، ويُحذف عند حظر البوت.",
+  "ch_link": "رابط التلاوة"
  },
  "en": {
   "welcome": "Welcome to the Trtel bot.\n\nType a surah, a reciter or both, for example:\n{ex}\n\nOr choose from the buttons.",
@@ -123,7 +124,8 @@
   "ch_fail": "The surah could not be posted in “{c}”. We will try again at the next scheduled time.",
   "ch_cap": "Surah {s}\n\nReciter: {r}\nVerses: {n}\nDuration: {d}",
   "ch_priv": "If you turn on posting in your channel, the channel’s ID and name, your chat number and the posting settings are stored. All of it is deleted when you stop posting or remove the bot from the channel.",
-  "lang_priv": "If you choose a language from the language list, your choice is stored with the chat number and deleted when you block the bot."
+  "lang_priv": "If you choose a language from the language list, your choice is stored with the chat number and deleted when you block the bot.",
+  "ch_link": "Recitation link"
  },
  "am": {
   "welcome": "ወደ Trtel ቦት እንኳን በደህና መጡ።\n\nየሱራ ስም፣ የቃሪእ ስም ወይም ሁለቱንም ይጻፉ፤ ለምሳሌ፦\n{ex}\n\nወይም ከቁልፎቹ ይምረጡ።",
@@ -186,7 +188,8 @@
   "ch_fail": "ሱራውን በ«{c}» መለጠፍ አልተቻለም። በሚቀጥለው የመለጠፊያ ሰዓት እንደገና እንሞክራለን።",
   "ch_cap": "ሱራ {s}\n\nቃሪእ፦ {r}\nየአንቀጾች ብዛት፦ {n}\nርዝመት፦ {d}",
   "ch_priv": "በቻናልዎ መለጠፍን ካበሩ የቻናሉ መለያና ስም፣ የውይይትዎ ቁጥርና የመለጠፊያ ቅንብሮች ይቀመጣሉ። መለጠፍን ሲያቆሙ ወይም ቦቱን ከቻናሉ ሲያስወግዱ ሁሉም ይሰረዛሉ።",
-  "lang_priv": "ከቋንቋዎች ዝርዝር ቋንቋ ከመረጡ ምርጫዎ ከውይይቱ ቁጥር ጋር ይቀመጣል፤ ቦቱን ሲያግዱ ይሰረዛል።"
+  "lang_priv": "ከቋንቋዎች ዝርዝር ቋንቋ ከመረጡ ምርጫዎ ከውይይቱ ቁጥር ጋር ይቀመጣል፤ ቦቱን ሲያግዱ ይሰረዛል።",
+  "ch_link": "የቂርኣቱ ሊንክ"
  },
  "az": {
   "welcome": "Trtel botuna xoş gəlmisiniz.\n\nSurənin, qarinin adını və ya hər ikisini yazın, məsələn:\n{ex}\n\nVə ya düymələrdən seçin.",
@@ -249,7 +252,8 @@
   "ch_fail": "Surəni “{c}” kanalında paylaşmaq mümkün olmadı. Növbəti vaxtda yenidən cəhd edəcəyik.",
   "ch_cap": "{s} surəsi\n\nQari: {r}\nAyələrin sayı: {n}\nMüddət: {d}",
   "ch_priv": "Kanalınızda paylaşımı aktiv etsəniz, kanalın identifikatoru və adı, söhbətinizin nömrəsi və paylaşım parametrləri saxlanılır. Paylaşımı dayandırdıqda və ya botu kanaldan çıxardıqda hamısı silinir.",
-  "lang_priv": "Dillər siyahısından dil seçsəniz, seçiminiz söhbət nömrəsi ilə birlikdə saxlanılır və botu blokladıqda silinir."
+  "lang_priv": "Dillər siyahısından dil seçsəniz, seçiminiz söhbət nömrəsi ilə birlikdə saxlanılır və botu blokladıqda silinir.",
+  "ch_link": "Tilavətin linki"
  },
  "bg": {
   "welcome": "Добре дошли в бота на Trtel.\n\nНапишете име на сура, на рецитатор или и двете, например:\n{ex}\n\nИли изберете от бутоните.",
@@ -312,7 +316,8 @@
   "ch_fail": "Сурата не можа да бъде публикувана в „{c}“. Ще опитаме отново в следващия насрочен час.",
   "ch_cap": "Сура {s}\n\nРецитатор: {r}\nБрой айети: {n}\nВреметраене: {d}",
   "ch_priv": "Ако включите публикуването в канала си, се съхраняват идентификаторът и името на канала, номерът на чата ви и настройките за публикуване. Всичко се изтрива, когато спрете публикуването или премахнете бота от канала.",
-  "lang_priv": "Ако изберете език от списъка с езици, изборът ви се запазва с номера на чата и се изтрива, когато блокирате бота."
+  "lang_priv": "Ако изберете език от списъка с езици, изборът ви се запазва с номера на чата и се изтрива, когато блокирате бота.",
+  "ch_link": "Линк към рецитацията"
  },
  "bn": {
   "welcome": "Trtel বটে আপনাকে স্বাগতম।\n\nকোনো সূরা, কারী বা দুটোরই নাম লিখুন, যেমন:\n{ex}\n\nঅথবা বোতাম থেকে বেছে নিন।",
@@ -375,7 +380,8 @@
   "ch_fail": "“{c}”-এ সূরাটি প্রকাশ করা যায়নি। পরবর্তী নির্ধারিত সময়ে আবার চেষ্টা করা হবে।",
   "ch_cap": "সূরা {s}\n\nকারী: {r}\nআয়াত সংখ্যা: {n}\nসময়কাল: {d}",
   "ch_priv": "আপনার চ্যানেলে প্রকাশ চালু করলে চ্যানেলের আইডি ও নাম, আপনার চ্যাট নম্বর এবং প্রকাশের সেটিংস সংরক্ষিত হয়। প্রকাশ বন্ধ করলে বা চ্যানেল থেকে বট সরালে সবই মুছে যায়।",
-  "lang_priv": "ভাষার তালিকা থেকে কোনো ভাষা বেছে নিলে আপনার পছন্দ চ্যাটের নম্বরের সঙ্গে সংরক্ষণ করা হয় এবং বট ব্লক করলে মুছে ফেলা হয়।"
+  "lang_priv": "ভাষার তালিকা থেকে কোনো ভাষা বেছে নিলে আপনার পছন্দ চ্যাটের নম্বরের সঙ্গে সংরক্ষণ করা হয় এবং বট ব্লক করলে মুছে ফেলা হয়।",
+  "ch_link": "তিলাওয়াতের লিংক"
  },
  "bs": {
   "surahs": "Sure",
@@ -438,7 +444,8 @@
   "ch_fail": "Suru nije bilo moguće objaviti na „{c}“. Pokušat ćemo ponovo u sljedećem terminu.",
   "ch_cap": "Sura {s}\n\nUčač: {r}\nBroj ajeta: {n}\nTrajanje: {d}",
   "ch_priv": "Ako uključite objavljivanje na svom kanalu, čuvaju se ID i ime kanala, broj vašeg razgovora i postavke objavljivanja. Sve se briše kad zaustavite objavljivanje ili uklonite bota s kanala.",
-  "lang_priv": "Ako izaberete jezik s liste jezika, vaš izbor se pohranjuje uz broj razgovora i briše kada blokirate bota."
+  "lang_priv": "Ako izaberete jezik s liste jezika, vaš izbor se pohranjuje uz broj razgovora i briše kada blokirate bota.",
+  "ch_link": "Link učenja"
  },
  "de": {
   "welcome": "Willkommen beim Trtel-Bot.\n\nGib eine Sure, einen Rezitator oder beides ein, zum Beispiel:\n{ex}\n\nOder wähle über die Schaltflächen aus.",
@@ -501,7 +508,8 @@
   "ch_fail": "Die Sure konnte in „{c}“ nicht gepostet werden. Wir versuchen es zum nächsten geplanten Zeitpunkt erneut.",
   "ch_cap": "Sure {s}\n\nRezitator: {r}\nAnzahl der Verse: {n}\nDauer: {d}",
   "ch_priv": "Wenn du das Posten in deinem Kanal aktivierst, werden ID und Name des Kanals, deine Chat-Nummer und die Einstellungen gespeichert. Alles wird gelöscht, wenn du das Posten beendest oder den Bot aus dem Kanal entfernst.",
-  "lang_priv": "Wenn du in der Sprachliste eine Sprache auswählst, wird deine Auswahl mit der Chat-Nummer gespeichert und gelöscht, sobald du den Bot blockierst."
+  "lang_priv": "Wenn du in der Sprachliste eine Sprache auswählst, wird deine Auswahl mit der Chat-Nummer gespeichert und gelöscht, sobald du den Bot blockierst.",
+  "ch_link": "Link zur Rezitation"
  },
  "el": {
   "welcome": "Καλώς ήρθατε στο bot του Trtel.\n\nΓράψτε το όνομα μιας σούρας, ενός αναγνώστη ή και τα δύο, για παράδειγμα:\n{ex}\n\nΉ επιλέξτε από τα κουμπιά.",
@@ -564,7 +572,8 @@
   "ch_fail": "Η σούρα δεν μπόρεσε να δημοσιευτεί στο «{c}». Θα δοκιμάσουμε ξανά την επόμενη προγραμματισμένη ώρα.",
   "ch_cap": "Σούρα {s}\n\nΑναγνώστης: {r}\nΑριθμός εδαφίων: {n}\nΔιάρκεια: {d}",
   "ch_priv": "Αν ενεργοποιήσετε τη δημοσίευση στο κανάλι σας, αποθηκεύονται το αναγνωριστικό και το όνομα του καναλιού, ο αριθμός της συνομιλίας σας και οι ρυθμίσεις δημοσίευσης. Όλα διαγράφονται όταν σταματήσετε τη δημοσίευση ή αφαιρέσετε το bot από το κανάλι.",
-  "lang_priv": "Αν επιλέξετε γλώσσα από τη λίστα γλωσσών, η επιλογή σας αποθηκεύεται μαζί με τον αριθμό της συνομιλίας και διαγράφεται όταν αποκλείσετε το bot."
+  "lang_priv": "Αν επιλέξετε γλώσσα από τη λίστα γλωσσών, η επιλογή σας αποθηκεύεται μαζί με τον αριθμό της συνομιλίας και διαγράφεται όταν αποκλείσετε το bot.",
+  "ch_link": "Σύνδεσμος απαγγελίας"
  },
  "es": {
   "welcome": "Bienvenido al bot de Trtel.\n\nEscribe el nombre de una sura, de un recitador o ambos, por ejemplo:\n{ex}\n\nO elige con los botones.",
@@ -627,7 +636,8 @@
   "ch_fail": "No se pudo publicar la sura en «{c}». Lo intentaremos de nuevo a la próxima hora programada.",
   "ch_cap": "Sura {s}\n\nRecitador: {r}\nNúmero de aleyas: {n}\nDuración: {d}",
   "ch_priv": "Si activas la publicación en tu canal, se guardan el identificador y el nombre del canal, el número de tu chat y los ajustes de publicación. Todo se borra cuando detienes la publicación o quitas el bot del canal.",
-  "lang_priv": "Si eliges un idioma de la lista de idiomas, tu elección se guarda con el número del chat y se borra al bloquear el bot."
+  "lang_priv": "Si eliges un idioma de la lista de idiomas, tu elección se guarda con el número del chat y se borra al bloquear el bot.",
+  "ch_link": "Enlace de la recitación"
  },
  "fa": {
   "welcome": "به ربات ترتیل خوش آمدید.\n\nنام یک سوره، یک قاری یا هر دو را بنویسید، مانند:\n{ex}\n\nیا از دکمه‌ها انتخاب کنید.",
@@ -690,7 +700,8 @@
   "ch_fail": "انتشار سوره در «{c}» ممکن نشد. در نوبت بعدی دوباره تلاش می‌کنیم.",
   "ch_cap": "سورهٔ {s}\n\nقاری: {r}\nتعداد آیات: {n}\nمدت: {d}",
   "ch_priv": "اگر انتشار در کانالتان را فعال کنید، شناسه و نام کانال، شمارهٔ گفتگوی شما و تنظیمات انتشار ذخیره می‌شود. با توقف انتشار یا حذف ربات از کانال، همه پاک می‌شوند.",
-  "lang_priv": "اگر زبانی را از فهرست زبان‌ها انتخاب کنید، انتخاب شما همراه شماره گفتگو ذخیره می‌شود و با مسدود کردن ربات حذف می‌شود."
+  "lang_priv": "اگر زبانی را از فهرست زبان‌ها انتخاب کنید، انتخاب شما همراه شماره گفتگو ذخیره می‌شود و با مسدود کردن ربات حذف می‌شود.",
+  "ch_link": "پیوند تلاوت"
  },
  "fr": {
   "welcome": "Bienvenue sur le bot Trtel.\n\nÉcrivez le nom d'une sourate, d'un récitateur ou les deux, par exemple :\n{ex}\n\nOu choisissez parmi les boutons.",
@@ -753,7 +764,8 @@
   "ch_fail": "La sourate n’a pas pu être publiée dans « {c} ». Nous réessaierons à la prochaine heure prévue.",
   "ch_cap": "Sourate {s}\n\nRécitateur : {r}\nNombre de versets : {n}\nDurée : {d}",
   "ch_priv": "Si vous activez la publication dans votre canal, l’identifiant et le nom du canal, le numéro de votre conversation et les réglages de publication sont enregistrés. Tout est supprimé quand vous arrêtez la publication ou retirez le bot du canal.",
-  "lang_priv": "Si vous choisissez une langue dans la liste des langues, votre choix est enregistré avec le numéro de la conversation et supprimé lorsque vous bloquez le bot."
+  "lang_priv": "Si vous choisissez une langue dans la liste des langues, votre choix est enregistré avec le numéro de la conversation et supprimé lorsque vous bloquez le bot.",
+  "ch_link": "Lien de la récitation"
  },
  "ha": {
   "welcome": "Barka da zuwa bot ɗin Trtel.\n\nRubuta sunan sura, ko na mai karatu, ko duka biyun, misali:\n{ex}\n\nKo ka zaɓi daga maɓallan.",
@@ -816,7 +828,8 @@
   "ch_fail": "Ba a iya wallafa surar a “{c}” ba. Za mu sake gwadawa a lokaci na gaba.",
   "ch_cap": "Sura {s}\n\nMai karatu: {r}\nAdadin ayoyi: {n}\nTsawon lokaci: {d}",
   "ch_priv": "Idan ka kunna wallafawa a tasharka, ana adana lambar tashar da sunanta, lambar hirarka da saitunan wallafawa. Ana goge su duka idan ka dakatar da wallafawa ko ka cire bot ɗin daga tashar.",
-  "lang_priv": "Idan ka zaɓi harshe daga jerin harsuna, ana adana zaɓinka tare da lambar tattaunawar, kuma ana goge shi idan ka toshe bot ɗin."
+  "lang_priv": "Idan ka zaɓi harshe daga jerin harsuna, ana adana zaɓinka tare da lambar tattaunawar, kuma ana goge shi idan ka toshe bot ɗin.",
+  "ch_link": "Mahaɗin karatun"
  },
  "he": {
   "welcome": "ברוכים הבאים לבוט של Trtel.\n\nכתבו שם של סורה, של קורא או את שניהם, לדוגמה:\n{ex}\n\nאו בחרו מהכפתורים.",
@@ -879,7 +892,8 @@
   "ch_fail": "לא ניתן היה לפרסם את הסורה בערוץ \"{c}\". ננסה שוב במועד הבא.",
   "ch_cap": "סורה {s}\n\nקורא: {r}\nמספר הפסוקים: {n}\nמשך: {d}",
   "ch_priv": "אם תפעילו פרסום בערוץ שלכם, יישמרו מזהה הערוץ ושמו, מספר הצ'אט שלכם והגדרות הפרסום. הכול נמחק כשמפסיקים את הפרסום או מסירים את הבוט מהערוץ.",
-  "lang_priv": "אם תבחרו שפה מרשימת השפות, הבחירה שלכם תישמר עם מספר הצ'אט ותימחק כשתחסמו את הבוט."
+  "lang_priv": "אם תבחרו שפה מרשימת השפות, הבחירה שלכם תישמר עם מספר הצ'אט ותימחק כשתחסמו את הבוט.",
+  "ch_link": "קישור לקריאה"
  },
  "hi": {
   "welcome": "Trtel बॉट में आपका स्वागत है।\n\nकिसी सूरह या क़ारी का नाम, या दोनों लिखें, जैसे:\n{ex}\n\nया बटनों में से चुनें।",
@@ -942,7 +956,8 @@
   "ch_fail": "“{c}” में सूरह पोस्ट नहीं हो सकी। हम अगले तय समय पर फिर कोशिश करेंगे।",
   "ch_cap": "सूरह {s}\n\nक़ारी: {r}\nआयतों की संख्या: {n}\nअवधि: {d}",
   "ch_priv": "अगर आप अपने चैनल में पोस्ट चालू करते हैं, तो चैनल की आईडी और नाम, आपका चैट नंबर और पोस्ट की सेटिंग सहेजी जाती हैं। पोस्ट बंद करने या बॉट को चैनल से हटाने पर सब कुछ मिटा दिया जाता है।",
-  "lang_priv": "अगर आप भाषाओं की सूची से कोई भाषा चुनते हैं, तो आपकी पसंद चैट नंबर के साथ सेव की जाती है और बॉट को ब्लॉक करने पर मिटा दी जाती है।"
+  "lang_priv": "अगर आप भाषाओं की सूची से कोई भाषा चुनते हैं, तो आपकी पसंद चैट नंबर के साथ सेव की जाती है और बॉट को ब्लॉक करने पर मिटा दी जाती है।",
+  "ch_link": "तिलावत का लिंक"
  },
  "hr": {
   "welcome": "Dobro došli u Trtel bot.\n\nUpiši naziv sure, ime učača ili oboje, na primjer:\n{ex}\n\nIli odaberi jedan od gumba.",
@@ -1005,7 +1020,8 @@
   "ch_fail": "Suru nije bilo moguće objaviti na „{c}“. Pokušat ćemo ponovno u sljedećem terminu.",
   "ch_cap": "Sura {s}\n\nUčač: {r}\nBroj ajeta: {n}\nTrajanje: {d}",
   "ch_priv": "Ako uključiš objavljivanje na svom kanalu, spremaju se ID i ime kanala, broj tvog razgovora i postavke objavljivanja. Sve se briše kad zaustaviš objavljivanje ili ukloniš bota s kanala.",
-  "lang_priv": "Ako odabereš jezik s popisa jezika, tvoj se odabir pohranjuje uz broj razgovora i briše kad blokiraš bota."
+  "lang_priv": "Ako odabereš jezik s popisa jezika, tvoj se odabir pohranjuje uz broj razgovora i briše kad blokiraš bota.",
+  "ch_link": "Poveznica na recitaciju"
  },
  "id": {
   "welcome": "Selamat datang di bot Trtel.\n\nKetik nama surah, qari, atau keduanya, misalnya:\n{ex}\n\nAtau pilih dari tombol.",
@@ -1068,7 +1084,8 @@
   "ch_fail": "Surah tidak dapat diposting di “{c}”. Kami akan mencoba lagi pada jadwal berikutnya.",
   "ch_cap": "Surah {s}\n\nQari: {r}\nJumlah ayat: {n}\nDurasi: {d}",
   "ch_priv": "Jika Anda mengaktifkan posting di kanal Anda, ID dan nama kanal, nomor obrolan Anda, dan pengaturan posting disimpan. Semuanya dihapus saat Anda menghentikan posting atau mengeluarkan bot dari kanal.",
-  "lang_priv": "Jika Anda memilih bahasa dari daftar bahasa, pilihan Anda disimpan bersama nomor obrolan dan dihapus saat Anda memblokir bot."
+  "lang_priv": "Jika Anda memilih bahasa dari daftar bahasa, pilihan Anda disimpan bersama nomor obrolan dan dihapus saat Anda memblokir bot.",
+  "ch_link": "Tautan tilawah"
  },
  "it": {
   "welcome": "Benvenuto nel bot di Trtel.\n\nScrivi il nome di una sura, di un recitatore o di entrambi, per esempio:\n{ex}\n\nOppure scegli dai pulsanti.",
@@ -1131,7 +1148,8 @@
   "ch_fail": "Non è stato possibile pubblicare la sura in «{c}». Riproveremo al prossimo orario previsto.",
   "ch_cap": "Sura {s}\n\nRecitatore: {r}\nNumero di versetti: {n}\nDurata: {d}",
   "ch_priv": "Se attivi la pubblicazione nel tuo canale, vengono conservati l’ID e il nome del canale, il numero della tua chat e le impostazioni di pubblicazione. Tutto viene eliminato quando interrompi la pubblicazione o rimuovi il bot dal canale.",
-  "lang_priv": "Se scegli una lingua dall'elenco delle lingue, la tua scelta viene salvata con il numero della chat ed eliminata quando blocchi il bot."
+  "lang_priv": "Se scegli una lingua dall'elenco delle lingue, la tua scelta viene salvata con il numero della chat ed eliminata quando blocchi il bot.",
+  "ch_link": "Link della recitazione"
  },
  "ja": {
   "welcome": "Trtelボットへようこそ。\n\nスーラ名、読誦者名、またはその両方を入力してください。例:\n{ex}\n\nまたはボタンから選んでください。",
@@ -1194,7 +1212,8 @@
   "ch_fail": "「{c}」にスーラを投稿できませんでした。次の予定時刻にもう一度試します。",
   "ch_cap": "スーラ {s}\n\n読誦者：{r}\n節の数：{n}\n長さ：{d}",
   "ch_priv": "チャンネルへの投稿をオンにすると、チャンネルのIDと名前、あなたのチャット番号、投稿の設定が保存されます。投稿を停止するか、ボットをチャンネルから削除すると、すべて削除されます。",
-  "lang_priv": "言語の一覧から言語を選ぶと、その選択がチャット番号とともに保存され、ボットをブロックすると削除されます。"
+  "lang_priv": "言語の一覧から言語を選ぶと、その選択がチャット番号とともに保存され、ボットをブロックすると削除されます。",
+  "ch_link": "読誦のリンク"
  },
  "kk": {
   "welcome": "Trtel ботына қош келдіңіз.\n\nСүренің, қаридің атын немесе екеуін де жазыңыз, мысалы:\n{ex}\n\nНемесе батырмалардан таңдаңыз.",
@@ -1257,7 +1276,8 @@
   "ch_fail": "Сүрені «{c}» арнасында жариялау мүмкін болмады. Келесі уақытта қайталап көреміз.",
   "ch_cap": "{s} сүресі\n\nҚари: {r}\nАят саны: {n}\nҰзақтығы: {d}",
   "ch_priv": "Арнаңызда жариялауды қоссаңыз, арнаның идентификаторы мен атауы, чатыңыздың нөмірі және жариялау баптаулары сақталады. Жариялауды тоқтатқанда немесе ботты арнадан шығарғанда бәрі жойылады.",
-  "lang_priv": "Тілдер тізімінен тіл таңдасаңыз, таңдауыңыз чат нөмірімен бірге сақталады және ботты бұғаттағанда жойылады."
+  "lang_priv": "Тілдер тізімінен тіл таңдасаңыз, таңдауыңыз чат нөмірімен бірге сақталады және ботты бұғаттағанда жойылады.",
+  "ch_link": "Қырағат сілтемесі"
  },
  "ko": {
   "welcome": "Trtel 봇에 오신 것을 환영합니다.\n\n수라 이름이나 낭송자 이름, 또는 둘 다 입력하세요. 예:\n{ex}\n\n또는 버튼에서 선택하세요.",
@@ -1320,7 +1340,8 @@
   "ch_fail": "‘{c}’에 수라를 게시하지 못했습니다. 다음 예정 시간에 다시 시도합니다.",
   "ch_cap": "수라 {s}\n\n낭송자: {r}\n절 수: {n}\n길이: {d}",
   "ch_priv": "채널 게시를 켜면 채널 ID와 이름, 내 채팅 번호, 게시 설정이 저장됩니다. 게시를 중지하거나 채널에서 봇을 제거하면 모두 삭제됩니다.",
-  "lang_priv": "언어 목록에서 언어를 선택하면 선택한 언어가 채팅 번호와 함께 저장되며, 봇을 차단하면 삭제됩니다."
+  "lang_priv": "언어 목록에서 언어를 선택하면 선택한 언어가 채팅 번호와 함께 저장되며, 봇을 차단하면 삭제됩니다.",
+  "ch_link": "낭송 링크"
  },
  "mk": {
   "welcome": "Добредојдовте во ботот на Trtel.\n\nНапишете сура, рецитатор или двете, на пример:\n{ex}\n\nИли изберете од копчињата.",
@@ -1383,7 +1404,8 @@
   "ch_fail": "Сурата не можеше да се објави на „{c}“. Ќе се обидеме повторно во следниот термин.",
   "ch_cap": "Сура {s}\n\nРецитатор: {r}\nБрој на ајети: {n}\nВреметраење: {d}",
   "ch_priv": "Ако го вклучите објавувањето на вашиот канал, се чуваат идентификаторот и името на каналот, бројот на вашиот разговор и поставките за објавување. Сѐ се брише кога ќе го запрете објавувањето или ќе го отстраните ботот од каналот.",
-  "lang_priv": "Ако изберете јазик од списокот со јазици, вашиот избор се зачувува со бројот на разговорот и се брише кога ќе го блокирате ботот."
+  "lang_priv": "Ако изберете јазик од списокот со јазици, вашиот избор се зачувува со бројот на разговорот и се брише кога ќе го блокирате ботот.",
+  "ch_link": "Линк до рецитацијата"
  },
  "ml": {
   "surahs": "സൂറകൾ",
@@ -1446,7 +1468,8 @@
   "ch_fail": "“{c}” എന്നതിൽ സൂറ പോസ്റ്റ് ചെയ്യാനായില്ല. അടുത്ത നിശ്ചിത സമയത്ത് വീണ്ടും ശ്രമിക്കും.",
   "ch_cap": "സൂറ {s}\n\nഖാരിഅ്: {r}\nആയത്തുകളുടെ എണ്ണം: {n}\nദൈർഘ്യം: {d}",
   "ch_priv": "നിങ്ങളുടെ ചാനലിൽ പോസ്റ്റിംഗ് ഓണാക്കിയാൽ ചാനലിന്റെ ഐഡിയും പേരും, നിങ്ങളുടെ ചാറ്റ് നമ്പറും, പോസ്റ്റിംഗ് ക്രമീകരണങ്ങളും സൂക്ഷിക്കും. പോസ്റ്റിംഗ് നിർത്തുമ്പോഴോ ബോട്ടിനെ ചാനലിൽ നിന്ന് നീക്കുമ്പോഴോ അവയെല്ലാം മായ്ക്കപ്പെടും.",
-  "lang_priv": "ഭാഷകളുടെ പട്ടികയിൽ നിന്ന് ഒരു ഭാഷ തിരഞ്ഞെടുത്താൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ചാറ്റ് നമ്പറിനൊപ്പം സൂക്ഷിക്കും; ബോട്ടിനെ ബ്ലോക്ക് ചെയ്യുമ്പോൾ അത് ഇല്ലാതാക്കും."
+  "lang_priv": "ഭാഷകളുടെ പട്ടികയിൽ നിന്ന് ഒരു ഭാഷ തിരഞ്ഞെടുത്താൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ചാറ്റ് നമ്പറിനൊപ്പം സൂക്ഷിക്കും; ബോട്ടിനെ ബ്ലോക്ക് ചെയ്യുമ്പോൾ അത് ഇല്ലാതാക്കും.",
+  "ch_link": "പാരായണത്തിന്റെ ലിങ്ക്"
  },
  "ms": {
   "welcome": "Selamat datang ke bot Trtel.\n\nTaip nama surah, qari atau kedua-duanya, contohnya:\n{ex}\n\nAtau pilih daripada butang.",
@@ -1509,7 +1532,8 @@
   "ch_fail": "Surah tidak dapat disiarkan di “{c}”. Kami akan cuba lagi pada waktu yang seterusnya.",
   "ch_cap": "Surah {s}\n\nQari: {r}\nBilangan ayat: {n}\nTempoh: {d}",
   "ch_priv": "Jika anda menghidupkan siaran di saluran anda, ID dan nama saluran, nombor sembang anda dan tetapan siaran disimpan. Semuanya dipadam apabila anda menghentikan siaran atau mengeluarkan bot daripada saluran.",
-  "lang_priv": "Jika anda memilih bahasa daripada senarai bahasa, pilihan anda disimpan bersama nombor sembang dan dipadam apabila anda menyekat bot."
+  "lang_priv": "Jika anda memilih bahasa daripada senarai bahasa, pilihan anda disimpan bersama nombor sembang dan dipadam apabila anda menyekat bot.",
+  "ch_link": "Pautan tilawah"
  },
  "nl": {
   "welcome": "Welkom bij de Trtel-bot.\n\nTyp een soera, een reciteur of beide, bijvoorbeeld:\n{ex}\n\nOf kies via de knoppen.",
@@ -1572,7 +1596,8 @@
   "ch_fail": "De soera kon niet in ‘{c}’ worden geplaatst. We proberen het op het volgende tijdstip opnieuw.",
   "ch_cap": "Soera {s}\n\nReciteur: {r}\nAantal verzen: {n}\nDuur: {d}",
   "ch_priv": "Als je plaatsen in je kanaal aanzet, worden de ID en naam van het kanaal, je chatnummer en de instellingen bewaard. Alles wordt verwijderd als je stopt met plaatsen of de bot uit het kanaal haalt.",
-  "lang_priv": "Als je een taal kiest uit de talenlijst, wordt je keuze met het chatnummer bewaard en verwijderd zodra je de bot blokkeert."
+  "lang_priv": "Als je een taal kiest uit de talenlijst, wordt je keuze met het chatnummer bewaard en verwijderd zodra je de bot blokkeert.",
+  "ch_link": "Link naar de recitatie"
  },
  "ps": {
   "welcome": "د ترتیل بوټ ته ښه راغلاست.\n\nد سورت یا قاري نوم، یا دواړه ولیکئ، لکه:\n{ex}\n\nیا له تڼیو څخه یو وټاکئ.",
@@ -1635,7 +1660,8 @@
   "ch_fail": "په «{c}» کې د سورت خپرول ونه شول. په راتلونکي ټاکلي وخت کې به بیا هڅه وکړو.",
   "ch_cap": "د {s} سورت\n\nقاري: {r}\nد آیتونو شمېر: {n}\nموده: {d}",
   "ch_priv": "که په خپل چینل کې خپرول فعال کړئ، د چینل پېژند او نوم، ستاسو د خبرو اترو شمېره او د خپرولو تنظیمات ساتل کېږي. کله چې خپرول ودروئ یا بوټ له چینل څخه وباسئ، ټول ړنګېږي.",
-  "lang_priv": "که د ژبو له لېست څخه ژبه وټاکئ، ستاسو ټاکنه د خبرو اترو له شمېرې سره ساتل کېږي او د بوټ د بلاک کولو پر مهال پاکېږي."
+  "lang_priv": "که د ژبو له لېست څخه ژبه وټاکئ، ستاسو ټاکنه د خبرو اترو له شمېرې سره ساتل کېږي او د بوټ د بلاک کولو پر مهال پاکېږي.",
+  "ch_link": "د تلاوت لینک"
  },
  "pt": {
   "welcome": "Bem-vindo ao bot do Trtel.\n\nDigite o nome de uma surata, de um recitador ou de ambos, por exemplo:\n{ex}\n\nOu escolha um dos botões.",
@@ -1698,7 +1724,8 @@
   "ch_fail": "Não foi possível publicar a surata em “{c}”. Tentaremos de novo no próximo horário previsto.",
   "ch_cap": "Surata {s}\n\nRecitador: {r}\nNúmero de versículos: {n}\nDuração: {d}",
   "ch_priv": "Se você ativar a publicação no seu canal, são guardados o ID e o nome do canal, o número da sua conversa e as configurações de publicação. Tudo é apagado quando você para a publicação ou remove o bot do canal.",
-  "lang_priv": "Se você escolher um idioma na lista de idiomas, sua escolha é guardada com o número da conversa e apagada quando você bloqueia o bot."
+  "lang_priv": "Se você escolher um idioma na lista de idiomas, sua escolha é guardada com o número da conversa e apagada quando você bloqueia o bot.",
+  "ch_link": "Link da recitação"
  },
  "ro": {
   "welcome": "Bun venit la botul Trtel.\n\nScrie numele unei sure, al unui recitator sau pe amândouă, de exemplu:\n{ex}\n\nSau alege din butoane.",
@@ -1761,7 +1788,8 @@
   "ch_fail": "Sura nu a putut fi publicată în „{c}”. Vom încerca din nou la următoarea oră programată.",
   "ch_cap": "Sura {s}\n\nRecitator: {r}\nNumăr de versete: {n}\nDurată: {d}",
   "ch_priv": "Dacă activezi publicarea în canalul tău, se păstrează ID-ul și numele canalului, numărul conversației tale și setările de publicare. Totul se șterge când oprești publicarea sau scoți botul din canal.",
-  "lang_priv": "Dacă alegi o limbă din lista de limbi, alegerea ta se salvează împreună cu numărul conversației și se șterge când blochezi botul."
+  "lang_priv": "Dacă alegi o limbă din lista de limbi, alegerea ta se salvează împreună cu numărul conversației și se șterge când blochezi botul.",
+  "ch_link": "Linkul recitării"
  },
  "ru": {
   "welcome": "Добро пожаловать в бот Trtel.\n\nНапишите название суры, имя чтеца или и то и другое, например:\n{ex}\n\nИли выберите кнопку ниже.",
@@ -1824,7 +1852,8 @@
   "ch_fail": "Не удалось опубликовать суру в «{c}». Мы попробуем снова в следующее назначенное время.",
   "ch_cap": "Сура {s}\n\nЧтец: {r}\nКоличество аятов: {n}\nДлительность: {d}",
   "ch_priv": "Если вы включите публикацию в своём канале, будут сохранены идентификатор и название канала, номер вашего чата и настройки публикации. Всё это удаляется, когда вы останавливаете публикацию или убираете бота из канала.",
-  "lang_priv": "Если вы выберете язык из списка языков, ваш выбор будет сохранён вместе с номером чата; он удаляется при блокировке бота."
+  "lang_priv": "Если вы выберете язык из списка языков, ваш выбор будет сохранён вместе с номером чата; он удаляется при блокировке бота.",
+  "ch_link": "Ссылка на чтение"
  },
  "so": {
   "welcome": "Ku soo dhowow bot-ka Trtel.\n\nQor magaca suurad, qaari ama labadaba, tusaale:\n{ex}\n\nAma ka dooro badhamada.",
@@ -1887,7 +1916,8 @@
   "ch_fail": "Suuradda laguma daabici karin “{c}”. Waqtiga xiga ayaan mar kale isku dayi doonnaa.",
   "ch_cap": "Suuradda {s}\n\nQaariga: {r}\nTirada aayadaha: {n}\nMuddada: {d}",
   "ch_priv": "Haddii aad shiddo daabacaadda kanaalkaaga, waxaa la kaydiyaa aqoonsiga iyo magaca kanaalka, lambarka wada-sheekeysigaaga iyo dejinta daabacaadda. Dhammaantood waa la tirtiraa marka aad joojiso daabacaadda ama aad bot-ka ka saarto kanaalka.",
-  "lang_priv": "Haddii aad luqad ka doorato liiska luqadaha, doorashadaada waxaa lala kaydiyaa lambarka wada-sheekeysiga, waana la tirtiraa marka aad xannibto bot-ka."
+  "lang_priv": "Haddii aad luqad ka doorato liiska luqadaha, doorashadaada waxaa lala kaydiyaa lambarka wada-sheekeysiga, waana la tirtiraa marka aad xannibto bot-ka.",
+  "ch_link": "Xiriirka tilaawada"
  },
  "sq": {
   "welcome": "Mirë se vini në botin Trtel.\n\nShkruani emrin e një sureje, të një recituesi ose të dyja, për shembull:\n{ex}\n\nOse zgjidhni nga butonat.",
@@ -1950,7 +1980,8 @@
   "ch_fail": "Sureja nuk mundi të publikohej në «{c}». Do të provojmë përsëri në orarin e ardhshëm.",
   "ch_cap": "Sureja {s}\n\nRecituesi: {r}\nNumri i ajeteve: {n}\nKohëzgjatja: {d}",
   "ch_priv": "Nëse aktivizoni publikimin në kanalin tuaj, ruhen ID-ja dhe emri i kanalit, numri i bisedës suaj dhe cilësimet e publikimit. Të gjitha fshihen kur ndalni publikimin ose hiqni botin nga kanali.",
-  "lang_priv": "Nëse zgjidhni një gjuhë nga lista e gjuhëve, zgjedhja juaj ruhet bashkë me numrin e bisedës dhe fshihet kur e bllokoni botin."
+  "lang_priv": "Nëse zgjidhni një gjuhë nga lista e gjuhëve, zgjedhja juaj ruhet bashkë me numrin e bisedës dhe fshihet kur e bllokoni botin.",
+  "ch_link": "Lidhja e recitimit"
  },
  "sr": {
   "welcome": "Добро дошли у Trtel бот.\n\nУпишите назив суре, име учача или обоје, на пример:\n{ex}\n\nИли изаберите помоћу дугмади.",
@@ -2013,7 +2044,8 @@
   "ch_fail": "Суру није било могуће објавити на „{c}“. Покушаћемо поново у следећем термину.",
   "ch_cap": "Сура {s}\n\nУчач: {r}\nБрој ајета: {n}\nТрајање: {d}",
   "ch_priv": "Ако укључите објављивање на свом каналу, чувају се ИД и име канала, број вашег разговора и подешавања објављивања. Све се брише кад зауставите објављивање или уклоните бота са канала.",
-  "lang_priv": "Ако изаберете језик са листе језика, ваш избор се чува уз број разговора и брише када блокирате бота."
+  "lang_priv": "Ако изаберете језик са листе језика, ваш избор се чува уз број разговора и брише када блокирате бота.",
+  "ch_link": "Линк до учења"
  },
  "sv": {
   "welcome": "Välkommen till Trtel-boten.\n\nSkriv en sura, en recitatör eller båda, till exempel:\n{ex}\n\nEller välj med knapparna.",
@@ -2076,7 +2108,8 @@
   "ch_fail": "Suran kunde inte publiceras i ”{c}”. Vi försöker igen vid nästa planerade tid.",
   "ch_cap": "Sura {s}\n\nRecitatör: {r}\nAntal verser: {n}\nLängd: {d}",
   "ch_priv": "Om du slår på publicering i din kanal sparas kanalens ID och namn, ditt chattnummer och inställningarna för publicering. Allt tas bort när du slutar publicera eller tar bort boten från kanalen.",
-  "lang_priv": "Om du väljer ett språk i språklistan sparas ditt val med chattens nummer och raderas när du blockerar boten."
+  "lang_priv": "Om du väljer ett språk i språklistan sparas ditt val med chattens nummer och raderas när du blockerar boten.",
+  "ch_link": "Länk till recitationen"
  },
  "sw": {
   "welcome": "Karibu kwenye bot ya Trtel.\n\nAndika jina la sura, la msomaji au yote mawili, kwa mfano:\n{ex}\n\nAu chagua kwenye vitufe.",
@@ -2139,7 +2172,8 @@
   "ch_fail": "Sura haikuweza kuchapishwa kwenye “{c}”. Tutajaribu tena wakati ujao uliopangwa.",
   "ch_cap": "Sura {s}\n\nMsomaji: {r}\nIdadi ya aya: {n}\nMuda: {d}",
   "ch_priv": "Ukiwasha uchapishaji kwenye chaneli yako, kitambulisho na jina la chaneli, nambari ya mazungumzo yako na mipangilio ya uchapishaji huhifadhiwa. Vyote hufutwa unaposimamisha uchapishaji au kuondoa bot kwenye chaneli.",
-  "lang_priv": "Ukichagua lugha kwenye orodha ya lugha, chaguo lako huhifadhiwa pamoja na nambari ya mazungumzo na hufutwa ukiizuia bot."
+  "lang_priv": "Ukichagua lugha kwenye orodha ya lugha, chaguo lako huhifadhiwa pamoja na nambari ya mazungumzo na hufutwa ukiizuia bot.",
+  "ch_link": "Kiungo cha kisomo"
  },
  "ta": {
   "welcome": "Trtel பாட்-க்கு வரவேற்கிறோம்.\n\nஒரு சூரா, ஓதுபவர் அல்லது இரண்டின் பெயரையும் தட்டச்சு செய்யுங்கள், உதாரணமாக:\n{ex}\n\nஅல்லது பொத்தான்களில் இருந்து தேர்ந்தெடுங்கள்.",
@@ -2202,7 +2236,8 @@
   "ch_fail": "“{c}” இல் சூராவை வெளியிட முடியவில்லை. அடுத்த குறித்த நேரத்தில் மீண்டும் முயல்வோம்.",
   "ch_cap": "சூரா {s}\n\nஓதுபவர்: {r}\nவசனங்களின் எண்ணிக்கை: {n}\nகால அளவு: {d}",
   "ch_priv": "உங்கள் சேனலில் வெளியீட்டை இயக்கினால், சேனலின் அடையாள எண்ணும் பெயரும், உங்கள் உரையாடல் எண்ணும், வெளியீட்டு அமைப்புகளும் சேமிக்கப்படும். வெளியீட்டை நிறுத்தும்போது அல்லது பாட்-ஐச் சேனலிலிருந்து அகற்றும்போது அனைத்தும் நீக்கப்படும்.",
-  "lang_priv": "மொழிகளின் பட்டியலிலிருந்து ஒரு மொழியைத் தேர்ந்தெடுத்தால், உங்கள் தேர்வு உரையாடல் எண்ணுடன் சேமிக்கப்படும்; பாட்-ஐத் தடுக்கும்போது அது நீக்கப்படும்."
+  "lang_priv": "மொழிகளின் பட்டியலிலிருந்து ஒரு மொழியைத் தேர்ந்தெடுத்தால், உங்கள் தேர்வு உரையாடல் எண்ணுடன் சேமிக்கப்படும்; பாட்-ஐத் தடுக்கும்போது அது நீக்கப்படும்.",
+  "ch_link": "ஓதலின் இணைப்பு"
  },
  "te": {
   "welcome": "Trtel బాట్‌కు స్వాగతం.\n\nసూరా పేరు, ఖారీ పేరు లేదా రెండూ టైప్ చేయండి, ఉదాహరణకు:\n{ex}\n\nలేదా బటన్ల నుండి ఎంచుకోండి.",
@@ -2265,7 +2300,8 @@
   "ch_fail": "“{c}”లో సూరాను ప్రచురించడం సాధ్యపడలేదు. తదుపరి నిర్ణీత సమయంలో మళ్లీ ప్రయత్నిస్తాము.",
   "ch_cap": "సూరా {s}\n\nఖారీ: {r}\nఆయతుల సంఖ్య: {n}\nనిడివి: {d}",
   "ch_priv": "మీ ఛానెల్‌లో ప్రచురణను ఆన్ చేస్తే, ఛానెల్ ఐడీ, పేరు, మీ చాట్ నంబరు, ప్రచురణ సెట్టింగులు నిల్వ చేయబడతాయి. మీరు ప్రచురణ ఆపినప్పుడు లేదా బాట్‌ను ఛానెల్ నుండి తీసివేసినప్పుడు అన్నీ తొలగించబడతాయి.",
-  "lang_priv": "భాషల జాబితా నుండి ఒక భాషను ఎంచుకుంటే, మీ ఎంపిక చాట్ నంబర్‌తో పాటు భద్రపరచబడుతుంది; బాట్‌ను బ్లాక్ చేసినప్పుడు అది తొలగించబడుతుంది."
+  "lang_priv": "భాషల జాబితా నుండి ఒక భాషను ఎంచుకుంటే, మీ ఎంపిక చాట్ నంబర్‌తో పాటు భద్రపరచబడుతుంది; బాట్‌ను బ్లాక్ చేసినప్పుడు అది తొలగించబడుతుంది.",
+  "ch_link": "పఠనం లింక్"
  },
  "th": {
   "welcome": "ยินดีต้อนรับสู่บอท Trtel\n\nพิมพ์ชื่อซูเราะฮ์ ชื่อกอรี หรือทั้งสองอย่าง เช่น:\n{ex}\n\nหรือเลือกจากปุ่ม",
@@ -2328,7 +2364,8 @@
   "ch_fail": "โพสต์ซูเราะฮ์ใน “{c}” ไม่สำเร็จ เราจะลองอีกครั้งในเวลาที่กำหนดครั้งถัดไป",
   "ch_cap": "ซูเราะฮ์ {s}\n\nกอรี: {r}\nจำนวนอายะฮ์: {n}\nความยาว: {d}",
   "ch_priv": "หากคุณเปิดการโพสต์ในช่องของคุณ ระบบจะเก็บรหัสและชื่อช่อง หมายเลขแชทของคุณ และการตั้งค่าการโพสต์ ทั้งหมดจะถูกลบเมื่อคุณหยุดโพสต์หรือนำบอทออกจากช่อง",
-  "lang_priv": "หากคุณเลือกภาษาจากรายการภาษา ระบบจะบันทึกภาษาที่คุณเลือกพร้อมหมายเลขแชท และจะลบเมื่อคุณบล็อกบอท"
+  "lang_priv": "หากคุณเลือกภาษาจากรายการภาษา ระบบจะบันทึกภาษาที่คุณเลือกพร้อมหมายเลขแชท และจะลบเมื่อคุณบล็อกบอท",
+  "ch_link": "ลิงก์การอ่าน"
  },
  "tl": {
   "welcome": "Maligayang pagdating sa Trtel bot.\n\nI-type ang pangalan ng surah, ng qari, o pareho, halimbawa:\n{ex}\n\nO pumili sa mga button.",
@@ -2391,7 +2428,8 @@
   "ch_fail": "Hindi na-post ang surah sa “{c}”. Susubukan namin ulit sa susunod na nakatakdang oras.",
   "ch_cap": "Surah {s}\n\nQari: {r}\nBilang ng mga ayah: {n}\nHaba: {d}",
   "ch_priv": "Kapag in-on mo ang pag-post sa iyong channel, itinatago ang ID at pangalan ng channel, ang numero ng iyong chat at ang mga setting ng pag-post. Binubura ang lahat ng ito kapag itinigil mo ang pag-post o inalis ang bot sa channel.",
-  "lang_priv": "Kapag pumili ka ng wika mula sa listahan ng mga wika, itatago ang iyong pinili kasama ng numero ng chat, at buburahin ito kapag na-block mo ang bot."
+  "lang_priv": "Kapag pumili ka ng wika mula sa listahan ng mga wika, itatago ang iyong pinili kasama ng numero ng chat, at buburahin ito kapag na-block mo ang bot.",
+  "ch_link": "Link ng pagbigkas"
  },
  "tr": {
   "welcome": "Trtel botuna hoş geldiniz.\n\nBir sure, bir kâri ya da ikisini birden yazın, örneğin:\n{ex}\n\nYa da düğmelerden seçin.",
@@ -2454,7 +2492,8 @@
   "ch_fail": "Sure “{c}” kanalında yayınlanamadı. Bir sonraki yayın saatinde yeniden deneyeceğiz.",
   "ch_cap": "{s} Suresi\n\nKâri: {r}\nAyet sayısı: {n}\nSüre: {d}",
   "ch_priv": "Kanalınızda yayını açarsanız kanalın kimliği ve adı, sohbet numaranız ve yayın ayarları saklanır. Yayını durdurduğunuzda veya botu kanaldan çıkardığınızda hepsi silinir.",
-  "lang_priv": "Dil listesinden bir dil seçerseniz seçiminiz sohbet numarasıyla birlikte saklanır ve botu engellediğinizde silinir."
+  "lang_priv": "Dil listesinden bir dil seçerseniz seçiminiz sohbet numarasıyla birlikte saklanır ve botu engellediğinizde silinir.",
+  "ch_link": "Tilavet bağlantısı"
  },
  "uk": {
   "welcome": "Ласкаво просимо до бота Trtel.\n\nНапишіть назву сури, ім'я читця або обидва, наприклад:\n{ex}\n\nАбо скористайтеся кнопками.",
@@ -2517,7 +2556,8 @@
   "ch_fail": "Не вдалося опублікувати суру в «{c}». Ми спробуємо ще раз у наступний призначений час.",
   "ch_cap": "Сура {s}\n\nЧитець: {r}\nКількість аятів: {n}\nТривалість: {d}",
   "ch_priv": "Якщо ви ввімкнете публікацію у своєму каналі, зберігаються ідентифікатор і назва каналу, номер вашого чату та налаштування публікації. Усе видаляється, коли ви зупиняєте публікацію або прибираєте бота з каналу.",
-  "lang_priv": "Якщо ви виберете мову зі списку мов, ваш вибір зберігається разом із номером чату й видаляється, коли ви заблокуєте бота."
+  "lang_priv": "Якщо ви виберете мову зі списку мов, ваш вибір зберігається разом із номером чату й видаляється, коли ви заблокуєте бота.",
+  "ch_link": "Посилання на читання"
  },
  "ur": {
   "welcome": "ترتیل بوٹ میں خوش آمدید۔\n\nکسی سورت یا قاری کا نام لکھیں، یا دونوں، مثلاً:\n{ex}\n\nیا بٹنوں میں سے انتخاب کریں۔",
@@ -2580,7 +2620,8 @@
   "ch_fail": "”{c}“ میں سورت نشر نہ ہو سکی۔ ہم اگلے مقررہ وقت پر دوبارہ کوشش کریں گے۔",
   "ch_cap": "سورۃ {s}\n\nقاری: {r}\nآیات کی تعداد: {n}\nدورانیہ: {d}",
   "ch_priv": "اگر آپ اپنے چینل میں نشر فعال کریں تو چینل کی شناخت اور نام، آپ کی گفتگو کا نمبر اور نشر کی ترتیبات محفوظ کی جاتی ہیں۔ نشر بند کرنے یا بوٹ کو چینل سے ہٹانے پر سب کچھ حذف ہو جاتا ہے۔",
-  "lang_priv": "اگر آپ زبانوں کی فہرست سے کوئی زبان منتخب کریں تو آپ کا انتخاب گفتگو کے نمبر کے ساتھ محفوظ کیا جاتا ہے اور بوٹ کو بلاک کرنے پر حذف کر دیا جاتا ہے۔"
+  "lang_priv": "اگر آپ زبانوں کی فہرست سے کوئی زبان منتخب کریں تو آپ کا انتخاب گفتگو کے نمبر کے ساتھ محفوظ کیا جاتا ہے اور بوٹ کو بلاک کرنے پر حذف کر دیا جاتا ہے۔",
+  "ch_link": "تلاوت کا لنک"
  },
  "uz": {
   "welcome": "Trtel botiga xush kelibsiz.\n\nSura yoki qori nomini, yoki ikkalasini yozing, masalan:\n{ex}\n\nYoki tugmalardan tanlang.",
@@ -2643,7 +2684,8 @@
   "ch_fail": "Surani “{c}” kanalida eʼlon qilib boʻlmadi. Keyingi belgilangan vaqtda qayta urinamiz.",
   "ch_cap": "{s} surasi\n\nQori: {r}\nOyatlar soni: {n}\nDavomiyligi: {d}",
   "ch_priv": "Kanalingizda eʼlon qilishni yoqsangiz, kanal identifikatori va nomi, suhbatingiz raqami va eʼlon sozlamalari saqlanadi. Eʼlon qilishni toʻxtatsangiz yoki botni kanaldan chiqarsangiz, hammasi oʻchiriladi.",
-  "lang_priv": "Tillar roʻyxatidan til tanlasangiz, tanlovingiz suhbat raqami bilan birga saqlanadi va botni bloklaganingizda oʻchiriladi."
+  "lang_priv": "Tillar roʻyxatidan til tanlasangiz, tanlovingiz suhbat raqami bilan birga saqlanadi va botni bloklaganingizda oʻchiriladi.",
+  "ch_link": "Tilovat havolasi"
  },
  "vi": {
   "welcome": "Chào mừng bạn đến với bot Trtel.\n\nHãy nhập tên surah, tên người đọc hoặc cả hai, ví dụ:\n{ex}\n\nHoặc chọn từ các nút bên dưới.",
@@ -2706,7 +2748,8 @@
   "ch_fail": "Không thể đăng surah trong “{c}”. Chúng tôi sẽ thử lại vào giờ đăng tiếp theo.",
   "ch_cap": "Surah {s}\n\nNgười đọc: {r}\nSố câu: {n}\nThời lượng: {d}",
   "ch_priv": "Nếu bạn bật đăng trong kênh của mình, ID và tên kênh, số cuộc trò chuyện của bạn và các cài đặt đăng sẽ được lưu. Tất cả bị xóa khi bạn ngừng đăng hoặc gỡ bot khỏi kênh.",
-  "lang_priv": "Nếu bạn chọn một ngôn ngữ trong danh sách ngôn ngữ, lựa chọn của bạn sẽ được lưu cùng số cuộc trò chuyện và bị xóa khi bạn chặn bot."
+  "lang_priv": "Nếu bạn chọn một ngôn ngữ trong danh sách ngôn ngữ, lựa chọn của bạn sẽ được lưu cùng số cuộc trò chuyện và bị xóa khi bạn chặn bot.",
+  "ch_link": "Liên kết bài đọc"
  },
  "zh": {
   "welcome": "欢迎使用 Trtel 机器人。\n\n输入苏拉名、诵读者名或两者，例如：\n{ex}\n\n或点击下方按钮选择。",
@@ -2769,6 +2812,7 @@
   "ch_fail": "未能在“{c}”发布苏拉。我们将在下一个预定时间重试。",
   "ch_cap": "苏拉 {s}\n\n诵读者：{r}\n节数：{n}\n时长：{d}",
   "ch_priv": "如果您在自己的频道开启发布，我们会保存频道的ID和名称、您的对话编号以及发布设置。停止发布或将机器人移出频道后，这些信息会全部删除。",
-  "lang_priv": "如果您从语言列表中选择语言，您的选择将与对话编号一起保存，并在您屏蔽机器人后删除。"
+  "lang_priv": "如果您从语言列表中选择语言，您的选择将与对话编号一起保存，并在您屏蔽机器人后删除。",
+  "ch_link": "诵读链接"
  }
 }
