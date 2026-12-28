@@ -35,6 +35,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:10px}legend{pa
 .sc{position:fixed;inset:0;display:flex;flex-direction:column;gap:calc(var(--u)*.8);padding:max(calc(var(--u)*1.3),env(safe-area-inset-top)) max(calc(var(--u)*1.8),env(safe-area-inset-right)) max(calc(var(--u)*1.3),env(safe-area-inset-bottom)) max(calc(var(--u)*1.8),env(safe-area-inset-left));font-size:var(--u);line-height:1.4;transition:opacity 1s}
 .sc header,.sc footer{display:flex;justify-content:space-between;gap:calc(var(--u)*1.5);flex:none}
 .ck,.pr{display:grid;align-content:start}.pr{text-align:end}
+.ck{flex:none}.ck b{white-space:nowrap}
 .ck b,.pr b{font-size:3.2em;line-height:1.2;font-variant-numeric:tabular-nums}.pr b{color:var(--accent);font-size:1.7em;line-height:1.35}
 .ck span,.pr #pl{color:var(--muted)}#pt{font-size:1.5em;font-weight:600;font-variant-numeric:tabular-nums}.sc span:empty,.sc b:empty,.sc small:empty{display:none}
 .sc main{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
