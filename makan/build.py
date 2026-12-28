@@ -48,6 +48,7 @@ def mean_tr(key, s, a, b):
         if x not in out: out.append(x)
     return ' '.join(out)
 
+DT = load(SITE, 'i18n/dates.json')      # أسماء الأيام والأشهر، للغة لا يعرفها المتصفح
 SEL, IDX = load(QTR, 'select.json'), load(QTR, 'index.json'); n = 0
 for l in LG:
     s = UI[l]
@@ -57,6 +58,7 @@ for l in LG:
         assert key, l + ': بلا ترجمة معتمدة'
         o = {'s': s, 'src': IDX[key]['title'], 'm': [mean_tr(key, *x[1:4]) for x in A], 'pm': mean_tr(key, *PR)}
         if IDX[key].get('direction'): o['md'] = IDX[key]['direction']
+    if l in DT: o['d'] = {k: DT[l][k] for k in ('w', 'hm', 'gm', 'h', 'g')}
     miss = [x[0] for x, m in zip(A, o['m']) if not m]
     assert o['pm'] and len(miss) < len(A) / 2 and 'fadhkuruni' not in miss, (l, miss)
     if miss: print(l, 'بلا ترجمة:', *miss)

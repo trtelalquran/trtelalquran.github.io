@@ -11,7 +11,7 @@
   const S = Object.assign({ mode: 'audio', st: 'trtel', ml: 'en', city: null, ad: 'stop', am: 20, hrs: 0, h1: '08:00', h2: '23:00', theme: 'navy', font: 0, ps: 3, ck: 1, lang: '', run: 0 }, read('makan'));
   if ((S.v || 0) < 3) { if (!S.v && S.st === 'mushaf') S.st = 'trtel'; S.v = 3; S.ps = 3; }   // الافتراضي صار إذاعة ترتيل، وشاشة الصلاة مع الآية (2026-12-28)
   const save = () => { try { localStorage.setItem('makan', JSON.stringify(S)); } catch (e) {} };
-  const HM = /^([01]\d|2[0-3]):[0-5]\d$/, THEMES = ['light', 'navy', 'green'], OLED = ['black', 'mono', 'emerald', 'blue', 'copper'], FONTS = [0, 1, 2, 3], PS = [1, 2, 3, 4], CK = [1, 2, 3, 4, 5], MINS = [10, 15, 20, 30, 45];
+  const HM = /^([01]\d|2[0-3]):[0-5]\d$/, THEMES = ['light', 'navy', 'green'], OLED = ['black', 'mono', 'emerald', 'blue', 'copper'], FONTS = [0, 1, 2, 3], PS = [1, 2, 3, 4], CK = [1, 2, 3, 4, 5, 6], MINS = [10, 15, 20, 30, 45];
   const site = read('prayer');   // من ضبط مواقيته في موقع ترتيل تُؤخذ مدينته وطريقته
   if (!S.city && site.city && isFinite(site.city.lat) && site.city.tz) S.city = site.city;
   let wantCity = null;
@@ -28,7 +28,7 @@
 
   /* ───── البيانات ───── */
   let A, D, L, N, CITIES;
-  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=5'), getJ('/stations/i18n/' + l + '.json?v=2')]); lang = l; };
+  const loadLang = async l => { [L, N] = await Promise.all([getJ('i18n/' + l + '.json?v=6'), getJ('/stations/i18n/' + l + '.json?v=2')]); lang = l; };
   for (;;) {
     try { [A, D] = await Promise.all([getJ('data/ayat.json?v=3'), getJ('/stations/data/stations.json?v=2')]); LANGS = A.langs.map(l => l[0]);
       await loadLang(lang || pick(wantLang) || pick(S.lang) || (navigator.languages || []).map(l => pick(l.split('-')[0])).find(Boolean) || 'en'); break; }
@@ -85,6 +85,11 @@
   const ymd = t => dtf('en-CA-u-ca-gregory-nu-latn', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(t).split('-').map(Number);
   const hj = () => Math.max(-2, Math.min(2, Math.round(+site.hijri || 0))) * 864e5;
   function dates(t) {
+    if (L.d && !Intl.DateTimeFormat.supportedLocalesOf(loc(lang)).length) {   // لغة لا يعرفها المتصفح: الأسماء من i18n/dates.json
+      const g = ymd(t), h = {}; dtf('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(t + hj()).forEach(p => { h[p.type] = parseInt(p.value, 10); });
+      const f = (s, d, m, y) => s.replace('{w}', L.d.w[new Date(Date.UTC(g[0], g[1] - 1, g[2])).getUTCDay()]).replace('{d}', d).replace('{m}', m).replace('{y}', y);
+      return [f(L.d.h, h.day, L.d.hm[h.month - 1], h.year), f(L.d.g, g[2], L.d.gm[g[1] - 1], g[0])];
+    }
     const g = dtf(loc(lang) + '-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(t) + (lang === 'ar' ? ' م' : '');
     let h = ''; try { h = dtf(loc(lang) + '-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(t + hj()); } catch (e) {}
     return [h, g];
@@ -214,21 +219,21 @@
     let p = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c) p += `M${x + 1} ${y + 1}h1v1h-1z`; }));
     $('#qr').innerHTML = `<svg viewBox="0 0 ${n} ${n}" role="img" aria-label="${esc(u)}"><path shape-rendering="crispEdges" d="${p}"/></svg>`;
   }
-  /* أشكال الساعة: 1 أرقام بالثواني، 2 أرقام، 3 عقارب، 4 حلقة تمتلئ مع الثواني، 5 بطاقات. لا يُعاد كل ثانية إلا ما تغيّر */
+  /* أشكال الساعة: 1 أرقام بالثواني، 2 أرقام، 3 عقارب، 4 حلقة تمتلئ مع الثواني، 5 بطاقات، 6 بطاقات بالثواني. لا يُعاد كل ثانية إلا ما تغيّر */
   const HAND = (id, y, w) => `<line id="${id}" x1="50" y1="50" x2="50" y2="${y}" stroke-width="${w}"/>`;
   function face(now, ck = $('#ck')) {
     const t = clock(now), s = new Date(now).getSeconds(), k = [S.ck, t, lang].join('|');
-    if (ck.dataset.k !== k) { ck.dataset.k = k; ck.className = 'k' + S.ck;
+    if (ck.dataset.k !== k) { ck.dataset.k = k; ck.className = 'k' + S.ck + (S.ck === 6 ? ' k5' : '');
       const [n] = t.match(/\d+\D\d+/) || [t], rest = t.replace(n, '').trim();
       if (S.ck === 3) {
         const [h, m] = dtf('en-GB-u-nu-latn', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now).split(':').map(Number);
         let p = ''; for (let i = 0; i < 12; i++) p += `<line class="${i % 3 ? 'm' : 'h'}" x1="50" y1="4" x2="50" y2="${i % 3 ? 9 : 13}" transform="rotate(${i * 30} 50 50)"/>`;
         ck.innerHTML = `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(t)}">${p}<g transform="rotate(${h % 12 * 30 + m / 2} 50 50)">${HAND('ch', 25, 5)}</g><g transform="rotate(${m * 6} 50 50)">${HAND('cm', 12, 3.2)}</g>${HAND('sh', 9, 1.2)}<circle cx="50" cy="50" r="3"/></svg>`;
       } else if (S.ck === 4) ck.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="m" cx="50" cy="50" r="47"/><circle id="sr" cx="50" cy="50" r="47" transform="rotate(-90 50 50)"/></svg><span><bdi dir="ltr">${esc(n)}</bdi><small>${esc(rest)}</small></span>`;
-      else if (S.ck === 5) ck.innerHTML = `<bdi dir="ltr">${n.split(/\D/).map(x => `<i>${x}</i>`).join('')}</bdi><small>${esc(rest)}</small>`;
+      else if (S.ck > 4) ck.innerHTML = `<bdi dir="ltr">${n.split(/\D/).map(x => `<i>${x}</i>`).join('')}${S.ck === 6 ? '<i id="cs"></i>' : ''}</bdi><small>${esc(rest)}</small>`;
       else ck.innerHTML = esc(t).replace(/\d+\D\d+/, `<bdi dir="ltr">$&${S.ck === 1 ? '<i id="cs"></i>' : ''}</bdi>`);
     }
-    if (S.ck === 1) set($('#cs', ck), ':' + String(s).padStart(2, '0'));
+    if (S.ck === 1 || S.ck === 6) set($('#cs', ck), (S.ck === 1 ? ':' : '') + String(s).padStart(2, '0'));
     if (S.ck === 3) $('#sh', ck).setAttribute('transform', `rotate(${s * 6} 50 50)`);
     if (S.ck === 4) $('#sr', ck).style.strokeDasharray = RING * s / 60 + ' ' + RING;
   }
