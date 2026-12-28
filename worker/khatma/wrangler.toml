@@ -1,20 +1,14 @@
-# خادم الختمة الجماعية (2026-12-28). يُنشر تلقائيًا من .github/workflows/khatma-worker.yml
+# الختمة الجماعية أُلغيت (2026-12-28)، انظر index.js. يُنشر من .github/workflows/khatma-worker.yml
 name = "trtel-khatma"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-[[durable_objects.bindings]]
-name = "KHATMA"
-class_name = "Khatma"
-
-# SQLite: المتاح في الخطة المجانية
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Khatma"]
 
-# 10 ختمات جديدة في الدقيقة من الاتصال الواحد
-[[ratelimits]]
-name = "LIMIT"
-namespace_id = "7301"
-simple = { limit = 10, period = 60 }
+# يحذف الكائنات وبياناتها
+[[migrations]]
+tag = "v2"
+deleted_classes = ["Khatma"]

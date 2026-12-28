@@ -4,6 +4,7 @@
     { "id": "kids", "name": "جزء عمّ للأطفال" },
     { "id": "maani", "name": "إذاعة معاني القرآن" },
     { "id": "stations", "name": "محطات ترتيل" },
+    { "id": "khatma", "name": "ختمة ترتيل" },
     { "id": "salah", "name": "أول خطوة" },
     { "id": "basir", "name": "بصير" }
   ],
