@@ -32,7 +32,7 @@ A['mcp'] = {c: {'t': W[c]['dMH'], 'p': [W[c]['dM4']]} for c in W if 'dM4' in W[c
 A['_order'].append('mcp')
 # حفظ ومراجعة: سطر الخصوصية هو سطر صفحته نفسه (i18n/hifz.json)
 HZ = json.load(open(os.path.join(ROOT, 'i18n', 'hifz.json'), encoding='utf-8'))
-A['hifz'] = {c: {'t': HZ[c]['app'], 'p': [HZ[c]['privacy']]} for c in HZ}
+A['hifz'] = {c: {'t': HZ[c]['app'], 'p': [HZ[c]['privacy']]} for c in HZ if 'app' in HZ[c] and 'privacy' in HZ[c]}
 A['_order'].insert(A['_order'].index('khatma') + 1, 'hifz')
 def abody(a, c):
     e = html.escape

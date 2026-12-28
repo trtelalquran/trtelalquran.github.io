@@ -231,6 +231,7 @@ Rules:
 - Write natural, short UI text a native speaker would expect in a modern app, in the target language's usual script.
 - Keep every placeholder and tag exactly: {x}, $1, %d, %s, %1$s, <b>, </b>, <small>, <span ...>, <q>, etc. Never translate inside {}.
 - Match the terminology and brand spelling of the existing translations given as a glossary (e.g. the app's name).
+- The brand ترتيل is written "Trtel" in Latin letters, unless the glossary spells it otherwise.
 - Islamic terms: use the established term in that language (e.g. Tarawih, Mushaf, Surah, Adhan), as the glossary does.
 - Do NOT translate or paraphrase any Quranic verse, hadith, or dhikr/supplication wording. If an item's text is or quotes
   such content, put its id in "religious" and leave it out of "items".

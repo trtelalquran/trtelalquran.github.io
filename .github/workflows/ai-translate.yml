@@ -50,8 +50,8 @@ jobs:
           python build_seo_pages.py
           # إعادة البناء من هنا تغيّر lastmod الخرائط بلا سبب؛ الترجمة لا تضيف صفحات
           git checkout -- 'sitemap*.xml' sitemap-lastmod.json 2>/dev/null || true
-      - name: Commit
-        if: steps.tr.outputs.written != '0'
+      - name: Commit   # ولو فشلت إعادة البناء: الترجمة مدفوعة الثمن فلا تضيع (2026-12-28)
+        if: ${{ !cancelled() && steps.tr.outputs.written != '0' }}
         id: commit
         run: |
           git config user.name "trtel-ai"
