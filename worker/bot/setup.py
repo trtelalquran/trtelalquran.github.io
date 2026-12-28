@@ -17,6 +17,8 @@ def call(method, **body):
             if e.code != 429:
                 sys.exit(f'::error::{method}: {r.get("description")}')
             time.sleep(r.get('parameters', {}).get('retry_after', 5) + 1)
+        except (OSError, ValueError):  # انقطاع عابر (URLError من OSError)
+            time.sleep(5)
     sys.exit(f'::error::{method}: تكرر الرفض')
 
 
