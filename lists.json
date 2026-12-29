@@ -586,8 +586,8 @@
    "name": "د. سعود بن إبراهيم الشريم",
    "m3u": "https://trtel.vip/lists/reciter-saud-al-shuraim.m3u",
    "urls": "https://trtel.vip/lists/reciter-saud-al-shuraim-urls.txt",
-   "n": 258,
-   "hours": 87.0,
+   "n": 260,
+   "hours": 87.4,
    "page": "https://archive.org/details/trtel-alquran-saud-al-shuraim",
    "zip": "https://archive.org/compress/trtel-alquran-saud-al-shuraim",
    "mb": 6265
@@ -627,7 +627,7 @@
    "m3u": "https://trtel.vip/lists/reciter-muhammad-al-muhaisni.m3u",
    "urls": "https://trtel.vip/lists/reciter-muhammad-al-muhaisni-urls.txt",
    "n": 43,
-   "hours": 22.6,
+   "hours": 22.5,
    "page": "https://archive.org/details/trtel-alquran-muhammad-al-muhaisni",
    "zip": "https://archive.org/compress/trtel-alquran-muhammad-al-muhaisni",
    "mb": 1667
@@ -636,8 +636,8 @@
    "name": "د. صلاح بن محمد البدير",
    "m3u": "https://trtel.vip/lists/reciter-salah-al-budair.m3u",
    "urls": "https://trtel.vip/lists/reciter-salah-al-budair-urls.txt",
-   "n": 29,
-   "hours": 16.4,
+   "n": 30,
+   "hours": 16.9,
    "page": "https://archive.org/details/trtel-alquran-salah-al-budair",
    "zip": "https://archive.org/compress/trtel-alquran-salah-al-budair",
    "mb": 1244
@@ -766,12 +766,12 @@
    "name": "تلاوات متنوعة",
    "m3u": "https://trtel.vip/lists/reciter-misc.m3u",
    "urls": "https://trtel.vip/lists/reciter-misc-urls.txt",
-   "n": 51,
-   "hours": 12.9
+   "n": 47,
+   "hours": 13.0
   }
  ],
  "all": {
-  "n": 6503,
+  "n": 6502,
   "gb": 46
  }
 }
