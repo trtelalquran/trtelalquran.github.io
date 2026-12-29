@@ -4,6 +4,11 @@
 /* الأسود لشاشات OLED: سواد كامل بلا تدرّج، ونص أهدأ */
 [data-theme=black]{--bg:#000;--card:#121212;--accent:#C2A25F;--dim:#4A3E23;--ink:#D8D2C6;--muted:#8C8C8C;--on:#000;--hero:#1E1A10;color-scheme:dark}
 [data-theme=green]{--bg:#0E2A22;--card:#17392F;--accent:#D4B26A;--dim:#6B5A35;--ink:#F2EFE4;--muted:#A8BCB2;--on:#0E2A22;--hero:#1F4D3F;color-scheme:dark}
+/* ثيمات الموقع نفسها، حين تكون المحطات تبويبًا فيه أو تُفتح منه */
+[data-theme=paper]{--bg:#f5efe2;--card:#fbf6ea;--accent:#8a6d25;--dim:#dccfae;--ink:#22303f;--muted:#6f6248;--on:#fff;--hero:#efe4c6;color-scheme:light}
+[data-theme=blue]{--bg:#e4edf6;--card:#fbfdff;--accent:#2f5f8f;--dim:#c5d6e8;--ink:#13243a;--muted:#56677c;--on:#fff;--hero:#d6e4f2;color-scheme:light}
+[data-theme=dark]{--bg:#0f1a26;--card:#17283b;--accent:#c9a35a;--dim:#33465e;--ink:#e9e2d0;--muted:#8fa3b8;--on:#0f1a26;--hero:#23344a;color-scheme:dark}
+[data-theme=mono]{--bg:#000;--card:#0c0c0c;--accent:#cfcfcf;--dim:#333;--ink:#e2e2e2;--muted:#8f8f8f;--on:#000;--hero:#1c1c1c;color-scheme:dark}
 :root{--bg2:var(--card);--line:var(--dim);--mut:var(--muted);--rec:var(--accent);--gold:var(--accent);--panel:var(--card);--body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--u:clamp(14px,1.05vw + .75vh,40px)}/* أسماء ألوان الموقع لنافذة المدينة والشاشة الخافتة */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -18,8 +23,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #app>h1,#app>p,#app>button{margin:16px;font-size:18px}#app>button.c{width:auto}
 /* الشاشة */
 .sc{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(3.2vmin,env(safe-area-inset-top)) max(5vmin,env(safe-area-inset-right)) max(calc(var(--u)*8.6),env(safe-area-inset-bottom)) max(5vmin,env(safe-area-inset-left));transform:translate(var(--sx,0),var(--sy,0));transition:transform 2s ease;font-size:var(--u)}
-/* شعار ترتيل من نسيج الشاشة: قناع يأخذ لون الثيم خلف التلاوة، لا صورة فوقها */
-.lg{position:absolute;inset:0;background:var(--accent);opacity:var(--lg,.13);-webkit-mask:url(icons/logo.webp) center/auto min(86%,96vw) no-repeat;mask:url(icons/logo.webp) center/auto min(86%,96vw) no-repeat;pointer-events:none}
+/* شعار ترتيل من نسيج الشاشة: قناعان يأخذان لون الثيم، زخرفة خلف التلاوة والاسم في أعلاها، لا صورة فوقها */
+.lw{display:block;height:2.7em;margin:0 auto .5em;background:var(--accent);opacity:.75;-webkit-mask:url(icons/trtel.webp) center/contain no-repeat;mask:url(icons/trtel.webp) center/contain no-repeat}
+.lg{position:absolute;inset:0;background:var(--accent);opacity:var(--lg,.13);-webkit-mask:url(icons/logo.webp?v=2) center/auto min(86%,96vw) no-repeat;mask:url(icons/logo.webp?v=2) center/auto min(86%,96vw) no-repeat;pointer-events:none}
 .sc>:not(.lg){position:relative}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:2em;font-variant-numeric:tabular-nums}
 .ck{color:var(--muted);line-height:1.45}.ck span{display:block;font-size:.95em}
@@ -36,7 +42,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 .on .live::before{animation:p 1.6s ease-in-out infinite alternate}@keyframes p{to{opacity:.25}}
 .mid h2{font-size:min(4.6em,13vw);line-height:1.3;margin:.12em 0 .04em;overflow-wrap:anywhere;color:var(--accent)}
 .mid h2.long{font-size:min(2.6em,8vw);line-height:1.4}
-.who{font-size:1.45em}
+.who{font-size:1.45em}.tight h2{font-size:min(2.5em,8vw)!important}
 .bar{height:3px;border-radius:3px;background:var(--dim);margin:1.5em auto .4em;overflow:hidden;max-width:34em}
 .bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}[dir=rtl] .bar i{transform-origin:100% 50%}
 .tm{display:flex;justify-content:space-between;font-size:.85em;color:var(--muted);font-variant-numeric:tabular-nums;max-width:40em;margin:auto}
@@ -84,12 +90,12 @@ option{color:var(--ink);background:var(--card)}
 .tg::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:inset-inline-start .2s}.tg:checked{background:var(--accent)}.tg:checked::after{inset-inline-start:26px}
 .sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:46px;height:46px;border-radius:50%;border:2px solid var(--dim);display:grid;place-items:center}
 .sw [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--bg) inset}
-[data-th=light]{background:#F6F1E6}[data-th=navy]{background:#0F1F36}[data-th=green]{background:#0E2A22}[data-th=black],[data-th=dim]{background:#000}[data-th=dim]{color:#8c8c8c}
+[data-th=light]{background:#F6F1E6}[data-th=navy]{background:#0F1F36}[data-th=green]{background:#0E2A22}[data-th=paper]{background:#f5efe2}[data-th=blue]{background:#d6e4f2}[data-th=dark]{background:#0f1a26}[data-th=mono],[data-th=black],[data-th=dim]{background:#000}[data-th=dim]{color:#8c8c8c}
 .fo{font-size:.84em;color:var(--muted);margin-top:18px}
 /* الجوال والتابلت بالطول */
 @media (orientation:portrait){
  :root{--u:clamp(14px,2.15vmin + .42vh,30px)}
- .sc{padding-bottom:max(calc(var(--u)*13.5),calc(env(safe-area-inset-bottom) + 190px))}
+ .sc{padding-bottom:max(calc(var(--u)*12),calc(env(safe-area-inset-bottom) + 190px))}
  .hd{flex-direction:column;align-items:center;gap:.7em;text-align:center}.ck .fc{margin-inline:auto;font-size:1.4em}.ck .fc3,.ck .fc4{font-size:1.15em}
  .py{text-align:center}.py ul{justify-content:center;gap:min(1.3em,3.4vw);flex-wrap:wrap}
  .mid h2{font-size:min(4em,11.8vw)}
@@ -98,12 +104,13 @@ option{color:var(--ink);background:var(--card)}
  .pn header{padding-top:10px}
 }
 @media (orientation:portrait) and (max-height:700px){
- .sc{padding-top:10px;padding-bottom:166px}.ck .fc{font-size:1.1em}.ck .fc3,.ck .fc4{font-size:.8em}.ck:has(.fc3,.fc4) #d1{align-self:center;grid-row:1/3}.ck .fc5,.ck .fc6{font-size:.95em}.hd{gap:.2em}.py ul,#d2{display:none}.bar{margin-top:.7em}.nx{margin-top:.3em}.msg:empty{display:none}.mid h2{font-size:min(3.2em,11.8vw)}.mid h2.long{font-size:min(2em,7vw)}
+ .sc{padding-top:10px;padding-bottom:166px}.lw{height:1.7em;margin-bottom:.2em}.ck .fc{font-size:1.1em}.ck .fc3,.ck .fc4{font-size:.8em}.ck:has(.fc3,.fc4) #d1{align-self:center;grid-row:1/3}.ck .fc5,.ck .fc6{font-size:.95em}.hd{gap:.2em}.py ul,#d2{display:none}.bar{margin-top:.7em}.nx{margin-top:.3em}.msg:empty{display:none}.mid h2{font-size:min(3.2em,11.8vw)}.mid h2.long{font-size:min(2em,7vw)}
  .ft{gap:.3em;padding-bottom:8px}.tp .big{width:64px;height:64px}
 }
+@media (orientation:portrait) and (max-height:520px){.lw,.ck #d1,.py,.nx{display:none!important}.sc{padding-bottom:142px}.ck .fc{font-size:.8em!important}.mid h2{font-size:min(2.6em,10vw)}.hr{font-size:1.1em}.bar{margin-top:.4em}.tp .big{width:56px;height:56px}}   /* تبويبًا داخل الموقع في أصغر الجوالات */
 /* الجوال بالعرض */
 @media (max-height:480px) and (orientation:landscape){
- :root{--u:13px}.sc{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:78px}.ck .fc{font-size:.9em}.mid h2{font-size:2.7em}.mid h2.long{font-size:1.8em}.bar{margin-top:.6em}.nx{margin-top:.2em}.msg:empty{display:none}.who{font-size:1.2em}
+ :root{--u:13px}.lw{display:none}.sc{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:78px}.ck .fc{font-size:.9em}.mid h2{font-size:2.7em}.mid h2.long{font-size:1.8em}.bar{margin-top:.6em}.nx{margin-top:.2em}.msg:empty{display:none}.who{font-size:1.2em}
  .ft{padding-bottom:8px}.tp .big{width:60px;height:60px}.ft h1{font-size:1em}nav button{padding:.2em}
 }
 @media (max-width:1100px) and (orientation:landscape){.ft h1{display:none}.ft{grid-template-columns:auto auto 1fr}.tp{grid-column:2}}
