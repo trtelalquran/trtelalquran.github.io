@@ -240,13 +240,7 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   window.StTg = () => toggle();
   function toggle() { if (P.want || wait) { wait = false; P.stop(); } else start(); }
   function choose(id) { if (id === cur && P.want) return; cur = id; store.set('id', id); url(); start(); }
-  /* العدّاد المجهول (المالك 2026-12-29): بعد دقيقة استماع يُرسل معرّف المحطة وحده، مرة في اليوم لكل محطة ما دامت الصفحة مفتوحة. لا في التطبيق ولا خارج trtel.vip */
-  const sent = new Set(); let ctr;
-  function count() {
-    clearTimeout(ctr); if (NB || BOT || !/^(www\.)?trtel\.vip$/.test(location.hostname) || !navigator.sendBeacon) return;
-    const id = cur; ctr = setTimeout(() => { const k = id + new Date().toDateString(); if (id !== cur || !P.want || P.lost || !P.a.currentTime || sent.has(k)) return; sent.add(k); navigator.sendBeacon('https://trtel-count.trtelalquran.workers.dev/', id); }, 60000);
-  }
-  function start() { count(); relayCheck(); oops = false; const S = schedule(cur); wait = !S; if (S) P.play(S, cur); else { if (P.want) P.stop(); paint(); } }
+  function start() { relayCheck(); oops = false; const S = schedule(cur); wait = !S; if (S) P.play(S, cur); else { if (P.want) P.stop(); paint(); } }
   const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
   const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   let shown = '', meta = '', fitK = '';
