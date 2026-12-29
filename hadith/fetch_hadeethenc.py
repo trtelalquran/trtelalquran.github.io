@@ -41,6 +41,12 @@ KANZ_SKIP = set('''2952 2954 3021 3079 3102 3440 4219 4294 4298 4927 4948 5349 5
 NOTIF = '65492 4549 4944 8288'.split()
 
 
+# صفحة رمضان (2026-12-29) → hadith/ram/<lang>.json بالشروط نفسها، ومعها شرح الموسوعة وفوائدها كما هما: [..., الشرح, [الفوائد]].
+# الترتيب والتقسيم في build_seo_pages.py (RAM_HAD)، و5799 لبطاقات الأيام وحدها.
+RAMADAN = ('10107 4196 3546 3738 6179 3591 2753 4498 4457 4438 6185 6271 4525 66270 4520 '
+           '65512 11259 10412 3236 5520 4541 4944 3755 4540 4202 4495 5799').split()
+
+
 def get(path, **q):
     url = API + path + ('?' + urllib.parse.urlencode(q) if q else '')
     for i in range(6):
@@ -64,7 +70,7 @@ def site_langs():
     return [x[0] for x in json.loads(re.search(r'/\*LANGS\*/(.*?)/\*/LANGS\*/', s, re.S).group(1))]
 
 
-def deck(CATS, OUT, titles, skip=(), extra=()):
+def deck(CATS, OUT, titles, skip=(), extra=(), full=False, langs=None):
     os.makedirs(OUT, exist_ok=True)
     for k, v in CATS.items():
         if titles.get(k) != v: sys.exit(f'category {k} changed: {titles.get(k)!r}')
@@ -88,7 +94,8 @@ def deck(CATS, OUT, titles, skip=(), extra=()):
     print(OUT, 'kept', len(kept), 'of', len(ar))
     for h in kept: print('KEEP', h['id'], h.get('grade'), '|', (h.get('title') or '')[:90])
     stamp = time.strftime('%Y-%m-%d')
-    row = lambda h: [h['id'], h.get('hadeeth'), h.get('attribution'), h.get('grade')]
+    clean = lambda t: (t or '').replace('\r', '').strip()
+    row = lambda h: [h['id'], h.get('hadeeth'), h.get('attribution'), h.get('grade')] + ([clean(h.get('explanation')), [clean(x) for x in h.get('hints') or [] if clean(x)]] if full else [])
 
     def save(lang, rows):
         fn = os.path.join(OUT, lang + '.json')
@@ -101,7 +108,7 @@ def deck(CATS, OUT, titles, skip=(), extra=()):
             json.dump({'src': 'HadeethEnc.com', 'fetched': stamp, 'h': rows}, f, ensure_ascii=False, separators=(',', ':'))
 
     save('ar', [row(h) for h in kept])
-    want = [l for l in site_langs() if l != 'ar']
+    want = [l for l in (langs or site_langs()) if l != 'ar']
     jobs = [(l, h['id']) for h in kept for l in want if l in (h.get('translations') or [])]
     print('translation requests', len(jobs))
 
@@ -171,6 +178,7 @@ def main():
     kept = deck(CATS, HERE, titles, extra=EXTRA)
     kz = deck(KANZ, os.path.join(HERE, 'kanz'), titles, skip={h['id'] for h in kept} | KANZ_SKIP)
     deck({}, os.path.join(HERE, 'notif'), titles, extra=NOTIF)
+    deck({}, os.path.join(HERE, 'ram'), titles, extra=RAMADAN, full=True, langs=list(json.load(open(os.path.join(ROOT, 'prayer', 'i18n_ramadan.json'), encoding='utf-8'))))
     if os.environ.get('DISCOVER'): discover({h['id'] for h in kept})
     # رابط الشرح في الموسوعة
     try:
