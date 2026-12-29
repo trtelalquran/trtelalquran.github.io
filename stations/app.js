@@ -93,8 +93,8 @@
   function build() {
     names(); root.lang = lang; root.dir = L.dir || 'rtl'; if (!BOT) document.title = T('title');
     const tab = (k, t) => `<button data-t="${k}" aria-expanded="false">${svg(IC[k])}<span>${esc(t)}</span></button>`;
-    app.innerHTML = `<div class="sc" id="sc"><i class="lg" aria-hidden="true"></i><header class="hd" id="hd" hidden><div class="ck"><b id="ck" class="fc"></b><span id="d1"></span><span id="d2"></span></div><div class="py" id="py" hidden><b id="pn"></b><span id="pl"></span><ul id="ps"></ul></div></header>
-<main class="mid" id="hero"><i class="lw" aria-hidden="true"></i><p class="hr"><b id="sn"></b><span id="now" hidden></span><span class="live">${esc(T('live'))}</span></p><h2 id="big"></h2><p class="who" id="who"></p><div class="bar"><i id="pr"></i></div><div class="tm"><span id="t0"></span><span id="t1"></span></div><p class="nx" id="nx"></p><p class="msg" id="msg" role="status"></p></main></div>
+    app.innerHTML = `<div class="sc" id="sc"><i class="lg" aria-hidden="true"></i><i class="lg lw" aria-hidden="true"></i><header class="hd" id="hd" hidden><div class="ck"><b id="ck" class="fc"></b><span id="d1"></span><span id="d2"></span></div><div class="py" id="py" hidden><b id="pn"></b><span id="pl"></span><ul id="ps"></ul></div></header>
+<main class="mid" id="hero"><p class="hr"><b id="sn"></b><span id="now" hidden></span><span class="live">${esc(T('live'))}</span></p><h2 id="big"></h2><p class="who" id="who"></p><div class="bar"><i id="pr"></i></div><div class="tm"><span id="t0"></span><span id="t1"></span></div><p class="nx" id="nx"></p><p class="msg" id="msg" role="status"></p></main></div>
 <footer class="ft" id="ft"><h1>${esc(T('title'))}</h1><div class="tp"><button id="pv">${svg(IC.back)}</button><button class="big" id="pp"></button><button id="nt">${svg(IC.fwd)}</button></div>
 <nav>${tab('st', T('st'))}${tab('ev', T('ruqH')).replace('>', ' hidden>')}${tab('set', T('set'))}<button id="dm" hidden>${svg(IC.dim)}<span></span></button><button id="fs"${NB || root.requestFullscreen ? '' : ' hidden'}>${svg(IC.full)}<span>${esc(T('full'))}</span></button></nav></footer>
 <div class="sh" id="sh" hidden></div><section class="pn" id="pn0" role="dialog" aria-modal="true" hidden></section>`;
@@ -185,8 +185,16 @@
     const d = X.dates(now); $('#hd').hidden = false; root.classList.add('ck1');
 face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
     const on = prayOn(); $('#py').hidden = !on; root.classList.toggle('pr1', on);
-    if (on) { const p = X.phase(), T5 = X.day(); set($('#pn'), X.name(p.k)); set($('#pl'), X.t(p.ago ? 'ago' : 'left').replace('{t}', X.hm(p.ago ? p.ms - 59999 : p.ms)));
-      $('#ps').innerHTML = FIVE.map(k => `<li${k === p.k ? ' class="on"' : ''}><span>${esc(X.name(k))}</span><b dir="ltr">${esc(X.fmt(T5[k]))}</b></li>`).join(''); }
+    if (on) pray(true);
+  }
+  // الصلاة والمتبقي عليها بالثواني (المالك 2026-12-29)، والمواقيت مع كل دقيقة وعند دخول الوقت
+  const hms = ms => { const n = Math.max(0, ms / 1000 | 0), x = v => String(v).padStart(2, '0'); return '\u2066' + (n / 3600 | 0) + ':' + x((n / 60 | 0) % 60) + ':' + x(n % 60) + '\u2069'; };
+  let pk = '';
+  function pray(all) {
+    const X = window.TrtelPrayer; if (!X || $('#py').hidden) return;
+    const p = X.phase(); set($('#pl'), X.t(p.ago ? 'ago' : 'left').replace('{t}', hms(p.ago ? p.ms : p.ms + 999)));
+    if (!all && pk === p.k + p.ago) return; pk = p.k + p.ago; const T5 = X.day(); set($('#pn'), X.name(p.k));
+    $('#ps').innerHTML = FIVE.map(k => `<li${k === p.k ? ' class="on"' : ''}><span>${esc(X.name(k))}</span><b dir="ltr">${esc(X.fmt(T5[k]))}</b></li>`).join('');
   }
   const DM = () => IN && IN.TrtelPrayer ? IN : window;   // داخل الموقع تغطي الشاشة الخافتة القائمة أيضًا
   function dim() { DM().TrtelPrayer.dim(); }
@@ -236,10 +244,9 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
   const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   let shown = '', meta = '', fitK = '';
-  // اسم ترتيل فوق التلاوة يظهر ما دام له مكان، ويختفي إن طال العنوان على شاشة صغيرة
-  function fit() { const h = $('#hero'), l = $('.lw'), s = $('#sc'); if (!l) return; const k = [innerWidth, innerHeight, $('#hd').offsetHeight, $('#big').textContent, $('#who').textContent].join('|'); if (k === fitK) return;
-    l.hidden = false; h.classList.remove('tight'); const c = getComputedStyle(s), big = () => h.offsetHeight > s.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - $('#hd').offsetHeight;
-    if (big()) { l.hidden = true; if (big()) h.classList.add('tight'); } fitK = k; }
+  // إن ضاق المكان عن العنوان الطويل يصغر
+  function fit() { const h = $('#hero'), s = $('#sc'), k = [innerWidth, innerHeight, $('#hd').offsetHeight, $('#big').textContent, $('#who').textContent].join('|'); if (k === fitK) return;
+    h.classList.remove('tight'); const c = getComputedStyle(s); if (h.offsetHeight > s.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - $('#hd').offsetHeight) h.classList.add('tight'); fitK = k; }
   /* ما يظهر: التلاوة التي تُسمع، وعند الإيقاف ما يُذاع الآن في المحطة المختارة */
   function now() { const S = schedule(cur); if (!S) return null; if (P.want && P.sch === S) return { S, i: P.i, ms: P.pos }; const p = S.at(); return { S, i: p.i, ms: p.ms }; }
   function paint() {
@@ -271,7 +278,7 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   const awake = () => { if (NB) { if (NB.lit) NB.lit(full() && !document.hidden); return; } if (window.TrtelPrayer && !dimmed() && !document.hidden) TrtelPrayer.wake(full()); };
 
   // العرض يتحدث والصفحة ظاهرة فقط
-  let t1, t2; const tick = () => { clearInterval(t1); clearInterval(t2); if (document.hidden) return; paint(); cards(); clock(); t1 = setInterval(() => { if (!dimmed() && innerWidth) { paint(); face(); } }, 1000); t2 = setInterval(() => { cards(); awake(); }, 15000); };
+  let t1, t2; const tick = () => { clearInterval(t1); clearInterval(t2); if (document.hidden) return; paint(); cards(); clock(); t1 = setInterval(() => { if (!dimmed() && innerWidth) { paint(); face(); pray(); } }, 1000); t2 = setInterval(() => { cards(); awake(); }, 15000); };
   document.addEventListener('visibilitychange', tick); document.addEventListener('fullscreenchange', () => { awake(); poke(); });
   addEventListener('hashchange', () => { const id = known(location.hash.slice(1)); if (id && id !== cur) { cur = id; store.set('id', id); if (P.want) start(); paint(); } });
   build(); tick(); prayer();
