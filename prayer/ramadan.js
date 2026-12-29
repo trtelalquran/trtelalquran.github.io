@@ -61,19 +61,25 @@
   const wd = d => R.w[new Date(d * DAY).getUTCDay()];
   const iso = d => new Date(d * DAY).toISOString().slice(0, 10);
 
-  function draw() {
-    const c = city(), s = start(), t = today(), L = len(hy), H = is24();
+  /* أيام الشهر بمواقيتها: للجدول وصيغ الطباعة وبطاقة المشاركة (ramadan_cal.js) */
+  function now() {
+    const c = city(), s = start(), H = is24();
     const pl = { lat: c.lat, lng: c.lng, ramadan: true, method: P && P.method && C.METHODS[P.method] ? P.method : (C.BY_CC[c.cc] || 'mwl'),
       hanafi: P && P.asr === 'hanafi' || (!P || !P.asr || P.asr === 'auto') && !!C.HANAFI_CC[c.cc] };
     let f; try { f = new Intl.DateTimeFormat((AR ? 'ar' : R.loc) + '-u-nu-latn', { timeZone: c.tz, hour: H ? '2-digit' : 'numeric', minute: '2-digit', hourCycle: H ? 'h23' : 'h12' }); } catch (e) { f = null; }
     const tm = ms => isNaN(ms) ? '–' : !f ? '' : f.formatToParts(new Date(ms)).filter(x => x.type !== 'dayPeriod').map(x => x.value).join('').replace(/[^\d:.٫h]/g, '').trim();
-    let h = '';
+    const days = [];
     for (let i = 0; i < 30; i++) {
       const d = s + i, u = new Date(d * DAY), T = C.times(pl, u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate());
-      h += '<tr' + (d === t ? ' class="on" aria-current="date"' : '') + '><th scope="row"><b>' + (i + 1) + '</b><small>' + esc(wd(d)) + ' <br>' + esc(dm(d)) + (i === 29 && L === 29 ? ' <br><i>' + esc(R.t.im30) + '</i>' : '') + '</small></th>' +
-        KEYS.map(k => '<td' + (k === 'fajr' || k === 'maghrib' ? ' class="k"' : '') + '>' + tm(T[k]) + '</td>').join('') + '</tr>';
+      days.push({ n: i + 1, d, w: wd(d), wi: u.getUTCDay(), g: dm(d), y: u.getUTCFullYear(), t: KEYS.map(k => tm(T[k])) });
     }
-    $('imB').innerHTML = h;
+    return { y: hy, len: len(hy), start: s, city: cname(c), gy: days[29].y, days };
+  }
+
+  function draw() {
+    const c = city(), t = today(), M = now(), s = M.start, L = M.len;
+    $('imB').innerHTML = M.days.map((x, i) => '<tr' + (x.d === t ? ' class="on" aria-current="date"' : '') + '><th scope="row"><button type="button" class="shd" value="' + x.n + '" aria-label="' + esc(R.t.share + ' ' + R.t.day + ' ' + x.n) + '"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><b>' + x.n + '</b><small>' + esc(x.w) + ' <br>' + esc(x.g) + (i === 29 && L === 29 ? ' <br><i>' + esc(R.t.im30) + '</i>' : '') + '</small></th>' +
+      x.t.map((v, k) => '<td' + (k === 0 || k === 4 ? ' class="k"' : '') + '>' + v + '</td>').join('') + '</tr>').join('');
     $('imC').textContent = cname(c); $('imP').textContent = cname(c) + ' · trtel.vip';
     if (hy !== R.y) document.querySelector('h1').textContent = R.t.h1.replace('{y}', hy);
     const b = uq(hy); $('imS').innerHTML = [-2, -1, 0, 1, 2].map(x => '<option value="' + (b + x) + '"' + (b + x === s ? ' selected' : '') + '>' + esc(wd(b + x) + ' ' + dm(b + x)) + '</option>').join('');
@@ -126,8 +132,9 @@
     if (q) o.sort((a, b) => w(b) - w(a));
     ul.innerHTML = o.length ? o.map(i => '<li><button type="button" value="' + i + '"><span>' + esc((AR && D.c[i][0]) || D.c[i][1] || D.c[i][0]) + '</span><small>' + esc(country(D.c[i][2])) + '</small></button></li>').join('') : '<li><small>' + esc(R.t.none) + '</small></li>';
   }
-  const shut = () => { dlg.hidden = true; $('imCb').focus(); };
-  $('imCb').onclick = () => { dlg.hidden = false; inp.value = ''; inp.focus(); load().then(list).catch(() => {}); };
+  let ctyDone = null;
+  const shut = () => { if (dlg.hidden) return; dlg.hidden = true; ctyDone(); $('imCb').focus(); };
+  $('imCb').onclick = () => { dlg.hidden = false; ctyDone = R.over(shut); inp.value = ''; inp.focus(); load().then(list).catch(() => {}); };
   inp.oninput = list;
   dlg.onclick = e => {
     if (e.target === dlg) return shut();
@@ -154,10 +161,50 @@
     const s = seen(hy); if (v !== (s == null ? uq(hy) : s) || (P && +P.hijri)) own.s[hy] = v;
     write('trtel:ram', own); draw();
   };
-  const pr = $('imPr'); if (window.TrtelNative) pr.hidden = true; else pr.onclick = () => print();
+  /* الأقسام مطوية: الصفحة بطاقات، وكل قسم يُفتح وحده برابطه (#im) فيكون الرجوع بالزر أو بالسحب أو بزر المتصفح واحدًا (2026-12-29).
+     والنافذة المفتوحة (بطاقة المشاركة، معاينة الطباعة، المدينة) خطوة بعلامة ~ فيغلقها الرجوع وتبقى في قسمها */
+  const root = document.documentElement, sec = [...document.querySelectorAll('.rs')], bar = $('rvB');
+  let ov = null, homeY = 0, dep = 0, cur = '';
+  const frag = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  R.over = shut => { ov = shut; location.hash = frag() + '~'; return () => { if (ov === shut) { ov = null; history.back(); } }; };
+  function route() {
+    let h = frag();
+    if (h.endsWith('~')) { if (ov) return; h = h.slice(0, -1); history.replaceState({ r: dep }, '', '#' + h); }
+    if (ov) { const f = ov; ov = null; f(); }
+    const x = h && $(h), s = x && x.closest('.rs'), id = s ? s.id : '';
+    if (id === cur && root.dataset.r != null) return;
+    if (!cur) homeY = scrollY;
+    cur = id; root.dataset.r = id; sec.forEach(e => e.classList.toggle('on', e === s));
+    if (s) bar.querySelector('b').textContent = s.querySelector('h2,h3').textContent;
+    scrollTo(0, id ? 0 : homeY); if (x && x !== s) x.scrollIntoView();
+  }
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  const mark = n => { const s = history.state; if (s && s.r != null) dep = s.r; else history.replaceState({ r: dep = n }, ''); };   // عمق الخطوة داخل الصفحة
+  mark(0);
+  bar.querySelector('button').onclick = () => { if (dep > 0) return history.back(); history.replaceState({ r: 0 }, '', '#' + ($(cur) && $(cur).dataset.up || '')); route(); };
+  addEventListener('hashchange', () => { mark(dep + 1); route(); });
+
+  /* صيغ الطباعة وبطاقات المشاركة في ملف يُحمَّل عند أول ضغطة. الطباعة لا تعمل داخل التطبيق فتُخفى صيغها فيه */
+  R.now = now;
+  let cal = null;
+  const need = () => cal || (cal = new Promise((ok, no) => { const x = document.createElement('script'); x.src = R.up + 'prayer/ramadan_cal.js?v=' + R.cv; x.onload = () => ok(window.RamCal); x.onerror = () => { cal = null; no(); }; document.head.appendChild(x); }));
+  if (window.TrtelNative) document.querySelectorAll('#pr,.mn a[href="#pr"]').forEach(e => e.remove()); else $('imF').onclick = e => { const b = e.target.closest('button'); if (b) need().then(x => x.open(b.value)).catch(() => {}); };
+  $('imB').onclick = e => { const h = e.target.closest('th'), b = h && h.querySelector('.shd'); if (b) need().then(x => x.share(+b.value)).catch(() => {}); };
+  $('imSh').onclick = () => { const n = today() - start() + 1; need().then(x => x.share(n >= 1 && n <= 30 ? n : 1)).catch(() => {}); };
+
+  /* زر مشاركة لكل آية وحديث وذكر: النص ومعناه وتخريجه من البطاقة نفسها كما هي */
+  const tx = (e, q) => { const x = e.querySelector(q); return x ? x.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  const item = e => {
+    const m = e.querySelector('.m'), x = e.querySelector('details div'), sm = e.querySelector('small').cloneNode(true), vr = !!sm.querySelector('a[href^="mushaf"]');
+    sm.querySelectorAll('.n,a[rel]').forEach(y => y.remove());
+    const rf = sm.textContent.replace(/[\s·]+$/, '').trim();
+    return { k: vr ? 'q' : 'h', a: tx(e, '.a'), m: m ? tx(e, '.m') : x ? [...x.children].filter(y => y.tagName === 'P').map(y => y.textContent.trim()).join(' ') : '', md: m && m.getAttribute('dir') || '', r: vr ? '[' + rf + ']' : rf };
+  };
+  document.querySelectorAll('.rs .dk').forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.className = 'shx'; b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>' + esc(R.t.share);
+    b.onclick = () => { const s = e.closest('.rs'), l = [...s.querySelectorAll('.dk')]; need().then(x => x.shareText(l.map(item), l.indexOf(e), s.querySelector('h2,h3').textContent)).catch(() => {}); }; e.appendChild(b); });
 
   function init() { pickYear(); draw(); }
-  init();
+  init(); route();
   fetch(R.up + 'app/moon.json').then(r => r.json()).then(d => { if (d && d.m && Object.keys(d.m).length) { moon = d.m; init(); } }).catch(() => {});
   /* العدّاد كل ثانية في رمضان فقط والصفحة ظاهرة؛ وعند العودة إليها يُعاد الرسم إن تغيّر اليوم أو المدينة */
   let last = '';

@@ -4,6 +4,7 @@
     { "id": "kids", "name": "جزء عمّ للأطفال" },
     { "id": "maani", "name": "إذاعة معاني القرآن" },
     { "id": "stations", "name": "محطات ترتيل" },
+    { "id": "makan", "name": "ترتيل لمكانك" },
     { "id": "khatma", "name": "ختمة ترتيل" },
     { "id": "hifz", "name": "حفظ ومراجعة" },
     { "id": "salah", "name": "أول خطوة" },
@@ -19,6 +20,12 @@
       "url": "https://t.me/trtelalquran_r",
       "icon": "telegram",
       "main": true
+    },
+    {
+      "name": "بوت ترتيل في تليجرام",
+      "en": "Trtel Telegram Bot",
+      "url": "https://t.me/trtelvip_bot",
+      "icon": "telegram"
     },
     {
       "name": "بودكاست يوتيوب",

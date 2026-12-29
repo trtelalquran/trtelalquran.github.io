@@ -1,6 +1,7 @@
 /* فهرس البوت والبحث فيه (2026-12-28): دوال بلا شبكة ولا تخزين، يستعملها index.js وtest.mjs. */
 import D from './data.json' with { type: 'json' };
 
+export const guide = l => D.guide[l] || D.guide.en;
 export const T = D.texts, AYAT = D.ayat, GROUPS = D.groups;
 const LG = D.langs;
 
@@ -21,12 +22,15 @@ export const RECITERS = GROUPS.map((g, i) => i).filter(i => !GROUPS[i].y);
 export const FULL = GROUPS.map((g, i) => i).filter(i => GROUPS[i].full);
 
 /* ---------- اللغة والأسماء ---------- */
-export function langOf(code) {
-  const c = String(code || 'ar').toLowerCase(), b = c.split('-')[0];
-  const al = { fil: 'tl', iw: 'he', in: 'id' };
-  for (const x of [c, al[b] || b, D.fallback[c], D.fallback[b]]) if (x && (x === 'ar' || LG[x])) return x;
-  return 'en';
-}
+export const LANGS = { ar: 'العربية', en: 'English', fr: 'Français', es: 'Español', pt: 'Português', it: 'Italiano', de: 'Deutsch', nl: 'Nederlands', sv: 'Svenska', tr: 'Türkçe', az: 'Azərbaycanca', kk: 'Қазақша', uz: 'Oʻzbekcha', ru: 'Русский', uk: 'Українська', bg: 'Български', mk: 'Македонски', sr: 'Српски', bs: 'Bosanski', hr: 'Hrvatski', sq: 'Shqip', el: 'Ελληνικά', ro: 'Română', ur: 'اردو', fa: 'فارسی', ps: 'پښتو', he: 'עברית', hi: 'हिन्दी', bn: 'বাংলা', ta: 'தமிழ்', te: 'తెలుగు', ml: 'മലയാളം', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', tl: 'Filipino', vi: 'Tiếng Việt', th: 'ไทย', zh: '中文', ja: '日本語', ko: '한국어', sw: 'Kiswahili', ha: 'Hausa', so: 'Soomaali', am: 'አማርኛ' };
+const base = code => { const b = String(code || '').toLowerCase().split(/[-_]/)[0]; return { fil: 'tl', iw: 'he', in: 'id', prs: 'fa' }[b] || b; };
+/* لغة المستخدم إن كانت عندنا، وإلا فارغ */
+export const ours = code => (LANGS[base(code)] ? base(code) : '');
+export const langOf = code => (code ? ours(code) || D.fallback[base(code)] || 'en' : 'ar');
+/* الأقرب لبلد كل لغة ليست عندنا، بالترتيب */
+const NEAR = Object.fromEntries(`ca eu gl oc an ast:es fr pt it|co sc fur mt lmo:it fr es|br lb rm wa:fr de nl|fy af li:nl de|da no nb nn fi is fo se:sv de nl|et lv lt:ru sv de uk|be:ru uk|pl cs sk:uk de ru|hu:ro de sr hr|sl:hr it de bs|cnr:sr bs hr sq|ga cy gd kw:fr es|ka hy ab os:ru tr az fa|ku ckb kmr lrc:tr fa az|tk:uz tr ru fa|ky:kk uz ru|tg:uz fa ru|tt ba cv kbd ce av:ru kk tr|crh gag:tr uk ru ro|ug bo:zh kk uz|mn:ru zh kk|pa ks sd bal:ur hi ps fa|gu mr bho mai sa:hi ur|ne doi:hi bn ur|as or mni syl:bn hi|kn:te ta ml hi|si dv:ta ml hi|my:bn th zh|km lo:th vi|jv su ace min ban mad:id ms|ceb ilo hil war bik pam mdh mrw tsg ilp:tl ms id|yue wuu nan hak:zh vi|yo ig dag tw ak ee gaa kr:ha fr|ff wo bm mos dyu nqo ln kg lua sg:fr ha|rw rn lg luy luo ki kam ny yao sn tum bem st tn ts zu xh ss nd nr ve:sw fr so|mg:fr sw|om ti aa sid:am so sw|ber kab tzm shi rif zgh:fr es|yi:he de|arc syr:tr fa`
+  .split('|').flatMap(x => { const [a, b] = x.split(':'); return a.split(' ').map(c => [c, b.split(' ')]); }));
+export const langOrder = code => [...new Set(['ar', 'en', ...(NEAR[base(code)] || [D.fallback[base(code)]].filter(x => LANGS[x])), ...Object.keys(LANGS)])];
 export function t(l, k, v = {}) {
   const s = (T[l] && T[l][k]) || (l === 'ar' ? T.ar[k] : T.en[k]) || k;
   return s.replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
@@ -34,6 +38,8 @@ export function t(l, k, v = {}) {
 export const surah = (l, n) => (LG[l] ? LG[l].s : D.ar)[n - 1];
 const recName = (l, n) => (LG[l] && LG[l].rec[n]) || n;
 const hijri = (l, y) => (LG[l] ? LG[l].x.ah.replace('$1', y) : y + 'هـ');
+export const reciter = (l, gi) => recName(l, GROUPS[gi].t);
+export const comma = l => { const c = LG[l] ? LG[l].x.comma : '،'; return c + (/[、，]$/.test(c) || / $/.test(c) ? '' : ' '); };
 export function groupName(l, gi) {
   const g = GROUPS[gi], x = LG[l] && LG[l].x;
   if (g.y) return (x ? x.tarawih : 'تراويح المسجد النبوي') + ' ' + hijri(l, g.y);
@@ -144,6 +150,10 @@ export function parse(l, text) {
   return r;
 }
 
+const RANGE = new Map(), rangeKey = i => JSON.stringify([i.r, i.year || GROUPS[i.g].y, i.sel]);
+ITEMS.forEach(i => { const k = rangeKey(i); RANGE.set(k, [...(RANGE.get(k) || []), i]); });
+const alone = i => RANGE.get(rangeKey(i)).every(o => o === i || Math.abs(o.d - i.d) > 5);
+
 /* مطابقة ملف في القناة اختلف عنوانه أو اسم قارئه عن playlist.json (والمدة يفحصها index.js). كلها لازمة:
    السورة الأولى والأخيرة، وأرقام الآيات إن ذُكرت، والسنة، والقارئ. ملفات التراويح في القناة باسم إمامها، فسنتها في العنوان هي الفارق. */
 export function sameFile(i, title, performer, diff = 0) {
@@ -164,7 +174,8 @@ export function sameFile(i, title, performer, diff = 0) {
   }
   if (g.y) return has(all, 'تراويح');
   if (has(all, 'تراويح')) return false;
-  if (norm(performer) === 'تلاوات متنوعه') return g.id === 'reciter-khalid-al-jaleel' && diff <= 1 && ayat.length > 0; // تلاوات الجليل وحدها مسجلة في القناة بلا اسمه (تحقق 2026-12-28)
+  // ملفات بلا اسم قارئها في القناة: أكثرها للجليل، والبقية تُعرف إن لم يكن في الفهرس كله غيرها بالآيات والسنة ومدة قريبة (2026-12-29)
+  if (norm(performer) === 'تلاوات متنوعه') return ayat.length > 0 && ((g.id === 'reciter-khalid-al-jaleel' && diff <= 1) || (diff <= 2 && alone(i)));
   // «سعود الشريم» هو «د. سعود بن إبراهيم الشريم»: اسم العائلة، ولا كلمة ليست في الاسم الكامل
   const who = norm(performer).replace('مصحف الحرمين', '').split(' ').filter(Boolean), full = norm(i.perf).split(' ');
   return who.length > 0 && who.every(w => full.includes(w)) && i.perf.split('، ').every(p => who.includes(norm(p).split(' ').pop()));

@@ -34,7 +34,7 @@ jobs:
             case "$1" in
               site)   curl -fsS -o /dev/null -m 20 https://trtel.vip/ ;;
               langs)  all200 en/ zh/ en/surahs.html zh/surahs.html ;;   # جزءا اللغات b وc
-              apps)   all200 maani/ kids/ salah/ basir/ khatma/ hifz/ ;;
+              apps)   all200 maani/ kids/ salah/ basir/ khatma/ hifz/ makan/ bot/ ;;
               qtr)    curl -fsS -m 20 https://trtel.vip/quran-tr/sowar.json | python3 -c "import sys,json;json.load(sys.stdin)" ;;
               mirror) curl -fsS -o /dev/null -m 20 https://trtel.pages.dev/ ;;
               hb)     curl -fsS -m 15 https://live.trtel.vip/hb.json | python3 -c "import sys,json,time;h=json.load(sys.stdin);a=time.time()-float(h['t']);print('hb age',int(a));sys.exit(a>300)" ;;
@@ -64,7 +64,7 @@ jobs:
             const NAMES = { site: 'الموقع trtel.vip', langs: 'صفحات اللغات', apps: 'مواقع التطبيقات', qtr: 'ترجمات المعاني', mirror: 'النسخة trtel.pages.dev', hb: 'نبضة الإذاعة (السيرفر)',
               redirect: 'تحويل radio.trtel.vip', audio: 'صوت البث عبر radio.trtel.vip/aac', files: 'ملفات files.trtel.vip', cdn: 'نسخة الملفات cdn.trtel.vip' };
             const HINT = { site: 'Cloudflare Worker ‏trtel-site: التطبيق ينتقل وحده لـtrtel.pages.dev.', langs: 'Cloudflare Workers ‏trtel-site-b وtrtel-site-c (worker/langs.mjs).',
-              apps: 'مجلدات maani وkids وsalah وbasir وkhatma وhifz في trtel-site.', qtr: 'المصدران GitHub (raw) ثم cdn.trtel.vip/qtr (worker/qtr.mjs).', mirror: 'Cloudflare Pages.',
+              apps: 'مجلدات maani وkids وsalah وbasir وkhatma وhifz وmakan وbot في trtel-site.', qtr: 'المصدران GitHub (raw) ثم cdn.trtel.vip/qtr (worker/qtr.mjs).', mirror: 'Cloudflare Pages.',
               hb: 'سيرفر RackNerd: إن كان متوقفًا كله فالجهاز الاحتياطي يبث وradio.trtel.vip يحوّل لـFreeSHOUTcast وحده.',
               redirect: 'Worker في Cloudflare.', audio: 'البث نفسه (Icecast أو FreeSHOUTcast).',
               files: 'nginx على السيرفر: الموقع والتطبيق ينتقلان لنسخة Cloudflare ثم الأرشيف وحدهما.',

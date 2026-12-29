@@ -20,7 +20,7 @@
     constructor(o) {
       Object.assign(this, o);
       const a = this.a = document.createElement('audio');
-      a.preload = 'none'; a.setAttribute('playsinline', '');
+      a.preload = 'none'; a.setAttribute('playsinline', ''); a.id = 'au'; document.body.appendChild(a);   // في الصفحة، ليراه مشغّل الموقع حين تكون المحطات تبويبًا فيه
       this.sch = null; this.i = 0; this.want = false; this.loading = false; this.lost = false;
       this.src = 0; this.tried = new Set(); this.offUntil = 0; this.strikes = 0; this.stalls = []; this.fails = 0;
       a.addEventListener('loadedmetadata', () => this.meta());
@@ -95,5 +95,42 @@
       this.timer = setTimeout(() => { if (this.want) this.live(); }, TRIES[Math.min(this.fails++, TRIES.length - 1)]);
     }
   }
-  G.Stations = { Schedule, Player };
+  /* داخل تطبيق أندرويد (2026-12-29): المحطة يشغّلها مشغّل التطبيق نفسه، فتكمل والشاشة مطفأة وتظهر في الإشعار والسيارة، وهنا تُعرض حالته فقط.
+     العنصر au بلا صوت: واجهة يقرؤها الشريط السفلي في الموقع كعنصر الصوت المعتاد. o: {urls، onState، send(id)، pause()، key(رابط)، onStation(id)} */
+  class AppPlayer {
+    constructor(o) {
+      Object.assign(this, o);
+      this.sch = this.id = null; this.i = 0; this.want = this.loading = this.lost = false; this.n = null; this.sentAt = this.at = 0;
+      const me = this, a = this.a = document.createElement('audio'); a.id = 'au';
+      const get = (k, f) => Object.defineProperty(a, k, { get: f, configurable: true });
+      get('paused', () => !me.want); get('src', () => me.item ? me.urls(me.item)[0] : ''); get('currentTime', () => me.pos / 1000); get('duration', () => me.item ? me.item.d : NaN);
+      a.play = () => { if (me.sch) me.play(me.sch, me.id); return Promise.resolve(); }; a.pause = () => me.stop();
+      document.body.appendChild(a);
+    }
+    get item() { return this.sch ? this.sch.items[this.i] : null; }
+    get busy() { return this.want && this.loading; }
+    get pos() { const n = this.n; if (!n || !n.d) return this.sch ? this.sch.at().ms : 0; return (n.t + (n.playing ? (Date.now() - this.at) / 1000 : 0)) * 1000; }
+    fire(t) { this.a.dispatchEvent(new Event(t)); }
+    play(sch, id) { this.sch = sch; this.id = id; this.i = sch.at().i; this.n = null; this.want = this.loading = true; this.lost = false; this.sentAt = Date.now(); this.send(id); this.onState(); this.fire('play'); }
+    stop() { if (this.want) { this.want = this.loading = false; this.pause(); this.fire('pause'); } this.onState(); }
+    /* حالة المشغّل من التطبيق: n.stn معرّف المحطة الجارية، وn.k مفتاح ملفها */
+    state(n) {
+      if (!n) return;
+      const was = this.want, i0 = this.i, id0 = this.id;
+      if (n.stn && n.stn !== this.id && Date.now() - this.sentAt > 4000 && n.pw) { const s = this.onStation(n.stn); if (s) { this.sch = s; this.id = n.stn; } }   // بُدّلت من السيارة أو الإشعار
+      if (!n.stn || n.stn !== this.id || !this.sch) {
+        // ما زالت الحالة القديمة تصل قبل أن تبدأ المحطة
+        if (!this.want || Date.now() - this.sentAt < 4000) return;
+        this.want = this.loading = false; this.n = null; this.fire('pause'); return this.onState();
+      }
+      if (!n.pw && was && Date.now() - this.sentAt < 1500) return;
+      this.n = n; this.at = Date.now(); this.want = !!n.pw; this.loading = !!n.buf; this.lost = !!(n.err && n.pw);
+      const its = this.sch.items, p = this.sch.at().i, L = its.length, is = j => this.key(this.urls(its[(j + L) % L])[0]) === n.k;
+      const d = [0, -1, 1, -2, 2].find(x => is(p + x)); this.i = d === undefined ? p : (p + d + L) % L; if (d === undefined) this.n = null;   // البث المباشر بلا مفتاح: الموضع من الساعة
+      this.onState();
+      if (this.want !== was) this.fire(this.want ? 'play' : 'pause'); else if (i0 !== this.i || id0 !== this.id) this.fire('durationchange');
+      this.fire('timeupdate');
+    }
+  }
+  G.Stations = { Schedule, Player, AppPlayer };
 })(typeof window === 'undefined' ? globalThis : window);

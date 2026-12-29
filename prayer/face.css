@@ -1,0 +1,11 @@
+/* أشكال ساعة ترتيل (face.js). المقاس من font-size العنصر .fc، والألوان من متغيرات الصفحة */
+.fc{display:block;width:max-content;line-height:1.15;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+.fc bdi{color:var(--ink);font-size:2.4em}.fc i{font-style:normal}.fc small{font-size:1em;font-weight:400;color:var(--muted)}.fc small:empty{display:none}
+.fc1 .fs{font-size:.55em;color:var(--muted)}
+.fc3,.fc4{position:relative;width:6.2em;height:6.2em}
+.fc svg{width:100%;height:100%;stroke:var(--ink);fill:none;stroke-linecap:round}
+.fc3 .h{stroke-width:3}.fc3 .m{stroke:var(--muted);stroke-width:1.6}.fc3 .sh{stroke:var(--accent)}.fc3 circle{fill:var(--accent);stroke:none}
+.fc4 circle{stroke:var(--dim);stroke-width:2}.fc4 .sr{stroke:var(--accent);stroke-width:4;stroke-linecap:butt}
+.fc4 span{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;line-height:1.1}.fc4 bdi{font-size:1.75em}.fc4 small{font-size:.9em}
+.fc5,.fc6{display:flex;align-items:flex-end;gap:.45em}.fc5 bdi,.fc6 bdi{display:flex;gap:.12em}
+.fc5 i,.fc6 i{background:var(--card);border:1px solid var(--dim);border-radius:.16em;padding:0 .16em;min-width:1.5em;text-align:center}.fc6 .fs{color:var(--accent)}
