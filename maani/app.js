@@ -82,9 +82,12 @@
   const QTR = ['/quran-tr/', 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
   // صيغة المصدر كما طلبها QuranEnc: اسم الترجمة ورقم إصدارها والموقع. الإصدار من فهرس الترجمات، ويصل بعد العرض فلا يؤخره. وعلامة الاتجاه تحفظ الترتيب في العربية.
   let vers = {};
-  const from = t => (vers[t.slug] && vers[t.slug].version ? ' · v' + vers[t.slug].version + (ar() ? '\u200F' : '') : '') + ' · QuranEnc.com';
-  const fromEl = t => `<span class="from" data-v="${t.slug}">${esc(from(t))}</span>`;
-  (async () => { for (const b of QTR) try { vers = await json(b + 'index.json'); break; } catch (e) {} $$('.from').forEach(x => { x.textContent = from({ slug: x.dataset.v }); }); })();
+  const ver = (t, r) => (vers[t.slug] && vers[t.slug].version ? 'v' + vers[t.slug].version + (r ? '\u200F' : '') + ' · ' : '') + 'QuranEnc.com';
+  const from = t => ' · ' + ver(t, ar());
+  // إن ضاق السطر نزل الإصدار والموقع معًا، والنقطة الفاصلة تختفي
+  const rtl = () => document.documentElement.dir === 'rtl';
+  const credEl = t => `<span class="co"><span><span>${esc(credit(t))}</span> <span class="from" data-v="${t.slug}">${esc(ver(t, rtl()))}</span></span></span>`;
+  (async () => { for (const b of QTR) try { vers = await json(b + 'index.json'); break; } catch (e) {} $$('.from').forEach(x => { x.textContent = ver({ slug: x.dataset.v }, rtl()); }); })();
   /* نص كل آية بلا أرقام الحواشي */
   async function text(key, n) {
     let reached = false;
@@ -474,7 +477,7 @@
     const d = dialog(`<h3><span>${esc(name(s))} · ${num.format(a)}</span><button class="ib" data-p aria-label="${esc(T('listen_ayah'))}">${icon('play')}</button><button class="ib" data-sh aria-label="${esc(T('share'))}">${icon('share')}</button>${X}</h3><div class="ls"></div>`, 'sheet');
     $('[data-p]', d).onclick = () => { d.close(); listen(s, a); };
     $('[data-sh]', d).onclick = () => { d.close(); choose(name(s) + ' · ' + num.format(a), [[T('copy')], [T('share')], [T('share_image')]], -1, k => shareAyah(k, i)); };
-    sheetFill = () => { $('.ls', d).innerHTML = (meaning && meaning[i] ? `<p class="m">${esc(meaning[i])}</p><small class="cr" style="margin:0">${esc(credit(t))}${fromEl(t)}</small>` : `<p class="m">${esc(textFailed ? T('no_text') : '…')}</p>`) + (tafsir && tafsir[i] ? `<div class="lb" style="margin:14px 0 4px">${esc(T('tafsir'))}</div><p class="x">${esc(tafsir[i])}</p>` : ''); };
+    sheetFill = () => { $('.ls', d).innerHTML = (meaning && meaning[i] ? `<p class="m">${esc(meaning[i])}</p><small class="cr" style="margin:0">${credEl(t)}</small>` : `<p class="m">${esc(textFailed ? T('no_text') : '…')}</p>`) + (tafsir && tafsir[i] ? `<div class="lb" style="margin:14px 0 4px">${esc(T('tafsir'))}</div><p class="x">${esc(tafsir[i])}</p>` : ''); };
     sheetFill.d = d; sheetFill();
   }
   function ayahMenu(i) {
@@ -500,7 +503,8 @@
     const isR = x => /^[^A-Za-z\u0400-\u9fff]*[\u0591-\u08ff]/.test(x);
     const B = [[name(s), `600 40px ${font}`, 'accent', 62, 0], [ayat[i] + '\u00A0' + aNum(i + 1), '72px Uthmanic', 'ink', 132, 50]];
     if (m) B.push([m, `400 42px ${font}`, 'ink', 66, 46]);
-    B.push([label(t) + from(t), `400 29px ${font}`, 'muted', 44, 46], ['www.Trtel.Vip/maani', `400 29px ${font}`, 'accent', 44, 6]);
+    const sf = `400 29px ${font}`, one = label(t) + from(t);
+    B.push(...(lines(one, sf).length > 1 ? [[label(t), sf, 'muted', 44, 46], [ver(t), sf, 'muted', 44, 0]] : [[one, sf, 'muted', 44, 46]]), ['www.Trtel.Vip/maani', `400 29px ${font}`, 'accent', 44, 6]);
     let h = 2 * 62; B.forEach(b => { b.l = lines(b[0], b[1]); h += b.l.length * b[3] + b[4]; });
     const H = Math.max(2340, h + 190); cv.width = W; cv.height = H;
     g.fillStyle = C('bg'); g.fillRect(0, 0, W, H);
@@ -541,7 +545,7 @@
   function settings(t) {
     const it = (act, title, v, small) => `<button class="it" data-act="${act}"><span>${esc(title)}${small ? `<small>${esc(small)}</small>` : ''}</span>${v === undefined ? '' : `<span class="v" ${act === 'save' ? 'id="sv" dir="ltr"' : ''}>${esc(v)}</span>`}${act === 'save' ? '' : icon('chev').replace('<svg', '<svg class="flip"')}</button>`;
     const th = st.get('theme', 'light'), on = st.get('strip', '1') === '1', ln = st.get('line', '0') === '1', M = st.get('method', 'auto');
-    return `<div class="set">${(prompt || ios) && !alone() ? it('install', T('instIosA')) : ''}${it('listen', T('listen_lang'), t.native)}<p class="cr">${esc(credit(t))}${fromEl(t)}</p>${window.caches ? it('save', T('save_offline'), '', [t.native, T('meanings'), D.tafsir[t.slug] && T('tafsir')].filter(Boolean).join(' · ')) : ''}
+    return `<div class="set">${(prompt || ios) && !alone() ? it('install', T('instIosA')) : ''}${it('listen', T('listen_lang'), t.native)}<p class="cr">${credEl(t)}</p>${window.caches ? it('save', T('save_offline'), '', [t.native, T('meanings'), D.tafsir[t.slug] && T('tafsir')].filter(Boolean).join(' · ')) : ''}
       ${it('uilang', T('app_lang'), NAMES[visit || st.get('ui', '')] || T('lang_auto'))}<div class="lb">${esc(T('theme'))}</div><div class="th">${Object.keys(THEMES).map(k => `<button data-act="theme" data-v="${k}" data-theme="${k}" class="${k === th ? 'cur' : ''}" aria-pressed="${k === th}"><i></i>${esc(T('th_' + k))}</button>`).join('')}</div>
       ${fontOf(lang) ? `<div class="lb">${esc(T('font'))}</div><div class="fo">${[['1', 'font_app', fontOf(lang)], ['0', 'font_phone', 'sys']].map(([v, k, f]) => `<button data-act="font" data-v="${v}" data-f="${f}" class="${st.get('font', '1') === v ? 'cur' : ''}" aria-pressed="${st.get('font', '1') === v}">${esc(T(k))}</button>`).join('')}</div>` : ''}
       <button class="it" data-act="strip" role="switch" aria-checked="${on}"><span>${esc(T('prayer_strip'))}</span><i class="sw"></i></button>

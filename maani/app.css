@@ -252,3 +252,4 @@ dialog.sheet{margin-bottom:0;border-radius:20px 20px 0 0;width:min(640px,100vw);
  .trio{grid-template:minmax(0,1.6fr) minmax(0,1fr)/minmax(0,.85fr) minmax(0,1.75fr)}.trio>.one{grid-row:1/-1}
  .wide .grid{grid-template-columns:1fr 1fr}
 }
+.co{display:block;overflow:hidden}.co>span{display:block;margin-inline-start:-.75em}.co>span>span{display:inline-block;margin-inline-start:.75em}.co .from{position:relative;white-space:nowrap}.co .from::before{content:'·';position:absolute;inset-inline-start:-.65em}
