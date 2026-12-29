@@ -80,10 +80,10 @@
   const quran = n => json('/mushaf/q/' + n + '.json');
   const plain = n => json('/mushaf/i/' + n + '.json').then(o => o.v);
   const QTR = ['/quran-tr/', 'https://raw.githubusercontent.com/trtelalquran/quran-tr/main/'];
-  // صيغة المصدر كما طلبها QuranEnc: اسم الترجمة ورقم إصدارها والموقع. الإصدار من فهرس الترجمات، ويصل بعد العرض فلا يؤخره.
+  // صيغة المصدر كما طلبها QuranEnc: اسم الترجمة ورقم إصدارها والموقع. الإصدار من فهرس الترجمات، ويصل بعد العرض فلا يؤخره. وعلامة الاتجاه تحفظ الترتيب في العربية.
   let vers = {};
-  const from = t => (vers[t.slug] && vers[t.slug].version ? ' · v' + vers[t.slug].version : '') + ' · QuranEnc.com';
-  const fromEl = t => `<bdi class="from" data-v="${t.slug}">${esc(from(t))}</bdi>`;
+  const from = t => (vers[t.slug] && vers[t.slug].version ? ' · v' + vers[t.slug].version + (ar() ? '\u200F' : '') : '') + ' · QuranEnc.com';
+  const fromEl = t => `<span class="from" data-v="${t.slug}">${esc(from(t))}</span>`;
   (async () => { for (const b of QTR) try { vers = await json(b + 'index.json'); break; } catch (e) {} $$('.from').forEach(x => { x.textContent = from({ slug: x.dataset.v }); }); })();
   /* نص كل آية بلا أرقام الحواشي */
   async function text(key, n) {
