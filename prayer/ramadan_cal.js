@@ -54,7 +54,7 @@
 .hd{display:flex;align-items:center;justify-content:space-between}.hd .tt{flex:1;min-width:0}.no{position:relative;flex:none;display:grid;place-items:center}.no svg{position:absolute;inset:0;width:100%;height:100%}.no b{position:relative;line-height:1;font-weight:700}.lo img{position:relative;width:60%}
 .mo .no{width:29mm;height:29mm}.mo .no b{font-size:7.4mm}.mo .ft{margin:auto 10mm 6mm;grid-template-columns:38mm 1fr 38mm;border:.3mm solid var(--g);border-radius:3mm;padding:2mm 4mm;font-size:2.8mm}.mo .ft .qr{width:12.5mm}.mo .ft .v{display:block;font-family:${DISP};font-size:4.7mm;line-height:1.65;color:var(--k)}.mo .ft b{font-size:3.7mm}
 .da{width:148mm;height:210mm}.da .hd{padding:6mm 9mm 10mm;display:flex;align-items:center;gap:6mm;text-align:start}.da .no{width:27mm;height:27mm}.da .no b{font-size:12mm}.da .tt{flex:1}
-.da .hd h3{font-size:8.6mm;line-height:1.25}.da .hd p{margin:.5mm 0 0;font-size:3.7mm;opacity:.92}
+.da .hd h3{font-size:8.6mm;line-height:1.25}html[lang=ml] .da .hd h3{font-size:7.4mm;line-height:1.55}.da .hd p{margin:.5mm 0 0;font-size:3.7mm;opacity:.92}
 .da .bd{flex:1 1 0;display:flex;flex-direction:column;gap:3.2mm;padding:1mm 9mm 0;min-height:0}
 .da .tm{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm}.da .tm div{border:.25mm solid var(--l);border-radius:2.5mm;text-align:center;padding:1.6mm 1mm;font-size:3.2mm;color:var(--m)}.da .tm b{display:block;font-size:5.2mm;color:var(--k);line-height:1.25}
 .da .tm .k{grid-column:span 2;background:var(--gl);border-color:var(--g);font-size:3.5mm}.da .tm .k b{font-size:8.6mm}
@@ -163,10 +163,12 @@
     if (!o) [0, 4].forEach((i, k) => place(k, 2, 778, 148, 22, i, true)); if (!o) [1, 2, 3, 5].forEach((i, k) => place(k, 4, 944, 108, 16, i, false));
     /* الآية أو الحديث: أكبر خط يتسع له المكان */
     const y0 = o ? 560 : 1096, y1 = H - 292, lab = o || (v.k === 'q' ? T.dV : T.dH), LF = o ? 46 : 34, rf = v.r && (o || v.k === 'q'), wrap = (t, font, w) => { x.font = font; const o = []; let l = ''; const cj = /[\u3040-\u30ff\u4e00-\u9fff\u0e00-\u0e7f]/.test(t) && !/ .* .* .* /.test(t) ; (cj ? [...t] : t.split(/\s+/)).forEach(q => { const z = l ? l + (cj ? '' : ' ') + q : q; if (l && x.measureText(z).width > w) { o.push(l); l = q; } else l = z; }); o.push(l); return o; };
-    const a = v.a ? (v.k === 'q' && !o ? '﴿' + v.a + '﴾' : v.a) : ''; let m = v.m || ''; const fit2 = k => { const fa = Math.round(56 * k), fm = Math.max(a ? 24 : 26, Math.round((a ? 32 : 44) * k)), A = a ? wrap(a, '700 ' + fa + 'px Amiri', TW) : [], B = m ? wrap(m, '400 ' + fm + 'px ' + BODY, TW) : [], la = fa * 1.72, lm = fm * 1.6; return { fa, fm, A, B, la, lm, h: A.length * la + (A.length && B.length ? 26 : 0) + B.length * lm + (rf ? 60 : 10) }; };
+    const a = v.a ? (v.k === 'q' && !o ? '﴿' + v.a + '﴾' : v.a) : ''; let m = v.m || ''; let low = 0; const fit2 = k => { const fa = Math.max(low ? 26 : 0, Math.round(56 * k)), fm = Math.max(low || (a ? 24 : 26), Math.round((a ? 32 : 44) * k)), A = a ? wrap(a, '700 ' + fa + 'px Amiri', TW) : [], B = m ? wrap(m, '400 ' + fm + 'px ' + BODY, TW) : [], la = fa * (low ? 1.62 : 1.72), lm = fm * (low ? 1.44 : 1.6); return { fa, fm, A, B, la, lm, h: A.length * la + (A.length && B.length ? 26 : 0) + B.length * lm + (rf ? 60 : 10) }; };
     let k = o ? 1.3 : 1.1, z = fit2(k); const shr = lo => { while (z.h > y1 - y0 - 60 && k > lo) { k -= .03; z = fit2(k); } }; shr(.42);
     if (o && a && z.h > y1 - y0 - 60) { m = ''; k = 1.3; z = fit2(k); shr(.36); }   /* نص طويل جدًا: النص وحده بخط واضح */
-    card.fit = z.h <= y1 - y0 - 40;
+    while (z.h > y1 - y0 - 60 && !o && (low || 24) > 18) { low = (low || 24) - 1; k = Math.max(.34, k - .02); z = fit2(k); }   /* آية طويلة ومعناها أطول في بعض اللغات: يصغر الخط حتى يتسع كله */
+    card.fit = z.h <= y1 - y0 - 40; card.fm = z.fm; card.fa = z.fa;
+
     const LT = '700 ' + LF + 'px ' + (o ? HEAD : BODY); txt(lab, y0 + LF * .4, LT, C.g, o ? 640 : 0); x.strokeStyle = C.g; x.lineWidth = 2; const lw = x.measureText(lab).width / 2 + 26; [[L, W / 2 - lw], [W / 2 + lw, W - L]].forEach(p => { x.beginPath(); x.moveTo(p[0], y0 + 2); x.lineTo(p[1], y0 + 2); x.stroke(); });
     /* سطور متوازنة: لا كلمة وحيدة في آخر سطر */
     const bal = (t, l, font) => { if (l.length < 2 || l.length > 4) return l; let w = TW, b = l; for (;;) { const n = wrap(t, font, w -= 24); if (n.length > l.length || w < TW / 2) return b; b = n; } };
