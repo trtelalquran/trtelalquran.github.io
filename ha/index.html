@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trtel">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/ha.js?v=1c813c65"></script>
+<script src="../i18n/ha.js?v=a6f083e1"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -498,9 +498,9 @@ html[dir="ltr"] .bk svg{transform:scaleX(-1)}
 .views>*{max-width:460px;margin-inline:auto}
 @media (min-width:700px){.views>*{max-width:600px}}
 html:not([data-v="listen"]):not(.mread):not(.cmp) [data-view="listen"],html:not([data-v="lib"]) [data-view="lib"],html:not([data-v="ayat"]) [data-view="ayat"],html:not([data-v="my"]) [data-view="my"],html:not([data-v="page"]) [data-view="page"],
-html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="pls"]) [data-view="pls"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="ntq"]) [data-view="ntq"],html:not([data-v="ntg"]) [data-view="ntg"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="dtm"]) [data-view="dtm"],html:not([data-v="prm"]) [data-view="prm"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"],html:not([data-v="trust"]) [data-view="trust"],html:not([data-v="priv"]) [data-view="priv"],html:not([data-v="emb"]) [data-view="emb"],html:not([data-v="ram"]) [data-view="ram"],html:not([data-v="wird"]) [data-view="wird"],html:not([data-v="kh"]) [data-view="kh"],html:not([data-v="hz"]) [data-view="hz"]{display:none!important}
-html[data-v="lib"] .views,html[data-v="ayat"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views,html[data-v="trust"] .views,html[data-v="priv"] .views,html[data-v="emb"] .views,html[data-v="ram"] .views,html[data-v="kh"] .views,html[data-v="hz"] .views{padding:0;overflow:hidden}
-html[data-v="adh"] .clk,html[data-v="hz"] .clk,html[data-v="kh"] .clk,html[data-v="wird"] .clk{display:none}html[data-v="adh"] .top,html[data-v="hz"] .top,html[data-v="kh"] .top,html[data-v="wird"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
+html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="pls"]) [data-view="pls"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="ntq"]) [data-view="ntq"],html:not([data-v="ntg"]) [data-view="ntg"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="dtm"]) [data-view="dtm"],html:not([data-v="prm"]) [data-view="prm"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"],html:not([data-v="trust"]) [data-view="trust"],html:not([data-v="priv"]) [data-view="priv"],html:not([data-v="emb"]) [data-view="emb"],html:not([data-v="ram"]) [data-view="ram"],html:not([data-v="wird"]) [data-view="wird"],html:not([data-v="kh"]) [data-view="kh"],html:not([data-v="hz"]) [data-view="hz"],html:not([data-v="stn"]) [data-view="stn"]{display:none!important}
+html[data-v="lib"] .views,html[data-v="ayat"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views,html[data-v="trust"] .views,html[data-v="priv"] .views,html[data-v="emb"] .views,html[data-v="ram"] .views,html[data-v="kh"] .views,html[data-v="hz"] .views,html[data-v="stn"] .views{padding:0;overflow:hidden}
+html[data-v="adh"] .clk,html[data-v="stn"] .clk,html[data-v="stn"] .dline,html[data-v="hz"] .clk,html[data-v="kh"] .clk,html[data-v="wird"] .clk{display:none}html[data-v="adh"] .top,html[data-v="stn"] .top,html[data-v="hz"] .top,html[data-v="kh"] .top,html[data-v="wird"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
 .views>.vf{display:block;width:100%;height:100%;max-width:none;border:0;background:var(--bg)}
 /* شريط التبويبات */
 .nav{flex:none;order:2;display:flex;background:var(--bg2);border-top:1px solid var(--line);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));z-index:8}
@@ -513,7 +513,10 @@ html[data-v="adh"] .clk,html[data-v="hz"] .clk,html[data-v="kh"] .clk,html[data-
 .nb.b{font-weight:700;color:var(--ink)}
 .nb[aria-current="page"]{color:var(--rec);font-weight:600}.nb.b[aria-current="page"]{font-weight:700}
 :root[data-theme="dark"] .nb[aria-current="page"]{color:var(--gold)}
-.nvlogo,.nvsub,.nb.dsk{display:none}
+.nvlogo,.nvsub,.nb.dsk,.nav .w2{display:none}
+/* ما هو أعرض من الجوال بالطول (المالك 2026-12-29): «استمع» اسمها «الرئيسية»، وتحتها «محطات ترتيل» بدل مكانها في «المزيد». والجوال كما هو */
+@media (min-width:600px) and (min-height:431px){.nav .w1,.mlist .w1{display:none}.nav span.w2{display:inline}.nav .nb.w2:not([hidden]){display:flex}
+html[data-v="stn"] .hd{display:none}}
 /* الأدعية والأذكار: تظهر في شريط التابلت أيضًا (بعد المصحف)، لا في الجوال */
 :root[data-skin="blue"] .nav{background:var(--card);border-top:0;box-shadow:0 -2px 14px #142d500f}
 /* مباشر */
@@ -690,7 +693,7 @@ html[dir="ltr"] .mlist button::after{transform:rotate(-135deg)}
 :root[data-skin="blue"] .mini{background:var(--card);border:0}
 /* تلاوة من «تحميلاتي» في المشغّل الكبير: لا قرص ولا شريط سور ولا خيارات محطة (2026-12-20) */
 html.ext #dial,html.ext #bar,html.ext #hint,html.ext #pickBox,html.ext #seg,html.ext #lv,html.ext #favBtn,html.ext #shufBtn,html.ext #shrBtn,html.ext #nxt,html.ext #ay,html.ext #musBtn{visibility:hidden}
-html[data-v="listen"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (2026-12-10) */
+html[data-v="listen"] .mini,html[data-v="stn"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (2026-12-10) */
 .mini button{background:none;border:0;padding:0}
 .mini .mp{flex:none;width:40px;height:40px;border-radius:50%;background:var(--on);color:var(--on-ink);display:grid;place-items:center}
 :root[data-theme="dark"] .mini .mp{background:none;border:2px solid var(--gold);color:var(--gold)}
@@ -902,7 +905,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   <img class="nvlogo lt" src="../logo-light-400.webp" width="600" height="470" alt="Trtel" onerror="this.onerror=null;this.src=this.src.replace('-400.webp','.png?v=2')">
   <img class="nvlogo dk" src="../logo-dark-400.webp" width="600" height="470" alt="Trtel" onerror="this.onerror=null;this.src=this.src.replace('-400.webp','.png?v=2')">
   <div class="nvmain">
-    <button class="nb" type="button" data-v="listen"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span data-i18n="nvListen">Saurara</span></button>
+    <button class="nb" type="button" data-v="listen"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span class="w1" data-i18n="nvListen">Saurara</span><span class="w2" data-i18n="nvHome">Shafin farko</span></button>
+    <button class="nb w2" type="button" data-v="stn" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
     <button class="nb" type="button" data-v="prayer" id="nbPr" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="pr_h">Lokutan sallah</span></button>
     <button class="nb b" type="button" data-v="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg><span data-i18n="mus">Mushafi</span></button>
     <button class="nb" type="button" data-v="adh"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle class="f" cx="12" cy="3.5" r="1.6"/><circle class="f" cx="19.4" cy="7.8" r="1.6"/><circle class="f" cx="19.4" cy="16.2" r="1.6"/><circle class="f" cx="12" cy="20.5" r="1.6"/><circle class="f" cx="4.6" cy="16.2" r="1.6"/><circle class="f" cx="4.6" cy="7.8" r="1.6"/></svg><span data-i18n="adT">Addu’o’i da Zikirai</span></button>
@@ -914,7 +918,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="nb" type="button" data-v="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Laburare</span></button>
     <button class="nb" type="button" data-v="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">Shahararrun ayoyi</span></button>
     <button class="nb" type="button" data-v="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">Ramadan</span></button>
-    <button class="nb" type="button" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
     <button class="nb" type="button" data-v="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Hanyoyin sauraro</span></button>
     <div class="nvic">
       <button class="nb" type="button" data-v="set"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg><span data-i18n="nvSet">Saituna</span></button>
@@ -1037,6 +1040,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   <iframe class="vf" id="ramF" data-view="ram" title="Ramadan" data-i18n-aria="nvRam" aria-label="Ramadan"></iframe>
   <iframe class="vf" id="khF" data-view="kh" title="Saukar Alƙur&#x27;ani" data-i18n-aria="wrK" aria-label="Saukar Alƙur&#x27;ani"></iframe>
   <iframe class="vf" id="hzF" data-view="hz" title="Hadda da bita" data-i18n-aria="wrH" aria-label="Hadda da bita"></iframe>
+  <iframe class="vf" id="stF" data-view="stn" title="محطات ترتيل" allow="fullscreen; autoplay; screen-wake-lock"></iframe>
   <iframe class="vf" id="myF" data-view="my" title="Abubuwan da na sauke" data-i18n-aria="nvMy" aria-label="Abubuwan da na sauke"></iframe>
   <iframe class="vf" id="adhF" data-view="adh" title="Addu’o’i da Zikirai" data-i18n-aria="adT" aria-label="Addu’o’i da Zikirai"></iframe>
   <iframe class="vf" id="trF" data-view="trust" title="Amana da yanayin ayyuka" data-i18n-aria="idxT" aria-label="Amana da yanayin ayyuka"></iframe>
@@ -1110,7 +1114,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <button type="button" data-go="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Laburare</span></button>
       <button type="button" data-go="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">Shahararrun ayoyi</span></button>
       <button type="button" data-go="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">Ramadan</span></button>
-      <button type="button" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
+      <button class="w1" type="button" data-go="stn" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
       <button type="button" data-go="ways"><svg viewBox="0 0 24 24"><path d="M5.5 11.5a9.5 9.5 0 0 1 13 0M8.5 14.6a5 5 0 0 1 7 0"/><circle class="f" cx="12" cy="18" r="1.5"/></svg><span data-i18n="nvWays">Hanyoyin sauraro</span></button>
     </div>
     <div class="mic">
@@ -1539,7 +1543,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     tellNext();
   }
   function goLive() { cur.live = true; const [i, off] = livePos(cur); load(i, off); }
-  function next(e, d) { if (ext) { const b = ext.w.document.getElementById((d || 1) < 0 ? 'pv' : 'nx'); if (b) b.click(); return; }
+  function next(e, d) { if (ext) { const b = ext.w.document.getElementById((d || 1) < 0 ? 'pv' : ext.w.StTg ? 'nt' : 'nx'); if (b) b.click(); return; }
     if (!cur) return; if (cur.radio) cur.live = false; const i = step(d || 1);
     if (wantPlay) load(i, 0); else { cur.idx = i; loaded = null; if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null); render(); paint(resumeAt()); } }
   function setPlaying(p) { if (ext) p = !ext.a.paused;
@@ -1550,7 +1554,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function showExt() { const now = (ext.w.document.getElementById('now') || {}).textContent || '', k = now.indexOf(' · ');
     const t = k < 0 ? now : now.slice(0, k), r = k < 0 ? '' : now.slice(k + 3);
     document.documentElement.classList.add('ext');
-    $('big').textContent = t || '…'; $('big').classList.toggle('long', t.length > 14); $('rc').textContent = r; $('mT').textContent = t || '…'; $('mR').textContent = r || T('nvMy');
+    $('big').textContent = t || '…'; $('big').classList.toggle('long', t.length > 14); $('rc').textContent = r; $('mT').textContent = t || '…'; $('mR').textContent = r || (ext.w.StTg ? stn && stn.name || '' : T('nvMy'));
     [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', false));   // لا محطة مختارة
     extTime(); setPlaying(); }
   function extTime() { const a = ext.a, d = a.duration; $('tm').textContent = fmt(a.currentTime || 0) + (isFinite(d) && d > 0 ? ' / ' + fmt(d) : ''); }
@@ -1591,12 +1595,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   }
 
   $('playBtn').onclick = () => {
+    if (ext && ext.w.StTg) { ext.w.StTg(); return; }   // المحطات: التشغيل من موضع الساعة لا من حيث توقفت
     if (ext) { if (ext.a.paused) ext.a.play().catch(() => {}); else ext.a.pause(); return; }
     if (!cur) return;
     if (audio.paused) { wantPlay = true; if (cur.radio && cur.live) goLive(); else if (!isLoaded()) load(cur.idx, resumeAt()); else audio.play().catch(() => {}); }
     else { wantPlay = false; audio.pause(); }
   };
-  $('nextBtn').onclick = next; $('mNext').onclick = next; $('prevBtn').onclick = e => next(e, -1); $('mPlay').onclick = () => $('playBtn').click(); $('mTx').onclick = () => nav('listen');
+  $('nextBtn').onclick = next; $('mNext').onclick = next; $('prevBtn').onclick = e => next(e, -1); $('mPlay').onclick = () => $('playBtn').click(); $('mTx').onclick = () => nav(ext && ext.w.StTg ? 'stn' : 'listen');
   // مشاركة التلاوة الحالية: رابط صفحة السورة أو رابط ملف mp3 أو الملف نفسه (offline.js)
   $('shrBtn').onclick = () => { if (!cur || !window.TrtelOff) return; const it = cur.items[cur.idx], x = info(it);
     TrtelOff.share({ u: it.u, t: (x.long ? x.big : sW(x.big)) + (it.t && x.ay ? ' · ' + x.ay : ''), r: x.rc, pg: new URL('surah/' + (it.s + 1) + '.html', location.href).href }); };
@@ -2061,12 +2066,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      التطبيق: رابط intent يفتح المتصفح الافتراضي، ومن www لأن أندرويد يعيد روابط trtel.vip إلى التطبيق.
      المثبّتة: open.html ينتقل إلى العنوان الأصلي، وفي أندرويد يبقى على www كي لا يعود إلى النسخة المثبّتة.
      المتصفح العادي: لسان جديد بـrel=opener، فبغيره يفتحه كروم في النسخة المثبّتة إن وُجدت. وفي المثبّتة noopener، لأن opener يبقيه في نافذتها. */
+  const APPX = !!(window.TrtelApp || window.TrtelNative); let stn = null;
   function siteUrl(id) {
-    const lg = TRL ? TRL.code : '', main = location.hostname === 'trtel.vip', page = id + '/index.html' + (lg ? '?lang=' + lg : '');
+    const lg = TRL ? TRL.code : 'ar', main = location.hostname === 'trtel.vip', ls = '?lang=' + lg + (id === 'stations' ? '&th=' + theme() : ''), page = id + '/index.html' + ls;   // اللغة دائمًا ولو عربية، وإلا فتح الموقع بلغة المتصفح (2026-12-29)
     if (window.TrtelApp || window.TrtelNative) return 'intent://' + (main ? 'www.trtel.vip' : location.host) + new URL(B || './', location.href).pathname + page + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
     if (main && (navigator.standalone === true || !matchMedia('(display-mode: browser)').matches))
-      return 'https://www.trtel.vip/' + (/Android/.test(navigator.userAgent) ? page : 'open.html?s=' + id + (lg ? '&lang=' + lg : ''));
-    return B + id + '/' + (lg ? '?lang=' + lg : '');
+      return 'https://www.trtel.vip/' + (/Android/.test(navigator.userAgent) ? page : 'open.html?s=' + id + '&lang=' + lg);
+    return B + id + '/' + ls;
   }
   function renderLinks() {
     const ok = LINKS.filter(l => l.url), en = !!TRL;
@@ -2074,11 +2080,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const svg = l => { if (l.img) return `<img src="${esc(l.img)}" alt="" loading="lazy">`; const b = BR[l.icon] || BR.radio; return `<svg viewBox="0 0 24 24"${b[1] ? ` style="color:${b[1]}"` : ''}><path d="${b[0]}"/></svg>`; };
     // المواقع (sites في links.json) بشعارها وباسمها بلغة الصفحة، وتفتح باللغة نفسها، من النطاق نفسه (تعمل في الروابط البديلة)
     const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png',
-      go: NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
-    // «محطات ترتيل» بندًا ظاهرًا في القائمة و«المزيد» أيضًا (المالك 2026-12-28)، ويُفتح كما في مجلد المواقع
-    const sn = sites[SITES.findIndex(l => l.id === 'stations')];
-    document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (!sn) return; b.querySelector('[data-stn]').textContent = sn.name;
-      b.onclick = () => { const a = document.createElement('a'); a.href = sn.url; a.target = '_blank'; a.rel = sn.rel; a.click(); }; });
+      go: l.id === 'stations' ? !APPX && 'stn' : NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
+    // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي تطبيق أندرويد في المتصفح لأن مشغّله واحد للتطبيق كله
+    const sn = sites[SITES.findIndex(l => l.id === 'stations')]; stn = sn || null;
+    document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (sn) b.querySelector('[data-stn]').textContent = sn.name; }); if (sn) $('stF').title = sn.name; if (view === 'stn') upHead();
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
     // المجلدات بالترتيب: المواقع وتحتها التطبيقات، ثم الصوتية وتحتها المرئية (v:true)
@@ -2142,7 +2147,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     document.querySelectorAll('[data-i18n-html]').forEach(e => e.innerHTML = T(e.dataset.i18nHtml));
     document.querySelectorAll('[data-i18n-aria]').forEach(e => e.setAttribute('aria-label', T(e.dataset.i18nAria)));
     document.querySelectorAll('.sw').forEach(b => b.title = b.getAttribute('aria-label'));
-    $('glbBtn').title = T('langs'); document.querySelectorAll('.nb[data-v]').forEach(b => b.title = b.textContent);
+    $('glbBtn').title = T('langs'); document.querySelectorAll('.nb[data-v]').forEach(b => b.title = [...b.querySelectorAll('span')].map(s => s.textContent).pop());
     renderLinks(); renderLists(); renderPls(); renderRss(); renderDev(); fillPick(); tick(); tickSoon(); setPlaying(!audio.paused); render(); upHead();
   }
   /* ---------- اللغات: زر مختصر (EN، وفي غير العربية «عربي») وزر الكرة الأرضية لباقي اللغات. الاختيار يُحفظ ويبقى ---------- */
@@ -2217,11 +2222,11 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   /* ---------- التبويبات (2026-11-28) ----------
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
-  const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', ram: 'nvRam', wird: 'nvWird', kh: 'wrK', hz: 'wrH', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', wrs: 'nvWird', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
-  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways' };
+  const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', ram: 'nvRam', wird: 'nvWird', kh: 'wrK', hz: 'wrH', stn: 'stn', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', wrs: 'nvWird', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
+  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', stn: 'more', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways' };
   const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1, wrs: 1 }, WD = { kh: 1, hz: 1 };   // صفحات فرعية في الإعدادات: لها زر رجوع في الجوال والكمبيوتر
   const abs = u => new URL(u, location.href).href;
-  const FR = { lib: ['libF', abs('reciters.html')], ayat: ['ayF', abs('ayat.html')], ram: ['ramF', abs('ramadan.html')], kh: ['khF', abs(B + 'khatma/?lang=' + lang)], hz: ['hzF', abs(B + 'hifz/?lang=' + lang)],   // الآيات المشهورة تحت المكتبة (2026-12-21)
+  const FR = { lib: ['libF', abs('reciters.html')], ayat: ['ayF', abs('ayat.html')], ram: ['ramF', abs('ramadan.html')], kh: ['khF', abs(B + 'khatma/?lang=' + lang)], hz: ['hzF', abs(B + 'hifz/?lang=' + lang)], stn: ['stF', abs(B + 'stations/?lang=' + lang)],   // الآيات المشهورة تحت المكتبة (2026-12-21)
     my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''], adh: ['adhF', abs(B + 'adhkar.html?l=' + lang)],
     trust: ['trF', abs(B + 'trust.html?lang=' + lang)], priv: ['pvF', abs(B + 'privacy.html')], emb: ['emF', abs(B + 'embed.html?lang=' + lang)] };   // صفحات الثقة والخصوصية والمشغّل داخل الموقع بشريطه العلوي وزر رجوعه (2026-12-21)   // adh: قسم الأدعية والأذكار (adhkar.html)
   const viewsEl = document.querySelector('.views');
@@ -2229,9 +2234,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   const frDeep = () => { const d = { lib: ['libF', /\/reciters\.html$/], ayat: ['ayF', /\/ayat\.html$/], ram: ['ramF', /\/ramadan\.html$/] }[view]; if (!d) return false; try { return !d[1].test($(d[0]).contentWindow.location.pathname); } catch (e) { return true; } };   // صفحة خارجية داخل الإطار: زر الرجوع يعيدها
   function upHead() {
     const W = wide.matches, up = SUB[view] || WD[view] ? UP[view] : !W && UP[view];
-    $('vt').textContent = view === 'page' ? pageT : VT[view] ? T(VT[view]).replace(/^\d+\.\s*/, '') : (TRL && TRL.brand) || 'ترتيل';
+    $('vt').textContent = view === 'page' ? pageT : view === 'stn' ? stn && stn.name || '' : VT[view] ? T(VT[view]).replace(/^\d+\.\s*/, '') : (TRL && TRL.brand) || 'ترتيل';
     $('vt').classList.toggle('lg', $('vt').textContent.length > 9);   // عنوان طويل (قوائم التشغيل): خط أصغر حتى لا يُقصّ في الجوال
-    const tab = !!document.querySelector('.nvmain .nb' + (W ? '' : ':not(.dsk)') + '[data-v="' + view + '"]') || (W && !!document.querySelector('.nvsub .nb[data-v="' + view + '"]'));   // له زر ظاهر في شريط التبويبات
+    const tab = view === 'stn' ? !!document.querySelector('.nvmain .nb.w2').offsetParent : !!document.querySelector('.nvmain .nb' + (W ? '' : ':not(.dsk)') + '[data-v="' + view + '"]') || (W && !!document.querySelector('.nvsub .nb[data-v="' + view + '"]'));   // له زر ظاهر في شريط التبويبات
     $('bk').hidden = !(view === 'page' || (up && !tab) || frDeep());
     const on = SUB[view] ? (W ? 'set' : 'more') : WD[view] ? 'listen' : tab ? view : view === 'page' ? (W ? 'listen' : 'more') : up || view;
     document.querySelectorAll('.nb[data-v]').forEach(b => b.dataset.v === on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
@@ -2264,6 +2269,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   /* كل صفحة خطوة في سجل التصفح، فالرجوع (بالسحب أو بالزر) يعيد إلى الصفحة التي فُتحت منها (2026-12-25). «استمع» أول السجل، والرجوع منها يخرج.
      d = عمق الصفحة فوق «استمع»، وfnav = تنقّل داخل الإطارات منذ مغادرتها (يضيف للسجل خطوات لا نعدّها) */
   function nav(v) {
+    if (v === 'stn' && (APPX || !stn)) { if (stn) { const a = document.createElement('a'); a.href = stn.url; a.target = '_blank'; a.rel = stn.rel; a.click(); } return; }
+    if (v === 'stn' && v === view) return;
     if (v === view) { const f = FR[v]; if (f && f[1]) try { $(f[0]).contentWindow.location.replace(f[1]); } catch (e) {} else viewsEl.scrollTop = 0; return; }
     const h = history.state || {}, d = h.d || 0, put = h.ov ? 'replaceState' : 'pushState';   // خطوة نافذة أُغلقت بزرها تحل الصفحة محلها
     try { if (v === 'listen' && d && !fnav) { history.go(-d - (h.ov ? 1 : 0)); return; }   // العودة إلى أول السجل (popstate يعرض «استمع»)
@@ -2377,11 +2384,12 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
   const FBLUE = "@import url('/fonts/fonts.css?v=20261220');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
   const FBLACK = ":root{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--on:#e2e2e2;--on-ink:#000;--rec:#d8d8d8;--panel:#070707;--page:#000;--hl:rgba(255,255,255,.12)}body{background:#000!important}";
-  function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head || f.id === 'khF' || f.id === 'hzF') return; const t = theme(), r = d.documentElement;
+  window.TrTheme = t => t ? setTheme(t, true) : theme();   // للمحطات: ثيمها هو ثيم الموقع
+  function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head || f.id === 'khF' || f.id === 'hzF') return; if (f.id === 'stF') { if (f.contentWindow.StTh) f.contentWindow.StTh(theme()); return; } const t = theme(), r = d.documentElement;
     r.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light');
     let s = d.getElementById('trTh'); if (!s) { s = d.createElement('style'); s.id = 'trTh'; d.head.appendChild(s); }
     s.textContent = t === 'blue' ? FBLUE : t === 'black' ? FBLACK : ''; } catch (e) {} }
-  const quietFrames = () => !APPN && document.querySelectorAll('iframe.vf').forEach(f => { try { f.contentDocument.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} });
+  const quietFrames = x => !APPN && document.querySelectorAll('iframe.vf').forEach(f => { if (f !== x) try { f.contentDocument.querySelectorAll('audio').forEach(a => a.pause()); } catch (e) {} });
   /* داخل تطبيق أندرويد: المشغّل واحد للتطبيق كله وحالته تصل الصفحة الأم فقط، فنمرّرها للإطارات،
      ومن لا يملك التلاوة الجارية (الأم أو إطار) يتوقف عنصره دون إيقاف المشغّل نفسه (بعد مهلة قصيرة من بدء تشغيله) */
   const APPN = !!(window.TrtelApp && window.__trtelN); let shellPl = 0;
@@ -2403,10 +2411,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     if (toMus) { toMus = 0; setTimeout(() => nav('mushaf')); }   // بعد أن يعود الإطار إلى صفحته، حتى لا يلغي الرجوع فتح المصحف
     w.addEventListener('hashchange', () => { fnav++; });
-    const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s);
+    if (k !== 'stn') { const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s); }
     themeFrame(f);
     if (k === 'hz') { const hp = w.history.pushState; w.history.pushState = function () { fnav++; return hp.apply(this, arguments); }; }   // صفحات الحفظ الداخلية خطوات في السجل بلا hashchange
-    if (k === 'my') { if (ext) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
+    if (k === 'my' || k === 'stn') { if (ext && ext.w === w) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
       const mine = e => e.target && e.target.id === 'au';
       // في التطبيق يتبع عنصرها المشغّل الواحد إذا انتقل لمحطة المشغّل الكبير: ذاك ليس تشغيلًا منها
       const follows = a => !audio.paused && window.TrtelApp && TrtelApp.keyOf(a.src) === TrtelApp.keyOf(audio.src);
@@ -2415,7 +2423,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       d.addEventListener('timeupdate', e => { if (mine(e) && ext && ext.a === e.target) extTime(); }, true); }
     d.addEventListener('ended', e => { if (slp && slp.end) { e.stopPropagation(); slpStop(); } }, true);   // قبل أن تنتقل الصفحة للتالية
     d.addEventListener('timeupdate', () => { if (slp && slp.at && slp.at - Date.now() <= SLPF) slpTick(); }, true);
-    d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); } }, true);
+    d.addEventListener('play', () => { d.__pl = Date.now(); if (!APPN) { wantPlay = false; audio.pause(); quietFrames(f); } }, true);
     // الروابط الخارجية (الأرشيف، ملفات التحميل) تفتح خارج الإطار فلا يعلق الزائر داخله
     d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a.origin && a.origin !== location.origin && /^https?:$/.test(a.protocol)) a.target = '_blank';
       // المصحف والرئيسية يفتحان تبويبيهما مباشرة، بلا خطوة زائدة في سجل الرجوع

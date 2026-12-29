@@ -20,7 +20,7 @@
     constructor(o) {
       Object.assign(this, o);
       const a = this.a = document.createElement('audio');
-      a.preload = 'none'; a.setAttribute('playsinline', '');
+      a.preload = 'none'; a.setAttribute('playsinline', ''); a.id = 'au'; document.body.appendChild(a);   // في الصفحة، ليراه مشغّل الموقع حين تكون المحطات تبويبًا فيه
       this.sch = null; this.i = 0; this.want = false; this.loading = false; this.lost = false;
       this.src = 0; this.tried = new Set(); this.offUntil = 0; this.strikes = 0; this.stalls = []; this.fails = 0;
       a.addEventListener('loadedmetadata', () => this.meta());
