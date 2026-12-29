@@ -715,7 +715,7 @@ html.mcomp .lv,html.embed .lv{display:none}
 html.cmp .toast{bottom:6px}
 /* المصحف داخل التبويبات: يترك مكان شريط التبويبات (مقاسه في --nb و--ns من السكربت) */
 #musFrame{inset:auto;top:0;inset-inline-start:var(--ns,0px);width:calc(100% - var(--ns,0px));height:calc(100% - var(--nb,0px))}
-html.musFs #musFrame{inset:0;width:100%;height:100%;z-index:200}   /* ملء شاشة المصحف داخل التطبيق */
+html.musFs #musFrame,html.stnFs #stF{position:fixed;inset:0;width:100%;height:100%;z-index:200}   /* ملء شاشة المصحف داخل التطبيق */
 html.mread .wrap{display:block;left:calc(var(--mx,0px) + var(--fx,0px));flex:none}
 html.mread .hd,html.mread .lists,html.mread .views>:not(.grid){display:none!important}
 html.mread .prcol{display:none!important}   /* عمود المواقيت والقوائم فارغ بجانب المصحف، وكان ارتفاعه الأدنى يغطي الفهرس والتفسير تحت المشغّل فلا يُضغطان (2026-12-28) */
@@ -2072,7 +2072,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      التطبيق: رابط intent يفتح المتصفح الافتراضي، ومن www لأن أندرويد يعيد روابط trtel.vip إلى التطبيق.
      المثبّتة: open.html ينتقل إلى العنوان الأصلي، وفي أندرويد يبقى على www كي لا يعود إلى النسخة المثبّتة.
      المتصفح العادي: لسان جديد بـrel=opener، فبغيره يفتحه كروم في النسخة المثبّتة إن وُجدت. وفي المثبّتة noopener، لأن opener يبقيه في نافذتها. */
-  const APPX = !!(window.TrtelApp || window.TrtelNative); let stn = null;
+  const APPX = !!(window.TrtelApp || window.TrtelNative) && !(window.TrtelApp && TrtelApp.station); let stn = null;   // داخل التطبيق: المحطات في الموقع نفسه إن كان مشغّله يعرفها (2026-12-29)، وإلا في المتصفح
   function siteUrl(id) {
     const lg = TRL ? TRL.code : 'ar', main = location.hostname === 'trtel.vip', ls = '?lang=' + lg + (id === 'stations' ? '&th=' + theme() : ''), page = id + '/index.html' + ls;   // اللغة دائمًا ولو عربية، وإلا فتح الموقع بلغة المتصفح (2026-12-29)
     if (window.TrtelApp || window.TrtelNative) return 'intent://' + (main ? 'www.trtel.vip' : location.host) + new URL(B || './', location.href).pathname + page + '#Intent;scheme=https;action=android.intent.action.VIEW;end';
@@ -2087,7 +2087,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     // المواقع (sites في links.json) بشعارها وباسمها بلغة الصفحة، وتفتح باللغة نفسها، من النطاق نفسه (تعمل في الروابط البديلة)
     const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png',
       go: l.id === 'stations' ? !APPX && 'stn' : NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
-    // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي تطبيق أندرويد في المتصفح لأن مشغّله واحد للتطبيق كله
+    // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي نسخ التطبيق التي لا يشغّل مشغّلها المحطات (APPX) في المتصفح
     const sn = sites[SITES.findIndex(l => l.id === 'stations')]; stn = sn || null;
     document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (sn) b.querySelector('[data-stn]').textContent = sn.name; }); if (sn) $('stF').title = sn.name; if (view === 'stn') upHead();
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
@@ -2265,6 +2265,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const was = view; view = v; root.dataset.v = v;
     if (was !== v) foldAll(was);
     if (was === 'mushaf' && v !== 'mushaf') closeReader();
+    if (was === 'stn' && v !== 'stn' && window.trFull) trFull(false);
     if (v === 'mushaf' && !$('musFrame')) { navVars(); openReader(); }
     const f = FR[v]; if (f && f[1] && !$(f[0]).getAttribute('src')) $(f[0]).src = f[1];
     if (WV[v]) drawWird();
@@ -2390,6 +2391,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
   const FBLUE = "@import url('/fonts/fonts.css?v=20261220');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
   const FBLACK = ":root{--bg:#000;--bg2:#0c0c0c;--ink:#e2e2e2;--mut:#8f8f8f;--gold:#cfcfcf;--line:#262626;--on:#e2e2e2;--on-ink:#000;--rec:#d8d8d8;--panel:#070707;--page:#000;--hl:rgba(255,255,255,.12)}body{background:#000!important}";
+  // ملء شاشة المحطات داخل التطبيق كالمصحف، وزر الرجوع في الجوال ينادي trFull(false) (MainActivity)
+  if (window.TrtelNative) window.trFull = on => { on = !!on; if (on === root.classList.contains('stnFs')) return; root.classList.toggle('stnFs', on); try { TrtelNative.full(on); } catch (e) {} try { $('stF').contentWindow.StFs(); } catch (e) {} };
   window.TrTheme = t => t ? setTheme(t, true) : theme();   // للمحطات: ثيمها هو ثيم الموقع
   function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head || f.id === 'khF' || f.id === 'hzF') return; if (f.id === 'stF') { if (f.contentWindow.StTh) f.contentWindow.StTh(theme()); return; } const t = theme(), r = d.documentElement;
     r.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light');

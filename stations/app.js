@@ -64,11 +64,15 @@
     return sch.get(k);
   }
 
-  const MAIN = [{ id: 'trtel' }, ...D.st.filter(s => !s.r), { id: 'maani' }], REC = D.st.filter(s => s.r), ALL = [...MAIN, ...REC];
+  /* داخل تطبيق أندرويد: مشغّله هو الذي يشغّل، وتُعرض المحطات التي يعرفها وحدها (r = محطات القرّاء) */
+  const NB = IN && IN.TrtelApp && IN.TrtelApp.station && window.TrtelNative && TrtelNative.stations ? TrtelNative : null, can = NB && String(NB.stations()).split(' ');
+  const MAIN = [{ id: 'trtel' }, ...D.st.filter(s => !s.r), { id: 'maani' }].filter(s => !can || can.includes(s.id)), REC = can && !can.includes('r') ? [] : D.st.filter(s => s.r), ALL = [...MAIN, ...REC];
   const name = s => s.r ? rec(s.r) : T(s.id);
   const known = id => ALL.some(s => s.id === id) ? id : null;
   let cur = known(location.hash.slice(1)) || known(store.get('id')) || 'trtel', wait = false, oops = false;   // wait: طُلب التشغيل ولم يصل جدول الإذاعة بعد
-  const P = new Stations.Player({ urls, onState: () => { paint(); poke(); } });
+  let ran;   // في التطبيق تصل الحالة كل ثانية: الشريط يظهر عند تغيّر التشغيل لا مع كل حالة
+  const P = NB ? new Stations.AppPlayer({ urls, onState: () => { paint(); const k = P.want + '|' + P.lost; if (k !== ran) { ran = k; poke(); } }, send: id => IN.TrtelApp.station(id), pause: () => NB.pause(), key: IN.TrtelApp.keyOf,
+    onStation: id => { if (!known(id)) return null; cur = id; store.set('id', id); url(); return schedule(id); } }) : new Stations.Player({ urls, onState: () => { paint(); poke(); } });
 
   /* ───── الواجهة ───── */
   const IC = {
@@ -92,10 +96,10 @@
     app.innerHTML = `<div class="sc" id="sc"><i class="lg" aria-hidden="true"></i><header class="hd" id="hd" hidden><div class="ck"><b id="ck" class="fc"></b><span id="d1"></span><span id="d2"></span></div><div class="py" id="py" hidden><b id="pn"></b><span id="pl"></span><ul id="ps"></ul></div></header>
 <main class="mid" id="hero"><i class="lw" aria-hidden="true"></i><p class="hr"><b id="sn"></b><span id="now" hidden></span><span class="live">${esc(T('live'))}</span></p><h2 id="big"></h2><p class="who" id="who"></p><div class="bar"><i id="pr"></i></div><div class="tm"><span id="t0"></span><span id="t1"></span></div><p class="nx" id="nx"></p><p class="msg" id="msg" role="status"></p></main></div>
 <footer class="ft" id="ft"><h1>${esc(T('title'))}</h1><div class="tp"><button id="pv">${svg(IC.back)}</button><button class="big" id="pp"></button><button id="nt">${svg(IC.fwd)}</button></div>
-<nav>${tab('st', T('st'))}${tab('ev', T('ruqH')).replace('>', ' hidden>')}${tab('set', T('set'))}<button id="dm" hidden>${svg(IC.dim)}<span></span></button><button id="fs"${root.requestFullscreen ? '' : ' hidden'}>${svg(IC.full)}<span>${esc(T('full'))}</span></button></nav></footer>
+<nav>${tab('st', T('st'))}${tab('ev', T('ruqH')).replace('>', ' hidden>')}${tab('set', T('set'))}<button id="dm" hidden>${svg(IC.dim)}<span></span></button><button id="fs"${NB || root.requestFullscreen ? '' : ' hidden'}>${svg(IC.full)}<span>${esc(T('full'))}</span></button></nav></footer>
 <div class="sh" id="sh" hidden></div><section class="pn" id="pn0" role="dialog" aria-modal="true" hidden></section>`;
     $('#pp').onclick = toggle; $('#pv').onclick = () => choose(step(-1).id); $('#nt').onclick = () => choose(step(1).id);
-    $('#dm').onclick = dim; $('#fs').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {}); };
+    $('#dm').onclick = dim; $('#fs').onclick = () => { if (NB) return IN.trFull(!full()); if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(() => {}); };
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => open(b.dataset.t)); $('#sh').onclick = shut;
     $('#sc').onclick = () => { if (Date.now() - woke < 400) return; if (P.want) idle(true); };   // لمس الشاشة يُظهر الشريط، ولمسها ثانية يخفيه
     panel = null; fitK = ''; tint(); paint(); clock(); poke();
@@ -136,7 +140,7 @@
         + (on ? `<div class="w"><span>${esc(t('city'))}</span><button class="bt" id="cy">${esc(X.cname())}</button></div>` : '')
         + row(T('ck'), sel('kf', TrtelFace.ALL.map(i => [i, T('ck' + i)]), ck)) + '<div class="cv"><b id="cv" class="fc"></b></div>'
         + row(t('fmtL'), sel('hf', [['auto', t('fmtAuto')], ['0', t('h12')], ['1', t('h24')]], X.h24())) : '')
-      + row(T('mlang'), sel('ml', D.maani.tr.map(m => [m.iso, m.native, m.iso]), ml))
+      + (known('maani') ? row(T('mlang'), sel('ml', D.maani.tr.map(m => [m.iso, m.native, m.iso]), ml)) : '')
       + `<p class="fo">${esc(T('tag'))} ${esc(T('src'))} <a href="https://trtel.vip/" dir="ltr">trtel.vip</a></p>`;
     const on1 = (id, f) => { const e = $('#' + id); if (e) e.onchange = () => f(e); };
     on1('lg', async e => { const l = e.value; try { L = await getJ('i18n/' + l + '.json?v=4'); } catch (x) { e.value = lang; return; } lang = l; store.set('lang', l); hide(); if (off) { off(); off = null; } if (history.state && history.state.pn) history.back(); build(); prayer(); });
@@ -195,7 +199,7 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   /* يختفي الشريط بعد 5 ثوانٍ، والتبويب بعد نصف دقيقة بلا لمس (والدليل بعد 5 دقائق لأنه يُقرأ)، والتلاوة تعمل */
   function poke() { idle(false); clearTimeout(it0); it0 = setTimeout(rest, panel === 'ev' ? 300000 : panel ? 30000 : full() ? 3000 : 5000); }
   // في ملء الشاشة يختفي بعد 3 ثوانٍ ولو كانت التلاوة متوقفة، ويظهر عند التحريك (المالك 2026-12-29)
-  const full = () => !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches;
+  const full = () => NB ? IN.document.documentElement.classList.contains('stnFs') : !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches;
   function rest() { if (!playing() && !full() || dlg() || dimmed()) { it0 = setTimeout(rest, 5000); return; } if (panel) return shut(); idle(true); }
   ['pointerdown', 'pointermove', 'wheel', 'touchmove'].forEach(e => addEventListener(e, x => { if (e === 'pointermove' && x.pointerType === 'mouse' && !x.movementX && !x.movementY) return; poke(); }, { passive: true, capture: true }));
 
@@ -228,7 +232,7 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   window.StTg = () => toggle();
   function toggle() { if (P.want || wait) { wait = false; P.stop(); } else start(); }
   function choose(id) { if (id === cur && P.want) return; cur = id; store.set('id', id); url(); start(); }
-  function start() { relayCheck(); oops = false; const S = schedule(cur); wait = !S; if (S) P.play(S); else { if (P.want) P.stop(); paint(); } }
+  function start() { relayCheck(); oops = false; const S = schedule(cur); wait = !S; if (S) P.play(S, cur); else { if (P.want) P.stop(); paint(); } }
   const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
   const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   let shown = '', meta = '', fitK = '';
@@ -256,7 +260,7 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   }
   const marks = () => app.querySelectorAll('.c').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === cur));
   function session(it, st) {
-    if (!('mediaSession' in navigator) || !P.want) return;
+    if (NB || !('mediaSession' in navigator) || !P.want) return;
     const m = label(it) + '|' + name(st) + '|' + who(it); if (m === meta) return; meta = m;
     navigator.mediaSession.metadata = new MediaMetadata({ title: label(it), artist: it.m ? it.m.native : who(it), album: name(st), artwork: [{ src: new URL('icons/512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
     navigator.mediaSession.setActionHandler('play', start); navigator.mediaSession.setActionHandler('pause', () => P.stop());
@@ -264,11 +268,14 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   }
   function cards() { app.querySelectorAll('.c').forEach(c => { const S = schedule(c.dataset.id); if (!S) return; const it = S.items[S.at().i]; set($('.n', c), short(it) + (c.closest('.st') && it.s ? ' · ' + who(it) : '')); }); }
   // تبقى الشاشة مضاءة في ملء الشاشة فقط، فلا تُستنزف بطارية من يستمع والجوال في جيبه
-  const awake = () => { if (window.TrtelPrayer && !dimmed() && !document.hidden) TrtelPrayer.wake(!!document.fullscreenElement); };
+  const awake = () => { if (NB) { if (NB.lit) NB.lit(full() && !document.hidden); return; } if (window.TrtelPrayer && !dimmed() && !document.hidden) TrtelPrayer.wake(full()); };
 
   // العرض يتحدث والصفحة ظاهرة فقط
-  let t1, t2; const tick = () => { clearInterval(t1); clearInterval(t2); if (document.hidden) return; paint(); cards(); clock(); t1 = setInterval(() => { if (!dimmed()) { paint(); face(); } }, 1000); t2 = setInterval(() => { cards(); awake(); }, 15000); };
+  let t1, t2; const tick = () => { clearInterval(t1); clearInterval(t2); if (document.hidden) return; paint(); cards(); clock(); t1 = setInterval(() => { if (!dimmed() && innerWidth) { paint(); face(); } }, 1000); t2 = setInterval(() => { cards(); awake(); }, 15000); };
   document.addEventListener('visibilitychange', tick); document.addEventListener('fullscreenchange', () => { awake(); poke(); });
   addEventListener('hashchange', () => { const id = known(location.hash.slice(1)); if (id && id !== cur) { cur = id; store.set('id', id); if (P.want) start(); paint(); } });
   build(); tick(); prayer();
+  if (NB) { window.StFs = () => { awake(); poke(); };
+    const old = window.__trtelN, on = n => P.state(n); window.__trtelN = n => { if (old) old(n); on(n); };
+    if (cur === 'trtel') radio(); on(IN.TrtelApp.native()); }
 })();
