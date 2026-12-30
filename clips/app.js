@@ -2,7 +2,7 @@
    لا يُحمَّل شيء من تليجرام قبل اختيار مقطع. */
 (() => {
   const $ = s => document.querySelector(s), CH = 'https://t.me/trtelalquran/', PAGE = 24;
-  let all = [], list = [], names = [], shown = 0, cur = null, picking = false, busy = false, ready = null;
+  let all = [], list = [], names = [], shown = 0, cur = null, tx = null, picking = false, busy = false, ready = null;
   const picked = new Set(), UA = navigator.userAgent;
   // داخل تطبيق ترتيل (وبعض التطبيقات) لا يحفظ العارض ملفًا، فيُفتح التنزيل في المتصفح
   const APP = /TrtelApp/.test(UA) || !!window.TrtelNative, INNER = !APP && /; wv\)|FBA[NV]|Instagram/.test(UA);
@@ -112,13 +112,17 @@
   function open(x) {
     cur = x; const v = $('#v');
     $('#pt').textContent = ref(x); $('#pr').textContent = [x.r, time(x.d)].filter(Boolean).join(' · ');
-    $('#tx').textContent = x.t.map((t, i) => `${t} (${x.a + i})`).join(' ');
+    verses();
     v.poster = `/clips/t/${x.i}.webp`; $('#tg').hidden = true;
     const i = list.indexOf(x); $('[data-a=prev]').disabled = i < 1; $('[data-a=next]').disabled = i < 0 || i >= list.length - 1;
     if (!$('#p').open) $('#p').showModal();
     $('.info').scrollTop = $('#p').scrollTop = 0;
     if (direct(x)) { link(true); v.controls = true; v.src = `/clips/v/${x.i}.mp4`; v.play().catch(() => { /* ينتظر ضغطة */ }); }
     else inTelegram('حجم هذا المقطع كبير، فيُفتح في تليجرام');
+  }
+  function verses() {
+    let s = ''; for (let n = cur.a; tx && n <= cur.b; n++) s += `${tx[cur.s + ':' + n]} (${n}) `;
+    $('#tx').textContent = s;
   }
   function stop() { cur = null; document.body.append($('#say')); const v = $('#v'); v.pause(); v.removeAttribute('src'); v.load(); if ($('#p').open) $('#p').close(); }
   function close() { if (history.state?.c) history.back(); else { history.replaceState(null, '', location.pathname); stop(); } }
@@ -143,13 +147,20 @@
   addEventListener('popstate', route);
   $('#more').onclick = more; $('#q').oninput = $('#s').onchange = $('#d').onchange = $('#o').onchange = filter;
 
+  // نص الآيات يصل بعد ظهور المقاطع، ثم يشمله البحث
+  function texts(t) {
+    tx = t; const n = {}; for (const k in t) n[k] = norm(t[k]);
+    for (const x of all) for (let a = x.a; a <= x.b; a++) x.k += ' ' + n[x.s + ':' + a];
+    if ($('#q').value.trim()) filter(); if (cur) verses();
+  }
   const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
-  Promise.all([get('/clips/data.json'), get('/mushaf/meta.json')]).then(([d, m]) => {
+  Promise.all([get('/clips/list.json'), get('/mushaf/meta.json')]).then(([d, m]) => {
     names = m.surahs.map(s => s[0]); all = d;
-    for (const x of all) x.k = norm(names[x.s - 1] + ' ' + x.t.join(' ') + ' ' + (x.r || ''));
+    for (const x of all) x.k = norm(names[x.s - 1] + ' ' + (x.r || ''));
     for (const n of [...new Set(all.map(x => x.s))].sort((a, b) => a - b)) $('#s').add(new Option(names[n - 1], n));
     const want = new URLSearchParams(location.search).get('get')?.split(',').map(Number);   // قادم من التطبيق لتنزيل ما حُدد فيه
     if (want) { history.replaceState(null, '', location.pathname); for (const x of all) if (want.includes(x.i)) picked.add(x.i); }
     filter(); if (picked.size) pick(true); route();
+    get('/clips/verses.json').then(texts).catch(() => { /* البحث باسم السورة ورقم الآية يبقى يعمل */ });
   }).catch(() => { $('#n').textContent = 'تعذر التحميل، فأعد فتح الصفحة'; });
 })();
