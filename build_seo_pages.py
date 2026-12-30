@@ -406,7 +406,7 @@ def shared_files():
     return out
 
 
-def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None, pre='', toplg=False):
+def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None, pre='', toplg=False, waqf=None):
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
@@ -445,7 +445,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 {f'<p class="lead">{lead}</p>' if lead else ''}
 {body}
 {'<div id="bar"><b></b><audio controls preload="none"></audio></div>' if player else ''}
-<footer><p>{E(P['waqf'])}</p>
+<footer><p>{E(waqf or P['waqf'])}</p>
 <p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)}{ad_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
 {'' if toplg else lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
 </div>
@@ -1230,7 +1230,22 @@ p.lead{text-align:center;font-size:17px;max-width:680px;margin:0 auto 16px;text-
 .sg .m a{color:#f3ecdc;background:linear-gradient(135deg,#17304b,#0d1a2a);border-color:#c9a35a66}.sg .m h2,.sg .m .u{color:#e3bf78}.sg .m p{color:#f3ecdc}.sg .m img{border:1px solid #c9a35a55}
 .sg a:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 26px #0000002e}
 .sx{margin:16px 0 0;text-align:center}.sx h2{font-size:18px;margin-top:0}.sx .chips{justify-content:center}.sx .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
-footer{margin-top:24px}
+footer{margin-top:28px}
+.jn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}.jn a,.ch a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);text-decoration:none;font-size:15px}.jn a:hover,.ch a:hover{border-color:var(--gold)}
+.gs{margin-top:36px;scroll-margin-top:12px}.gs>h2,html:not([lang="ar"]) .gs>h2{text-align:center;font-size:clamp(23px,2.2vw,30px);line-height:1.5;margin:0 0 14px;color:var(--ink)}.gs h3{font-size:18px;line-height:1.5;margin:0 0 8px;color:var(--ink)}
+.ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ag li{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+.ag li:first-child{grid-column:span 2;border-color:#c9a35a88}.ag img{width:60px;height:60px;border-radius:15px;grid-row:1/4}.ag h3{margin:0}.ag h3,.ag p{overflow-wrap:break-word}.ag p{margin:0 0 10px;color:var(--mut);font-size:15px;line-height:1.6}
+.st_{display:flex;flex-wrap:wrap;gap:8px}.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 20px;border:0;border-radius:999px;background:#e3bf78;color:#14273f;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}.bt:hover{filter:brightness(1.06)}
+.sn{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1px dashed var(--line);color:var(--mut);font-size:14px}
+.pn{min-width:0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}.pn p{margin:0 0 10px;font-size:16px;line-height:1.7}.g3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ax{counter-reset:n}.ax li{counter-increment:n;display:flex;flex-direction:column;align-items:flex-start}.ax li:before{content:counter(n);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e3bf78;color:#14273f;font-weight:700;margin-bottom:10px}.ax q{quotes:none;font-weight:600}.ax .bt{margin-top:auto}
+.ur{margin-top:12px}.ur small{display:block;color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:4px}.ur div{display:flex;align-items:center;gap:8px;padding-inline-start:14px;border:1px solid var(--line);border-radius:14px}.ur a{flex:1;min-width:0;display:block;line-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:14px;text-decoration:none}.ur .bt{flex:none;border-radius:12px;padding:4px 14px}
+.dv{margin-top:16px}.dv details{padding:0 20px}.dv summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;list-style:none}.dv summary::-webkit-details-marker{display:none}.dv summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.dv [open] summary:after{transform:translateY(2px) rotate(225deg)}.dv p{font-size:15px;overflow-wrap:anywhere}.dv{align-items:start}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch a{background:none;padding:0 14px}.ch svg{width:20px;height:20px;flex:none}
+.jn a:focus-visible,.gs a:focus-visible,.gs button:focus-visible,.gs summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:1280px){.ag{grid-template-columns:1fr 1fr}}
+@media(max-width:1080px){.g3,.cg{grid-template-columns:1fr}.ax li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.ax li:before{margin:0;grid-row:1/3;align-self:start}.ax p{margin:4px 0}.ax .bt{justify-self:start;margin-top:8px}}
+@media(max-width:620px){.ag{grid-template-columns:1fr;gap:12px}.ag li:first-child{grid-column:auto}.ag li,.pn{padding:16px}.dv details{padding:0 16px}.g3,.cg{gap:12px}.jn a{padding:0 14px}}
 @media(min-width:621px){.sg .m,.sg .b{grid-column:span 2}.sg .m{order:1}.sg .b{order:2}
 .sg .m a,.sg .b a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:20px;padding:20px 24px}.sg .m img,.sg .b svg.i{grid-row:1/5;align-self:center;width:104px;height:104px;border-radius:24px;margin:0}
 .sg .m h2,.sg .b h2{grid-row:2;font-size:25px}.sg .m p,.sg .b p{grid-row:3;font-size:16px;margin:0}.sg .m .u,.sg .b .u{grid-row:4;align-self:end;margin-top:8px}}
@@ -1241,6 +1256,51 @@ footer{margin-top:24px}
 </style>"""
 SITES_GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 BOT_I = '<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path fill="#14273f" d="M0 0h64v64H0z"/><path fill="#fff" d="M50.500 15.500 11.800 30.400c-1.600.6-1.600 2.900.1 3.400l9.700 3 3.800 11.700c.5 1.500 2.300 1.900 3.400.8l5.500-5.200 9.800 7.200c1.200.9 2.900.2 3.200-1.200l6.400-32c.3-1.700-1.500-3.200-3.200-2.600z"/><path fill="#e6bf74" d="m21.600 36.800 23.900-15.300c.6-.4 1.200.4.7.9L27.300 40.100l-1.900 8.400z"/></svg>'
+
+
+CHAN = {'BR': None}
+def site_t(C, k):
+    """نص معتمد من الموقع نفسه (i18n/src)، وما لم يُترجم عمدًا يؤخذ من الإنجليزية."""
+    return {'chApps': 'التطبيقات', **J('i18n/src/_ar_reference.json')['t']}[k] if C.ar else C.L['t'].get(k) or LANGS['en']['t'][k]
+
+
+def guide(C, T, A):
+    """أقسام الدليل تحت المواقع (المالك 2026-12-30): التطبيقات، أليكسا، طرق الاستماع، القنوات. النصوص من الموقع نفسه، والروابط من i18n/apps.json وlinks.json، فما ينزل من التطبيقات يظهر زره بعد البناء."""
+    t = lambda k: site_t(C, k)
+    head = lambda k: re.sub(r'^\W*\w{1,2}[.．、]\s*', '', re.sub(r'<i\b.*?</i>|</?span>', '', t(k))).strip(' ،,、，፣')   # عنوان الطريقة بلا رقمها
+    if CHAN['BR'] is None: CHAN['BR'] = json.loads(re.search(r'const BR = (\{.*?\});\n', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S)[1])
+    N = {} if C.ar else app_names(C)
+    X = ' target="_blank" rel="noopener"'
+    def app(a):
+        b = ''.join(f'<a class="bt {k}" href="{E(a[k])}"{X}>{n}</a>' for k, n in (('play', 'Google Play'), ('hw', 'Huawei AppGallery')) if a[k])
+        nm = a['ar'] if C.ar else C.P['brand'] if a['id'] == 'trtel' else N.get(a['id']) or a['en']
+        return f'<li><img src="/app/logos/{a["id"]}.png" width="60" height="60" loading="lazy" alt=""><h3>{E(nm)}</h3><p>{E(A[a["id"]])}</p><div class="st_">{b or "<span class=sn>" + E(T["soon"]) + "</span>"}</div></li>'
+    url = lambda u, note='': f'<div class="ur">{"<small>" + E(note) + "</small>" if note else ""}<div><a dir="ltr" href="{E(u)}"{X}>{E(u.replace("https://", ""))}</a><button class="bt" type="button" data-c="{E(u)}">{E(t("copy"))}</button></div></div>'
+    F = 'https://archive.org/download/trtel-alquran-feed/'
+    ways = (f'<li class="pn"><h3>{E(head("liveH"))}</h3>{url("https://radio.trtel.vip/aac")}{url("https://radio.trtel.vip", t("altLiveH") + ": " + t("altLiveD"))}</li>'
+            f'<li class="pn"><h3>{E(head("m3uH"))}</h3>{url(F + "radio.m3u", t("fAll"))}</li>'
+            f'<li class="pn"><h3>{E(head("rssH"))}</h3>' + ''.join(url(F + u, t(k)) for k, u in (('fMus', 'podcast-mushaf.xml'), ('fTar', 'podcast-tarawih.xml'), ('fAll', 'podcast.xml'))) + '</li>')
+    dev = ''.join(f'<details class="pn"><summary>{E(t(d))}</summary>' + ''.join(f'<p>{t(k)}</p>' for k in ks) + '</details>'
+                  for d, ks in (('devPc', ('vlcPc', 'rssPc', 'rssMac')), ('devIos', ('vlcIos', 'rssAp', 'rssOv')), ('devAnd', ('vlcAnd', 'rssAnd', 'rssPcA'))))
+    def ch(v):
+        o = ''
+        for x in J('links.json')['links']:
+            if not x['url'] or bool(x.get('v')) != v or x['icon'] == 'alexa': continue
+            d, c = CHAN['BR'][x['icon']]
+            o += f'<a href="{E(x["url"])}"{X}><svg viewBox="0 0 24 24" aria-hidden="true" fill="{c or "currentColor"}"><path d="{d}"/></svg>{E(x["name"] if C.ar else x["en"])}</a>'
+        return o
+    ax = 'أليكسا' if C.ar else 'Alexa'
+    nav = ''.join(f'<a href="#{i}">{E(n)}</a>' for i, n in (('websites', t('chSites')), ('apps', t('chApps')), ('alexa', ax), ('listen', t('nvWays')), ('channels', t('linksH'))))
+    return f'<nav class="jn">{nav}</nav>', (
+        f'<section class="gs" id="apps"><h2>{E(A["title"])}</h2><ul class="ag">{"".join(app(a) for a in APPS_J["apps"])}</ul></section>'
+        f'<section class="gs" id="alexa"><h2>{ax}</h2><ol class="g3 ax"><li class="pn"><p>{E(T["ax1"])}</p><a class="bt" href="https://www.amazon.com/dp/B0HRYB4786"{X}>{E(t("alexaBtn"))}</a></li><li class="pn"><p>{t("alexaSay")}</p></li><li class="pn"><p>{E(t("alexaMore"))}</p></li></ol></section>'
+        f'<section class="gs" id="listen"><h2>{E(t("nvWays"))}</h2><ul class="g3">{ways}</ul><div class="g3 dv">{dev}</div></section>'
+        f'<section class="gs" id="channels"><h2>{E(t("linksH"))}</h2><div class="cg"><div class="pn"><h3>{E(t("chAud"))}</h3><div class="ch">{ch(False)}</div></div><div class="pn"><h3>{E(t("chVid"))}</h3><div class="ch">{ch(True)}</div></div></div></section>'
+        # نسخ الروابط، وإخفاء متجر هواوي داخل تطبيق أندرويد (قوقل تمنع روابط المتاجر الأخرى)
+        '<script>(function(){if(window.TrtelApp||window.TrtelNative)document.querySelectorAll(".hw").forEach(function(a){a.hidden=true;a.style.display="none"});'
+        'document.querySelectorAll("[data-c]").forEach(function(b){var o=b.textContent,w;b.onclick=function(){var u=b.dataset.c,ok=function(){b.textContent="✓";b.setAttribute("aria-label",' + json.dumps(t('copied'), ensure_ascii=False) + ');clearTimeout(w);w=setTimeout(function(){b.textContent=o;b.removeAttribute("aria-label")},1800)},'
+        'old=function(){var i=document.createElement("textarea");i.value=u;document.body.appendChild(i);i.select();try{if(document.execCommand("copy"))ok()}catch(e){}i.remove()};'
+        'navigator.clipboard?navigator.clipboard.writeText(u).then(ok,old):old()}})})()</script>')
 
 
 def build_sites(C):
@@ -1265,8 +1325,9 @@ def build_sites(C):
         [(C.P['brand'], SITE + C.pre)] + [(N[k], f'{SITE}{"" if C.ar or k == "bot" else C.pre}{k}/') for k in ids], 1)]}]
     # ?lang= من مجلد «المواقع»: يفتح لغة الموقع الذي جاء منه الزائر، ولو كانت عربية
     pre = ("(function(){var l=(/[?&]lang=([a-z]+)/.exec(location.search)||[])[1];if(l==='ar')window.TRL=1;else if(l&&" + json.dumps(list(LANGS), separators=(',', ':')) + ".indexOf(l)>=0){window.TRL=1;location.replace('../'+l+'/sites/');}})();") if C.ar else ''
+    jn, more_ = guide(C, T, A)
     return [page(C, 'sites/index.html', f'{T["title"]} | {C.P["brand"]}' if C.P['brand'] not in T['title'] else T['title'], T['lead'] + ('' if C.code in ('zh', 'ja') else ' ') + ' · '.join(N[k] for k in ids),
-                 T['title'], [(T['title'], 'sites/')], SITES_CSS + f'<ul class="sg">{main}{cards}</ul><section class="sx"><h2>{E(T["more"])}</h2><div class="chips">{more}</div></section><script>(function(){{var L=document.querySelector(".lg");addEventListener("click",function(e){{if(!L.contains(e.target))L.open=false}});addEventListener("keydown",function(e){{if(e.key==="Escape"&&L.open){{L.open=false;L.querySelector("summary").focus()}}}})}})()</script>', E(T['lead']), extra_ld=ld, img='img/sites-og.png', pre=pre, toplg=True)]
+                 T['title'], [(T['title'], 'sites/')], SITES_CSS + f'{jn}<ul class="sg" id="websites">{main}{cards}</ul>{more_}<section class="gs sx"><h2>{E(T["more"])}</h2><div class="chips">{more}</div></section><script>(function(){{var L=document.querySelector(".lg");addEventListener("click",function(e){{if(!L.contains(e.target))L.open=false}});addEventListener("keydown",function(e){{if(e.key==="Escape"&&L.open){{L.open=false;L.querySelector("summary").focus()}}}})}})()</script>', E(T['lead']), extra_ld=ld, img='img/sites-og.png', pre=pre, toplg=True, waqf=T['waqf'])]
 
 
 def build_learn(C):
