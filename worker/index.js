@@ -81,7 +81,7 @@ export default {
     if (path === '/status.json') return status(request, ctx);
     if (path.startsWith('/quran-tr/')) { const r = await quranTr(request, url.pathname, ctx); if (r) return r; }
 
-    if (path.startsWith('/clips/v/')) return clip(request, url, async () => (await asset(env, new Request(url), '/clips/data.json'))?.json(), ctx);
+    if (path.startsWith('/clips/v/')) return clip(request, url, async () => (await asset(env, new Request(url), '/clips/list.json'))?.json(), ctx);
 
     if (path.endsWith('/')) {
       const r = await asset(env, request, path + 'index.html');
