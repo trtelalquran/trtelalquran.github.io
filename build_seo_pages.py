@@ -406,7 +406,7 @@ def shared_files():
     return out
 
 
-def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None):
+def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None, pre=''):
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
@@ -433,7 +433,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <link rel="icon" href="{rup}logo512.jpg?v=2"><link rel="manifest" href="{rup}manifest.webmanifest">
 <meta name="theme-color" content="#f5efe2">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script>{HEAD_JS}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR and (langs is None or all(c in langs for c in LANGS)) else ''}</script>
+<script>{HEAD_JS}{pre}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR and (langs is None or all(c in langs for c in LANGS)) else ''}</script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="{rup}seo.css?v={SHARED['seo.css']}">
 </head>
@@ -587,6 +587,7 @@ def build_pages(C):
     written += build_ramadan(C)
     written += build_app_sites(C)
     written += build_learn(C)
+    written += build_sites(C)
     return written
 
 
@@ -1204,6 +1205,65 @@ def build_app_sites(C):
     return out
 
 
+# ---------- «مواقع ترتيل» /sites/ (2026-12-30): صفحة تجمع كل المواقع بوصف مختصر لكل موقع ----------
+# الأسماء والأوصاف من نصوص المواقع نفسها، وعنوان الصفحة وجملتها في i18n/sites.json. موقع جديد: سطر في links.json (sites) ووصفه في D ولونه في SITES_C.
+SITES_T = J('i18n/sites.json')
+SITES_C = {'maani': '#c9a35a', 'stations': '#2b97a8', 'kids': '#8a63ea', 'makan': '#c9a35a', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'salah': '#2c9a7f', 'basir': '#c0714a', 'bot': '#2f9fd8'}
+SITES_CSS = """<style>
+.wrap{max-width:1060px}nav.crumb{display:none}header.top{flex-wrap:wrap}h1{overflow-wrap:anywhere}
+h1,html:not([lang="ar"]) h1{text-align:center;font-size:clamp(32px,6vw,48px);line-height:1.45;margin:28px 0 6px}
+p.lead{text-align:center;font-size:17px;max-width:620px;margin:0 auto 12px;text-wrap:balance}
+.sl{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 auto 20px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);font:500 15px var(--body);cursor:pointer}.sl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+.sm{position:relative;display:flex;align-items:center;gap:22px;padding:26px;border-radius:24px;overflow:hidden;text-decoration:none;color:#f3ecdc;background:linear-gradient(135deg,#14273d,#0d1a2a);border:1px solid #c9a35a66;margin:0 0 16px;isolation:isolate}
+.sm:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;-webkit-mask:linear-gradient(to left,#000,#0000 48%);mask:linear-gradient(to left,#000,#0000 48%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23c9a35a'%3E%3Cpath d='M18 18h36v36H18z'/%3E%3Cpath d='M36 10.500L61.500 36 36 61.500 10.500 36z'/%3E%3Cpath d='M0 36h10.500M61.500 36H72M36 0v10.500M36 61.500V72'/%3E%3C/svg%3E")}
+[dir=rtl] .sm:before{transform:scaleX(-1)}
+.sm img{width:104px;height:104px;border-radius:24px;border:1px solid #c9a35a55;flex:none}
+.sm h2{color:#e3bf78;font-size:28px;margin:0 0 2px}.sm p{margin:0 0 8px;font-size:17px;line-height:1.65}
+.sg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sg li{display:flex}
+.sg a{flex:1;min-width:0;display:flex;flex-direction:column;padding:20px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--bg2)),var(--bg2) 58%);transition:transform .18s,border-color .18s,box-shadow .18s}
+.sg img,.sg svg.i{width:62px;height:62px;border-radius:16px;margin-bottom:12px;flex:none}
+.sg h2{color:var(--ink);font-size:20px;line-height:1.4;margin:0 0 4px}.sg p{margin:0 0 14px;color:var(--mut);font-size:15px;line-height:1.65}
+.u{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:auto;font-size:14px;font-weight:500;color:var(--ink)}.sm .u{justify-content:flex-start;color:#e3bf78}
+.u svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}[dir=ltr] .u svg{transform:scaleX(-1)}
+.sg a:hover,.sm:hover{transform:translateY(-3px);border-color:var(--c,#c9a35a);box-shadow:0 10px 26px #0000002e}
+.sg a:focus-visible,.sm:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sx{margin:30px 0 0;text-align:center}.sx h2{font-size:18px}.sx .chips{justify-content:center}.sx .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:900px){.sg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){h1,html:not([lang="ar"]) h1{margin-top:22px}.sg{grid-template-columns:1fr;gap:12px}.sg a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px;align-content:start}.sg img,.sg svg.i{width:56px;height:56px;margin:2px 0 0;grid-row:1/4}.sg p{margin-bottom:8px}.sm{gap:16px;padding:20px 16px;align-items:flex-start}.sm img{width:72px;height:72px;border-radius:18px}.sm h2{font-size:23px}.sm p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.sg a,.sm,.u svg{transition:none}.sg a:hover,.sm:hover{transform:none}}
+</style>"""
+SITES_GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+BOT_I = '<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path fill="#14273f" d="M0 0h64v64H0z"/><path fill="#fff" d="M50.500 15.500 11.800 30.400c-1.600.6-1.600 2.900.1 3.400l9.700 3 3.800 11.700c.5 1.500 2.300 1.900 3.400.8l5.500-5.200 9.800 7.200c1.200.9 2.900.2 3.200-1.200l6.400-32c.3-1.700-1.500-3.200-3.200-2.600z"/><path fill="#e6bf74" d="m21.600 36.800 23.900-15.300c.6-.4 1.200.4.7.9L27.300 40.100l-1.900 8.400z"/></svg>'
+
+
+def build_sites(C):
+    T, A = SITES_T[C.code], APPS_J['t'][C.code]
+    jl = lambda k: J(f'{k}/i18n/{C.code}.json')['t']['tagline']
+    B_ = J('i18n/bot_page.json')[C.code]
+    D = {**{k: A[k] for k in ('kids', 'maani', 'salah', 'basir')}, 'stations': STN_T[C.code]['tag'], 'makan': MAKAN_T[C.code]['tag'], 'khatma': jl('khatma'), 'hifz': jl('hifz'), 'bot': B_['lead']}
+    S_ = [x for x in J('links.json')['sites'] if x['id'] != 'sites']
+    N = {**({x['id']: x['name'] for x in S_} if C.ar else app_names(C)), 'bot': B_['title']}
+    ids = sorted([x['id'] for x in S_], key=list(SITES_C).index) + ['bot']
+    dot = lambda s: s if s[-1] in '.。।۔።' or C.code == 'th' else s + ('。' if C.code in ('zh', 'ja') else '।' if C.code == 'hi' or C.code == 'bn' else '۔' if C.code == 'ur' else '።' if C.code == 'am' else '.')
+    addr = lambda p: f'<span class="u"><bdi dir="ltr">trtel.vip{p}</bdi>{SITES_GO}</span>'
+    main = (f'<a class="sm" href="../"><img src="/app/logos/trtel.png" width="104" height="104" alt=""><div><h2>{E(C.P["brand"])}</h2><p>{E(dot(A["trtel"]))}</p>{addr("")}</div></a>')
+    lgb = f'<button type="button" class="sl" onclick="var d=document.querySelector(\'.lg\');d.open=true;d.scrollIntoView({{block:\'center\'}});d.querySelector(\'a\').focus({{preventScroll:true}})">{GLOBE}{E(C.P["langs"])}</button>'
+    cards = ''.join(f'<li><a style="--c:{SITES_C[k]}" href="/{k}/?lang={C.code}">' + (BOT_I if k == 'bot' else f'<img src="/app/logos/{k}.png" width="62" height="62" alt="">')
+                    + f'<h2>{E(N[k])}</h2><p>{E(dot(D[k]))}</p>{addr("/" + k)}</a></li>' for k in ids)
+    chips = [('mushaf.html', C.P['navMus']), ('reciters.html', C.P['navRec']), ('surahs.html', C.P['navSur'])]
+    if C.code in PR_LANGS: chips.append(('prayer-times.html', ad_ui(C, 'pr_h', 'أوقات الصلاة')))
+    chips.append((ad_home(C, '../', '../' if C.ar else '../../')[3:], ad_ui(C, 'adT', 'الأدعية والأذكار')))
+    if C.code in AYLANGS: chips.append(('ayat.html', ay_t(C, 'nav')))
+    more = ''.join(f'<a href="../{h}">{E(t)}</a>' for h, t in chips) + learn_links(C, '../')
+    ld = [{'@type': 'ItemList', 'name': T['title'], 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'url': u} for i, (n, u) in enumerate(
+        [(C.P['brand'], SITE + C.pre)] + [(N[k], f'{SITE}{"" if C.ar or k == "bot" else C.pre}{k}/') for k in ids], 1)]}]
+    # ?lang= من مجلد «المواقع»: يفتح لغة الموقع الذي جاء منه الزائر، ولو كانت عربية
+    pre = ("(function(){var l=(/[?&]lang=([a-z]+)/.exec(location.search)||[])[1];if(l==='ar')window.TRL=1;else if(l&&" + json.dumps(list(LANGS), separators=(',', ':')) + ".indexOf(l)>=0){window.TRL=1;location.replace('../'+l+'/sites/');}})();") if C.ar else ''
+    return [page(C, 'sites/index.html', f'{T["title"]} | {C.P["brand"]}' if C.P['brand'] not in T['title'] else T['title'], T['lead'] + ('' if C.code in ('zh', 'ja') else ' ') + ' · '.join(N[k] for k in ids),
+                 T['title'], [(T['title'], 'sites/')], SITES_CSS + lgb + main + f'<ul class="sg">{cards}</ul><section class="sx"><h2>{E(T["more"])}</h2><div class="chips">{more}</div></section>', E(T['lead']), extra_ld=ld, img='img/sites-og.png', pre=pre)]
+
+
 def build_learn(C):
     """درسا الوضوء والصلاة صفحتين ثابتتين بكل لغة: نص «أول خطوة» كما هو. معاني الأذكار لا تُعرض إلا حيث لها نص معتمد في التطبيق."""
     S, out = salah_c(C), []
@@ -1279,7 +1339,7 @@ def seo_block(C, home_desc):
     AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
     more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
              + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel')
-             + f' · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}makan/">{E(MAKAN_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
+             + f' · <a href="{pre}sites/">{E(SITES_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}makan/">{E(MAKAN_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
@@ -1366,7 +1426,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
 def app_names(C):
     """أسماء المواقع بلغة الصفحة من نصوصها نفسها (مجلد «المواقع» في القنوات)."""
     return {'kids': J(f'kids/i18n/{C.code}.json')['app'], 'maani': J(f'maani/i18n/{C.code}.json')['s']['app_name'], 'salah': salah_c(C)['ui']['app'],
-            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'makan': MAKAN_T[C.code]['title'], 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app']}
+            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'makan': MAKAN_T[C.code]['title'], 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app'], 'sites': SITES_T[C.code]['title']}
 STN_T = J('stations/strings.json')
 MAKAN_T = J('makan/strings.json')
 DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
