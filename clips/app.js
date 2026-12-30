@@ -181,7 +181,7 @@
     num = new Intl.NumberFormat([L.l === 'ar' ? 'ar-u-nu-latn' : L.l === 'tl' ? 'fil' : L.l, 'en'], { useGrouping: false });
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = T(e.dataset.t);
     for (const e of document.querySelectorAll('[data-l]')) e.setAttribute('aria-label', T(e.dataset.l));
-    $('#q').placeholder = T('ph'); document.title = T('title') + ' · Trtel'; $('meta[name=description]').content = T('tag');
+    $('#q').placeholder = T('ph'); if (L.l !== 'ar') { document.title = T('title') + ' · Trtel'; $('meta[name=description]').content = T('tag'); }   // العربية عنوانها ووصفها للبحث في الصفحة نفسها
     $('header a').href = L.l === 'ar' ? '/' : `/${L.l}/`;
     if (!$('#lg').length) for (const l in NAMES) { const o = new Option(NAMES[l], l); o.lang = l; $('#lg').add(o); }
     $('#lg').value = L.l;

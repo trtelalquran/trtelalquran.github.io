@@ -516,7 +516,7 @@ def build_pages(C):
         for p, it in lst: groups.setdefault(p['kind'], []).append((p, it))
         body = [f'<div class="chips"><a href="../quran/{n}.html">{E(P["qText"])}</a><a href="../mushaf.html#s={n}&amp;a=1">{E(P["readMushaf"])}</a>'
                 + (f'<a href="{n - 1}.html">‹ {E(C.surah(n - 1))}</a>' if n > 1 else '')
-                + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>' + ay_surah_chips(C, n)]
+                + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>' + ay_surah_chips(C, n) + surah_clips(C, n)]
         for k in ['mushaf', 'tarawih', 'partial', 'reciter']:
             g = groups.get(k)
             if not g: continue
@@ -684,6 +684,24 @@ def AY_TAG(C, p): return f' ({C.kindw(p["tag"])})' if p.get('tag') else ''
 
 
 def ay_whole(s, a, b): return a == 1 and b == META[s - 1][2]
+
+
+def clips_of(n, most=10):
+    """أحدث مقاطع السورة بلا تكرار للآيات، وما يعمل داخل الصفحة أولًا، ثم بترتيب المصحف (2026-12-31)."""
+    out = []
+    for x in sorted((x for x in CLIPS if x['s'] == n), key=lambda x: (not x.get('w'), -x['i'])):
+        if len(out) < most and all(x['b'] < y['a'] or x['a'] > y['b'] for y in out): out.append(x)
+    return sorted(out, key=lambda x: x['a'])
+
+
+def surah_clips(C, n):
+    """صف مقاطع السورة من مكتبة المقاطع في صفحة السورة، ولا يظهر لسورة بلا مقاطع."""
+    its, T = clips_of(n), CLIPS_S[C.code]
+    if not its: return ''
+    ref = lambda x: f'{x["a"]}-{x["b"]}' if x['b'] > x['a'] else str(x['a'])
+    return (f'<link rel="stylesheet" href="/clips/row.css?v=1"><h2>{E(T["h"])}</h2><div class="cr">'
+            + ''.join(f'<a href="{SITE}clips/{x["i"]}?lang={C.code}"><img loading="lazy" width="360" height="640" src="/clips/t/{x["i"]}.webp" alt=""><b>{E(C.snames[n - 1])} <bdi>{ref(x)}</bdi></b></a>' for x in its)
+            + f'</div><div class="chips"><a href="{SITE}clips/?lang={C.code}&amp;s={n}">{E(T["all"])}</a></div>')
 
 
 def ay_surah_chips(C, n):
@@ -1504,7 +1522,9 @@ def app_names(C):
 STN_T = J('stations/strings.json')
 MAKAN_T = J('makan/strings.json')
 CLIPS_T = J('i18n/clips.json')
-CLIP_SURAHS = sorted({x['s'] for x in J('clips/list.json')})
+CLIPS = J('clips/list.json')
+CLIP_SURAHS = sorted({x['s'] for x in CLIPS})
+CLIPS_S = J('i18n/surah_clips.json')
 DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
 def write_lang_js(C):
     L = C.L

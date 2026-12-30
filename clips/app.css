@@ -16,7 +16,7 @@ svg{width:24px;height:24px;display:block}
 header,main{max-width:1180px;margin:auto}header{display:flex;align-items:center;gap:4px;padding:8px 10px}main{padding:4px 14px 20px}
 .find{display:grid;grid-template-columns:1fr 1fr;gap:10px}#q{grid-column:1/-1}
 input,select{width:100%;min-width:0;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 0 12px}#lg{width:auto;max-width:44vw;min-height:44px;margin-inline-start:auto}#n{flex:1;padding-inline-start:2px}.bar select,.bar .btn{width:auto;min-height:44px;flex:none}.bar .btn{background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0 12px}#lg{width:auto;max-width:44vw;min-height:44px;margin-inline-start:auto}#n{flex:1;padding-inline-start:2px}.bar select,.bar .btn{width:auto;min-height:44px;flex:none}.bar .btn{background:var(--card)}.bar select{flex:0 1 auto;min-width:0;max-width:100%}
 #g{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px}
 #g button{display:block;width:100%;text-align:start;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}#g img{pointer-events:none}
 .th{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--line)}
