@@ -46,7 +46,7 @@
       li.innerHTML = `<button><span class="th"><img loading="lazy" alt="" width="360" height="640" src="/clips/t/${x.i}.webp"><i>${time(x.d)}</i></span><b></b></button>`;
       li.querySelector('b').textContent = ref(x);
       li.firstChild.dataset.i = x.i; if (picking) li.firstChild.setAttribute('aria-pressed', picked.has(x.i));
-      li.firstChild.onclick = () => { if (picking) return toggle(x.i); open(x); history.pushState({ c: 1 }, '', '#' + x.i); };
+      li.firstChild.onclick = () => { if (picking) return toggle(x.i); open(x); history.pushState({ c: 1 }, '', addr(x.i)); };
       $('#g').append(li);
     }
     shown = Math.min(shown + PAGE, list.length); $('#more').hidden = shown >= list.length;
@@ -130,10 +130,16 @@
     $('#tx').textContent = s;
   }
   function stop() { cur = null; document.body.append($('#say')); const v = $('#v'); v.pause(); v.removeAttribute('src'); v.load(); if ($('#p').open) $('#p').close(); }
-  function close() { if (history.state?.c) history.back(); else { history.replaceState(null, '', location.pathname); stop(); } }
-  function route() { const x = all.find(y => y.i === +location.hash.slice(1)); if (x) open(x); else stop(); }
-  function step(n) { const x = list[list.indexOf(cur) + n]; if (x) { open(x); history.replaceState(history.state, '', '#' + x.i); } }
-  const url = xs => `https://trtel.vip/clips/${xs.map(x => x.i).join('-')}${L.l === 'ar' ? '' : '?lang=' + L.l}`;   // رابط مستقل تظهر معه صورة المقطع في واتساب وغيره (worker/clips.mjs)
+  function close() { if (history.state?.c) history.back(); else { history.replaceState(null, '', addr(only?.join('-') || '')); stop(); } }
+  // العنوان نفسه رابط المشاركة، فتظهر صورة المقطع ولو نُسخ من شريط المتصفح. والروابط القديمة بـ# تبقى تعمل
+  const addr = p => '/clips/' + p + (L.l === 'ar' ? '' : '?lang=' + L.l);
+  function route() {
+    const old = +location.hash.slice(1), x = all.find(y => y.i === (old || +(location.pathname.match(/^\/clips\/(\d+)\/?$/) || [])[1]));
+    if (x && old) history.replaceState(history.state, '', addr(x.i));
+    if (x) open(x); else stop();
+  }
+  function step(n) { const x = list[list.indexOf(cur) + n]; if (x) { open(x); history.replaceState(history.state, '', addr(x.i)); } }
+  const url = xs => 'https://trtel.vip' + addr(xs.map(x => x.i).join('-'));   // رابط مستقل تظهر معه صورة المقطع في واتساب وغيره (worker/clips.mjs)
   async function share(xs) {
     const one = xs.length === 1, title = one ? ref(xs[0]) : T('title'), link = url(xs);   // لأكثر من مقطع رابط واحد يفتحها وحدها، ومعاينته شعار ترتيل
     const text = one ? link : xs.map(ref).join('\n') + '\n\n' + link;
@@ -149,7 +155,7 @@
     if (a) ({ close, share: () => share([cur]), prev: () => step(-1), next: () => step(1) })[a]();
   });
   $('#dl').onclick = e => { if (e.currentTarget.dataset.ok) { e.preventDefault(); save([cur]); } };
-  $('#un').onclick = () => { only = null; history.replaceState(null, '', '/clips/'); filter(); };
+  $('#un').onclick = () => { only = null; history.replaceState(null, '', addr('')); filter(); };
   $('#pick').onclick = () => pick(true); $('#sc').onclick = () => { if (!busy) pick(false); }; $('#sd').onclick = () => save(chosen()); $('#ss').onclick = () => share(chosen());
   addEventListener('popstate', route);
   $('#more').onclick = more; $('#q').oninput = $('#s').onchange = $('#d').onchange = $('#o').onchange = filter;
@@ -181,7 +187,6 @@
   $('#lg').onchange = e => { try { localStorage.setItem('clips.lang', e.target.value); } catch (x) { /* التخزين مغلق */ } query.set('lang', e.target.value); location.replace('/clips/?lang=' + e.target.value); };
   const LG = lang(), at0 = (location.pathname.match(/^\/clips\/(\d+(?:-\d+)*)\/?$/) || [])[1]?.split('-').map(Number);
   if (at0?.length > 1) only = at0;   // رابط مشاركة لأكثر من مقطع
-  else if (at0) history.replaceState(null, '', '/clips/#' + at0);   // لمقطع واحد
   Promise.all([get('/clips/list.json'), get('/mushaf/meta.json'), get(`/clips/i18n/${LG}.json`)]).then(([d, m, l]) => {
     L = l; paint();
     names = m.surahs.map(s => s[0]); all = d;
@@ -190,7 +195,7 @@
     for (const x of all) x.k = norm([names[x.s - 1], m.surahs[x.s - 1][1], L.s[x.s - 1], x.r || ''].join(' '));
     for (const n of [...new Set(all.map(x => x.s))].sort((a, b) => a - b)) $('#s').add(new Option(`${num.format(n)}. ${L.s[n - 1]}`, n));
     const want = query.get('get')?.split(',').map(Number);   // قادم من التطبيق لتنزيل ما حُدد فيه
-    if (want) { history.replaceState(null, '', location.pathname); for (const x of all) if (want.includes(x.i)) picked.add(x.i); }
+    if (want) { history.replaceState(null, '', addr('')); for (const x of all) if (want.includes(x.i)) picked.add(x.i); }
     if (+query.get('s')) $('#s').value = query.get('s');
     filter(); if (picked.size) pick(true); route();
     get('/clips/verses.json').then(texts).catch(() => { /* البحث باسم السورة ورقم الآية يبقى يعمل */ });
