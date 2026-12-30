@@ -20,7 +20,8 @@
   // توحيد النص للبحث بكل اللغات: بلا تشكيل ولا علامات لاتينية، والأرقام المحلية أرقام عادية
   const digit = d => { let c = d.codePointAt(0), n = 0; while (n < 9 && /\p{Nd}/u.test(String.fromCodePoint(c - n - 1))) n++; return n; };
   const norm = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u06d6-\u06ed\u0640'’ʻʼ]/g, '').replace(/ی/g, 'ي').replace(/ک/g, 'ك').replace(/\u0670/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
-    .replace(/\p{Nd}/gu, digit).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+    .replace(/\p{Nd}/gu, digit).replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()
+    .replace(/سموات/g, 'سماوات').replace(/صلوه/g, 'صلاه').replace(/زكوه/g, 'زكاه').replace(/(^| )ياي?(?=ايه|ايت)/g, '$1يا ').replace(/(^| )يايه/g, '$1يا ايه').replace(/(^| )يا(?=ادم|اهل|اولي|بني |قوم )/g, '$1يا ');   // ما يُكتب بالرسم العثماني أو موصولًا
   const say = (t, keep) => {
     const el = $('#say'), box = $('#p').open ? $('#p') : document.body;   // النافذة تعلو الصفحة، فتظهر الرسالة داخلها
     if (el.parentNode !== box) box.append(el);
@@ -28,13 +29,14 @@
     el.firstChild.textContent = t; clearTimeout(say.t); if (!keep) say.t = setTimeout(() => el.textContent = '', 4000);
   };
 
-  function filter() {
-    const q = norm($('#q').value), num = q.match(/\d+/g), word = q.replace(/\d+/g, ' ').replace(/(^| )(سوره|ايه|الايه|surah?|sure|sura|sourate|ayah?|verse)(?= |$)/g, ' ').replace(/ +/g, ' ').trim();
+  function filter(whole) {
+    const q = norm($('#q').value), num = q.match(/\d+/g), word = (whole === true ? q.replace(/\d+/g, ' ') : q.replace(/\d+/g, ' ').replace(/(^| )(سوره|ايه|الايه|surah?|sure|sura|sourate|ayah?|verse)(?= |$)/g, ' ')).replace(/ +/g, ' ').trim();
     const s = +$('#s').value, [lo, hi] = ($('#d').value || '0-999').split('-').map(Number);
     // اسم سورة صحيح يحصر النتائج فيها، فلا تختلط «النساء» بكل آية فيها الكلمة
     const sura = word ? keys.findIndex(k => k.includes(word)) + 1 : 0;
     list = all.filter(x => (!only || only.includes(x.i)) && (q || !$('#q').value.trim()) && (!s || x.s === s) && x.d >= lo && x.d <= hi && (!num || num.some(n => +n >= x.a && +n <= x.b)) &&
       (!word || (sura && all.some(y => y.s === sura) ? x.s === sura : x.k.includes(word))));
+    if (!list.length && whole !== true && word) return filter(true);   // «آية» و«سورة» قد تكونان من نص الآية نفسها
     if ($('#o').value) list.sort((x, y) => x.s - y.s || x.a - y.a || y.i - x.i);
     shown = 0; $('#g').textContent = ''; more();
     $('#n').textContent = list.length ? T('count', { n: list.length }) : T('none');
