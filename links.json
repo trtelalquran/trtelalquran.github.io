@@ -8,8 +8,7 @@
     { "id": "khatma", "name": "ختمة ترتيل" },
     { "id": "hifz", "name": "حفظ ومراجعة" },
     { "id": "salah", "name": "أول خطوة" },
-    { "id": "basir", "name": "بصير" },
-    { "id": "sites", "name": "مواقع ترتيل" }
+    { "id": "basir", "name": "بصير" }
   ],
   "apps": [
     { "id": "trtel", "name": "ترتيل (هواوي)", "en": "Trtel (Huawei)", "url": "https://appgallery.huawei.com/app/C120234059" }

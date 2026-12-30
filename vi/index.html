@@ -449,7 +449,7 @@ html:not([lang="ar"]) .tabs button{font-size:14.5px;font-weight:600}
 /* زر «أضف للشاشة الرئيسية» بجانب المشاركة، وشريط يظهر مرة لزائر الجوال (2026-11-24) */
 .frow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .frow .btn.fshare{margin:0}
-.lact{margin:16px 0 0}
+.lact{margin:16px 0 0}.lact.lsit{margin-top:8px}a.nb{text-decoration:none}
 .lact .btn.fshare svg,.nvsub .nact svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lact .btn.fshare svg{width:15px;height:15px}
 html.mread .lact,html.embed .lact,html.cmp .lact{display:none!important}
 .btn.fshare.inst{text-decoration:none;color:inherit}
@@ -925,6 +925,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     </div>
     <button class="nb" type="button" data-v="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i18n="nvAbout">Giới thiệu Trtel</span></button>
     <button class="nb nact" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="helpH">Chung tay lan tỏa trang web</span></button>
+    <a class="nb nact" href="sites/" target="_blank" rel="opener" data-sites><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Các trang web của Trtel</span></a>
     <button class="nb nact" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Thêm vào màn hình chính</span></button>
   </div>
 </nav>
@@ -1027,6 +1028,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p class="hds" data-h="vs" hidden></p>
     </aside>
     <div class="frow lact"><button class="btn fshare" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="helpH">Chung tay lan tỏa trang web</span></button><button class="btn fshare inst" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Thêm vào màn hình chính</span></button></div>
+    <div class="frow lact lsit"><a class="btn fshare inst" href="sites/" target="_blank" rel="opener" data-sites><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Các trang web của Trtel</span></a></div>
     </div>
 
     <section class="lists" id="lists">
@@ -1155,6 +1157,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="btn fshare" id="shareBtn" type="button" data-share><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 4a3 3 0 1 0 0 4.6l7 4A3 3 0 1 0 18 16z"/></svg><span data-i18n="helpH">Chung tay lan tỏa trang web</span></button>
     <button class="btn fshare inst" id="instBtn" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Thêm vào màn hình chính</span></button>
     </div>
+    <div class="frow"><a class="btn fshare inst" href="sites/" target="_blank" rel="opener" data-sites><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Các trang web của Trtel</span></a></div>
     <p class="lead" data-i18n="waqf">Radio này là một waqf (vật hiến tặng) vì Allah. Hãy góp sức lan tỏa nó, bởi người chỉ dẫn điều tốt được ân phước như người làm điều tốt ấy.</p>
     <p><span data-i18n="mailL">Để gửi góp ý và đề xuất, hoặc nếu bạn có quyền đối với bất kỳ nội dung nào (chúng tôi sẽ gỡ bỏ ngay khi bạn yêu cầu), vui lòng liên hệ:</span> <a class="mail" href="mailto:info@trtel.vip">info@trtel.vip</a></p>
     <p class="alt"><b data-i18n="altL">Liên kết thay thế:</b> <span data-i18n="altD">Nếu bạn không mở được trtel.vip, chính trang web này với đầy đủ nội dung vẫn hoạt động qua hai liên kết sau:</span><br> <a href="https://trtel.pages.dev/" dir="ltr">trtel.pages.dev</a> · <a href="https://trtelalquran.netlify.app/" dir="ltr">trtelalquran.netlify.app</a></p>
@@ -2084,6 +2087,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي نسخ التطبيق التي لا يشغّل مشغّلها المحطات (APPX) في المتصفح
     const sn = sites[SITES.findIndex(l => l.id === 'stations')]; stn = sn || null;
     document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (sn) b.querySelector('[data-stn]').textContent = sn.name; }); if (sn) $('stF').title = sn.name; if (view === 'stn') upHead();
+    document.querySelectorAll('[data-sites]').forEach(a => { a.href = siteUrl('sites'); a.rel = /^\w+:/.test(a.getAttribute('href')) ? 'noopener' : 'opener'; });   // صفحة «مواقع ترتيل» تحت «ساهم في نشر الموقع» (المالك 2026-12-30)
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
     // المجلدات بالترتيب: المواقع وتحتها التطبيقات، ثم الصوتية وتحتها المرئية (v:true)
