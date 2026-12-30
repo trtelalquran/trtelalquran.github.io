@@ -113,6 +113,10 @@ def own_page(u):
     p = re.split('[?#]', u[len('https://trtel.vip/'):])[0]
     if '..' in p or '%' in p:
         return False
+    m = re.fullmatch(r'clips/(\d+(?:-\d+)*)', p)   # رابط مقطع يخدمه Worker: يكفي وجوده في القائمة، فلا تُرسل آلاف الطلبات للموقع (2026-12-31)
+    if m:
+        with open('clips/list.json', encoding='utf-8') as f:
+            return set(map(int, m[1].split('-'))) <= {x['i'] for x in json.load(f)}
     return os.path.isfile(p + 'index.html' if p == '' or p.endswith('/') else p)
 
 
@@ -133,7 +137,7 @@ def check_url(u):
     if u in FILE_BASES:
         return u, check_url(file_sample(u))[1]
     u = u.rstrip('.,;:')
-    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
+    if re.search(r'\{|\$|:splat$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
     if u.endswith('-') or (u.startswith('https://raw.githubusercontent.com/') and u.endswith('/')):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)؛ ومثلها مجلد في raw.githubusercontent
         return u, None

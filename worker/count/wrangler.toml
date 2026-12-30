@@ -9,6 +9,11 @@ workers_dev = true
 binding = "PLAYS"
 dataset = "trtel_stations"
 
+# ومكتبة المقاطع: الحدث ورقم المقطع ووقته فقط (2026-12-31)
+[[analytics_engine_datasets]]
+binding = "CLIPS"
+dataset = "trtel_clips"
+
 # لا يُسجَّل أي طلب
 [observability]
 enabled = false
