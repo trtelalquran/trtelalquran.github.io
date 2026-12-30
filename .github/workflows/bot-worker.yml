@@ -31,6 +31,7 @@ jobs:
           printf '%s' "$TELEGRAM_BOT_TOKEN" | npx --yes wrangler@4 secret put TELEGRAM_BOT_TOKEN --config wrangler.toml > secret.log 2>&1 || { tail -5 secret.log | sed 's/^/::error::/'; exit 1; }
           for i in 1 2 3 4 5 6 7 8 9 10; do C=$(curl -s -o /dev/null -w '%{http_code}' "$U/"); [ "$C" = 200 ] && break; sleep 15; done
           [ "$C" = 200 ] || { echo "::error::البوت لا يرد (HTTP $C)"; exit 1; }
-          # الوصف والأوامر بكل اللغات تُكتب إن تغيرت نصوصها أو شُغّل يدويًا فقط: تليجرام يبطئ إعادتها (2026-12-28)
-          T=--texts; [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet HEAD^ HEAD -- ../../i18n/bot.json setup.py && T=
+          # الوصف والأوامر بكل اللغات تُكتب إن تغيرت نصوصها هي أو شُغّل يدويًا فقط: تليجرام يبطئ إعادتها حتى تنتهي المهلة (2026-12-30)
+          texts() { python3 -c "import json,sys; print({l:[v.get(k) for k in ('c_start','c_wird','c_random','ch_btn','c_privacy','about','about_short')] for l,v in json.load(sys.stdin).items()})"; }
+          T=--texts; [ "$GITHUB_EVENT_NAME" = push ] && git diff --quiet HEAD^ HEAD -- setup.py && [ "$(git show HEAD^:i18n/bot.json | texts)" = "$(texts < ../../i18n/bot.json)" ] && T=
           python3 setup.py "$U" $T
