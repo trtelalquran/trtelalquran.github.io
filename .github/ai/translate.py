@@ -34,6 +34,7 @@ LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif
             'i18n/hifz.json',  # حفظ ومراجعة (hifz/build.py، 2026-12-28)
             'stations/strings.json',  # محطات ترتيل (stations/build.py، 2026-12-28)
             'makan/strings.json',  # ترتيل لمكانك (makan/build.py، 2026-12-28)
+            'i18n/sites.json',  # صفحة مواقع ترتيل (build_sites في build_seo_pages.py، 2026-12-30)
             'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
 # مفاتيح موقع اختيارية لا تُعد ناقصة (مطابقة لـ i18n/check.py)
 # اسم التطبيق ثابت بقرار (اسم التطبيق بكل اللغات 2026-12-07) فلا يُترجم آليًا
