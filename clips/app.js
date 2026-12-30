@@ -9,6 +9,9 @@
   // داخل تطبيق ترتيل (وبعض التطبيقات) لا يحفظ العارض ملفًا، فيُفتح التنزيل في المتصفح
   const APP = /TrtelApp/.test(UA) || !!window.TrtelNative, INNER = !APP && /; wv\)|FBA[NV]|Instagram/.test(UA);
   const IOS = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  // عدّاد مجهول (2026-12-31): الحدث ورقم المقطع فقط، مرة لكل مقطع ما دامت الصفحة مفتوحة. لا في التطبيق ولا خارج trtel.vip (worker/count)
+  const sent = new Set(), COUNT = !APP && !navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(UA) && /^(www\.)?trtel\.vip$/.test(location.hostname) && !!navigator.sendBeacon;
+  const hit = (e, i = 0) => { const k = `clips:${e}:${i}`; if (COUNT && !sent.has(k)) { sent.add(k); navigator.sendBeacon('https://trtel-count.trtelalquran.workers.dev/', k); } };
   const outside = p => { location.href = `intent://www.trtel.vip${p}#Intent;scheme=https;action=android.intent.action.VIEW;end`; };
   const THEMES = { paper: '#f5efe2', blue: '#e4edf6', dark: '#0f1a26', black: '#000000' };
   let th; try { th = localStorage.getItem('theme'); } catch (e) { /* التخزين مغلق */ }
@@ -97,12 +100,12 @@
     const get = xs.filter(direct), left = xs.length - get.length;
     if (!get.length) return say(T('tg'));
     if (APP) { say(T('br')); return outside(get.length > 1 ? `/clips/?lang=${L.l}&get=` + get.map(x => x.i).join() : `/clips/v/${get[0].i}.mp4?dl=1`); }
-    if (INNER) { if (get.length > 1) return say(T('br')); say(T('br')); location.href = `/clips/v/${get[0].i}.mp4?dl=1`; return; }
+    if (INNER) { if (get.length > 1) return say(T('br')); say(T('br')); hit('dl', get[0].i); location.href = `/clips/v/${get[0].i}.mp4?dl=1`; return; }
     busy = true; label(); const files = []; let bad = 0;
     for (const [k, x] of get.entries()) {
       const tell = p => say(T('prog', { k: k + 1, n: get.length, p }), true);
       tell(0);
-      try { const f = await grab(x, tell); if (IOS && navigator.canShare?.({ files: [f] })) files.push(f); else keep(f); } catch (e) { bad++; }
+      try { const f = await grab(x, tell); if (IOS && navigator.canShare?.({ files: [f] })) files.push(f); else keep(f); hit('dl', x.i); } catch (e) { bad++; }
     }
     busy = false;
     const note = [bad && T('fail'), left && `${T('tgd')}: ${num.format(left)}`].filter(Boolean).join(' · ');
@@ -143,12 +146,15 @@
   function step(n) { const x = list[list.indexOf(cur) + n]; if (x) { open(x); history.replaceState(history.state, '', addr(x.i)); } }
   const url = xs => 'https://trtel.vip' + addr(xs.map(x => x.i).join('-'));   // رابط مستقل تظهر معه صورة المقطع في واتساب وغيره (worker/clips.mjs)
   async function share(xs) {
+    hit('share', xs.length === 1 ? xs[0].i : 0);
     const one = xs.length === 1, title = one ? ref(xs[0]) : T('title'), link = url(xs);   // لأكثر من مقطع رابط واحد يفتحها وحدها، ومعاينته شعار ترتيل
     const text = one ? link : xs.map(ref).join('\n') + '\n\n' + link;
     if (navigator.share) return navigator.share(one ? { title, url: link } : { title, text }).catch(() => { /* أُلغيت */ });
     try { await navigator.clipboard.writeText(text); say(T('copied')); } catch (e) { prompt(T('share'), text); }
   }
 
+  $('#v').addEventListener('playing', () => { if (cur) hit('play', cur.i); });
+  $('#tg a').addEventListener('click', () => { if (cur) hit('tg', cur.i); });
   $('#v').addEventListener('error', () => { if (cur && direct(cur) && $('#v').getAttribute('src')) inTelegram(); });
   $('#p').addEventListener('cancel', e => { e.preventDefault(); close(); });
   $('#p').addEventListener('click', e => {
@@ -156,7 +162,7 @@
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a) ({ close, share: () => share([cur]), prev: () => step(-1), next: () => step(1) })[a]();
   });
-  $('#dl').onclick = e => { if (e.currentTarget.dataset.ok) { e.preventDefault(); save([cur]); } };
+  $('#dl').onclick = e => { if (e.currentTarget.dataset.ok) { e.preventDefault(); save([cur]); } else if (cur) hit('tg', cur.i); };
   $('#un').onclick = () => { only = null; history.replaceState(null, '', addr('')); filter(); };
   $('#pick').onclick = () => pick(true); $('#sc').onclick = () => { if (!busy) pick(false); }; $('#sd').onclick = () => save(chosen()); $('#ss').onclick = () => share(chosen());
   addEventListener('popstate', route);
@@ -199,7 +205,7 @@
     const want = query.get('get')?.split(',').map(Number);   // قادم من التطبيق لتنزيل ما حُدد فيه
     if (want) { history.replaceState(null, '', addr('')); for (const x of all) if (want.includes(x.i)) picked.add(x.i); }
     if (+query.get('s')) $('#s').value = query.get('s');
-    filter(); if (picked.size) pick(true); route();
+    filter(); if (picked.size) pick(true); route(); hit(at0 ? 'link' : 'open', at0?.length === 1 ? at0[0] : 0);
     get('/clips/verses.json').then(texts).catch(() => { /* البحث باسم السورة ورقم الآية يبقى يعمل */ });
   }).catch(() => { $('#n').textContent = L ? T('load') : LG === 'ar' ? 'تعذر التحميل، فأعد فتح الصفحة' : 'Could not load. Please reopen the page'; });
 })();

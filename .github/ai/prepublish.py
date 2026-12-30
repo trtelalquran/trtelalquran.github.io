@@ -113,6 +113,10 @@ def own_page(u):
     p = re.split('[?#]', u[len('https://trtel.vip/'):])[0]
     if '..' in p or '%' in p:
         return False
+    m = re.fullmatch(r'clips/(\d+(?:-\d+)*)', p)   # رابط مقطع يخدمه Worker: يكفي وجوده في القائمة، فلا تُرسل آلاف الطلبات للموقع (2026-12-31)
+    if m:
+        with open('clips/list.json', encoding='utf-8') as f:
+            return set(map(int, m[1].split('-'))) <= {x['i'] for x in json.load(f)}
     return os.path.isfile(p + 'index.html' if p == '' or p.endswith('/') else p)
 
 
