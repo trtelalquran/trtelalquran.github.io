@@ -137,7 +137,7 @@ def check_url(u):
     if u in FILE_BASES:
         return u, check_url(file_sample(u))[1]
     u = u.rstrip('.,;:')
-    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
+    if re.search(r'\{|\$|:splat$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
     if u.endswith('-') or (u.startswith('https://raw.githubusercontent.com/') and u.endswith('/')):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)؛ ومثلها مجلد في raw.githubusercontent
         return u, None
