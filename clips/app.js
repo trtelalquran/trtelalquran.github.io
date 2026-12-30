@@ -144,7 +144,7 @@
     if (x) open(x); else stop();
   }
   function step(n) { const x = list[list.indexOf(cur) + n]; if (x) { open(x); history.replaceState(history.state, '', addr(x.i)); } }
-  const url = xs => 'https://trtel.vip' + addr(xs.map(x => x.i).join('-'));   // رابط مستقل تظهر معه صورة المقطع في واتساب وغيره (worker/clips.mjs)
+  const url = xs => (/\.netlify\.app$/.test(location.hostname) ? location.origin : 'https://trtel.vip') + addr(xs.map(x => x.i).join('-'));   // رابط مستقل تظهر معه صورة المقطع في واتساب وغيره (worker/clips.mjs)
   async function share(xs) {
     hit('share', xs.length === 1 ? xs[0].i : 0);
     const one = xs.length === 1, title = one ? ref(xs[0]) : T('title'), link = url(xs);   // لأكثر من مقطع رابط واحد يفتحها وحدها، ومعاينته شعار ترتيل
