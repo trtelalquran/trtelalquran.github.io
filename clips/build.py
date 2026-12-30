@@ -50,7 +50,7 @@ def share_image(p):
 os.makedirs(os.path.join(OUT, 'j'), exist_ok=True)   # صور معاينة روابط المشاركة: JPEG لأن بعض التطبيقات لا تعرض WebP
 for r in rows:
     j = os.path.join(OUT, 'j', f"{r['i']}.jpg")
-    if not os.path.exists(j): share_image(os.path.join(OUT, 't', f"{r['i']}.webp")).save(j, quality=38, optimize=True, progressive=True)
+    share_image(os.path.join(OUT, 't', f"{r['i']}.webp")).save(j, quality=38, optimize=True, progressive=True)
 for f in os.listdir(os.path.join(OUT, 'j')):
     if f[:-4] + '.webp' not in keep: os.remove(os.path.join(OUT, 'j', f))
 rows.sort(key=lambda r: -r['i'])
