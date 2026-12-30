@@ -406,7 +406,7 @@ def shared_files():
     return out
 
 
-def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None, pre=''):
+def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None, pre='', toplg=False):
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
@@ -439,7 +439,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="{up or './'}"><img src="{rup}logo512.jpg?v=2" alt="{E(P['logoAlt'])}" width="40" height="40">{E(P['brand'])}</a><a class="live" href="{up or './'}">{E(P['live'])}</a></header>
+<header class="top"><a class="brand" href="{up or './'}"><img src="{rup}logo512.jpg?v=2" alt="{E(P['logoAlt'])}" width="40" height="40">{E(P['brand'])}</a>{'<div class="hl">' + lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs) if toplg else ''}<a class="live" href="{up or './'}">{E(P['live'])}</a>{'</div>' if toplg else ''}</header>
 <nav class="crumb" aria-label="{E(P['crumbL'])}">{crumb}</nav>
 <h1>{E(h1)}</h1>
 {f'<p class="lead">{lead}</p>' if lead else ''}
@@ -447,7 +447,7 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 {'<div id="bar"><b></b><audio controls preload="none"></audio></div>' if player else ''}
 <footer><p>{E(P['waqf'])}</p>
 <p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)}{ad_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
-{lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
+{'' if toplg else lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
 </div>
 {f'<script src="{rup}{"play-ay.js" if player == "ay" else "play.js"}?v={SHARED["play-ay.js" if player == "ay" else "play.js"]}"></script>' if player else ''}
 <script src="{rup}offline.js?v={OFFV}" defer></script>
@@ -1208,30 +1208,36 @@ def build_app_sites(C):
 # ---------- «مواقع ترتيل» /sites/ (2026-12-30): صفحة تجمع كل المواقع بوصف مختصر لكل موقع ----------
 # الأسماء والأوصاف من نصوص المواقع نفسها، وعنوان الصفحة وجملتها في i18n/sites.json. موقع جديد: سطر في links.json (sites) ووصفه في D ولونه في SITES_C.
 SITES_T = J('i18n/sites.json')
-SITES_C = {'maani': '#c9a35a', 'stations': '#2b97a8', 'kids': '#8a63ea', 'makan': '#c9a35a', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'salah': '#2c9a7f', 'basir': '#c0714a', 'bot': '#2f9fd8'}
+# الترتيب هنا ترتيب البطاقات في الجوال (المالك 2026-12-30)؛ وفي الشاشات العريضة ترتيل والبوت متجاوران في أعلاها
+SITES_C = {'kids': '#8a63ea', 'bot': '#2f9fd8', 'salah': '#2c9a7f', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'stations': '#2b97a8', 'maani': '#c9a35a', 'basir': '#c0714a', 'makan': '#c9a35a'}
 SITES_CSS = """<style>
-.wrap{max-width:1060px}nav.crumb{display:none}header.top{flex-wrap:wrap}h1{overflow-wrap:anywhere}
-h1,html:not([lang="ar"]) h1{text-align:center;font-size:clamp(32px,6vw,48px);line-height:1.45;margin:28px 0 6px}
-p.lead{text-align:center;font-size:17px;max-width:620px;margin:0 auto 12px;text-wrap:balance}
-.sl{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 auto 20px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);font:500 15px var(--body);cursor:pointer}.sl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
-.sm{position:relative;display:flex;align-items:center;gap:22px;padding:26px;border-radius:24px;overflow:hidden;text-decoration:none;color:#f3ecdc;background:linear-gradient(135deg,#14273d,#0d1a2a);border:1px solid #c9a35a66;margin:0 0 16px;isolation:isolate}
-.sm:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;-webkit-mask:linear-gradient(to left,#000,#0000 48%);mask:linear-gradient(to left,#000,#0000 48%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23c9a35a'%3E%3Cpath d='M18 18h36v36H18z'/%3E%3Cpath d='M36 10.500L61.500 36 36 61.500 10.500 36z'/%3E%3Cpath d='M0 36h10.500M61.500 36H72M36 0v10.500M36 61.500V72'/%3E%3C/svg%3E")}
-[dir=rtl] .sm:before{transform:scaleX(-1)}
-.sm img{width:104px;height:104px;border-radius:24px;border:1px solid #c9a35a55;flex:none}
-.sm h2{color:#e3bf78;font-size:28px;margin:0 0 2px}.sm p{margin:0 0 8px;font-size:17px;line-height:1.65}
-.sg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sg li{display:flex}
-.sg a{flex:1;min-width:0;display:flex;flex-direction:column;padding:20px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--bg2)),var(--bg2) 58%);transition:transform .18s,border-color .18s,box-shadow .18s}
-.sg img,.sg svg.i{width:62px;height:62px;border-radius:16px;margin-bottom:12px;flex:none}
-.sg h2{color:var(--ink);font-size:20px;line-height:1.4;margin:0 0 4px}.sg p{margin:0 0 14px;color:var(--mut);font-size:15px;line-height:1.65}
-.u{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:auto;font-size:14px;font-weight:500;color:var(--ink)}.sm .u{justify-content:flex-start;color:#e3bf78}
-.u svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}[dir=ltr] .u svg{transform:scaleX(-1)}
-.sg a:hover,.sm:hover{transform:translateY(-3px);border-color:var(--c,#c9a35a);box-shadow:0 10px 26px #0000002e}
-.sg a:focus-visible,.sm:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.sx{margin:30px 0 0;text-align:center}.sx h2{font-size:18px}.sx .chips{justify-content:center}.sx .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:900px){.sg{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){h1,html:not([lang="ar"]) h1{margin-top:22px}.sg{grid-template-columns:1fr;gap:12px}.sg a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px;align-content:start}.sg img,.sg svg.i{width:56px;height:56px;margin:2px 0 0;grid-row:1/4}.sg p{margin-bottom:8px}.sm{gap:16px;padding:20px 16px;align-items:flex-start}.sm img{width:72px;height:72px;border-radius:18px}.sm h2{font-size:23px}.sm p{font-size:16px}}
-@media(prefers-reduced-motion:reduce){.sg a,.sm,.u svg{transition:none}.sg a:hover,.sm:hover{transform:none}}
+.wrap{max-width:1840px;padding-inline:clamp(16px,2.6vw,48px)}nav.crumb{display:none}h1{overflow-wrap:anywhere}
+header.top{flex-wrap:wrap}.hl{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+h1,html:not([lang="ar"]) h1{text-align:center;font-size:clamp(32px,3.2vw,46px);line-height:1.45;margin:6px 0 0}
+p.lead{text-align:center;font-size:17px;max-width:680px;margin:0 auto 16px;text-wrap:balance}
+.lg{position:relative;margin:0;font-size:15px}.lg summary{min-height:44px;gap:8px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-weight:500}
+.lg summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.lg[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.lg div{position:absolute;z-index:9;top:calc(100% + 8px);inset-inline-end:0;margin:0;display:block;width:240px;max-width:calc(100vw - 32px);max-height:min(60vh,460px);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);box-shadow:0 16px 40px #0006}
+.lg div a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--ink)}.lg div a:hover,.lg div a:focus-visible{background:color-mix(in srgb,var(--gold) 16%,transparent)}.lg div a[aria-current]{color:var(--gold)}
+.lg summary:focus-visible,.sg a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sg li{display:flex;order:3}
+.sg a{flex:1;min-width:0;display:flex;flex-direction:column;padding:18px 20px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--bg2)),var(--bg2) 58%);transition:transform .18s,border-color .18s,box-shadow .18s}
+.sg img,.sg svg.i{width:58px;height:58px;border-radius:15px;margin-bottom:10px;flex:none}
+.sg h2{color:var(--ink);font-size:20px;line-height:1.4;margin:0 0 2px}.sg p{margin:0 0 10px;color:var(--mut);font-size:15px;line-height:1.6}
+.u{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:auto;font-size:14px;font-weight:500;color:var(--ink)}
+.u svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir=ltr] .u svg{transform:scaleX(-1)}
+.sg .m a{color:#f3ecdc;background:linear-gradient(135deg,#17304b,#0d1a2a);border-color:#c9a35a66}.sg .m h2,.sg .m .u{color:#e3bf78}.sg .m p{color:#f3ecdc}.sg .m img{border:1px solid #c9a35a55}
+.sg a:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 26px #0000002e}
+.sx{margin:16px 0 0;text-align:center}.sx h2{font-size:18px;margin-top:0}.sx .chips{justify-content:center}.sx .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
+footer{margin-top:24px}
+@media(min-width:621px){.sg .m,.sg .b{grid-column:span 2}.sg .m{order:1}.sg .b{order:2}
+.sg .m a,.sg .b a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:20px;padding:20px 24px}.sg .m img,.sg .b svg.i{grid-row:1/5;align-self:center;width:104px;height:104px;border-radius:24px;margin:0}
+.sg .m h2,.sg .b h2{grid-row:2;font-size:25px}.sg .m p,.sg .b p{grid-row:3;font-size:16px;margin:0}.sg .m .u,.sg .b .u{grid-row:4;align-self:end;margin-top:8px}}
+@media(max-width:1080px){.sg{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:621px) and (max-width:1080px){.sg .m a,.sg .b a{padding:18px 20px}}
+@media(max-width:620px){.sg{grid-template-columns:1fr;gap:12px}.sg a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px;align-content:start}.sg li{order:0}.sg img,.sg svg.i{width:56px;height:56px;margin:2px 0 0;grid-row:1/4}.sg p{margin-bottom:8px}.lg summary{padding:0 12px}header.top{position:relative}.hl{flex-wrap:wrap;justify-content:flex-end}.lg{position:static}.lg div{inset-inline:0;width:auto;max-width:none}}
+@media(prefers-reduced-motion:reduce){.sg a{transition:none}.sg a:hover{transform:none}}
 </style>"""
 SITES_GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 BOT_I = '<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path fill="#14273f" d="M0 0h64v64H0z"/><path fill="#fff" d="M50.500 15.500 11.800 30.400c-1.600.6-1.600 2.900.1 3.400l9.700 3 3.800 11.700c.5 1.500 2.300 1.900 3.400.8l5.500-5.200 9.800 7.200c1.200.9 2.900.2 3.200-1.200l6.400-32c.3-1.700-1.500-3.200-3.200-2.600z"/><path fill="#e6bf74" d="m21.600 36.800 23.900-15.300c.6-.4 1.200.4.7.9L27.300 40.100l-1.900 8.400z"/></svg>'
@@ -1242,14 +1248,13 @@ def build_sites(C):
     jl = lambda k: J(f'{k}/i18n/{C.code}.json')['t']['tagline']
     B_ = J('i18n/bot_page.json')[C.code]
     D = {**{k: A[k] for k in ('kids', 'maani', 'salah', 'basir')}, 'stations': STN_T[C.code]['tag'], 'makan': MAKAN_T[C.code]['tag'], 'khatma': jl('khatma'), 'hifz': jl('hifz'), 'bot': B_['lead']}
-    S_ = [x for x in J('links.json')['sites'] if x['id'] != 'sites']
+    S_ = J('links.json')['sites']
     N = {**({x['id']: x['name'] for x in S_} if C.ar else app_names(C)), 'bot': B_['title']}
-    ids = sorted([x['id'] for x in S_], key=list(SITES_C).index) + ['bot']
+    ids = sorted([x['id'] for x in S_] + ['bot'], key=list(SITES_C).index)
     dot = lambda s: s if s[-1] in '.。।۔።' or C.code == 'th' else s + ('。' if C.code in ('zh', 'ja') else '।' if C.code == 'hi' or C.code == 'bn' else '۔' if C.code == 'ur' else '።' if C.code == 'am' else '.')
     addr = lambda p: f'<span class="u"><bdi dir="ltr">trtel.vip{p}</bdi>{SITES_GO}</span>'
-    main = (f'<a class="sm" href="../"><img src="/app/logos/trtel.png" width="104" height="104" alt=""><div><h2>{E(C.P["brand"])}</h2><p>{E(dot(A["trtel"]))}</p>{addr("")}</div></a>')
-    lgb = f'<button type="button" class="sl" onclick="var d=document.querySelector(\'.lg\');d.open=true;d.scrollIntoView({{block:\'center\'}});d.querySelector(\'a\').focus({{preventScroll:true}})">{GLOBE}{E(C.P["langs"])}</button>'
-    cards = ''.join(f'<li><a style="--c:{SITES_C[k]}" href="/{k}/?lang={C.code}">' + (BOT_I if k == 'bot' else f'<img src="/app/logos/{k}.png" width="62" height="62" alt="">')
+    main = (f'<li class="m"><a style="--c:#c9a35a" href="../"><img src="/app/logos/trtel.png" width="104" height="104" alt=""><h2>{E(C.P["brand"])}</h2><p>{E(dot(A["trtel"]))}</p>{addr("")}</a></li>')
+    cards = ''.join(f'<li{" class=b" if k == "bot" else ""}><a style="--c:{SITES_C[k]}" href="/{k}/?lang={C.code}">' + (BOT_I if k == 'bot' else f'<img src="/app/logos/{k}.png" width="62" height="62" alt="">')
                     + f'<h2>{E(N[k])}</h2><p>{E(dot(D[k]))}</p>{addr("/" + k)}</a></li>' for k in ids)
     chips = [('mushaf.html', C.P['navMus']), ('reciters.html', C.P['navRec']), ('surahs.html', C.P['navSur'])]
     if C.code in PR_LANGS: chips.append(('prayer-times.html', ad_ui(C, 'pr_h', 'أوقات الصلاة')))
@@ -1261,7 +1266,7 @@ def build_sites(C):
     # ?lang= من مجلد «المواقع»: يفتح لغة الموقع الذي جاء منه الزائر، ولو كانت عربية
     pre = ("(function(){var l=(/[?&]lang=([a-z]+)/.exec(location.search)||[])[1];if(l==='ar')window.TRL=1;else if(l&&" + json.dumps(list(LANGS), separators=(',', ':')) + ".indexOf(l)>=0){window.TRL=1;location.replace('../'+l+'/sites/');}})();") if C.ar else ''
     return [page(C, 'sites/index.html', f'{T["title"]} | {C.P["brand"]}' if C.P['brand'] not in T['title'] else T['title'], T['lead'] + ('' if C.code in ('zh', 'ja') else ' ') + ' · '.join(N[k] for k in ids),
-                 T['title'], [(T['title'], 'sites/')], SITES_CSS + lgb + main + f'<ul class="sg">{cards}</ul><section class="sx"><h2>{E(T["more"])}</h2><div class="chips">{more}</div></section>', E(T['lead']), extra_ld=ld, img='img/sites-og.png', pre=pre)]
+                 T['title'], [(T['title'], 'sites/')], SITES_CSS + f'<ul class="sg">{main}{cards}</ul><section class="sx"><h2>{E(T["more"])}</h2><div class="chips">{more}</div></section><script>(function(){{var L=document.querySelector(".lg");addEventListener("click",function(e){{if(!L.contains(e.target))L.open=false}});addEventListener("keydown",function(e){{if(e.key==="Escape"&&L.open){{L.open=false;L.querySelector("summary").focus()}}}})}})()</script>', E(T['lead']), extra_ld=ld, img='img/sites-og.png', pre=pre, toplg=True)]
 
 
 def build_learn(C):
@@ -1298,7 +1303,7 @@ def build_learn(C):
 
 
 # ---------- نسخة الموقع والمصحف لكل لغة (من index.html و mushaf.html في الجذر) ----------
-LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'ramadan.html', 'index.html', './'}
+LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'ramadan.html', 'index.html', './', 'sites/'}
 
 
 def set_block(s, name, content, anchor):
@@ -1410,6 +1415,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     s = s.replace('<script>', f'<script src="../i18n/{code}.js?v={ver}"></script>\n<script>', 1)
     s = bake(s, L['t'] if fname == 'index.html' else L['m'])
     s = s.replace(' alt="ترتيل"', f' alt="{E(L["p"]["brand"])}"')
+    s = s.replace('<span>مواقع ترتيل</span>', f'<span>{E(SITES_T[code]["title"])}</span>')   # 2026-12-30
     if fname == 'mushaf.html': s = re.sub(r'(<h1 id="seoH"[^>]*>)[^<]*', lambda m: m.group(1) + E(title.split(' | ')[0]), s, count=1)   # 2026-12-28
     if fname == 'index.html':                    # JSON-LD مترجم
         P = L['p']
