@@ -33,7 +33,7 @@
   "fTarS": "Rugăciunile Tarawih din Moscheea Profetului; fiecare an are o secțiune proprie în aplicația de podcasturi.",
   "fAllS": "Toate recitările radioului, de la recitatori diverși, în ordinea Mushafului; recitările noi îți ajung automat.",
   "copiedHint": "Link copiat. Lipește-l în aplicația ta.",
-  "alexaSay": "Spune: <q>„Alexa, open Quran Recitations”</q>", "alexaMore": "Redarea începe de unde emite în acel moment radioul site-ului. Pentru control: „Alexa, next” pentru sura următoare, „Alexa, stop” pentru oprire.", "alexaBtn": "Activează skill-ul în magazinul Alexa",
+  "alexaSay": "Spune: <q>„Alexa, open Quran Recitations”</q>", "alexaMore": "Redarea începe de unde emite în acel moment radioul site-ului. Pentru control: „Alexa, next” pentru sura următoare, „Alexa, stop” pentru oprire.",
   "liveH": "<span>1. Radio Trtel live, <i class=\"hx\">transmisie în direct (radio)</i></span>", "altLiveH": "Alt link", "altLiveD": "Funcționează pe toate dispozitivele, inclusiv pe cele vechi", "devPc": "Calculator",
   "vlcPc": "<b>Link M3U sau al transmisiei live în VLC:</b> copiază linkul → deschide VLC → meniul Media → Open Network Stream (Ctrl+N) → lipește linkul → Play. Pentru liste, activează repetarea (Loop).",
   "vlcIos": "<b>Link M3U sau al transmisiei live în VLC:</b> copiază linkul → deschide VLC → Network → Network Stream → lipește linkul → Open Network Stream.",

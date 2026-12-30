@@ -144,7 +144,6 @@
   "copiedHint": "リンクをコピーしました。アプリに貼り付けてください。",
   "alexaSay": "こう話しかけてください：<q>「Alexa, open Quran Recitations」</q>",
   "alexaMore": "サイトのラジオで今流れている箇所から再生が始まります。操作は「Alexa, next」で次のスーラ、「Alexa, stop」で停止です。",
-  "alexaBtn": "Alexa ストアでスキルを有効にする",
   "liveH": "<span>1. タルティール・ライブラジオ <i class=\"hx\">ライブ配信（ラジオ）</i></span>",
   "altLiveH": "別のリンク",
   "altLiveD": "古い機種を含むすべての端末で使えます",

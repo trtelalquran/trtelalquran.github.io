@@ -79,7 +79,6 @@
   "alexaH": "4. Alexa",
   "alexaSay": "Say: <q>“Alexa, open Quran Recitations”</q>",
   "alexaMore": "It starts where the website radio is playing. To control it: “Alexa, next” for the next surah, and “Alexa, stop” to stop.",
-  "alexaBtn": "Enable the skill in the Alexa store",
   "liveH": "<span>1. Trtel live radio, <i class=\"hx\">live stream (radio)</i></span>",
   "altLiveH": "Another link",
   "altLiveD": "Works on all devices, including older ones",

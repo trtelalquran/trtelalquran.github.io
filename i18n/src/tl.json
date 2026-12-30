@@ -32,7 +32,7 @@
   "fTarS": "Mga salah ng Tarawih sa Masjid an-Nabawi; bawat taon ay may sariling seksiyon sa podcast app.",
   "fAllS": "Lahat ng pagbigkas ng radyo mula sa iba't ibang qari, ayon sa pagkakasunod sa Mushaf, at awtomatikong darating sa iyo ang mga bagong pagbigkas.",
   "copiedHint": "Nakopya ang link. I-paste ito sa iyong app.",
-  "alexaSay": "Sabihin: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Magsisimula ito kung saan kasalukuyang nagpapatugtog ang radyo ng website. Para kontrolin: “Alexa, next” para sa susunod na surah, at “Alexa, stop” para huminto.", "alexaBtn": "I-enable ang skill sa Alexa store",
+  "alexaSay": "Sabihin: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Magsisimula ito kung saan kasalukuyang nagpapatugtog ang radyo ng website. Para kontrolin: “Alexa, next” para sa susunod na surah, at “Alexa, stop” para huminto.",
   "liveH": "<span>1. Live na radyo ng Trtel, <i class=\"hx\">live stream (radyo)</i></span>", "altLiveH": "Ibang link", "altLiveD": "Gumagana sa lahat ng device, pati sa mga luma", "devPc": "Computer",
   "vlcPc": "<b>M3U o live link sa VLC:</b> kopyahin ang link → buksan ang VLC → Media → Open Network Stream (Ctrl+N) → i-paste ang link → Play. I-on ang Loop para sa mga playlist.",
   "vlcIos": "<b>M3U o live link sa VLC:</b> kopyahin ang link → buksan ang VLC → Network → Network Stream → i-paste ang link → Open Network Stream.",

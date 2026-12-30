@@ -34,7 +34,7 @@
   "fAllS": "Radiodagi turli qorilarning barcha tilovatlari musʼhaf tartibida; yangi tilovatlar sizga avtomatik yetib keladi.",
   "copiedHint": "Havola nusxalandi. Uni ilovangizga joylang.",
   "alexaH": "4. Alexa",
-  "alexaSay": "Ayting: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio saytdagi efir qayerda boʻlsa, oʻsha joydan boshlanadi. Boshqarish uchun: keyingi sura uchun “Alexa, next”, toʻxtatish uchun “Alexa, stop”.", "alexaBtn": "Alexa doʻkonida skillni yoqish",
+  "alexaSay": "Ayting: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio saytdagi efir qayerda boʻlsa, oʻsha joydan boshlanadi. Boshqarish uchun: keyingi sura uchun “Alexa, next”, toʻxtatish uchun “Alexa, stop”.",
   "liveH": "<span>1. Trtel jonli radiosi, <i class=\"hx\">jonli efir (radio)</i></span>", "altLiveH": "Boshqa havola", "altLiveD": "Barcha qurilmalarda, jumladan eskilarida ham ishlaydi", "devPc": "Kompyuter", "devIos": "iPhone", "devAnd": "Android",
   "vlcPc": "<b>VLC da M3U yoki jonli efir havolasi:</b> havolani nusxalang → VLC ni oching → Media → Open Network Stream (Ctrl+N) → havolani joylang → Play. Pleylistlar uchun Loop (takrorlash) ni yoqing.",
   "vlcIos": "<b>VLC da M3U yoki jonli efir havolasi:</b> havolani nusxalang → VLC ni oching → Network → Network Stream → havolani joylang → Open Network Stream.",

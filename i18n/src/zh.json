@@ -144,7 +144,6 @@
     "copiedHint": "链接已复制，请粘贴到您的应用中。",
     "alexaSay": "请说：<q>“Alexa, open Quran Recitations”</q>",
     "alexaMore": "将从网站电台当前播放的位置开始。控制方法：说 “Alexa, next” 播放下一章，说 “Alexa, stop” 停止。",
-    "alexaBtn": "在 Alexa 商店中启用此技能",
     "liveH": "<span>1. Trtel 电台直播，<i class=\"hx\">直播流（电台）</i></span>",
     "altLiveH": "备用链接",
     "altLiveD": "兼容所有设备，包括旧设备",

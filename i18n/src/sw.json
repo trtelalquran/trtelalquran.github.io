@@ -34,7 +34,7 @@
   "fAllS": "Visomo vyote vya redio kwa wasomaji mbalimbali, kwa mpangilio wa Msahafu, na visomo vipya vinakufikia moja kwa moja.",
   "copiedHint": "Kiungo kimenakiliwa. Kibandike kwenye programu yako.",
   "alexaH": "4. Alexa",
-  "alexaSay": "Sema: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Redio itaanza pale ambapo redio ya tovuti inacheza. Ili kuidhibiti: “Alexa, next” kwa sura inayofuata, na “Alexa, stop” kusimamisha.", "alexaBtn": "Washa ujuzi (skill) kwenye duka la Alexa",
+  "alexaSay": "Sema: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Redio itaanza pale ambapo redio ya tovuti inacheza. Ili kuidhibiti: “Alexa, next” kwa sura inayofuata, na “Alexa, stop” kusimamisha.",
   "liveH": "<span>1. Redio Trtel mubashara, <i class=\"hx\">matangazo ya moja kwa moja (redio)</i></span>", "altLiveH": "Kiungo kingine", "altLiveD": "Kinafanya kazi kwenye vifaa vyote, hata vya zamani", "devPc": "Kompyuta", "devIos": "iPhone", "devAnd": "Android",
   "vlcPc": "<b>Kiungo cha M3U au cha matangazo mubashara katika VLC:</b> nakili kiungo → fungua VLC → Media → Open Network Stream (Ctrl+N) → bandika kiungo → Play. Washa Loop (kurudia) kwa orodha.",
   "vlcIos": "<b>Kiungo cha M3U au cha matangazo mubashara katika VLC:</b> nakili kiungo → fungua VLC → Network → Network Stream → bandika kiungo → Open Network Stream.",

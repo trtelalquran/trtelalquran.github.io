@@ -33,7 +33,7 @@
   "fTarS": "Preghiere di Tarawih della Moschea del Profeta; ogni anno ha una sezione propria nell’app dei podcast.",
   "fAllS": "Tutte le recitazioni della radio, di recitatori diversi, nell’ordine del Mushaf; le nuove recitazioni ti arrivano automaticamente.",
   "copiedHint": "Link copiato. Incollalo nella tua app.",
-  "alexaSay": "Di’: <q>«Alexa, open Quran Recitations»</q>", "alexaMore": "La riproduzione parte dal punto in cui si trova la radio del sito. Per controllarla: «Alexa, next» per la sura successiva, «Alexa, stop» per fermarla.", "alexaBtn": "Attiva la skill nello store di Alexa",
+  "alexaSay": "Di’: <q>«Alexa, open Quran Recitations»</q>", "alexaMore": "La riproduzione parte dal punto in cui si trova la radio del sito. Per controllarla: «Alexa, next» per la sura successiva, «Alexa, stop» per fermarla.",
   "liveH": "<span>1. Radio Trtel in diretta, <i class=\"hx\">streaming in diretta (radio)</i></span>", "altLiveH": "Altro link", "altLiveD": "Funziona su tutti i dispositivi, anche quelli meno recenti", "devPc": "Computer",
   "vlcPc": "<b>Link M3U o della diretta in VLC:</b> copia il link → apri VLC → menu Media → Open Network Stream (Ctrl+N) → incolla il link → Play. Per le playlist attiva la ripetizione (Loop).",
   "vlcIos": "<b>Link M3U o della diretta in VLC:</b> copia il link → apri VLC → Network → Network Stream → incolla il link → Open Network Stream.",
