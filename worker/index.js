@@ -71,7 +71,8 @@ export default {
     const url = new URL(request.url);
     if (AUDIO.test(url.pathname) && (request.method === 'GET' || request.method === 'HEAD')) return audio(request, env);
     // بيانات يقرؤها موقع مفتوح من www (مجلد «المواقع» من داخل التطبيق، 2026-12-26): بلا تحويل، فالمتصفح يرفض تحويلها لنطاق آخر
-    const data = url.pathname === '/status.json' || url.pathname.startsWith('/quran-tr/');
+    const data = url.pathname === '/status.json' || url.pathname.startsWith('/quran-tr/') ||
+      url.pathname.startsWith('/clips/');   // «مكتبة المقاطع» يفتحها التطبيق في المتصفح من www، فرابط trtel.vip يعود إلى التطبيق (2026-12-31)
     if (url.hostname === 'www.trtel.vip' && !data) { url.hostname = 'trtel.vip'; return Response.redirect(url.toString(), 301); }
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
     let path;
