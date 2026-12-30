@@ -1,4 +1,4 @@
-/* «مكتبة المقاطع» (2026-12-28): المقاطع تبقى في قناة تليجرام. الصغير يعمل في الصفحة، والكبير من نسخة السيرفر (h)، وإلا ففي القناة.
+/* «مكتبة المقاطع» (2026-12-28): المقاطع تبقى في قناة تليجرام. الصغير يعمل في الصفحة، والكبير يُفتح في القناة.
    لا يُحمَّل شيء من تليجرام قبل اختيار مقطع. */
 (() => {
   const $ = s => document.querySelector(s), CH = 'https://t.me/trtelalquran/', PAGE = 24;
@@ -58,10 +58,22 @@
   }
   function toggle(i) { picked.delete(i) || picked.add(i); ready = null; $(`#g [data-i="${i}"]`)?.setAttribute('aria-pressed', picked.has(i)); count(); }
   function count() { const n = picked.size; $('#sn').textContent = n ? `المحدد: ${n}` : 'اختر المقاطع'; $('#sd').textContent = ready ? 'حفظ' : 'تنزيل'; $('#sd').disabled = $('#ss').disabled = !n || busy; }
+  // الضغطة المطولة باللمس تدخل وضع التحديد؛ والتمرير يلغيها، والضغطة العادية كما هي
+  let hold = 0, held = false, at = [0, 0];
+  const drop = () => { clearTimeout(hold); hold = 0; };
+  $('#g').addEventListener('pointerdown', e => {
+    drop(); held = false; const b = e.target.closest('[data-i]'); if (!b || e.pointerType === 'mouse' || !e.isPrimary || picking) return;
+    at = [e.clientX, e.clientY]; hold = setTimeout(() => { hold = 0; held = true; pick(true); toggle(+b.dataset.i); navigator.vibrate?.(15); }, 500);
+  });
+  $('#g').addEventListener('pointermove', e => { if (hold && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 10) drop(); });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, drop);
+  addEventListener('scroll', drop, { passive: true });
+  $('#g').addEventListener('contextmenu', e => { if (hold || held) e.preventDefault(); });
+  $('#g').addEventListener('click', e => { if (held) { held = false; e.preventDefault(); e.stopPropagation(); } }, true);   // رفع الإصبع بعد المطولة ليس ضغطة
   const chosen = () => all.filter(x => picked.has(x.i));
 
   // التنزيل: يُجلب الملف مع نسبة ظاهرة ثم يُحفظ باسمه
-  const direct = x => x.w || x.h;
+  const direct = x => x.w;
   async function grab(x, step) {
     const r = await fetch(`/clips/v/${x.i}.mp4?dl=1`); if (!r.ok) throw 0;
     const size = +r.headers.get('content-length'), rd = r.body.getReader(), parts = []; let n = 0;
