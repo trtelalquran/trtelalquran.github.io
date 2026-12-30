@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f5efe2">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="stylesheet" href="/fonts/fonts.css?v=20261220">
-<link rel="stylesheet" href="/clips/app.css?v=1">
+<link rel="stylesheet" href="/clips/app.css?v=2">
 </head>
 <body>
 <header><a class="ib" href="/" aria-label="موقع ترتيل"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><h1>مكتبة المقاطع</h1></header>
@@ -20,7 +20,9 @@
 <select id="s" aria-label="السورة"><option value="">كل السور</option></select>
 <select id="d" aria-label="المدة"><option value="">كل المدد</option><option value="0-30">حتى 30 ثانية</option><option value="31-45">31 إلى 45 ثانية</option><option value="46-60">46 ثانية فأكثر</option></select>
 </div>
-<p id="n" class="mut" role="status"></p>
+<div class="bar"><p id="n" class="mut" role="status"></p>
+<select id="o" aria-label="الترتيب"><option value="">الأحدث نشرًا</option><option value="m">ترتيب المصحف</option></select>
+<button id="pick" class="btn" aria-pressed="false">تحديد</button></div>
 <ul id="g"></ul>
 <button id="more" class="btn" hidden>المزيد</button>
 </main>
@@ -33,7 +35,8 @@
 <p id="tx"></p>
 <div class="acts"><button class="btn" data-a="prev">السابق</button><button class="btn" data-a="next">التالي</button></div></div>
 </dialog>
+<div id="sel" role="group" aria-label="المقاطع المحددة" hidden><b id="sn" role="status"></b><button class="btn main" id="sd">تنزيل</button><button class="btn" id="ss">مشاركة</button><button class="btn" id="sc">إلغاء</button></div>
 <div id="say" role="status" aria-live="polite"></div>
-<script src="/clips/app.js?v=1" defer></script>
+<script src="/clips/app.js?v=2" defer></script>
 </body>
 </html>
