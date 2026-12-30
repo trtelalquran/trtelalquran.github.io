@@ -219,7 +219,6 @@
   const TITLE_AR = document.title, DESC_AR = (document.querySelector('meta[name=description]') || {}).content || '';
   window.SalahWeb = {
     bot: /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent),
-    // محركات البحث لا تضغط زر «كبار» في أول فتح، فتُعرض لها الرئيسية بدروسها (2026-12-28)
     init(api) { A = api; if (this.bot && !store.get('aud', '')) store.set('aud', 'adult'); },
     async lang(l) {
       if (!STR) {

@@ -596,26 +596,45 @@
     $('#title').textContent = title;
     $('#back').hidden = !back;
   }
-  // تشغيل الذكر: صوت واحد في كل مرة، ويتوقف عند الانتقال أو خروج التطبيق
+  // تشغيل الذكر: صوت واحد في كل مرة، ويتوقف عند الانتقال أو خروج التطبيق.
+  // إذا انتهى الشرح أو الذكر بدأ الذكر الذي تحته حتى آخر الصفحة (المالك 2026-12-28)، أما الآية المفردة فتقف وحدها
   const player = new Audio();
-  let playBtn = null;
+  let playBtn = null, playLabel = '';
   const mark = (b, x) => { (b.querySelector('i') || b).textContent = x; };
   function stopAudio() {
     player.pause();
     if (playBtn && playBtn.dataset.say) try { SalahApp.hush(); } catch (e) {}
-    if (playBtn) { mark(playBtn, '▶'); playBtn.classList.remove('on'); playBtn = null; }
+    if (playBtn) { mark(playBtn, '▶'); playBtn.classList.remove('on'); playBtn.setAttribute('aria-label', playLabel); playBtn = null; }
   }
-  window.onVoiceEnd = () => { if (playBtn && playBtn.dataset.say) stopAudio(); };
-  player.onended = stopAudio;
+  function nextPlay(b) {
+    if (b.classList.contains('sm')) return null;
+    return [...view.querySelectorAll('.say > .play')].find((x) => b.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) || null;
+  }
+  function playEnded() {
+    const n = playBtn && nextPlay(playBtn);
+    stopAudio();
+    if (!n) return;
+    startPlay(n);
+    n.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  window.onVoiceEnd = () => { if (playBtn && playBtn.dataset.say) playEnded(); };
+  player.onended = playEnded;
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.play'); if (!b) return;
     if (playBtn === b) return stopAudio();
     stopAudio();
-    playBtn = b; mark(b, '■'); b.classList.add('on');
-    // رمز ﷺ لا تنطقه أصوات الأجهزة على وجهه، فيُحذف مما يُقرأ
-    if (b.dataset.say) { try { SalahApp.say(C.lang, b.dataset.say.replace(/\s*ﷺ/g, '')); } catch (e) { stopAudio(); } }
-    else { player.src = b.dataset.audio; player.play().catch(() => { if (playBtn === b) stopAudio(); }); } b.setAttribute('aria-label', ui('stop'));
+    startPlay(b);
   });
+  function startPlay(b) {
+    playBtn = b; playLabel = b.getAttribute('aria-label'); mark(b, '■'); b.classList.add('on');
+    // رمز ﷺ لا تنطقه أصوات الأجهزة على وجهه، فيُحذف مما يُقرأ
+    b.setAttribute('aria-label', ui('stop'));
+    if (b.dataset.say) {
+      // تجهيز الذكر التالي داخل اللمسة نفسها، فسفاري لا يشغّل صوتًا لم تسبقه لمسة
+      const n = nextPlay(b); if (n) { player.src = n.dataset.audio; player.load(); }
+      try { SalahApp.say(C.lang, b.dataset.say.replace(/\s*ﷺ/g, '')); } catch (e) { stopAudio(); }
+    } else { player.src = b.dataset.audio; player.play().catch(() => { if (playBtn === b) stopAudio(); }); }
+  }
 
   function keepAwake(on) { try { window.SalahApp && SalahApp.keepAwake(!!on); } catch (e) {} }
   window.onAppPause = () => stopAudio();
