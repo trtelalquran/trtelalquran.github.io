@@ -9,8 +9,8 @@
   // داخل تطبيق ترتيل (وبعض التطبيقات) لا يحفظ العارض ملفًا، فيُفتح التنزيل في المتصفح
   const APP = /TrtelApp/.test(UA) || !!window.TrtelNative, INNER = !APP && /; wv\)|FBA[NV]|Instagram/.test(UA);
   const IOS = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
-  // عدّاد مجهول (2026-12-31): الحدث ورقم المقطع فقط، مرة لكل مقطع ما دامت الصفحة مفتوحة. لا في التطبيق ولا خارج trtel.vip (worker/count)
-  const sent = new Set(), COUNT = !APP && !navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(UA) && /^(www\.)?trtel\.vip$/.test(location.hostname) && !!navigator.sendBeacon;
+  // عدّاد مجهول (2026-12-31): الحدث ورقم المقطع فقط، مرة لكل مقطع ما دامت الصفحة مفتوحة. لا في التطبيق ولا خارج trtel.vip ونسخته على Netlify (worker/count)
+  const sent = new Set(), COUNT = !APP && !navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(UA) && /^((www\.)?trtel\.vip|trtelalquran\.netlify\.app)$/.test(location.hostname) && !!navigator.sendBeacon;
   const hit = (e, i = 0) => { const k = `clips:${e}:${i}`; if (COUNT && !sent.has(k)) { sent.add(k); navigator.sendBeacon('https://trtel-count.trtelalquran.workers.dev/', k); } };
   const outside = p => { location.href = `intent://www.trtel.vip${p}#Intent;scheme=https;action=android.intent.action.VIEW;end`; };
   const THEMES = { paper: '#f5efe2', blue: '#e4edf6', dark: '#0f1a26', black: '#000000' };

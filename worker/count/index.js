@@ -6,7 +6,7 @@
 export default {
   async fetch(request, env) {
     if (request.method !== 'POST') return new Response('trtel-count');
-    if (!/^https:\/\/(www\.)?trtel\.vip$/.test(request.headers.get('origin') || '')) return new Response(null, { status: 403 });
+    if (!/^https:\/\/((www\.)?trtel\.vip|trtelalquran\.netlify\.app)$/.test(request.headers.get('origin') || '')) return new Response(null, { status: 403 });
     if (+(request.headers.get('content-length') || 99) > 40) return new Response(null, { status: 400 });
     const id = await request.text();
     const clip = id.match(/^clips:(open|link|play|dl|share|tg):(\d{1,6})$/);
