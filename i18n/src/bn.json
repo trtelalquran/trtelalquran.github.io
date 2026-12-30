@@ -145,7 +145,6 @@
     "alexaH": "4. Alexa",
     "alexaSay": "বলুন: <q>“Alexa, open Quran Recitations”</q>",
     "alexaMore": "ওয়েবসাইটের রেডিও যেখানে চলছে সেখান থেকেই শুরু হবে। নিয়ন্ত্রণের জন্য: পরবর্তী সূরার জন্য “Alexa, next”, আর থামাতে “Alexa, stop”।",
-    "alexaBtn": "Alexa স্টোর থেকে স্কিলটি চালু করুন",
     "liveH": "<span>1. তারতীল সরাসরি রেডিও, <i class=\"hx\">লাইভ সম্প্রচার (রেডিও)</i></span>",
     "altLiveH": "আরেকটি লিংক",
     "altLiveD": "পুরোনোসহ সব ডিভাইসে চলে",

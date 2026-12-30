@@ -33,7 +33,7 @@
   "fAllS": "Sva učenja s radija, raznih učača, redoslijedom Mushafa, a nova učenja stižu vam automatski.",
   "copiedHint": "Link je kopiran. Zalijepite ga u svoju aplikaciju.",
   "alexaH": "4. Alexa",
-  "alexaSay": "Recite: <q>„Alexa, open Quran Recitations”</q>", "alexaMore": "Radio počinje od mjesta gdje je trenutno emitovanje na stranici. Za upravljanje: „Alexa, next” za sljedeću suru i „Alexa, stop” za zaustavljanje.", "alexaBtn": "Aktivirajte skill u Alexa trgovini",
+  "alexaSay": "Recite: <q>„Alexa, open Quran Recitations”</q>", "alexaMore": "Radio počinje od mjesta gdje je trenutno emitovanje na stranici. Za upravljanje: „Alexa, next” za sljedeću suru i „Alexa, stop” za zaustavljanje.",
   "liveH": "<span>1. Radio Trtel uživo, <i class=\"hx\">prijenos uživo (radio)</i></span>", "altLiveH": "Drugi link", "altLiveD": "Radi na svim uređajima, uključujući i starije", "devPc": "Računar", "devIos": "iPhone", "devAnd": "Android",
   "vlcPc": "<b>M3U link ili link prijenosa uživo u VLC-u:</b> kopirajte link → otvorite VLC → Media → Open Network Stream (Ctrl+N) → zalijepite link → Play. Za liste uključite ponavljanje (Loop).",
   "vlcIos": "<b>M3U link ili link prijenosa uživo u VLC-u:</b> kopirajte link → otvorite VLC → Network → Network Stream → zalijepite link → Open Network Stream.",

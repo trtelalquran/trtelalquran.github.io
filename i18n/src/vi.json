@@ -33,7 +33,7 @@
   "fTarS": "Các buổi lễ nguyện Tarawih tại Thánh đường Nabawi; mỗi năm nằm trong một mục riêng trong ứng dụng podcast.",
   "fAllS": "Toàn bộ các bài xướng đọc của radio do nhiều người đọc khác nhau, theo thứ tự trong Mushaf; các bài mới sẽ tự động đến với bạn.",
   "copiedHint": "Đã sao chép liên kết. Hãy dán vào ứng dụng của bạn.",
-  "alexaSay": "Hãy nói: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio sẽ bắt đầu từ đúng chỗ trang web đang phát. Để điều khiển: “Alexa, next” để sang surah tiếp theo, “Alexa, stop” để dừng.", "alexaBtn": "Bật skill trên cửa hàng Alexa",
+  "alexaSay": "Hãy nói: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio sẽ bắt đầu từ đúng chỗ trang web đang phát. Để điều khiển: “Alexa, next” để sang surah tiếp theo, “Alexa, stop” để dừng.",
   "liveH": "<span>1. Radio Trtel trực tiếp, <i class=\"hx\">phát trực tiếp (radio)</i></span>", "altLiveH": "Liên kết khác", "altLiveD": "Tương thích với mọi thiết bị, kể cả thiết bị cũ", "devPc": "Máy tính",
   "vlcPc": "<b>Liên kết M3U hoặc trực tiếp trong VLC:</b> sao chép liên kết → mở VLC → menu Media → Open Network Stream (Ctrl+N) → dán liên kết → Play. Bật lặp lại (Loop) cho danh sách phát.",
   "vlcIos": "<b>Liên kết M3U hoặc trực tiếp trong VLC:</b> sao chép liên kết → mở VLC → Network → Network Stream → dán liên kết → Open Network Stream.",

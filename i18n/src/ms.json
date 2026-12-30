@@ -32,7 +32,7 @@
   "fTarS": "Solat Tarawih di Masjid Nabawi; setiap tahun berada dalam bahagian tersendiri dalam aplikasi podcast.",
   "fAllS": "Semua tilawah radio oleh pelbagai qari, mengikut susunan Mushaf; tilawah baharu akan sampai kepada anda secara automatik.",
   "copiedHint": "Pautan disalin. Tampalkannya dalam aplikasi anda.",
-  "alexaSay": "Sebut: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio akan bermula dari bahagian yang sedang disiarkan di laman web. Untuk mengawalnya: “Alexa, next” untuk surah seterusnya, dan “Alexa, stop” untuk berhenti.", "alexaBtn": "Aktifkan skill di kedai Alexa",
+  "alexaSay": "Sebut: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio akan bermula dari bahagian yang sedang disiarkan di laman web. Untuk mengawalnya: “Alexa, next” untuk surah seterusnya, dan “Alexa, stop” untuk berhenti.",
   "liveH": "<span>1. Radio Trtel secara langsung, <i class=\"hx\">siaran langsung (radio)</i></span>", "altLiveH": "Pautan lain", "altLiveD": "Berfungsi pada semua peranti, termasuk yang lama", "devPc": "Komputer",
   "vlcPc": "<b>Pautan M3U atau siaran langsung dalam VLC:</b> salin pautan → buka VLC → menu Media → Open Network Stream (Ctrl+N) → tampal pautan → Play. Hidupkan butang ulang (Loop) untuk senarai main.",
   "vlcIos": "<b>Pautan M3U atau siaran langsung dalam VLC:</b> salin pautan → buka VLC → Network → Network Stream → tampal pautan → Open Network Stream.",

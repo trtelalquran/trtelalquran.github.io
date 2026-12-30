@@ -99,7 +99,7 @@
   "fAllS": "የሬዲዮው ቲላዋዎች በሙሉ በተለያዩ ቃሪኦች፣ በሙስሐፉ ቅደም ተከተል፤ አዳዲስ ቲላዋዎችም በራስ-ሰር ይደርሱሃል።",
   "copiedHint": "ሊንኩ ተቀድቷል። በመተግበሪያህ ውስጥ ለጥፈው።",
   "alexaH": "4. Alexa",
-  "alexaSay": "እንዲህ በል፦ <q>«Alexa, open Quran Recitations»</q>", "alexaMore": "ሬዲዮው ድረ-ገጹ እያሰራጨ ካለበት ቦታ ይጀምራል። ለመቆጣጠር፦ ለቀጣዩ ሱራ «Alexa, next»፣ ለማቆም ደግሞ «Alexa, stop»።", "alexaBtn": "ክህሎቱን (skill) ከAlexa መደብር አንቃ",
+  "alexaSay": "እንዲህ በል፦ <q>«Alexa, open Quran Recitations»</q>", "alexaMore": "ሬዲዮው ድረ-ገጹ እያሰራጨ ካለበት ቦታ ይጀምራል። ለመቆጣጠር፦ ለቀጣዩ ሱራ «Alexa, next»፣ ለማቆም ደግሞ «Alexa, stop»።",
   "liveH": "<span>1. ተርቲል ቀጥታ ሬዲዮ፣ <i class=\"hx\">ቀጥታ ስርጭት (ሬዲዮ)</i></span>", "altLiveH": "ሌላ ሊንክ", "altLiveD": "የቆዩትንም ጨምሮ በሁሉም መሣሪያዎች ይሠራል", "devPc": "ኮምፒውተር", "devIos": "iPhone", "devAnd": "Android",
   "vlcPc": "<b>የM3U ወይም የቀጥታ ስርጭት ሊንክ በVLC፦</b> ሊንኩን ቅዳ → VLCን ክፈት → Media → Open Network Stream (Ctrl+N) → ሊንኩን ለጥፍ → Play። ለዝርዝሮች Loop (መደጋገም)ን አብራ።",
   "vlcIos": "<b>የM3U ወይም የቀጥታ ስርጭት ሊንክ በVLC፦</b> ሊንኩን ቅዳ → VLCን ክፈት → Network → Network Stream → ሊንኩን ለጥፍ → Open Network Stream።",

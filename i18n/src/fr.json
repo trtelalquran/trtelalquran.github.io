@@ -79,7 +79,6 @@
     "copiedHint": "Lien copié. Collez-le dans votre application.",
     "alexaSay": "Dites : <q>« Alexa, open Quran Recitations »</q>",
     "alexaMore": "La lecture commence là où en est la radio du site. Pour la contrôler : « Alexa, next » pour la sourate suivante, « Alexa, stop » pour arrêter.",
-    "alexaBtn": "Activer la skill dans la boutique Alexa",
     "liveH": "<span>1. Radio Trtel en direct, <i class=\"hx\">flux en direct (radio)</i></span>",
     "altLiveH": "Autre lien",
     "altLiveD": "Fonctionne sur tous les appareils, même anciens",

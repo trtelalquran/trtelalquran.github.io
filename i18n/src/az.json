@@ -33,7 +33,7 @@
   "fAllS": "Radionun müxtəlif qarilərdən olan bütün tilavətləri müshəf ardıcıllığı ilə; yeni tilavətlər sizə avtomatik çatır.",
   "copiedHint": "Link kopyalandı. Onu tətbiqinizə yapışdırın.",
   "alexaH": "4. Alexa",
-  "alexaSay": "Deyin: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio saytdakı yayımın getdiyi yerdən başlayır. İdarə etmək üçün: növbəti surə üçün “Alexa, next”, dayandırmaq üçün “Alexa, stop”.", "alexaBtn": "Alexa mağazasında bacarığı (skill) aktivləşdirin",
+  "alexaSay": "Deyin: <q>“Alexa, open Quran Recitations”</q>", "alexaMore": "Radio saytdakı yayımın getdiyi yerdən başlayır. İdarə etmək üçün: növbəti surə üçün “Alexa, next”, dayandırmaq üçün “Alexa, stop”.",
   "liveH": "<span>1. Trtel canlı radiosu, <i class=\"hx\">canlı yayım (radio)</i></span>", "altLiveH": "Başqa link", "altLiveD": "Bütün cihazlarda, o cümlədən köhnələrində işləyir", "devPc": "Kompüter", "devIos": "iPhone", "devAnd": "Android",
   "vlcPc": "<b>VLC-də M3U və ya canlı yayım linki:</b> linki kopyalayın → VLC-ni açın → Media → Open Network Stream (Ctrl+N) → linki yapışdırın → Play. Pleylistlər üçün Loop (təkrar) funksiyasını aktivləşdirin.",
   "vlcIos": "<b>VLC-də M3U və ya canlı yayım linki:</b> linki kopyalayın → VLC-ni açın → Network → Network Stream → linki yapışdırın → Open Network Stream.",
