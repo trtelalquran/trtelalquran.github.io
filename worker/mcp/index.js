@@ -40,6 +40,9 @@ function findReciters(list, query) {
   return list.filter(r => { const hay = norm(`${r.name} ${r.name_en} ${r.id}`); return words.every(w => hay.includes(w)); });
 }
 
+const LINKS = 'Link people to page: it opens the recitation on trtel.vip with play and download buttons. The audio links are raw files that open as a black screen in a browser, so give them only when someone asks for the direct file.';
+const UNSURE = 'Which of these imams recited this surah is not documented.';
+
 /* رابط التلاوة في صفحتها بالموقع: الصفحة تبرزها وفيها التشغيل والتحميل (2026-12-31) */
 const listen = (r, collections) => { const p = collections.get(r.collection)?.page; return p && r.n ? `${p}#n=${r.n}` : p; };
 
@@ -48,6 +51,7 @@ const show = (r, bases, reciters, collections) => ({
   title_en: r.title_en,
   kind: r.kind,
   reciters: r.reciters.map(id => reciters.get(id)).filter(Boolean).map(x => ({ id: x.id, name: x.name, name_en: x.name_en })),
+  ...(r.year_imams ? { imams_of_that_year: r.year_imams, reciter_note: UNSURE } : {}),
   collection: { id: r.collection, title: collections.get(r.collection)?.title, title_en: collections.get(r.collection)?.title_en },
   year_h: r.year_h,
   ...(r.riwaya ? { riwaya: r.riwaya, riwaya_en: r.riwaya_en } : {}),
@@ -74,13 +78,16 @@ async function searchRecitations(read, { surah, ayah, reciter, kind, year_h, lim
   const R = byKey(reciters), C = byKey(collections), end = offset + limit;
   const ok = r => (!ids || r.reciters.some(id => ids.has(id))) && (!kind || r.kind === kind) && (!year_h || r.year_h === year_h) &&
     (!ayah || r.segments.some(s => s.surah === surah && s.from <= ayah && ayah <= s.to));
-  let page, total, bases;
+  let page, total, bases, maybe = [];
   if (surah) {
     const part = await read(`surahs/${surah}.json`);
     if (!part) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
     if (ayah && ayah > part.surah.ayahs) throw new Hint(`Surah ${surah} has ${part.surah.ayahs} ayahs.`);
     const hits = part.recitations.filter(ok);
     bases = part.audio_bases; total = hits.length; page = hits.slice(offset, end);
+    /* سؤال عن إمام بعينه: سنواته التي لا يُعرف فيها إمام هذه السورة تُذكر على حدة ولا تُنسب إليه (2026-12-31) */
+    if (ids && !offset) { const names = new Set([...ids.values()].map(r => r.name));
+      maybe = part.recitations.filter(r => r.year_imams?.some(x => names.has(x.name)) && (!kind || r.kind === kind) && (!year_h || r.year_h === year_h) && (!ayah || r.segments.some(s => s.surah === surah && s.from <= ayah && ayah <= s.to))); }
   } else {
     /* قارئ بلا سورة: تلاواته في مجموعات كثيرة (سنوات التراويح)، فتُقرأ واحدة بعد أخرى حتى تكتمل الصفحة المطلوبة فقط */
     const one = ids.size === 1 ? [...ids.values()][0] : null;
@@ -111,7 +118,9 @@ async function searchRecitations(read, { surah, ayah, reciter, kind, year_h, lim
     offset,
     returned: page.length,
     ...(more ? { next_offset: end } : {}),
+    links: LINKS,
     recitations: page.map(r => show(r, bases, R, C)),
+    ...(maybe.length ? { possibly_by_this_reciter: { about: 'He was one of the Tarawih imams in these years, but who recited this surah is not documented. Mention them separately and do not attribute them to him.', recitations: maybe.map(r => ({ title: r.title, year_h: r.year_h, duration: clock(r.duration), imams_of_that_year: r.year_imams, page: listen(r, C) })) } } : {}),
     note: NOTE,
   };
 }
@@ -136,6 +145,7 @@ async function getCollection(read, { id, limit = 10, offset = 0 }) {
     offset,
     returned: page.length,
     ...(offset + page.length < part.recitations.length ? { next_offset: offset + page.length } : {}),
+    links: LINKS,
     recitations: page.map(r => show(r, part.audio_bases, byKey(reciters), new Map([[c.id, c]]))),
     note: NOTE,
   };

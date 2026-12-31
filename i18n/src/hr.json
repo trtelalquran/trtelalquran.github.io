@@ -22,7 +22,7 @@
   "nextBtn": "Sljedeća sura", "mus": "Mushaf", "musL": "Otvori Mushaf na ovoj suri", "backLive": "Natrag na prijenos uživo", "surahW": "Sura",
   "lblMus": "Mushaf", "lblYear": "Godina", "lblList": "Popis",
   "allImams": "Radio svih imama", "allImamsSub": "Svaku suru uči drugi imam",
-  "allTar": "Radio teravija", "allTarSub": "Svaka sura iz druge godine", "hintTar": "Svaka sura iz druge godine",
+  "allTar": "Radio teravija", "allTarSub": "Svaka sura iz druge godine", "hintTar": "Svaka sura iz druge godine", "tarIms": "Imami te godine: {n}",
   "hintDragDial": "Povucite pokazivač kako biste odabrali suru", "hintDragBar": "Povucite traku kako biste odabrali suru",
   "dragOff": "Pokazivač se pomiče kada odaberete Mushaf ili godinu", "dragOffBar": "Traku možete povlačiti kada odaberete Mushaf ili godinu",
   "ofN": "Sura {n} od 114", "ayat": "Ajeti", "ayah": "Ajet", "tarY": "Teravije {y}. h. g.",

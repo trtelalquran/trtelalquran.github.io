@@ -125,6 +125,8 @@ def build():
                               'collection': g['id'], 'n': len(items) + 1, 'reciters': [reciter(n)['id'] for n in names], 'year_h': r['year_h'] or year,
                               'riwaya': riw, 'riwaya_en': RIWAYA[riw] if riw else None,
                               'match': how.split(':')[0], 'segments': r['segments'], 'start': r['start'], 'end': r['end'],
+                              # تراويح لا يُعرف إمام سورتها: أئمة تلك السنة فقط، بلا نسبة السورة لأحد (2026-12-31)
+                              **({'year_imams': [{'name': tar['imams'][c], 'name_en': EN['rec'][tar['imams'][c]]} for c in tar['seasons'][str(year)]]} if year and not names and str(year) in tar['seasons'] else {}),
                               'partial': r['partial'], 'duration': i['d'], 'path': urllib.parse.quote(i['p'], safe='/')})
                 for n in names:
                     x = reciters[n]
