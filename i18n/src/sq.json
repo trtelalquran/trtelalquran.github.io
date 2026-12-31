@@ -203,6 +203,7 @@
   "nameReciter": "Recitime nga {who}", "nameVarious": "Recitime nga lexues të ndryshëm", "whoVarious": "Recitime të ndryshme",
   "descReciter": "Recitime nga {who} në namazet në dy Xhamitë e Shenjta dhe gjetkë",
   "descTarawih": "{name}, të plota dhe të renditura sipas sureve",
+  "tarIms": "Imamët e atij viti: {n}",
   "kMushaf": "Mus'hafë të recituar", "kPartial": "Mus'hafë të paplotë", "kReciter": "Lexuesit", "kTarawih": "Teravitë e Xhamisë së Pejgamberit",
   "readMushaf": "Lexojeni këtë sure në Mus'haf me tefsir",
   "surTitle": "Sureja {s} mp3 nga imamët e Xhamisë së Pejgamberit | Trtel",

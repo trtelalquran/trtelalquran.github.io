@@ -371,6 +371,7 @@
   "whoVarious": "Various recitations",
   "descReciter": "Recitations of {who} from prayers at the Two Holy Mosques and elsewhere",
   "descTarawih": "{name}, complete and arranged by surah",
+  "tarIms": "Imams in that year: {n}",
   "kMushaf": "Recited Mushafs",
   "kPartial": "Incomplete Mushafs",
   "kReciter": "Reciters",

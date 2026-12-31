@@ -204,6 +204,7 @@
   "nameReciter": "Tilaawadaha {who}", "nameVarious": "Tilaawado akhristayaal kala duwan", "whoVarious": "Tilaawado kala duwan",
   "descReciter": "Tilaawadaha {who} ee salaadaha Labada Xaram iyo meelo kale",
   "descTarawih": "{name}, oo dhammaystiran oo loo kala horreysiiyey suuradaha",
+  "tarIms": "Imaamyadii sannadkaas: {n}",
   "kMushaf": "Masxafyada la akhriyey", "kPartial": "Masxafyo aan dhammaystirnayn", "kReciter": "Akhristayaasha", "kTarawih": "Taraawiixda Masjidka Nabiga",
   "readMushaf": "Suuraddan ku akhri Masxafka oo tafsiir la socdo",
   "surTitle": "Suuradda {s} mp3 oo ay akhriyeen imaamyada Masjidka Nabiga iyo Labada Xaram | Trtel",

@@ -204,6 +204,7 @@
   "nameReciter": "{who} tilovatlari", "nameVarious": "Turli qorilar tilovatlari", "whoVarious": "Turli tilovatlar",
   "descReciter": "{who} tilovatlari: Haramayndagi namozlardan va boshqa joylardan",
   "descTarawih": "{name}: toʻliq, suralar tartibida",
+  "tarIms": "Oʻsha yil imomlari: {n}",
   "kMushaf": "Tilovat qilingan musʼhaflar", "kPartial": "Toʻliq boʻlmagan musʼhaflar", "kReciter": "Qorilar", "kTarawih": "Masjidi Nabaviy tarovehlari",
   "readMushaf": "Bu surani musʼhafda tafsir bilan oʻqing",
   "surTitle": "{s} surasi mp3 — Masjidi Nabaviy imomlari qiroatida | Trtel",

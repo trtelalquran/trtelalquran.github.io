@@ -203,6 +203,7 @@
   "nameReciter": "Recitazioni di {who}", "nameVarious": "Recitazioni di vari recitatori", "whoVarious": "Recitazioni varie",
   "descReciter": "Recitazioni di {who} dalle preghiere nelle Due Sacre Moschee e altrove",
   "descTarawih": "{name}, complete e ordinate per sura",
+  "tarIms": "Imam di quell'anno: {n}",
   "kMushaf": "Mushaf recitati", "kPartial": "Mushaf incompleti", "kReciter": "Recitatori", "kTarawih": "Tarawih della Moschea del Profeta",
   "readMushaf": "Leggi questa sura nel Mushaf con il tafsir",
   "surTitle": "Sura {s} mp3 con gli imam della Moschea del Profeta | Trtel",

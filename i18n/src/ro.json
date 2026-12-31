@@ -203,6 +203,7 @@
   "nameReciter": "Recitări ale lui {who}", "nameVarious": "Recitări ale unor recitatori diferiți", "whoVarious": "Recitări diverse",
   "descReciter": "Recitări ale lui {who} din rugăciunile de la cele Două Moschei Sfinte și din alte locuri",
   "descTarawih": "{name}, complete și ordonate pe sure",
+  "tarIms": "Imamii din acel an: {n}",
   "kMushaf": "Mushafuri recitate", "kPartial": "Mushafuri incomplete", "kReciter": "Recitatori", "kTarawih": "Tarawih în Moscheea Profetului",
   "readMushaf": "Citește această sură în Mushaf, cu tafsir",
   "surTitle": "Sura {s} mp3 cu imamii Moscheii Profetului | Trtel",

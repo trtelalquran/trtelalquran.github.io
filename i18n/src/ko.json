@@ -273,6 +273,7 @@
   "nameReciter": "{who}의 낭송", "nameVarious": "여러 낭송자의 다양한 낭송", "whoVarious": "다양한 낭송",
   "descReciter": "두 성원의 예배 등에서 녹음된 {who}의 낭송",
   "descTarawih": "{name} 전체, 수라 순으로 정리",
+  "tarIms": "그해의 이맘: {n}",
   "kMushaf": "낭송 무스하프", "kPartial": "미완성 무스하프", "kReciter": "낭송자", "kTarawih": "예언자 성원의 타라위",
   "readMushaf": "이 수라를 타프시르와 함께 무스하프에서 읽기",
   "surTitle": "수라 {s} mp3 — 예언자 성원 이맘의 낭송 | 타르틸",

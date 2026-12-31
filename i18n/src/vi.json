@@ -203,6 +203,7 @@
   "nameReciter": "Các bài xướng đọc của {who}", "nameVarious": "Các bài xướng đọc của nhiều người đọc", "whoVarious": "Xướng đọc đa dạng",
   "descReciter": "Các bài xướng đọc của {who} trong các buổi lễ nguyện tại Hai Thánh đường linh thiêng và nơi khác",
   "descTarawih": "{name}, trọn bộ, sắp xếp theo surah",
+  "tarIms": "Các imam trong năm đó: {n}",
   "kMushaf": "Mushaf xướng đọc", "kPartial": "Mushaf chưa hoàn chỉnh", "kReciter": "Người đọc", "kTarawih": "Tarawih tại Thánh đường Nabawi",
   "readMushaf": "Đọc surah này trong Mushaf kèm tafsir",
   "surTitle": "Surah {s} mp3 do các imam Thánh đường Nabawi xướng đọc | Trtel",

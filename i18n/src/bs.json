@@ -203,6 +203,7 @@
   "nameReciter": "Učenja: {who}", "nameVarious": "Učenja raznih učača", "whoVarious": "Razna učenja",
   "descReciter": "Učenja: {who}, iz namaza u dva Harema i drugdje",
   "descTarawih": "{name}, u cijelosti i poredane po surama",
+  "tarIms": "Imami te godine: {n}",
   "kMushaf": "Proučeni mushafi", "kPartial": "Nepotpuni mushafi", "kReciter": "Učači", "kTarawih": "Teravije u Poslanikovoj džamiji",
   "readMushaf": "Pročitajte ovu suru u Mushafu uz tefsir",
   "surTitle": "Sura {s} mp3 – imami Poslanikove džamije | Trtel",
