@@ -363,8 +363,9 @@ ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئ
 def UA(u):
     """الرابط بالحروف العربية بدل ترميز %D8 (نصف الحجم وأقل)، والمتصفح يرمّزه عند الطلب فيعود كما كان حرفيًا."""
     def dec(m):
-        try: return bytes.fromhex(m[0].replace('%', '')).decode('utf-8')
+        try: return re.sub('[^\u0621-\u064a]', lambda c: quote(c[0]), bytes.fromhex(m[0].replace('%', '')).decode('utf-8'))
         except UnicodeDecodeError: return m[0]
+    # الحروف فقط: الفاصلة العربية وغيرها تبقى مرمّزة لأن كاشفات الروابط تقف عندها
     return re.sub(r'(?:%[89A-Fa-f][0-9A-Fa-f])+', dec, u)
 GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg>'
 OG_LOCALE = {'ar': 'ar_AR'}
