@@ -27,7 +27,7 @@ def load(p):
 
 
 def slugify(s):
-    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().replace('dr. ', '').replace('&', 'and')
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().replace('dr. ', '').replace('prof. ', '').replace('&', 'and')
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 
@@ -95,6 +95,7 @@ def build():
     old = {}
     if os.path.exists(os.path.join(OUT, 'reciters.json')):
         old = {r['name']: r['id'] for r in load('data/v1/reciters.json')['reciters']}
+    tar = load('lists/tarawih-imams.json')     # أئمة كل سورة في التراويح بترتيب القراءة
     reciters, cols, recs = {}, [], []
 
     def reciter(name):
@@ -102,7 +103,7 @@ def build():
             en = EN['rec'].get(name)
             if not en:
                 raise SystemExit(f'اسم القارئ بلا مقابل إنجليزي في app/i18n.json: {name}')
-            reciters[name] = {'id': old.get(name) or slugify(en), 'name': name, 'name_en': en, 'recitations': 0, 'duration': 0, 'collections': []}
+            reciters[name] = {'id': old.get(name) or slugify(en), 'name': name, 'name_en': en, 'recitations': 0, 'duration': 0, 'collections': [], 'counts': []}
         return reciters[name]
 
     for sec in cat['sections']:
@@ -111,7 +112,7 @@ def build():
             year = int(g['id'].rsplit('-', 1)[1]) if kind == 'tarawih' else None
             for i in g['items']:
                 r, how = parse(i['t'], i['p'])
-                names = [] if kind == 'tarawih' else [n for n in who.get(i['p'], g['t']).split('، ') if n != VARIOUS]
+                names = [tar['imams'][c] for c in tar['years'].get(str(year), {}) and tar['years'][str(year)][r['start']['surah'] - 1]] if kind == 'tarawih' else [n for n in who.get(i['p'], g['t']).split('، ') if n != VARIOUS]
                 a, b = titles(r, how)
                 # رواية غير حفص مذكورة في اسم الملف: تظهر في العنوان حتى لا تُظن حفصًا
                 m = re.search(r' - برواية ([^\d(]+?)(?: - \d{4}هـ)?(?: \(\d+\))?\.mp3$', i['p'])
@@ -121,7 +122,7 @@ def build():
                 if riw:
                     a, b = f'{a} - برواية {riw}', f'{b} - Riwayah of {RIWAYA[riw]}'
                 items.append({'id': hashlib.sha1(i['p'].encode()).hexdigest()[:12], 'title': a, 'title_en': b, 'kind': kind,
-                              'collection': g['id'], 'reciters': [reciter(n)['id'] for n in names], 'year_h': r['year_h'] or year,
+                              'collection': g['id'], 'n': len(items) + 1, 'reciters': [reciter(n)['id'] for n in names], 'year_h': r['year_h'] or year,
                               'riwaya': riw, 'riwaya_en': RIWAYA[riw] if riw else None,
                               'match': how.split(':')[0], 'segments': r['segments'], 'start': r['start'], 'end': r['end'],
                               'partial': r['partial'], 'duration': i['d'], 'path': urllib.parse.quote(i['p'], safe='/')})
@@ -131,6 +132,8 @@ def build():
                     x['duration'] += i['d']
                     if g['id'] not in x['collections']:
                         x['collections'].append(g['id'])
+                        x['counts'].append(0)
+                    x['counts'][x['collections'].index(g['id'])] += 1
             if kind == 'tarawih':
                 a, b = f'تراويح المسجد النبوي {year}هـ', f"Tarawih of the Prophet's Mosque, {year} AH"
             elif g['id'] == 'reciter-misc':

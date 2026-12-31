@@ -40,6 +40,9 @@ function findReciters(list, query) {
   return list.filter(r => { const hay = norm(`${r.name} ${r.name_en} ${r.id}`); return words.every(w => hay.includes(w)); });
 }
 
+/* رابط التلاوة في صفحتها بالموقع: الصفحة تبرزها وفيها التشغيل والتحميل (2026-12-31) */
+const listen = (r, collections) => { const p = collections.get(r.collection)?.page; return p && r.n ? `${p}#n=${r.n}` : p; };
+
 const show = (r, bases, reciters, collections) => ({
   title: r.title,
   title_en: r.title_en,
@@ -51,8 +54,8 @@ const show = (r, bases, reciters, collections) => ({
   segments: r.segments,
   segments_accuracy: r.match,
   duration: clock(r.duration),
+  page: listen(r, collections),
   audio: bases.map(b => b + r.path),
-  page: collections.get(r.collection)?.page,
 });
 
 const byKey = list => new Map(list.map(x => [x.id, x]));
@@ -68,24 +71,47 @@ async function searchRecitations(read, { surah, ayah, reciter, kind, year_h, lim
     if (found.length > 5) throw new Hint(`"${reciter}" matches ${found.length} reciters. Use a fuller name or an id from list_reciters.`);
     ids = new Map(found.map(r => [r.id, r]));
   }
-  let files;
-  if (surah) files = [`surahs/${surah}.json`];
-  else files = [...new Set([...ids.values()].flatMap(r => r.collections))].map(id => `collections/${id}.json`);
-  const parts = (await Promise.all(files.map(read))).filter(Boolean);
-  if (!parts.length) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
-  if (surah && ayah && ayah > parts[0].surah.ayahs) throw new Hint(`Surah ${surah} has ${parts[0].surah.ayahs} ayahs.`);
-  const hits = parts.flatMap(p => p.recitations).filter(r =>
-    (!ids || r.reciters.some(id => ids.has(id))) &&
-    (!kind || r.kind === kind) &&
-    (!year_h || r.year_h === year_h) &&
-    (!ayah || r.segments.some(s => s.surah === surah && s.from <= ayah && ayah <= s.to)));
-  const R = byKey(reciters), C = byKey(collections), page = hits.slice(offset, offset + limit);
+  const R = byKey(reciters), C = byKey(collections), end = offset + limit;
+  const ok = r => (!ids || r.reciters.some(id => ids.has(id))) && (!kind || r.kind === kind) && (!year_h || r.year_h === year_h) &&
+    (!ayah || r.segments.some(s => s.surah === surah && s.from <= ayah && ayah <= s.to));
+  let page, total, bases;
+  if (surah) {
+    const part = await read(`surahs/${surah}.json`);
+    if (!part) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
+    if (ayah && ayah > part.surah.ayahs) throw new Hint(`Surah ${surah} has ${part.surah.ayahs} ayahs.`);
+    const hits = part.recitations.filter(ok);
+    bases = part.audio_bases; total = hits.length; page = hits.slice(offset, end);
+  } else {
+    /* قارئ بلا سورة: تلاواته في مجموعات كثيرة (سنوات التراويح)، فتُقرأ واحدة بعد أخرى حتى تكتمل الصفحة المطلوبة فقط */
+    const one = ids.size === 1 ? [...ids.values()][0] : null;
+    const files = [...new Set([...ids.values()].flatMap(r => r.collections))].filter(id => {
+      const c = C.get(id);
+      return c && (!kind || c.kind === kind) && (!year_h || c.kind !== 'tarawih' || c.year_h === year_h);
+    });
+    const count = id => one && !year_h ? one.counts[one.collections.indexOf(id)] : null;
+    let seen = 0, i = 0;
+    page = [];
+    for (; i < files.length && seen < end + 1; i++) {
+      const known = count(files[i]);
+      if (known && seen + known <= offset) { seen += known; continue; }
+      const part = await read(`collections/${files[i]}.json`);
+      if (!part) throw new Hint('The Trtel index is temporarily unavailable. Try again in a minute.');
+      bases = part.audio_bases;
+      const hits = part.recitations.filter(ok);
+      page.push(...hits.slice(Math.max(0, offset - seen), Math.max(0, end - seen)));
+      seen += hits.length;
+    }
+    if (i === files.length) total = seen;
+    else if (one && !year_h) total = files.reduce((n, id) => n + count(id), 0);
+    else total = `more than ${seen - 1}`;
+  }
+  const more = typeof total === 'string' || end < total;
   return {
-    total: hits.length,
+    total,
     offset,
     returned: page.length,
-    ...(offset + page.length < hits.length ? { next_offset: offset + page.length } : {}),
-    recitations: page.map(r => show(r, parts[0].audio_bases, R, C)),
+    ...(more ? { next_offset: end } : {}),
+    recitations: page.map(r => show(r, bases, R, C)),
     note: NOTE,
   };
 }
@@ -93,7 +119,7 @@ async function searchRecitations(read, { surah, ayah, reciter, kind, year_h, lim
 async function listReciters(read, { query }) {
   const { reciters } = await read('reciters.json');
   const list = query ? findReciters(reciters, query) : reciters;
-  return { total: list.length, reciters: list.map(({ duration, ...r }) => ({ ...r, duration: clock(duration) })), note: NOTE };
+  return { total: list.length, reciters: list.map(({ duration, counts, ...r }) => ({ ...r, duration: clock(duration) })), note: NOTE };
 }
 
 async function getCollection(read, { id, limit = 10, offset = 0 }) {
@@ -128,7 +154,7 @@ const range = {
 /* المخططات تُبنى مرة واحدة عند بدء العامل لا مع كل طلب */
 const TOOLS = [
   ['search_recitations', 'Search recitations',
-    'Finds Quran recitations (audio) in the Trtel library by surah, ayah, reciter, kind or Hijri year. Needs a surah or a reciter. Returns the title, reciters, ayah range, duration, audio links (the second link is a backup of the first) and the listening page. Contains no Quran text.', {
+    'Finds Quran recitations (audio) in the Trtel library by surah, ayah, reciter, kind or Hijri year. Needs a surah or a reciter. Returns the title, reciters, ayah range, duration, page and audio. Give people the page link first: it opens the recitation on trtel.vip with play and download buttons. The audio links are the raw mp3 files (the second is a backup of the first). In Tarawih, reciters lists every imam who recited part of the surah, in order; an empty list means the names are not documented, so do not guess them. Contains no Quran text.', {
       surah: z.number().int().min(1).max(114).optional().describe('Surah number, 1 to 114.'),
       ayah: z.number().int().min(1).max(286).optional().describe('Only recitations that include this ayah of the surah.'),
       reciter: z.string().trim().min(2).max(80).optional().describe('Reciter name in Arabic or English, in full or in part, or an id from list_reciters.'),
@@ -141,7 +167,7 @@ const TOOLS = [
       query: z.string().trim().min(2).max(80).optional().describe('Part of a name in Arabic or English. Leave out for all reciters.'),
     }, listReciters],
   ['get_collection', 'Get a collection',
-    'Returns one collection (a complete mushaf, a Tarawih season or the recitations of one reciter) with its recitations in order. Without an id, lists all collections.', {
+    'Returns one collection (a complete mushaf, a Tarawih season or the recitations of one reciter) with its recitations in order. Give people each recitation's page link first; it has play and download buttons. Without an id, lists all collections.', {
       id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe('Collection id, such as mushaf-ibrahim-al-akhdar.'),
       ...range,
     }, getCollection],
