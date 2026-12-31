@@ -43,6 +43,14 @@ def ranges(title):
     return out
 
 
+# أسماء القرّاء في ملفات القناة قبل تصحيحها في الموقع (2026-12-31): بها وحدها تُطابَق الملفات المنشورة
+CHANNEL = {'trtel-alquran-rayan-al-muhaisni': 'ريان المحيسني، محمد المحيسني', 'trtel-alquran-unknown-reciters': 'تلاوات متنوعة'}
+
+
+def performer(p, r):
+    return r if r == 'ياسر الدوسري' else CHANNEL.get(p.split('/')[0], r)
+
+
 groups, items, ids, odd, perf = [], [], set(), [], {}
 for sec in cat['sections']:
     for g in sec['groups']:
@@ -68,7 +76,7 @@ for sec in cat['sections']:
             note = re.search(r'برواية [^/.]*?(?= - |\.mp3$)', i['p'])
             hij = re.search(r'\((\d{4})هـ\)', i['t'])
             who = i['t'].split(' - ', 1)[1] if ' - ' in i['t'] and g['id'] == 'reciter-misc' else ''
-            items.append([key, gi, r, i['d'], i['p'], fnv(p['t'] + '|' + p['r']) if p else '', note[0] if note else '', int(hij[1]) if hij else 0, who, int(sel[1]) if sel else 0, perf.setdefault(p['r'] if p else '', len(perf))])
+            items.append([key, gi, r, i['d'], i['p'], fnv(p['t'] + '|' + performer(i['p'], p['r'])) if p else '', note[0] if note else '', int(hij[1]) if hij else 0, who, int(sel[1]) if sel else 0, perf.setdefault(p['r'] if p else '', len(perf))])
 
 langs = {}
 for c, v in app.items():
