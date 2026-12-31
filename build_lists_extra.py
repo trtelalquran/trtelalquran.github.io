@@ -20,6 +20,10 @@ FOLDERS = {
     'د. عبدالمحسن بن محمد القاسم': 'abdulmohsen-al-qasim',  # 2026-11-26: الاسم الموحد في الإذاعة (كان «عبدالمحسن القاسم»)
 }
 MISC = 'تلاوات متنوعة'
+# عنصر التلاوات التي عُرف قارئها لاحقًا يبقى كله في «تلاوات متنوعة» باسم قارئه، ولو كان لقارئه قسم (2026-12-31)
+MISC_ITEM = 'trtel-alquran-unknown-reciters'
+# لا تُعرض في القوائم: قصيرة وقارئها غير معروف. الملف نفسه باقٍ (المالك 2026-12-31)
+HIDDEN = {(MISC_ITEM, '039-053')}
 
 P = json.load(open('playlist.json', encoding='utf-8'))
 by = {x['u']: x for x in P['items']}
@@ -67,8 +71,9 @@ L['partial'] = part
 old = [u for u in urls if not re.search(r'trtel-alquran-(mushaf|tarawih)-', u)]
 grp = collections.defaultdict(list)
 for u in old:
+    if (item(u), fname(u)[:7]) in HIDDEN: continue
     r = by[u]['r'] if u in by else None
-    grp[r if r in FOLDERS else MISC].append(u)
+    grp[r if r in FOLDERS and item(u) != MISC_ITEM else MISC].append(u)
 rec = [write('reciter-' + FOLDERS[r], r, grp[r]) for r in sorted(FOLDERS, key=lambda r: -len(grp[r])) if grp[r]]
 rec.append(write('reciter-misc', MISC, grp[MISC]))
 L['reciters'] = rec
