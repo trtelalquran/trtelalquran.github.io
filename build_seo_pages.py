@@ -57,12 +57,19 @@ def read_m3u(path):
     return items
 
 
+# أئمة كل سورة في التراويح بترتيب القراءة، والخانة الفارغة لما لم يثبت اسمه (2026-12-31)
+TARIM = J('lists/tarawih-imams.json')
+def tar_imams(slug, n):
+    y = TARIM['years'].get(slug.rsplit('-', 1)[-1])
+    return '، '.join(TARIM['imams'][c] for c in y[n - 1]) if y else ''
+
+
 def station_items(m, tar=False):
     sk, out, j = m.get('skip') or [], [], 0
     for n in range(1, 115):
         if n in sk: continue
         out.append({'t': 'سورة ' + SURAH_AR[n - 1], 'u': STN['base'] + m['id'] + '/' + f'{n:03d}%20' + quote(SURAH_AR[n - 1]) + '.mp3',
-                    'd': m['d'][j] if j < len(m['d']) else 0, 'who': ''}); j += 1
+                    'd': m['d'][j] if j < len(m['d']) else 0, 'who': '', 'im': tar_imams(m['id'], n) if tar else ''}); j += 1
     return out
 
 
@@ -479,6 +486,7 @@ def build_pages(C):
             sub = [fmt_d(it['d'])]
             if it['who'] and it['who'] != p['who']: sub.append(E(C.who(it['who'])))
             ss = surahs_in(it['t'], it['u'])
+            if it.get('im'): sub.append(f'<span>{E(C.who(it["im"]))}</span>')     # داخل span: اسم الملف النازل في offline.js يأخذ النص المباشر فقط
             if ss: sub.append(' · '.join(surah_link(n, '../') for n in ss[:3]))
             rows.append(li(it, ' · '.join(sub)))
         rel = [q for q in same.get(norm(p['who']), []) if q is not p]
@@ -525,7 +533,8 @@ def build_pages(C):
                 who = C.name(p) if k == 'tarawih' else C.who(it['who'] if it['who'] and k == 'reciter' and p['who'] == 'تلاوات متنوعة' else p['who'])
                 extra = f'{E(T(it["t"]))} · ' if k in ('partial', 'reciter') else ''
                 if p.get('tag'): who += f' ({C.kindw(p["tag"])})'
-                rows.append(li(it, f'{extra}{fmt_d(it["d"])} · <a href="../reciter/{p["slug"]}.html">{E(C.name(p))}</a>', t=who))
+                im = f'<span>{E(C.who(it["im"]))}</span> · ' if it.get('im') else ''
+                rows.append(li(it, f'{extra}{fmt_d(it["d"])} · {im}<a href="../reciter/{p["slug"]}.html">{E(C.name(p))}</a>', t=who))
             body.append(f'<h2>{E(KIND[k])} ({len(g)})</h2><ul class="tr">{"".join(rows)}</ul>')
         cnt = len(lst)
         title = C.t('surTitle', s=sn)
