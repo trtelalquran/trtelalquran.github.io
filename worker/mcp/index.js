@@ -167,7 +167,7 @@ const TOOLS = [
       query: z.string().trim().min(2).max(80).optional().describe('Part of a name in Arabic or English. Leave out for all reciters.'),
     }, listReciters],
   ['get_collection', 'Get a collection',
-    'Returns one collection (a complete mushaf, a Tarawih season or the recitations of one reciter) with its recitations in order. Give people each recitation's page link first; it has play and download buttons. Without an id, lists all collections.', {
+    'Returns one collection (a complete mushaf, a Tarawih season or the recitations of one reciter) with its recitations in order. Give people the page link of each recitation first; it has play and download buttons. Without an id, lists all collections.', {
       id: z.string().regex(/^[a-z0-9-]{1,100}$/).optional().describe('Collection id, such as mushaf-ibrahim-al-akhdar.'),
       ...range,
     }, getCollection],
