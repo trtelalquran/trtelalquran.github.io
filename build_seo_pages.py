@@ -317,9 +317,11 @@ p.lead{color:var(--mut);margin:0 0 14px}
 ul.tr{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
 ul.tr li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}ul.tr li:first-child{border-top:0}
 ul.tr .pl{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--on);color:var(--on-ink);cursor:pointer;display:grid;place-items:center}
-ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr .pl:empty:before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(33.3% 20.8%,33.3% 79.2%,79.2% 50%)}ul.tr li.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr .pl:empty:before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(33.3% 20.8%,33.3% 79.2%,79.2% 50%)}ul.tr li.on{--line:color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 20%,transparent);box-shadow:inset 0 0 0 2px var(--gold)}ul.tr li.on .t b{color:var(--gold);font-weight:700}ul.tr li.on .pl{background:var(--gold);color:var(--bg)}
+ul.tr li.go .pl:empty:before{clip-path:polygon(16% 12%,42% 12%,42% 88%,58% 88%,58% 12%,84% 12%,84% 88%,16% 88%)}
 ul.tr .t{flex:1;min-width:0}ul.tr .t b{font-weight:500}ul.tr .t small{display:block;color:var(--mut);font-size:13px}
 ul.tr .t small a{color:var(--mut)}ul.tr .dl{flex:none;font-size:13px;color:var(--mut)}
+.chips:empty{display:none}@media(min-width:720px){.rl{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:16px}.rl .tr{grid-column:1/3}.rl .lk{grid-area:1/2;justify-content:end;margin:0 0 8px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .grid a{display:block;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;text-decoration:none}
 .grid a small{display:block;color:var(--mut);font-size:12.5px}
@@ -342,7 +344,15 @@ PLAY_JS = """(function(){var A='https://archive.org/download/',S='https://files.
 // رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
 [].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
-function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
+// السطر الشغال: إطار ذهبي وزر إيقاف. وداخل الصفحة الرئيسية يشغّله مشغّلها نفسه (TrRow) ويخبرنا بالشغال (TrNow)، فلا مشغّلان (2027-01-01)
+var mk=null;function mark(l,p){if(mk&&mk!==l)mk.querySelector('.pl').removeAttribute('aria-pressed');if(l||mk)[].forEach.call(document.querySelectorAll('ul.tr li.on'),function(x){if(x!==l)x.classList.remove('on','go');});
+mk=l;if(l){l.classList.add('on');l.classList.toggle('go',!!p);l.querySelector('.pl').setAttribute('aria-pressed',!!p);}}
+function key(u){u=String(u||'').replace(/^https:\\/\\/(archive\\.org\\/download|(files|cdn)\\.trtel\\.vip\\/a)\\//,'');try{return decodeURIComponent(u);}catch(e){return u;}}
+window.TrNow=function(u,p){if(!u){if(mk&&au.paused)mark(null);return;}var f=null,q=key(u);[].some.call(document.querySelectorAll('ul.tr li[data-u]'),function(l){if(key(l.dataset.u)===q)f=l;return f;});if(f||mk)mark(f,p);};
+window.TrNx=function(d){var n=cur&&(d<0?cur.previousElementSibling:cur.nextElementSibling);if(n)go(n);};
+function shell(li){try{return parent!==window&&!li.dataset.b&&parent.TrRow&&parent.TrRow(li.dataset.u);}catch(e){return false;}}
+au.addEventListener('play',function(){mark(cur,true);});au.addEventListener('pause',function(){if(mk===cur)mark(cur,false);});
+function go(li){cur=li;mark(li,true);var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;pos=0;au.src=at(u);au.play().catch(function(){});}
 // تعثّر المصدر: نكمل من المصدر التالي ومن الثانية نفسها. والصوت العالق بلا خطأ 15ث يُعامل كتعثّر (2026-12-22؛ في التطبيق يتولاه مشغّله)
 // بطء السيرفر: انتظار 8ث أو توقفان أثناء السماع خلال 3 دقائق ينقل إلى Cloudflare فقط، ولا انتقال بعدها بسبب البطء
@@ -358,7 +368,7 @@ au.addEventListener('error',nx);
 setInterval(function(){if(window.TrtelNative||window.TrtelApp||!au.dataset.u||au.paused||au.ended||!navigator.onLine){pa=0;return;}
 var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl()?8000:15000)){pa=0;nx();}},2000);
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
-document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
+document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if((li!==cur||au.paused)&&shell(li))return;if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
 ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئتا الأرشيف والسيرفر من المشغّل نفسه: المسار بعدهما واحد
 def UA(u):
     """الرابط بالحروف العربية بدل ترميز %D8 (نصف الحجم وأقل)، والمتصفح يرمّزه عند الطلب فيعود كما كان حرفيًا."""
@@ -514,8 +524,11 @@ def build_pages(C):
             # القائمة ملف ثابت لا يتحول وحده، فيبقى بجانبها رابط قائمة الأرشيف: تعمل بعد توقف السيرفر بلا تدخل (2026-12-27)
             links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>',
                      f'<a href="{E(x["m3u"])}" rel="nofollow">{E(P["m3u"])} (archive.org)</a>' if x.get('m3u') else '']
-        body = (f'<div class="chips">{"".join(l for l in links if l)}{chips}</div>'
-                f'<h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>')
+        # التحميل وM3U والأرشيف (المالك 2027-01-01): تحت آخر تلاوة في الجوال، وبجانب عنوان القائمة في الشاشات العريضة (seo.css)
+        links = "".join(l for l in links if l)
+        body = (f'<div class="chips">{chips}</div>'
+                f'<div class="rl"><h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>'
+                + (f'<div class="chips lk">{links}</div>' if links else '') + '</div>')
         # سنوات لا يُعرف فيها إمام كل سورة: أئمة السنة فقط بلا ربط بالسور (2026-12-31)
         ims = TARIM['seasons'].get(p['slug'].rsplit('-', 1)[-1]) if p['kind'] == 'tarawih' else ''
         if ims: body = f'<p>{E(C.t("tarIms", n=C.who("، ".join(TARIM["imams"][c] for c in ims))))}</p>' + body
