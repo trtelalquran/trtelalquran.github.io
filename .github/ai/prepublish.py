@@ -93,7 +93,7 @@ def added_lines(base):
     return diff_lines(base, '+')
 
 
-URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`]+')
+URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`،؛]+')
 UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 
@@ -143,8 +143,10 @@ def check_url(u):
         return u, None
     if own_page(u):
         return u, None
-    if u == 'https://trtel.vip/mcp':   # الموصل يقبل POST فقط: يكفي وجود كوده، وتجربته الحقيقية في mcp-worker.yml (2026-12-28)
+    if u in ('https://mcp.trtel.vip', 'https://trtel.vip/mcp'):   # الموصل يقبل POST فقط: يكفي وجود كوده، وتجربته الحقيقية في mcp-worker.yml (2026-12-28)
         return u, None if os.path.isfile('worker/mcp/index.js') else 'HTTP 404'
+    if u == 'https://api.cloudflare.com/client/v4/graphql':   # يقبل POST فقط، ويجرّبه uptime.yml كل 15 دقيقة (2026-12-31)
+        return u, None
     if u.startswith('https://api.github.com/') and u.endswith('/dispatches'):   # يقبل POST فقط: يُفحص ملف التشغيل نفسه (2026-12-27)
         return u, check_url(u[:-len('/dispatches')])[1]
     for method in ('HEAD', 'GET'):

@@ -104,6 +104,48 @@ jobs:
                 await github.rest.issues.update({ owner, repo, issue_number: i.number, state: 'closed' });
               }
             }
+      # حد Cloudflare المجاني (100,000 طلب يوميًا للحساب كله، يتجدد 3 فجرًا بتوقيت الرياض): بلاغ يصل بالبريد عند 50%، وتعليق عند 80% (2026-12-31)
+      - name: Cloudflare quota
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          CF_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'
+          CF_ACCOUNT: '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}'
+        with:
+          script: |
+            const LIMIT = 100000, label = 'cf-quota', { owner, repo } = context.repo;
+            const NAMES = { 'trtel-site': 'الموقع', 'trtel-site-b': 'الموقع (لغات)', 'trtel-site-c': 'الموقع (لغات)', 'trtel-mcp': 'الموصل', 'trtel-push': 'الإشعارات', 'trtel-khatma': 'الختمة', 'trtel-bot': 'البوت', 'trtel-count': 'العدّاد', 'hello-world-black-paper-e5d4': 'تحويل الإذاعة' };
+            const day = new Date().toISOString().slice(0, 10);
+            let rows;
+            try {
+              const r = await fetch('https://api.cloudflare.com/client/v4/graphql', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.CF_TOKEN, 'content-type': 'application/json' },
+                body: JSON.stringify({ query: 'query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){workersInvocationsAdaptive(limit:100,filter:{date:$d}){sum{requests}dimensions{scriptName}}}}}', variables: { a: process.env.CF_ACCOUNT, d: day } }) });
+              const j = await r.json();
+              if (j.errors?.length || !j.data) throw new Error(JSON.stringify(j.errors || j).slice(0, 200));
+              rows = j.data.viewer.accounts[0].workersInvocationsAdaptive;
+            } catch (e) { core.warning('تعذّر قياس حد Cloudflare: ' + e.message); return; }
+            const by = {};
+            for (const x of rows) { const n = NAMES[x.dimensions.scriptName] || x.dimensions.scriptName; by[n] = (by[n] || 0) + x.sum.requests; }
+            const total = Object.values(by).reduce((a, b) => a + b, 0), pct = Math.round(total / LIMIT * 100);
+            core.notice(`Cloudflare: ${total} (${pct}%)`);
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: label })).data;
+            const title = `ترتيل: استهلاك Cloudflare مرتفع (${day})`;
+            for (const i of open) if (i.title !== title) await github.rest.issues.update({ owner, repo, issue_number: i.number, state: 'closed' });
+            if (pct < 50) return;
+            const table = '| المصدر | الطلبات |\n|---|---|\n' + Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n, c]) => `| ${n} | ${c.toLocaleString('en')} |`).join('\n');
+            const text = `بلغنا **${pct}%** من حد اليوم (${total.toLocaleString('en')} من 100,000)، ويتجدد 3 فجرًا بتوقيت الرياض.\n\n${table}\n\nعند تجاوز الحد: الموقع ينتقل إلى نسخته الاحتياطية، وقد يتوقف radio.trtel.vip حتى التجدد.`;
+            const cur = open.find(i => i.title === title);
+            if (!cur) {
+              // أُغلق بلاغ اليوم يدويًا: لا يتكرر
+              const old = (await github.rest.issues.listForRepo({ owner, repo, state: 'closed', labels: label, per_page: 20 })).data;
+              if (old.some(i => i.title === title)) return;
+              try { await github.rest.issues.getLabel({ owner, repo, name: label }); }
+              catch (e) { await github.rest.issues.createLabel({ owner, repo, name: label, color: 'fbca04' }); }
+              await github.rest.issues.create({ owner, repo, title, body: (pct >= 80 ? '<!-- 80 -->' : '') + text, labels: [label], assignees: ['ama470'] });
+            } else if (pct >= 80 && !cur.body.includes('<!-- 80 -->')) {
+              await github.rest.issues.update({ owner, repo, issue_number: cur.number, body: '<!-- 80 -->' + cur.body });
+              await github.rest.issues.createComment({ owner, repo, issue_number: cur.number, body: text });
+            }
       - name: Publish status
         if: always() && steps.c.outcome == 'success'
         uses: actions/github-script@v7
