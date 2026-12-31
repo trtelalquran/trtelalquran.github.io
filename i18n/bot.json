@@ -33,7 +33,7 @@
   "w_send": "أرسله الآن",
   "w_khatm": "أتممت المصحف كاملًا مع هذا القارئ. وردك القادم يبدأ من سورة الفاتحة.",
   "w_private": "الورد اليومي متاح في المحادثة الخاصة مع البوت فقط.",
-  "privacy": "بلا إعلانات ولا حسابات. لا يحفظ البوت رسائلك ولا ما تبحث عنه، ويعدّ مجموع الطلبات في اليوم فقط دون ربطها بأحد. وإذا فعّلت الورد اليومي حُفظ رقم المحادثة ولغتك والقارئ والوقت وموضعك في المصحف، وتُحذف كلها عند إيقافه أو حظر البوت.",
+  "privacy": "بلا إعلانات ولا حسابات. لا يحفظ البوت رسائلك ولا ما تبحث عنه، ويعدّ مجموع الطلبات في اليوم فقط دون ربطها بأحد. وإذا فعّلت الورد اليومي حُفظ رقم المحادثة ولغتك والقارئ والوقت وموضعك في المصحف، وتُحذف كلها تلقائيًا عند إيقافه أو حظر البوت.",
   "about": "تلاوات قرآنية من المصاحف المرتلة وتراويح المسجد النبوي: اطلب سورة أو قارئًا أو آية، أو فعّل وردك اليومي. مجاني وبلا إعلانات.",
   "about_short": "تلاوات قرآنية بالسورة أو القارئ، وورد يومي. مجاني وبلا إعلانات.",
   "c_start": "البداية",
@@ -59,8 +59,8 @@
   "ch_sent": "نُشرت السورة في القناة.",
   "ch_fail": "تعذّر نشر السورة في «{c}». نحاول مرة أخرى في الموعد القادم.",
   "ch_cap": "سورة {s}\n\nالقارئ: {r}\nعدد الآيات: {n}\nالمدة: {d}",
-  "ch_priv": "إذا فعّلت النشر في قناتك حُفظ معرّف القناة واسمها ورقم محادثتك وإعدادات النشر، وتُحذف كلها عند الإيقاف أو إزالة البوت من القناة.",
-  "lang_priv": "وإذا اخترت لغة من قائمة اللغات حُفظ اختيارك مع رقم المحادثة، ويُحذف عند حظر البوت.",
+  "ch_priv": "إذا فعّلت النشر في قناتك حُفظ معرّف القناة واسمها ورقم محادثتك وإعدادات النشر، وتُحذف كلها تلقائيًا عند الإيقاف أو إزالة البوت من القناة.",
+  "lang_priv": "وإذا اخترت لغة من قائمة اللغات حُفظ اختيارك مع رقم المحادثة، ويُحذف عند حظر البوت تلقائيًا.",
   "ch_link": "رابط التلاوة"
  },
  "en": {
@@ -97,7 +97,7 @@
   "w_send": "Send it now",
   "w_khatm": "You have completed the whole Mushaf with this reciter. Your next portion starts again from Surah Al-Fatihah.",
   "w_private": "The daily portion is only available in a private chat with the bot.",
-  "privacy": "No ads and no accounts. The bot does not store your messages or what you search for; it only counts total requests per day, not linked to anyone. If you turn on the daily portion, the chat number, your language, the reciter, the time and your place in the Mushaf are stored, and all of it is deleted when you turn it off or block the bot.",
+  "privacy": "No ads and no accounts. The bot does not store your messages or what you search for; it only counts total requests per day, not linked to anyone. If you turn on the daily portion, the chat number, your language, the reciter, the time and your place in the Mushaf are stored, and all of it is automatically deleted when you turn it off or block the bot.",
   "about": "Quran recitations from complete Mushafs and Tarawih at the Prophet's Mosque: ask for a surah, a reciter or a verse, or turn on your daily portion. Free, with no ads.",
   "about_short": "Quran recitations by surah or reciter, and a daily portion. Free, no ads.",
   "c_start": "Start",
@@ -123,8 +123,8 @@
   "ch_sent": "The surah was posted in the channel.",
   "ch_fail": "The surah could not be posted in “{c}”. We will try again at the next scheduled time.",
   "ch_cap": "Surah {s}\n\nReciter: {r}\nVerses: {n}\nDuration: {d}",
-  "ch_priv": "If you turn on posting in your channel, the channel’s ID and name, your chat number and the posting settings are stored. All of it is deleted when you stop posting or remove the bot from the channel.",
-  "lang_priv": "If you choose a language from the language list, your choice is stored with the chat number and deleted when you block the bot.",
+  "ch_priv": "If you turn on posting in your channel, the channel’s ID and name, your chat number and the posting settings are stored. All of it is automatically deleted when you stop posting or remove the bot from the channel.",
+  "lang_priv": "If you choose a language from the language list, your choice is stored with the chat number and automatically deleted when you block the bot.",
   "ch_link": "Recitation link"
  },
  "am": {
@@ -161,7 +161,7 @@
   "w_send": "አሁን ላክ",
   "w_khatm": "ሙስሐፉን በሙሉ ከዚህ ቃሪእ ጋር አጠናቀዋል። ቀጣዩ ድርሻዎ ከሱረቱል ፋቲሓ እንደገና ይጀምራል።",
   "w_private": "ዕለታዊ ድርሻ የሚገኘው ከቦቱ ጋር በግል ውይይት ብቻ ነው።",
-  "privacy": "ማስታወቂያም መለያም የለም። ቦቱ መልእክቶችዎንም ሆነ የሚፈልጉትን አያስቀምጥም፤ ከማንም ጋር ሳያገናኝ በቀን ያሉትን ጠቅላላ ጥያቄዎች ብቻ ይቆጥራል። ዕለታዊ ድርሻን ካበሩ የውይይቱ ቁጥር፣ ቋንቋዎ፣ ቃሪኡ፣ ሰዓቱ እና በሙስሐፉ ያሉበት ቦታ ይቀመጣሉ፤ ሲያጠፉት ወይም ቦቱን ሲያግዱ ሁሉም ይሰረዛሉ።",
+  "privacy": "ማስታወቂያም መለያም የለም። ቦቱ መልእክቶችዎንም ሆነ የሚፈልጉትን አያስቀምጥም፤ ከማንም ጋር ሳያገናኝ በቀን ያሉትን ጠቅላላ ጥያቄዎች ብቻ ይቆጥራል። ዕለታዊ ድርሻን ካበሩ የውይይቱ ቁጥር፣ ቋንቋዎ፣ ቃሪኡ፣ ሰዓቱ እና በሙስሐፉ ያሉበት ቦታ ይቀመጣሉ፤ ሲያጠፉት ወይም ቦቱን ሲያግዱ ሁሉም በራስ-ሰር ይሰረዛሉ።",
   "about": "ከሙሉ ሙስሐፎች እና ከነቢዩ መስጂድ ተራዊሕ የተወሰዱ የቁርኣን ቂርኣቶች፦ ሱራ፣ ቃሪእ ወይም አንቀጽ ይጠይቁ፣ ወይም ዕለታዊ ድርሻዎን ያብሩ። ነፃ እና ያለ ማስታወቂያ።",
   "about_short": "የቁርኣን ቂርኣቶች በሱራ ወይም በቃሪእ፣ እና ዕለታዊ ድርሻ። ነፃ፣ ያለ ማስታወቂያ።",
   "c_start": "መጀመሪያ",
@@ -187,8 +187,8 @@
   "ch_sent": "ሱራው በቻናሉ ተለጥፏል።",
   "ch_fail": "ሱራውን በ«{c}» መለጠፍ አልተቻለም። በሚቀጥለው የመለጠፊያ ሰዓት እንደገና እንሞክራለን።",
   "ch_cap": "ሱራ {s}\n\nቃሪእ፦ {r}\nየአንቀጾች ብዛት፦ {n}\nርዝመት፦ {d}",
-  "ch_priv": "በቻናልዎ መለጠፍን ካበሩ የቻናሉ መለያና ስም፣ የውይይትዎ ቁጥርና የመለጠፊያ ቅንብሮች ይቀመጣሉ። መለጠፍን ሲያቆሙ ወይም ቦቱን ከቻናሉ ሲያስወግዱ ሁሉም ይሰረዛሉ።",
-  "lang_priv": "ከቋንቋዎች ዝርዝር ቋንቋ ከመረጡ ምርጫዎ ከውይይቱ ቁጥር ጋር ይቀመጣል፤ ቦቱን ሲያግዱ ይሰረዛል።",
+  "ch_priv": "በቻናልዎ መለጠፍን ካበሩ የቻናሉ መለያና ስም፣ የውይይትዎ ቁጥርና የመለጠፊያ ቅንብሮች ይቀመጣሉ። መለጠፍን ሲያቆሙ ወይም ቦቱን ከቻናሉ ሲያስወግዱ ሁሉም በራስ-ሰር ይሰረዛሉ።",
+  "lang_priv": "ከቋንቋዎች ዝርዝር ቋንቋ ከመረጡ ምርጫዎ ከውይይቱ ቁጥር ጋር ይቀመጣል፤ ቦቱን ሲያግዱ በራስ-ሰር ይሰረዛል።",
   "ch_link": "የቂርኣቱ ሊንክ"
  },
  "az": {
@@ -225,7 +225,7 @@
   "w_send": "İndi göndər",
   "w_khatm": "Bu qari ilə bütün Mushafı tamamladınız. Növbəti virdiniz Fatihə surəsindən başlayır.",
   "w_private": "Gündəlik vird yalnız botla şəxsi söhbətdə mövcuddur.",
-  "privacy": "Reklam və hesab yoxdur. Bot mesajlarınızı və axtardıqlarınızı saxlamır, yalnız gündəlik ümumi sorğu sayını heç kimə bağlamadan hesablayır. Gündəlik virdi aktivləşdirsəniz, söhbət nömrəsi, diliniz, qari, vaxt və Mushafdakı yeriniz saxlanılır; virdi dayandırdıqda və ya botu blokladıqda hamısı silinir.",
+  "privacy": "Reklam və hesab yoxdur. Bot mesajlarınızı və axtardıqlarınızı saxlamır, yalnız gündəlik ümumi sorğu sayını heç kimə bağlamadan hesablayır. Gündəlik virdi aktivləşdirsəniz, söhbət nömrəsi, diliniz, qari, vaxt və Mushafdakı yeriniz saxlanılır; virdi dayandırdıqda və ya botu blokladıqda hamısı avtomatik silinir.",
   "about": "Tam Mushaflardan Quran tilavətləri və Məscidi-Nəbəvidə Təravih namazları: surə, qari və ya ayə istəyin, ya da gündəlik virdinizi aktivləşdirin. Pulsuz və reklamsız.",
   "about_short": "Surəyə və ya qariyə görə Quran tilavətləri və gündəlik vird. Pulsuz və reklamsız.",
   "c_start": "Başlanğıc",
@@ -251,8 +251,8 @@
   "ch_sent": "Surə kanalda paylaşıldı.",
   "ch_fail": "Surəni “{c}” kanalında paylaşmaq mümkün olmadı. Növbəti vaxtda yenidən cəhd edəcəyik.",
   "ch_cap": "{s} surəsi\n\nQari: {r}\nAyələrin sayı: {n}\nMüddət: {d}",
-  "ch_priv": "Kanalınızda paylaşımı aktiv etsəniz, kanalın identifikatoru və adı, söhbətinizin nömrəsi və paylaşım parametrləri saxlanılır. Paylaşımı dayandırdıqda və ya botu kanaldan çıxardıqda hamısı silinir.",
-  "lang_priv": "Dillər siyahısından dil seçsəniz, seçiminiz söhbət nömrəsi ilə birlikdə saxlanılır və botu blokladıqda silinir.",
+  "ch_priv": "Kanalınızda paylaşımı aktiv etsəniz, kanalın identifikatoru və adı, söhbətinizin nömrəsi və paylaşım parametrləri saxlanılır. Paylaşımı dayandırdıqda və ya botu kanaldan çıxardıqda hamısı avtomatik silinir.",
+  "lang_priv": "Dillər siyahısından dil seçsəniz, seçiminiz söhbət nömrəsi ilə birlikdə saxlanılır və botu blokladıqda avtomatik silinir.",
   "ch_link": "Tilavətin linki"
  },
  "bg": {
@@ -289,7 +289,7 @@
   "w_send": "Изпратете го сега",
   "w_khatm": "Завършихте целия Мусхаф с този рецитатор. Следващият ви откъс започва отново от сура Ал-Фатиха.",
   "w_private": "Дневният откъс е достъпен само в личен чат с бота.",
-  "privacy": "Без реклами и без акаунти. Ботът не запазва съобщенията ви, нито какво търсите; отчита само общия брой заявки на ден, без да ги свързва с никого. Ако включите дневния откъс, се запазват номерът на чата, езикът ви, рецитаторът, часът и мястото ви в Мусхафа, като всичко се изтрива, когато го изключите или блокирате бота.",
+  "privacy": "Без реклами и без акаунти. Ботът не запазва съобщенията ви, нито какво търсите; отчита само общия брой заявки на ден, без да ги свързва с никого. Ако включите дневния откъс, се запазват номерът на чата, езикът ви, рецитаторът, часът и мястото ви в Мусхафа, като всичко се изтрива автоматично, когато го изключите или блокирате бота.",
   "about": "Рецитации на Корана от пълни Мусхафи и Таравих от Пророческата джамия: поискайте сура, рецитатор или аят, или включете дневния си откъс. Безплатно и без реклами.",
   "about_short": "Рецитации на Корана по сура или рецитатор и дневен откъс. Безплатно и без реклами.",
   "c_start": "Начало",
@@ -315,8 +315,8 @@
   "ch_sent": "Сурата е публикувана в канала.",
   "ch_fail": "Сурата не можа да бъде публикувана в „{c}“. Ще опитаме отново в следващия насрочен час.",
   "ch_cap": "Сура {s}\n\nРецитатор: {r}\nБрой айети: {n}\nВреметраене: {d}",
-  "ch_priv": "Ако включите публикуването в канала си, се съхраняват идентификаторът и името на канала, номерът на чата ви и настройките за публикуване. Всичко се изтрива, когато спрете публикуването или премахнете бота от канала.",
-  "lang_priv": "Ако изберете език от списъка с езици, изборът ви се запазва с номера на чата и се изтрива, когато блокирате бота.",
+  "ch_priv": "Ако включите публикуването в канала си, се съхраняват идентификаторът и името на канала, номерът на чата ви и настройките за публикуване. Всичко се изтрива автоматично, когато спрете публикуването или премахнете бота от канала.",
+  "lang_priv": "Ако изберете език от списъка с езици, изборът ви се запазва с номера на чата и се изтрива автоматично, когато блокирате бота.",
   "ch_link": "Линк към рецитацията"
  },
  "bn": {
@@ -353,7 +353,7 @@
   "w_send": "এখনই পাঠান",
   "w_khatm": "আপনি এই কারীর সাথে পুরো মুসহাফ সম্পন্ন করেছেন। আপনার পরের পাঠ আবার সূরা আল-ফাতিহা থেকে শুরু হবে।",
   "w_private": "দৈনিক পাঠ শুধু বটের সাথে ব্যক্তিগত চ্যাটে পাওয়া যায়।",
-  "privacy": "কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট নেই। বট আপনার বার্তা বা আপনি যা খোঁজেন তা সংরক্ষণ করে না; শুধু দিনে মোট অনুরোধের সংখ্যা গণনা করে, কারও সাথে যুক্ত না করে। দৈনিক পাঠ চালু করলে চ্যাটের নম্বর, আপনার ভাষা, কারী, সময় এবং মুসহাফে আপনার অবস্থান সংরক্ষণ করা হয়, আর এটি বন্ধ করলে বা বট ব্লক করলে সবকিছু মুছে ফেলা হয়।",
+  "privacy": "কোনো বিজ্ঞাপন নেই, কোনো অ্যাকাউন্ট নেই। বট আপনার বার্তা বা আপনি যা খোঁজেন তা সংরক্ষণ করে না; শুধু দিনে মোট অনুরোধের সংখ্যা গণনা করে, কারও সাথে যুক্ত না করে। দৈনিক পাঠ চালু করলে চ্যাটের নম্বর, আপনার ভাষা, কারী, সময় এবং মুসহাফে আপনার অবস্থান সংরক্ষণ করা হয়, আর এটি বন্ধ করলে বা বট ব্লক করলে সবকিছু স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়।",
   "about": "পূর্ণ মুসহাফের তারতীল তিলাওয়াত ও মসজিদে নববীর তারাবিহ: সূরা, কারী বা আয়াত চেয়ে নিন, অথবা আপনার দৈনিক পাঠ চালু করুন। বিনামূল্যে, বিজ্ঞাপন ছাড়া।",
   "about_short": "সূরা বা কারী অনুযায়ী কুরআন তিলাওয়াত, আর দৈনিক পাঠ। বিনামূল্যে, বিজ্ঞাপন ছাড়া।",
   "c_start": "শুরু",
@@ -379,8 +379,8 @@
   "ch_sent": "সূরাটি চ্যানেলে প্রকাশিত হয়েছে।",
   "ch_fail": "“{c}”-এ সূরাটি প্রকাশ করা যায়নি। পরবর্তী নির্ধারিত সময়ে আবার চেষ্টা করা হবে।",
   "ch_cap": "সূরা {s}\n\nকারী: {r}\nআয়াত সংখ্যা: {n}\nসময়কাল: {d}",
-  "ch_priv": "আপনার চ্যানেলে প্রকাশ চালু করলে চ্যানেলের আইডি ও নাম, আপনার চ্যাট নম্বর এবং প্রকাশের সেটিংস সংরক্ষিত হয়। প্রকাশ বন্ধ করলে বা চ্যানেল থেকে বট সরালে সবই মুছে যায়।",
-  "lang_priv": "ভাষার তালিকা থেকে কোনো ভাষা বেছে নিলে আপনার পছন্দ চ্যাটের নম্বরের সঙ্গে সংরক্ষণ করা হয় এবং বট ব্লক করলে মুছে ফেলা হয়।",
+  "ch_priv": "আপনার চ্যানেলে প্রকাশ চালু করলে চ্যানেলের আইডি ও নাম, আপনার চ্যাট নম্বর এবং প্রকাশের সেটিংস সংরক্ষিত হয়। প্রকাশ বন্ধ করলে বা চ্যানেল থেকে বট সরালে সবই স্বয়ংক্রিয়ভাবে মুছে যায়।",
+  "lang_priv": "ভাষার তালিকা থেকে কোনো ভাষা বেছে নিলে আপনার পছন্দ চ্যাটের নম্বরের সঙ্গে সংরক্ষণ করা হয় এবং বট ব্লক করলে স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়।",
   "ch_link": "তিলাওয়াতের লিংক"
  },
  "bs": {
@@ -416,7 +416,7 @@
   "w_send": "Pošalji sada",
   "w_khatm": "Završili ste cijeli Mushaf s ovim učačem. Vaš sljedeći vird počinje od sure El-Fatiha.",
   "w_private": "Dnevni vird dostupan je samo u privatnom razgovoru s botom.",
-  "privacy": "Bez reklama i bez korisničkih računa. Bot ne pohranjuje vaše poruke niti ono što tražite, već samo broji ukupan broj zahtjeva dnevno, bez povezivanja s bilo kim. Ako uključite dnevni vird, pohranjuju se broj razgovora, vaš jezik, učač, vrijeme i vaše mjesto u Mushafu, a sve se briše kada ga isključite ili blokirate bota.",
+  "privacy": "Bez reklama i bez korisničkih računa. Bot ne pohranjuje vaše poruke niti ono što tražite, već samo broji ukupan broj zahtjeva dnevno, bez povezivanja s bilo kim. Ako uključite dnevni vird, pohranjuju se broj razgovora, vaš jezik, učač, vrijeme i vaše mjesto u Mushafu, a sve se automatski briše kada ga isključite ili blokirate bota.",
   "about": "Učenje Kur'ana iz cjelovitih Mushafa i teravija iz Poslanikove džamije: zatražite suru, učača ili ajet, ili uključite svoj dnevni vird. Besplatno i bez reklama.",
   "about_short": "Učenje Kur'ana po suri ili učaču i dnevni vird. Besplatno i bez reklama.",
   "c_start": "Početak",
@@ -443,8 +443,8 @@
   "ch_sent": "Sura je objavljena na kanalu.",
   "ch_fail": "Suru nije bilo moguće objaviti na „{c}“. Pokušat ćemo ponovo u sljedećem terminu.",
   "ch_cap": "Sura {s}\n\nUčač: {r}\nBroj ajeta: {n}\nTrajanje: {d}",
-  "ch_priv": "Ako uključite objavljivanje na svom kanalu, čuvaju se ID i ime kanala, broj vašeg razgovora i postavke objavljivanja. Sve se briše kad zaustavite objavljivanje ili uklonite bota s kanala.",
-  "lang_priv": "Ako izaberete jezik s liste jezika, vaš izbor se pohranjuje uz broj razgovora i briše kada blokirate bota.",
+  "ch_priv": "Ako uključite objavljivanje na svom kanalu, čuvaju se ID i ime kanala, broj vašeg razgovora i postavke objavljivanja. Sve se automatski briše kad zaustavite objavljivanje ili uklonite bota s kanala.",
+  "lang_priv": "Ako izaberete jezik s liste jezika, vaš izbor se pohranjuje uz broj razgovora i automatski briše kada blokirate bota.",
   "ch_link": "Link učenja"
  },
  "de": {
@@ -481,7 +481,7 @@
   "w_send": "Jetzt senden",
   "w_khatm": "Du hast den gesamten Mushaf mit diesem Rezitator abgeschlossen. Dein nächster Abschnitt beginnt wieder mit Sure Al-Fatiha.",
   "w_private": "Der tägliche Abschnitt ist nur im privaten Chat mit dem Bot verfügbar.",
-  "privacy": "Keine Werbung und keine Konten. Der Bot speichert weder deine Nachrichten noch deine Suchanfragen; er zählt nur die Gesamtzahl der Anfragen pro Tag, ohne sie jemandem zuzuordnen. Wenn du den täglichen Abschnitt aktivierst, werden die Chat-Nummer, deine Sprache, der Rezitator, die Uhrzeit und deine Position im Mushaf gespeichert. All das wird gelöscht, sobald du ihn deaktivierst oder den Bot blockierst.",
+  "privacy": "Keine Werbung und keine Konten. Der Bot speichert weder deine Nachrichten noch deine Suchanfragen; er zählt nur die Gesamtzahl der Anfragen pro Tag, ohne sie jemandem zuzuordnen. Wenn du den täglichen Abschnitt aktivierst, werden die Chat-Nummer, deine Sprache, der Rezitator, die Uhrzeit und deine Position im Mushaf gespeichert. All das wird automatisch gelöscht, sobald du ihn deaktivierst oder den Bot blockierst.",
   "about": "Koranrezitationen aus vollständigen Mushafs und Tarawih aus der Prophetenmoschee: Frag nach einer Sure, einem Rezitator oder einem Vers, oder aktiviere deinen täglichen Abschnitt. Kostenlos und ohne Werbung.",
   "about_short": "Koranrezitationen nach Sure oder Rezitator und ein täglicher Abschnitt. Kostenlos und ohne Werbung.",
   "c_start": "Start",
@@ -507,8 +507,8 @@
   "ch_sent": "Die Sure wurde im Kanal gepostet.",
   "ch_fail": "Die Sure konnte in „{c}“ nicht gepostet werden. Wir versuchen es zum nächsten geplanten Zeitpunkt erneut.",
   "ch_cap": "Sure {s}\n\nRezitator: {r}\nAnzahl der Verse: {n}\nDauer: {d}",
-  "ch_priv": "Wenn du das Posten in deinem Kanal aktivierst, werden ID und Name des Kanals, deine Chat-Nummer und die Einstellungen gespeichert. Alles wird gelöscht, wenn du das Posten beendest oder den Bot aus dem Kanal entfernst.",
-  "lang_priv": "Wenn du in der Sprachliste eine Sprache auswählst, wird deine Auswahl mit der Chat-Nummer gespeichert und gelöscht, sobald du den Bot blockierst.",
+  "ch_priv": "Wenn du das Posten in deinem Kanal aktivierst, werden ID und Name des Kanals, deine Chat-Nummer und die Einstellungen gespeichert. Alles wird automatisch gelöscht, wenn du das Posten beendest oder den Bot aus dem Kanal entfernst.",
+  "lang_priv": "Wenn du in der Sprachliste eine Sprache auswählst, wird deine Auswahl mit der Chat-Nummer gespeichert und automatisch gelöscht, sobald du den Bot blockierst.",
   "ch_link": "Link zur Rezitation"
  },
  "el": {
@@ -545,7 +545,7 @@
   "w_send": "Αποστολή τώρα",
   "w_khatm": "Ολοκληρώσατε ολόκληρο το Κοράνιο με αυτόν τον αναγνώστη. Το επόμενο τμήμα σας ξεκινά πάλι από τη σούρα Αλ-Φάτιχα.",
   "w_private": "Το καθημερινό τμήμα είναι διαθέσιμο μόνο σε ιδιωτική συνομιλία με το bot.",
-  "privacy": "Χωρίς διαφημίσεις και χωρίς λογαριασμούς. Το bot δεν αποθηκεύει τα μηνύματά σας ούτε τι αναζητάτε· μετρά μόνο το σύνολο των αιτημάτων ανά ημέρα, χωρίς σύνδεση με κανέναν. Αν ενεργοποιήσετε το καθημερινό τμήμα, αποθηκεύονται ο αριθμός της συνομιλίας, η γλώσσα σας, ο αναγνώστης, η ώρα και η θέση σας στο Κοράνιο, και όλα διαγράφονται όταν το απενεργοποιήσετε ή αποκλείσετε το bot.",
+  "privacy": "Χωρίς διαφημίσεις και χωρίς λογαριασμούς. Το bot δεν αποθηκεύει τα μηνύματά σας ούτε τι αναζητάτε· μετρά μόνο το σύνολο των αιτημάτων ανά ημέρα, χωρίς σύνδεση με κανέναν. Αν ενεργοποιήσετε το καθημερινό τμήμα, αποθηκεύονται ο αριθμός της συνομιλίας, η γλώσσα σας, ο αναγνώστης, η ώρα και η θέση σας στο Κοράνιο, και όλα διαγράφονται αυτόματα όταν το απενεργοποιήσετε ή αποκλείσετε το bot.",
   "about": "Απαγγελίες του Κορανίου από πλήρεις ηχογραφήσεις και Ταραουίχ από το Τζαμί του Προφήτη: ζητήστε μια σούρα, έναν αναγνώστη ή έναν στίχο ή ενεργοποιήστε το καθημερινό σας τμήμα. Δωρεάν και χωρίς διαφημίσεις.",
   "about_short": "Απαγγελίες του Κορανίου ανά σούρα ή αναγνώστη, και καθημερινό τμήμα. Δωρεάν, χωρίς διαφημίσεις.",
   "c_start": "Έναρξη",
@@ -571,8 +571,8 @@
   "ch_sent": "Η σούρα δημοσιεύτηκε στο κανάλι.",
   "ch_fail": "Η σούρα δεν μπόρεσε να δημοσιευτεί στο «{c}». Θα δοκιμάσουμε ξανά την επόμενη προγραμματισμένη ώρα.",
   "ch_cap": "Σούρα {s}\n\nΑναγνώστης: {r}\nΑριθμός εδαφίων: {n}\nΔιάρκεια: {d}",
-  "ch_priv": "Αν ενεργοποιήσετε τη δημοσίευση στο κανάλι σας, αποθηκεύονται το αναγνωριστικό και το όνομα του καναλιού, ο αριθμός της συνομιλίας σας και οι ρυθμίσεις δημοσίευσης. Όλα διαγράφονται όταν σταματήσετε τη δημοσίευση ή αφαιρέσετε το bot από το κανάλι.",
-  "lang_priv": "Αν επιλέξετε γλώσσα από τη λίστα γλωσσών, η επιλογή σας αποθηκεύεται μαζί με τον αριθμό της συνομιλίας και διαγράφεται όταν αποκλείσετε το bot.",
+  "ch_priv": "Αν ενεργοποιήσετε τη δημοσίευση στο κανάλι σας, αποθηκεύονται το αναγνωριστικό και το όνομα του καναλιού, ο αριθμός της συνομιλίας σας και οι ρυθμίσεις δημοσίευσης. Όλα διαγράφονται αυτόματα όταν σταματήσετε τη δημοσίευση ή αφαιρέσετε το bot από το κανάλι.",
+  "lang_priv": "Αν επιλέξετε γλώσσα από τη λίστα γλωσσών, η επιλογή σας αποθηκεύεται μαζί με τον αριθμό της συνομιλίας και διαγράφεται αυτόματα όταν αποκλείσετε το bot.",
   "ch_link": "Σύνδεσμος απαγγελίας"
  },
  "es": {
@@ -609,7 +609,7 @@
   "w_send": "Enviar ahora",
   "w_khatm": "Has completado el Mushaf entero con este recitador. Tu próxima lectura empieza de nuevo por la sura Al-Fatiha.",
   "w_private": "La lectura diaria solo está disponible en un chat privado con el bot.",
-  "privacy": "Sin anuncios ni cuentas. El bot no guarda tus mensajes ni lo que buscas; solo cuenta el total de solicitudes al día, sin vincularlas a nadie. Si activas la lectura diaria, se guardan el número del chat, tu idioma, el recitador, la hora y tu posición en el Mushaf, y todo se borra al desactivarla o al bloquear el bot.",
+  "privacy": "Sin anuncios ni cuentas. El bot no guarda tus mensajes ni lo que buscas; solo cuenta el total de solicitudes al día, sin vincularlas a nadie. Si activas la lectura diaria, se guardan el número del chat, tu idioma, el recitador, la hora y tu posición en el Mushaf, y todo se borra automáticamente al desactivarla o al bloquear el bot.",
   "about": "Recitaciones del Corán de Mushafs completos y Tarawih de la Mezquita del Profeta: pide una sura, un recitador o una aleya, o activa tu lectura diaria. Gratis y sin anuncios.",
   "about_short": "Recitaciones del Corán por sura o recitador, y lectura diaria. Gratis y sin anuncios.",
   "c_start": "Inicio",
@@ -635,8 +635,8 @@
   "ch_sent": "La sura se ha publicado en el canal.",
   "ch_fail": "No se pudo publicar la sura en «{c}». Lo intentaremos de nuevo a la próxima hora programada.",
   "ch_cap": "Sura {s}\n\nRecitador: {r}\nNúmero de aleyas: {n}\nDuración: {d}",
-  "ch_priv": "Si activas la publicación en tu canal, se guardan el identificador y el nombre del canal, el número de tu chat y los ajustes de publicación. Todo se borra cuando detienes la publicación o quitas el bot del canal.",
-  "lang_priv": "Si eliges un idioma de la lista de idiomas, tu elección se guarda con el número del chat y se borra al bloquear el bot.",
+  "ch_priv": "Si activas la publicación en tu canal, se guardan el identificador y el nombre del canal, el número de tu chat y los ajustes de publicación. Todo se borra automáticamente cuando detienes la publicación o quitas el bot del canal.",
+  "lang_priv": "Si eliges un idioma de la lista de idiomas, tu elección se guarda con el número del chat y se borra automáticamente al bloquear el bot.",
   "ch_link": "Enlace de la recitación"
  },
  "fa": {
@@ -673,7 +673,7 @@
   "w_send": "همین حالا بفرست",
   "w_khatm": "کل مصحف را با این قاری به پایان رساندید. ورد بعدی شما از سوره فاتحه آغاز می‌شود.",
   "w_private": "ورد روزانه فقط در گفتگوی خصوصی با ربات در دسترس است.",
-  "privacy": "بدون تبلیغات و بدون حساب کاربری. ربات پیام‌ها و جستجوهای شما را ذخیره نمی‌کند و فقط مجموع درخواست‌های روزانه را، بدون ارتباط با هیچ‌کس، می‌شمارد. اگر ورد روزانه را فعال کنید، شماره گفتگو، زبان شما، قاری، ساعت و جایگاه شما در مصحف ذخیره می‌شود و با توقف آن یا مسدود کردن ربات، همه آن‌ها حذف می‌شوند.",
+  "privacy": "بدون تبلیغات و بدون حساب کاربری. ربات پیام‌ها و جستجوهای شما را ذخیره نمی‌کند و فقط مجموع درخواست‌های روزانه را، بدون ارتباط با هیچ‌کس، می‌شمارد. اگر ورد روزانه را فعال کنید، شماره گفتگو، زبان شما، قاری، ساعت و جایگاه شما در مصحف ذخیره می‌شود و با توقف آن یا مسدود کردن ربات، همه آن‌ها به‌طور خودکار حذف می‌شوند.",
   "about": "تلاوت‌های قرآن از مصحف‌های مرتّل و نماز تراویح مسجدالنبی: سوره، قاری یا آیه‌ای را درخواست کنید، یا ورد روزانه خود را فعال کنید. رایگان و بدون تبلیغات.",
   "about_short": "تلاوت‌های قرآن بر اساس سوره یا قاری، و ورد روزانه. رایگان و بدون تبلیغات.",
   "c_start": "شروع",
@@ -699,8 +699,8 @@
   "ch_sent": "سوره در کانال منتشر شد.",
   "ch_fail": "انتشار سوره در «{c}» ممکن نشد. در نوبت بعدی دوباره تلاش می‌کنیم.",
   "ch_cap": "سورهٔ {s}\n\nقاری: {r}\nتعداد آیات: {n}\nمدت: {d}",
-  "ch_priv": "اگر انتشار در کانالتان را فعال کنید، شناسه و نام کانال، شمارهٔ گفتگوی شما و تنظیمات انتشار ذخیره می‌شود. با توقف انتشار یا حذف ربات از کانال، همه پاک می‌شوند.",
-  "lang_priv": "اگر زبانی را از فهرست زبان‌ها انتخاب کنید، انتخاب شما همراه شماره گفتگو ذخیره می‌شود و با مسدود کردن ربات حذف می‌شود.",
+  "ch_priv": "اگر انتشار در کانالتان را فعال کنید، شناسه و نام کانال، شمارهٔ گفتگوی شما و تنظیمات انتشار ذخیره می‌شود. با توقف انتشار یا حذف ربات از کانال، همه به‌طور خودکار پاک می‌شوند.",
+  "lang_priv": "اگر زبانی را از فهرست زبان‌ها انتخاب کنید، انتخاب شما همراه شماره گفتگو ذخیره می‌شود و با مسدود کردن ربات به‌طور خودکار حذف می‌شود.",
   "ch_link": "پیوند تلاوت"
  },
  "fr": {
@@ -737,7 +737,7 @@
   "w_send": "Envoyer maintenant",
   "w_khatm": "Vous avez terminé le Mushaf en entier avec ce récitateur. Votre prochaine portion recommence à la sourate Al-Fatihah.",
   "w_private": "La portion quotidienne n'est disponible que dans une conversation privée avec le bot.",
-  "privacy": "Sans publicité ni compte. Le bot n'enregistre ni vos messages ni vos recherches ; il compte seulement le nombre total de demandes par jour, sans les associer à qui que ce soit. Si vous activez la portion quotidienne, le numéro de la conversation, votre langue, le récitateur, l'heure et votre position dans le Mushaf sont enregistrés, et tout est supprimé lorsque vous la désactivez ou bloquez le bot.",
+  "privacy": "Sans publicité ni compte. Le bot n'enregistre ni vos messages ni vos recherches ; il compte seulement le nombre total de demandes par jour, sans les associer à qui que ce soit. Si vous activez la portion quotidienne, le numéro de la conversation, votre langue, le récitateur, l'heure et votre position dans le Mushaf sont enregistrés, et tout est supprimé automatiquement lorsque vous la désactivez ou bloquez le bot.",
   "about": "Récitations coraniques issues de Mushafs récités en entier et des Tarawih de la Mosquée du Prophète : demandez une sourate, un récitateur ou un verset, ou activez votre portion quotidienne. Gratuit et sans publicité.",
   "about_short": "Récitations coraniques par sourate ou par récitateur, et une portion quotidienne. Gratuit et sans publicité.",
   "c_start": "Démarrer",
@@ -763,8 +763,8 @@
   "ch_sent": "La sourate a été publiée dans le canal.",
   "ch_fail": "La sourate n’a pas pu être publiée dans « {c} ». Nous réessaierons à la prochaine heure prévue.",
   "ch_cap": "Sourate {s}\n\nRécitateur : {r}\nNombre de versets : {n}\nDurée : {d}",
-  "ch_priv": "Si vous activez la publication dans votre canal, l’identifiant et le nom du canal, le numéro de votre conversation et les réglages de publication sont enregistrés. Tout est supprimé quand vous arrêtez la publication ou retirez le bot du canal.",
-  "lang_priv": "Si vous choisissez une langue dans la liste des langues, votre choix est enregistré avec le numéro de la conversation et supprimé lorsque vous bloquez le bot.",
+  "ch_priv": "Si vous activez la publication dans votre canal, l’identifiant et le nom du canal, le numéro de votre conversation et les réglages de publication sont enregistrés. Tout est supprimé automatiquement quand vous arrêtez la publication ou retirez le bot du canal.",
+  "lang_priv": "Si vous choisissez une langue dans la liste des langues, votre choix est enregistré avec le numéro de la conversation et supprimé automatiquement lorsque vous bloquez le bot.",
   "ch_link": "Lien de la récitation"
  },
  "ha": {
@@ -801,7 +801,7 @@
   "w_send": "Aiko shi yanzu",
   "w_khatm": "Ka kammala dukan Mushafi tare da wannan mai karatu. Wirdinka na gaba zai fara daga Suratul Fatiha.",
   "w_private": "Wirdi na yau da kullum yana samuwa ne kawai a tattaunawa ta sirri da bot ɗin.",
-  "privacy": "Babu talla, babu asusu. Bot ɗin ba ya adana saƙonninka ko abin da kake nema; yana ƙidaya jimillar buƙatu a kowace rana kawai, ba tare da danganta su da kowa ba. Idan ka kunna wirdi na yau da kullum, za a adana lambar tattaunawar, harshenka, mai karatu, lokaci da inda ka kai a Mushafi, kuma za a goge su duka idan ka kashe shi ko ka toshe bot ɗin.",
+  "privacy": "Babu talla, babu asusu. Bot ɗin ba ya adana saƙonninka ko abin da kake nema; yana ƙidaya jimillar buƙatu a kowace rana kawai, ba tare da danganta su da kowa ba. Idan ka kunna wirdi na yau da kullum, za a adana lambar tattaunawar, harshenka, mai karatu, lokaci da inda ka kai a Mushafi, kuma za a goge su duka ta atomatik idan ka kashe shi ko ka toshe bot ɗin.",
   "about": "Karatun Alƙur'ani daga cikakkun Mushafai da Tarawihi na Masallacin Annabi: nemi sura, ko mai karatu, ko aya, ko ka kunna wirdinka na yau da kullum. Kyauta ne, babu talla.",
   "about_short": "Karatun Alƙur'ani bisa sura ko mai karatu, da wirdi na yau da kullum. Kyauta, babu talla.",
   "c_start": "Farawa",
@@ -827,8 +827,8 @@
   "ch_sent": "An wallafa surar a tashar.",
   "ch_fail": "Ba a iya wallafa surar a “{c}” ba. Za mu sake gwadawa a lokaci na gaba.",
   "ch_cap": "Sura {s}\n\nMai karatu: {r}\nAdadin ayoyi: {n}\nTsawon lokaci: {d}",
-  "ch_priv": "Idan ka kunna wallafawa a tasharka, ana adana lambar tashar da sunanta, lambar hirarka da saitunan wallafawa. Ana goge su duka idan ka dakatar da wallafawa ko ka cire bot ɗin daga tashar.",
-  "lang_priv": "Idan ka zaɓi harshe daga jerin harsuna, ana adana zaɓinka tare da lambar tattaunawar, kuma ana goge shi idan ka toshe bot ɗin.",
+  "ch_priv": "Idan ka kunna wallafawa a tasharka, ana adana lambar tashar da sunanta, lambar hirarka da saitunan wallafawa. Ana goge su duka ta atomatik idan ka dakatar da wallafawa ko ka cire bot ɗin daga tashar.",
+  "lang_priv": "Idan ka zaɓi harshe daga jerin harsuna, ana adana zaɓinka tare da lambar tattaunawar, kuma ana goge shi ta atomatik idan ka toshe bot ɗin.",
   "ch_link": "Mahaɗin karatun"
  },
  "he": {
@@ -865,7 +865,7 @@
   "w_send": "שליחה עכשיו",
   "w_khatm": "סיימתם את המוסחף כולו עם הקורא הזה. הקטע הבא שלכם מתחיל שוב בסורת אל-פאתחה.",
   "w_private": "הקטע היומי זמין רק בצ'אט פרטי עם הבוט.",
-  "privacy": "בלי פרסומות ובלי חשבונות. הבוט לא שומר את ההודעות שלכם או את מה שאתם מחפשים, והוא סופר רק את סך הבקשות ביום, בלי לקשר אותן לאף אחד. אם תפעילו את הקטע היומי, יישמרו מספר הצ'אט, השפה שלכם, הקורא, השעה והמיקום שלכם במוסחף, וכל אלה יימחקו כשתכבו אותו או תחסמו את הבוט.",
+  "privacy": "בלי פרסומות ובלי חשבונות. הבוט לא שומר את ההודעות שלכם או את מה שאתם מחפשים, והוא סופר רק את סך הבקשות ביום, בלי לקשר אותן לאף אחד. אם תפעילו את הקטע היומי, יישמרו מספר הצ'אט, השפה שלכם, הקורא, השעה והמיקום שלכם במוסחף, וכל אלה יימחקו אוטומטית כשתכבו אותו או תחסמו את הבוט.",
   "about": "קריאות קוראן ממוסחפים מלאים ותפילות תראוויח ממסגד הנביא: בקשו סורה, קורא או פסוק, או הפעילו את הקטע היומי שלכם. בחינם וללא פרסומות.",
   "about_short": "קריאות קוראן לפי סורה או קורא, וקטע יומי. בחינם וללא פרסומות.",
   "c_start": "התחלה",
@@ -891,8 +891,8 @@
   "ch_sent": "הסורה פורסמה בערוץ.",
   "ch_fail": "לא ניתן היה לפרסם את הסורה בערוץ \"{c}\". ננסה שוב במועד הבא.",
   "ch_cap": "סורה {s}\n\nקורא: {r}\nמספר הפסוקים: {n}\nמשך: {d}",
-  "ch_priv": "אם תפעילו פרסום בערוץ שלכם, יישמרו מזהה הערוץ ושמו, מספר הצ'אט שלכם והגדרות הפרסום. הכול נמחק כשמפסיקים את הפרסום או מסירים את הבוט מהערוץ.",
-  "lang_priv": "אם תבחרו שפה מרשימת השפות, הבחירה שלכם תישמר עם מספר הצ'אט ותימחק כשתחסמו את הבוט.",
+  "ch_priv": "אם תפעילו פרסום בערוץ שלכם, יישמרו מזהה הערוץ ושמו, מספר הצ'אט שלכם והגדרות הפרסום. הכול נמחק אוטומטית כשמפסיקים את הפרסום או מסירים את הבוט מהערוץ.",
+  "lang_priv": "אם תבחרו שפה מרשימת השפות, הבחירה שלכם תישמר עם מספר הצ'אט ותימחק אוטומטית כשתחסמו את הבוט.",
   "ch_link": "קישור לקריאה"
  },
  "hi": {
@@ -929,7 +929,7 @@
   "w_send": "अभी भेजें",
   "w_khatm": "आपने इस क़ारी के साथ पूरा मुसहफ़ ख़त्म कर लिया है। आपका अगला पाठ फिर से सूरह अल-फ़ातिहा से शुरू होगा।",
   "w_private": "दैनिक पाठ केवल बॉट के साथ निजी चैट में उपलब्ध है।",
-  "privacy": "न विज्ञापन, न अकाउंट। बॉट आपके संदेश या आपकी खोजें सेव नहीं करता; वह केवल हर दिन के कुल अनुरोध गिनता है, किसी व्यक्ति से जोड़े बिना। अगर आप दैनिक पाठ चालू करते हैं, तो चैट नंबर, आपकी भाषा, क़ारी, समय और मुसहफ़ में आपकी जगह सेव किए जाते हैं, और इसे बंद करने या बॉट को ब्लॉक करने पर यह सब मिटा दिया जाता है।",
+  "privacy": "न विज्ञापन, न अकाउंट। बॉट आपके संदेश या आपकी खोजें सेव नहीं करता; वह केवल हर दिन के कुल अनुरोध गिनता है, किसी व्यक्ति से जोड़े बिना। अगर आप दैनिक पाठ चालू करते हैं, तो चैट नंबर, आपकी भाषा, क़ारी, समय और मुसहफ़ में आपकी जगह सेव किए जाते हैं, और इसे बंद करने या बॉट को ब्लॉक करने पर यह सब अपने-आप मिटा दिया जाता है।",
   "about": "पूरे मुसहफ़ों और मस्जिद-ए-नबवी की तरावीह से क़ुरआन की तिलावतें: कोई सूरह, क़ारी या आयत माँगें, या अपना दैनिक पाठ चालू करें। मुफ़्त और बिना विज्ञापन।",
   "about_short": "सूरह या क़ारी के अनुसार क़ुरआन की तिलावतें, और दैनिक पाठ। मुफ़्त और बिना विज्ञापन।",
   "c_start": "शुरू करें",
@@ -955,8 +955,8 @@
   "ch_sent": "सूरह चैनल में पोस्ट हो गई।",
   "ch_fail": "“{c}” में सूरह पोस्ट नहीं हो सकी। हम अगले तय समय पर फिर कोशिश करेंगे।",
   "ch_cap": "सूरह {s}\n\nक़ारी: {r}\nआयतों की संख्या: {n}\nअवधि: {d}",
-  "ch_priv": "अगर आप अपने चैनल में पोस्ट चालू करते हैं, तो चैनल की आईडी और नाम, आपका चैट नंबर और पोस्ट की सेटिंग सहेजी जाती हैं। पोस्ट बंद करने या बॉट को चैनल से हटाने पर सब कुछ मिटा दिया जाता है।",
-  "lang_priv": "अगर आप भाषाओं की सूची से कोई भाषा चुनते हैं, तो आपकी पसंद चैट नंबर के साथ सेव की जाती है और बॉट को ब्लॉक करने पर मिटा दी जाती है।",
+  "ch_priv": "अगर आप अपने चैनल में पोस्ट चालू करते हैं, तो चैनल की आईडी और नाम, आपका चैट नंबर और पोस्ट की सेटिंग सहेजी जाती हैं। पोस्ट बंद करने या बॉट को चैनल से हटाने पर सब कुछ अपने-आप मिटा दिया जाता है।",
+  "lang_priv": "अगर आप भाषाओं की सूची से कोई भाषा चुनते हैं, तो आपकी पसंद चैट नंबर के साथ सेव की जाती है और बॉट को ब्लॉक करने पर अपने-आप मिटा दी जाती है।",
   "ch_link": "तिलावत का लिंक"
  },
  "hr": {
@@ -993,7 +993,7 @@
   "w_send": "Pošalji sada",
   "w_khatm": "Cijeli mushaf je završen s ovim učačem. Tvoj sljedeći dio ponovno počinje od sure Al-Fatiha.",
   "w_private": "Dnevni dio dostupan je samo u privatnom razgovoru s botom.",
-  "privacy": "Bez oglasa i bez korisničkih računa. Bot ne sprema tvoje poruke ni ono što tražiš, nego samo broji ukupne zahtjeve po danu, bez povezivanja s bilo kim. Ako uključiš dnevni dio, pohranjuju se broj razgovora, tvoj jezik, učač, vrijeme i tvoje mjesto u mushafu, a sve se briše kad ga isključiš ili blokiraš bota.",
+  "privacy": "Bez oglasa i bez korisničkih računa. Bot ne sprema tvoje poruke ni ono što tražiš, nego samo broji ukupne zahtjeve po danu, bez povezivanja s bilo kim. Ako uključiš dnevni dio, pohranjuju se broj razgovora, tvoj jezik, učač, vrijeme i tvoje mjesto u mushafu, a sve se automatski briše kad ga isključiš ili blokiraš bota.",
   "about": "Recitacije Kur'ana iz cjelovitih mushafa i s teravija u Poslanikovoj džamiji: zatraži suru, učača ili ajet, ili uključi svoj dnevni dio. Besplatno i bez oglasa.",
   "about_short": "Recitacije Kur'ana po suri ili učaču i dnevni dio. Besplatno i bez oglasa.",
   "c_start": "Početak",
@@ -1019,8 +1019,8 @@
   "ch_sent": "Sura je objavljena na kanalu.",
   "ch_fail": "Suru nije bilo moguće objaviti na „{c}“. Pokušat ćemo ponovno u sljedećem terminu.",
   "ch_cap": "Sura {s}\n\nUčač: {r}\nBroj ajeta: {n}\nTrajanje: {d}",
-  "ch_priv": "Ako uključiš objavljivanje na svom kanalu, spremaju se ID i ime kanala, broj tvog razgovora i postavke objavljivanja. Sve se briše kad zaustaviš objavljivanje ili ukloniš bota s kanala.",
-  "lang_priv": "Ako odabereš jezik s popisa jezika, tvoj se odabir pohranjuje uz broj razgovora i briše kad blokiraš bota.",
+  "ch_priv": "Ako uključiš objavljivanje na svom kanalu, spremaju se ID i ime kanala, broj tvog razgovora i postavke objavljivanja. Sve se automatski briše kad zaustaviš objavljivanje ili ukloniš bota s kanala.",
+  "lang_priv": "Ako odabereš jezik s popisa jezika, tvoj se odabir pohranjuje uz broj razgovora i automatski briše kad blokiraš bota.",
   "ch_link": "Poveznica na recitaciju"
  },
  "id": {
@@ -1057,7 +1057,7 @@
   "w_send": "Kirim sekarang",
   "w_khatm": "Anda telah mengkhatamkan seluruh Mushaf bersama qari ini. Bacaan Anda berikutnya dimulai lagi dari Surah Al-Fatihah.",
   "w_private": "Bacaan harian hanya tersedia di obrolan pribadi dengan bot.",
-  "privacy": "Tanpa iklan dan tanpa akun. Bot tidak menyimpan pesan Anda atau apa yang Anda cari; bot hanya menghitung total permintaan per hari tanpa dikaitkan dengan siapa pun. Jika Anda mengaktifkan bacaan harian, nomor obrolan, bahasa Anda, qari, waktu, dan posisi Anda di Mushaf akan disimpan, dan semuanya dihapus saat Anda menonaktifkannya atau memblokir bot.",
+  "privacy": "Tanpa iklan dan tanpa akun. Bot tidak menyimpan pesan Anda atau apa yang Anda cari; bot hanya menghitung total permintaan per hari tanpa dikaitkan dengan siapa pun. Jika Anda mengaktifkan bacaan harian, nomor obrolan, bahasa Anda, qari, waktu, dan posisi Anda di Mushaf akan disimpan, dan semuanya otomatis dihapus saat Anda menonaktifkannya atau memblokir bot.",
   "about": "Tilawah Al-Qur'an dari Mushaf murattal lengkap dan Tarawih di Masjid Nabawi: minta surah, qari, atau ayat, atau aktifkan bacaan harian Anda. Gratis dan tanpa iklan.",
   "about_short": "Tilawah Al-Qur'an berdasarkan surah atau qari, dan bacaan harian. Gratis, tanpa iklan.",
   "c_start": "Mulai",
@@ -1083,8 +1083,8 @@
   "ch_sent": "Surah telah diposting di kanal.",
   "ch_fail": "Surah tidak dapat diposting di “{c}”. Kami akan mencoba lagi pada jadwal berikutnya.",
   "ch_cap": "Surah {s}\n\nQari: {r}\nJumlah ayat: {n}\nDurasi: {d}",
-  "ch_priv": "Jika Anda mengaktifkan posting di kanal Anda, ID dan nama kanal, nomor obrolan Anda, dan pengaturan posting disimpan. Semuanya dihapus saat Anda menghentikan posting atau mengeluarkan bot dari kanal.",
-  "lang_priv": "Jika Anda memilih bahasa dari daftar bahasa, pilihan Anda disimpan bersama nomor obrolan dan dihapus saat Anda memblokir bot.",
+  "ch_priv": "Jika Anda mengaktifkan posting di kanal Anda, ID dan nama kanal, nomor obrolan Anda, dan pengaturan posting disimpan. Semuanya otomatis dihapus saat Anda menghentikan posting atau mengeluarkan bot dari kanal.",
+  "lang_priv": "Jika Anda memilih bahasa dari daftar bahasa, pilihan Anda disimpan bersama nomor obrolan dan otomatis dihapus saat Anda memblokir bot.",
   "ch_link": "Tautan tilawah"
  },
  "it": {
@@ -1121,7 +1121,7 @@
   "w_send": "Inviala ora",
   "w_khatm": "Hai completato l'intero Mushaf con questo recitatore. La tua prossima lettura riparte dalla sura Al-Fatihah.",
   "w_private": "La lettura quotidiana è disponibile solo nella chat privata con il bot.",
-  "privacy": "Niente pubblicità e niente account. Il bot non salva i tuoi messaggi né ciò che cerchi; conta solo il totale delle richieste giornaliere, senza collegarle a nessuno. Se attivi la lettura quotidiana, vengono salvati il numero della chat, la tua lingua, il recitatore, l'orario e il punto in cui sei arrivato nel Mushaf; tutto viene eliminato quando la disattivi o blocchi il bot.",
+  "privacy": "Niente pubblicità e niente account. Il bot non salva i tuoi messaggi né ciò che cerchi; conta solo il totale delle richieste giornaliere, senza collegarle a nessuno. Se attivi la lettura quotidiana, vengono salvati il numero della chat, la tua lingua, il recitatore, l'orario e il punto in cui sei arrivato nel Mushaf; tutto viene eliminato automaticamente quando la disattivi o blocchi il bot.",
   "about": "Recitazioni coraniche dei Mushaf completi e Tarawih della Moschea del Profeta: chiedi una sura, un recitatore o un versetto, oppure attiva la tua lettura quotidiana. Gratuito e senza pubblicità.",
   "about_short": "Recitazioni coraniche per sura o recitatore e lettura quotidiana. Gratuito e senza pubblicità.",
   "c_start": "Inizio",
@@ -1147,8 +1147,8 @@
   "ch_sent": "La sura è stata pubblicata nel canale.",
   "ch_fail": "Non è stato possibile pubblicare la sura in «{c}». Riproveremo al prossimo orario previsto.",
   "ch_cap": "Sura {s}\n\nRecitatore: {r}\nNumero di versetti: {n}\nDurata: {d}",
-  "ch_priv": "Se attivi la pubblicazione nel tuo canale, vengono conservati l’ID e il nome del canale, il numero della tua chat e le impostazioni di pubblicazione. Tutto viene eliminato quando interrompi la pubblicazione o rimuovi il bot dal canale.",
-  "lang_priv": "Se scegli una lingua dall'elenco delle lingue, la tua scelta viene salvata con il numero della chat ed eliminata quando blocchi il bot.",
+  "ch_priv": "Se attivi la pubblicazione nel tuo canale, vengono conservati l’ID e il nome del canale, il numero della tua chat e le impostazioni di pubblicazione. Tutto viene eliminato automaticamente quando interrompi la pubblicazione o rimuovi il bot dal canale.",
+  "lang_priv": "Se scegli una lingua dall'elenco delle lingue, la tua scelta viene salvata con il numero della chat ed eliminata automaticamente quando blocchi il bot.",
   "ch_link": "Link della recitazione"
  },
  "ja": {
@@ -1185,7 +1185,7 @@
   "w_send": "今すぐ送信",
   "w_khatm": "この読誦者でムスハフ全体を完了しました。次の読誦はスーラ・アル=ファーティハから再び始まります。",
   "w_private": "毎日の読誦はボットとの個人チャットでのみ利用できます。",
-  "privacy": "広告もアカウントもありません。ボットはメッセージや検索内容を保存せず、1日あたりのリクエスト総数を誰とも紐づけずに数えるだけです。毎日の読誦をオンにすると、チャット番号、言語、読誦者、時刻、ムスハフ内の現在位置が保存され、停止するかボットをブロックするとすべて削除されます。",
+  "privacy": "広告もアカウントもありません。ボットはメッセージや検索内容を保存せず、1日あたりのリクエスト総数を誰とも紐づけずに数えるだけです。毎日の読誦をオンにすると、チャット番号、言語、読誦者、時刻、ムスハフ内の現在位置が保存され、停止するかボットをブロックするとすべて自動的に削除されます。",
   "about": "ムスハフ全編の読誦と預言者モスクのタラーウィーフを収録。スーラ、読誦者、節を指定して聴いたり、毎日の読誦をオンにしたりできます。無料・広告なし。",
   "about_short": "スーラ別・読誦者別のクルアーン読誦と毎日の読誦。無料・広告なし。",
   "c_start": "はじめる",
@@ -1211,8 +1211,8 @@
   "ch_sent": "スーラをチャンネルに投稿しました。",
   "ch_fail": "「{c}」にスーラを投稿できませんでした。次の予定時刻にもう一度試します。",
   "ch_cap": "スーラ {s}\n\n読誦者：{r}\n節の数：{n}\n長さ：{d}",
-  "ch_priv": "チャンネルへの投稿をオンにすると、チャンネルのIDと名前、あなたのチャット番号、投稿の設定が保存されます。投稿を停止するか、ボットをチャンネルから削除すると、すべて削除されます。",
-  "lang_priv": "言語の一覧から言語を選ぶと、その選択がチャット番号とともに保存され、ボットをブロックすると削除されます。",
+  "ch_priv": "チャンネルへの投稿をオンにすると、チャンネルのIDと名前、あなたのチャット番号、投稿の設定が保存されます。投稿を停止するか、ボットをチャンネルから削除すると、すべて自動的に削除されます。",
+  "lang_priv": "言語の一覧から言語を選ぶと、その選択がチャット番号とともに保存され、ボットをブロックすると自動的に削除されます。",
   "ch_link": "読誦のリンク"
  },
  "kk": {
@@ -1249,7 +1249,7 @@
   "w_send": "Қазір жіберу",
   "w_khatm": "Осы қаримен бүкіл Мұсхафты толық аяқтадыңыз. Келесі үлесіңіз Әл-Фатиха сүресінен басталады.",
   "w_private": "Күнделікті үлес тек ботпен жеке чатта қолжетімді.",
-  "privacy": "Жарнама да, тіркелгі де жоқ. Бот сіздің хабарламаларыңызды да, іздегеніңізді де сақтамайды, тек күніне жалпы сұраулар санын ешкімге байланыстырмай есептейді. Күнделікті үлесті қоссаңыз, чат нөмірі, тіліңіз, қари, уақыт және Мұсхафтағы орныңыз сақталады, оны өшіргенде немесе ботты бұғаттағанда бәрі жойылады.",
+  "privacy": "Жарнама да, тіркелгі де жоқ. Бот сіздің хабарламаларыңызды да, іздегеніңізді де сақтамайды, тек күніне жалпы сұраулар санын ешкімге байланыстырмай есептейді. Күнделікті үлесті қоссаңыз, чат нөмірі, тіліңіз, қари, уақыт және Мұсхафтағы орныңыз сақталады, оны өшіргенде немесе ботты бұғаттағанда бәрі автоматты түрде жойылады.",
   "about": "Толық Мұсхафтардан Құран қырағаттары мен Пайғамбар мешітіндегі Тарауих: сүрені, қариді немесе аятты сұраңыз не күнделікті үлесіңізді қосыңыз. Тегін, жарнамасыз.",
   "about_short": "Сүре немесе қари бойынша Құран қырағаттары және күнделікті үлес. Тегін, жарнамасыз.",
   "c_start": "Бастау",
@@ -1275,8 +1275,8 @@
   "ch_sent": "Сүре арнада жарияланды.",
   "ch_fail": "Сүрені «{c}» арнасында жариялау мүмкін болмады. Келесі уақытта қайталап көреміз.",
   "ch_cap": "{s} сүресі\n\nҚари: {r}\nАят саны: {n}\nҰзақтығы: {d}",
-  "ch_priv": "Арнаңызда жариялауды қоссаңыз, арнаның идентификаторы мен атауы, чатыңыздың нөмірі және жариялау баптаулары сақталады. Жариялауды тоқтатқанда немесе ботты арнадан шығарғанда бәрі жойылады.",
-  "lang_priv": "Тілдер тізімінен тіл таңдасаңыз, таңдауыңыз чат нөмірімен бірге сақталады және ботты бұғаттағанда жойылады.",
+  "ch_priv": "Арнаңызда жариялауды қоссаңыз, арнаның идентификаторы мен атауы, чатыңыздың нөмірі және жариялау баптаулары сақталады. Жариялауды тоқтатқанда немесе ботты арнадан шығарғанда бәрі автоматты түрде жойылады.",
+  "lang_priv": "Тілдер тізімінен тіл таңдасаңыз, таңдауыңыз чат нөмірімен бірге сақталады және ботты бұғаттағанда автоматты түрде жойылады.",
   "ch_link": "Қырағат сілтемесі"
  },
  "ko": {
@@ -1313,7 +1313,7 @@
   "w_send": "지금 보내기",
   "w_khatm": "이 낭송자와 함께 무스하프 전체를 완료했습니다. 다음 분량은 수라 알파티하부터 다시 시작합니다.",
   "w_private": "일일 분량은 봇과의 개인 채팅에서만 이용할 수 있습니다.",
-  "privacy": "광고도 계정도 없습니다. 봇은 메시지나 검색 내용을 저장하지 않으며, 누구와도 연결하지 않고 하루 전체 요청 수만 집계합니다. 일일 분량을 켜면 채팅 번호, 언어, 낭송자, 시간, 무스하프에서의 위치가 저장되며, 기능을 끄거나 봇을 차단하면 모두 삭제됩니다.",
+  "privacy": "광고도 계정도 없습니다. 봇은 메시지나 검색 내용을 저장하지 않으며, 누구와도 연결하지 않고 하루 전체 요청 수만 집계합니다. 일일 분량을 켜면 채팅 번호, 언어, 낭송자, 시간, 무스하프에서의 위치가 저장되며, 기능을 끄거나 봇을 차단하면 모두 자동으로 삭제됩니다.",
   "about": "무스하프 전체 낭송과 예언자 모스크의 타라위흐 꾸란 낭송: 수라, 낭송자 또는 구절을 요청하거나 일일 분량을 켜세요. 무료이며 광고가 없습니다.",
   "about_short": "수라별·낭송자별 꾸란 낭송과 일일 분량. 무료, 광고 없음.",
   "c_start": "시작",
@@ -1339,8 +1339,8 @@
   "ch_sent": "수라가 채널에 게시되었습니다.",
   "ch_fail": "‘{c}’에 수라를 게시하지 못했습니다. 다음 예정 시간에 다시 시도합니다.",
   "ch_cap": "수라 {s}\n\n낭송자: {r}\n절 수: {n}\n길이: {d}",
-  "ch_priv": "채널 게시를 켜면 채널 ID와 이름, 내 채팅 번호, 게시 설정이 저장됩니다. 게시를 중지하거나 채널에서 봇을 제거하면 모두 삭제됩니다.",
-  "lang_priv": "언어 목록에서 언어를 선택하면 선택한 언어가 채팅 번호와 함께 저장되며, 봇을 차단하면 삭제됩니다.",
+  "ch_priv": "채널 게시를 켜면 채널 ID와 이름, 내 채팅 번호, 게시 설정이 저장됩니다. 게시를 중지하거나 채널에서 봇을 제거하면 모두 자동으로 삭제됩니다.",
+  "lang_priv": "언어 목록에서 언어를 선택하면 선택한 언어가 채팅 번호와 함께 저장되며, 봇을 차단하면 자동으로 삭제됩니다.",
   "ch_link": "낭송 링크"
  },
  "mk": {
@@ -1377,7 +1377,7 @@
   "w_send": "Испрати сега",
   "w_khatm": "Го завршивте целиот Мусхаф со овој рецитатор. Вашиот следен дел започнува од сурата Ал-Фатиха.",
   "w_private": "Дневниот дел е достапен само во приватен разговор со ботот.",
-  "privacy": "Без реклами и без сметки. Ботот не ги зачувува вашите пораки ниту она што го барате; ги брои само вкупните барања на ден, без поврзување со кого било. Ако го вклучите дневниот дел, се зачувуваат бројот на разговорот, вашиот јазик, рецитаторот, времето и вашето место во Мусхафот, и сè се брише кога ќе го исклучите или ќе го блокирате ботот.",
+  "privacy": "Без реклами и без сметки. Ботот не ги зачувува вашите пораки ниту она што го барате; ги брои само вкупните барања на ден, без поврзување со кого било. Ако го вклучите дневниот дел, се зачувуваат бројот на разговорот, вашиот јазик, рецитаторот, времето и вашето место во Мусхафот, и сè автоматски се брише кога ќе го исклучите или ќе го блокирате ботот.",
   "about": "Рецитации на Куранот од целосни Мусхафи и Теравих од Пејгамберовата џамија: побарајте сура, рецитатор или ајет, или вклучете го вашиот дневен дел. Бесплатно и без реклами.",
   "about_short": "Рецитации на Куранот по сура или рецитатор и дневен дел. Бесплатно, без реклами.",
   "c_start": "Почеток",
@@ -1403,8 +1403,8 @@
   "ch_sent": "Сурата е објавена на каналот.",
   "ch_fail": "Сурата не можеше да се објави на „{c}“. Ќе се обидеме повторно во следниот термин.",
   "ch_cap": "Сура {s}\n\nРецитатор: {r}\nБрој на ајети: {n}\nВреметраење: {d}",
-  "ch_priv": "Ако го вклучите објавувањето на вашиот канал, се чуваат идентификаторот и името на каналот, бројот на вашиот разговор и поставките за објавување. Сѐ се брише кога ќе го запрете објавувањето или ќе го отстраните ботот од каналот.",
-  "lang_priv": "Ако изберете јазик од списокот со јазици, вашиот избор се зачувува со бројот на разговорот и се брише кога ќе го блокирате ботот.",
+  "ch_priv": "Ако го вклучите објавувањето на вашиот канал, се чуваат идентификаторот и името на каналот, бројот на вашиот разговор и поставките за објавување. Сѐ автоматски се брише кога ќе го запрете објавувањето или ќе го отстраните ботот од каналот.",
+  "lang_priv": "Ако изберете јазик од списокот со јазици, вашиот избор се зачувува со бројот на разговорот и автоматски се брише кога ќе го блокирате ботот.",
   "ch_link": "Линк до рецитацијата"
  },
  "ml": {
@@ -1440,7 +1440,7 @@
   "w_send": "ഇപ്പോൾ അയയ്ക്കുക",
   "w_khatm": "ഈ ഖാരിഇനോടൊപ്പം നിങ്ങൾ മുസ്ഹഫ് മുഴുവൻ പൂർത്തിയാക്കി. നിങ്ങളുടെ അടുത്ത ഭാഗം സൂറത്തുൽ ഫാതിഹയിൽ നിന്ന് വീണ്ടും തുടങ്ങും.",
   "w_private": "ദൈനംദിന ഭാഗം ബോട്ടുമായുള്ള സ്വകാര്യ ചാറ്റിൽ മാത്രമേ ലഭ്യമാകൂ.",
-  "privacy": "പരസ്യങ്ങളില്ല, അക്കൗണ്ടുകളില്ല. ബോട്ട് നിങ്ങളുടെ സന്ദേശങ്ങളോ നിങ്ങൾ തിരയുന്നതോ സൂക്ഷിക്കുന്നില്ല; ഓരോ ദിവസത്തെയും ആകെ അഭ്യർത്ഥനകളുടെ എണ്ണം മാത്രം കണക്കാക്കുന്നു, ആരുമായും ബന്ധിപ്പിക്കാതെ. ദൈനംദിന ഭാഗം ഓണാക്കിയാൽ ചാറ്റ് നമ്പർ, നിങ്ങളുടെ ഭാഷ, ഖാരിഅ്, സമയം, മുസ്ഹഫിലെ നിങ്ങളുടെ സ്ഥാനം എന്നിവ സൂക്ഷിക്കും; അത് ഓഫാക്കുമ്പോഴോ ബോട്ടിനെ ബ്ലോക്ക് ചെയ്യുമ്പോഴോ ഇവയെല്ലാം ഇല്ലാതാക്കും.",
+  "privacy": "പരസ്യങ്ങളില്ല, അക്കൗണ്ടുകളില്ല. ബോട്ട് നിങ്ങളുടെ സന്ദേശങ്ങളോ നിങ്ങൾ തിരയുന്നതോ സൂക്ഷിക്കുന്നില്ല; ഓരോ ദിവസത്തെയും ആകെ അഭ്യർത്ഥനകളുടെ എണ്ണം മാത്രം കണക്കാക്കുന്നു, ആരുമായും ബന്ധിപ്പിക്കാതെ. ദൈനംദിന ഭാഗം ഓണാക്കിയാൽ ചാറ്റ് നമ്പർ, നിങ്ങളുടെ ഭാഷ, ഖാരിഅ്, സമയം, മുസ്ഹഫിലെ നിങ്ങളുടെ സ്ഥാനം എന്നിവ സൂക്ഷിക്കും; അത് ഓഫാക്കുമ്പോഴോ ബോട്ടിനെ ബ്ലോക്ക് ചെയ്യുമ്പോഴോ ഇവയെല്ലാം സ്വയമേവ ഇല്ലാതാക്കും.",
   "about": "പൂർണ്ണ മുസ്ഹഫ് പാരായണങ്ങളിൽ നിന്നും മസ്ജിദുന്നബവിയിലെ തറാവീഹിൽ നിന്നുമുള്ള ഖുർആൻ പാരായണങ്ങൾ: ഒരു സൂറയോ ഖാരിഇനെയോ ആയത്തോ ആവശ്യപ്പെടുക, അല്ലെങ്കിൽ ദൈനംദിന ഭാഗം ഓണാക്കുക. സൗജന്യം, പരസ്യങ്ങളില്ല.",
   "about_short": "സൂറ അല്ലെങ്കിൽ ഖാരിഅ് അനുസരിച്ച് ഖുർആൻ പാരായണങ്ങൾ, ഒപ്പം ദൈനംദിന ഭാഗവും. സൗജന്യം, പരസ്യങ്ങളില്ല.",
   "c_start": "തുടക്കം",
@@ -1467,8 +1467,8 @@
   "ch_sent": "സൂറ ചാനലിൽ പോസ്റ്റ് ചെയ്തു.",
   "ch_fail": "“{c}” എന്നതിൽ സൂറ പോസ്റ്റ് ചെയ്യാനായില്ല. അടുത്ത നിശ്ചിത സമയത്ത് വീണ്ടും ശ്രമിക്കും.",
   "ch_cap": "സൂറ {s}\n\nഖാരിഅ്: {r}\nആയത്തുകളുടെ എണ്ണം: {n}\nദൈർഘ്യം: {d}",
-  "ch_priv": "നിങ്ങളുടെ ചാനലിൽ പോസ്റ്റിംഗ് ഓണാക്കിയാൽ ചാനലിന്റെ ഐഡിയും പേരും, നിങ്ങളുടെ ചാറ്റ് നമ്പറും, പോസ്റ്റിംഗ് ക്രമീകരണങ്ങളും സൂക്ഷിക്കും. പോസ്റ്റിംഗ് നിർത്തുമ്പോഴോ ബോട്ടിനെ ചാനലിൽ നിന്ന് നീക്കുമ്പോഴോ അവയെല്ലാം മായ്ക്കപ്പെടും.",
-  "lang_priv": "ഭാഷകളുടെ പട്ടികയിൽ നിന്ന് ഒരു ഭാഷ തിരഞ്ഞെടുത്താൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ചാറ്റ് നമ്പറിനൊപ്പം സൂക്ഷിക്കും; ബോട്ടിനെ ബ്ലോക്ക് ചെയ്യുമ്പോൾ അത് ഇല്ലാതാക്കും.",
+  "ch_priv": "നിങ്ങളുടെ ചാനലിൽ പോസ്റ്റിംഗ് ഓണാക്കിയാൽ ചാനലിന്റെ ഐഡിയും പേരും, നിങ്ങളുടെ ചാറ്റ് നമ്പറും, പോസ്റ്റിംഗ് ക്രമീകരണങ്ങളും സൂക്ഷിക്കും. പോസ്റ്റിംഗ് നിർത്തുമ്പോഴോ ബോട്ടിനെ ചാനലിൽ നിന്ന് നീക്കുമ്പോഴോ അവയെല്ലാം സ്വയമേവ മായ്ക്കപ്പെടും.",
+  "lang_priv": "ഭാഷകളുടെ പട്ടികയിൽ നിന്ന് ഒരു ഭാഷ തിരഞ്ഞെടുത്താൽ നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ചാറ്റ് നമ്പറിനൊപ്പം സൂക്ഷിക്കും; ബോട്ടിനെ ബ്ലോക്ക് ചെയ്യുമ്പോൾ അത് സ്വയമേവ ഇല്ലാതാക്കും.",
   "ch_link": "പാരായണത്തിന്റെ ലിങ്ക്"
  },
  "ms": {
@@ -1505,7 +1505,7 @@
   "w_send": "Hantar sekarang",
   "w_khatm": "Anda telah mengkhatamkan seluruh Mushaf bersama qari ini. Bacaan anda seterusnya bermula semula dari Surah Al-Fatihah.",
   "w_private": "Bacaan harian hanya tersedia dalam sembang peribadi dengan bot.",
-  "privacy": "Tiada iklan dan tiada akaun. Bot ini tidak menyimpan mesej anda atau apa yang anda cari; ia hanya mengira jumlah permintaan sehari tanpa dikaitkan dengan sesiapa. Jika anda mengaktifkan bacaan harian, nombor sembang, bahasa anda, qari, masa dan kedudukan anda dalam Mushaf akan disimpan, dan semuanya dipadam apabila anda menghentikannya atau menyekat bot.",
+  "privacy": "Tiada iklan dan tiada akaun. Bot ini tidak menyimpan mesej anda atau apa yang anda cari; ia hanya mengira jumlah permintaan sehari tanpa dikaitkan dengan sesiapa. Jika anda mengaktifkan bacaan harian, nombor sembang, bahasa anda, qari, masa dan kedudukan anda dalam Mushaf akan disimpan, dan semuanya dipadam secara automatik apabila anda menghentikannya atau menyekat bot.",
   "about": "Tilawah al-Quran daripada mushaf murattal lengkap dan Tarawih di Masjid Nabawi: minta surah, qari atau ayat, atau aktifkan bacaan harian anda. Percuma dan tanpa iklan.",
   "about_short": "Tilawah al-Quran mengikut surah atau qari, serta bacaan harian. Percuma dan tanpa iklan.",
   "c_start": "Mula",
@@ -1531,8 +1531,8 @@
   "ch_sent": "Surah telah disiarkan di saluran.",
   "ch_fail": "Surah tidak dapat disiarkan di “{c}”. Kami akan cuba lagi pada waktu yang seterusnya.",
   "ch_cap": "Surah {s}\n\nQari: {r}\nBilangan ayat: {n}\nTempoh: {d}",
-  "ch_priv": "Jika anda menghidupkan siaran di saluran anda, ID dan nama saluran, nombor sembang anda dan tetapan siaran disimpan. Semuanya dipadam apabila anda menghentikan siaran atau mengeluarkan bot daripada saluran.",
-  "lang_priv": "Jika anda memilih bahasa daripada senarai bahasa, pilihan anda disimpan bersama nombor sembang dan dipadam apabila anda menyekat bot.",
+  "ch_priv": "Jika anda menghidupkan siaran di saluran anda, ID dan nama saluran, nombor sembang anda dan tetapan siaran disimpan. Semuanya dipadam secara automatik apabila anda menghentikan siaran atau mengeluarkan bot daripada saluran.",
+  "lang_priv": "Jika anda memilih bahasa daripada senarai bahasa, pilihan anda disimpan bersama nombor sembang dan dipadam secara automatik apabila anda menyekat bot.",
   "ch_link": "Pautan tilawah"
  },
  "nl": {
@@ -1569,7 +1569,7 @@
   "w_send": "Nu versturen",
   "w_khatm": "Je hebt de hele Mushaf voltooid met deze reciteur. Je volgende gedeelte begint weer bij soera Al-Fatiha.",
   "w_private": "Het dagelijkse gedeelte is alleen beschikbaar in een privéchat met de bot.",
-  "privacy": "Geen advertenties en geen accounts. De bot slaat je berichten en zoekopdrachten niet op; hij telt alleen het totale aantal verzoeken per dag, zonder koppeling aan wie dan ook. Als je het dagelijkse gedeelte aanzet, worden het chatnummer, je taal, de reciteur, het tijdstip en je plek in de Mushaf opgeslagen. Alles wordt verwijderd zodra je het uitzet of de bot blokkeert.",
+  "privacy": "Geen advertenties en geen accounts. De bot slaat je berichten en zoekopdrachten niet op; hij telt alleen het totale aantal verzoeken per dag, zonder koppeling aan wie dan ook. Als je het dagelijkse gedeelte aanzet, worden het chatnummer, je taal, de reciteur, het tijdstip en je plek in de Mushaf opgeslagen. Alles wordt automatisch verwijderd zodra je het uitzet of de bot blokkeert.",
   "about": "Koranrecitaties uit volledige Mushafs en Tarawih uit de Moskee van de Profeet: vraag om een soera, een reciteur of een vers, of zet je dagelijkse gedeelte aan. Gratis en zonder advertenties.",
   "about_short": "Koranrecitaties per soera of reciteur, en een dagelijks gedeelte. Gratis, zonder advertenties.",
   "c_start": "Start",
@@ -1595,8 +1595,8 @@
   "ch_sent": "De soera is in het kanaal geplaatst.",
   "ch_fail": "De soera kon niet in ‘{c}’ worden geplaatst. We proberen het op het volgende tijdstip opnieuw.",
   "ch_cap": "Soera {s}\n\nReciteur: {r}\nAantal verzen: {n}\nDuur: {d}",
-  "ch_priv": "Als je plaatsen in je kanaal aanzet, worden de ID en naam van het kanaal, je chatnummer en de instellingen bewaard. Alles wordt verwijderd als je stopt met plaatsen of de bot uit het kanaal haalt.",
-  "lang_priv": "Als je een taal kiest uit de talenlijst, wordt je keuze met het chatnummer bewaard en verwijderd zodra je de bot blokkeert.",
+  "ch_priv": "Als je plaatsen in je kanaal aanzet, worden de ID en naam van het kanaal, je chatnummer en de instellingen bewaard. Alles wordt automatisch verwijderd als je stopt met plaatsen of de bot uit het kanaal haalt.",
+  "lang_priv": "Als je een taal kiest uit de talenlijst, wordt je keuze met het chatnummer bewaard en automatisch verwijderd zodra je de bot blokkeert.",
   "ch_link": "Link naar de recitatie"
  },
  "ps": {
@@ -1633,7 +1633,7 @@
   "w_send": "اوس یې راولېږئ",
   "w_khatm": "تاسو له دې قاري سره ټول مصحف بشپړ کړ. راتلونکی ورد مو بیا له فاتحه سورت څخه پیلېږي.",
   "w_private": "ورځنی ورد یوازې له بوټ سره په شخصي خبرو اترو کې شته.",
-  "privacy": "نه اعلانونه، نه حسابونه. بوټ ستاسو پیغامونه او لټونې نه ساتي، او یوازې د ورځې د غوښتنو ټوله شمېره شمېري، پرته له دې چې له چا سره وتړل شي. که ورځنی ورد فعال کړئ، د خبرو اترو شمېره، ستاسو ژبه، قاري، وخت او په مصحف کې ستاسو ځای ساتل کېږي، او د ورد د بندولو یا د بوټ د بلاک کولو پر مهال ټول پاکېږي.",
+  "privacy": "نه اعلانونه، نه حسابونه. بوټ ستاسو پیغامونه او لټونې نه ساتي، او یوازې د ورځې د غوښتنو ټوله شمېره شمېري، پرته له دې چې له چا سره وتړل شي. که ورځنی ورد فعال کړئ، د خبرو اترو شمېره، ستاسو ژبه، قاري، وخت او په مصحف کې ستاسو ځای ساتل کېږي، او د ورد د بندولو یا د بوټ د بلاک کولو پر مهال ټول په اتومات ډول پاکېږي.",
   "about": "د بشپړو ترتیل شویو مصحفونو او د مسجد نبوي د تراویحو قرآني تلاوتونه: سورت، قاري یا آیت وغواړئ، یا خپل ورځنی ورد فعال کړئ. وړیا او بې اعلانه.",
   "about_short": "د سورت یا قاري له مخې قرآني تلاوتونه، او ورځنی ورد. وړیا او بې اعلانه.",
   "c_start": "پیل",
@@ -1659,8 +1659,8 @@
   "ch_sent": "سورت په چینل کې خپور شو.",
   "ch_fail": "په «{c}» کې د سورت خپرول ونه شول. په راتلونکي ټاکلي وخت کې به بیا هڅه وکړو.",
   "ch_cap": "د {s} سورت\n\nقاري: {r}\nد آیتونو شمېر: {n}\nموده: {d}",
-  "ch_priv": "که په خپل چینل کې خپرول فعال کړئ، د چینل پېژند او نوم، ستاسو د خبرو اترو شمېره او د خپرولو تنظیمات ساتل کېږي. کله چې خپرول ودروئ یا بوټ له چینل څخه وباسئ، ټول ړنګېږي.",
-  "lang_priv": "که د ژبو له لېست څخه ژبه وټاکئ، ستاسو ټاکنه د خبرو اترو له شمېرې سره ساتل کېږي او د بوټ د بلاک کولو پر مهال پاکېږي.",
+  "ch_priv": "که په خپل چینل کې خپرول فعال کړئ، د چینل پېژند او نوم، ستاسو د خبرو اترو شمېره او د خپرولو تنظیمات ساتل کېږي. کله چې خپرول ودروئ یا بوټ له چینل څخه وباسئ، ټول په اتومات ډول ړنګېږي.",
+  "lang_priv": "که د ژبو له لېست څخه ژبه وټاکئ، ستاسو ټاکنه د خبرو اترو له شمېرې سره ساتل کېږي او د بوټ د بلاک کولو پر مهال په اتومات ډول پاکېږي.",
   "ch_link": "د تلاوت لینک"
  },
  "pt": {
@@ -1697,7 +1697,7 @@
   "w_send": "Enviar agora",
   "w_khatm": "Você concluiu o Mushaf inteiro com este recitador. Sua próxima leitura começa novamente pela Surata Al-Fatiha.",
   "w_private": "A leitura diária está disponível apenas na conversa privada com o bot.",
-  "privacy": "Sem anúncios e sem contas. O bot não guarda suas mensagens nem o que você pesquisa; apenas conta o total de pedidos por dia, sem vinculá-los a ninguém. Se você ativar a leitura diária, são guardados o número da conversa, seu idioma, o recitador, o horário e sua posição no Mushaf, e tudo isso é apagado quando você a desativa ou bloqueia o bot.",
+  "privacy": "Sem anúncios e sem contas. O bot não guarda suas mensagens nem o que você pesquisa; apenas conta o total de pedidos por dia, sem vinculá-los a ninguém. Se você ativar a leitura diária, são guardados o número da conversa, seu idioma, o recitador, o horário e sua posição no Mushaf, e tudo isso é apagado automaticamente quando você a desativa ou bloqueia o bot.",
   "about": "Recitações do Alcorão de Mushafs completos e o Tarawih da Mesquita do Profeta: peça uma surata, um recitador ou um versículo, ou ative sua leitura diária. Gratuito e sem anúncios.",
   "about_short": "Recitações do Alcorão por surata ou recitador, e uma leitura diária. Gratuito e sem anúncios.",
   "c_start": "Início",
@@ -1723,8 +1723,8 @@
   "ch_sent": "A surata foi publicada no canal.",
   "ch_fail": "Não foi possível publicar a surata em “{c}”. Tentaremos de novo no próximo horário previsto.",
   "ch_cap": "Surata {s}\n\nRecitador: {r}\nNúmero de versículos: {n}\nDuração: {d}",
-  "ch_priv": "Se você ativar a publicação no seu canal, são guardados o ID e o nome do canal, o número da sua conversa e as configurações de publicação. Tudo é apagado quando você para a publicação ou remove o bot do canal.",
-  "lang_priv": "Se você escolher um idioma na lista de idiomas, sua escolha é guardada com o número da conversa e apagada quando você bloqueia o bot.",
+  "ch_priv": "Se você ativar a publicação no seu canal, são guardados o ID e o nome do canal, o número da sua conversa e as configurações de publicação. Tudo é apagado automaticamente quando você para a publicação ou remove o bot do canal.",
+  "lang_priv": "Se você escolher um idioma na lista de idiomas, sua escolha é guardada com o número da conversa e apagada automaticamente quando você bloqueia o bot.",
   "ch_link": "Link da recitação"
  },
  "ro": {
@@ -1761,7 +1761,7 @@
   "w_send": "Trimite-o acum",
   "w_khatm": "Ai parcurs întregul Mushaf cu acest recitator. Următoarea ta porțiune începe de la sura Al-Fatiha.",
   "w_private": "Porțiunea zilnică este disponibilă doar în conversația privată cu botul.",
-  "privacy": "Fără reclame și fără conturi. Botul nu îți salvează mesajele și nici ce cauți; numără doar totalul cererilor pe zi, fără a le asocia cu cineva. Dacă activezi porțiunea zilnică, se salvează numărul conversației, limba ta, recitatorul, ora și locul la care ai ajuns în Mushaf, iar toate se șterg când o oprești sau blochezi botul.",
+  "privacy": "Fără reclame și fără conturi. Botul nu îți salvează mesajele și nici ce cauți; numără doar totalul cererilor pe zi, fără a le asocia cu cineva. Dacă activezi porțiunea zilnică, se salvează numărul conversației, limba ta, recitatorul, ora și locul la care ai ajuns în Mushaf, iar toate se șterg automat când o oprești sau blochezi botul.",
   "about": "Recitări coranice din Mushafuri recitate integral și Tarawih de la Moscheea Profetului: cere o sură, un recitator sau un verset ori activează-ți porțiunea zilnică. Gratuit și fără reclame.",
   "about_short": "Recitări coranice după sură sau recitator și o porțiune zilnică. Gratuit și fără reclame.",
   "c_start": "Început",
@@ -1787,8 +1787,8 @@
   "ch_sent": "Sura a fost publicată în canal.",
   "ch_fail": "Sura nu a putut fi publicată în „{c}”. Vom încerca din nou la următoarea oră programată.",
   "ch_cap": "Sura {s}\n\nRecitator: {r}\nNumăr de versete: {n}\nDurată: {d}",
-  "ch_priv": "Dacă activezi publicarea în canalul tău, se păstrează ID-ul și numele canalului, numărul conversației tale și setările de publicare. Totul se șterge când oprești publicarea sau scoți botul din canal.",
-  "lang_priv": "Dacă alegi o limbă din lista de limbi, alegerea ta se salvează împreună cu numărul conversației și se șterge când blochezi botul.",
+  "ch_priv": "Dacă activezi publicarea în canalul tău, se păstrează ID-ul și numele canalului, numărul conversației tale și setările de publicare. Totul se șterge automat când oprești publicarea sau scoți botul din canal.",
+  "lang_priv": "Dacă alegi o limbă din lista de limbi, alegerea ta se salvează împreună cu numărul conversației și se șterge automat când blochezi botul.",
   "ch_link": "Linkul recitării"
  },
  "ru": {
@@ -1825,7 +1825,7 @@
   "w_send": "Прислать сейчас",
   "w_khatm": "Вы прошли весь Мусхаф с этим чтецом. Следующий вирд начнётся снова с суры «Аль-Фатиха».",
   "w_private": "Ежедневный вирд доступен только в личном чате с ботом.",
-  "privacy": "Без рекламы и без аккаунтов. Бот не хранит ваши сообщения и поисковые запросы, а лишь подсчитывает общее число запросов за день, не связывая их ни с кем. Если вы включите ежедневный вирд, будут сохранены номер чата, ваш язык, чтец, время и ваше место в Мусхафе; всё это удаляется при отключении вирда или блокировке бота.",
+  "privacy": "Без рекламы и без аккаунтов. Бот не хранит ваши сообщения и поисковые запросы, а лишь подсчитывает общее число запросов за день, не связывая их ни с кем. Если вы включите ежедневный вирд, будут сохранены номер чата, ваш язык, чтец, время и ваше место в Мусхафе; всё это автоматически удаляется при отключении вирда или блокировке бота.",
   "about": "Чтение Корана из полных записей Мусхафа и таравих в Мечети Пророка: запросите суру, чтеца или аят либо включите ежедневный вирд. Бесплатно и без рекламы.",
   "about_short": "Чтение Корана по сурам и чтецам, ежедневный вирд. Бесплатно и без рекламы.",
   "c_start": "Начало",
@@ -1851,8 +1851,8 @@
   "ch_sent": "Сура опубликована в канале.",
   "ch_fail": "Не удалось опубликовать суру в «{c}». Мы попробуем снова в следующее назначенное время.",
   "ch_cap": "Сура {s}\n\nЧтец: {r}\nКоличество аятов: {n}\nДлительность: {d}",
-  "ch_priv": "Если вы включите публикацию в своём канале, будут сохранены идентификатор и название канала, номер вашего чата и настройки публикации. Всё это удаляется, когда вы останавливаете публикацию или убираете бота из канала.",
-  "lang_priv": "Если вы выберете язык из списка языков, ваш выбор будет сохранён вместе с номером чата; он удаляется при блокировке бота.",
+  "ch_priv": "Если вы включите публикацию в своём канале, будут сохранены идентификатор и название канала, номер вашего чата и настройки публикации. Всё это автоматически удаляется, когда вы останавливаете публикацию или убираете бота из канала.",
+  "lang_priv": "Если вы выберете язык из списка языков, ваш выбор будет сохранён вместе с номером чата; он автоматически удаляется при блокировке бота.",
   "ch_link": "Ссылка на чтение"
  },
  "so": {
@@ -1889,7 +1889,7 @@
   "w_send": "Hadda ii soo dir",
   "w_khatm": "Waxaad dhammaysay Mushafka oo dhan adigoo la jira qaarigan. Wirdkaaga xiga wuxuu dib uga bilaabanayaa Suuradda Al-Faatixa.",
   "w_private": "Wirdka maalinlaha ah waxaa kaliya laga heli karaa wada-sheekeysiga gaarka ah ee bot-ka.",
-  "privacy": "Xayeysiis ma jiro, akoonnona ma jiraan. Bot-ku ma kaydiyo farriimahaaga ama waxaad raadiso; wuxuu kaliya tiriyaa wadarta codsiyada maalintii, isagoon qofna ku xirin. Haddii aad shido wirdka maalinlaha ah, waxaa la kaydinayaa lambarka wada-sheekeysiga, luqaddaada, qaariga, waqtiga iyo meesha aad ka joogto Mushafka, dhammaantoodna waa la tirtirayaa marka aad joojiso ama aad xannibto bot-ka.",
+  "privacy": "Xayeysiis ma jiro, akoonnona ma jiraan. Bot-ku ma kaydiyo farriimahaaga ama waxaad raadiso; wuxuu kaliya tiriyaa wadarta codsiyada maalintii, isagoon qofna ku xirin. Haddii aad shido wirdka maalinlaha ah, waxaa la kaydinayaa lambarka wada-sheekeysiga, luqaddaada, qaariga, waqtiga iyo meesha aad ka joogto Mushafka, dhammaantoodna si toos ah ayaa loo tirtirayaa marka aad joojiso ama aad xannibto bot-ka.",
   "about": "Tilaawooyin Qur'aan oo laga soo qaatay Mushafyo dhammaystiran iyo Taraawiixda Masjidka Nabiga: codso suurad, qaari ama aayad, ama shid wirdkaaga maalinlaha ah. Bilaash ah, xayeysiisna ma leh.",
   "about_short": "Tilaawooyin Qur'aan oo loo kala soocay suurad ama qaari, iyo wird maalinle ah. Bilaash ah, xayeysiis la'aan.",
   "c_start": "Bilow",
@@ -1915,8 +1915,8 @@
   "ch_sent": "Suuradda waxaa lagu daabacay kanaalka.",
   "ch_fail": "Suuradda laguma daabici karin “{c}”. Waqtiga xiga ayaan mar kale isku dayi doonnaa.",
   "ch_cap": "Suuradda {s}\n\nQaariga: {r}\nTirada aayadaha: {n}\nMuddada: {d}",
-  "ch_priv": "Haddii aad shiddo daabacaadda kanaalkaaga, waxaa la kaydiyaa aqoonsiga iyo magaca kanaalka, lambarka wada-sheekeysigaaga iyo dejinta daabacaadda. Dhammaantood waa la tirtiraa marka aad joojiso daabacaadda ama aad bot-ka ka saarto kanaalka.",
-  "lang_priv": "Haddii aad luqad ka doorato liiska luqadaha, doorashadaada waxaa lala kaydiyaa lambarka wada-sheekeysiga, waana la tirtiraa marka aad xannibto bot-ka.",
+  "ch_priv": "Haddii aad shiddo daabacaadda kanaalkaaga, waxaa la kaydiyaa aqoonsiga iyo magaca kanaalka, lambarka wada-sheekeysigaaga iyo dejinta daabacaadda. Dhammaantood si toos ah ayaa loo tirtiraa marka aad joojiso daabacaadda ama aad bot-ka ka saarto kanaalka.",
+  "lang_priv": "Haddii aad luqad ka doorato liiska luqadaha, doorashadaada waxaa lala kaydiyaa lambarka wada-sheekeysiga, si toos ah ayaana loo tirtiraa marka aad xannibto bot-ka.",
   "ch_link": "Xiriirka tilaawada"
  },
  "sq": {
@@ -1953,7 +1953,7 @@
   "w_send": "Dërgoje tani",
   "w_khatm": "E përfunduat të gjithë Mushafin me këtë recitues. Pjesa juaj e radhës fillon nga sureja El-Fatiha.",
   "w_private": "Pjesa ditore është e disponueshme vetëm në bisedë private me botin.",
-  "privacy": "Pa reklama dhe pa llogari. Boti nuk ruan mesazhet tuaja as atë që kërkoni; numëron vetëm totalin e kërkesave në ditë, pa i lidhur me askënd. Nëse aktivizoni pjesën ditore, ruhen numri i bisedës, gjuha juaj, recituesi, ora dhe vendi ku jeni në Mushaf, dhe të gjitha fshihen kur e çaktivizoni ose kur e bllokoni botin.",
+  "privacy": "Pa reklama dhe pa llogari. Boti nuk ruan mesazhet tuaja as atë që kërkoni; numëron vetëm totalin e kërkesave në ditë, pa i lidhur me askënd. Nëse aktivizoni pjesën ditore, ruhen numri i bisedës, gjuha juaj, recituesi, ora dhe vendi ku jeni në Mushaf, dhe të gjitha fshihen automatikisht kur e çaktivizoni ose kur e bllokoni botin.",
   "about": "Recitime të Kuranit nga Mushafë të plotë dhe Teravitë në Xhaminë e Profetit: kërkoni një sure, një recitues ose një ajet, ose aktivizoni pjesën tuaj ditore. Falas dhe pa reklama.",
   "about_short": "Recitime të Kuranit sipas sures ose recituesit, dhe një pjesë ditore. Falas dhe pa reklama.",
   "c_start": "Fillimi",
@@ -1979,8 +1979,8 @@
   "ch_sent": "Sureja u publikua në kanal.",
   "ch_fail": "Sureja nuk mundi të publikohej në «{c}». Do të provojmë përsëri në orarin e ardhshëm.",
   "ch_cap": "Sureja {s}\n\nRecituesi: {r}\nNumri i ajeteve: {n}\nKohëzgjatja: {d}",
-  "ch_priv": "Nëse aktivizoni publikimin në kanalin tuaj, ruhen ID-ja dhe emri i kanalit, numri i bisedës suaj dhe cilësimet e publikimit. Të gjitha fshihen kur ndalni publikimin ose hiqni botin nga kanali.",
-  "lang_priv": "Nëse zgjidhni një gjuhë nga lista e gjuhëve, zgjedhja juaj ruhet bashkë me numrin e bisedës dhe fshihet kur e bllokoni botin.",
+  "ch_priv": "Nëse aktivizoni publikimin në kanalin tuaj, ruhen ID-ja dhe emri i kanalit, numri i bisedës suaj dhe cilësimet e publikimit. Të gjitha fshihen automatikisht kur ndalni publikimin ose hiqni botin nga kanali.",
+  "lang_priv": "Nëse zgjidhni një gjuhë nga lista e gjuhëve, zgjedhja juaj ruhet bashkë me numrin e bisedës dhe fshihet automatikisht kur e bllokoni botin.",
   "ch_link": "Lidhja e recitimit"
  },
  "sr": {
@@ -2017,7 +2017,7 @@
   "w_send": "Пошаљи одмах",
   "w_khatm": "Завршили сте цео Мусхаф са овим учачем. Ваш следећи део почиње поново од суре Ел-Фатиха.",
   "w_private": "Дневни део је доступан само у приватном разговору са ботом.",
-  "privacy": "Без реклама и без налога. Бот не чува ваше поруке нити оно што тражите; броји само укупан број захтева дневно, без повезивања са било ким. Ако укључите дневни део, чувају се број разговора, ваш језик, учач, време и ваше место у Мусхафу, а све се брише када га искључите или блокирате бота.",
+  "privacy": "Без реклама и без налога. Бот не чува ваше поруке нити оно што тражите; броји само укупан број захтева дневно, без повезивања са било ким. Ако укључите дневни део, чувају се број разговора, ваш језик, учач, време и ваше место у Мусхафу, а све се аутоматски брише када га искључите или блокирате бота.",
   "about": "Учења Курана из комплетних Мусхафа и теравија из Посланикове џамије: затражите суру, учача или ајет, или укључите свој дневни део. Бесплатно и без реклама.",
   "about_short": "Учења Курана по сури или учачу и дневни део. Бесплатно, без реклама.",
   "c_start": "Почетак",
@@ -2043,8 +2043,8 @@
   "ch_sent": "Сура је објављена на каналу.",
   "ch_fail": "Суру није било могуће објавити на „{c}“. Покушаћемо поново у следећем термину.",
   "ch_cap": "Сура {s}\n\nУчач: {r}\nБрој ајета: {n}\nТрајање: {d}",
-  "ch_priv": "Ако укључите објављивање на свом каналу, чувају се ИД и име канала, број вашег разговора и подешавања објављивања. Све се брише кад зауставите објављивање или уклоните бота са канала.",
-  "lang_priv": "Ако изаберете језик са листе језика, ваш избор се чува уз број разговора и брише када блокирате бота.",
+  "ch_priv": "Ако укључите објављивање на свом каналу, чувају се ИД и име канала, број вашег разговора и подешавања објављивања. Све се аутоматски брише кад зауставите објављивање или уклоните бота са канала.",
+  "lang_priv": "Ако изаберете језик са листе језика, ваш избор се чува уз број разговора и аутоматски брише када блокирате бота.",
   "ch_link": "Линк до учења"
  },
  "sv": {
@@ -2081,7 +2081,7 @@
   "w_send": "Skicka nu",
   "w_khatm": "Du har läst hela Mushafen med den här recitatören. Ditt nästa avsnitt börjar om från sura al-Fatiha.",
   "w_private": "Det dagliga avsnittet är bara tillgängligt i en privat chatt med boten.",
-  "privacy": "Inga annonser och inga konton. Boten sparar inte dina meddelanden eller vad du söker efter; den räknar bara det totala antalet förfrågningar per dag, utan koppling till någon. Om du aktiverar det dagliga avsnittet sparas chattens nummer, ditt språk, recitatören, tiden och var du är i Mushafen, och allt raderas när du stänger av det eller blockerar boten.",
+  "privacy": "Inga annonser och inga konton. Boten sparar inte dina meddelanden eller vad du söker efter; den räknar bara det totala antalet förfrågningar per dag, utan koppling till någon. Om du aktiverar det dagliga avsnittet sparas chattens nummer, ditt språk, recitatören, tiden och var du är i Mushafen, och allt raderas automatiskt när du stänger av det eller blockerar boten.",
   "about": "Koranrecitationer från kompletta Mushaf-inspelningar och Tarawih i Profetens moské: be om en sura, en recitatör eller en vers, eller aktivera ditt dagliga avsnitt. Gratis och utan annonser.",
   "about_short": "Koranrecitationer efter sura eller recitatör, och ett dagligt avsnitt. Gratis och utan annonser.",
   "c_start": "Start",
@@ -2107,8 +2107,8 @@
   "ch_sent": "Suran har publicerats i kanalen.",
   "ch_fail": "Suran kunde inte publiceras i ”{c}”. Vi försöker igen vid nästa planerade tid.",
   "ch_cap": "Sura {s}\n\nRecitatör: {r}\nAntal verser: {n}\nLängd: {d}",
-  "ch_priv": "Om du slår på publicering i din kanal sparas kanalens ID och namn, ditt chattnummer och inställningarna för publicering. Allt tas bort när du slutar publicera eller tar bort boten från kanalen.",
-  "lang_priv": "Om du väljer ett språk i språklistan sparas ditt val med chattens nummer och raderas när du blockerar boten.",
+  "ch_priv": "Om du slår på publicering i din kanal sparas kanalens ID och namn, ditt chattnummer och inställningarna för publicering. Allt tas bort automatiskt när du slutar publicera eller tar bort boten från kanalen.",
+  "lang_priv": "Om du väljer ett språk i språklistan sparas ditt val med chattens nummer och raderas automatiskt när du blockerar boten.",
   "ch_link": "Länk till recitationen"
  },
  "sw": {
@@ -2145,7 +2145,7 @@
   "w_send": "Itume sasa",
   "w_khatm": "Umemaliza Msahafu wote pamoja na msomaji huyu. Sehemu yako inayofuata inaanza tena kwa Sura Al-Fatiha.",
   "w_private": "Sehemu ya kila siku inapatikana tu katika mazungumzo ya faragha na bot.",
-  "privacy": "Hakuna matangazo wala akaunti. Bot haihifadhi ujumbe wako wala unachotafuta; huhesabu tu jumla ya maombi kwa siku bila kuyahusisha na mtu yeyote. Ukiwasha sehemu ya kila siku, huhifadhiwa nambari ya mazungumzo, lugha yako, msomaji, wakati na mahali ulipofikia katika Msahafu, na vyote hufutwa ukiizima au ukiizuia bot.",
+  "privacy": "Hakuna matangazo wala akaunti. Bot haihifadhi ujumbe wako wala unachotafuta; huhesabu tu jumla ya maombi kwa siku bila kuyahusisha na mtu yeyote. Ukiwasha sehemu ya kila siku, huhifadhiwa nambari ya mazungumzo, lugha yako, msomaji, wakati na mahali ulipofikia katika Msahafu, na vyote hufutwa kiotomatiki ukiizima au ukiizuia bot.",
   "about": "Visomo vya Qur'ani kutoka Misahafu kamili na Tarawehe za Msikiti wa Mtume: omba sura, msomaji au aya, au washa sehemu yako ya kila siku. Bure na bila matangazo.",
   "about_short": "Visomo vya Qur'ani kwa sura au msomaji, na sehemu ya kila siku. Bure, bila matangazo.",
   "c_start": "Mwanzo",
@@ -2171,8 +2171,8 @@
   "ch_sent": "Sura imechapishwa kwenye chaneli.",
   "ch_fail": "Sura haikuweza kuchapishwa kwenye “{c}”. Tutajaribu tena wakati ujao uliopangwa.",
   "ch_cap": "Sura {s}\n\nMsomaji: {r}\nIdadi ya aya: {n}\nMuda: {d}",
-  "ch_priv": "Ukiwasha uchapishaji kwenye chaneli yako, kitambulisho na jina la chaneli, nambari ya mazungumzo yako na mipangilio ya uchapishaji huhifadhiwa. Vyote hufutwa unaposimamisha uchapishaji au kuondoa bot kwenye chaneli.",
-  "lang_priv": "Ukichagua lugha kwenye orodha ya lugha, chaguo lako huhifadhiwa pamoja na nambari ya mazungumzo na hufutwa ukiizuia bot.",
+  "ch_priv": "Ukiwasha uchapishaji kwenye chaneli yako, kitambulisho na jina la chaneli, nambari ya mazungumzo yako na mipangilio ya uchapishaji huhifadhiwa. Vyote hufutwa kiotomatiki unaposimamisha uchapishaji au kuondoa bot kwenye chaneli.",
+  "lang_priv": "Ukichagua lugha kwenye orodha ya lugha, chaguo lako huhifadhiwa pamoja na nambari ya mazungumzo na hufutwa kiotomatiki ukiizuia bot.",
   "ch_link": "Kiungo cha kisomo"
  },
  "ta": {
@@ -2209,7 +2209,7 @@
   "w_send": "இப்போதே அனுப்பு",
   "w_khatm": "இந்த ஓதுபவருடன் முழு முஸ்ஹஃபையும் நிறைவு செய்துவிட்டீர்கள். உங்கள் அடுத்த பகுதி மீண்டும் சூரா அல்-ஃபாத்திஹாவிலிருந்து தொடங்கும்.",
   "w_private": "தினசரி ஓதல் பகுதி பாட்-உடனான தனிப்பட்ட உரையாடலில் மட்டுமே கிடைக்கும்.",
-  "privacy": "விளம்பரங்களும் இல்லை, கணக்குகளும் இல்லை. உங்கள் செய்திகளையோ நீங்கள் தேடுவதையோ பாட் சேமிப்பதில்லை; ஒரு நாளின் மொத்த கோரிக்கைகளை மட்டுமே, யாருடனும் இணைக்காமல் எண்ணுகிறது. தினசரி ஓதல் பகுதியை இயக்கினால், உரையாடல் எண், உங்கள் மொழி, ஓதுபவர், நேரம் மற்றும் முஸ்ஹஃபில் உங்கள் இடம் சேமிக்கப்படும்; அதை நிறுத்தும்போது அல்லது பாட்-ஐத் தடுக்கும்போது இவை அனைத்தும் நீக்கப்படும்.",
+  "privacy": "விளம்பரங்களும் இல்லை, கணக்குகளும் இல்லை. உங்கள் செய்திகளையோ நீங்கள் தேடுவதையோ பாட் சேமிப்பதில்லை; ஒரு நாளின் மொத்த கோரிக்கைகளை மட்டுமே, யாருடனும் இணைக்காமல் எண்ணுகிறது. தினசரி ஓதல் பகுதியை இயக்கினால், உரையாடல் எண், உங்கள் மொழி, ஓதுபவர், நேரம் மற்றும் முஸ்ஹஃபில் உங்கள் இடம் சேமிக்கப்படும்; அதை நிறுத்தும்போது அல்லது பாட்-ஐத் தடுக்கும்போது இவை அனைத்தும் தானாகவே நீக்கப்படும்.",
   "about": "முழுமையான முஸ்ஹஃப் குர்ஆன் ஓதல்களும் மஸ்ஜிதுன் நபவியின் தராவீஹ் ஓதல்களும்: ஒரு சூரா, ஓதுபவர் அல்லது வசனத்தைக் கோருங்கள், அல்லது உங்கள் தினசரி ஓதல் பகுதியை இயக்குங்கள். இலவசம், விளம்பரங்கள் இல்லை.",
   "about_short": "சூரா அல்லது ஓதுபவர் வாரியாக குர்ஆன் ஓதல்கள், மற்றும் தினசரி ஓதல் பகுதி. இலவசம், விளம்பரங்கள் இல்லை.",
   "c_start": "தொடக்கம்",
@@ -2235,8 +2235,8 @@
   "ch_sent": "சூரா சேனலில் வெளியிடப்பட்டது.",
   "ch_fail": "“{c}” இல் சூராவை வெளியிட முடியவில்லை. அடுத்த குறித்த நேரத்தில் மீண்டும் முயல்வோம்.",
   "ch_cap": "சூரா {s}\n\nஓதுபவர்: {r}\nவசனங்களின் எண்ணிக்கை: {n}\nகால அளவு: {d}",
-  "ch_priv": "உங்கள் சேனலில் வெளியீட்டை இயக்கினால், சேனலின் அடையாள எண்ணும் பெயரும், உங்கள் உரையாடல் எண்ணும், வெளியீட்டு அமைப்புகளும் சேமிக்கப்படும். வெளியீட்டை நிறுத்தும்போது அல்லது பாட்-ஐச் சேனலிலிருந்து அகற்றும்போது அனைத்தும் நீக்கப்படும்.",
-  "lang_priv": "மொழிகளின் பட்டியலிலிருந்து ஒரு மொழியைத் தேர்ந்தெடுத்தால், உங்கள் தேர்வு உரையாடல் எண்ணுடன் சேமிக்கப்படும்; பாட்-ஐத் தடுக்கும்போது அது நீக்கப்படும்.",
+  "ch_priv": "உங்கள் சேனலில் வெளியீட்டை இயக்கினால், சேனலின் அடையாள எண்ணும் பெயரும், உங்கள் உரையாடல் எண்ணும், வெளியீட்டு அமைப்புகளும் சேமிக்கப்படும். வெளியீட்டை நிறுத்தும்போது அல்லது பாட்-ஐச் சேனலிலிருந்து அகற்றும்போது அனைத்தும் தானாகவே நீக்கப்படும்.",
+  "lang_priv": "மொழிகளின் பட்டியலிலிருந்து ஒரு மொழியைத் தேர்ந்தெடுத்தால், உங்கள் தேர்வு உரையாடல் எண்ணுடன் சேமிக்கப்படும்; பாட்-ஐத் தடுக்கும்போது அது தானாகவே நீக்கப்படும்.",
   "ch_link": "ஓதலின் இணைப்பு"
  },
  "te": {
@@ -2273,7 +2273,7 @@
   "w_send": "ఇప్పుడే పంపండి",
   "w_khatm": "ఈ ఖారీతో మీరు మొత్తం ముస్హఫ్‌ను పూర్తి చేశారు. మీ తదుపరి భాగం మళ్ళీ సూరా అల్-ఫాతిహా నుండి మొదలవుతుంది.",
   "w_private": "రోజువారీ భాగం బాట్‌తో ప్రైవేట్ చాట్‌లో మాత్రమే అందుబాటులో ఉంది.",
-  "privacy": "ప్రకటనలు లేవు, ఖాతాలు లేవు. బాట్ మీ సందేశాలను లేదా మీరు వెతికేవాటిని భద్రపరచదు; రోజుకు మొత్తం అభ్యర్థనల సంఖ్యను మాత్రమే లెక్కిస్తుంది, అది ఎవరితోనూ ముడిపడి ఉండదు. మీరు రోజువారీ భాగాన్ని ఆన్ చేస్తే చాట్ నంబర్, మీ భాష, ఖారీ, సమయం మరియు ముస్హఫ్‌లో మీ స్థానం భద్రపరచబడతాయి; దాన్ని ఆపినప్పుడు లేదా బాట్‌ను బ్లాక్ చేసినప్పుడు ఇవన్నీ తొలగించబడతాయి.",
+  "privacy": "ప్రకటనలు లేవు, ఖాతాలు లేవు. బాట్ మీ సందేశాలను లేదా మీరు వెతికేవాటిని భద్రపరచదు; రోజుకు మొత్తం అభ్యర్థనల సంఖ్యను మాత్రమే లెక్కిస్తుంది, అది ఎవరితోనూ ముడిపడి ఉండదు. మీరు రోజువారీ భాగాన్ని ఆన్ చేస్తే చాట్ నంబర్, మీ భాష, ఖారీ, సమయం మరియు ముస్హఫ్‌లో మీ స్థానం భద్రపరచబడతాయి; దాన్ని ఆపినప్పుడు లేదా బాట్‌ను బ్లాక్ చేసినప్పుడు ఇవన్నీ ఆటోమేటిక్‌గా తొలగించబడతాయి.",
   "about": "పూర్తి ముస్హఫ్‌లు మరియు మస్జిద్ నబవీలోని తరావీహ్ నుండి ఖురాన్ పఠనాలు: సూరా, ఖారీ లేదా ఆయత్ అడగండి, లేదా మీ రోజువారీ భాగాన్ని ఆన్ చేయండి. ఉచితం, ప్రకటనలు లేవు.",
   "about_short": "సూరా లేదా ఖారీ ప్రకారం ఖురాన్ పఠనాలు, రోజువారీ భాగం. ఉచితం, ప్రకటనలు లేవు.",
   "c_start": "ప్రారంభం",
@@ -2299,8 +2299,8 @@
   "ch_sent": "సూరా ఛానెల్‌లో ప్రచురించబడింది.",
   "ch_fail": "“{c}”లో సూరాను ప్రచురించడం సాధ్యపడలేదు. తదుపరి నిర్ణీత సమయంలో మళ్లీ ప్రయత్నిస్తాము.",
   "ch_cap": "సూరా {s}\n\nఖారీ: {r}\nఆయతుల సంఖ్య: {n}\nనిడివి: {d}",
-  "ch_priv": "మీ ఛానెల్‌లో ప్రచురణను ఆన్ చేస్తే, ఛానెల్ ఐడీ, పేరు, మీ చాట్ నంబరు, ప్రచురణ సెట్టింగులు నిల్వ చేయబడతాయి. మీరు ప్రచురణ ఆపినప్పుడు లేదా బాట్‌ను ఛానెల్ నుండి తీసివేసినప్పుడు అన్నీ తొలగించబడతాయి.",
-  "lang_priv": "భాషల జాబితా నుండి ఒక భాషను ఎంచుకుంటే, మీ ఎంపిక చాట్ నంబర్‌తో పాటు భద్రపరచబడుతుంది; బాట్‌ను బ్లాక్ చేసినప్పుడు అది తొలగించబడుతుంది.",
+  "ch_priv": "మీ ఛానెల్‌లో ప్రచురణను ఆన్ చేస్తే, ఛానెల్ ఐడీ, పేరు, మీ చాట్ నంబరు, ప్రచురణ సెట్టింగులు నిల్వ చేయబడతాయి. మీరు ప్రచురణ ఆపినప్పుడు లేదా బాట్‌ను ఛానెల్ నుండి తీసివేసినప్పుడు అన్నీ ఆటోమేటిక్‌గా తొలగించబడతాయి.",
+  "lang_priv": "భాషల జాబితా నుండి ఒక భాషను ఎంచుకుంటే, మీ ఎంపిక చాట్ నంబర్‌తో పాటు భద్రపరచబడుతుంది; బాట్‌ను బ్లాక్ చేసినప్పుడు అది ఆటోమేటిక్‌గా తొలగించబడుతుంది.",
   "ch_link": "పఠనం లింక్"
  },
  "th": {
@@ -2337,7 +2337,7 @@
   "w_send": "ส่งตอนนี้",
   "w_khatm": "คุณอ่านจบมุศฮัฟทั้งเล่มกับกอรีท่านนี้แล้ว บทอ่านถัดไปจะเริ่มใหม่จากซูเราะฮ์อัลฟาติหะฮ์",
   "w_private": "บทอ่านประจำวันใช้ได้เฉพาะในแชทส่วนตัวกับบอทเท่านั้น",
-  "privacy": "ไม่มีโฆษณาและไม่ต้องมีบัญชี บอทไม่บันทึกข้อความหรือสิ่งที่คุณค้นหา นับเพียงจำนวนคำขอรวมต่อวันโดยไม่เชื่อมโยงกับผู้ใด หากคุณเปิดบทอ่านประจำวัน ระบบจะบันทึกหมายเลขแชท ภาษาของคุณ กอรี เวลา และตำแหน่งของคุณในมุศฮัฟ และข้อมูลทั้งหมดจะถูกลบเมื่อคุณปิดใช้งานหรือบล็อกบอท",
+  "privacy": "ไม่มีโฆษณาและไม่ต้องมีบัญชี บอทไม่บันทึกข้อความหรือสิ่งที่คุณค้นหา นับเพียงจำนวนคำขอรวมต่อวันโดยไม่เชื่อมโยงกับผู้ใด หากคุณเปิดบทอ่านประจำวัน ระบบจะบันทึกหมายเลขแชท ภาษาของคุณ กอรี เวลา และตำแหน่งของคุณในมุศฮัฟ และข้อมูลทั้งหมดจะถูกลบโดยอัตโนมัติเมื่อคุณปิดใช้งานหรือบล็อกบอท",
   "about": "การอ่านอัลกุรอานจากมุศฮัฟที่อ่านครบทั้งเล่ม และตะรอวีห์จากมัสยิดนะบะวีย์: ขอฟังตามซูเราะฮ์ กอรี หรืออายะฮ์ หรือเปิดบทอ่านประจำวันของคุณ ฟรีและไม่มีโฆษณา",
   "about_short": "การอ่านอัลกุรอานตามซูเราะฮ์หรือกอรี พร้อมบทอ่านประจำวัน ฟรีและไม่มีโฆษณา",
   "c_start": "เริ่มต้น",
@@ -2363,8 +2363,8 @@
   "ch_sent": "โพสต์ซูเราะฮ์ในช่องแล้ว",
   "ch_fail": "โพสต์ซูเราะฮ์ใน “{c}” ไม่สำเร็จ เราจะลองอีกครั้งในเวลาที่กำหนดครั้งถัดไป",
   "ch_cap": "ซูเราะฮ์ {s}\n\nกอรี: {r}\nจำนวนอายะฮ์: {n}\nความยาว: {d}",
-  "ch_priv": "หากคุณเปิดการโพสต์ในช่องของคุณ ระบบจะเก็บรหัสและชื่อช่อง หมายเลขแชทของคุณ และการตั้งค่าการโพสต์ ทั้งหมดจะถูกลบเมื่อคุณหยุดโพสต์หรือนำบอทออกจากช่อง",
-  "lang_priv": "หากคุณเลือกภาษาจากรายการภาษา ระบบจะบันทึกภาษาที่คุณเลือกพร้อมหมายเลขแชท และจะลบเมื่อคุณบล็อกบอท",
+  "ch_priv": "หากคุณเปิดการโพสต์ในช่องของคุณ ระบบจะเก็บรหัสและชื่อช่อง หมายเลขแชทของคุณ และการตั้งค่าการโพสต์ ทั้งหมดจะถูกลบโดยอัตโนมัติเมื่อคุณหยุดโพสต์หรือนำบอทออกจากช่อง",
+  "lang_priv": "หากคุณเลือกภาษาจากรายการภาษา ระบบจะบันทึกภาษาที่คุณเลือกพร้อมหมายเลขแชท และจะลบโดยอัตโนมัติเมื่อคุณบล็อกบอท",
   "ch_link": "ลิงก์การอ่าน"
  },
  "tl": {
@@ -2401,7 +2401,7 @@
   "w_send": "Ipadala ngayon",
   "w_khatm": "Natapos mo na ang buong Mushaf kasama ang qari na ito. Magsisimula muli ang susunod mong bahagi sa Surah Al-Fatihah.",
   "w_private": "Available lang ang pang-araw-araw na bahagi sa pribadong chat kasama ang bot.",
-  "privacy": "Walang ads at walang account. Hindi itinatago ng bot ang iyong mga mensahe o ang iyong hinahanap; binibilang lang nito ang kabuuang request bawat araw, nang hindi iniuugnay sa sinuman. Kapag in-on mo ang pang-araw-araw na bahagi, itatago ang numero ng chat, ang iyong wika, ang qari, ang oras, at ang iyong puwesto sa Mushaf, at buburahin lahat ng ito kapag in-off mo ito o na-block mo ang bot.",
+  "privacy": "Walang ads at walang account. Hindi itinatago ng bot ang iyong mga mensahe o ang iyong hinahanap; binibilang lang nito ang kabuuang request bawat araw, nang hindi iniuugnay sa sinuman. Kapag in-on mo ang pang-araw-araw na bahagi, itatago ang numero ng chat, ang iyong wika, ang qari, ang oras, at ang iyong puwesto sa Mushaf, at awtomatikong buburahin lahat ng ito kapag in-off mo ito o na-block mo ang bot.",
   "about": "Mga pagbigkas ng Quran mula sa mga buong Mushaf at Tarawih sa Masjid ng Propeta: humiling ng surah, qari, o ayah, o i-on ang iyong pang-araw-araw na bahagi. Libre at walang ads.",
   "about_short": "Mga pagbigkas ng Quran ayon sa surah o qari, at pang-araw-araw na bahagi. Libre at walang ads.",
   "c_start": "Simula",
@@ -2427,8 +2427,8 @@
   "ch_sent": "Na-post na ang surah sa channel.",
   "ch_fail": "Hindi na-post ang surah sa “{c}”. Susubukan namin ulit sa susunod na nakatakdang oras.",
   "ch_cap": "Surah {s}\n\nQari: {r}\nBilang ng mga ayah: {n}\nHaba: {d}",
-  "ch_priv": "Kapag in-on mo ang pag-post sa iyong channel, itinatago ang ID at pangalan ng channel, ang numero ng iyong chat at ang mga setting ng pag-post. Binubura ang lahat ng ito kapag itinigil mo ang pag-post o inalis ang bot sa channel.",
-  "lang_priv": "Kapag pumili ka ng wika mula sa listahan ng mga wika, itatago ang iyong pinili kasama ng numero ng chat, at buburahin ito kapag na-block mo ang bot.",
+  "ch_priv": "Kapag in-on mo ang pag-post sa iyong channel, itinatago ang ID at pangalan ng channel, ang numero ng iyong chat at ang mga setting ng pag-post. Awtomatikong binubura ang lahat ng ito kapag itinigil mo ang pag-post o inalis ang bot sa channel.",
+  "lang_priv": "Kapag pumili ka ng wika mula sa listahan ng mga wika, itatago ang iyong pinili kasama ng numero ng chat, at awtomatiko itong buburahin kapag na-block mo ang bot.",
   "ch_link": "Link ng pagbigkas"
  },
  "tr": {
@@ -2465,7 +2465,7 @@
   "w_send": "Şimdi gönder",
   "w_khatm": "Bu kâriyle Mushaf'ı baştan sona tamamladınız. Sonraki virdiniz Fâtiha Suresi'nden başlıyor.",
   "w_private": "Günlük vird yalnızca botla özel sohbette kullanılabilir.",
-  "privacy": "Reklam yok, hesap yok. Bot mesajlarınızı ve aramalarınızı saklamaz; yalnızca günlük toplam istek sayısını kimseyle ilişkilendirmeden sayar. Günlük virdi açarsanız sohbet numarası, diliniz, kâri, saat ve Mushaf'taki yeriniz saklanır; virdi kapattığınızda veya botu engellediğinizde hepsi silinir.",
+  "privacy": "Reklam yok, hesap yok. Bot mesajlarınızı ve aramalarınızı saklamaz; yalnızca günlük toplam istek sayısını kimseyle ilişkilendirmeden sayar. Günlük virdi açarsanız sohbet numarası, diliniz, kâri, saat ve Mushaf'taki yeriniz saklanır; virdi kapattığınızda veya botu engellediğinizde hepsi otomatik olarak silinir.",
   "about": "Tertil ile okunmuş tam Mushaflardan ve Mescid-i Nebevi teravihlerinden Kur'an tilavetleri: bir sure, kâri ya da ayet isteyin veya günlük virdinizi açın. Ücretsiz ve reklamsız.",
   "about_short": "Sureye veya kâriye göre Kur'an tilavetleri ve günlük vird. Ücretsiz ve reklamsız.",
   "c_start": "Başlangıç",
@@ -2491,8 +2491,8 @@
   "ch_sent": "Sure kanalda yayınlandı.",
   "ch_fail": "Sure “{c}” kanalında yayınlanamadı. Bir sonraki yayın saatinde yeniden deneyeceğiz.",
   "ch_cap": "{s} Suresi\n\nKâri: {r}\nAyet sayısı: {n}\nSüre: {d}",
-  "ch_priv": "Kanalınızda yayını açarsanız kanalın kimliği ve adı, sohbet numaranız ve yayın ayarları saklanır. Yayını durdurduğunuzda veya botu kanaldan çıkardığınızda hepsi silinir.",
-  "lang_priv": "Dil listesinden bir dil seçerseniz seçiminiz sohbet numarasıyla birlikte saklanır ve botu engellediğinizde silinir.",
+  "ch_priv": "Kanalınızda yayını açarsanız kanalın kimliği ve adı, sohbet numaranız ve yayın ayarları saklanır. Yayını durdurduğunuzda veya botu kanaldan çıkardığınızda hepsi otomatik olarak silinir.",
+  "lang_priv": "Dil listesinden bir dil seçerseniz seçiminiz sohbet numarasıyla birlikte saklanır ve botu engellediğinizde otomatik olarak silinir.",
   "ch_link": "Tilavet bağlantısı"
  },
  "uk": {
@@ -2529,7 +2529,7 @@
   "w_send": "Надіслати зараз",
   "w_khatm": "Ви завершили весь Мусхаф із цим читцем. Ваша наступна частина знову починається із сури Аль-Фатіха.",
   "w_private": "Щоденна частина доступна лише в особистому чаті з ботом.",
-  "privacy": "Без реклами й облікових записів. Бот не зберігає ваші повідомлення та пошукові запити, а лише підраховує загальну кількість запитів за день, не пов'язуючи їх ні з ким. Якщо ви ввімкнете щоденну частину, зберігаються номер чату, ваша мова, читець, час і ваше місце в Мусхафі; усе це видаляється, коли ви її вимкнете або заблокуєте бота.",
+  "privacy": "Без реклами й облікових записів. Бот не зберігає ваші повідомлення та пошукові запити, а лише підраховує загальну кількість запитів за день, не пов'язуючи їх ні з ким. Якщо ви ввімкнете щоденну частину, зберігаються номер чату, ваша мова, читець, час і ваше місце в Мусхафі; усе це автоматично видаляється, коли ви її вимкнете або заблокуєте бота.",
   "about": "Читання Корану з повних Мусхафів і Таравіх у Мечеті Пророка: запитуйте суру, читця чи аят або ввімкніть щоденну частину. Безкоштовно й без реклами.",
   "about_short": "Читання Корану за сурою чи читцем і щоденна частина. Безкоштовно й без реклами.",
   "c_start": "Початок",
@@ -2555,8 +2555,8 @@
   "ch_sent": "Суру опубліковано в каналі.",
   "ch_fail": "Не вдалося опублікувати суру в «{c}». Ми спробуємо ще раз у наступний призначений час.",
   "ch_cap": "Сура {s}\n\nЧитець: {r}\nКількість аятів: {n}\nТривалість: {d}",
-  "ch_priv": "Якщо ви ввімкнете публікацію у своєму каналі, зберігаються ідентифікатор і назва каналу, номер вашого чату та налаштування публікації. Усе видаляється, коли ви зупиняєте публікацію або прибираєте бота з каналу.",
-  "lang_priv": "Якщо ви виберете мову зі списку мов, ваш вибір зберігається разом із номером чату й видаляється, коли ви заблокуєте бота.",
+  "ch_priv": "Якщо ви ввімкнете публікацію у своєму каналі, зберігаються ідентифікатор і назва каналу, номер вашого чату та налаштування публікації. Усе автоматично видаляється, коли ви зупиняєте публікацію або прибираєте бота з каналу.",
+  "lang_priv": "Якщо ви виберете мову зі списку мов, ваш вибір зберігається разом із номером чату й автоматично видаляється, коли ви заблокуєте бота.",
   "ch_link": "Посилання на читання"
  },
  "ur": {
@@ -2593,7 +2593,7 @@
   "w_send": "ابھی بھیجیں",
   "w_khatm": "آپ نے اس قاری کے ساتھ پورا مصحف مکمل کر لیا۔ آپ کا اگلا ورد سورۃ الفاتحہ سے شروع ہوگا۔",
   "w_private": "روزانہ ورد صرف بوٹ کے ساتھ نجی گفتگو میں دستیاب ہے۔",
-  "privacy": "نہ اشتہارات، نہ اکاؤنٹس۔ بوٹ آپ کے پیغامات یا آپ کی تلاش محفوظ نہیں کرتا، صرف روزانہ کی کل درخواستیں گنتا ہے، کسی سے منسلک کیے بغیر۔ اگر آپ روزانہ ورد فعال کریں تو گفتگو کا نمبر، آپ کی زبان، قاری، وقت اور مصحف میں آپ کا مقام محفوظ کیا جاتا ہے، اور اسے بند کرنے یا بوٹ کو بلاک کرنے پر یہ سب حذف کر دیا جاتا ہے۔",
+  "privacy": "نہ اشتہارات، نہ اکاؤنٹس۔ بوٹ آپ کے پیغامات یا آپ کی تلاش محفوظ نہیں کرتا، صرف روزانہ کی کل درخواستیں گنتا ہے، کسی سے منسلک کیے بغیر۔ اگر آپ روزانہ ورد فعال کریں تو گفتگو کا نمبر، آپ کی زبان، قاری، وقت اور مصحف میں آپ کا مقام محفوظ کیا جاتا ہے، اور اسے بند کرنے یا بوٹ کو بلاک کرنے پر یہ سب خودکار طور پر حذف کر دیا جاتا ہے۔",
   "about": "مکمل مرتل مصاحف اور مسجدِ نبوی کی تراویح سے قرآنی تلاوتیں: کوئی سورت، قاری یا آیت طلب کریں، یا اپنا روزانہ ورد فعال کریں۔ مفت اور اشتہارات کے بغیر۔",
   "about_short": "سورت یا قاری کے لحاظ سے قرآنی تلاوتیں، اور روزانہ ورد۔ مفت اور اشتہارات کے بغیر۔",
   "c_start": "آغاز",
@@ -2619,8 +2619,8 @@
   "ch_sent": "سورت چینل میں نشر ہو گئی۔",
   "ch_fail": "”{c}“ میں سورت نشر نہ ہو سکی۔ ہم اگلے مقررہ وقت پر دوبارہ کوشش کریں گے۔",
   "ch_cap": "سورۃ {s}\n\nقاری: {r}\nآیات کی تعداد: {n}\nدورانیہ: {d}",
-  "ch_priv": "اگر آپ اپنے چینل میں نشر فعال کریں تو چینل کی شناخت اور نام، آپ کی گفتگو کا نمبر اور نشر کی ترتیبات محفوظ کی جاتی ہیں۔ نشر بند کرنے یا بوٹ کو چینل سے ہٹانے پر سب کچھ حذف ہو جاتا ہے۔",
-  "lang_priv": "اگر آپ زبانوں کی فہرست سے کوئی زبان منتخب کریں تو آپ کا انتخاب گفتگو کے نمبر کے ساتھ محفوظ کیا جاتا ہے اور بوٹ کو بلاک کرنے پر حذف کر دیا جاتا ہے۔",
+  "ch_priv": "اگر آپ اپنے چینل میں نشر فعال کریں تو چینل کی شناخت اور نام، آپ کی گفتگو کا نمبر اور نشر کی ترتیبات محفوظ کی جاتی ہیں۔ نشر بند کرنے یا بوٹ کو چینل سے ہٹانے پر سب کچھ خودکار طور پر حذف ہو جاتا ہے۔",
+  "lang_priv": "اگر آپ زبانوں کی فہرست سے کوئی زبان منتخب کریں تو آپ کا انتخاب گفتگو کے نمبر کے ساتھ محفوظ کیا جاتا ہے اور بوٹ کو بلاک کرنے پر خودکار طور پر حذف کر دیا جاتا ہے۔",
   "ch_link": "تلاوت کا لنک"
  },
  "uz": {
@@ -2657,7 +2657,7 @@
   "w_send": "Hozir yuborish",
   "w_khatm": "Siz bu qori bilan Mushafni toʻliq xatm qildingiz. Keyingi virdingiz yana Fotiha surasidan boshlanadi.",
   "w_private": "Kunlik vird faqat bot bilan shaxsiy suhbatda mavjud.",
-  "privacy": "Reklama ham, hisob ham yoʻq. Bot xabarlaringizni va nima qidirganingizni saqlamaydi, faqat kunlik soʻrovlar umumiy sonini hech kimga bogʻlamasdan hisoblaydi. Kunlik virdni yoqsangiz, suhbat raqami, tilingiz, qori, vaqt va Mushafdagi oʻrningiz saqlanadi; virdni oʻchirganingizda yoki botni bloklaganingizda ularning barchasi oʻchiriladi.",
+  "privacy": "Reklama ham, hisob ham yoʻq. Bot xabarlaringizni va nima qidirganingizni saqlamaydi, faqat kunlik soʻrovlar umumiy sonini hech kimga bogʻlamasdan hisoblaydi. Kunlik virdni yoqsangiz, suhbat raqami, tilingiz, qori, vaqt va Mushafdagi oʻrningiz saqlanadi; virdni oʻchirganingizda yoki botni bloklaganingizda ularning barchasi avtomatik oʻchiriladi.",
   "about": "Tartil bilan oʻqilgan toʻliq Mushaflar va Masjidi Nabaviydagi taroveh namozlaridan Qurʼon tilovatlari: sura, qori yoki oyat soʻrang yoki kunlik virdingizni yoqing. Bepul va reklamasiz.",
   "about_short": "Sura yoki qori boʻyicha Qurʼon tilovatlari va kunlik vird. Bepul va reklamasiz.",
   "c_start": "Boshlash",
@@ -2683,8 +2683,8 @@
   "ch_sent": "Sura kanalda eʼlon qilindi.",
   "ch_fail": "Surani “{c}” kanalida eʼlon qilib boʻlmadi. Keyingi belgilangan vaqtda qayta urinamiz.",
   "ch_cap": "{s} surasi\n\nQori: {r}\nOyatlar soni: {n}\nDavomiyligi: {d}",
-  "ch_priv": "Kanalingizda eʼlon qilishni yoqsangiz, kanal identifikatori va nomi, suhbatingiz raqami va eʼlon sozlamalari saqlanadi. Eʼlon qilishni toʻxtatsangiz yoki botni kanaldan chiqarsangiz, hammasi oʻchiriladi.",
-  "lang_priv": "Tillar roʻyxatidan til tanlasangiz, tanlovingiz suhbat raqami bilan birga saqlanadi va botni bloklaganingizda oʻchiriladi.",
+  "ch_priv": "Kanalingizda eʼlon qilishni yoqsangiz, kanal identifikatori va nomi, suhbatingiz raqami va eʼlon sozlamalari saqlanadi. Eʼlon qilishni toʻxtatsangiz yoki botni kanaldan chiqarsangiz, hammasi avtomatik oʻchiriladi.",
+  "lang_priv": "Tillar roʻyxatidan til tanlasangiz, tanlovingiz suhbat raqami bilan birga saqlanadi va botni bloklaganingizda avtomatik oʻchiriladi.",
   "ch_link": "Tilovat havolasi"
  },
  "vi": {
@@ -2721,7 +2721,7 @@
   "w_send": "Gửi ngay",
   "w_khatm": "Bạn đã hoàn thành toàn bộ Mushaf với người đọc này. Phần đọc tiếp theo sẽ bắt đầu lại từ Surah Al-Fatihah.",
   "w_private": "Phần đọc hằng ngày chỉ khả dụng trong cuộc trò chuyện riêng với bot.",
-  "privacy": "Không quảng cáo, không tài khoản. Bot không lưu tin nhắn hay nội dung bạn tìm kiếm; bot chỉ đếm tổng số yêu cầu mỗi ngày, không gắn với bất kỳ ai. Nếu bạn bật phần đọc hằng ngày, số cuộc trò chuyện, ngôn ngữ, người đọc, giờ nhận và vị trí của bạn trong Mushaf sẽ được lưu, và tất cả sẽ bị xóa khi bạn tắt tính năng hoặc chặn bot.",
+  "privacy": "Không quảng cáo, không tài khoản. Bot không lưu tin nhắn hay nội dung bạn tìm kiếm; bot chỉ đếm tổng số yêu cầu mỗi ngày, không gắn với bất kỳ ai. Nếu bạn bật phần đọc hằng ngày, số cuộc trò chuyện, ngôn ngữ, người đọc, giờ nhận và vị trí của bạn trong Mushaf sẽ được lưu, và tất cả sẽ bị xóa tự động khi bạn tắt tính năng hoặc chặn bot.",
   "about": "Các bài đọc Qur'an từ những bộ Mushaf đọc trọn vẹn và Tarawih tại Masjid Nabawi: hãy yêu cầu một surah, một người đọc hoặc một câu kinh, hoặc bật phần đọc hằng ngày. Miễn phí, không quảng cáo.",
   "about_short": "Bài đọc Qur'an theo surah hoặc người đọc, cùng phần đọc hằng ngày. Miễn phí, không quảng cáo.",
   "c_start": "Bắt đầu",
@@ -2747,8 +2747,8 @@
   "ch_sent": "Đã đăng surah trong kênh.",
   "ch_fail": "Không thể đăng surah trong “{c}”. Chúng tôi sẽ thử lại vào giờ đăng tiếp theo.",
   "ch_cap": "Surah {s}\n\nNgười đọc: {r}\nSố câu: {n}\nThời lượng: {d}",
-  "ch_priv": "Nếu bạn bật đăng trong kênh của mình, ID và tên kênh, số cuộc trò chuyện của bạn và các cài đặt đăng sẽ được lưu. Tất cả bị xóa khi bạn ngừng đăng hoặc gỡ bot khỏi kênh.",
-  "lang_priv": "Nếu bạn chọn một ngôn ngữ trong danh sách ngôn ngữ, lựa chọn của bạn sẽ được lưu cùng số cuộc trò chuyện và bị xóa khi bạn chặn bot.",
+  "ch_priv": "Nếu bạn bật đăng trong kênh của mình, ID và tên kênh, số cuộc trò chuyện của bạn và các cài đặt đăng sẽ được lưu. Tất cả bị xóa tự động khi bạn ngừng đăng hoặc gỡ bot khỏi kênh.",
+  "lang_priv": "Nếu bạn chọn một ngôn ngữ trong danh sách ngôn ngữ, lựa chọn của bạn sẽ được lưu cùng số cuộc trò chuyện và bị xóa tự động khi bạn chặn bot.",
   "ch_link": "Liên kết bài đọc"
  },
  "zh": {
@@ -2785,7 +2785,7 @@
   "w_send": "立即发送",
   "w_khatm": "您已跟随这位诵读者听完整部《古兰经》。下一段诵读将从开端章重新开始。",
   "w_private": "每日诵读仅在与机器人的私聊中可用。",
-  "privacy": "无广告，无需账号。机器人不保存您的消息或搜索内容，仅统计每日请求总数，且不与任何人关联。如果您开启每日诵读，将保存对话编号、您的语言、诵读者、时间以及您在《古兰经》中的进度；关闭该功能或屏蔽机器人后将全部删除。",
+  "privacy": "无广告，无需账号。机器人不保存您的消息或搜索内容，仅统计每日请求总数，且不与任何人关联。如果您开启每日诵读，将保存对话编号、您的语言、诵读者、时间以及您在《古兰经》中的进度；关闭该功能或屏蔽机器人后将自动全部删除。",
   "about": "收录完整《古兰经》诵读及先知寺塔拉威哈拜录音：可按苏拉、诵读者或经文查找，或开启每日诵读。免费，无广告。",
   "about_short": "按苏拉或诵读者收听《古兰经》诵读，并提供每日诵读。免费，无广告。",
   "c_start": "开始",
@@ -2811,8 +2811,8 @@
   "ch_sent": "苏拉已在频道发布。",
   "ch_fail": "未能在“{c}”发布苏拉。我们将在下一个预定时间重试。",
   "ch_cap": "苏拉 {s}\n\n诵读者：{r}\n节数：{n}\n时长：{d}",
-  "ch_priv": "如果您在自己的频道开启发布，我们会保存频道的ID和名称、您的对话编号以及发布设置。停止发布或将机器人移出频道后，这些信息会全部删除。",
-  "lang_priv": "如果您从语言列表中选择语言，您的选择将与对话编号一起保存，并在您屏蔽机器人后删除。",
+  "ch_priv": "如果您在自己的频道开启发布，我们会保存频道的ID和名称、您的对话编号以及发布设置。停止发布或将机器人移出频道后，这些信息会自动全部删除。",
+  "lang_priv": "如果您从语言列表中选择语言，您的选择将与对话编号一起保存，并在您屏蔽机器人后自动删除。",
   "ch_link": "诵读链接"
  }
 }

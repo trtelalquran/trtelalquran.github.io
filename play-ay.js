@@ -1,6 +1,16 @@
 (function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
+// رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
+[].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
-function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
+// السطر الشغال: إطار ذهبي وزر إيقاف. وداخل الصفحة الرئيسية يشغّله مشغّلها نفسه (TrRow) ويخبرنا بالشغال (TrNow)، فلا مشغّلان (2027-01-01)
+var mk=null;function mark(l,p){if(mk&&mk!==l)mk.querySelector('.pl').removeAttribute('aria-pressed');if(l||mk)[].forEach.call(document.querySelectorAll('ul.tr li.on'),function(x){if(x!==l)x.classList.remove('on','go');});
+mk=l;if(l){l.classList.add('on');l.classList.toggle('go',!!p);l.querySelector('.pl').setAttribute('aria-pressed',!!p);}}
+function key(u){u=String(u||'').replace(/^https:\/\/(archive\.org\/download|(files|cdn)\.trtel\.vip\/a)\//,'');try{return decodeURIComponent(u);}catch(e){return u;}}
+window.TrNow=function(u,p){if(!u){if(mk&&au.paused)mark(null);return;}var f=null,q=key(u);[].some.call(document.querySelectorAll('ul.tr li[data-u]'),function(l){if(key(l.dataset.u)===q)f=l;return f;});if(f||mk)mark(f,p);};
+window.TrNx=function(d){var n=cur&&(d<0?cur.previousElementSibling:cur.nextElementSibling);if(n)go(n);};
+function shell(li){try{return parent!==window&&!li.dataset.b&&parent.TrRow&&parent.TrRow(li.dataset.u);}catch(e){return false;}}
+au.addEventListener('play',function(){mark(cur,true);});au.addEventListener('pause',function(){if(mk===cur)mark(cur,false);});
+function go(li){cur=li;mark(li,true);var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;pos=0;au.src=at(u);var a=+li.dataset.a||0;if(a)au.currentTime=a;au.play().catch(function(){});}
 // تعثّر المصدر: نكمل من المصدر التالي ومن الثانية نفسها. والصوت العالق بلا خطأ 15ث يُعامل كتعثّر (2026-12-22؛ في التطبيق يتولاه مشغّله)
 // بطء السيرفر: انتظار 8ث أو توقفان أثناء السماع خلال 3 دقائق ينقل إلى Cloudflare فقط، ولا انتقال بعدها بسبب البطء
@@ -17,4 +27,4 @@ setInterval(function(){if(window.TrtelNative||window.TrtelApp||!au.dataset.u||au
 var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl()?8000:15000)){pa=0;nx();}},2000);
 au.addEventListener('loadedmetadata',function(){var a=cur&&+cur.dataset.a;if(a&&au.currentTime<a)au.currentTime=a;});au.addEventListener('timeupdate',function(){var b=cur&&+cur.dataset.b;if(b&&au.currentTime>=b){au.pause();au.currentTime=+cur.dataset.a||0;}});
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
-document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();
+document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if((li!==cur||au.paused)&&shell(li))return;if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();

@@ -28,6 +28,10 @@
     return t.replace(/^من\s+(.+?)\s+إلى\s+/, '$1 – ').replace(SRE, (m, p, s) => (p === '،' ? x.comma : p) + SM.get(s)).replace(/،/g, x.comma).replace(/(\d+)هـ/g, x.ah).replace(/مختارات من (\d+) سورة - أولها/, x.sel); };
   const label = it => it.t ? title(it.t) : L.n ? (L.w.includes('{s}') ? L.w.replace('{s}', surah(it.n)) : L.w + ' ' + surah(it.n)) : 'سورة ' + surah(it.n);
   const short = it => it.t ? title(it.t) : surah(it.n);
+  // أئمة التراويح لكل سورة (2026-12-31): ملف الموقع نفسه، يُحمَّل عند أول تراويح تُعرض
+  let IMS = null, imsQ = false;
+  const imams = it => { const y = it.s && it.s.y; if (!y || !it.n) return ''; if (!IMS) { if (!imsQ) { imsQ = true; getJ('../lists/tarawih-imams.json').then(j => { IMS = j; }).catch(() => {}); } return ''; }
+    return [...((IMS.years[y] || [])[it.n - 1] || '')].map(k => rec(IMS.imams[k])).join(L.x ? L.x.comma + (/[、，]$/.test(L.x.comma) ? '' : ' ') : '، '); };
   const who = it => { const s = it.s; if (!s) return ''; return s.y ? T('year', s.y) : rec(s.r) + (s.t ? ' · ' + T('haramain') : ''); };
 
   /* ───── الجداول والروابط ───── */
@@ -240,7 +244,13 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
   window.StTg = () => toggle();
   function toggle() { if (P.want || wait) { wait = false; P.stop(); } else start(); }
   function choose(id) { if (id === cur && P.want) return; cur = id; store.set('id', id); url(); start(); }
-  function start() { relayCheck(); oops = false; const S = schedule(cur); wait = !S; if (S) P.play(S, cur); else { if (P.want) P.stop(); paint(); } }
+  /* العدّاد المجهول (المالك 2026-12-29): بعد دقيقة استماع يُرسل معرّف المحطة وحده، مرة في اليوم لكل محطة ما دامت الصفحة مفتوحة. لا في التطبيق ولا خارج trtel.vip */
+  const sent = new Set(); let ctr;
+  function count() {
+    clearTimeout(ctr); if (NB || BOT || !/^(www\.)?trtel\.vip$/.test(location.hostname) || !navigator.sendBeacon) return;
+    const id = cur; ctr = setTimeout(() => { const k = id + new Date().toDateString(); if (id !== cur || !P.want || P.lost || !P.a.currentTime || sent.has(k)) return; sent.add(k); navigator.sendBeacon('https://trtel-count.trtelalquran.workers.dev/', id); }, 60000);
+  }
+  function start() { count(); relayCheck(); oops = false; const S = schedule(cur); wait = !S; if (S) P.play(S, cur); else { if (P.want) P.stop(); paint(); } }
   const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
   const set = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   let shown = '', meta = '', fitK = '';
@@ -261,15 +271,15 @@ face(); set($('#d1'), d[0]); set($('#d2'), d[1]);
     if (!N) { ['#big', '#who', '#nx', '#t0', '#t1'].forEach(x => set($(x), '')); return; }
     const { S, i, ms } = N, it = S.items[i], nx = S.items[(i + 1) % S.items.length];
     const b = label(it); set($('#big'), b); $('#big').classList.toggle('long', b.length > 17);
-    const w = it.m ? it.m.native : who(it); set($('#now'), b + ' · ' + (w || name(st))); set($('#who'), w === name(st) ? '' : w); set($('#nx'), T('next', short(nx) + (nx.s && who(nx) !== who(it) ? ' · ' + who(nx) : '')));
+    const w = it.m ? it.m.native : who(it); set($('#now'), b + ' · ' + (w || name(st))); set($('#who'), [w === name(st) ? '' : w, imams(it)].filter(Boolean).join(' · ')); set($('#nx'), T('next', short(nx) + (nx.s && who(nx) !== who(it) ? ' · ' + who(nx) : '')));
     $('#pr').style.transform = `scaleX(${Math.min(1, ms / 1000 / it.d)})`; set($('#t0'), fmt(Math.min(ms / 1000, it.d))); set($('#t1'), fmt(it.d)); fit();
     session(it, st);
   }
   const marks = () => app.querySelectorAll('.c').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === cur));
   function session(it, st) {
     if (NB || !('mediaSession' in navigator) || !P.want) return;
-    const m = label(it) + '|' + name(st) + '|' + who(it); if (m === meta) return; meta = m;
-    navigator.mediaSession.metadata = new MediaMetadata({ title: label(it), artist: it.m ? it.m.native : who(it), album: name(st), artwork: [{ src: new URL('icons/512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
+    const m = label(it) + '|' + name(st) + '|' + who(it) + imams(it); if (m === meta) return; meta = m;
+    navigator.mediaSession.metadata = new MediaMetadata({ title: label(it), artist: it.m ? it.m.native : imams(it) || who(it), album: name(st), artwork: [{ src: new URL('icons/512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
     navigator.mediaSession.setActionHandler('play', start); navigator.mediaSession.setActionHandler('pause', () => P.stop());
     navigator.mediaSession.setActionHandler('nexttrack', () => choose(step(1).id)); navigator.mediaSession.setActionHandler('previoustrack', () => choose(step(-1).id));   // ينقلان بين المحطات
   }

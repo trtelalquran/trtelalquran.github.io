@@ -79,4 +79,4 @@
 - `data/v1/` فهرس التلاوات للمطورين (JSON وCSV)، يبنيه `build_open_data.py` من `app/catalog.json`، ويستدعيه `build_app_catalog.py` وحده بعد كل إضافة للمكتبة. فحص prepublish يرفض الطلب إن لم يطابق الفهرس.
 - لا يُحذف حقل من v1 ولا يتغيّر معناه. لا يُنشر فيه رابط cdn ولا EveryAyah ولا نص آية. لو ثقل الحمل على السيرفر: قدّم الأرشيف في `AUDIO_BASES` وأعد البناء.
 - صفحة الشرح `developers.html` ونصوصها مفاتيح `d*` في `i18n/trust.json`.
-- الموصل `worker/mcp/` (MCP، للقراءة فقط، https://trtel.vip/mcp) عامل مستقل اسمه `trtel-mcp` يقرأ `data/v1` المنشورة، وينشره `mcp-worker.yml` ويجرّبه بعد كل تعديل. حدّه قاعدة Rate limiting في Cloudflare: 30 طلبًا كل 10 ثوانٍ من العنوان الواحد. وقسم خصوصيته من نص الصفحة نفسه (`build_privacy.py`).
+- الموصل `worker/mcp/` (MCP، للقراءة فقط، https://mcp.trtel.vip، والقديم trtel.vip/mcp يعمل أيضًا) عامل مستقل اسمه `trtel-mcp` يقرأ `data/v1` المنشورة، وينشره `mcp-worker.yml` ويجرّبه بعد كل تعديل. حدّه قاعدة Rate limiting في Cloudflare: 30 طلبًا كل 10 ثوانٍ من العنوان الواحد. وقسم خصوصيته من نص الصفحة نفسه (`build_privacy.py`).

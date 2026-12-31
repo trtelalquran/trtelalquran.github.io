@@ -13,7 +13,7 @@
   --base  يفحص ما تغيّر عن هذا الفرع فقط (الافتراضي)، و--all يفحص كل الملفات.
 يخرج 1 إن وُجدت مشكلة.
 """
-import argparse, glob, json, os, re, subprocess, sys, urllib.request
+import argparse, glob, json, os, re, subprocess, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -93,13 +93,14 @@ def added_lines(base):
     return diff_lines(base, '+')
 
 
-URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`]+')
+URL_RE = re.compile(r'https?://[^\s"\'<>()\\\]{}|^`،؛]+')
 UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 
 def found(line):
     """روابط السطر، عدا ما يليه «{» (قالب يُكمَّل في الكود: …/{s}{a}.mp3)، وعدا بادئة تنتهي بـ«/» ويليها «+» (2026-12-24)."""
-    return [m.group() for m in URL_RE.finditer(line)
+    # الرابط بحروف عربية هو نفسه المرمّز بـ%D8: يُوحَّد فلا يُعد القديم جديدًا، ويُطلب بلا خطأ ترميز (2026-12-31)
+    return [re.sub(r'[^\x00-\x7f]+', lambda c: urllib.parse.quote(c[0]), m.group()) for m in URL_RE.finditer(line)
             if line[m.end():m.end() + 1] != '{' and not (m.group().endswith('/') and PREFIX_RE.match(line[m.end():]))]
 
 
@@ -113,6 +114,10 @@ def own_page(u):
     p = re.split('[?#]', u[len('https://trtel.vip/'):])[0]
     if '..' in p or '%' in p:
         return False
+    m = re.fullmatch(r'clips/(\d+(?:-\d+)*)', p)   # رابط مقطع يخدمه Worker: يكفي وجوده في القائمة، فلا تُرسل آلاف الطلبات للموقع (2026-12-31)
+    if m:
+        with open('clips/list.json', encoding='utf-8') as f:
+            return set(map(int, m[1].split('-'))) <= {x['i'] for x in json.load(f)}
     return os.path.isfile(p + 'index.html' if p == '' or p.endswith('/') else p)
 
 
@@ -133,14 +138,16 @@ def check_url(u):
     if u in FILE_BASES:
         return u, check_url(file_sample(u))[1]
     u = u.rstrip('.,;:')
-    if re.search(r'\{|\$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
+    if re.search(r'\{|\$|:splat$|localhost|example\.(com|org)|127\.0\.0\.1|schemas\.android\.com|appassets\.androidplatform\.net|www\.w3\.org|schemas\.xmlsoap', u):  # مساحات أسماء XML ليست روابط
         return u, None
     if u.endswith('-') or (u.startswith('https://raw.githubusercontent.com/') and u.endswith('/')):  # بادئة روابط تُكمَّل في الكود (مثل base في stations.json)، لا رابط كامل (2026-12-13)؛ ومثلها مجلد في raw.githubusercontent
         return u, None
     if own_page(u):
         return u, None
-    if u == 'https://trtel.vip/mcp':   # الموصل يقبل POST فقط: يكفي وجود كوده، وتجربته الحقيقية في mcp-worker.yml (2026-12-28)
+    if u in ('https://mcp.trtel.vip', 'https://trtel.vip/mcp'):   # الموصل يقبل POST فقط: يكفي وجود كوده، وتجربته الحقيقية في mcp-worker.yml (2026-12-28)
         return u, None if os.path.isfile('worker/mcp/index.js') else 'HTTP 404'
+    if u == 'https://api.cloudflare.com/client/v4/graphql':   # يقبل POST فقط، ويجرّبه uptime.yml كل 15 دقيقة (2026-12-31)
+        return u, None
     if u.startswith('https://api.github.com/') and u.endswith('/dispatches'):   # يقبل POST فقط: يُفحص ملف التشغيل نفسه (2026-12-27)
         return u, check_url(u[:-len('/dispatches')])[1]
     for method in ('HEAD', 'GET'):

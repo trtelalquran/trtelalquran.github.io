@@ -1,0 +1,19 @@
+# عدّاد محطات ترتيل المجهول (2026-12-29). يُنشر تلقائيًا من .github/workflows/count-worker.yml
+name = "trtel-count"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Analytics Engine: صف لكل تشغيل فيه معرّف المحطة ووقته فقط، ويُحذف بعد 3 أشهر
+[[analytics_engine_datasets]]
+binding = "PLAYS"
+dataset = "trtel_stations"
+
+# ومكتبة المقاطع: الحدث ورقم المقطع ووقته فقط (2026-12-31)
+[[analytics_engine_datasets]]
+binding = "CLIPS"
+dataset = "trtel_clips"
+
+# لا يُسجَّل أي طلب
+[observability]
+enabled = false

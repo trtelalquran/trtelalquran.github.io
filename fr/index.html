@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trtel">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/fr.js?v=16474239"></script>
+<script src="../i18n/fr.js?v=3ace2239"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -449,7 +449,7 @@ html:not([lang="ar"]) .tabs button{font-size:14.5px;font-weight:600}
 /* زر «أضف للشاشة الرئيسية» بجانب المشاركة، وشريط يظهر مرة لزائر الجوال (2026-11-24) */
 .frow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .frow .btn.fshare{margin:0}
-.lact{margin:16px 0 0}
+.lact{margin:16px 0 0}.lact.lsit{margin-top:8px}a.nb{text-decoration:none}
 .lact .btn.fshare svg,.nvsub .nact svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.lact .btn.fshare svg{width:15px;height:15px}
 html.mread .lact,html.embed .lact,html.cmp .lact{display:none!important}
 .btn.fshare.inst{text-decoration:none;color:inherit}
@@ -694,6 +694,8 @@ html[dir="ltr"] .mlist button::after{transform:rotate(-135deg)}
 /* تلاوة من «تحميلاتي» في المشغّل الكبير: لا قرص ولا شريط سور ولا خيارات محطة (2026-12-20) */
 html.ext #dial,html.ext #bar,html.ext #hint,html.ext #pickBox,html.ext #seg,html.ext #lv,html.ext #favBtn,html.ext #shufBtn,html.ext #shrBtn,html.ext #nxt,html.ext #ay,html.ext #musBtn{visibility:hidden}
 html[data-v="listen"] .mini,html[data-v="stn"] .mini,html.mread .mini,html.cmp .mini,html.embed .mini,html[data-v="adh"].adhs .mini{display:none}   /* adhs: بطاقات أذكار الصباح والمساء بلا شريط المشغّل (2026-12-10) */
+.msr{display:none;flex:1 0 100%;align-items:center;gap:10px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}.msr input{flex:1;min-width:0;height:20px;margin:0;accent-color:var(--gold)}
+.mini.sk{flex-wrap:wrap}.mini.sk .msr{display:flex}   /* شريط التقديم لما ليس بثًا مباشرًا (2027-01-01) */
 .mini button{background:none;border:0;padding:0}
 .mini .mp{flex:none;width:40px;height:40px;border-radius:50%;background:var(--on);color:var(--on-ink);display:grid;place-items:center}
 :root[data-theme="dark"] .mini .mp{background:none;border:2px solid var(--gold);color:var(--gold)}
@@ -925,6 +927,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     </div>
     <button class="nb" type="button" data-v="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i18n="nvAbout">À propos de Trtel</span></button>
     <button class="nb nact" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="helpH">Contribuez à faire connaître le site</span></button>
+    <a class="nb nact" href="sites/" target="_blank" rel="opener" data-sites><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Sites web Trtel</span></a>
     <button class="nb nact" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Ajouter à l’écran d’accueil</span></button>
   </div>
 </nav>
@@ -1027,6 +1030,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <p class="hds" data-h="vs" hidden></p>
     </aside>
     <div class="frow lact"><button class="btn fshare" type="button" data-share><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span data-i18n="helpH">Contribuez à faire connaître le site</span></button><button class="btn fshare inst" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Ajouter à l’écran d’accueil</span></button></div>
+    <div class="frow lact lsit"><a class="btn fshare inst" href="sites/" target="_blank" rel="opener" data-sites><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Sites web Trtel</span></a></div>
     </div>
 
     <section class="lists" id="lists">
@@ -1089,7 +1093,6 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
           <div class="axrow"><span class="axic"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12C0 18.09 4.53 23.11 10.4 23.9V21.5A1.59 1.59 0 0 0 9.32 19.97A8.41 8.41 0 0 1 3.6 11.8A8.37 8.37 0 0 1 12.09 3.6A8.4 8.4 0 0 1 20.4 12.31L20.39 12.38A8.68 8.68 0 0 1 20.36 12.76C20.36 12.83 20.35 12.9 20.34 12.96C20.34 13.04 20.33 13.12 20.32 13.19L20.3 13.29C19.27 20.07 10.45 23.87 10.4 23.9C10.92 23.97 11.46 24 12 24C18.63 24 24 18.63 24 12S18.63 0 12 0Z"/></svg></span>
           <div class="axtx"><p data-i18n-html="alexaSay">Dites : <q>« Alexa, open Quran Recitations »</q></p>
           <p class="sm" data-i18n="alexaMore">La lecture commence là où en est la radio du site. Pour la contrôler : « Alexa, next » pour la sourate suivante, « Alexa, stop » pour arrêter.</p></div></div>
-          <a class="cp axbtn" id="alexaLink" href="https://www.amazon.com/dp/B0HRYB4786" target="_blank" rel="noopener" data-i18n="alexaBtn">Activer la skill dans la boutique Alexa</a>
         </div>
         <div class="it" id="embIt"><b data-i18n="embH">5. Mettez la radio sur votre site</b>
           <p class="sm" data-i18n="embD">Ajoutez le lecteur de la radio Trtel au site de votre mosquée, de votre association ou de votre blog en copiant un court code, gratuitement, sans publicité ni pistage.</p>
@@ -1155,11 +1158,12 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="btn fshare" id="shareBtn" type="button" data-share><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5a3 3 0 0 0 .1.7l-7 4a3 3 0 1 0 0 4.6l7 4A3 3 0 1 0 18 16z"/></svg><span data-i18n="helpH">Contribuez à faire connaître le site</span></button>
     <button class="btn fshare inst" id="instBtn" type="button" data-inst><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><span data-i18n="instH">Ajouter à l’écran d’accueil</span></button>
     </div>
+    <div class="frow"><a class="btn fshare inst" href="sites/" target="_blank" rel="opener" data-sites><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Sites web Trtel</span></a></div>
     <p class="lead" data-i18n="waqf">Cette radio est un waqf (œuvre pieuse perpétuelle) consacré à Allah le Très-Haut. Aidez à la faire connaître, car celui qui indique un bien est comme celui qui l’accomplit.</p>
     <p><span data-i18n="mailL">Pour vos remarques et suggestions, et si vous détenez des droits sur un contenu, nous le retirons dès votre demande :</span> <a class="mail" href="mailto:info@trtel.vip">info@trtel.vip</a></p>
     <p class="alt"><b data-i18n="altL">Liens alternatifs :</b> <span data-i18n="altD">Si trtel.vip ne s’ouvre pas chez vous, le même site, avec tout son contenu, est accessible via ces deux liens :</span><br> <a href="https://trtel.pages.dev/" dir="ltr">trtel.pages.dev</a> · <a href="https://trtelalquran.netlify.app/" dir="ltr">trtelalquran.netlify.app</a></p>
     <p class="idx"><a href="surahs.html" data-i18n="idxS">Sourates</a> · <a href="reciters.html" data-i18n="idxR">Récitateurs, Mushafs et Tarawih</a> · <a href="../trust.html" data-i18n="idxT">Confiance et état des services</a> · <a href="../privacy.html" data-i18n="idxP">Politique de confidentialité</a></p>
-    <!--SEOLINKS--><style>.seol{max-width:760px;margin:14px auto 0;font-size:13px;line-height:1.9;color:var(--mut)}.seol p{margin:6px 0}.seol h3{font-size:14px;margin:12px 0 2px;color:var(--ink)}.seol a{color:inherit}.seol .k{font-weight:600}.seol>summary{cursor:pointer;text-align:center;list-style:none;opacity:.85}.seol>summary::-webkit-details-marker{display:none}.seol>summary:after{content:" ▾"}.seol[open]>summary:after{content:" ▴"}</style><details class="seol"><summary>Sourates · Langues</summary><p>Écoutez gratuitement le Saint Coran : radio islamique du Coran en direct 24 h/24, imams des Deux Saintes Mosquées, Mushafs de la Mosquée du Prophète, Tarawih et mp3. Vous y trouverez aussi les heures de prière, les invocations et adhkar, ainsi que des versets célèbres avec leur exégèse. Choisissez une sourate pour l’écouter récitée par les imams de la Mosquée du Prophète et des Deux Saintes Mosquées, ou pour la lire dans le Mushaf avec un tafsir abrégé. Chaque Mushaf, chaque récitateur et chaque année de Tarawih a sa propre page d’écoute et de téléchargement. La radio en direct les réunit tous, 24 h/24.</p><h3>Trtel : récitations du Saint Coran</h3><p>Trtel est un site gratuit, constitué en waqf, pour écouter le Saint Coran. Il réunit en un seul endroit des récitations du Coran par plusieurs cheikhs, ainsi que les Tarawih de la Mosquée du Prophète dirigées par ses honorables imams, sans publicité et sans inscription.</p><h3>Radio du Coran en direct 24 h/24</h3><p>La radio Trtel diffuse des récitations en continu, jour et nuit, en passant sans interruption des récitations complètes du Coran aux sourates isolées. Écoutez-la sur le site, lancez-la dans n’importe quel lecteur audio avec le lien du direct ou la liste M3U, suivez-la comme podcast, ou demandez-la simplement à Alexa de vive voix.</p><h3>Mushafs et Tarawih des imams de la Mosquée du Prophète</h3><p>La bibliothèque propose des Mushafs complets classés par sourate, les prières de Tarawih de la Mosquée du Prophète au fil des années et des récitations choisies de chaque récitateur. Chaque Mushaf, récitateur et année de Tarawih a sa propre page, où vous pouvez écouter n’importe quelle sourate ou la télécharger en mp3 pour l’écouter hors ligne.</p><h3>Le Mushaf, le tafsir et les traductions des sens</h3><p>Lisez le Saint Coran dans le Mushaf du site avec le tafsir abrégé et des traductions approuvées des sens du Coran dans des dizaines de langues. Chaque jour, la page d’accueil présente aussi un verset avec son tafsir, des enseignements pour la méditation et un hadith prophétique authentique avec son explication.</p><h3>Heures de prière et adhkar</h3><p>Les heures de prière de votre ville, avec un compte à rebours jusqu’à la prochaine prière et une alerte pour l’adhan, ainsi que les adhkar du matin et du soir et les invocations dans un onglet dédié.</p><h3>En plus de 40 langues</h3><p>L’interface de Trtel est traduite en 44 langues, chacune avec ses propres pages, afin que le Saint Coran parvienne aux musulmans partout dans le monde.</p><h3>L’application Trtel</h3><p>Bientôt, in sha Allah : l’application Trtel sur Google Play, Android Auto et Huawei AppGallery, avec la radio, les Mushafs et les heures de prière.</p><p>Cette radio est un waqf (œuvre pieuse perpétuelle) consacré à Allah le Très-Haut. Aidez à la faire connaître, car celui qui indique un bien est comme celui qui l’accomplit.</p><p><a href="https://trtel.vip/adhkar.html?l=fr">Invocations et adhkar</a> · <a href="https://trtel.vip/fr/prayer-times.html">Heures de prière</a><span data-ram hidden> · <a href="https://trtel.vip/fr/ramadan.html">Ramadan</a></span> · <a href="https://trtel.vip/fr/ayat.html">Versets célèbres</a></p><p><span class="k"><a href="https://trtel.vip/apps.html">Applications Trtel</a>:</span> <a href="https://trtel.vip/fr/kids/">Juz Amma Kids</a> · <a href="https://trtel.vip/fr/maani/">Quran Meanings Radio</a> · <a href="https://trtel.vip/fr/salah/">First Step: Wudu and Salah</a> · <a href="https://trtel.vip/fr/basir/">Basir</a> · <a href="https://trtel.vip/fr/stations/">Stations Trtel</a> · <a href="https://trtel.vip/fr/makan/">Trtel pour votre lieu</a> · <a href="https://trtel.vip/fr/khatma/">Khatma Trtel</a> · <a href="https://trtel.vip/fr/hifz/">Mémoriser et réviser</a></p><p><a href="https://trtel.vip/fr/learn-wudu.html">Comment faire les ablutions (woudou)</a> · <a href="https://trtel.vip/fr/learn-salah.html">La manière de prier, pas à pas</a></p><p><span class="k">Sourates:</span> <a href="https://trtel.vip/fr/surah/18.html">Sourate Al Kahf</a> · <a href="https://trtel.vip/fr/surah/36.html">Sourate Yâ Sîn</a> · <a href="https://trtel.vip/fr/surah/67.html">Sourate Al Mulk</a> · <a href="https://trtel.vip/fr/surah/55.html">Sourate Ar Rahmân</a> · <a href="https://trtel.vip/fr/surah/56.html">Sourate Al Waqi&#x27;a</a> · <a href="https://trtel.vip/fr/surah/2.html">Sourate Al Baqarah</a> · <a href="https://trtel.vip/fr/surah/1.html">Sourate Al Fâtiha</a> · <a href="https://trtel.vip/fr/surah/112.html">Sourate Al Ikhlâs</a> · <a href="https://trtel.vip/fr/surah/19.html">Sourate Maryam</a> · <a href="https://trtel.vip/fr/surah/12.html">Sourate Yûsuf</a> · <a href="https://trtel.vip/fr/surah/32.html">Sourate As Sajda</a> · <a href="https://trtel.vip/fr/surah/76.html">Sourate Al Insân</a> · <a href="https://trtel.vip/fr/surahs.html">Sourates du Saint Coran</a></p><p><span class="k">Langues:</span> <a href="https://trtel.vip/" hreflang="ar" lang="ar">العربية</a> · <a href="https://trtel.vip/en/" hreflang="en" lang="en">English</a> · <a href="https://trtel.vip/id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="https://trtel.vip/ur/" hreflang="ur" lang="ur">اردو</a> · <a href="https://trtel.vip/bn/" hreflang="bn" lang="bn">বাংলা</a> · <a href="https://trtel.vip/hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="https://trtel.vip/tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="https://trtel.vip/ha/" hreflang="ha" lang="ha">Hausa</a> · <a href="https://trtel.vip/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a> · <a href="https://trtel.vip/uz/" hreflang="uz" lang="uz">Oʻzbekcha</a> · <a href="https://trtel.vip/ps/" hreflang="ps" lang="ps">پښتو</a> · <a href="https://trtel.vip/sw/" hreflang="sw" lang="sw">Kiswahili</a> · <a href="https://trtel.vip/so/" hreflang="so" lang="so">Soomaali</a> · <a href="https://trtel.vip/am/" hreflang="am" lang="am">አማርኛ</a> · <a href="https://trtel.vip/az/" hreflang="az" lang="az">Azərbaycanca</a> · <a href="https://trtel.vip/kk/" hreflang="kk" lang="kk">Қазақ тілі</a> · <a href="https://trtel.vip/fr/" hreflang="fr" lang="fr">Français</a> · <a href="https://trtel.vip/ru/" hreflang="ru" lang="ru">Русский</a> · <a href="https://trtel.vip/ta/" hreflang="ta" lang="ta">தமிழ்</a> · <a href="https://trtel.vip/ml/" hreflang="ml" lang="ml">മലയാളം</a> · <a href="https://trtel.vip/te/" hreflang="te" lang="te">తెలుగు</a> · <a href="https://trtel.vip/zh/" hreflang="zh" lang="zh">中文</a> · <a href="https://trtel.vip/sq/" hreflang="sq" lang="sq">Shqip</a> · <a href="https://trtel.vip/bs/" hreflang="bs" lang="bs">Bosanski</a> · <a href="https://trtel.vip/tl/" hreflang="tl" lang="tl">Filipino</a> · <a href="https://trtel.vip/th/" hreflang="th" lang="th">ไทย</a> · <a href="https://trtel.vip/bg/" hreflang="bg" lang="bg">Български</a> · <a href="https://trtel.vip/de/" hreflang="de" lang="de">Deutsch</a> · <a href="https://trtel.vip/el/" hreflang="el" lang="el">Ελληνικά</a> · <a href="https://trtel.vip/es/" hreflang="es" lang="es">Español</a> · <a href="https://trtel.vip/he/" hreflang="he" lang="he">עברית</a> · <a href="https://trtel.vip/hr/" hreflang="hr" lang="hr">Hrvatski</a> · <a href="https://trtel.vip/it/" hreflang="it" lang="it">Italiano</a> · <a href="https://trtel.vip/ja/" hreflang="ja" lang="ja">日本語</a> · <a href="https://trtel.vip/ko/" hreflang="ko" lang="ko">한국어</a> · <a href="https://trtel.vip/mk/" hreflang="mk" lang="mk">Македонски</a> · <a href="https://trtel.vip/nl/" hreflang="nl" lang="nl">Nederlands</a> · <a href="https://trtel.vip/pt/" hreflang="pt" lang="pt">Português</a> · <a href="https://trtel.vip/ro/" hreflang="ro" lang="ro">Română</a> · <a href="https://trtel.vip/sr/" hreflang="sr" lang="sr">Српски</a> · <a href="https://trtel.vip/sv/" hreflang="sv" lang="sv">Svenska</a> · <a href="https://trtel.vip/uk/" hreflang="uk" lang="uk">Українська</a> · <a href="https://trtel.vip/vi/" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="https://trtel.vip/fa/" hreflang="fa" lang="fa">فارسی</a></p></details><!--/SEOLINKS-->
+    <!--SEOLINKS--><style>.seol{max-width:760px;margin:14px auto 0;font-size:13px;line-height:1.9;color:var(--mut)}.seol p{margin:6px 0}.seol h3{font-size:14px;margin:12px 0 2px;color:var(--ink)}.seol a{color:inherit}.seol .k{font-weight:600}.seol>summary{cursor:pointer;text-align:center;list-style:none;opacity:.85}.seol>summary::-webkit-details-marker{display:none}.seol>summary:after{content:" ▾"}.seol[open]>summary:after{content:" ▴"}</style><details class="seol"><summary>Sourates · Langues</summary><p>Écoutez gratuitement le Saint Coran : radio islamique du Coran en direct 24 h/24, imams des Deux Saintes Mosquées, Mushafs de la Mosquée du Prophète, Tarawih et mp3. Vous y trouverez aussi les heures de prière, les invocations et adhkar, ainsi que des versets célèbres avec leur exégèse. Choisissez une sourate pour l’écouter récitée par les imams de la Mosquée du Prophète et des Deux Saintes Mosquées, ou pour la lire dans le Mushaf avec un tafsir abrégé. Chaque Mushaf, chaque récitateur et chaque année de Tarawih a sa propre page d’écoute et de téléchargement. La radio en direct les réunit tous, 24 h/24.</p><h3>Trtel : récitations du Saint Coran</h3><p>Trtel est un site gratuit, constitué en waqf, pour écouter le Saint Coran. Il réunit en un seul endroit des récitations du Coran par plusieurs cheikhs, ainsi que les Tarawih de la Mosquée du Prophète dirigées par ses honorables imams, sans publicité et sans inscription.</p><h3>Radio du Coran en direct 24 h/24</h3><p>La radio Trtel diffuse des récitations en continu, jour et nuit, en passant sans interruption des récitations complètes du Coran aux sourates isolées. Écoutez-la sur le site, lancez-la dans n’importe quel lecteur audio avec le lien du direct ou la liste M3U, suivez-la comme podcast, ou demandez-la simplement à Alexa de vive voix.</p><h3>Mushafs et Tarawih des imams de la Mosquée du Prophète</h3><p>La bibliothèque propose des Mushafs complets classés par sourate, les prières de Tarawih de la Mosquée du Prophète au fil des années et des récitations choisies de chaque récitateur. Chaque Mushaf, récitateur et année de Tarawih a sa propre page, où vous pouvez écouter n’importe quelle sourate ou la télécharger en mp3 pour l’écouter hors ligne.</p><h3>Le Mushaf, le tafsir et les traductions des sens</h3><p>Lisez le Saint Coran dans le Mushaf du site avec le tafsir abrégé et des traductions approuvées des sens du Coran dans des dizaines de langues. Chaque jour, la page d’accueil présente aussi un verset avec son tafsir, des enseignements pour la méditation et un hadith prophétique authentique avec son explication.</p><h3>Heures de prière et adhkar</h3><p>Les heures de prière de votre ville, avec un compte à rebours jusqu’à la prochaine prière et une alerte pour l’adhan, ainsi que les adhkar du matin et du soir et les invocations dans un onglet dédié.</p><h3>En plus de 40 langues</h3><p>L’interface de Trtel est traduite en 44 langues, chacune avec ses propres pages, afin que le Saint Coran parvienne aux musulmans partout dans le monde.</p><h3>L’application Trtel</h3><p>Bientôt, in sha Allah : l’application Trtel sur Google Play, Android Auto et Huawei AppGallery, avec la radio, les Mushafs et les heures de prière.</p><p>Cette radio est un waqf (œuvre pieuse perpétuelle) consacré à Allah le Très-Haut. Aidez à la faire connaître, car celui qui indique un bien est comme celui qui l’accomplit.</p><p><a href="https://trtel.vip/adhkar.html?l=fr">Invocations et adhkar</a> · <a href="https://trtel.vip/fr/prayer-times.html">Heures de prière</a><span data-ram hidden> · <a href="https://trtel.vip/fr/ramadan.html">Ramadan</a></span> · <a href="https://trtel.vip/fr/ayat.html">Versets célèbres</a></p><p><span class="k"><a href="https://trtel.vip/apps.html">Applications Trtel</a>:</span> <a href="https://trtel.vip/fr/kids/">Juz Amma Kids</a> · <a href="https://trtel.vip/fr/maani/">Quran Meanings Radio</a> · <a href="https://trtel.vip/fr/salah/">First Step: Wudu and Salah</a> · <a href="https://trtel.vip/fr/basir/">Basir</a> · <a href="https://trtel.vip/fr/sites/">Sites web Trtel</a> · <a href="https://trtel.vip/fr/stations/">Stations Trtel</a> · <a href="https://trtel.vip/fr/makan/">Trtel pour votre lieu</a> · <a href="https://trtel.vip/fr/khatma/">Khatma Trtel</a> · <a href="https://trtel.vip/fr/hifz/">Mémoriser et réviser</a> · <a href="https://trtel.vip/fr/clips/">Clips du Coran</a></p><p><a href="https://trtel.vip/fr/learn-wudu.html">Comment faire les ablutions (woudou)</a> · <a href="https://trtel.vip/fr/learn-salah.html">La manière de prier, pas à pas</a></p><p><span class="k">Sourates:</span> <a href="https://trtel.vip/fr/surah/18.html">Sourate Al Kahf</a> · <a href="https://trtel.vip/fr/surah/36.html">Sourate Yâ Sîn</a> · <a href="https://trtel.vip/fr/surah/67.html">Sourate Al Mulk</a> · <a href="https://trtel.vip/fr/surah/55.html">Sourate Ar Rahmân</a> · <a href="https://trtel.vip/fr/surah/56.html">Sourate Al Waqi&#x27;a</a> · <a href="https://trtel.vip/fr/surah/2.html">Sourate Al Baqarah</a> · <a href="https://trtel.vip/fr/surah/1.html">Sourate Al Fâtiha</a> · <a href="https://trtel.vip/fr/surah/112.html">Sourate Al Ikhlâs</a> · <a href="https://trtel.vip/fr/surah/19.html">Sourate Maryam</a> · <a href="https://trtel.vip/fr/surah/12.html">Sourate Yûsuf</a> · <a href="https://trtel.vip/fr/surah/32.html">Sourate As Sajda</a> · <a href="https://trtel.vip/fr/surah/76.html">Sourate Al Insân</a> · <a href="https://trtel.vip/fr/surahs.html">Sourates du Saint Coran</a></p><p><span class="k">Langues:</span> <a href="https://trtel.vip/" hreflang="ar" lang="ar">العربية</a> · <a href="https://trtel.vip/en/" hreflang="en" lang="en">English</a> · <a href="https://trtel.vip/id/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="https://trtel.vip/ur/" hreflang="ur" lang="ur">اردو</a> · <a href="https://trtel.vip/bn/" hreflang="bn" lang="bn">বাংলা</a> · <a href="https://trtel.vip/hi/" hreflang="hi" lang="hi">हिन्दी</a> · <a href="https://trtel.vip/tr/" hreflang="tr" lang="tr">Türkçe</a> · <a href="https://trtel.vip/ha/" hreflang="ha" lang="ha">Hausa</a> · <a href="https://trtel.vip/ms/" hreflang="ms" lang="ms">Bahasa Melayu</a> · <a href="https://trtel.vip/uz/" hreflang="uz" lang="uz">Oʻzbekcha</a> · <a href="https://trtel.vip/ps/" hreflang="ps" lang="ps">پښتو</a> · <a href="https://trtel.vip/sw/" hreflang="sw" lang="sw">Kiswahili</a> · <a href="https://trtel.vip/so/" hreflang="so" lang="so">Soomaali</a> · <a href="https://trtel.vip/am/" hreflang="am" lang="am">አማርኛ</a> · <a href="https://trtel.vip/az/" hreflang="az" lang="az">Azərbaycanca</a> · <a href="https://trtel.vip/kk/" hreflang="kk" lang="kk">Қазақ тілі</a> · <a href="https://trtel.vip/fr/" hreflang="fr" lang="fr">Français</a> · <a href="https://trtel.vip/ru/" hreflang="ru" lang="ru">Русский</a> · <a href="https://trtel.vip/ta/" hreflang="ta" lang="ta">தமிழ்</a> · <a href="https://trtel.vip/ml/" hreflang="ml" lang="ml">മലയാളം</a> · <a href="https://trtel.vip/te/" hreflang="te" lang="te">తెలుగు</a> · <a href="https://trtel.vip/zh/" hreflang="zh" lang="zh">中文</a> · <a href="https://trtel.vip/sq/" hreflang="sq" lang="sq">Shqip</a> · <a href="https://trtel.vip/bs/" hreflang="bs" lang="bs">Bosanski</a> · <a href="https://trtel.vip/tl/" hreflang="tl" lang="tl">Filipino</a> · <a href="https://trtel.vip/th/" hreflang="th" lang="th">ไทย</a> · <a href="https://trtel.vip/bg/" hreflang="bg" lang="bg">Български</a> · <a href="https://trtel.vip/de/" hreflang="de" lang="de">Deutsch</a> · <a href="https://trtel.vip/el/" hreflang="el" lang="el">Ελληνικά</a> · <a href="https://trtel.vip/es/" hreflang="es" lang="es">Español</a> · <a href="https://trtel.vip/he/" hreflang="he" lang="he">עברית</a> · <a href="https://trtel.vip/hr/" hreflang="hr" lang="hr">Hrvatski</a> · <a href="https://trtel.vip/it/" hreflang="it" lang="it">Italiano</a> · <a href="https://trtel.vip/ja/" hreflang="ja" lang="ja">日本語</a> · <a href="https://trtel.vip/ko/" hreflang="ko" lang="ko">한국어</a> · <a href="https://trtel.vip/mk/" hreflang="mk" lang="mk">Македонски</a> · <a href="https://trtel.vip/nl/" hreflang="nl" lang="nl">Nederlands</a> · <a href="https://trtel.vip/pt/" hreflang="pt" lang="pt">Português</a> · <a href="https://trtel.vip/ro/" hreflang="ro" lang="ro">Română</a> · <a href="https://trtel.vip/sr/" hreflang="sr" lang="sr">Српски</a> · <a href="https://trtel.vip/sv/" hreflang="sv" lang="sv">Svenska</a> · <a href="https://trtel.vip/uk/" hreflang="uk" lang="uk">Українська</a> · <a href="https://trtel.vip/vi/" hreflang="vi" lang="vi">Tiếng Việt</a> · <a href="https://trtel.vip/fa/" hreflang="fa" lang="fa">فارسی</a></p></details><!--/SEOLINKS-->
   </footer>
   </section>
   </div>
@@ -1168,6 +1172,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     <button class="mp" id="mPlay" type="button" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path id="mIc" d="M8 5v14l11-7z"/></svg></button>
     <button class="mx" id="mTx" type="button"><b id="mT">…</b><small id="mR"></small></button>
     <button class="mn" id="mNext" type="button" data-i18n-aria="nextBtn" aria-label="Sourate suivante"><svg viewBox="0 0 24 24"><path d="M18 5v14h-2V5zM4 5l10 7-10 7z"/></svg></button>
+    <div class="msr"><input id="mSk" type="range" min="0" max="1000" value="0" aria-labelledby="mT"><span id="mTm" dir="ltr"></span></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -1197,7 +1202,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     title: 'تلاوات من القرآن الكريم', stNab: 'تلاوات المسجد النبوي', stTrt: 'إذاعة ترتيل', stTar: 'تراويح المسجد النبوي',
     backLive: 'العودة للبث المباشر', tabTar: 'تراويح<small>المسجد النبوي</small>', favH: 'المفضلة', adNone: 'لا نتائج', favDel: 'احذف من المفضلة', recQ: 'ابحث باسم القارئ', favShuf: 'تشغيل عشوائي من المفضلة', shufOn: 'التشغيل العشوائي مفعّل', shufOff: 'التشغيل العشوائي متوقف', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
     allImams: 'إذاعة لكل الأئمة', allImamsSub: 'كل سورة بقراءة إمام مختلف',
-    allTar: 'إذاعة التراويح', allTarSub: 'كل سورة من سنة مختلفة', hintTar: 'كل سورة من سنة مختلفة',
+    allTar: 'إذاعة التراويح', allTarSub: 'كل سورة من سنة مختلفة', hintTar: 'كل سورة من سنة مختلفة', tarIms: 'أئمة هذه السنة: {n}',
     hintDragDial: 'اسحب المؤشر لاختيار السورة', hintDragBar: 'اسحب الشريط لاختيار السورة',
     dragOff: 'المؤشر يتحرك معك عند اختيار مصحف أو سنة', dragOffBar: 'الشريط ينسحب عند اختيار مصحف أو سنة',
     ofN: 'السورة {n} من 114', ayat: 'الآيات', ayah: 'الآية', tarY: 'تراويح {y}هـ', hrs: 'ساعة', about: 'نحو', plPart: 'مصاحف غير مكتملة', plRec: 'تلاوات حسب القارئ', plAllG: 'كل التلاوات', dlAllH: 'تحميل كل التلاوات دفعة واحدة',
@@ -1420,7 +1425,19 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     }
     return it.p = { long: t };
   }
+  // أئمة التراويح (2026-12-31): lists/tarawih-imams.json يُحمَّل عند أول تراويح تُعرض. im أئمة السورة بترتيب القراءة، وys أئمة السنة لما لا يُعرف إمام سوره
+  let IMS = null, imsQ = false;
+  function imams(it) {
+    const y = (/تراويح المسجد النبوي (\d+)هـ/.exec((it.t || '') + ' ' + it.r) || [])[1]; if (!y) return {};
+    if (!IMS) { if (!imsQ) { imsQ = true; getJ('lists/tarawih-imams.json').then(j => { IMS = j; render(); }).catch(() => {}); } return {}; }
+    const nm = c => trRec([...(c || '')].map(k => IMS.imams[k]).join('، '));
+    return { im: nm((IMS.years[y] || [])[it.s]), ys: IMS.seasons && IMS.seasons[y] ? T('tarIms').replace('{n}', nm(IMS.seasons[y])) : '' };
+  }
   function info(it) {
+    const x = info0(it), m = imams(it); if (!m.im) return m.ys ? { ...x, ys: m.ys } : x;
+    return { ...x, rc: m.im, nr: x.rc, ay: it.t ? x.ay : x.rc + ' · ' + x.ay };   // اسم الإمام مكان اسم السنة، والسنة في السطر الذي فوقه
+  }
+  function info0(it) {
     const en = !!TRL;
     if (it.t) { const p = parseT(it);
       if (p.long) return { big: en ? trTitle(it.t) : p.long, long: true, ay: '', rc: trRec(it.r) };
@@ -1433,13 +1450,14 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let lastS = -1;
   let ext = null;   // ما يُسمع من «تحميلاتي» بعنصرها الخاص: { w, a } (2026-12-20)
   function render() {
+    tellRow();
     if (ext) { showExt(); return; }
     $('pickBox').hidden = st.station === 'trtel' || st.station === 'list' || st.station === 'fav';
     const blue = theme() === 'blue';
     if (!cur) { $('lv').hidden = true; $('favBtn').hidden = $('shufBtn').hidden = true; $('big').textContent = '…'; $('ay').textContent = $('rc').textContent = $('nxt').textContent = $('tm').textContent = ''; $('hint').textContent = ''; return; }
     const n = cur.items.length, it = cur.items[cur.idx], x = info(it), nx = info(cur.items[step(1)]);
-    $('big').textContent = String(x.big).replace(/(\d)-(\d)/g, '$1\u2011$2'); $('big').classList.toggle('long', !!x.long); $('ay').textContent = x.ay; $('rc').textContent = x.rc;
-    $('nxt').textContent = (nx.long ? nx.big : sW(nx.big)) + (nx.rc ? ' · ' + nx.rc : '');
+    $('big').textContent = String(x.big).replace(/(\d)-(\d)/g, '$1\u2011$2'); $('big').classList.toggle('long', !!x.long); $('ay').textContent = x.ay + (x.ys ? ' · ' + x.ys : ''); $('rc').textContent = x.rc; $('rc').style.fontSize = x.nr && x.rc.length > 40 ? '15px' : '';
+    const nr = nx.nr || nx.rc; $('nxt').textContent = (nx.long ? nx.big : sW(nx.big)) + (nr ? ' · ' + nr : '');
     $('ticks').style.transform = 'translateX(' + it.s * STEP + 'px)';
     if (it.s !== lastS) { [...$('ticks').children].forEach((e, i) => e.classList.toggle('p', i <= it.s)); lastS = it.s; }
     const pct = it.s / 113 * 100; $('fill').style.width = pct + '%'; $('knob').style.right = pct + '%';
@@ -1510,7 +1528,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   addEventListener('message', e => { if (e.origin !== location.origin || !e.data) return;
     if (e.data.k === 'mlay') { mlay = e.data; readerLayout(); }
     else if (e.data.k === 'mclose') nav('listen'); });
-  function paint(t) { if (!cur || ext) return; const it = cur.items[cur.idx]; $('tm').textContent = fmt(Math.min(t, it.d)) + ' / ' + fmt(it.d); }
+  function paint(t) { if (ext) return; miniSk(); if (!cur) return; const it = cur.items[cur.idx]; $('tm').textContent = fmt(Math.min(t, it.d)) + ' / ' + fmt(it.d); }
   const isLoaded = () => !!loaded && cur && loaded.key === cur.key && loaded.idx === cur.idx;
 
   // المصادر بالترتيب: سيرفر ترتيل، ثم نسخة Cloudflare، ثم الأرشيف (2026-12-22). المتعثّر يُترك عشر دقائق ثم نرجع له.
@@ -1540,24 +1558,24 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     audio.addEventListener('loadedmetadata', seek, { once: true });
     audio.load();
     if (wantPlay) audio.play().catch(() => {});
-    tellNext();
+    tellNext(); miniSk();
   }
   function goLive() { cur.live = true; const [i, off] = livePos(cur); load(i, off); }
-  function next(e, d) { if (ext) { const b = ext.w.document.getElementById((d || 1) < 0 ? 'pv' : ext.w.StTg ? 'nt' : 'nx'); if (b) b.click(); return; }
+  function next(e, d) { if (ext) { if (ext.w.TrNx) { ext.w.TrNx(d || 1); return; } const b = ext.w.document.getElementById((d || 1) < 0 ? 'pv' : ext.w.StTg ? 'nt' : 'nx'); if (b) b.click(); return; }
     if (!cur) return; if (cur.radio) cur.live = false; const i = step(d || 1);
     if (wantPlay) load(i, 0); else { cur.idx = i; loaded = null; if (!cur.radio) store.set('pos:' + cur.key, i ? String(i) : null); render(); paint(resumeAt()); } }
-  function setPlaying(p) { if (ext) p = !ext.a.paused;
+  function setPlaying(p) { if (ext) p = !ext.a.paused; tellRow();
     document.documentElement.classList.toggle('playing', !!p);   // يقرؤه قسم الأدعية لزر الإيقاف في بطاقات الأذكار
-    const d = p ? 'M7 5h4v14H7zm6 0h4v14h-4z' : 'M8 5v14l11-7z', l = p ? T('pause') : T('play'); $('playIc').setAttribute('d', d); $('mIc').setAttribute('d', d); $('playBtn').setAttribute('aria-label', l); $('mPlay').setAttribute('aria-label', l); }
+    const d = p ? 'M7 5h4v14H7zm6 0h4v14h-4z' : 'M8 5v14l11-7z', l = p ? T('pause') : T('play'); $('playIc').setAttribute('d', d); $('mIc').setAttribute('d', d); $('playBtn').setAttribute('aria-label', l); $('mPlay').setAttribute('aria-label', l); miniSk(); }
   /* «تحميلاتي» تشغّل بعنصرها الخاص (يعمل بلا إنترنت): ما يُسمع منها يظهر في المشغّل الكبير والشريط السفلي،
      وأزرار التشغيل والتالية والسابقة تتحكم فيه، حتى يختار الزائر محطة أو تلاوة من المشغّل نفسه (2026-12-20) */
-  function showExt() { const now = (ext.w.document.getElementById('now') || {}).textContent || '', k = now.indexOf(' · ');
-    const t = k < 0 ? now : now.slice(0, k), r = k < 0 ? '' : now.slice(k + 3);
+  function showExt() { const D = ext.w.document, b = ext.w.TrNx && D.querySelector('#bar b'), now = (D.getElementById('now') || {}).textContent || '', k = now.indexOf(' · ');
+    const t = b ? b.textContent : k < 0 ? now : now.slice(0, k), r = b ? (D.querySelector('h1') || {}).textContent || '' : k < 0 ? '' : now.slice(k + 3);
     document.documentElement.classList.add('ext');
     $('big').textContent = t || '…'; $('big').classList.toggle('long', t.length > 14); $('rc').textContent = r; $('mT').textContent = t || '…'; $('mR').textContent = r || (ext.w.StTg ? stn && stn.name || '' : T('nvMy'));
     [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', false));   // لا محطة مختارة
     extTime(); setPlaying(); }
-  function extTime() { const a = ext.a, d = a.duration; $('tm').textContent = fmt(a.currentTime || 0) + (isFinite(d) && d > 0 ? ' / ' + fmt(d) : ''); }
+  function extTime() { const a = ext.a, d = a.duration; $('tm').textContent = fmt(a.currentTime || 0) + (isFinite(d) && d > 0 ? ' / ' + fmt(d) : ''); miniSk(); }
   // الزائر اختار محطة أو تلاوة من المشغّل: يترك «تحميلاتي»، وإن كانت تُسمع تبدأ المحطة مكانها
   function leaveExt() { if (!ext) return; const a = ext.a; dropExt(); if (!a.paused) { a.pause(); wantPlay = true; } }
   function dropExt() { ext = null; document.documentElement.classList.remove('ext'); markTabs(); }
@@ -1609,7 +1627,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   let raK = null, raV = 0;   // يُقرأ من التخزين مرة لكل تلاوة لا كل ثانية (savePt يصفّره)
   const resumeAt = () => { if (!cur || cur.radio) return 0; const k = cur.key + '#' + cur.idx; if (k === raK) return raV;
     const v = (store.get('pt:' + cur.key) || '').split(':'); raK = k;
-    return raV = +v[0] === cur.idx && +v[1] > 15 ? +v[1] : 0; };
+    const O = window.TrtelOff; return raV = +v[0] === cur.idx && +v[1] > 15 ? +v[1] : O && O.pos()[O.canon(cur.items[cur.idx].u)] || 0; };
 
   // ما يُسمع من «تحميلاتي» يوقفه quietFrames، وفي التطبيق المشغّل واحد (2026-12-20)
   audio.onplay = () => { if (ext) { dropExt(); render(); paint(audio.currentTime || 0); } setPlaying(true); quietFrames(); if (bc) try { bc.postMessage({ k: 'playing', id: tabId }); } catch (e) {} tellNow(); };
@@ -2084,6 +2102,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي نسخ التطبيق التي لا يشغّل مشغّلها المحطات (APPX) في المتصفح
     const sn = sites[SITES.findIndex(l => l.id === 'stations')]; stn = sn || null;
     document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (sn) b.querySelector('[data-stn]').textContent = sn.name; }); if (sn) $('stF').title = sn.name; if (view === 'stn') upHead();
+    document.querySelectorAll('[data-sites]').forEach(a => { a.href = siteUrl('sites'); a.rel = /^\w+:/.test(a.getAttribute('href')) ? 'noopener' : 'opener'; });   // صفحة «مواقع ترتيل» تحت «ساهم في نشر الموقع» (المالك 2026-12-30)
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
     // المجلدات بالترتيب: المواقع وتحتها التطبيقات، ثم الصوتية وتحتها المرئية (v:true)
@@ -2381,6 +2400,29 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (SUB[view] || WD[view]) { nav(WD[view] ? 'listen' : 'set'); return; }
     if (frDeep()) { try { $(FR[view][0]).contentWindow.history.back(); } catch (e) {} return; } nav(view === 'adh' ? 'listen' : UP[view] && !wide.matches ? UP[view] : 'listen'); };
   // الصفحات داخل الإطار: بلا ترويستها وتذييلها، ومشغّل واحد يعمل، وروابط الرئيسية والمصحف تفتح تبويبيهما
+  /* المكتبة تُسمع من هذا المشغّل نفسه (المالك 2027-01-01): سطر التلاوة في صفحة القارئ أو السورة يناديها TrRow برابطه، فتُشغَّل من قائمة قارئها،
+     وtellRow تخبر الصفحة بالسطر الشغال. ما لا نجده في القوائم (أو لم تصل بياناتها) تشغّله الصفحة بعنصرها ويظهر هنا كـ«تحميلاتي» */
+  function tellRow() { const on = !ext && cur && !cur.radio && isLoaded();
+    document.querySelectorAll('iframe.vf').forEach(f => { try { const w = f.contentWindow; if (w.TrNow && !(ext && ext.w === w)) w.TrNow(on ? cur.items[cur.idx].u : '', !audio.paused); } catch (e) {} }); }
+  window.TrRow = u => {
+    const k = ukey(u), at = S => S ? S.items.findIndex(it => ukey(it.u) === k) : -1;
+    if (!ext && cur && !cur.radio && isLoaded() && ukey(cur.items[cur.idx].u) === k) { $('playBtn').click(); return true; }
+    if (!PLAY || !STN || !LISTS) return false;
+    const c = uColl(ukey(u).indexOf('://') < 0 ? ARCH + ukey(u) : u), e = RCOL[c] || RBY[c]; if (!e) return false;
+    let s = 'list', n = 0, i;
+    if ((i = STN.mushaf.findIndex(m => m.id === e.sl)) >= 0) { s = 'nabawi'; n = i + 1; }
+    else if ((i = STN.tarawih.findIndex(m => m.id === e.sl)) >= 0) { s = 'tarawih'; n = i + 1; }
+    let S = entrySrc(e), x = at(S);
+    if (x < 0 && s !== 'list') { s = 'list'; const lk = 'list:' + c; S = SRC[lk] || (SRC[lk] = mkSrc(lk)); x = at(S); }
+    if (x < 0) return false;
+    if (s === 'list') { st.list = c; st.listName = e.t; } else st.choice[s] = n;
+    leaveExt(); S.idx = x; raK = null; wantPlay = true; go(s); return true; };
+  /* شريط التقديم في الشريط السفلي: للتلاوات التي ليست بثًا مباشرًا */
+  const skA = () => ext ? (ext.w.TrNx ? ext.a : null) : cur && !cur.radio && isLoaded() ? audio : null; let skD = false;
+  function miniSk() { const a = skA(), d = a ? a.duration : 0, ok = d > 0 && isFinite(d); $('mini').classList.toggle('sk', !!a); $('mSk').disabled = !ok;
+    if (a && !skD) { $('mSk').value = ok ? Math.round(a.currentTime / d * 1000) : 0; $('mTm').textContent = fmt(a.currentTime || 0) + (ok ? ' / ' + fmt(d) : ''); } }
+  $('mSk').oninput = () => { const a = skA(); if (!a) return; skD = true; $('mTm').textContent = fmt($('mSk').value / 1000 * a.duration) + ' / ' + fmt(a.duration); };
+  $('mSk').onchange = () => { const a = skA(); skD = false; if (a && a.duration > 0) { a.currentTime = Math.min(a.duration - 1, $('mSk').value / 1000 * a.duration); miniSk(); } };
   const home = location.pathname.replace(/index\.html$/, '');
   // ثيم الموقع داخل الصفحات المضمّنة (تعرف الورقي والداكن فقط، والأزرق يُحقن ألوانًا وخطًّا)
   const FBLUE = "@import url('/fonts/fonts.css?v=20261220');:root{--bg:#e4edf6;--bg2:#fbfdff;--ink:#13243a;--mut:#56677c;--gold:#2f5f8f;--line:#c5d6e8;--on:#2f5f8f;--on-ink:#fff;--display:'El Messiri','IBM Plex Sans Arabic',sans-serif;--body:'El Messiri','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;color-scheme:light}";
@@ -2414,11 +2456,13 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (f.dataset.n) fnav++; f.dataset.n = 1;
     if (toMus) { toMus = 0; setTimeout(() => nav('mushaf')); }   // بعد أن يعود الإطار إلى صفحته، حتى لا يلغي الرجوع فتح المصحف
     w.addEventListener('hashchange', () => { fnav++; });
-    if (k !== 'stn') { const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}'; d.head.appendChild(s); }
+    if (k !== 'stn') { const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}#bar{display:none!important}'; d.head.appendChild(s); }
     themeFrame(f);
     if (k === 'hz') { const hp = w.history.pushState; w.history.pushState = function () { fnav++; return hp.apply(this, arguments); }; }   // صفحات الحفظ الداخلية خطوات في السجل بلا hashchange
-    if (k === 'my' || k === 'stn') { if (ext && ext.w === w) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
-      const mine = e => e.target && e.target.id === 'au';
+    if (ext && ext.w === w) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
+    tellRow();
+    if (k === 'my' || k === 'stn' || w.TrNx) {
+      const mine = e => e.target && (w.TrNx ? e.target.parentNode.id === 'bar' : e.target.id === 'au');
       // في التطبيق يتبع عنصرها المشغّل الواحد إذا انتقل لمحطة المشغّل الكبير: ذاك ليس تشغيلًا منها
       const follows = a => !audio.paused && window.TrtelApp && TrtelApp.keyOf(a.src) === TrtelApp.keyOf(audio.src);
       d.addEventListener('play', e => { if (mine(e) && !follows(e.target)) setExt(w, e.target); }, true);
@@ -2500,7 +2544,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function khSave() {
     if (!cur || cur.radio || cur.key === 'fav' || cur.items.length < 100) return;
     const n = cur.items.length, i = cur.idx, x = i >= 1 && i < n - 1 ? info(cur.items[i]) : null;
-    store.set('trtel:kh', x ? JSON.stringify({ s: x.big, r: x.rc || '' }) : null);
+    store.set('trtel:kh', x ? JSON.stringify({ s: x.big, r: x.nr || x.rc || '' }) : null);
     if (window.TrtelPrayer && TrtelPrayer.kh) TrtelPrayer.kh();
   }
   window.TrtelKh = () => jget('trtel:kh', null);
@@ -2551,6 +2595,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (!cur || cur.radio || switching || !isLoaded()) return;
     const t = audio.currentTime || 0, d = cur.items[cur.idx].d || 0; if (t < 1) return;
     store.set('pt:' + cur.key, t > 15 && (!d || d - t > 20) ? cur.idx + ':' + Math.floor(t) : null); raK = null;
+    if (window.TrtelOff) TrtelOff.setPos(TrtelOff.canon(cur.items[cur.idx].u), t, d);
   }
   audio.addEventListener('pause', savePt);
   addEventListener('pagehide', savePt);
@@ -2681,7 +2726,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   upCmp();
 })();
 </script>
-<script src="../offline.js?v=cb49008f" defer></script>
+<script src="../offline.js?v=d7d8b897" defer></script>
 <script src="../prayer/core.js?v=1" defer></script>
 <script src="../wird/wird.js?v=2" defer></script>
 <script src="../prayer/prayer.js?v=41" defer></script>

@@ -1,0 +1,29 @@
+name: Count worker deploy
+# ينشر عدّاد محطات ترتيل المجهول (worker/count/) على Cloudflare Workers، بنفس سرّي خادم إشعار الأذان.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['worker/count/**', '.github/workflows/count-worker.yml']
+permissions:
+  contents: read
+concurrency: { group: count-worker, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # --config صريح كي لا يقرأ wrangler.jsonc في جذر المستودع فينشر الموقع بدل الخادم
+          cd worker/count && rc=0; npx --yes wrangler@4 deploy --config wrangler.toml > deploy.log 2>&1 || rc=$?
+          U=$(grep -o 'https://trtel-count[a-z0-9.-]*workers.dev' deploy.log | head -1)
+          if [ $rc -ne 0 ] || [ -z "$U" ]; then tail -15 deploy.log | sed 's/^/::error::/'; exit 1; fi
+          echo "::notice::$U"
+          # طلب بمعرّف غير صالح: يرد 400 ولا يزيد أي رقم
+          for i in 1 2 3 4 5 6 7 8 9 10; do C=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'origin: https://trtel.vip' -d '0' "$U"); [ "$C" = 400 ] && break; sleep 15; done
+          [ "$C" = 400 ] || { echo "::error::الخادم لا يرد (HTTP $C)"; exit 1; }

@@ -57,12 +57,19 @@ def read_m3u(path):
     return items
 
 
+# أئمة كل سورة في التراويح بترتيب القراءة، والخانة الفارغة لما لم يثبت اسمه (2026-12-31)
+TARIM = J('lists/tarawih-imams.json')
+def tar_imams(slug, n):
+    y = TARIM['years'].get(slug.rsplit('-', 1)[-1])
+    return '، '.join(TARIM['imams'][c] for c in y[n - 1]) if y else ''
+
+
 def station_items(m, tar=False):
     sk, out, j = m.get('skip') or [], [], 0
     for n in range(1, 115):
         if n in sk: continue
         out.append({'t': 'سورة ' + SURAH_AR[n - 1], 'u': STN['base'] + m['id'] + '/' + f'{n:03d}%20' + quote(SURAH_AR[n - 1]) + '.mp3',
-                    'd': m['d'][j] if j < len(m['d']) else 0, 'who': ''}); j += 1
+                    'd': m['d'][j] if j < len(m['d']) else 0, 'who': '', 'im': tar_imams(m['id'], n) if tar else ''}); j += 1
     return out
 
 
@@ -139,6 +146,7 @@ AR = {
     'recTitle': '{name} mp3 — استماع وتحميل | ترتيل',
     'recDesc': '{desc}: {n} تسجيلًا (نحو {h} ساعة) للاستماع المباشر والتحميل mp3 مجانًا، مع إذاعة ترتيل للقرآن الكريم على مدار الساعة.',
     'recLead': '{desc}. {n} تسجيلًا، نحو {h} ساعة. اضغط ▶ للاستماع هنا، أو حمّل الملف.',
+    'tarIms': 'أئمة هذه السنة: {n}',
     'kMushaf': 'المصاحف المرتلة', 'kPartial': 'مصاحف غير مكتملة', 'kReciter': 'القرّاء', 'kTarawih': 'تراويح المسجد النبوي',
     'readMushaf': 'اقرأ السورة في المصحف مع التفسير',
     'surTitle': 'سورة {s} mp3 بصوت أئمة المسجد النبوي والحرمين | ترتيل',
@@ -309,9 +317,11 @@ p.lead{color:var(--mut);margin:0 0 14px}
 ul.tr{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
 ul.tr li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}ul.tr li:first-child{border-top:0}
 ul.tr .pl{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--on);color:var(--on-ink);cursor:pointer;display:grid;place-items:center}
-ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr li.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr .pl:empty:before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(33.3% 20.8%,33.3% 79.2%,79.2% 50%)}ul.tr li.on{--line:color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 20%,transparent);box-shadow:inset 0 0 0 2px var(--gold)}ul.tr li.on .t b{color:var(--gold);font-weight:700}ul.tr li.on .pl{background:var(--gold);color:var(--bg)}
+ul.tr li.go .pl:empty:before{clip-path:polygon(16% 12%,42% 12%,42% 88%,58% 88%,58% 12%,84% 12%,84% 88%,16% 88%)}
 ul.tr .t{flex:1;min-width:0}ul.tr .t b{font-weight:500}ul.tr .t small{display:block;color:var(--mut);font-size:13px}
 ul.tr .t small a{color:var(--mut)}ul.tr .dl{flex:none;font-size:13px;color:var(--mut)}
+.chips:empty{display:none}@media(min-width:720px){.rl{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:16px}.rl .tr{grid-column:1/3}.rl .lk{grid-area:1/2;justify-content:end;margin:0 0 8px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .grid a{display:block;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;text-decoration:none}
 .grid a small{display:block;color:var(--mut);font-size:12.5px}
@@ -331,8 +341,18 @@ html:not([lang="ar"]) h1{font-size:26px}html:not([lang="ar"]) h2{font-size:19px}
 
 HEAD_JS = "(function(){try{var t=localStorage.getItem('theme'),d=document.documentElement;if(!t&&!localStorage.getItem('prayer'))t='dark';if(t==='dark'||t==='gold'||t==='black')d.setAttribute('data-theme','dark');if(t==='black')d.setAttribute('data-skin','black');}catch(e){}})();"
 PLAY_JS = """(function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
+// رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
+[].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
-function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
+// السطر الشغال: إطار ذهبي وزر إيقاف. وداخل الصفحة الرئيسية يشغّله مشغّلها نفسه (TrRow) ويخبرنا بالشغال (TrNow)، فلا مشغّلان (2027-01-01)
+var mk=null;function mark(l,p){if(mk&&mk!==l)mk.querySelector('.pl').removeAttribute('aria-pressed');if(l||mk)[].forEach.call(document.querySelectorAll('ul.tr li.on'),function(x){if(x!==l)x.classList.remove('on','go');});
+mk=l;if(l){l.classList.add('on');l.classList.toggle('go',!!p);l.querySelector('.pl').setAttribute('aria-pressed',!!p);}}
+function key(u){u=String(u||'').replace(/^https:\\/\\/(archive\\.org\\/download|(files|cdn)\\.trtel\\.vip\\/a)\\//,'');try{return decodeURIComponent(u);}catch(e){return u;}}
+window.TrNow=function(u,p){if(!u){if(mk&&au.paused)mark(null);return;}var f=null,q=key(u);[].some.call(document.querySelectorAll('ul.tr li[data-u]'),function(l){if(key(l.dataset.u)===q)f=l;return f;});if(f||mk)mark(f,p);};
+window.TrNx=function(d){var n=cur&&(d<0?cur.previousElementSibling:cur.nextElementSibling);if(n)go(n);};
+function shell(li){try{return parent!==window&&!li.dataset.b&&parent.TrRow&&parent.TrRow(li.dataset.u);}catch(e){return false;}}
+au.addEventListener('play',function(){mark(cur,true);});au.addEventListener('pause',function(){if(mk===cur)mark(cur,false);});
+function go(li){cur=li;mark(li,true);var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;pos=0;au.src=at(u);au.play().catch(function(){});}
 // تعثّر المصدر: نكمل من المصدر التالي ومن الثانية نفسها. والصوت العالق بلا خطأ 15ث يُعامل كتعثّر (2026-12-22؛ في التطبيق يتولاه مشغّله)
 // بطء السيرفر: انتظار 8ث أو توقفان أثناء السماع خلال 3 دقائق ينقل إلى Cloudflare فقط، ولا انتقال بعدها بسبب البطء
@@ -348,9 +368,15 @@ au.addEventListener('error',nx);
 setInterval(function(){if(window.TrtelNative||window.TrtelApp||!au.dataset.u||au.paused||au.ended||!navigator.onLine){pa=0;return;}
 var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl()?8000:15000)){pa=0;nx();}},2000);
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
-document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
+document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if((li!==cur||au.paused)&&shell(li))return;if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
 ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئتا الأرشيف والسيرفر من المشغّل نفسه: المسار بعدهما واحد
-ICON = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+def UA(u):
+    """الرابط بالحروف العربية بدل ترميز %D8 (نصف الحجم وأقل)، والمتصفح يرمّزه عند الطلب فيعود كما كان حرفيًا."""
+    def dec(m):
+        try: return re.sub('[^\u0621-\u064a]', lambda c: quote(c[0]), bytes.fromhex(m[0].replace('%', '')).decode('utf-8'))
+        except UnicodeDecodeError: return m[0]
+    # الحروف فقط: الفاصلة العربية وغيرها تبقى مرمّزة لأن كاشفات الروابط تقف عندها
+    return re.sub(r'(?:%[89A-Fa-f][0-9A-Fa-f])+', dec, u)
 GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg>'
 OG_LOCALE = {'ar': 'ar_AR'}
 
@@ -378,7 +404,7 @@ def lang_links(C, path, up, langs=None):
     full = [['ar', 'العربية', 'rtl']] + LANG_LIST
     items = [(full.index(x), x) for x in items]
     if '/' in path and not path.endswith('/'):   # الصفحات الداخلية (نحو 19 ألفًا): يبني lg.js القائمة عند فتحها بدل تكرارها في كل صفحة (2026-12-27)
-        only = '' if langs is None else f' data-l="{" ".join(str(i) for i, x in items)}"'
+        only = '' if len(items) == len(full) else f' data-l="{" ".join(str(i) for i, x in items)}"'
         return f'<details class="lg" data-u="{up}" data-p="{path}"{only}><summary>{GLOBE}{E(C.P["langs"])}</summary><div></div></details><script src="{up}lg.js?v={SHARED["lg.js"]}" defer></script>'
     a = ''.join(f'<a href="{up}{"" if (x[3] if len(x) > 3 else x[0]) == "ar" else (x[3] if len(x) > 3 else x[0]) + "/"}{path}" lang="{x[0]}"'
                 f'{"" if len(x) > 3 else f" hreflang=\"{x[0]}\""} data-i="{i}"{" aria-current=\"true\"" if x[0] == C.code else ""}>{E(x[1])}</a>'
@@ -387,7 +413,7 @@ def lang_links(C, path, up, langs=None):
 
 
 def shared_files():
-    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js والمشغّل (play.js وplay-ay.js)، وتُرجع بصمة كل منها للروابط."""
+    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js والمشغّل (play.js وplay-ay.js) ومشاركة صفحة الآية (ay-share.js)، وتُرجع بصمة كل منها للروابط."""
     items = [['ar', 'العربية', 'rtl']] + LANG_LIST
     files = {'seo.css': CSS + QCSS.replace('FONT', 'mushaf/uthmanic_hafs_v22.ttf'),
              'lg.js': "(function(){var A=" + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ",L=document.querySelector('.lg'),P=L.dataset.p;"
@@ -398,7 +424,7 @@ def shared_files():
                       "L.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
                       "var x=A[+a.dataset.i],S=localStorage;try{S.setItem('lang',x[3]||x[0]);if(x[3]){S.setItem('lang2',x[0]);x[4]?S.setItem('mushaf:tr',x[4]):S.removeItem('mushaf:tr');x[5]?S.setItem('mushaf:tf',x[5]):S.removeItem('mushaf:tf');}"
                       "else{S.removeItem('lang2');S.removeItem('mushaf:tr');S.removeItem('mushaf:tf');}}catch(z){}});})();\n",
-             'play.js': PLAY_JS + '\n', 'play-ay.js': AY_PLAY_JS + '\n'}
+             'play.js': PLAY_JS + '\n', 'play-ay.js': AY_PLAY_JS + '\n', 'ay-share.js': AY_SHARE_JS + '\n'}
     out = {}
     for n, c in files.items():
         open(os.path.join(ROOT, n), 'w', encoding='utf-8').write(c)
@@ -406,7 +432,7 @@ def shared_files():
     return out
 
 
-def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None):
+def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld=None, quran=False, langs=None, img=None, pre='', toplg=False, waqf=None):
     P = C.P
     depth = path.count('/'); up = '../' * depth          # إلى جذر اللغة
     rup = up + ('' if C.ar else '../')                    # إلى جذر الموقع (الملفات المشتركة)
@@ -433,21 +459,21 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 <link rel="icon" href="{rup}logo512.jpg?v=2"><link rel="manifest" href="{rup}manifest.webmanifest">
 <meta name="theme-color" content="#f5efe2">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script>{HEAD_JS}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR and (langs is None or all(c in langs for c in LANGS)) else ''}</script>
+<script>{HEAD_JS}{pre}{('window.TRUP=' + str(depth) + ';' + REDIR) if C.ar and REDIR and (langs is None or all(c in langs for c in LANGS)) else ''}</script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False)}</script>
 <link rel="stylesheet" href="{rup}seo.css?v={SHARED['seo.css']}">
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="{up or './'}"><img src="{rup}logo512.jpg?v=2" alt="{E(P['logoAlt'])}" width="40" height="40">{E(P['brand'])}</a><a class="live" href="{up or './'}">{E(P['live'])}</a></header>
+<header class="top"><a class="brand" href="{up or './'}"><img src="{rup}logo512.jpg?v=2" alt="{E(P['logoAlt'])}" width="40" height="40">{E(P['brand'])}</a>{'<div class="hl">' + lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs) if toplg else ''}<a class="live" href="{up or './'}">{E(P['live'])}</a>{'</div>' if toplg else ''}</header>
 <nav class="crumb" aria-label="{E(P['crumbL'])}">{crumb}</nav>
 <h1>{E(h1)}</h1>
 {f'<p class="lead">{lead}</p>' if lead else ''}
 {body}
 {'<div id="bar"><b></b><audio controls preload="none"></audio></div>' if player else ''}
-<footer><p>{E(P['waqf'])}</p>
+<footer><p>{E(waqf or P['waqf'])}</p>
 <p><a href="{up or './'}">{E(P['live'])}</a> · <a href="{up}reciters.html">{E(P['navRec'])}</a> · <a href="{up}surahs.html">{E(P['navSur'])}</a> · <a href="{up}mushaf.html">{E(P['navMus'])}</a>{ay_nav(C, up)}{ad_nav(C, up)} · <a href="mailto:info@trtel.vip">info@trtel.vip</a></p>
-{lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
+{'' if toplg else lang_links(C, path[:-10] if path.endswith('/index.html') else path, rup, langs)}</footer>
 </div>
 {f'<script src="{rup}{"play-ay.js" if player == "ay" else "play.js"}?v={SHARED["play-ay.js" if player == "ay" else "play.js"]}"></script>' if player else ''}
 <script src="{rup}offline.js?v={OFFV}" defer></script>
@@ -463,9 +489,9 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 def build_pages(C):
     P, T = C.P, C.title
     def li(it, sub, t=None):
-        return (f'<li data-u="{E(it["u"])}"><button class="pl" type="button" aria-label="{E(P["play"])}">{ICON}</button>'
+        return (f'<li><button class="pl" aria-label="{E(P["play"])}"></button>'
                 f'<span class="t"><b>{E(t if t is not None else T(it["t"]))}</b><small>{sub}</small></span>'
-                f'<a class="dl" href="{E(it["u"])}" download rel="nofollow">{E(P["dl"])}</a></li>')
+                f'<a class="dl" href="{E(UA(it["u"]))}" rel="nofollow">{E(P["dl"])}</a></li>')
     surah_link = lambda n, up: f'<a href="{up}surah/{n}.html">{E(C.surah(n))}</a>'
     KIND = {'mushaf': P['kMushaf'], 'partial': P['kPartial'], 'reciter': P['kReciter'], 'tarawih': P['kTarawih']}
     written = []
@@ -479,6 +505,7 @@ def build_pages(C):
             sub = [fmt_d(it['d'])]
             if it['who'] and it['who'] != p['who']: sub.append(E(C.who(it['who'])))
             ss = surahs_in(it['t'], it['u'])
+            if it.get('im'): sub.append(f'<span>{E(C.who(it["im"]))}</span>')     # داخل span: اسم الملف النازل في offline.js يأخذ النص المباشر فقط
             if ss: sub.append(' · '.join(surah_link(n, '../') for n in ss[:3]))
             rows.append(li(it, ' · '.join(sub)))
         rel = [q for q in same.get(norm(p['who']), []) if q is not p]
@@ -497,8 +524,14 @@ def build_pages(C):
             # القائمة ملف ثابت لا يتحول وحده، فيبقى بجانبها رابط قائمة الأرشيف: تعمل بعد توقف السيرفر بلا تدخل (2026-12-27)
             links = [f'<a href="{p["slug"]}.m3u" rel="nofollow">{E(P["m3u"])}</a>',
                      f'<a href="{E(x["m3u"])}" rel="nofollow">{E(P["m3u"])} (archive.org)</a>' if x.get('m3u') else '']
-        body = (f'<div class="chips">{"".join(l for l in links if l)}{chips}</div>'
-                f'<h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>')
+        # التحميل وM3U والأرشيف (المالك 2027-01-01): تحت آخر تلاوة في الجوال، وبجانب عنوان القائمة في الشاشات العريضة (seo.css)
+        links = "".join(l for l in links if l)
+        body = (f'<div class="chips">{chips}</div>'
+                f'<div class="rl"><h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>'
+                + (f'<div class="chips lk">{links}</div>' if links else '') + '</div>')
+        # سنوات لا يُعرف فيها إمام كل سورة: أئمة السنة فقط بلا ربط بالسور (2026-12-31)
+        ims = TARIM['seasons'].get(p['slug'].rsplit('-', 1)[-1]) if p['kind'] == 'tarawih' else ''
+        if ims: body = f'<p>{E(C.t("tarIms", n=C.who("، ".join(TARIM["imams"][c] for c in ims))))}</p>' + body
         title = C.t('recTitle', name=name + C.alt(p))
         desc = C.t('recDesc', desc=desc0, n=len(items), h=hrs)
         lead = E(C.t('recLead', desc=desc0, n=len(items), h=hrs))
@@ -516,7 +549,7 @@ def build_pages(C):
         for p, it in lst: groups.setdefault(p['kind'], []).append((p, it))
         body = [f'<div class="chips"><a href="../quran/{n}.html">{E(P["qText"])}</a><a href="../mushaf.html#s={n}&amp;a=1">{E(P["readMushaf"])}</a>'
                 + (f'<a href="{n - 1}.html">‹ {E(C.surah(n - 1))}</a>' if n > 1 else '')
-                + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>' + ay_surah_chips(C, n)]
+                + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>' + ay_surah_chips(C, n) + surah_clips(C, n)]
         for k in ['mushaf', 'tarawih', 'partial', 'reciter']:
             g = groups.get(k)
             if not g: continue
@@ -525,7 +558,8 @@ def build_pages(C):
                 who = C.name(p) if k == 'tarawih' else C.who(it['who'] if it['who'] and k == 'reciter' and p['who'] == 'تلاوات متنوعة' else p['who'])
                 extra = f'{E(T(it["t"]))} · ' if k in ('partial', 'reciter') else ''
                 if p.get('tag'): who += f' ({C.kindw(p["tag"])})'
-                rows.append(li(it, f'{extra}{fmt_d(it["d"])} · <a href="../reciter/{p["slug"]}.html">{E(C.name(p))}</a>', t=who))
+                im = f'<span>{E(C.who(it["im"]))}</span> · ' if it.get('im') else ''
+                rows.append(li(it, f'{extra}{fmt_d(it["d"])} · {im}<a href="../reciter/{p["slug"]}.html">{E(C.name(p))}</a>', t=who))
             body.append(f'<h2>{E(KIND[k])} ({len(g)})</h2><ul class="tr">{"".join(rows)}</ul>')
         cnt = len(lst)
         title = C.t('surTitle', s=sn)
@@ -587,6 +621,7 @@ def build_pages(C):
     written += build_ramadan(C)
     written += build_app_sites(C)
     written += build_learn(C)
+    written += build_sites(C)
     return written
 
 
@@ -685,6 +720,24 @@ def AY_TAG(C, p): return f' ({C.kindw(p["tag"])})' if p.get('tag') else ''
 def ay_whole(s, a, b): return a == 1 and b == META[s - 1][2]
 
 
+def clips_of(n, most=10):
+    """أحدث مقاطع السورة بلا تكرار للآيات، وما يعمل داخل الصفحة أولًا، ثم بترتيب المصحف (2026-12-31)."""
+    out = []
+    for x in sorted((x for x in CLIPS if x['s'] == n), key=lambda x: (not x.get('w'), -x['i'])):
+        if len(out) < most and all(x['b'] < y['a'] or x['a'] > y['b'] for y in out): out.append(x)
+    return sorted(out, key=lambda x: x['a'])
+
+
+def surah_clips(C, n):
+    """صف مقاطع السورة من مكتبة المقاطع في صفحة السورة، ولا يظهر لسورة بلا مقاطع."""
+    its, T = clips_of(n), CLIPS_S[C.code]
+    if not its: return ''
+    ref = lambda x: f'{x["a"]}-{x["b"]}' if x['b'] > x['a'] else str(x['a'])
+    return (f'<link rel="stylesheet" href="/clips/row.css?v=1"><h2>{E(T["h"])}</h2><div class="cr">'
+            + ''.join(f'<a href="{SITE}clips/{x["i"]}?lang={C.code}"><img loading="lazy" width="360" height="640" src="/clips/t/{x["i"]}.webp" alt=""><b>{E(C.snames[n - 1])} <bdi>{ref(x)}</bdi></b></a>' for x in its)
+            + f'</div><div class="chips"><a href="{SITE}clips/?lang={C.code}&amp;s={n}">{E(T["all"])}</a></div>')
+
+
 def ay_surah_chips(C, n):
     """روابط الآيات المشهورة من السورة n في صفحة السورة."""
     if C.code not in AYLANGS: return ''
@@ -767,7 +820,7 @@ def build_ayat(C):
                 u = next((x['u'] for x in p['items'] if x['t'] == 'سورة ' + SURAH_AR[s - 1]), None)
                 if not u or (not ay_whole(s, a, b) and not tm): continue
                 at = f' data-a="{tm[0]}" data-b="{tm[1]}"' if tm and not ay_whole(s, a, b) else ''
-                rows.append(f'<li data-u="{E(u)}"{at}><button class="pl" type="button" aria-label="{E(P["play"])}">{ICON}</button>'
+                rows.append(f'<li data-u="{E(u)}"{at}><button class="pl" aria-label="{E(P["play"])}"></button>'
                             f'<span class="t"><b>{E(C.who(p["who"]) + AY_TAG(C, p))}</b><small>{E(C.surah(s))}{"" if ay_whole(s, a, b) else " · " + E(ay_ref(C, [[s, a, b]]))}</small></span></li>')
         body.append(f'<h2>{E(ay_t(C, "hListen"))}</h2>')
         if rows: body.append(f'<ul class="tr">{"".join(rows)}</ul>')
@@ -775,7 +828,7 @@ def build_ayat(C):
         same = [x for x in AYAT if x['cat'] == it['cat'] and x is not it][:10]
         body.append(f'<h2>{E(ay_t(C, "more"))}</h2><div class="chips">' + ''.join(f'<a href="{x["slug"]}.html">{E(ay_t(C, "n." + x["slug"]))}</a>' for x in same)
                     + f'<a href="../ayat.html">{E(ay_t(C, "idxH1"))}</a></div>')
-        body.append('<script>' + AY_SHARE_JS + '</script>')
+        body.append(f'<script src="{"../" if C.ar else "../../"}ay-share.js?v={SHARED["ay-share.js"]}"></script>')
         path = f'ayat/{slug}.html'
         whole = all(ay_whole(*r) for r in it['r'])
         written.append(page(C, path, ay_t(C, 'titleS', n=name) if whole else ay_t(C, 'title', n=name, ref=ref), ay_t(C, 'descF' if hs else 'desc', n=name, ref=ref), name,
@@ -1136,8 +1189,8 @@ def build_ramadan(C):
 # كل النصوص من ملفات التطبيقات المعتمدة نفسها (kids/i18n وsalah/content وmaani/i18n وi18n/apps.json)، وما زاد عليها في i18n/apps_pages.json.
 APPS_J = J('i18n/apps.json')
 APP_TX = J('i18n/apps_pages.json')
-APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'makan', 'khatma', 'hifz')
-APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'makan': 'makan/og.png', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png'}
+APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'makan', 'khatma', 'hifz', 'clips')
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'makan': 'makan/og.png', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png', 'clips': 'clips/og.png'}
 SALAH_DH = J('salah/content/dhikr.json')
 LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
 APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
@@ -1166,6 +1219,7 @@ def build_app_sites(C):
     sl = lambda i: f'{SITE}stations/?lang={C.code}#{i}'
     Q = J(f'khatma/i18n/{C.code}.json'); W, qc = Q['t'], C.L['x']['comma'] + ('' if C.L['x']['comma'] in '、，' else ' ')   # ختمة ترتيل (2026-12-28)
     HZ = J(f'hifz/i18n/{C.code}.json'); H = HZ['t']   # حفظ ومراجعة (2026-12-28)
+    CL = CLIPS_T[C.code]   # مكتبة المقاطع (2026-12-31)
     MK = MAKAN_T[C.code]   # ترتيل لمكانك (2026-12-29)
     langs = ' · '.join(E(t['native']) for t in J('maani/data/app.json')['translations'])
     D = {
@@ -1191,6 +1245,8 @@ def build_app_sites(C):
                    ul([W['days'], W['today'] + ': ' + W['read'] + qc + W['listen'], W['spread'], W['cal'] + ': ' + W['cal_h'] + qc + W['cal_g']]) + f'<h2>{E(W["reciter"])}</h2>' + ul(Q['r'])),
         'hifz': (H['app'], H['app'], H['tagline'], H['intro'],
                  ul([H['rep'], H['lv'], H['rev'], H['keep'], H['move'], H['privacy']]) + f'<h2>{E(H["reciter"])}</h2>' + ul(HZ['r'])),
+        'clips': (CL['title'], CL['title'], CL['tag'], CL['about'],
+                  '<div class="chips">' + ''.join(f'<a href="{SITE}clips/?lang={C.code}&amp;s={n}">{E(C.surah(n))}</a>' for n in CLIP_SURAHS) + f'</div><p class="src">{E(CL["privacy"])}</p>'),
     }
     for k in APP_SITES:
         name, title, lead, about, body = D[k]
@@ -1202,6 +1258,135 @@ def build_app_sites(C):
         img = APP_IMG.get(k) if os.path.exists(os.path.join(ROOT, APP_IMG.get(k, '-'))) else None
         out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।۔።' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
     return out
+
+
+# ---------- «مواقع ترتيل» /sites/ (2026-12-30): صفحة تجمع كل المواقع بوصف مختصر لكل موقع ----------
+# الأسماء والأوصاف من نصوص المواقع نفسها، وعنوان الصفحة وجملتها في i18n/sites.json. موقع جديد: سطر في links.json (sites) ووصفه في D ولونه في SITES_C.
+SITES_T = J('i18n/sites.json')
+# الترتيب هنا ترتيب البطاقات في الجوال (المالك 2026-12-30)؛ وفي الشاشات العريضة ترتيل والبوت متجاوران في أعلاها
+SITES_C = {'kids': '#8a63ea', 'bot': '#2f9fd8', 'salah': '#2c9a7f', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'stations': '#2b97a8', 'maani': '#c9a35a', 'basir': '#c0714a', 'makan': '#c9a35a', 'clips': '#b5566b'}
+SITES_CSS = """<style>
+.wrap{max-width:1840px;padding-inline:clamp(16px,2.6vw,48px)}nav.crumb{display:none}h1{overflow-wrap:anywhere}
+header.top{flex-wrap:wrap}.hl{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+h1,html:not([lang="ar"]) h1{text-align:center;font-size:clamp(32px,3.2vw,46px);line-height:1.45;margin:6px 0 0}
+p.lead{text-align:center;font-size:17px;max-width:680px;margin:0 auto 16px;text-wrap:balance}
+.lg{position:relative;margin:0;font-size:15px}.lg summary{min-height:44px;gap:8px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-weight:500}
+.lg summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.lg[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.lg div{position:absolute;z-index:9;top:calc(100% + 8px);inset-inline-end:0;margin:0;display:block;width:240px;max-width:calc(100vw - 32px);max-height:min(60vh,460px);overflow:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);box-shadow:0 16px 40px #0006}
+.lg div a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--ink)}.lg div a:hover,.lg div a:focus-visible{background:color-mix(in srgb,var(--gold) 16%,transparent)}.lg div a[aria-current]{color:var(--gold)}
+.lg summary:focus-visible,.sg a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sg li{display:flex;order:3}
+.sg a{flex:1;min-width:0;display:flex;flex-direction:column;padding:18px 20px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 13%,var(--bg2)),var(--bg2) 58%);transition:transform .18s,border-color .18s,box-shadow .18s}
+.sg img,.sg svg.i{width:58px;height:58px;border-radius:15px;margin-bottom:10px;flex:none}
+.sg h2{color:var(--ink);font-size:20px;line-height:1.4;margin:0 0 2px}.sg p{margin:0 0 10px;color:var(--mut);font-size:15px;line-height:1.6}
+.u{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:auto;font-size:14px;font-weight:500;color:var(--ink)}
+.u svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[dir=ltr] .u svg{transform:scaleX(-1)}
+.sg .m a{color:#f3ecdc;background:linear-gradient(135deg,#17304b,#0d1a2a);border-color:#c9a35a66}.sg .m h2,.sg .m .u{color:#e3bf78}.sg .m p{color:#f3ecdc}.sg .m img{border:1px solid #c9a35a55}
+.sg a:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 10px 26px #0000002e}
+.sx{margin:16px 0 0;text-align:center}.sx h2{font-size:18px;margin-top:0}.sx .chips{justify-content:center}.sx .chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px}
+footer{margin-top:28px}
+.jn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 18px}.jn a,.ch a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);color:var(--ink);text-decoration:none;font-size:15px}.jn a:hover,.ch a:hover{border-color:var(--gold)}
+.gs{margin-top:36px;scroll-margin-top:12px}.gs>h2,html:not([lang="ar"]) .gs>h2{text-align:center;font-size:clamp(23px,2.2vw,30px);line-height:1.5;margin:0 0 14px;color:var(--ink)}.gs h3{font-size:18px;line-height:1.5;margin:0 0 8px;color:var(--ink)}
+.ag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.ag li{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}
+.ag li:first-child{grid-column:span 2;border-color:#c9a35a88}.ag img{width:60px;height:60px;border-radius:15px;grid-row:1/4}.ag h3{margin:0}.ag h3,.ag p{overflow-wrap:break-word}.ag p{margin:0 0 10px;color:var(--mut);font-size:15px;line-height:1.6}
+.st_{display:flex;flex-wrap:wrap;gap:8px}.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 20px;border:0;border-radius:999px;background:#e3bf78;color:#14273f;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}.bt:hover{filter:brightness(1.06)}
+.sn{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;border:1px dashed var(--line);color:var(--mut);font-size:14px}
+.pn{min-width:0;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}.pn p{margin:0 0 10px;font-size:16px;line-height:1.7}.g3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.one{max-width:900px;margin-inline:auto;text-align:center;padding:24px 20px}.one p{text-wrap:balance}.one q{quotes:none;font-weight:600}.one .say{font-size:19px}.one p:last-child{margin:0;color:var(--mut)}
+.fd>summary{display:flex;align-items:center;justify-content:center;gap:14px;min-height:64px;padding:8px 20px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:20px;background:var(--bg2)}.fd>summary::-webkit-details-marker{display:none}.fd>summary:hover{border-color:var(--gold)}
+.fd>summary h2,html:not([lang="ar"]) .fd>summary h2{margin:0;font-size:clamp(21px,2vw,27px);line-height:1.5;color:var(--ink);min-width:0}.fd>summary:after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.fd[open]>summary:after{transform:translateY(2px) rotate(225deg)}.fd[open]>summary{margin-bottom:16px}.fd+.fd{margin-top:14px}
+.ur{margin-top:12px}.ur small{display:block;color:var(--mut);font-size:14px;line-height:1.6;margin-bottom:4px}.ur div{display:flex;align-items:center;gap:8px;padding-inline-start:14px;border:1px solid var(--line);border-radius:14px}.ur a{flex:1;min-width:0;display:block;line-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:14px;text-decoration:none}.ur .bt{flex:none;border-radius:12px;padding:4px 14px}
+.dv{margin-bottom:16px}.dv details{padding:0 20px}.dv summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;list-style:none}.dv summary::-webkit-details-marker{display:none}.dv summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}.dv [open] summary:after{transform:translateY(2px) rotate(225deg)}.dv p{font-size:15px;overflow-wrap:anywhere}.dv{align-items:start}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ch{display:flex;flex-wrap:wrap;gap:8px}.ch a{background:none;padding:0 14px}.ch svg{width:20px;height:20px;flex:none}
+.jn a:focus-visible,.gs a:focus-visible,.gs button:focus-visible,.gs summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:1280px){.ag{grid-template-columns:1fr 1fr}}
+@media(max-width:1080px){.g3,.cg{grid-template-columns:1fr}}
+@media(max-width:620px){.ag{grid-template-columns:1fr;gap:12px}.ag li:first-child{grid-column:auto}.ag li,.pn{padding:16px}.dv details{padding:0 16px}.g3,.cg{gap:12px}.jn a{padding:0 14px}}
+@media(min-width:621px){.sg .m,.sg .b{grid-column:span 2}.sg .m{order:1}.sg .b{order:2}
+.sg .m a,.sg .b a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:20px;padding:20px 24px}.sg .m img,.sg .b svg.i{grid-row:1/5;align-self:center;width:104px;height:104px;border-radius:24px;margin:0}
+.sg .m h2,.sg .b h2{grid-row:2;font-size:25px}.sg .m p,.sg .b p{grid-row:3;font-size:16px;margin:0}.sg .m .u,.sg .b .u{grid-row:4;align-self:end;margin-top:8px}}
+@media(max-width:1080px){.sg{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:621px) and (max-width:1080px){.sg .m a,.sg .b a{padding:18px 20px}}
+@media(max-width:620px){.sg{grid-template-columns:1fr;gap:12px}.sg a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;padding:16px;align-content:start}.sg li{order:0}.sg img,.sg svg.i{width:56px;height:56px;margin:2px 0 0;grid-row:1/4}.sg p{margin-bottom:8px}.lg summary{padding:0 12px}header.top{position:relative}.hl{flex-wrap:wrap;justify-content:flex-end}.lg{position:static}.lg div{inset-inline:0;width:auto;max-width:none}}
+@media(prefers-reduced-motion:reduce){.sg a{transition:none}.sg a:hover{transform:none}}
+</style>"""
+SITES_GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
+BOT_I = '<svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path fill="#14273f" d="M0 0h64v64H0z"/><path fill="#fff" d="M50.500 15.500 11.800 30.400c-1.600.6-1.600 2.900.1 3.400l9.700 3 3.800 11.700c.5 1.500 2.300 1.900 3.400.8l5.500-5.200 9.800 7.200c1.200.9 2.900.2 3.200-1.200l6.400-32c.3-1.700-1.500-3.200-3.200-2.600z"/><path fill="#e6bf74" d="m21.600 36.800 23.900-15.300c.6-.4 1.200.4.7.9L27.300 40.100l-1.900 8.400z"/></svg>'
+
+
+CHAN = {'BR': None}
+def site_t(C, k):
+    """نص معتمد من الموقع نفسه (i18n/src)، وما لم يُترجم عمدًا يؤخذ من الإنجليزية."""
+    return {'chApps': 'التطبيقات', **J('i18n/src/_ar_reference.json')['t']}[k] if C.ar else C.L['t'].get(k) or LANGS['en']['t'][k]
+
+
+def guide(C, T, A):
+    """أقسام الدليل تحت المواقع (المالك 2026-12-30): التطبيقات، أليكسا، طرق الاستماع، القنوات. النصوص من الموقع نفسه، والروابط من i18n/apps.json وlinks.json، فما ينزل من التطبيقات يظهر زره بعد البناء."""
+    t = lambda k: site_t(C, k)
+    head = lambda k: re.sub(r'^\W*\w{1,2}[.．、]\s*', '', re.sub(r'<i\b.*?</i>|</?span>', '', t(k))).strip(' ،,、，፣')   # عنوان الطريقة بلا رقمها
+    if CHAN['BR'] is None: CHAN['BR'] = json.loads(re.search(r'const BR = (\{.*?\});\n', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read(), re.S)[1])
+    N = {} if C.ar else app_names(C)
+    X = ' target="_blank" rel="noopener"'
+    def app(a):
+        b = ''.join(f'<a class="bt {k}" href="{E(a[k])}"{X}>{n}</a>' for k, n in (('play', 'Google Play'), ('hw', 'Huawei AppGallery')) if a[k])
+        nm = a['ar'] if C.ar else C.P['brand'] if a['id'] == 'trtel' else N.get(a['id']) or a['en']
+        return f'<li><img src="/app/logos/{a["id"]}.png" width="60" height="60" loading="lazy" alt=""><h3>{E(nm)}</h3><p>{E(A[a["id"]])}</p><div class="st_">{b or "<span class=sn>" + E(T["soon"]) + "</span>"}</div></li>'
+    url = lambda u, note='': f'<div class="ur">{"<small>" + E(note) + "</small>" if note else ""}<div><a dir="ltr" href="{E(u)}"{X}>{E(u.replace("https://", ""))}</a><button class="bt" type="button" data-c="{E(u)}">{E(t("copy"))}</button></div></div>'
+    F = 'https://archive.org/download/trtel-alquran-feed/'
+    ways = (f'<li class="pn"><h3>{E(head("liveH"))}</h3>{url("https://radio.trtel.vip/aac")}{url("https://radio.trtel.vip", t("altLiveH") + ": " + t("altLiveD"))}</li>'
+            f'<li class="pn"><h3>{E(head("m3uH"))}</h3>{url(F + "radio.m3u", t("fAll"))}</li>'
+            f'<li class="pn"><h3>{E(head("rssH"))}</h3>' + ''.join(url(F + u, t(k)) for k, u in (('fMus', 'podcast-mushaf.xml'), ('fTar', 'podcast-tarawih.xml'), ('fAll', 'podcast.xml'))) + '</li>')
+    dev = ''.join(f'<details class="pn"><summary>{E(t(d))}</summary>' + ''.join(f'<p>{t(k)}</p>' for k in ks) + '</details>'
+                  for d, ks in (('devPc', ('vlcPc', 'rssPc', 'rssMac')), ('devIos', ('vlcIos', 'rssAp', 'rssOv')), ('devAnd', ('vlcAnd', 'rssAnd', 'rssPcA'))))
+    def ch(v):
+        o = ''
+        for x in J('links.json')['links']:
+            if not x['url'] or bool(x.get('v')) != v or x['icon'] == 'alexa': continue
+            d, c = CHAN['BR'][x['icon']]
+            o += f'<a href="{E(x["url"])}"{X}><svg viewBox="0 0 24 24" aria-hidden="true" fill="{c or "currentColor"}"><path d="{d}"/></svg>{E(x["name"] if C.ar else x["en"])}</a>'
+        return o
+    ax = 'أليكسا' if C.ar else 'Alexa'
+    nav = ''.join(f'<a href="#{i}">{E(n)}</a>' for i, n in (('websites', t('chSites')), ('apps', t('chApps')), ('alexa', ax), ('embed', head('embH')), ('listen', t('nvWays')), ('channels', t('linksH'))))
+    return f'<nav class="jn">{nav}</nav>', (
+        f'<section class="gs" id="apps"><h2>{E(A["title"])}</h2><ul class="ag">{"".join(app(a) for a in APPS_J["apps"])}</ul></section>'
+        # أليكسا تفعّل المهارة وحدها عند أول «افتح…»، فلا خطوة تفعيل (المالك 2026-12-30)
+        f'<section class="gs" id="alexa"><h2>{ax}</h2><div class="pn one"><p class="say">{t("alexaSay")}</p><p>{E(t("alexaMore"))}</p></div></section>'
+        f'<section class="gs" id="embed"><h2>{E(head("embH"))}</h2><div class="pn one"><p>{E(t("embD"))}</p><a class="bt" href="/embed.html?lang={C.code}">{E(t("embB"))}</a></div></section>'
+        f'<details class="gs fd" id="listen"><summary><h2>{E(t("nvWays"))}</h2></summary><div class="g3 dv">{dev}</div><ul class="g3">{ways}</ul></details>'
+        f'<details class="gs fd" id="channels"><summary><h2>{E(t("linksH"))}</h2></summary><div class="cg"><div class="pn"><h3>{E(t("chAud"))}</h3><div class="ch">{ch(False)}</div></div><div class="pn"><h3>{E(t("chVid"))}</h3><div class="ch">{ch(True)}</div></div></div></details>'
+        # نسخ الروابط، وإخفاء متجر هواوي داخل تطبيق أندرويد (قوقل تمنع روابط المتاجر الأخرى)
+        '<script>(function(){function op(h){var d=h&&document.getElementById(h.slice(1));if(d&&d.tagName==="DETAILS")d.open=true}op(location.hash);document.querySelectorAll(".jn a").forEach(function(a){a.addEventListener("click",function(){op(a.hash)})});if(window.TrtelApp||window.TrtelNative)document.querySelectorAll(".hw").forEach(function(a){a.hidden=true;a.style.display="none"});'
+        'document.querySelectorAll("[data-c]").forEach(function(b){var o=b.textContent,w;b.onclick=function(){var u=b.dataset.c,ok=function(){b.textContent="✓";b.setAttribute("aria-label",' + json.dumps(t('copied'), ensure_ascii=False) + ');clearTimeout(w);w=setTimeout(function(){b.textContent=o;b.removeAttribute("aria-label")},1800)},'
+        'old=function(){var i=document.createElement("textarea");i.value=u;document.body.appendChild(i);i.select();try{if(document.execCommand("copy"))ok()}catch(e){}i.remove()};'
+        'navigator.clipboard?navigator.clipboard.writeText(u).then(ok,old):old()}})})()</script>')
+
+
+def build_sites(C):
+    T, A = SITES_T[C.code], APPS_J['t'][C.code]
+    jl = lambda k: J(f'{k}/i18n/{C.code}.json')['t']['tagline']
+    B_ = J('i18n/bot_page.json')[C.code]
+    D = {**{k: A[k] for k in ('kids', 'maani', 'salah', 'basir')}, 'stations': STN_T[C.code]['tag'], 'makan': MAKAN_T[C.code]['tag'], 'khatma': jl('khatma'), 'hifz': jl('hifz'), 'clips': CLIPS_T[C.code]['tag'], 'bot': B_['lead']}
+    S_ = J('links.json')['sites']
+    N = {**({x['id']: x['name'] for x in S_} if C.ar else app_names(C)), 'bot': B_['title']}
+    ids = sorted([x['id'] for x in S_] + ['bot'], key=list(SITES_C).index)
+    dot = lambda s: s if s[-1] in '.。।۔።' or C.code == 'th' else s + ('。' if C.code in ('zh', 'ja') else '।' if C.code == 'hi' or C.code == 'bn' else '۔' if C.code == 'ur' else '።' if C.code == 'am' else '.')
+    addr = lambda p: f'<span class="u"><bdi dir="ltr">trtel.vip{p}</bdi>{SITES_GO}</span>'
+    main = (f'<li class="m"><a style="--c:#c9a35a" href="../"><img src="/app/logos/trtel.png" width="104" height="104" alt=""><h2>{E(C.P["brand"])}</h2><p>{E(dot(A["trtel"]))}</p>{addr("")}</a></li>')
+    cards = ''.join(f'<li{" class=b" if k == "bot" else ""}><a style="--c:{SITES_C[k]}" href="/{k}/?lang={C.code}">' + (BOT_I if k == 'bot' else f'<img src="/app/logos/{k}.png" width="62" height="62" alt="">')
+                    + f'<h2>{E(N[k])}</h2><p>{E(dot(D[k]))}</p>{addr("/" + k)}</a></li>' for k in ids)
+    chips = [('mushaf.html', C.P['navMus']), ('reciters.html', C.P['navRec']), ('surahs.html', C.P['navSur'])]
+    if C.code in PR_LANGS: chips.append(('prayer-times.html', ad_ui(C, 'pr_h', 'أوقات الصلاة')))
+    chips.append((ad_home(C, '../', '../' if C.ar else '../../')[3:], ad_ui(C, 'adT', 'الأدعية والأذكار')))
+    if C.code in AYLANGS: chips.append(('ayat.html', ay_t(C, 'nav')))
+    more = ''.join(f'<a href="../{h}">{E(t)}</a>' for h, t in chips) + learn_links(C, '../')
+    ld = [{'@type': 'ItemList', 'name': T['title'], 'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': n, 'url': u} for i, (n, u) in enumerate(
+        [(C.P['brand'], SITE + C.pre)] + [(N[k], f'{SITE}{"" if C.ar or k == "bot" else C.pre}{k}/') for k in ids], 1)]}]
+    # ?lang= من مجلد «المواقع»: يفتح لغة الموقع الذي جاء منه الزائر، ولو كانت عربية
+    pre = ("(function(){var l=(/[?&]lang=([a-z]+)/.exec(location.search)||[])[1];if(l==='ar')window.TRL=1;else if(l&&" + json.dumps(list(LANGS), separators=(',', ':')) + ".indexOf(l)>=0){window.TRL=1;location.replace('../'+l+'/sites/');}})();") if C.ar else ''
+    jn, more_ = guide(C, T, A)
+    return [page(C, 'sites/index.html', f'{T["title"]} | {C.P["brand"]}' if C.P['brand'] not in T['title'] else T['title'], T['lead'] + ('' if C.code in ('zh', 'ja') else ' ') + ' · '.join(N[k] for k in ids),
+                 T['title'], [(T['title'], 'sites/')], SITES_CSS + f'{jn}<ul class="sg" id="websites">{main}{cards}</ul>{more_}<section class="gs sx"><h2>{E(T["more"])}</h2><div class="chips">{more}</div></section><script>(function(){{var L=document.querySelector(".lg");addEventListener("click",function(e){{if(!L.contains(e.target))L.open=false}});addEventListener("keydown",function(e){{if(e.key==="Escape"&&L.open){{L.open=false;L.querySelector("summary").focus()}}}})}})()</script>', E(T['lead']), extra_ld=ld, img='img/sites-og.png', pre=pre, toplg=True, waqf=T['waqf'])]
 
 
 def build_learn(C):
@@ -1238,7 +1423,7 @@ def build_learn(C):
 
 
 # ---------- نسخة الموقع والمصحف لكل لغة (من index.html و mushaf.html في الجذر) ----------
-LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'ramadan.html', 'index.html', './'}
+LOCAL_PAGES = {'mushaf.html', 'surahs.html', 'reciters.html', 'ramadan.html', 'index.html', './', 'sites/'}
 
 
 def set_block(s, name, content, anchor):
@@ -1279,7 +1464,7 @@ def seo_block(C, home_desc):
     AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
     more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
              + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel')
-             + f' · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}makan/">{E(MAKAN_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
+             + f' · <a href="{pre}sites/">{E(SITES_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}makan/">{E(MAKAN_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}clips/">{E(CLIPS_T[C.code]["title"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
@@ -1350,6 +1535,7 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
     s = s.replace('<script>', f'<script src="../i18n/{code}.js?v={ver}"></script>\n<script>', 1)
     s = bake(s, L['t'] if fname == 'index.html' else L['m'])
     s = s.replace(' alt="ترتيل"', f' alt="{E(L["p"]["brand"])}"')
+    s = s.replace('<span>مواقع ترتيل</span>', f'<span>{E(SITES_T[code]["title"])}</span>')   # 2026-12-30
     if fname == 'mushaf.html': s = re.sub(r'(<h1 id="seoH"[^>]*>)[^<]*', lambda m: m.group(1) + E(title.split(' | ')[0]), s, count=1)   # 2026-12-28
     if fname == 'index.html':                    # JSON-LD مترجم
         P = L['p']
@@ -1366,9 +1552,13 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
 def app_names(C):
     """أسماء المواقع بلغة الصفحة من نصوصها نفسها (مجلد «المواقع» في القنوات)."""
     return {'kids': J(f'kids/i18n/{C.code}.json')['app'], 'maani': J(f'maani/i18n/{C.code}.json')['s']['app_name'], 'salah': salah_c(C)['ui']['app'],
-            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'makan': MAKAN_T[C.code]['title'], 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app']}
+            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'makan': MAKAN_T[C.code]['title'], 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app'], 'clips': CLIPS_T[C.code]['title'], 'sites': SITES_T[C.code]['title']}
 STN_T = J('stations/strings.json')
 MAKAN_T = J('makan/strings.json')
+CLIPS_T = J('i18n/clips.json')
+CLIPS = J('clips/list.json')
+CLIP_SURAHS = sorted({x['s'] for x in CLIPS})
+CLIPS_S = J('i18n/surah_clips.json')
 DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوالب التاريخين (لا تُؤخذ من المتصفح)
 def write_lang_js(C):
     L = C.L
@@ -1407,7 +1597,8 @@ def lastmod(path):
     try: h = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:12]
     except OSError: h = ''
     old = LASTMOD.get(path)
-    d = old[1] if old and old[0] == h else TODAY
+    # KEEP_LASTMOD=1: عند تغيير الهيكل وحده بلا تغيير في المحتوى تبقى التواريخ، فلا يُبلَّغ IndexNow بآلاف الصفحات
+    d = old[1] if old and (old[0] == h or os.environ.get('KEEP_LASTMOD')) else TODAY
     LM_NEW[path] = [h, d]
     return d
 maps, total = [], 0
