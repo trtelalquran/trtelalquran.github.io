@@ -3,7 +3,8 @@ name = "trtel-mcp"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
-# المسار trtel.vip/mcp مضاف في Cloudflare مباشرة، كمسارات اللغات (سر النشر لا يملك صلاحية المسارات)
+# العنوان mcp.trtel.vip (نطاق مخصص، 2026-12-31) والمسار القديم trtel.vip/mcp مضافان في Cloudflare مباشرة (سر النشر لا يملك صلاحية المسارات)
+# عنوان مستقل كي لا يتغيّر على الناس إن نُقل الموصل إلى استضافة أخرى
 
 # لا يُسجَّل أي طلب
 [observability]
