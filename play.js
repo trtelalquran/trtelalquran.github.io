@@ -1,4 +1,6 @@
 (function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
+// رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
+[].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
 function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;pos=0;au.src=at(u);au.play().catch(function(){});}

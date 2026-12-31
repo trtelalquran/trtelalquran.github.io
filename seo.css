@@ -17,7 +17,7 @@ p.lead{color:var(--mut);margin:0 0 14px}
 ul.tr{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
 ul.tr li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}ul.tr li:first-child{border-top:0}
 ul.tr .pl{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--on);color:var(--on-ink);cursor:pointer;display:grid;place-items:center}
-ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr li.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr .pl:empty:before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(33.3% 20.8%,33.3% 79.2%,79.2% 50%)}ul.tr li.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 ul.tr .t{flex:1;min-width:0}ul.tr .t b{font-weight:500}ul.tr .t small{display:block;color:var(--mut);font-size:13px}
 ul.tr .t small a{color:var(--mut)}ul.tr .dl{flex:none;font-size:13px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}

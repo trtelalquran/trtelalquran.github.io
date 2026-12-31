@@ -342,6 +342,8 @@
   }
   let lis = [];
   function enhance() {
+    // رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31)
+    document.querySelectorAll('ul.tr li:not([data-u])').forEach(li => { const a = li.querySelector('a.dl'); if (a) li.dataset.u = a.href; });
     lis = [...document.querySelectorAll('ul.tr li[data-u]')];
     if (!lis.length) return;
     lis.forEach((li, i) => {
