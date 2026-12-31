@@ -13,7 +13,7 @@
   --base  يفحص ما تغيّر عن هذا الفرع فقط (الافتراضي)، و--all يفحص كل الملفات.
 يخرج 1 إن وُجدت مشكلة.
 """
-import argparse, glob, json, os, re, subprocess, sys, urllib.request
+import argparse, glob, json, os, re, subprocess, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,7 +99,8 @@ UA = 'Mozilla/5.0 TrtelPrepublish/1.0'
 
 def found(line):
     """روابط السطر، عدا ما يليه «{» (قالب يُكمَّل في الكود: …/{s}{a}.mp3)، وعدا بادئة تنتهي بـ«/» ويليها «+» (2026-12-24)."""
-    return [m.group() for m in URL_RE.finditer(line)
+    # الرابط بحروف عربية هو نفسه المرمّز بـ%D8: يُوحَّد فلا يُعد القديم جديدًا، ويُطلب بلا خطأ ترميز (2026-12-31)
+    return [re.sub(r'[^\x00-\x7f]+', lambda c: urllib.parse.quote(c[0]), m.group()) for m in URL_RE.finditer(line)
             if line[m.end():m.end() + 1] != '{' and not (m.group().endswith('/') and PREFIX_RE.match(line[m.end():]))]
 
 

@@ -317,7 +317,7 @@ p.lead{color:var(--mut);margin:0 0 14px}
 ul.tr{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden}
 ul.tr li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid var(--line)}ul.tr li:first-child{border-top:0}
 ul.tr .pl{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--on);color:var(--on-ink);cursor:pointer;display:grid;place-items:center}
-ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr li.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr .pl:empty:before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(33.3% 20.8%,33.3% 79.2%,79.2% 50%)}ul.tr li.on{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 ul.tr .t{flex:1;min-width:0}ul.tr .t b{font-weight:500}ul.tr .t small{display:block;color:var(--mut);font-size:13px}
 ul.tr .t small a{color:var(--mut)}ul.tr .dl{flex:none;font-size:13px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -339,6 +339,8 @@ html:not([lang="ar"]) h1{font-size:26px}html:not([lang="ar"]) h2{font-size:19px}
 
 HEAD_JS = "(function(){try{var t=localStorage.getItem('theme'),d=document.documentElement;if(!t&&!localStorage.getItem('prayer'))t='dark';if(t==='dark'||t==='gold'||t==='black')d.setAttribute('data-theme','dark');if(t==='black')d.setAttribute('data-skin','black');}catch(e){}})();"
 PLAY_JS = """(function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
+// رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
+[].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
 function go(li){if(cur)cur.classList.remove('on');cur=li;li.classList.add('on');var u=li.dataset.u;nm.textContent=li.querySelector('.t b').textContent;bar.classList.add('on');
 au.dataset.u=u;pos=0;au.src=at(u);au.play().catch(function(){});}
@@ -358,7 +360,13 @@ var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl(
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
 ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئتا الأرشيف والسيرفر من المشغّل نفسه: المسار بعدهما واحد
-ICON = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+def UA(u):
+    """الرابط بالحروف العربية بدل ترميز %D8 (نصف الحجم وأقل)، والمتصفح يرمّزه عند الطلب فيعود كما كان حرفيًا."""
+    def dec(m):
+        try: return re.sub('[^\u0621-\u064a]', lambda c: quote(c[0]), bytes.fromhex(m[0].replace('%', '')).decode('utf-8'))
+        except UnicodeDecodeError: return m[0]
+    # الحروف فقط: الفاصلة العربية وغيرها تبقى مرمّزة لأن كاشفات الروابط تقف عندها
+    return re.sub(r'(?:%[89A-Fa-f][0-9A-Fa-f])+', dec, u)
 GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 3.9 5.4 3.9 9s-1.3 6.6-3.9 9c-2.6-2.4-3.9-5.4-3.9-9S9.4 5.4 12 3z"/></svg>'
 OG_LOCALE = {'ar': 'ar_AR'}
 
@@ -386,7 +394,7 @@ def lang_links(C, path, up, langs=None):
     full = [['ar', 'العربية', 'rtl']] + LANG_LIST
     items = [(full.index(x), x) for x in items]
     if '/' in path and not path.endswith('/'):   # الصفحات الداخلية (نحو 19 ألفًا): يبني lg.js القائمة عند فتحها بدل تكرارها في كل صفحة (2026-12-27)
-        only = '' if langs is None else f' data-l="{" ".join(str(i) for i, x in items)}"'
+        only = '' if len(items) == len(full) else f' data-l="{" ".join(str(i) for i, x in items)}"'
         return f'<details class="lg" data-u="{up}" data-p="{path}"{only}><summary>{GLOBE}{E(C.P["langs"])}</summary><div></div></details><script src="{up}lg.js?v={SHARED["lg.js"]}" defer></script>'
     a = ''.join(f'<a href="{up}{"" if (x[3] if len(x) > 3 else x[0]) == "ar" else (x[3] if len(x) > 3 else x[0]) + "/"}{path}" lang="{x[0]}"'
                 f'{"" if len(x) > 3 else f" hreflang=\"{x[0]}\""} data-i="{i}"{" aria-current=\"true\"" if x[0] == C.code else ""}>{E(x[1])}</a>'
@@ -395,7 +403,7 @@ def lang_links(C, path, up, langs=None):
 
 
 def shared_files():
-    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js والمشغّل (play.js وplay-ay.js)، وتُرجع بصمة كل منها للروابط."""
+    """ملفات مشتركة بين كل الصفحات (بدل تكرارها في آلاف الصفحات): seo.css وlg.js والمشغّل (play.js وplay-ay.js) ومشاركة صفحة الآية (ay-share.js)، وتُرجع بصمة كل منها للروابط."""
     items = [['ar', 'العربية', 'rtl']] + LANG_LIST
     files = {'seo.css': CSS + QCSS.replace('FONT', 'mushaf/uthmanic_hafs_v22.ttf'),
              'lg.js': "(function(){var A=" + json.dumps(items, ensure_ascii=False, separators=(',', ':')) + ",L=document.querySelector('.lg'),P=L.dataset.p;"
@@ -406,7 +414,7 @@ def shared_files():
                       "L.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
                       "var x=A[+a.dataset.i],S=localStorage;try{S.setItem('lang',x[3]||x[0]);if(x[3]){S.setItem('lang2',x[0]);x[4]?S.setItem('mushaf:tr',x[4]):S.removeItem('mushaf:tr');x[5]?S.setItem('mushaf:tf',x[5]):S.removeItem('mushaf:tf');}"
                       "else{S.removeItem('lang2');S.removeItem('mushaf:tr');S.removeItem('mushaf:tf');}}catch(z){}});})();\n",
-             'play.js': PLAY_JS + '\n', 'play-ay.js': AY_PLAY_JS + '\n'}
+             'play.js': PLAY_JS + '\n', 'play-ay.js': AY_PLAY_JS + '\n', 'ay-share.js': AY_SHARE_JS + '\n'}
     out = {}
     for n, c in files.items():
         open(os.path.join(ROOT, n), 'w', encoding='utf-8').write(c)
@@ -471,9 +479,9 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 def build_pages(C):
     P, T = C.P, C.title
     def li(it, sub, t=None):
-        return (f'<li data-u="{E(it["u"])}"><button class="pl" type="button" aria-label="{E(P["play"])}">{ICON}</button>'
+        return (f'<li><button class="pl" aria-label="{E(P["play"])}"></button>'
                 f'<span class="t"><b>{E(t if t is not None else T(it["t"]))}</b><small>{sub}</small></span>'
-                f'<a class="dl" href="{E(it["u"])}" download rel="nofollow">{E(P["dl"])}</a></li>')
+                f'<a class="dl" href="{E(UA(it["u"]))}" rel="nofollow">{E(P["dl"])}</a></li>')
     surah_link = lambda n, up: f'<a href="{up}surah/{n}.html">{E(C.surah(n))}</a>'
     KIND = {'mushaf': P['kMushaf'], 'partial': P['kPartial'], 'reciter': P['kReciter'], 'tarawih': P['kTarawih']}
     written = []
@@ -799,7 +807,7 @@ def build_ayat(C):
                 u = next((x['u'] for x in p['items'] if x['t'] == 'سورة ' + SURAH_AR[s - 1]), None)
                 if not u or (not ay_whole(s, a, b) and not tm): continue
                 at = f' data-a="{tm[0]}" data-b="{tm[1]}"' if tm and not ay_whole(s, a, b) else ''
-                rows.append(f'<li data-u="{E(u)}"{at}><button class="pl" type="button" aria-label="{E(P["play"])}">{ICON}</button>'
+                rows.append(f'<li data-u="{E(u)}"{at}><button class="pl" aria-label="{E(P["play"])}"></button>'
                             f'<span class="t"><b>{E(C.who(p["who"]) + AY_TAG(C, p))}</b><small>{E(C.surah(s))}{"" if ay_whole(s, a, b) else " · " + E(ay_ref(C, [[s, a, b]]))}</small></span></li>')
         body.append(f'<h2>{E(ay_t(C, "hListen"))}</h2>')
         if rows: body.append(f'<ul class="tr">{"".join(rows)}</ul>')
@@ -807,7 +815,7 @@ def build_ayat(C):
         same = [x for x in AYAT if x['cat'] == it['cat'] and x is not it][:10]
         body.append(f'<h2>{E(ay_t(C, "more"))}</h2><div class="chips">' + ''.join(f'<a href="{x["slug"]}.html">{E(ay_t(C, "n." + x["slug"]))}</a>' for x in same)
                     + f'<a href="../ayat.html">{E(ay_t(C, "idxH1"))}</a></div>')
-        body.append('<script>' + AY_SHARE_JS + '</script>')
+        body.append(f'<script src="{"../" if C.ar else "../../"}ay-share.js?v={SHARED["ay-share.js"]}"></script>')
         path = f'ayat/{slug}.html'
         whole = all(ay_whole(*r) for r in it['r'])
         written.append(page(C, path, ay_t(C, 'titleS', n=name) if whole else ay_t(C, 'title', n=name, ref=ref), ay_t(C, 'descF' if hs else 'desc', n=name, ref=ref), name,
@@ -1576,7 +1584,8 @@ def lastmod(path):
     try: h = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:12]
     except OSError: h = ''
     old = LASTMOD.get(path)
-    d = old[1] if old and old[0] == h else TODAY
+    # KEEP_LASTMOD=1: عند تغيير الهيكل وحده بلا تغيير في المحتوى تبقى التواريخ، فلا يُبلَّغ IndexNow بآلاف الصفحات
+    d = old[1] if old and (old[0] == h or os.environ.get('KEEP_LASTMOD')) else TODAY
     LM_NEW[path] = [h, d]
     return d
 maps, total = [], 0
