@@ -27,7 +27,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="타르틸">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
-<script src="../i18n/ko.js?v=71f4ddd5"></script>
+<script src="../i18n/ko.js?v=0e33338b"></script>
 <script>
 /* يطبّق الثيم واللغة المحفوظين قبل الرسم لتجنّب الوميض. الثيمات: paper (الافتراضي منذ 2026-11-23) و blue و dark و black (أسود وأبيض، 2026-11-30) */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -1199,7 +1199,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     title: 'تلاوات من القرآن الكريم', stNab: 'تلاوات المسجد النبوي', stTrt: 'إذاعة ترتيل', stTar: 'تراويح المسجد النبوي',
     backLive: 'العودة للبث المباشر', tabTar: 'تراويح<small>المسجد النبوي</small>', favH: 'المفضلة', adNone: 'لا نتائج', favDel: 'احذف من المفضلة', recQ: 'ابحث باسم القارئ', favShuf: 'تشغيل عشوائي من المفضلة', shufOn: 'التشغيل العشوائي مفعّل', shufOff: 'التشغيل العشوائي متوقف', surahW: 'سورة', lblMus: 'المصحف', lblYear: 'السنة', lblList: 'القائمة',
     allImams: 'إذاعة لكل الأئمة', allImamsSub: 'كل سورة بقراءة إمام مختلف',
-    allTar: 'إذاعة التراويح', allTarSub: 'كل سورة من سنة مختلفة', hintTar: 'كل سورة من سنة مختلفة',
+    allTar: 'إذاعة التراويح', allTarSub: 'كل سورة من سنة مختلفة', hintTar: 'كل سورة من سنة مختلفة', tarIms: 'أئمة هذه السنة: {n}',
     hintDragDial: 'اسحب المؤشر لاختيار السورة', hintDragBar: 'اسحب الشريط لاختيار السورة',
     dragOff: 'المؤشر يتحرك معك عند اختيار مصحف أو سنة', dragOffBar: 'الشريط ينسحب عند اختيار مصحف أو سنة',
     ofN: 'السورة {n} من 114', ayat: 'الآيات', ayah: 'الآية', tarY: 'تراويح {y}هـ', hrs: 'ساعة', about: 'نحو', plPart: 'مصاحف غير مكتملة', plRec: 'تلاوات حسب القارئ', plAllG: 'كل التلاوات', dlAllH: 'تحميل كل التلاوات دفعة واحدة',
@@ -1422,7 +1422,19 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     }
     return it.p = { long: t };
   }
+  // أئمة التراويح (2026-12-31): lists/tarawih-imams.json يُحمَّل عند أول تراويح تُعرض. im أئمة السورة بترتيب القراءة، وys أئمة السنة لما لا يُعرف إمام سوره
+  let IMS = null, imsQ = false;
+  function imams(it) {
+    const y = (/تراويح المسجد النبوي (\d+)هـ/.exec((it.t || '') + ' ' + it.r) || [])[1]; if (!y) return {};
+    if (!IMS) { if (!imsQ) { imsQ = true; getJ('lists/tarawih-imams.json').then(j => { IMS = j; render(); }).catch(() => {}); } return {}; }
+    const nm = c => trRec([...(c || '')].map(k => IMS.imams[k]).join('، '));
+    return { im: nm((IMS.years[y] || [])[it.s]), ys: IMS.seasons && IMS.seasons[y] ? T('tarIms').replace('{n}', nm(IMS.seasons[y])) : '' };
+  }
   function info(it) {
+    const x = info0(it), m = imams(it); if (!m.im) return m.ys ? { ...x, ys: m.ys } : x;
+    return { ...x, rc: m.im, nr: x.rc, ay: it.t ? x.ay : x.rc + ' · ' + x.ay };   // اسم الإمام مكان اسم السنة، والسنة في السطر الذي فوقه
+  }
+  function info0(it) {
     const en = !!TRL;
     if (it.t) { const p = parseT(it);
       if (p.long) return { big: en ? trTitle(it.t) : p.long, long: true, ay: '', rc: trRec(it.r) };
@@ -1440,8 +1452,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     const blue = theme() === 'blue';
     if (!cur) { $('lv').hidden = true; $('favBtn').hidden = $('shufBtn').hidden = true; $('big').textContent = '…'; $('ay').textContent = $('rc').textContent = $('nxt').textContent = $('tm').textContent = ''; $('hint').textContent = ''; return; }
     const n = cur.items.length, it = cur.items[cur.idx], x = info(it), nx = info(cur.items[step(1)]);
-    $('big').textContent = String(x.big).replace(/(\d)-(\d)/g, '$1\u2011$2'); $('big').classList.toggle('long', !!x.long); $('ay').textContent = x.ay; $('rc').textContent = x.rc;
-    $('nxt').textContent = (nx.long ? nx.big : sW(nx.big)) + (nx.rc ? ' · ' + nx.rc : '');
+    $('big').textContent = String(x.big).replace(/(\d)-(\d)/g, '$1\u2011$2'); $('big').classList.toggle('long', !!x.long); $('ay').textContent = x.ay + (x.ys ? ' · ' + x.ys : ''); $('rc').textContent = x.rc; $('rc').style.fontSize = x.nr && x.rc.length > 40 ? '15px' : '';
+    const nr = nx.nr || nx.rc; $('nxt').textContent = (nx.long ? nx.big : sW(nx.big)) + (nr ? ' · ' + nr : '');
     $('ticks').style.transform = 'translateX(' + it.s * STEP + 'px)';
     if (it.s !== lastS) { [...$('ticks').children].forEach((e, i) => e.classList.toggle('p', i <= it.s)); lastS = it.s; }
     const pct = it.s / 113 * 100; $('fill').style.width = pct + '%'; $('knob').style.right = pct + '%';
@@ -2503,7 +2515,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   function khSave() {
     if (!cur || cur.radio || cur.key === 'fav' || cur.items.length < 100) return;
     const n = cur.items.length, i = cur.idx, x = i >= 1 && i < n - 1 ? info(cur.items[i]) : null;
-    store.set('trtel:kh', x ? JSON.stringify({ s: x.big, r: x.rc || '' }) : null);
+    store.set('trtel:kh', x ? JSON.stringify({ s: x.big, r: x.nr || x.rc || '' }) : null);
     if (window.TrtelPrayer && TrtelPrayer.kh) TrtelPrayer.kh();
   }
   window.TrtelKh = () => jget('trtel:kh', null);
