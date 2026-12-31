@@ -204,6 +204,7 @@
   "nameReciter": "Visomo vya {who}", "nameVarious": "Visomo vya wasomaji mbalimbali", "whoVarious": "Visomo mbalimbali",
   "descReciter": "Visomo vya {who} kutoka swala za Misikiti Miwili Mitukufu na kwingineko",
   "descTarawih": "{name}, kamili na zimepangwa kwa sura",
+  "tarIms": "Maimamu wa mwaka huo: {n}",
   "kMushaf": "Misahafu iliyosomwa", "kPartial": "Misahafu isiyokamilika", "kReciter": "Wasomaji", "kTarawih": "Tarawehe za Msikiti wa Mtume",
   "readMushaf": "Soma sura hii katika Msahafu pamoja na tafsir",
   "surTitle": "Sura {s} mp3 kwa sauti za maimamu wa Msikiti wa Mtume | Trtel",

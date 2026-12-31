@@ -203,6 +203,7 @@
   "nameReciter": "Tilawah {who}", "nameVarious": "Tilawah beragam dari berbagai qari", "whoVarious": "Tilawah beragam",
   "descReciter": "Tilawah {who} dari shalat di Haramain dan lainnya",
   "descTarawih": "{name} lengkap, tersusun per surah",
+  "tarIms": "Para imam pada tahun itu: {n}",
   "kMushaf": "Mushaf murattal", "kPartial": "Mushaf belum lengkap", "kReciter": "Qari", "kTarawih": "Tarawih Masjid Nabawi",
   "readMushaf": "Baca surah ini di Mushaf beserta tafsirnya",
   "surTitle": "Surah {s} mp3 suara imam Masjid Nabawi dan Haramain | Trtel",

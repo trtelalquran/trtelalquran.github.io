@@ -217,6 +217,7 @@
   "nameReciter": "{who} tilavətləri", "nameVarious": "Müxtəlif qarilərin tilavətləri", "whoVarious": "Müxtəlif tilavətlər",
   "descReciter": "{who} tilavətləri: Hərəmeyndəki namazlardan və başqa yerlərdən",
   "descTarawih": "{name}: tam, surələr üzrə sıralanmış",
+  "tarIms": "Həmin ilin imamları: {n}",
   "kMushaf": "Tilavət olunmuş müshəflər", "kPartial": "Natamam müshəflər", "kReciter": "Qarilər", "kTarawih": "Məscidi-Nəbəvi təravihləri",
   "readMushaf": "Bu surəni müshəfdə təfsirlə oxuyun",
   "surTitle": "{s} surəsi mp3 — Məscidi-Nəbəvi imamlarının səsi ilə | Trtel",

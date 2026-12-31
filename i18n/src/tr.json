@@ -203,6 +203,7 @@
   "nameReciter": "{who} tilavetleri", "nameVarious": "Çeşitli karilerden tilavetler", "whoVarious": "Çeşitli tilavetler",
   "descReciter": "{who} tilavetleri: Harameyn’de kıldırılan namazlardan ve diğerlerinden",
   "descTarawih": "{name}, eksiksiz ve surelere göre sıralı",
+  "tarIms": "O yılın imamları: {n}",
   "kMushaf": "Tertil mushafları", "kPartial": "Tamamlanmamış mushaflar", "kReciter": "Kariler", "kTarawih": "Mescid-i Nebevî Teravihleri",
   "readMushaf": "Bu sureyi Mushaf’tan tefsiriyle okuyun",
   "surTitle": "{s} Suresi mp3 dinle — Mescid-i Nebevî imamlarından | Trtel",

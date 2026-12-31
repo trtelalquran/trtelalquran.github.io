@@ -202,6 +202,7 @@
   "nameReciter": "Mga pagbigkas ni {who}", "nameVarious": "Mga pagbigkas ng iba't ibang qari", "whoVarious": "Iba't ibang pagbigkas",
   "descReciter": "Mga pagbigkas ni {who} mula sa mga salah sa Dalawang Banal na Masjid at sa iba pang lugar",
   "descTarawih": "{name}, kumpleto at nakaayos ayon sa surah",
+  "tarIms": "Mga imam noong taong iyon: {n}",
   "kMushaf": "Mga binigkas na Mushaf", "kPartial": "Mga Mushaf na hindi kumpleto", "kReciter": "Mga qari", "kTarawih": "Tarawih sa Masjid an-Nabawi",
   "readMushaf": "Basahin ang surah na ito sa Mushaf kasama ang tafsir",
   "surTitle": "Surah {s} mp3 ng mga imam ng Masjid an-Nabawi | Trtel",

@@ -424,6 +424,7 @@
   "whoVarious": "さまざまな読誦",
   "descReciter": "二聖モスクでの礼拝などにおける {who} の読誦",
   "descTarawih": "{name}、全編をスーラ順に収録",
+  "tarIms": "その年のイマーム：{n}",
   "kMushaf": "読誦ムスハフ",
   "kPartial": "未完成のムスハフ",
   "kReciter": "読誦者",

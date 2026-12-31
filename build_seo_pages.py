@@ -146,6 +146,7 @@ AR = {
     'recTitle': '{name} mp3 — استماع وتحميل | ترتيل',
     'recDesc': '{desc}: {n} تسجيلًا (نحو {h} ساعة) للاستماع المباشر والتحميل mp3 مجانًا، مع إذاعة ترتيل للقرآن الكريم على مدار الساعة.',
     'recLead': '{desc}. {n} تسجيلًا، نحو {h} ساعة. اضغط ▶ للاستماع هنا، أو حمّل الملف.',
+    'tarIms': 'أئمة هذه السنة: {n}',
     'kMushaf': 'المصاحف المرتلة', 'kPartial': 'مصاحف غير مكتملة', 'kReciter': 'القرّاء', 'kTarawih': 'تراويح المسجد النبوي',
     'readMushaf': 'اقرأ السورة في المصحف مع التفسير',
     'surTitle': 'سورة {s} mp3 بصوت أئمة المسجد النبوي والحرمين | ترتيل',
@@ -507,6 +508,9 @@ def build_pages(C):
                      f'<a href="{E(x["m3u"])}" rel="nofollow">{E(P["m3u"])} (archive.org)</a>' if x.get('m3u') else '']
         body = (f'<div class="chips">{"".join(l for l in links if l)}{chips}</div>'
                 f'<h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>')
+        # سنوات لا يُعرف فيها إمام كل سورة: أئمة السنة فقط بلا ربط بالسور (2026-12-31)
+        ims = TARIM['seasons'].get(p['slug'].rsplit('-', 1)[-1]) if p['kind'] == 'tarawih' else ''
+        if ims: body = f'<p>{E(C.t("tarIms", n=C.who("، ".join(TARIM["imams"][c] for c in ims))))}</p>' + body
         title = C.t('recTitle', name=name + C.alt(p))
         desc = C.t('recDesc', desc=desc0, n=len(items), h=hrs)
         lead = E(C.t('recLead', desc=desc0, n=len(items), h=hrs))

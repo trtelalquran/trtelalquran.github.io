@@ -289,6 +289,7 @@
   "nameReciter": "የ{who} ቲላዋዎች", "nameVarious": "የተለያዩ ቃሪኦች ቲላዋዎች", "whoVarious": "የተለያዩ ቲላዋዎች",
   "descReciter": "የ{who} ቲላዋዎች ከሁለቱ ቅዱሳን መስጂዶች ሶላቶች እና ከሌሎችም",
   "descTarawih": "{name}፣ ሙሉ እና በሱራ የተደረደረ",
+  "tarIms": "የዚያ ዓመት ኢማሞች፦ {n}",
   "kMushaf": "በድምፅ የተቀሩ ሙስሐፎች", "kPartial": "ያልተሟሉ ሙስሐፎች", "kReciter": "ቃሪኦች", "kTarawih": "የነቢዩ መስጂድ ተራዊሕ",
   "readMushaf": "ይህን ሱራ በሙስሐፉ ከተፍሲር ጋር አንብብ",
   "surTitle": "ሱራ {s} mp3 በነቢዩ መስጂድ ኢማሞች ድምፅ | ተርቲል",
