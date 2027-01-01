@@ -1,5 +1,15 @@
 (function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
 // رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
+// السطر المختصر (2027-01-01): الصفحة تكتب <li data-u="المسار بعد البادئة"><b>الاسم</b><small>التفاصيل</small></li>، وهنا يُبنى شكله الكامل.
+// والمسار يبدأ بـ/ في صفحة القارئ (قبله data-i)، ويغيب في صفحة السورة إن كان «عنصر القارئ من رابطه في السطر/data-f»
+// (زر التشغيل، والاسم والتفاصيل داخل .t، ورابط التحميل) قبل أي سكربت آخر، فيبقى ما بعده كما كان
+[].forEach.call(document.querySelectorAll('ul.tr[data-p]'),function(ul){[].forEach.call(ul.children,function(l){if(l.querySelector('.pl'))return;
+var u=l.getAttribute('data-u'),m,b=document.createElement('button'),t=document.createElement('span'),a=document.createElement('a');
+if(u===null){m=l.querySelector('small a[href*="reciter/"]');m=m&&/reciter\/([^\/]+)\.html$/.exec(m.getAttribute('href'));u=m?m[1]+'/'+ul.getAttribute('data-f'):'';}
+else if(u.charAt(0)==='/')u=ul.getAttribute('data-i')+u;
+b.className='pl';b.setAttribute('aria-label',ul.getAttribute('data-p'));t.className='t';while(l.firstChild)t.appendChild(l.firstChild);
+a.className='dl';a.rel='nofollow';a.href=/^https?:/.test(u)?u:A+'trtel-alquran-'+u;a.textContent=ul.getAttribute('data-d');
+l.appendChild(b);l.appendChild(t);l.appendChild(a);l.dataset.u=a.href;});});
 [].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
 // السطر الشغال: إطار ذهبي وزر إيقاف. وداخل الصفحة الرئيسية يشغّله مشغّلها نفسه (TrRow) ويخبرنا بالشغال (TrNow)، فلا مشغّلان (2027-01-01)

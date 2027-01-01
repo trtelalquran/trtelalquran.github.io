@@ -329,7 +329,7 @@ ul.tr .pl{flex:none;width:34px;height:34px;border-radius:50%;border:0;background
 ul.tr .pl svg{width:15px;height:15px;fill:currentColor}ul.tr .pl:empty:before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(33.3% 20.8%,33.3% 79.2%,79.2% 50%)}ul.tr li.on{--line:color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 20%,transparent);box-shadow:inset 0 0 0 2px var(--gold)}ul.tr li.on .t b{color:var(--gold);font-weight:700}ul.tr li.on .pl{background:var(--gold);color:var(--bg)}
 ul.tr li.go .pl:empty:before{clip-path:polygon(16% 12%,42% 12%,42% 88%,58% 88%,58% 12%,84% 12%,84% 88%,16% 88%)}
 ul.tr .t{flex:1;min-width:0}ul.tr .t b{font-weight:500}ul.tr .t small{display:block;color:var(--mut);font-size:13px}
-ul.tr .t small a{color:var(--mut)}ul.tr .dl{flex:none;font-size:13px;color:var(--mut)}
+ul.tr .t small a{color:var(--mut)}ul.tr li>small{color:var(--mut);font-size:13px}ul.tr .dl{flex:none;font-size:13px;color:var(--mut)}
 .chips:empty{display:none}@media(min-width:720px){.rl{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:16px}.rl .tr{grid-column:1/3}.rl .lk{grid-area:1/2;justify-content:end;margin:0 0 8px}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .grid a{display:block;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 10px;text-decoration:none}
@@ -351,6 +351,16 @@ html:not([lang="ar"]) h1{font-size:26px}html:not([lang="ar"]) h2{font-size:19px}
 HEAD_JS = "(function(){try{var t=localStorage.getItem('theme'),d=document.documentElement;if(!t&&!localStorage.getItem('prayer'))t='dark';if(t==='dark'||t==='gold'||t==='black')d.setAttribute('data-theme','dark');if(t==='black')d.setAttribute('data-skin','black');}catch(e){}})();"
 PLAY_JS = """(function(){var A='https://archive.org/download/',S='https://files.trtel.vip/a/',B=window.TrtelNative?[S,A]:[S,'https://cdn.trtel.vip/a/',A],k=0,bar=document.getElementById('bar'),au=bar.querySelector('audio'),nm=bar.querySelector('b'),cur=null;
 // رابط التلاوة مكتوب في السطر مرة واحدة (زر التحميل)، ومنه يُملأ data-u (2026-12-31؛ ومثله في offline.js)
+// السطر المختصر (2027-01-01): الصفحة تكتب <li data-u="المسار بعد البادئة"><b>الاسم</b><small>التفاصيل</small></li>، وهنا يُبنى شكله الكامل.
+// والمسار يبدأ بـ/ في صفحة القارئ (قبله data-i)، ويغيب في صفحة السورة إن كان «عنصر القارئ من رابطه في السطر/data-f»
+// (زر التشغيل، والاسم والتفاصيل داخل .t، ورابط التحميل) قبل أي سكربت آخر، فيبقى ما بعده كما كان
+[].forEach.call(document.querySelectorAll('ul.tr[data-p]'),function(ul){[].forEach.call(ul.children,function(l){if(l.querySelector('.pl'))return;
+var u=l.getAttribute('data-u'),m,b=document.createElement('button'),t=document.createElement('span'),a=document.createElement('a');
+if(u===null){m=l.querySelector('small a[href*="reciter/"]');m=m&&/reciter\\/([^\\/]+)\\.html$/.exec(m.getAttribute('href'));u=m?m[1]+'/'+ul.getAttribute('data-f'):'';}
+else if(u.charAt(0)==='/')u=ul.getAttribute('data-i')+u;
+b.className='pl';b.setAttribute('aria-label',ul.getAttribute('data-p'));t.className='t';while(l.firstChild)t.appendChild(l.firstChild);
+a.className='dl';a.rel='nofollow';a.href=/^https?:/.test(u)?u:A+'trtel-alquran-'+u;a.textContent=ul.getAttribute('data-d');
+l.appendChild(b);l.appendChild(t);l.appendChild(a);l.dataset.u=a.href;});});
 [].forEach.call(document.querySelectorAll('ul.tr li:not([data-u])'),function(l){var a=l.querySelector('a.dl');if(a)l.dataset.u=a.href;});
 function at(u){return u.indexOf(A)===0?B[k]+u.slice(A.length):u;}
 // السطر الشغال: إطار ذهبي وزر إيقاف. وداخل الصفحة الرئيسية يشغّله مشغّلها نفسه (TrRow) ويخبرنا بالشغال (TrNow)، فلا مشغّلان (2027-01-01)
@@ -379,6 +389,7 @@ var t=au.currentTime,n=Date.now();if(t!==pt||!pa){pt=t;pa=n;return;}if(n-pa>(sl(
 au.addEventListener('ended',function(){var n=cur&&cur.nextElementSibling;if(n)go(n);});
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(!b)return;var li=b.closest('li');if((li!==cur||au.paused)&&shell(li))return;if(li===cur&&!au.paused){au.pause();return;}if(li===cur){au.play();return;}go(li);});})();"""
 ARCH, SRV = re.search(r"A='([^']+)',S='([^']+)'", PLAY_JS).groups()   # بادئتا الأرشيف والسيرفر من المشغّل نفسه: المسار بعدهما واحد
+ROWPRE = ARCH + 'trtel-alquran-'   # بادئة كل عناصر المكتبة في الأرشيف: تُحذف من السطر ويعيدها play.js
 def UA(u):
     """الرابط بالحروف العربية بدل ترميز %D8 (نصف الحجم وأقل)، والمتصفح يرمّزه عند الطلب فيعود كما كان حرفيًا."""
     def dec(m):
@@ -497,10 +508,18 @@ def page(C, path, title, desc, h1, crumbs, body, lead='', player=False, extra_ld
 
 def build_pages(C):
     P, T = C.P, C.title
-    def li(it, sub, t=None):
-        return (f'<li><button class="pl" aria-label="{E(P["play"])}"></button>'
-                f'<span class="t"><b>{E(t if t is not None else T(it["t"]))}</b><small>{sub}</small></span>'
-                f'<a class="dl" href="{E(UA(it["u"]))}" rel="nofollow">{E(P["dl"])}</a></li>')
+    def li(it, sub, t=None, base=None, fname=None):
+        # السطر المختصر (2027-01-01): المسار بعد بادئة الأرشيف في data-u، وزر التشغيل ورابط التحميل يبنيهما play.js عند الفتح.
+        # كان السطر يكرر الزر والرابط الكامل في أكثر من مليون سطر، وهو أكبر ما في حجم الموقع.
+        # وما يُعرف من الصفحة لا يُكتب: في صفحة القارئ يبدأ المسار بـ/ بعد اسم العنصر (data-i في القائمة)،
+        # وفي صفحة السورة يُحذف كله إن كان «عنصر القارئ/ملف السورة» (العنصر من رابط القارئ في السطر، والملف data-f في القائمة).
+        u = UA(it['u'])
+        u = u[len(ROWPRE):] if u.startswith(ROWPRE) else u
+        if fname and u == f'{base}/{fname}': at = ''
+        elif base and not fname and u.startswith(base + '/'): at = f' data-u="{E(u[len(base):])}"'
+        else: at = f' data-u="{E(u)}"'
+        return f'<li{at}><b>{E(t if t is not None else T(it["t"]))}</b><small>{sub}</small></li>'
+    tr = lambda k='', v='': f'<ul class="tr" data-p="{E(P["play"])}" data-d="{E(P["dl"])}"' + (f' data-{k}="{E(v)}"' if k else '') + '>'
     surah_link = lambda n, up: f'<a href="{up}surah/{n}.html">{E(C.surah(n))}</a>'
     KIND = {'mushaf': P['kMushaf'], 'partial': P['kPartial'], 'reciter': P['kReciter'], 'tarawih': P['kTarawih']}
     written = []
@@ -516,7 +535,7 @@ def build_pages(C):
             ss = surahs_in(it['t'], it['u'])
             if it.get('im'): sub.append(f'<span>{E(C.who(it["im"]))}</span>')     # داخل span: اسم الملف النازل في offline.js يأخذ النص المباشر فقط
             if ss: sub.append(' · '.join(surah_link(n, '../') for n in ss[:3]))
-            rows.append(li(it, ' · '.join(sub)))
+            rows.append(li(it, ' · '.join(sub), base=p['slug']))
         rel = [q for q in same.get(norm(p['who']), []) if q is not p]
         chips = ''.join(f'<a href="{q["slug"]}.html">{E(C.name(q))}</a>' for q in rel)
         links = [f'<a href="{E(x["zip"])}" rel="nofollow">{E(C.t("zipAll", mb=x.get("mb", "")))}</a>' if x.get('zip') else '',
@@ -536,7 +555,7 @@ def build_pages(C):
         # التحميل وM3U والأرشيف (المالك 2027-01-01): تحت آخر تلاوة في الجوال، وبجانب عنوان القائمة في الشاشات العريضة (seo.css)
         links = "".join(l for l in links if l)
         body = (f'<div class="chips">{chips}</div>'
-                f'<div class="rl"><h2>{E(C.t("recs", n=len(items)))}</h2><ul class="tr">{"".join(rows)}</ul>'
+                f'<div class="rl"><h2>{E(C.t("recs", n=len(items)))}</h2>{tr("i", p["slug"])}{"".join(rows)}</ul>'
                 + (f'<div class="chips lk">{links}</div>' if links else '') + '</div>')
         # سنوات لا يُعرف فيها إمام كل سورة: أئمة السنة فقط بلا ربط بالسور (2026-12-31)
         ims = TARIM['seasons'].get(p['slug'].rsplit('-', 1)[-1]) if p['kind'] == 'tarawih' else ''
@@ -553,6 +572,7 @@ def build_pages(C):
     for n in range(1, 115):
         ar, en, ay, pg = META[n - 1]
         sn = C.snames[n - 1]
+        FN = UA(f'{n:03d}%20' + quote(SURAH_AR[n - 1]) + '.mp3')   # ملف السورة في عناصر المصاحف والتراويح
         lst = sorted(by_surah[n], key=lambda pi: ORDER[pi[0]['kind']])
         groups = {}
         for p, it in lst: groups.setdefault(p['kind'], []).append((p, it))
@@ -568,8 +588,8 @@ def build_pages(C):
                 extra = f'{E(T(it["t"]))} · ' if k in ('partial', 'reciter') else ''
                 if p.get('tag'): who += f' ({C.kindw(p["tag"])})'
                 im = f'<span>{E(C.who(it["im"]))}</span> · ' if it.get('im') else ''
-                rows.append(li(it, f'{extra}{fmt_d(it["d"])} · {im}<a href="../reciter/{p["slug"]}.html">{E(C.name(p))}</a>', t=who))
-            body.append(f'<h2>{E(KIND[k])} ({len(g)})</h2><ul class="tr">{"".join(rows)}</ul>')
+                rows.append(li(it, f'{extra}{fmt_d(it["d"])} · {im}<a href="../reciter/{p["slug"]}.html">{E(C.name(p))}</a>', t=who, base=p['slug'], fname=FN))
+            body.append(f'<h2>{E(KIND[k])} ({len(g)})</h2>{tr("f", FN)}{"".join(rows)}</ul>')
         cnt = len(lst)
         title = C.t('surTitle', s=sn)
         desc = C.t('surDesc', s=sn, en=en, n=cnt, ay=ay)
