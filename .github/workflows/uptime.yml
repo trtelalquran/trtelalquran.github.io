@@ -125,6 +125,15 @@ jobs:
               rows = j.data.viewer.accounts[0].workersInvocationsAdaptive;
             } catch (e) { core.warning('تعذّر قياس حد Cloudflare: ' + e.message); return; }
             const by = {};
+            // النسخة البديلة trtel.pages.dev تُحسب من الحد نفسه، وأرقامها في جدول مستقل (2027-01-02)
+            try {
+              const r = await fetch('https://api.cloudflare.com/client/v4/graphql', { method: 'POST', headers: { Authorization: 'Bearer ' + process.env.CF_TOKEN, 'content-type': 'application/json' },
+                body: JSON.stringify({ query: 'query($a:String!,$d:Date!){viewer{accounts(filter:{accountTag:$a}){pagesFunctionsInvocationsAdaptiveGroups(limit:100,filter:{date:$d}){sum{requests}}}}}', variables: { a: process.env.CF_ACCOUNT, d: day } }) });
+              const j = await r.json();
+              if (j.errors?.length || !j.data) throw new Error(JSON.stringify(j.errors || j).slice(0, 200));
+              const n = j.data.viewer.accounts[0].pagesFunctionsInvocationsAdaptiveGroups.reduce((s, x) => s + x.sum.requests, 0);
+              if (n) by['النسخة البديلة'] = n;
+            } catch (e) { core.warning('تعذّر قياس النسخة البديلة: ' + e.message); }
             for (const x of rows) { const n = NAMES[x.dimensions.scriptName] || x.dimensions.scriptName; by[n] = (by[n] || 0) + x.sum.requests; }
             const total = Object.values(by).reduce((a, b) => a + b, 0), pct = Math.round(total / LIMIT * 100);
             core.notice(`Cloudflare: ${total} (${pct}%)`);
