@@ -132,6 +132,15 @@ QTEXT = J('mushaf/search.json')['q']             # نص المصحف بالرس�
 SOWAR = TRJ('sowar.json')       # أسماء السور الرسمية بكل لغة من QuranEnc
 TRSEL = TRJ('select.json')      # ترجمة المعاني المعتمدة لكل لغة
 TRIDX = TRJ('index.json')       # الترجمات المحفوظة
+def TRM(key, s):
+    """مترجم سورة s فعلًا: (المفتاح، بياناته). السور التي لم تكتمل في ترجمة اللغة مأخوذة من ترجمة أخرى (الحقل fill في quran-tr، 2027-01-01)."""
+    m = TRIDX[key]; f = m.get('fill')
+    if not f: return key, m
+    return (f['from'], TRIDX[f['from']]) if s in f['surahs'] else (key, {**m, 'title': f['title'], 'title_ar': f['title_ar']})
+def TRSRC(C, key, s):
+    k, m = TRM(key, s)
+    if m.get('src'): return f'{E(m["title"])} (<a href="{E(m["src"])}" rel="noopener">{E(m.get("src_name") or m["src"])}</a>)'      # ترجمة من غير QuranEnc: لا تُذكر QuranEnc
+    return E(C.t('qSrc', t=m['title'], v=m['version'])) + f' (<a href="https://quranenc.com/{C.L["qe"]}/browse/{k}" rel="noopener">QuranEnc.com</a>)'
 
 # نصوص العربية (الأصل): نفس مفاتيح قسم p في ملفات اللغات
 AR = {
@@ -572,10 +581,8 @@ def build_pages(C):
     if C.ar or key:
         meta = {} if C.ar else TRIDX[key]
         tdir, tlang = ('rtl', 'ar') if C.ar else (meta.get('direction', C.dir), meta.get('language_iso_code', C.code))
-        src = (E(P['qSrc']) + ' (<a href="https://tafsir.net" rel="noopener">tafsir.net</a>)') if C.ar else \
-            (f'{E(meta["title"])} (<a href="{E(meta["src"])}" rel="noopener">{E(meta.get("src_name") or meta["src"])}</a>)' if meta.get('src') else  # ترجمة من غير QuranEnc: لا تُذكر QuranEnc
-             E(C.t('qSrc', t=meta['title'], v=meta['version'])) + f' (<a href="https://quranenc.com/{C.L["qe"]}/browse/{key}" rel="noopener">QuranEnc.com</a>)')
         for n in range(1, 115):
+            src = (E(P['qSrc']) + ' (<a href="https://tafsir.net" rel="noopener">tafsir.net</a>)') if C.ar else TRSRC(C, key, n)
             ar, en, ay, pg = META[n - 1]
             q = QTEXT[n - 1]
             tr = J(f'mushaf/t/{n}.json') if C.ar else TRF(key, n)
@@ -759,13 +766,12 @@ def build_ayat(C):
     meta = {} if C.ar or not key else TRIDX[key]
     tdir, tlang = ('rtl', 'ar') if C.ar else (meta.get('direction', C.dir), meta.get('language_iso_code', C.code))
     if C.ar: msrc = E(P['qSrc']) + ' (<a href="https://tafsir.net" rel="noopener">tafsir.net</a>)'
-    elif key and meta.get('src'): msrc = f'{E(meta["title"])} (<a href="{E(meta["src"])}" rel="noopener">{E(meta.get("src_name") or meta["src"])}</a>)'
-    elif key: msrc = E(C.t('qSrc', t=meta['title'], v=meta['version'])) + f' (<a href="https://quranenc.com/{C.L["qe"]}/browse/{key}" rel="noopener">QuranEnc.com</a>)'
     chain = [c for c in dict.fromkeys([C.code, 'en', 'ar'])]
     crumbs0 = [(ay_t(C, 'nav'), 'ayat.html')]
     for it in AYAT:
         slug, name = it['slug'], ay_t(C, 'n.' + it['slug'])
         ref = ay_ref(C, it['r'])
+        if key: msrc = '<br>'.join(dict.fromkeys(TRSRC(C, key, r[0]) for r in it['r']))
         body = [AY_CSS]
         # نص الآيات بالرسم الإملائي (Tanzil حرفيًا) ثم التفسير أو ترجمة المعاني
         txt, mean = [], []

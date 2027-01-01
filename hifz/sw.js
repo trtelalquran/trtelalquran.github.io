@@ -2,7 +2,7 @@
    يُحفظ: ملفات الصفحة وفهرس المصحف وما فُتح من السور وتفسيرها. الصوت لا يمر من هنا: تحمّله الصفحة بطلب المستخدم في مخزن hifz-audio.
    اسم المخزن بلا البادئة trtel- لأن عامل الموقع ينظّف ما يبدأ بها. */
 const RUN = 'hifz-v3';
-const CORE = ['/hifz/', '/hifz/app.css?v=3', '/hifz/core.js?v=1', '/wird/wird.js?v=2', '/hifz/app.js?v=3', '/hifz/icon-192.png', '/mushaf/meta.json', '/mushaf/len.json', '/mushaf/uthmanic_hafs_v22.ttf', '/app/audio-sources.json', '/fonts/fonts.css?v=20261220'];
+const CORE = ['/hifz/', '/hifz/app.css?v=3', '/hifz/core.js?v=1', '/wird/wird.js?v=2', '/hifz/app.js?v=4', '/hifz/icon-192.png', '/mushaf/meta.json', '/mushaf/len.json', '/mushaf/uthmanic_hafs_v22.ttf', '/app/audio-sources.json', '/fonts/fonts.css?v=20261220'];
 self.addEventListener('install', e => e.waitUntil(caches.open(RUN).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('hifz-v') && k !== RUN).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

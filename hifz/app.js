@@ -173,8 +173,8 @@
     if (lang !== 'ar') { // ترجمة المعاني المعتمدة للغة، بنصها واسمها وإصدارها من QuranEnc، من الموقع أو من مستودع الترجمات
       const m = L.m, q = f => json('/quran-tr/' + f).catch(() => json('https://raw.githubusercontent.com/trtelalquran/quran-tr/main/' + f));
       try {
-        const [t, x] = await Promise.all([q(`${m.k}/${s}.json`), q('index.json').catch(() => ({}))]), v = t[a - 1], [txt, note] = Array.isArray(v) ? v : [v], ver = x[m.k] && x[m.k].version; if (!txt || $('.sh') !== box || !dlg.open) return;
-        box.insertAdjacentHTML('beforeend', `<div class="lb">${esc(T('meaning'))}</div><p lang="${m.l}" dir="${m.d}" class="mean">${esc(txt)}</p>${note ? `<p lang="${m.l}" dir="${m.d}" class="mut mean">${esc(note)}</p>` : ''}<p class="mut"><a href="https://quranenc.com/en/browse/${m.k}/${s}" target="_blank" rel="noopener"><bdi>${esc(m.n)}</bdi>${ver ? ` <bdi>(${esc(ver)})</bdi>` : ''}</a></p>`);
+        const [t, x] = await Promise.all([q(`${m.k}/${s}.json`), q('index.json').catch(() => ({}))]), v = t[a - 1], [txt, note] = Array.isArray(v) ? v : [v], fl = x[m.k] && x[m.k].fill, k = fl && fl.surahs.includes(s) ? fl.from : m.k, ver = x[k] && x[k].version, nm = k !== m.k ? x[k].title : fl ? fl.title : x[k] ? x[k].title : m.n; /* fill: سورة مأخوذة من مترجم آخر حتى تكتمل */ if (!txt || $('.sh') !== box || !dlg.open) return;
+        box.insertAdjacentHTML('beforeend', `<div class="lb">${esc(T('meaning'))}</div><p lang="${m.l}" dir="${m.d}" class="mean">${esc(txt)}</p>${note ? `<p lang="${m.l}" dir="${m.d}" class="mut mean">${esc(note)}</p>` : ''}<p class="mut"><a href="https://quranenc.com/en/browse/${k}/${s}" target="_blank" rel="noopener"><bdi>${esc(nm)}</bdi>${ver ? ` <bdi>(${esc(ver)})</bdi>` : ''}</a></p>`);
       } catch (e) {}
       return;
     }

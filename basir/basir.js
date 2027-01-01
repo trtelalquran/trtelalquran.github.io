@@ -466,10 +466,12 @@
       // من الموقع، وإن تعذّر فمن مستودع الترجمات نفسه
       var tr = function (f) { return getJSON('../quran-tr/' + f).catch(function () { return getJSON(TR_RAW + f); }); };
       var key = pick[0];
-      Promise.all([tr(key + '/' + s + '.json'), pick[1] ? null : tr('index.json').catch(function () { return {}; })]).then(function (res) {
-        var v = res[0][a - 1], m = (res[1] && res[1][key]) || {};
+      Promise.all([tr(key + '/' + s + '.json'), tr('index.json').catch(function () { return {}; })]).then(function (res) {
+        var v = res[0][a - 1], x = res[1] || {}, m = x[key] || {}, f = m.fill;
+        // سورة لم تكتمل في ترجمة اللغة مأخوذة من ترجمة أخرى (fill): يُذكر مترجمها هي. والإصدار من الفهرس، والمحفوظ هنا عند تعذّره
+        if (f && f.surahs.indexOf(+s) >= 0 && x[f.from]) { key = f.from; m = x[key]; } else if (f) m = { title: f.title, version: m.version, direction: m.direction, language_iso_code: m.language_iso_code };
         var text = Array.isArray(v) ? v[0] : (v || ''), notes = Array.isArray(v) ? (v[1] || '') : '';
-        var name = pick[1] || m.title || key, ver = pick[1] ? pick[2] : m.version;
+        var name = m.title || pick[1] || key, ver = m.version || (m.title ? '' : pick[2]);
         done(text, notes, ver ? t('srcV', name, ver) : t('src', name), (pick[3] || m.direction) === 'rtl' ? 'rtl' : 'ltr',
           pick[4] || m.language_iso_code || 'en', 'https://quranenc.com/en/browse/' + key + '/' + s);
       }).catch(fail);
