@@ -579,6 +579,8 @@ def build_pages(C):
             ar, en, ay, pg = META[n - 1]
             q = QTEXT[n - 1]
             tr = J(f'mushaf/t/{n}.json') if C.ar else TRF(key, n)
+            # سورة لم تُترجم بعد في المصدر (مثل الكورية 14 إلى 35، 2027-01-01): الآيات وحدها وعبارة واضحة أعلاها بدل أرقام بلا نص
+            has = C.ar or any((x[0] if isinstance(x, list) else x).strip() for x in tr)
             assert len(q) == ay and len(tr) == ay, (C.code, n)
             rows = []
             for k, (qa, t) in enumerate(zip(q, tr), 1):
@@ -591,6 +593,9 @@ def build_pages(C):
                     continue
                 t, fn = (t[0], t[1]) if isinstance(t, list) else (t, '')
                 # باقي اللغات: نص الآية يُملأ من mushaf/q/N.json (ملف واحد مشترك) حتى لا يتكرر في 43 نسخة
+                if not t.strip():
+                    rows.append(f'<div class="ay" id="a{k}"><p class="q"></p></div>')
+                    continue
                 rows.append(f'<div class="ay" id="a{k}"><p class="q"></p>'
                             f'<p class="tx">{"" if re.match(r"^\W{0,2}" + str(k) + r"\b", t) else f"<b>{k}.</b> "}{E(t)}</p>' + (f'<p class="fn">{E(fn)}</p>' if fn else '') + '</div>')
             bsm = f'<p class="q bsm">{E(QTEXT[0][0])}</p>' if n not in (1, 9) else ''
@@ -600,7 +605,8 @@ def build_pages(C):
                    + (f'<a href="{n - 1}.html">‹ {E(C.surah(n - 1))}</a>' if n > 1 else '')
                    + (f'<a href="{n + 1}.html">{E(C.surah(n + 1))} ›</a>' if n < 114 else '') + '</div>')
             note = f'<p class="src">{E(P["qNote"])}</p>' if P.get('qNote') else ''
-            body = nav + f'<div class="qs" lang="{tlang}" dir="{tdir}">' + bsm + ''.join(rows) + '</div>' + f'<p class="src">{src}</p>' + note + nav + fill
+            no = '' if has else f'<p class="src">{E(C.L["m"]["trNone"])} · {src}</p>'
+            body = nav + no + f'<div class="qs" lang="{tlang}" dir="{tdir}">' + bsm + ''.join(rows) + '</div>' + (f'<p class="src">{src}</p>' + note if has else '') + nav + fill
             sn = C.surah(n)
             written.append(page(C, f'quran/{n}.html', C.t('qTitle', s=sn), C.t('qDesc', s=sn, ay=ay), C.t('qH1', s=sn),
                                 [(P['navSur'], 'surahs.html'), (sn, f'surah/{n}.html'), (P['qText'], f'quran/{n}.html')], body,
@@ -784,6 +790,7 @@ def build_ayat(C):
                     x = tr[k - 1]
                     if isinstance(x, int): x = tr[x - 1]          # «نفس تفسير الآية رقم كذا»
                     x, fn = (x[0], x[1]) if isinstance(x, list) else (x, '')
+                    if not x.strip(): continue                    # لم تُترجم بعد في المصدر
                     mean.append(f'<p class="tx">{"" if re.match(r"^\W{0,2}" + str(k) + r"\b", x) else f"<b>{k}.</b> "}{E(x)}</p>' + (f'<p class="fn">{E(fn)}</p>' if fn else ''))
         s0, a0 = it['r'][0][0], it['r'][0][1]
         # بيانات صورة المشاركة: الآيات بالعثماني (رقم الآية يرسمه خط حفص علامةً) ومرجعها [السورة: الآيات]
@@ -798,7 +805,9 @@ def build_ayat(C):
                     + f'<a href="../mushaf.html#s={s0}&amp;a={a0}">{E(P["readMushaf"])}</a>'
                     + ''.join(f'<a href="../quran/{s}.html">{E(C.surah(s) if len(it["r"]) > 1 else P["qText"])}</a>' for s in dict.fromkeys(r[0] for r in it['r'])) + '</div>')
         body.append(f'<h2>{E(ay_t(C, "hText"))}</h2><div lang="ar" dir="rtl">' + ''.join(txt) + f'</div><p class="src">{E(ay_t(C, "textSrc"))}</p>')
-        if mean:
+        if key and not any('class="tx"' in x for x in mean):
+            body.append(f'<h2>{E(ay_t(C, "hMean"))}</h2><p class="src">{E(C.L["m"]["trNone"])} · {msrc}</p>')
+        elif mean:
             body.append(f'<h2>{E(ay_t(C, "hMean"))}</h2><div class="qs" lang="{tlang}" dir="{tdir}">' + ''.join(mean) + f'</div><p class="src">{msrc}</p>')
         # الفضل: أحاديث الموسوعة بلغة الصفحة، وإن لم تُترجم فبالإنجليزية ثم بالعربية، بلا أي تعديل
         hs = []
