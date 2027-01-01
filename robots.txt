@@ -1,4 +1,31 @@
+# صفحات المقاطع المفردة (/clips/<رقم>) روابط مشاركة غير مفهرسة، وكل فتحة لها تُحسب من حد Cloudflare اليومي (2027-01-01).
+# محركات البحث ومعاينات الروابط تفتحها، وبقية الزواحف تكتفي بصفحة المكتبة /clips/.
+User-agent: Googlebot
+User-agent: bingbot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: WhatsApp
+User-agent: Twitterbot
+User-agent: TelegramBot
+User-agent: LinkedInBot
+User-agent: Slackbot
+User-agent: Discordbot
+User-agent: Pinterestbot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /clips/v/
+Disallow: /clips/1
+Disallow: /clips/2
+Disallow: /clips/3
+Disallow: /clips/4
+Disallow: /clips/5
+Disallow: /clips/6
+Disallow: /clips/7
+Disallow: /clips/8
+Disallow: /clips/9
 
 Sitemap: https://trtel.vip/sitemap.xml
