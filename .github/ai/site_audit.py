@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from prepublish import URL_RE, check_url  # noqa: E402
+from prepublish import check_url, found, own_page  # noqa: E402
 
 SITE = 'https://trtel.vip/'
 MAX_EXT = 1500
@@ -32,7 +32,16 @@ def git_files():
 
 def lang_of(f):
     p = f.split('/')
-    return p[0] if len(p) > 1 and len(p[0]) <= 3 else 'ar'
+    return p[0] if len(p) > 1 and os.path.isfile(f'i18n/{p[0]}.js') else 'ar'   # «bot» مجلد لا لغة (2027-01-01)
+
+
+def sitemap_hreflang():
+    """صفحات أُعلنت لغاتها في خريطة الموقع بدل الصفحة نفسها، وهي طريقة تقبلها قوقل (2027-01-01)."""
+    try:
+        s = open('sitemap-ar.xml', encoding='utf-8').read()
+    except OSError:
+        return set()
+    return {m[1] for m in re.finditer(r'<url><loc>([^<]+)</loc>(.*?)</url>', s, re.S) if 'hreflang="en"' in m[2]}
 
 
 def main():
@@ -54,6 +63,7 @@ def main():
     # 2) و3) الروابط، و4) السيو
     broken = collections.defaultdict(set); ext = collections.defaultdict(set)
     titles = collections.defaultdict(list); descs = collections.defaultdict(list); seo = []
+    mapped = sitemap_hreflang()
     for f in pages:
         try:
             s = open(f, encoding='utf-8').read()
@@ -73,7 +83,7 @@ def main():
                 p = (p.rstrip('./') + '/index.html').lstrip('/')
             if p not in have and p + '.html' not in have and p + '/index.html' not in have:
                 broken[p].add(f)
-        for u in URL_RE.findall(s):
+        for u in (x for line in s.splitlines() for x in found(line)):   # found يرمّز الحروف العربية في الرابط، وإلا فشل طلبه
             u = html.unescape(u).rstrip('.,;:')
             if 'trtel.vip' not in urlparse(u).netloc:
                 ext[u].add(f)
@@ -83,13 +93,15 @@ def main():
         miss = [n for n, ok in (('title', t and t.group(1).strip()), ('description', d and d.group(1).strip()),
                                 ('canonical', 'rel="canonical"' in s)) if not ok]
         if lg != 'ar' or os.path.exists(os.path.join('en', f)):
-            if 'hreflang' not in s:
+            if 'hreflang' not in s and SITE + re.sub(r'(^|/)index\.html$', r'\1', f) not in mapped:
                 miss.append('hreflang')
         if miss:
             seo.append((f, miss))
         if t: titles[(lg, html.unescape(t.group(1).strip()))].append(f)
         if d: descs[(lg, html.unescape(d.group(1).strip()))].append(f)
 
+    for p in [p for p in broken if own_page(SITE + p)]:   # روابط المقاطع يخدمها Worker بلا ملف: يكفي وجودها في القائمة
+        del broken[p]
     for p, src in sorted(broken.items())[:80]:
         sec['روابط داخلية مكسورة'].append(f'`{p}` (في {len(src)} صفحة، منها `{sorted(src)[0]}`)')
     if len(broken) > 80:
