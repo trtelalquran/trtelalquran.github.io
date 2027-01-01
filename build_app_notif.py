@@ -18,6 +18,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 QTR = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 'quran-tr')
+import qtr_fresh; qtr_fresh.check(QTR)
 OUT = os.path.join(ROOT, 'app', 'notif')
 J = lambda *p: json.load(open(os.path.join(*p), encoding='utf-8'))
 # أرقام الأحاديث في الموسوعة: إكمال شعبان (العربية بلفظ أبي هريرة، وغيرها حديث ابن عمر المترجم)، العشر الأواخر، يوم عرفة
