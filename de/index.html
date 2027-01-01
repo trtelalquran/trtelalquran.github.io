@@ -498,8 +498,8 @@ html[dir="ltr"] .bk svg{transform:scaleX(-1)}
 .views>*{max-width:460px;margin-inline:auto}
 @media (min-width:700px){.views>*{max-width:600px}}
 html:not([data-v="listen"]):not(.mread):not(.cmp) [data-view="listen"],html:not([data-v="lib"]) [data-view="lib"],html:not([data-v="ayat"]) [data-view="ayat"],html:not([data-v="my"]) [data-view="my"],html:not([data-v="page"]) [data-view="page"],
-html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="pls"]) [data-view="pls"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="ntq"]) [data-view="ntq"],html:not([data-v="ntg"]) [data-view="ntg"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="dtm"]) [data-view="dtm"],html:not([data-v="prm"]) [data-view="prm"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"],html:not([data-v="trust"]) [data-view="trust"],html:not([data-v="priv"]) [data-view="priv"],html:not([data-v="emb"]) [data-view="emb"],html:not([data-v="ram"]) [data-view="ram"],html:not([data-v="wird"]) [data-view="wird"],html:not([data-v="kh"]) [data-view="kh"],html:not([data-v="hz"]) [data-view="hz"],html:not([data-v="stn"]) [data-view="stn"]{display:none!important}
-html[data-v="lib"] .views,html[data-v="ayat"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views,html[data-v="trust"] .views,html[data-v="priv"] .views,html[data-v="emb"] .views,html[data-v="ram"] .views,html[data-v="kh"] .views,html[data-v="hz"] .views,html[data-v="stn"] .views{padding:0;overflow:hidden}
+html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="pls"]) [data-view="pls"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="ntq"]) [data-view="ntq"],html:not([data-v="ntg"]) [data-view="ntg"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="dtm"]) [data-view="dtm"],html:not([data-v="prm"]) [data-view="prm"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"],html:not([data-v="trust"]) [data-view="trust"],html:not([data-v="priv"]) [data-view="priv"],html:not([data-v="emb"]) [data-view="emb"],html:not([data-v="ram"]) [data-view="ram"],html:not([data-v="wird"]) [data-view="wird"],html:not([data-v="kh"]) [data-view="kh"],html:not([data-v="hz"]) [data-view="hz"],html:not([data-v="stn"]) [data-view="stn"],html:not([data-v="sites"]) [data-view="sites"]{display:none!important}
+html[data-v="lib"] .views,html[data-v="ayat"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views,html[data-v="trust"] .views,html[data-v="priv"] .views,html[data-v="emb"] .views,html[data-v="ram"] .views,html[data-v="kh"] .views,html[data-v="hz"] .views,html[data-v="stn"] .views,html[data-v="sites"] .views{padding:0;overflow:hidden}
 html[data-v="adh"] .clk,html[data-v="stn"] .clk,html[data-v="stn"] .dline,html[data-v="hz"] .clk,html[data-v="kh"] .clk,html[data-v="wird"] .clk{display:none}html[data-v="adh"] .top,html[data-v="stn"] .top,html[data-v="hz"] .top,html[data-v="kh"] .top,html[data-v="wird"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
 .views>.vf{display:block;width:100%;height:100%;max-width:none;border:0;background:var(--bg)}
 /* شريط التبويبات */
@@ -637,7 +637,7 @@ html.mread .wdt,html.embed .wdt,html.cmp .wdt{display:none!important}
 .mic svg{width:27px;height:27px;fill:none;stroke:var(--rec);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="dark"] .mic svg{stroke:var(--gold)}
 .mic span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mlist.mab{margin-top:18px}
+.mlist.mab{margin-top:18px}html.sin .lsit,html:not(.sin) .mlist .sib{display:none}   /* داخل التطبيق «مواقع ترتيل» في «المزيد» لا تحت المشغّل (المالك 2027-01-02) */
 .mlist svg .f{fill:var(--rec);stroke:none}:root[data-theme="dark"] .mlist svg .f{fill:var(--gold)}
 [data-view="pls"] .lists{margin-top:4px}[data-view="pls"] .lists>h2{display:none}
 .mlist button::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 0 2px 2px;transform:rotate(45deg);margin-inline-end:6px}
@@ -1049,6 +1049,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   <iframe class="vf" id="adhF" data-view="adh" title="Bittgebete &amp; Adhkar" data-i18n-aria="adT" aria-label="Bittgebete &amp; Adhkar"></iframe>
   <iframe class="vf" id="trF" data-view="trust" title="Vertrauen &amp; Status" data-i18n-aria="idxT" aria-label="Vertrauen &amp; Status"></iframe>
     <iframe class="vf" id="pvF" data-view="priv" title="Datenschutzerklärung" data-i18n-aria="idxP" aria-label="Datenschutzerklärung"></iframe>
+    <iframe class="vf" id="siF" data-view="sites" title="Trtel"></iframe>
     <iframe class="vf" id="emF" data-view="emb" title="5. Das Radio auf Ihrer Website einbinden" data-i18n-aria="embH" aria-label="5. Das Radio auf Ihrer Website einbinden"></iframe>
     <iframe class="vf" id="pgF" data-view="page" title="Wiedergabelisten" data-i18n-aria="plsH" aria-label="Wiedergabelisten"></iframe>
 
@@ -1125,6 +1126,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <button type="button" data-go="my"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg><span data-i18n="nvMy">Downloads</span></button>
     </div>
     <div class="mlist mab">
+      <button class="sib" type="button" data-go="sites"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg><span>Trtel-Websites</span></button>
       <button type="button" data-go="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span data-i18n="nvAbout">Über Trtel</span></button>
     </div>
   </section>
@@ -2092,13 +2094,20 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       return 'https://www.trtel.vip/' + (/Android/.test(navigator.userAgent) ? page : 'open.html?s=' + id + '&lang=' + lg);
     return B + id + '/' + ls;
   }
+  const siteGo = id => id === 'stations' ? !APPX && 'stn' : NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[id];   // المواقع التي لها صفحة هنا
+  // «مواقع ترتيل» داخل التطبيق والنسخة المثبّتة صفحة هنا بلغته وثيمه (المالك 2027-01-02)، وفي المتصفح لسان جديد
+  const SIN = !EMBED && /^\w+:/.test(siteUrl('sites')); root.classList.toggle('sin', SIN);
+  if (SIN) { document.querySelectorAll('.nvsub [data-sites]').forEach(a => { a.dataset.v = 'sites'; });
+    document.addEventListener('click', e => { if (!(e.target.closest && e.target.closest('[data-sites]'))) return; e.preventDefault(); e.stopPropagation(); nav('sites'); }, true); }
+  const openSite = id => { const go = siteGo(id); if (go) { nav(go); return; }
+    const a = document.createElement('a'); a.href = siteUrl(id); a.target = '_blank'; a.rel = 'noopener'; a.click(); };
   function renderLinks() {
     const ok = LINKS.filter(l => l.url), en = !!TRL;
     const nm = l => en && l.en ? l.en : l.name;
     const svg = l => { if (l.img) return `<img src="${esc(l.img)}" alt="" loading="lazy">`; const b = BR[l.icon] || BR.radio; return `<svg viewBox="0 0 24 24"${b[1] ? ` style="color:${b[1]}"` : ''}><path d="${b[0]}"/></svg>`; };
     // المواقع (sites في links.json) بشعارها وباسمها بلغة الصفحة، وتفتح باللغة نفسها، من النطاق نفسه (تعمل في الروابط البديلة)
     const sites = SITES.map(l => ({ url: siteUrl(l.id), rel: /^\w+:/.test(siteUrl(l.id)) ? 'noopener' : 'opener', name: TRL && TRL.apps && TRL.apps[l.id] || l.name, img: B + 'app/logos/' + l.id + '.png',
-      go: l.id === 'stations' ? !APPX && 'stn' : NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[l.id] }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
+      go: siteGo(l.id) }));   // داخل التطبيق تُفتحان في صفحتيهما: تقدّم المستخدم وتذكيره محفوظان فيه لا في المتصفح
     // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي نسخ التطبيق التي لا يشغّل مشغّلها المحطات (APPX) في المتصفح
     const sn = sites[SITES.findIndex(l => l.id === 'stations')]; stn = sn || null;
     document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (sn) b.querySelector('[data-stn]').textContent = sn.name; }); if (sn) $('stF').title = sn.name; if (view === 'stn') upHead();
@@ -2242,18 +2251,18 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
   const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', ram: 'nvRam', wird: 'nvWird', kh: 'wrK', hz: 'wrH', stn: 'stn', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', wrs: 'nvWird', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
-  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', stn: 'more', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways' };
+  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', stn: 'more', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways', sites: 'more' };
   const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1, wrs: 1 }, WD = { kh: 1, hz: 1 };   // صفحات فرعية في الإعدادات: لها زر رجوع في الجوال والكمبيوتر
   const abs = u => new URL(u, location.href).href;
   const FR = { lib: ['libF', abs('reciters.html')], ayat: ['ayF', abs('ayat.html')], ram: ['ramF', abs('ramadan.html')], kh: ['khF', abs(B + 'khatma/?lang=' + lang)], hz: ['hzF', abs(B + 'hifz/?lang=' + lang)], stn: ['stF', abs(B + 'stations/?lang=' + lang)],   // الآيات المشهورة تحت المكتبة (2026-12-21)
     my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''], adh: ['adhF', abs(B + 'adhkar.html?l=' + lang)],
-    trust: ['trF', abs(B + 'trust.html?lang=' + lang)], priv: ['pvF', abs(B + 'privacy.html')], emb: ['emF', abs(B + 'embed.html?lang=' + lang)] };   // صفحات الثقة والخصوصية والمشغّل داخل الموقع بشريطه العلوي وزر رجوعه (2026-12-21)   // adh: قسم الأدعية والأذكار (adhkar.html)
+    trust: ['trF', abs(B + 'trust.html?lang=' + lang)], priv: ['pvF', abs(B + 'privacy.html')], emb: ['emF', abs(B + 'embed.html?lang=' + lang)], sites: ['siF', abs('sites/')] };   // صفحات الثقة والخصوصية والمشغّل داخل الموقع بشريطه العلوي وزر رجوعه (2026-12-21)   // adh: قسم الأدعية والأذكار (adhkar.html)
   const viewsEl = document.querySelector('.views');
   let view = 'listen', pageT = '', fnav = 0;
   const frDeep = () => { const d = { lib: ['libF', /\/reciters\.html$/], ayat: ['ayF', /\/ayat\.html$/], ram: ['ramF', /\/ramadan\.html$/] }[view]; if (!d) return false; try { return !d[1].test($(d[0]).contentWindow.location.pathname); } catch (e) { return true; } };   // صفحة خارجية داخل الإطار: زر الرجوع يعيدها
   function upHead() {
     const W = wide.matches, up = SUB[view] || WD[view] ? UP[view] : !W && UP[view];
-    $('vt').textContent = view === 'page' ? pageT : view === 'stn' ? stn && stn.name || '' : VT[view] ? T(VT[view]).replace(/^\d+\.\s*/, '') : (TRL && TRL.brand) || 'ترتيل';
+    $('vt').textContent = view === 'page' ? pageT : view === 'stn' ? stn && stn.name || '' : view === 'sites' ? document.querySelector('[data-sites] span').textContent : VT[view] ? T(VT[view]).replace(/^\d+\.\s*/, '') : (TRL && TRL.brand) || 'ترتيل';
     $('vt').classList.toggle('lg', $('vt').textContent.length > 9);   // عنوان طويل (قوائم التشغيل): خط أصغر حتى لا يُقصّ في الجوال
     const tab = view === 'stn' ? !!document.querySelector('.nvmain .nb.w2').offsetParent : !!document.querySelector('.nvmain .nb' + (W ? '' : ':not(.dsk)') + '[data-v="' + view + '"]') || (W && !!document.querySelector('.nvsub .nb[data-v="' + view + '"]'));   // له زر ظاهر في شريط التبويبات
     $('bk').hidden = !(view === 'page' || (up && !tab) || frDeep());
@@ -2476,6 +2485,9 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       // المصحف والرئيسية يفتحان تبويبيهما مباشرة، بلا خطوة زائدة في سجل الرجوع
       if (!a || a.origin !== location.origin || a.target === '_blank' || a.hasAttribute('download') || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       const q = a.pathname.replace(/index\.html$/, '');
+      if (k === 'sites') {   // بطاقات المواقع: ما له صفحة هنا يفتح فيها، والباقي في المتصفح كمجلد «المواقع»
+        const m = /\/(kids|bot|salah|khatma|hifz|stations|maani|basir|makan|clips)\/$/.exec(q), t = { reciters: 'lib', ayat: 'ayat', embed: 'emb', trust: 'trust', privacy: 'priv' }[(/\/(\w+)\.html$/.exec(q) || [])[1]] || (/\/adhkar\/$/.test(q) ? 'adh' : '');
+        if (m || t) { e.preventDefault(); if (m) openSite(m[1]); else nav(t); return; } }
       if (/\/mushaf\.html$/.test(q)) { e.preventDefault(); $('musBtn').href = 'mushaf.html' + a.hash; nav('mushaf'); }
       else if (q === home || q === home.replace(/[^/]+\/$/, '')) { e.preventDefault(); nav('listen'); } }, true);
     upHead();
