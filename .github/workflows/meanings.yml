@@ -1,0 +1,37 @@
+name: Meanings rebuild
+# ترجمات المعاني تتحدث وحدها شهريًا في مستودع quran-tr (يوم 2، 03:17 بتوقيت غرينتش)، والمصحف يقرؤها مباشرة.
+# هذه المهمة تعيد بعدها توليد الصفحات والبيانات الثابتة التي تنسخ النص، وتنشر على main مثل الأحاديث (طلب المالك 2027-01-01).
+# بها تحل أي سورة تكملها ترجمة رواد الكورية محل البديلة في كل الموقع بلا تدخل.
+on:
+  schedule:
+    - cron: '47 7 2 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: meanings, cancel-in-progress: false }
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: trtelalquran/quran-tr, path: _quran-tr }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Build
+        run: |
+          mv _quran-tr ../quran-tr
+          python makan/build.py
+          python hifz/build.py
+          python build_seo_pages.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet -- . ':!sitemap*'; then echo "no changes"; exit 0; fi
+          git commit -q -m "تحديث صفحات المعاني من QuranEnc ($(date +%Y-%m))"
+          python .github/ai/prepublish.py --base HEAD~1 --no-links --report /tmp/pre.md || { cat /tmp/pre.md; exit 1; }
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
