@@ -5,7 +5,7 @@
 قواعد v1: لا يُحذف حقل ولا يتغيّر معناه، والمعرّفات ثابتة (معرّف التلاوة من مسار ملفها، ومعرّف القارئ يُحفظ من البناء السابق).
 لا يُنشر هنا رابط cdn ولا EveryAyah ولا نص آية (قرار المالك). ترتيب المصادر في AUDIO_BASES وحده: لو ثقل الحمل على السيرفر يُقدَّم الأرشيف.
 """
-import csv, glob, hashlib, io, json, os, re, sys, unicodedata, urllib.parse
+import csv, glob, hashlib, io, json, os, re, subprocess, sys, unicodedata, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'data', 'v1')
@@ -221,6 +221,7 @@ def main():
         open(p, 'w', encoding='utf-8', newline='').write(v)
     extra = [f for f in glob.glob(os.path.join(OUT, '**', '*.*'), recursive=True) if os.path.relpath(f, OUT).replace(os.sep, '/') not in out]
     print(f'data/v1: {len(out)} ملفًا، {sum(len(v.encode()) for v in out.values()) // 1024} KB' + (f'، زائد لم يعد يُبنى: {extra}' if extra else ''))
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tarawih', 'build.py')], check=True)   # موقع «تراويح الحرمين» يُبنى من هذا الفهرس (2027-01-02)
 
 
 if __name__ == '__main__':

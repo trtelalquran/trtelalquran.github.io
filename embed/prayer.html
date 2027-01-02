@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوقات الصلاة | ترتيل</title><meta name="robots" content="noindex"><link rel="canonical" href="https://trtel.vip/embed.html">
+<!-- أوقات الصلاة للتضمين في مواقع الآخرين (2027-01-02). شرحها وكودها في embed.html، والمظاهر كمشغّل الإذاعة radio.html.
+     ?lat=&lng=&tz=&cc=&city=<الاسم المعروض>&lang=&theme= والحساب على الجهاز بملف prayer/core.js نفسه، فلا يُرسل شيء ولا كوكيز ولا تخزين. -->
+<style>:root{--bg:#f5efe2;--fg:#22303f;--mut:#7d6f52;--ac:#a8873a;--btn:#22303f;--on:#f5efe2;--line:#dccfae}
+:root.dark{--bg:#0f1a26;--fg:#e9e2d0;--mut:#8fa3b8;--ac:#c9a35a;--btn:#c9a35a;--on:#0f1a26;--line:#23344a}
+@media (prefers-color-scheme:dark){:root:not([class]){--bg:#0f1a26;--fg:#e9e2d0;--mut:#8fa3b8;--ac:#c9a35a;--btn:#c9a35a;--on:#0f1a26;--line:#23344a}}
+:root.blue{--bg:#eef3f8;--fg:#13243a;--mut:#56677c;--ac:#2f5f8f;--btn:#2f5f8f;--on:#fff;--line:#c5d6e8}
+:root.black{--bg:#000;--fg:#e2e2e2;--mut:#8f8f8f;--ac:#cfcfcf;--btn:#e2e2e2;--on:#000;--line:#262626}
+:root.clear{--bg:transparent;--fg:#1a1a1a;--mut:#555;--ac:#1a1a1a;--btn:#1a1a1a;--on:#fff;--line:rgba(0,0,0,.18)}
+:root.clearl{--bg:transparent;--fg:#fff;--mut:rgba(255,255,255,.78);--ac:#fff;--btn:#fff;--on:#111;--line:rgba(255,255,255,.3)}
+:root.clear .lg,:root.clearl .lg{display:none}:root.clear .dot,:root.clearl .dot{background:currentColor}
+html,body{margin:0;height:100%;background:transparent}
+body{font:15px/1.4 system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--fg)}
+.p{box-sizing:border-box;height:100%;min-height:118px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}.h b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.h span{color:var(--mut);font-size:13px;white-space:nowrap}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}li{text-align:center;padding:6px 2px;border-radius:10px;min-width:0}li small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li time{font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+li.on{background:var(--btn);color:var(--on)}li.on small{color:inherit}a{color:var(--ac);text-decoration:none;font-size:12.5px;direction:ltr;text-align:center}@media(max-width:330px){li time{font-size:13px}li small{font-size:10.5px}}</style></head><body>
+<div class="p"><div class="h"><b id="c"></b><span id="n"></span></div><ul id="l"></ul><a href="https://trtel.vip/" target="_blank" rel="noopener">trtel.vip</a></div>
+<script src="../prayer/core.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), H = document.documentElement;
+  const th = q.get('theme'); if (/^(paper|blue|dark|black|clear|clearl)$/.test(th)) H.classList.add(th);
+  const code = l => ({ iw: 'he', in: 'id', fil: 'tl' }[l] || l), L = code((q.get('lang') || 'ar').replace(/[^a-z]/g, '') || 'ar');
+  const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), lj = (d, l) => j(d + l + '.json').catch(() => j(d + 'en.json'));
+  const K = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], C = TrtelPrayerCore, cc = (q.get('cc') || 'SA').toUpperCase();
+  let lat = parseFloat(q.get('lat')), lng = parseFloat(q.get('lng')), tz = q.get('tz') || 'Asia/Riyadh', name = q.get('city') || '', T = null;
+  if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) { lat = 24.4672; lng = 39.6111; tz = 'Asia/Riyadh'; name = ''; }
+  try { new Intl.DateTimeFormat('en', { timeZone: tz }); } catch (e) { tz = undefined; }
+  const loc = [L === 'ar' ? 'ar-u-nu-latn' : L === 'tl' ? 'fil' : L, 'en'], F = new Intl.DateTimeFormat(loc, { hour: 'numeric', minute: '2-digit', timeZone: tz }), N = new Intl.NumberFormat(loc, { minimumIntegerDigits: 2 }), N1 = new Intl.NumberFormat(loc);
+  const ymd = t => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(t).split('-').map(Number);
+  const ram = t => { try { return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: tz, month: 'numeric' }).format(t).replace(/\D/g, '') === '9'; } catch (e) { return false; } };
+  const day = (now, d) => { const [y, m, a] = ymd(now), u = new Date(Date.UTC(y, m - 1, a + d)); return C.times({ lat, lng, method: C.BY_CC[cc] || 'mwl', hanafi: !!C.HANAFI_CC[cc], ramadan: ram(now + d * 864e5) }, u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate()); };
+  function draw() {
+    const now = Date.now(), t = day(now, 0); let k = K.find(x => t[x] > now), at = k ? t[k] : day(now, 1).fajr; k = k || 'fajr';
+    const m = Math.ceil((at - now) / 6e4); $('c').textContent = name || T.pT;
+    $('n').textContent = T['w_' + k] + ' · ' + T.wLeft.replace('{t}', N1.format(Math.floor(m / 60)) + ':' + N.format(m % 60));
+    $('l').innerHTML = K.map(x => `<li${x === k ? ' class="on"' : ''}><small>${T['w_' + x]}</small><time>${F.format(t[x])}</time></li>`).join('');
+  }
+  lj('../i18n/trust/', L).then(d => { T = d; H.lang = L; H.dir = /^(ar|fa|ur|ps|he)$/.test(L) ? 'rtl' : 'ltr'; document.title = T.pT; draw(); setInterval(() => { if (!document.hidden) draw(); }, 20000); document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); }); }).catch(() => {});
+})();
+</script>
+</body></html>

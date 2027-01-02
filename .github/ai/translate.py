@@ -34,6 +34,7 @@ LANGMAPS = ['prayer/i18n_set.json', 'prayer/i18n_night.json', 'prayer/i18n_notif
             'i18n/hifz.json',  # حفظ ومراجعة (hifz/build.py، 2026-12-28)
             'stations/strings.json',  # محطات ترتيل (stations/build.py، 2026-12-28)
             'i18n/clips.json',  # مكتبة المقاطع (clips/build_i18n.py، 2026-12-31)
+            'i18n/cards.json', 'i18n/tarawih.json', 'i18n/kalimat.json',  # المواقع الثلاثة (<الموقع>/build.py، 2027-01-02)
             'makan/strings.json',  # ترتيل لمكانك (makan/build.py، 2026-12-28)
             'i18n/sites.json',  # صفحة مواقع ترتيل (build_sites في build_seo_pages.py، 2026-12-30)
             'ayat/i18n.json']  # أسماء صفحات الآيات المشهورة ونصوصها (2026-12-20)
