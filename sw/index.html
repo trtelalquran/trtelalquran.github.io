@@ -498,9 +498,9 @@ html[dir="ltr"] .bk svg{transform:scaleX(-1)}
 .views>*{max-width:460px;margin-inline:auto}
 @media (min-width:700px){.views>*{max-width:600px}}
 html:not([data-v="listen"]):not(.mread):not(.cmp) [data-view="listen"],html:not([data-v="lib"]) [data-view="lib"],html:not([data-v="ayat"]) [data-view="ayat"],html:not([data-v="my"]) [data-view="my"],html:not([data-v="page"]) [data-view="page"],
-html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="pls"]) [data-view="pls"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="ntq"]) [data-view="ntq"],html:not([data-v="ntg"]) [data-view="ntg"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="dtm"]) [data-view="dtm"],html:not([data-v="prm"]) [data-view="prm"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"],html:not([data-v="trust"]) [data-view="trust"],html:not([data-v="priv"]) [data-view="priv"],html:not([data-v="emb"]) [data-view="emb"],html:not([data-v="ram"]) [data-view="ram"],html:not([data-v="wird"]) [data-view="wird"],html:not([data-v="kh"]) [data-view="kh"],html:not([data-v="hz"]) [data-view="hz"],html:not([data-v="stn"]) [data-view="stn"],html:not([data-v="sites"]) [data-view="sites"]{display:none!important}
-html[data-v="lib"] .views,html[data-v="ayat"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views,html[data-v="trust"] .views,html[data-v="priv"] .views,html[data-v="emb"] .views,html[data-v="ram"] .views,html[data-v="kh"] .views,html[data-v="hz"] .views,html[data-v="stn"] .views,html[data-v="sites"] .views{padding:0;overflow:hidden}
-html[data-v="adh"] .clk,html[data-v="stn"] .clk,html[data-v="stn"] .dline,html[data-v="hz"] .clk,html[data-v="kh"] .clk,html[data-v="wird"] .clk{display:none}html[data-v="adh"] .top,html[data-v="stn"] .top,html[data-v="hz"] .top,html[data-v="kh"] .top,html[data-v="wird"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
+html:not([data-v="ways"]) [data-view="ways"],html:not([data-v="pls"]) [data-view="pls"],html:not([data-v="more"]) [data-view="more"],html:not([data-v="set"]) [data-view="set"],html:not([data-v="ntf"]) [data-view="ntf"],html:not([data-v="ntq"]) [data-view="ntq"],html:not([data-v="ntg"]) [data-view="ntg"],html:not([data-v="prs"]) [data-view="prs"],html:not([data-v="dtm"]) [data-view="dtm"],html:not([data-v="prm"]) [data-view="prm"],html:not([data-v="lng"]) [data-view="lng"],html:not([data-v="about"]) [data-view="about"],html:not([data-v="prayer"]) [data-view="prayer"],html:not([data-v="adh"]) [data-view="adh"],html:not([data-v="trust"]) [data-view="trust"],html:not([data-v="priv"]) [data-view="priv"],html:not([data-v="emb"]) [data-view="emb"],html:not([data-v="ram"]) [data-view="ram"],html:not([data-v="wird"]) [data-view="wird"],html:not([data-v="kh"]) [data-view="kh"],html:not([data-v="hz"]) [data-view="hz"],html:not([data-v="stn"]) [data-view="stn"],html:not([data-v="clips"]) [data-view="clips"],html:not([data-v="sites"]) [data-view="sites"]{display:none!important}
+html[data-v="lib"] .views,html[data-v="ayat"] .views,html[data-v="my"] .views,html[data-v="page"] .views,html[data-v="adh"] .views,html[data-v="trust"] .views,html[data-v="priv"] .views,html[data-v="emb"] .views,html[data-v="ram"] .views,html[data-v="kh"] .views,html[data-v="hz"] .views,html[data-v="stn"] .views,html[data-v="sites"] .views,html[data-v="clips"] .views{padding:0;overflow:hidden}
+html[data-v="adh"] .clk,html[data-v="stn"] .clk,html[data-v="stn"] .dline,html[data-v="hz"] .clk,html[data-v="kh"] .clk,html[data-v="wird"] .clk,html[data-v="clips"] .clk{display:none}html[data-v="adh"] .top,html[data-v="stn"] .top,html[data-v="hz"] .top,html[data-v="kh"] .top,html[data-v="wird"] .top,html[data-v="clips"] .top{grid-template-columns:minmax(0,1fr) auto}   /* عنوان «الأدعية والأذكار» طويل: يأخذ مكان الساعة في الترويسة */
 .views>.vf{display:block;width:100%;height:100%;max-width:none;border:0;background:var(--bg)}
 /* شريط التبويبات */
 .nav{flex:none;order:2;display:flex;background:var(--bg2);border-top:1px solid var(--line);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));z-index:8}
@@ -1050,6 +1050,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   <iframe class="vf" id="trF" data-view="trust" title="Uaminifu na hali" data-i18n-aria="idxT" aria-label="Uaminifu na hali"></iframe>
     <iframe class="vf" id="pvF" data-view="priv" title="Sera ya faragha" data-i18n-aria="idxP" aria-label="Sera ya faragha"></iframe>
     <iframe class="vf" id="siF" data-view="sites" title="Trtel"></iframe>
+    <iframe class="vf" id="clF" data-view="clips" title="مكتبة المقاطع" allow="fullscreen; autoplay; clipboard-write; web-share"></iframe>
     <iframe class="vf" id="emF" data-view="emb" title="5. Weka redio kwenye tovuti yako" data-i18n-aria="embH" aria-label="5. Weka redio kwenye tovuti yako"></iframe>
     <iframe class="vf" id="pgF" data-view="page" title="Orodha za kucheza" data-i18n-aria="plsH" aria-label="Orodha za kucheza"></iframe>
 
@@ -1116,6 +1117,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       <button class="wdb" type="button" data-go="wird"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M8.5 11.8l2.8 2.8 8-8.6"/></svg><span data-i18n="nvWird">Khitma na Hifdhi</span></button>
       <button type="button" data-go="pls"><svg viewBox="0 0 24 24"><path d="M4 6.5h11M4 11.5h11M4 16.5h6"/><path class="f" d="M14.5 13.5v7l5.5-3.5z"/></svg><span data-i18n="plsH">Orodha za kucheza</span></button>
       <button type="button" data-go="lib"><svg viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16.3 6.2l3.4.9-3.2 12.9-3.4-.9"/></svg><span data-i18n="nvLib">Maktaba</span></button>
+      <button type="button" data-go="clips" data-clb hidden><svg viewBox="0 0 24 24"><rect x="6.5" y="3.5" width="11" height="17" rx="2.5"/><path class="f" d="M10.3 9v6l4.7-3z"/></svg><span></span></button>
       <button type="button" data-go="ayat"><svg viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/><path d="M11.8 6.8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z"/></svg><span data-i18n="nvAyat">Aya maarufu</span></button>
       <button type="button" data-go="ram" data-ram hidden><svg viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path class="f" d="M16.6 4.2l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8L14 6.1l1.8-.2z"/></svg><span data-i18n="nvRam">Ramadhani</span></button>
       <button class="w1" type="button" data-go="stn" data-stnb hidden><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 3.5l3.5 4 3.5-4"/><path class="f" d="M10.5 11v5l4-2.500z"/></svg><span data-stn></span></button>
@@ -2094,7 +2096,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
       return 'https://www.trtel.vip/' + (/Android/.test(navigator.userAgent) ? page : 'open.html?s=' + id + '&lang=' + lg);
     return B + id + '/' + ls;
   }
-  const siteGo = id => id === 'stations' ? !APPX && 'stn' : NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[id];   // المواقع التي لها صفحة هنا
+  const siteGo = id => id === 'stations' ? !APPX && 'stn' : id === 'clips' ? !!NW && 'clips' : NW && NW.wird && { khatma: 'kh', hifz: 'hz' }[id];   // المواقع التي لها صفحة هنا
   // «مواقع ترتيل» داخل التطبيق والنسخة المثبّتة صفحة هنا بلغته وثيمه (المالك 2027-01-02)، وفي المتصفح لسان جديد
   const SIN = !EMBED && /^\w+:/.test(siteUrl('sites')); root.classList.toggle('sin', SIN);
   if (SIN) { document.querySelectorAll('.nvsub [data-sites]').forEach(a => { a.dataset.v = 'sites'; });
@@ -2111,6 +2113,8 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     // «محطات ترتيل» تُفتح داخل الموقع تبويبًا بلغته وثيمه (المالك 2026-12-29)، وفي نسخ التطبيق التي لا يشغّل مشغّلها المحطات (APPX) في المتصفح
     const sn = sites[SITES.findIndex(l => l.id === 'stations')]; stn = sn || null;
     document.querySelectorAll('[data-stnb]').forEach(b => { b.hidden = !sn; if (sn) b.querySelector('[data-stn]').textContent = sn.name; }); if (sn) $('stF').title = sn.name; if (view === 'stn') upHead();
+    // مكتبة المقاطع داخل تطبيق أندرويد صفحة هنا وزر في «المزيد» (المالك 2027-01-02)، وفي غيره كبقية المواقع
+    { const cl = sites[SITES.findIndex(l => l.id === 'clips')], b = document.querySelector('[data-clb]'); b.hidden = !(cl && cl.go); if (cl) b.querySelector('span').textContent = $('clF').title = cl.name; if (view === 'clips') upHead(); }
     document.querySelectorAll('[data-sites]').forEach(a => { a.href = siteUrl('sites'); a.rel = /^\w+:/.test(a.getAttribute('href')) ? 'noopener' : 'opener'; });   // صفحة «مواقع ترتيل» تحت «ساهم في نشر الموقع» (المالك 2026-12-30)
     // التطبيقات (apps في links.json): المنشور في المتاجر فقط. لا تظهر داخل التطبيق نفسه: متجر قوقل يمنع روابط المتاجر الأخرى
     const apps = window.TrtelApp || window.TrtelNative ? [] : APPS.map(l => ({ url: l.url, name: en ? l.en : l.name, img: B + 'app/logos/' + l.id + '.png' }));
@@ -2251,18 +2255,18 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
      html[data-v] = التبويب الظاهر. استمع: المشغّل وقوائم التشغيل. المكتبة وتحميلاتي وصفحة القائمة: صفحاتها نفسها داخل إطار (الصوت مستمر).
      المصحف: القارئ نفسه (openReader) بجانب شريط التبويبات. الجوال: الإعدادات وطرق الاستماع وعن ترتيل تحت «المزيد». */
   const VT = { pls: 'plsH', adh: 'adT', prayer: 'pr_h', lib: 'nvLib', ayat: 'nvAyat', ram: 'nvRam', wird: 'nvWird', kh: 'wrK', hz: 'wrH', stn: 'stn', my: 'nvMy', ways: 'nvWays', more: 'nvMore', set: 'nvSet', about: 'nvAbout', mushaf: 'mus', ntf: 'pr_nt', lng: 'langs', wrs: 'nvWird', prs: 'pr_prs', dtm: 'pr_dt', prm: 'pr_ntPr', ntq: 'pr_ntPr', ntg: 'pr_ntGen', trust: 'idxT', priv: 'idxP', emb: 'embH' };
-  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', stn: 'more', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways', sites: 'more' };
+  const UP = { adh: 'listen', pls: 'more', lib: 'more', ayat: 'more', ram: 'more', wird: 'more', kh: 'listen', hz: 'listen', stn: 'more', my: 'more', page: 'pls', set: 'more', ways: 'more', about: 'more', ntf: 'set', lng: 'set', prs: 'set', dtm: 'set', prm: 'set', ntq: 'ntf', ntg: 'ntf', wrs: 'set', trust: 'about', priv: 'about', emb: 'ways', sites: 'more', clips: 'more' };
   const SUB = { ntf: 1, lng: 1, prs: 1, dtm: 1, prm: 1, ntq: 1, ntg: 1, wrs: 1 }, WD = { kh: 1, hz: 1 };   // صفحات فرعية في الإعدادات: لها زر رجوع في الجوال والكمبيوتر
   const abs = u => new URL(u, location.href).href;
   const FR = { lib: ['libF', abs('reciters.html')], ayat: ['ayF', abs('ayat.html')], ram: ['ramF', abs('ramadan.html')], kh: ['khF', abs(B + 'khatma/?lang=' + lang)], hz: ['hzF', abs(B + 'hifz/?lang=' + lang)], stn: ['stF', abs(B + 'stations/?lang=' + lang)],   // الآيات المشهورة تحت المكتبة (2026-12-21)
     my: ['myF', abs(B + 'offline.html')], page: ['pgF', ''], adh: ['adhF', abs(B + 'adhkar.html?l=' + lang)],
-    trust: ['trF', abs(B + 'trust.html?lang=' + lang)], priv: ['pvF', abs(B + 'privacy.html')], emb: ['emF', abs(B + 'embed.html?lang=' + lang)], sites: ['siF', abs('sites/')] };   // صفحات الثقة والخصوصية والمشغّل داخل الموقع بشريطه العلوي وزر رجوعه (2026-12-21)   // adh: قسم الأدعية والأذكار (adhkar.html)
+    trust: ['trF', abs(B + 'trust.html?lang=' + lang)], priv: ['pvF', abs(B + 'privacy.html')], emb: ['emF', abs(B + 'embed.html?lang=' + lang)], sites: ['siF', abs('sites/')], clips: ['clF', abs(B + 'clips/?lang=' + lang)] };   // صفحات الثقة والخصوصية والمشغّل داخل الموقع بشريطه العلوي وزر رجوعه (2026-12-21)   // adh: قسم الأدعية والأذكار (adhkar.html)
   const viewsEl = document.querySelector('.views');
   let view = 'listen', pageT = '', fnav = 0;
   const frDeep = () => { const d = { lib: ['libF', /\/reciters\.html$/], ayat: ['ayF', /\/ayat\.html$/], ram: ['ramF', /\/ramadan\.html$/] }[view]; if (!d) return false; try { return !d[1].test($(d[0]).contentWindow.location.pathname); } catch (e) { return true; } };   // صفحة خارجية داخل الإطار: زر الرجوع يعيدها
   function upHead() {
     const W = wide.matches, up = SUB[view] || WD[view] ? UP[view] : !W && UP[view];
-    $('vt').textContent = view === 'page' ? pageT : view === 'stn' ? stn && stn.name || '' : view === 'sites' ? document.querySelector('[data-sites] span').textContent : VT[view] ? T(VT[view]).replace(/^\d+\.\s*/, '') : (TRL && TRL.brand) || 'ترتيل';
+    $('vt').textContent = view === 'page' ? pageT : view === 'stn' ? stn && stn.name || '' : view === 'clips' ? $('clF').title : view === 'sites' ? document.querySelector('[data-sites] span').textContent : VT[view] ? T(VT[view]).replace(/^\d+\.\s*/, '') : (TRL && TRL.brand) || 'ترتيل';
     $('vt').classList.toggle('lg', $('vt').textContent.length > 9);   // عنوان طويل (قوائم التشغيل): خط أصغر حتى لا يُقصّ في الجوال
     const tab = view === 'stn' ? !!document.querySelector('.nvmain .nb.w2').offsetParent : !!document.querySelector('.nvmain .nb' + (W ? '' : ':not(.dsk)') + '[data-v="' + view + '"]') || (W && !!document.querySelector('.nvsub .nb[data-v="' + view + '"]'));   // له زر ظاهر في شريط التبويبات
     $('bk').hidden = !(view === 'page' || (up && !tab) || frDeep());
@@ -2280,6 +2284,10 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     $('alexaIt').classList.add('open');   // أليكسا مفتوحة افتراضيًا، وفتح غيرها يطويها (2026-12-11)
     const f = FR[v]; if (f) try { $(f[0]).contentDocument.querySelectorAll('details[open]').forEach(d => d.open = false); } catch (e) {}
   }
+  // المقطع والتلاوة لا يعملان معًا: تشغيل المقطع يوقف التلاوة (تناديها clips/app.js)، وتشغيلها أو مغادرة الصفحة يوقفه
+  window.TrClip = () => { wantPlay = false; if (ext) ext.a.pause(); audio.pause(); if (window.TrtelNative) try { TrtelNative.pause(); } catch (e) {} };
+  const clipOff = () => { try { $('clF').contentDocument.querySelector('video').pause(); } catch (e) {} };
+  audio.addEventListener('play', clipOff);
   function show(v) {
     if (EMBED) return;
     if ((v === 'more' || v === 'pls') && wide.matches) v = 'listen';   // سطح المكتب: قوائم التشغيل بجانب المشغّل
@@ -2288,6 +2296,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     if (was !== v) foldAll(was);
     if (was === 'mushaf' && v !== 'mushaf') closeReader();
     if (was === 'stn' && v !== 'stn' && window.trFull) trFull(false);
+    if (v !== 'clips') clipOff();
     if (v === 'mushaf' && !$('musFrame')) { navVars(); openReader(); }
     const f = FR[v]; if (f && f[1] && !$(f[0]).getAttribute('src')) $(f[0]).src = f[1];
     if (WV[v]) drawWird();
@@ -2439,7 +2448,7 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
   // ملء شاشة المحطات داخل التطبيق كالمصحف، وزر الرجوع في الجوال ينادي trFull(false) (MainActivity)
   if (window.TrtelNative) window.trFull = on => { on = !!on; if (on === root.classList.contains('stnFs')) return; root.classList.toggle('stnFs', on); try { TrtelNative.full(on); } catch (e) {} try { $('stF').contentWindow.StFs(); } catch (e) {} };
   window.TrTheme = t => t ? setTheme(t, true) : theme();   // للمحطات: ثيمها هو ثيم الموقع
-  function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head || f.id === 'khF' || f.id === 'hzF') return; if (f.id === 'stF') { if (f.contentWindow.StTh) f.contentWindow.StTh(theme()); return; } const t = theme(), r = d.documentElement;
+  function themeFrame(f) { try { const d = f.contentDocument; if (!d || !d.head || f.id === 'khF' || f.id === 'hzF') return; if (f.id === 'stF') { if (f.contentWindow.StTh) f.contentWindow.StTh(theme()); return; } if (f.id === 'clF') { if (f.contentWindow.ClTh) f.contentWindow.ClTh(theme()); return; } const t = theme(), r = d.documentElement;
     r.setAttribute('data-theme', t === 'dark' || t === 'black' ? 'dark' : 'light');
     let s = d.getElementById('trTh'); if (!s) { s = d.createElement('style'); s.id = 'trTh'; d.head.appendChild(s); }
     s.textContent = t === 'blue' ? FBLUE : t === 'black' ? FBLACK : ''; } catch (e) {} }
@@ -2467,14 +2476,14 @@ html.mread .hdy,html.embed .hdy,html.cmp .hdy{display:none!important}
     w.addEventListener('hashchange', () => { fnav++; });
     if (k !== 'stn') { const s = d.createElement('style'); s.textContent = 'header.top,nav.crumb,footer{display:none!important}.wrap{padding-top:6px}#bar{display:none!important}'; d.head.appendChild(s); }
     themeFrame(f);
-    if (k === 'hz') { const hp = w.history.pushState; w.history.pushState = function () { fnav++; return hp.apply(this, arguments); }; }   // صفحات الحفظ الداخلية خطوات في السجل بلا hashchange
+    if (k === 'hz' || k === 'clips') { const hp = w.history.pushState; w.history.pushState = function () { fnav++; return hp.apply(this, arguments); }; }   // صفحات الحفظ الداخلية خطوات في السجل بلا hashchange
     if (ext && ext.w === w) { dropExt(); render(); }   // أُعيد تحميل الصفحة: عنصرها القديم انتهى
     tellRow();
     if (k === 'my' || k === 'stn' || w.TrNx) {
       const mine = e => e.target && (w.TrNx ? e.target.parentNode.id === 'bar' : e.target.id === 'au');
       // في التطبيق يتبع عنصرها المشغّل الواحد إذا انتقل لمحطة المشغّل الكبير: ذاك ليس تشغيلًا منها
       const follows = a => !audio.paused && window.TrtelApp && TrtelApp.keyOf(a.src) === TrtelApp.keyOf(audio.src);
-      d.addEventListener('play', e => { if (mine(e) && !follows(e.target)) setExt(w, e.target); }, true);
+      d.addEventListener('play', e => { if (mine(e) && !follows(e.target)) { clipOff(); setExt(w, e.target); } }, true);
       ['pause', 'durationchange', 'loadedmetadata'].forEach(t => d.addEventListener(t, e => { if (mine(e) && ext && ext.a === e.target) showExt(); }, true));
       d.addEventListener('timeupdate', e => { if (mine(e) && ext && ext.a === e.target) extTime(); }, true); }
     d.addEventListener('ended', e => { if (slp && slp.end) { e.stopPropagation(); slpStop(); } }, true);   // قبل أن تنتقل الصفحة للتالية
