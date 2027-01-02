@@ -49,21 +49,24 @@
   }
   /* أسطر متقاربة الطول بلا كلمة وحيدة في آخرها */
   function even(x, text, max, lang) { const l = wrap(x, text, max, lang); if (l.length < 2) return l; let lo = max / 2, hi = max; while (hi - lo > 12) { const m = (lo + hi) / 2, k = wrap(x, text, m, lang); k.length > l.length || k.some(z => x.measureText(z).width > m) ? lo = m : hi = m; } return wrap(x, text, hi, lang); }
-  const hafs = s => `400 ${s}px Hafs,"Amiri",serif`, body = (s, w = 400) => `${w} ${s}px ${BODY}`;
+  const amiri = s => `700 ${s}px Amiri,serif`, hafs = s => `400 ${s}px Hafs,"Amiri",serif`, body = (s, w = 400) => `${w} ${s}px ${BODY}`;
 
-  /* o: {look, H, bsm, text, ref, mean, meanDir, meanLang, src, bare}. bare: بلا خلفية (طبقة الفيديو).
+  /* word وwm: كلمة ومعناها فوق الآية (كلمات القرآن)، وبلا text تُرسم الكلمة ومعناها ومرجعها وحدها.
+     o: {look, H, word, wm, bsm, text, ref, mean, meanDir, meanLang, src, bare}. bare: بلا خلفية (طبقة الفيديو).
      يعيد {c, ok, size}: ok=false إن لم يتسع النص بأصغر مقاس مقروء */
   function card(o) {
     const K = LOOKS[o.look] || LOOKS[0], H = o.H, tall = H > 1300, c = o.into || canvas(W, H), x = c.getContext('2d');
     const side = K.id === 'mushaf' ? 140 : 92, TW = W - 2 * side, top = tall ? 190 : K.id === 'mushaf' ? 120 : 84, foot = tall ? 250 : 168, room = H - top - foot;
-    let S, qs, ms, q, m, h, sl = [];
+    let S, qs, ms, ws, q, m, h, sl = [], w = [], e = [];
     for (qs = o.size || (tall ? 108 : 88); ; qs -= 2) {
       ms = Math.max(tall ? 30 : 27, Math.min(40, Math.round(qs * .5)));
+      ws = o.text ? Math.min(tall ? 96 : 80, Math.round(qs * 1.35)) : tall ? 120 : 104;
+      if (o.word) { x.font = amiri(ws); w = wrap(x, o.word, TW, 'ar'); } if (o.wm) { x.font = body(ms + 6, 600); e = wrap(x, o.wm, TW, 'ar'); }
       x.font = hafs(qs); q = wrap(x, o.text, TW, 'ar');
       x.font = body(ms); m = o.mean ? wrap(x, o.mean, TW, o.meanLang) : [];
-      x.font = body(22); sl = o.mean && o.src ? wrap(x, o.src, TW, 'en') : [];
-      S = { q: Math.round(qs * 1.9), m: Math.round(ms * 1.62), b: o.bsm ? 92 : 0, r: 76, g: m.length ? 56 : 0, s: sl.length * 32 + (sl.length ? 16 : 0) };
-      h = S.b + q.length * S.q + S.r + S.g + m.length * S.m + S.s;
+      x.font = body(22); sl = (o.mean || o.wm) && o.src ? wrap(x, o.src, TW, 'en') : [];
+      S = { w: Math.round(ws * 1.5), e: Math.round((ms + 6) * 1.6), l: w.length && q.length ? 50 : 0, q: Math.round(qs * 1.9), m: Math.round(ms * 1.62), b: o.bsm ? 92 : 0, r: 76, g: m.length ? 56 : 0, s: sl.length * 32 + (sl.length ? 16 : 0) };
+      h = w.length * S.w + e.length * S.e + S.l + S.b + q.length * S.q + S.r + S.g + m.length * S.m + S.s;
       if (h <= room || qs <= (tall ? 44 : 40)) break;
     }
     const ok = h <= room; x.font = hafs(qs); q = even(x, o.text, TW, 'ar'); if (m.length) { x.font = body(ms); m = even(x, o.mean, TW, o.meanLang); }
@@ -72,14 +75,19 @@
     x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     const dark = K.ink === '#fff'; if (dark) { x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 14; x.shadowOffsetY = 2; }
     x.direction = 'rtl';
+    if (w.length) {
+      x.fillStyle = K.acc; x.font = amiri(ws); w.forEach(l => { x.fillText(l, W / 2, y + S.w * .68); y += S.w; });
+      x.fillStyle = K.ink; x.font = body(ms + 6, 600); e.forEach(l => { x.fillText(l, W / 2, y + S.e * .68); y += S.e; });
+      if (S.l) { x.fillStyle = K.acc; x.globalAlpha = .6; x.fillRect(W / 2 - 60, y + 22, 120, 2); x.globalAlpha = 1; y += S.l; }
+    }
     if (o.bsm) { x.font = hafs(46); x.fillStyle = K.acc; x.fillText(o.bsm, W / 2, y + 52); y += S.b; }
     x.fillStyle = K.ink; x.font = hafs(qs); q.forEach(l => { x.fillText(l, W / 2, y + S.q * .68); y += S.q; });
     x.font = body(32, 600); x.fillStyle = K.acc; x.direction = o.uiDir || 'rtl'; x.fillText(o.ref, W / 2, y + 44); y += S.r;
     if (m.length) {
       x.shadowBlur = 0; x.fillStyle = K.acc; x.globalAlpha = .6; x.fillRect(W / 2 - 60, y + 14, 120, 2); x.globalAlpha = 1; if (dark) x.shadowBlur = 14;
       y += S.g; x.fillStyle = K.mut; x.font = body(ms); x.direction = o.meanDir || 'rtl'; m.forEach(l => { x.fillText(l, W / 2, y + S.m * .68); y += S.m; });
-      if (sl.length) { y += 16; x.font = body(22); x.globalAlpha = .8; x.direction = o.srcDir || 'ltr'; sl.forEach(l => { x.fillText(l, W / 2, y + 22); y += 32; }); x.globalAlpha = 1; }
     }
+    if (sl.length) { y += 16; x.fillStyle = K.mut; x.font = body(22); x.globalAlpha = .8; x.direction = o.srcDir || 'ltr'; sl.forEach(l => { x.fillText(l, W / 2, y + 22); y += 32; }); x.globalAlpha = 1; }
     if (!o.bare) footer(x, o, K, H);
     x.shadowColor = 'transparent';
     return { c, ok, size: qs };
@@ -92,6 +100,6 @@
     x.globalAlpha = .85; x.fillStyle = K.ink; if (q) { for (let r = 0; r < q.length; r++) for (let k = 0; k < q.length; k++) if (q[r][k]) x.fillRect(X + k * s, cy - sz / 2 + r * s, s, s); X += sz + g; }
     x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(t, X, cy); x.restore();
   }
-  async function fonts(text, mean) { await Promise.all([document.fonts.load(hafs(60), text || 'بسم'), document.fonts.load(body(32), mean || 'معنى'), document.fonts.load(body(32, 600), 'سورة')]).catch(() => {}); }
+  async function fonts(text, mean, word) { await Promise.all([document.fonts.load(hafs(60), text || 'بسم'), ...(word ? [document.fonts.load(amiri(80), word)] : []), document.fonts.load(body(32), mean || 'معنى'), document.fonts.load(body(32, 600), 'سورة')]).catch(() => {}); }
   window.Cards = { W, LOOKS, card, footer, fonts, canvas, ready, thumbs };
 })();
