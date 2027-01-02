@@ -108,7 +108,7 @@ def main():
     catalog = {
         "v": 1,
         "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "radio": {"t": "إذاعة ترتيل", "s": "بث مباشر على مدار الساعة", "en": "Tartil Radio",
+        "radio": {"t": "إذاعة ترتيل", "s": "بث مباشر على مدار الساعة", "en": "Trtel Radio",
                   "urls": ["https://radio.trtel.vip/aac", "https://radio.trtel.vip",
                            "https://live.trtel.vip/live-aac", "https://live.trtel.vip/live",
                            "https://usa3.fastcast4u.com/proxy/trtelalquran/stream"]},
