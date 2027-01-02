@@ -21,7 +21,11 @@
   "knew": "عرفتها",
   "bravo": "أحسنت، بارك الله فيك",
   "end": "أنهيت كلمات هذه الجلسة، وستعود إليك للمراجعة في موعدها.",
-  "note": "المعنى هنا معنى الآية كاملة من ترجمة معتمدة، لا معنى الكلمة وحدها."
+  "note": "المعنى هنا معنى الآية كاملة من ترجمة معتمدة، لا معنى الكلمة وحدها.",
+  "s1": "اقرأ الكلمة ومعناها في آيتها",
+  "s2": "اختبر نفسك والمعنى مخفي",
+  "s3": "تعود إليك بعد أيام حتى ترسخ",
+  "test": "اختبر نفسك"
  },
  "en": {
   "app": "Words of the Quran",
@@ -45,7 +49,11 @@
   "knew": "I knew it",
   "bravo": "Well done, may Allah bless you",
   "end": "You have finished this session's words. They will come back for review in time.",
-  "note": "The meaning shown is that of the whole verse, from a recognized translation, not of the word alone."
+  "note": "The meaning shown is that of the whole verse, from a recognized translation, not of the word alone.",
+  "s1": "Read the word and the meaning in its verse",
+  "s2": "Test yourself with the meaning hidden",
+  "s3": "It comes back after some days until it stays with you",
+  "test": "Test yourself"
  },
  "am": {
   "app": "የቁርኣን ቃላት",
@@ -69,7 +77,11 @@
   "knew": "አውቄዋለሁ",
   "bravo": "ጥሩ ሠርተዋል፣ አላህ ይባርክዎ",
   "end": "የዚህን ክፍለ ጊዜ ቃላት ጨርሰዋል። ለክለሳ በጊዜያቸው ይመለሱልዎታል።",
-  "note": "የሚታየው ትርጉም ከታወቀ ትርጉም የተወሰደ የሙሉው አንቀጽ ትርጉም ነው፣ የቃሉ ብቻ አይደለም።"
+  "note": "የሚታየው ትርጉም ከታወቀ ትርጉም የተወሰደ የሙሉው አንቀጽ ትርጉም ነው፣ የቃሉ ብቻ አይደለም።",
+  "s1": "ቃሉንና ትርጉሙን በአንቀጹ ውስጥ ያንብቡ",
+  "s2": "ትርጉሙ ተደብቆ ራስዎን ይፈትኑ",
+  "s3": "እስኪጸና ድረስ ከቀናት በኋላ ይመለሳል",
+  "test": "ራስዎን ይፈትኑ"
  },
  "az": {
   "app": "Quran kəlmələri",
@@ -93,7 +105,11 @@
   "knew": "Bilirdim",
   "bravo": "Əhsən, Allah sizə bərəkət versin",
   "end": "Bu dərsin kəlmələrini bitirdiniz. Vaxtı çatanda təkrar üçün qayıdacaqlar.",
-  "note": "Göstərilən məna etibarlı tərcümədən bütün ayənin mənasıdır, təkcə kəlmənin deyil."
+  "note": "Göstərilən məna etibarlı tərcümədən bütün ayənin mənasıdır, təkcə kəlmənin deyil.",
+  "s1": "Kəlməni və mənasını öz ayəsində oxuyun",
+  "s2": "Məna gizli ikən özünüzü yoxlayın",
+  "s3": "Möhkəmlənənə qədər bir neçə gündən sonra qayıdır",
+  "test": "Özünüzü yoxlayın"
  },
  "bg": {
   "app": "Думи от Корана",
@@ -117,7 +133,11 @@
   "knew": "Знаех я",
   "bravo": "Браво, Аллах да ви благослови",
   "end": "Завършихте думите от този урок. Ще се върнат за преговор навреме.",
-  "note": "Показаното значение е на целия аят от признат превод, а не само на думата."
+  "note": "Показаното значение е на целия аят от признат превод, а не само на думата.",
+  "s1": "Прочетете думата и значението в нейния айет",
+  "s2": "Проверете се със скрито значение",
+  "s3": "Връща се след няколко дни, докато се затвърди",
+  "test": "Проверете се"
  },
  "bn": {
   "app": "কুরআনের শব্দ",
@@ -141,7 +161,11 @@
   "knew": "জানতাম",
   "bravo": "চমৎকার, আল্লাহ আপনাকে বরকত দিন",
   "end": "এই পর্বের শব্দগুলো শেষ করেছেন। সময়মতো রিভিশনের জন্য ফিরে আসবে।",
-  "note": "দেখানো অর্থটি স্বীকৃত অনুবাদ থেকে পুরো আয়াতের অর্থ, শুধু শব্দটির নয়।"
+  "note": "দেখানো অর্থটি স্বীকৃত অনুবাদ থেকে পুরো আয়াতের অর্থ, শুধু শব্দটির নয়।",
+  "s1": "আয়াতের মধ্যে শব্দ ও অর্থ পড়ুন",
+  "s2": "অর্থ লুকিয়ে নিজেকে যাচাই করুন",
+  "s3": "মনে গেঁথে যাওয়া পর্যন্ত কয়েক দিন পর ফিরে আসে",
+  "test": "নিজেকে যাচাই করুন"
  },
  "bs": {
   "app": "Riječi Kur'ana",
@@ -165,7 +189,11 @@
   "knew": "Znam je",
   "bravo": "Bravo, Allah vas blagoslovio",
   "end": "Završili ste riječi ove vježbe. Vratit će se na ponavljanje na vrijeme.",
-  "note": "Prikazano je značenje cijelog ajeta iz priznatog prijevoda, a ne samo riječi."
+  "note": "Prikazano je značenje cijelog ajeta iz priznatog prijevoda, a ne samo riječi.",
+  "s1": "Pročitajte riječ i značenje u njenom ajetu",
+  "s2": "Provjerite se dok je značenje skriveno",
+  "s3": "Vraća se nakon nekoliko dana dok se ne utvrdi",
+  "test": "Provjerite se"
  },
  "de": {
   "app": "Wörter des Korans",
@@ -189,7 +217,11 @@
   "knew": "Gewusst",
   "bravo": "Gut gemacht, Allah segne Sie",
   "end": "Sie haben die Wörter dieser Übung geschafft; sie kommen rechtzeitig zur Wiederholung zurück.",
-  "note": "Gezeigt wird die Bedeutung des ganzen Verses aus einer anerkannten Übersetzung, nicht die des einzelnen Wortes."
+  "note": "Gezeigt wird die Bedeutung des ganzen Verses aus einer anerkannten Übersetzung, nicht die des einzelnen Wortes.",
+  "s1": "Lesen Sie das Wort und die Bedeutung im Vers",
+  "s2": "Testen Sie sich bei verdeckter Bedeutung",
+  "s3": "Es kommt nach einigen Tagen wieder, bis es sitzt",
+  "test": "Testen Sie sich"
  },
  "el": {
   "app": "Λέξεις του Κορανίου",
@@ -213,7 +245,11 @@
   "knew": "Την ήξερα",
   "bravo": "Μπράβο, ο Αλλάχ να σας ευλογεί",
   "end": "Ολοκληρώσατε τις λέξεις αυτής της άσκησης. Θα επιστρέψουν για επανάληψη εγκαίρως.",
-  "note": "Το νόημα που εμφανίζεται είναι ολόκληρου του εδαφίου από αναγνωρισμένη μετάφραση, όχι μόνο της λέξης."
+  "note": "Το νόημα που εμφανίζεται είναι ολόκληρου του εδαφίου από αναγνωρισμένη μετάφραση, όχι μόνο της λέξης.",
+  "s1": "Διαβάστε τη λέξη και το νόημα στο εδάφιό της",
+  "s2": "Δοκιμάστε τον εαυτό σας με κρυμμένο το νόημα",
+  "s3": "Επιστρέφει μετά από μερικές ημέρες μέχρι να εμπεδωθεί",
+  "test": "Δοκιμάστε τον εαυτό σας"
  },
  "es": {
   "app": "Palabras del Corán",
@@ -237,7 +273,11 @@
   "knew": "La sabía",
   "bravo": "Muy bien, que Allah te bendiga",
   "end": "Has terminado las palabras de esta sesión. Volverán a su tiempo para que las repases.",
-  "note": "El significado mostrado es el de la aleya completa, de una traducción reconocida, no el de la palabra sola."
+  "note": "El significado mostrado es el de la aleya completa, de una traducción reconocida, no el de la palabra sola.",
+  "s1": "Lee la palabra y el significado en su aleya",
+  "s2": "Ponte a prueba con el significado oculto",
+  "s3": "Vuelve después de unos días hasta que se afiance",
+  "test": "Ponte a prueba"
  },
  "fa": {
   "app": "واژه‌های قرآن",
@@ -261,7 +301,11 @@
   "knew": "می‌دانستم",
   "bravo": "آفرین، خدا به شما برکت دهد",
   "end": "واژه‌های این نوبت را تمام کردید. به‌موقع برای مرور بازمی‌گردند.",
-  "note": "معنای نمایش‌داده‌شده معنای کل آیه از ترجمه‌ای معتبر است، نه فقط معنای آن واژه."
+  "note": "معنای نمایش‌داده‌شده معنای کل آیه از ترجمه‌ای معتبر است، نه فقط معنای آن واژه.",
+  "s1": "واژه و معنا را در آیه‌اش بخوانید",
+  "s2": "با معنای پنهان خود را بیازمایید",
+  "s3": "پس از چند روز بازمی‌گردد تا در ذهن بماند",
+  "test": "خود را بیازمایید"
  },
  "fr": {
   "app": "Mots du Coran",
@@ -285,7 +329,11 @@
   "knew": "Je le connaissais",
   "bravo": "Bravo, qu'Allah vous bénisse",
   "end": "Vous avez terminé les mots de cette séance. Ils reviendront en révision au bon moment.",
-  "note": "Le sens affiché est celui du verset entier, issu d'une traduction reconnue, et non du mot seul."
+  "note": "Le sens affiché est celui du verset entier, issu d'une traduction reconnue, et non du mot seul.",
+  "s1": "Lisez le mot et le sens dans son verset",
+  "s2": "Testez-vous, le sens étant masqué",
+  "s3": "Il revient après quelques jours jusqu'à être bien ancré",
+  "test": "Testez-vous"
  },
  "ha": {
   "app": "Kalmomin Alƙur'ani",
@@ -309,7 +357,11 @@
   "knew": "Na san ta",
   "bravo": "Madalla, Allah ya yi maka albarka",
   "end": "Ka kammala kalmomin wannan zama. Za su dawo don bita a kan lokaci.",
-  "note": "Ma'anar da aka nuna ta aya ce gaba ɗaya daga sananniyar fassara, ba ta kalmar kaɗai ba."
+  "note": "Ma'anar da aka nuna ta aya ce gaba ɗaya daga sananniyar fassara, ba ta kalmar kaɗai ba.",
+  "s1": "Karanta kalmar da ma'anar a cikin ayarta",
+  "s2": "Gwada kanka alhali ma'anar tana ɓoye",
+  "s3": "Tana dawowa bayan kwanaki har ta zauna",
+  "test": "Gwada kanka"
  },
  "he": {
   "app": "מילות הקוראן",
@@ -333,7 +385,11 @@
   "knew": "ידעתי",
   "bravo": "יפה מאוד, אללה יברך אתכם",
   "end": "סיימתם את המילים בתרגול הזה. הן יחזרו אליכם לחזרה בזמן.",
-  "note": "המשמעות המוצגת היא של הפסוק כולו, מתרגום מוכר, ולא של המילה לבדה."
+  "note": "המשמעות המוצגת היא של הפסוק כולו, מתרגום מוכר, ולא של המילה לבדה.",
+  "s1": "קראו את המילה ואת המשמעות בפסוק שלה",
+  "s2": "בחנו את עצמכם כשהמשמעות מוסתרת",
+  "s3": "היא חוזרת אחרי כמה ימים עד שתיקלט",
+  "test": "בחנו את עצמכם"
  },
  "hi": {
   "app": "क़ुरआन के शब्द",
@@ -357,7 +413,11 @@
   "knew": "मुझे पता था",
   "bravo": "बहुत अच्छे, अल्लाह आपको बरकत दे",
   "end": "आपने इस सत्र के शब्द पूरे कर लिए। वे समय पर दोहराई के लिए लौटेंगे।",
-  "note": "दिखाया गया अर्थ मान्य अनुवाद से पूरी आयत का है, केवल उस शब्द का नहीं।"
+  "note": "दिखाया गया अर्थ मान्य अनुवाद से पूरी आयत का है, केवल उस शब्द का नहीं।",
+  "s1": "शब्द और अर्थ को उसकी आयत में पढ़ें",
+  "s2": "अर्थ छिपाकर ख़ुद को परखें",
+  "s3": "याद हो जाने तक कुछ दिनों बाद लौटता है",
+  "test": "ख़ुद को परखें"
  },
  "hr": {
   "app": "Riječi Kur'ana",
@@ -381,7 +441,11 @@
   "knew": "Znam je",
   "bravo": "Bravo, Allah vas blagoslovio",
   "end": "Završili ste riječi ove vježbe. Vratit će se na ponavljanje na vrijeme.",
-  "note": "Prikazano je značenje cijelog ajeta iz priznatog prijevoda, a ne samo riječi."
+  "note": "Prikazano je značenje cijelog ajeta iz priznatog prijevoda, a ne samo riječi.",
+  "s1": "Pročitajte riječ i značenje u njezinu ajetu",
+  "s2": "Provjerite se dok je značenje skriveno",
+  "s3": "Vraća se nakon nekoliko dana dok se ne utvrdi",
+  "test": "Provjerite se"
  },
  "id": {
   "app": "Kata-Kata Al-Qur'an",
@@ -405,7 +469,11 @@
   "knew": "Saya tahu",
   "bravo": "Bagus, semoga Allah memberkahi Anda",
   "end": "Anda telah menyelesaikan kata sesi ini. Kata-kata itu akan kembali untuk diulang tepat waktu.",
-  "note": "Makna yang ditampilkan adalah makna seluruh ayat dari terjemahan yang diakui, bukan makna kata itu saja."
+  "note": "Makna yang ditampilkan adalah makna seluruh ayat dari terjemahan yang diakui, bukan makna kata itu saja.",
+  "s1": "Baca kata dan maknanya dalam ayatnya",
+  "s2": "Uji diri Anda saat maknanya disembunyikan",
+  "s3": "Kembali setelah beberapa hari sampai melekat",
+  "test": "Uji diri Anda"
  },
  "it": {
   "app": "Parole del Corano",
@@ -429,7 +497,11 @@
   "knew": "La sapevo",
   "bravo": "Ben fatto, che Allah ti benedica",
   "end": "Hai finito le parole di questa sessione. Torneranno per il ripasso al momento giusto.",
-  "note": "Il significato mostrato è quello dell'intero versetto, da una traduzione riconosciuta, non della sola parola."
+  "note": "Il significato mostrato è quello dell'intero versetto, da una traduzione riconosciuta, non della sola parola.",
+  "s1": "Leggi la parola e il significato nel suo versetto",
+  "s2": "Mettiti alla prova con il significato nascosto",
+  "s3": "Ritorna dopo alcuni giorni finché non è ben fissata",
+  "test": "Mettiti alla prova"
  },
  "ja": {
   "app": "クルアーンの言葉",
@@ -453,7 +525,11 @@
   "knew": "知っていた",
   "bravo": "よくできました。アッラーの祝福がありますように",
   "end": "今回の言葉を終えました。適切な時期に復習として再び出てきます。",
-  "note": "表示される意味は、定評ある翻訳によるアーヤ全体の意味であり、その言葉だけの意味ではありません。"
+  "note": "表示される意味は、定評ある翻訳によるアーヤ全体の意味であり、その言葉だけの意味ではありません。",
+  "s1": "アーヤの中で言葉と意味を読みます",
+  "s2": "意味を隠して確かめます",
+  "s3": "定着するまで数日後にまた出てきます",
+  "test": "確かめる"
  },
  "kk": {
   "app": "Құран сөздері",
@@ -477,7 +553,11 @@
   "knew": "Білдім",
   "bravo": "Жарайсыз, Алла берекетін берсін",
   "end": "Осы сабақтың сөздерін аяқтадыңыз. Олар қайталауға уақытында оралады.",
-  "note": "Көрсетілген мағына танылған аудармадан алынған бүкіл аяттың мағынасы, тек сөздің өзінікі емес."
+  "note": "Көрсетілген мағына танылған аудармадан алынған бүкіл аяттың мағынасы, тек сөздің өзінікі емес.",
+  "s1": "Сөз бен мағынасын өз аятында оқыңыз",
+  "s2": "Мағынасы жасырын күйде өзіңізді тексеріңіз",
+  "s3": "Бекігенше бірнеше күннен кейін қайта келеді",
+  "test": "Өзіңізді тексеріңіз"
  },
  "ko": {
   "app": "꾸란의 단어",
@@ -501,7 +581,11 @@
   "knew": "알고 있었어요",
   "bravo": "잘하셨습니다. 알라께서 축복하시기를",
   "end": "이번 단어를 마쳤습니다. 제때 복습으로 다시 나옵니다.",
-  "note": "표시된 의미는 공인된 번역에서 가져온 아야 전체의 의미이며, 단어 하나의 의미가 아닙니다."
+  "note": "표시된 의미는 공인된 번역에서 가져온 아야 전체의 의미이며, 단어 하나의 의미가 아닙니다.",
+  "s1": "아야 속에서 단어와 의미를 읽습니다",
+  "s2": "의미를 가리고 스스로 확인합니다",
+  "s3": "익숙해질 때까지 며칠 뒤 다시 나옵니다",
+  "test": "스스로 확인하기"
  },
  "mk": {
   "app": "Зборови од Куранот",
@@ -525,7 +609,11 @@
   "knew": "Го знаев",
   "bravo": "Браво, Аллах да ве благослови",
   "end": "Ги завршивте зборовите од оваа вежба. Ќе се вратат за повторување навреме.",
-  "note": "Прикажаното значење е на целиот ајет од признат превод, а не само на зборот."
+  "note": "Прикажаното значење е на целиот ајет од признат превод, а не само на зборот.",
+  "s1": "Прочитајте го зборот и значењето во неговиот ајет",
+  "s2": "Проверете се додека значењето е скриено",
+  "s3": "Се враќа по неколку дена додека не се утврди",
+  "test": "Проверете се"
  },
  "ml": {
   "app": "ഖുർആനിലെ വാക്കുകൾ",
@@ -549,7 +637,11 @@
   "knew": "എനിക്കറിയാമായിരുന്നു",
   "bravo": "നന്നായി, അല്ലാഹു നിങ്ങളെ അനുഗ്രഹിക്കട്ടെ",
   "end": "ഈ പാഠത്തിലെ വാക്കുകൾ പൂർത്തിയാക്കി. റിവിഷനായി അവ സമയത്ത് തിരിച്ചുവരും.",
-  "note": "കാണിക്കുന്നത് അംഗീകൃത പരിഭാഷയിൽനിന്നുള്ള മുഴുവൻ ആയത്തിന്റെ അർഥമാണ്, വാക്കിന്റെ മാത്രം അർഥമല്ല."
+  "note": "കാണിക്കുന്നത് അംഗീകൃത പരിഭാഷയിൽനിന്നുള്ള മുഴുവൻ ആയത്തിന്റെ അർഥമാണ്, വാക്കിന്റെ മാത്രം അർഥമല്ല.",
+  "s1": "വാക്കും അർഥവും അതിന്റെ ആയത്തിൽ വായിക്കുക",
+  "s2": "അർഥം മറച്ച് സ്വയം പരിശോധിക്കുക",
+  "s3": "മനസ്സിലുറയ്ക്കുന്നതുവരെ ദിവസങ്ങൾ കഴിഞ്ഞ് തിരിച്ചുവരും",
+  "test": "സ്വയം പരിശോധിക്കുക"
  },
  "ms": {
   "app": "Perkataan Al-Quran",
@@ -573,7 +665,11 @@
   "knew": "Saya tahu",
   "bravo": "Syabas, semoga Allah memberkati anda",
   "end": "Anda telah menamatkan perkataan sesi ini. Perkataan itu akan kembali untuk diulang kaji tepat pada masanya.",
-  "note": "Makna yang ditunjukkan ialah makna seluruh ayat daripada terjemahan yang diiktiraf, bukan makna perkataan itu secara tersendiri."
+  "note": "Makna yang ditunjukkan ialah makna seluruh ayat daripada terjemahan yang diiktiraf, bukan makna perkataan itu secara tersendiri.",
+  "s1": "Baca perkataan dan maknanya dalam ayatnya",
+  "s2": "Uji diri anda ketika maknanya disembunyikan",
+  "s3": "Ia kembali selepas beberapa hari sehingga kukuh",
+  "test": "Uji diri anda"
  },
  "nl": {
   "app": "Woorden uit de Koran",
@@ -597,7 +693,11 @@
   "knew": "Ik wist het",
   "bravo": "Goed gedaan, moge Allah je zegenen",
   "end": "Je hebt de woorden van deze sessie afgerond. Ze komen op tijd terug ter herhaling.",
-  "note": "De getoonde betekenis is die van het hele vers, uit een erkende vertaling, en niet die van het woord alleen."
+  "note": "De getoonde betekenis is die van het hele vers, uit een erkende vertaling, en niet die van het woord alleen.",
+  "s1": "Lees het woord en de betekenis in zijn vers",
+  "s2": "Test jezelf terwijl de betekenis verborgen is",
+  "s3": "Het komt na enkele dagen terug tot het blijft hangen",
+  "test": "Test jezelf"
  },
  "ps": {
   "app": "د قرآن کلمې",
@@ -621,7 +721,11 @@
   "knew": "پوهېدم",
   "bravo": "شاباس، الله دې برکت درکړي",
   "end": "د دې ناستې کلمې مو بشپړې کړې. د مراجعې لپاره به پر وخت راوګرځي.",
-  "note": "ښودل شوې معنا د ټول آیت ده او له یوې منل شوې ژباړې اخیستل شوې ده، د یوازې همدې کلمې معنا نه ده."
+  "note": "ښودل شوې معنا د ټول آیت ده او له یوې منل شوې ژباړې اخیستل شوې ده، د یوازې همدې کلمې معنا نه ده.",
+  "s1": "کلمه او معنا یې په خپل آیت کې ولولئ",
+  "s2": "له پټې معنا سره ځان وازمویئ",
+  "s3": "څو ورځې وروسته بېرته راځي چې په ذهن کې کېني",
+  "test": "ځان وازمویئ"
  },
  "pt": {
   "app": "Palavras do Alcorão",
@@ -645,7 +749,11 @@
   "knew": "Eu sabia",
   "bravo": "Muito bem, que Allah abençoe você",
   "end": "Terminou as palavras desta sessão. Voltarão para revisão na hora certa.",
-  "note": "O significado mostrado é o do versículo inteiro, de uma tradução reconhecida, e não o da palavra isolada."
+  "note": "O significado mostrado é o do versículo inteiro, de uma tradução reconhecida, e não o da palavra isolada.",
+  "s1": "Leia a palavra e o significado no seu versículo",
+  "s2": "Teste-se com o significado oculto",
+  "s3": "Ela volta após alguns dias até se firmar",
+  "test": "Teste-se"
  },
  "ro": {
   "app": "Cuvinte din Coran",
@@ -669,7 +777,11 @@
   "knew": "Îl știam",
   "bravo": "Foarte bine, Allah să te binecuvânteze",
   "end": "Ai terminat cuvintele acestei sesiuni. Vor reveni la timp pentru recapitulare.",
-  "note": "Sensul afișat este al întregului verset, dintr-o traducere recunoscută, nu al cuvântului luat separat."
+  "note": "Sensul afișat este al întregului verset, dintr-o traducere recunoscută, nu al cuvântului luat separat.",
+  "s1": "Citește cuvântul și sensul în versetul lui",
+  "s2": "Testează-te cu sensul ascuns",
+  "s3": "Revine după câteva zile până îl reții",
+  "test": "Testează-te"
  },
  "ru": {
   "app": "Слова Корана",
@@ -693,7 +805,11 @@
   "knew": "Знаю",
   "bravo": "Отлично, да благословит вас Аллах",
   "end": "Вы прошли слова этого занятия. Они вернутся на повторение вовремя.",
-  "note": "Показан смысл всего аята из признанного перевода, а не отдельного слова."
+  "note": "Показан смысл всего аята из признанного перевода, а не отдельного слова.",
+  "s1": "Прочитайте слово и смысл в его аяте",
+  "s2": "Проверьте себя, когда смысл скрыт",
+  "s3": "Оно возвращается через несколько дней, пока не закрепится",
+  "test": "Проверьте себя"
  },
  "so": {
   "app": "Erayada Qur'aanka",
@@ -717,7 +833,11 @@
   "knew": "Waan garanayay",
   "bravo": "Aad baad u fiicnayd, Allaha ku barakeeyo",
   "end": "Waad dhammaysay erayada casharkan. Waqtigooda ayay muraajaco ugu soo noqon doonaan.",
-  "note": "Macnaha la muujiyay waa kan aayadda oo dhan oo laga soo qaatay tarjumad la aqoonsan yahay, ee ma aha kan erayga keliya."
+  "note": "Macnaha la muujiyay waa kan aayadda oo dhan oo laga soo qaatay tarjumad la aqoonsan yahay, ee ma aha kan erayga keliya.",
+  "s1": "Ereyga iyo macnaha ku akhri aayaddiisa",
+  "s2": "Is tijaabi iyadoo macnuhu qarsoon yahay",
+  "s3": "Wuxuu soo noqdaa maalmo ka dib ilaa uu kuu xasilo",
+  "test": "Is tijaabi"
  },
  "sq": {
   "app": "Fjalët e Kuranit",
@@ -741,7 +861,11 @@
   "knew": "E dija",
   "bravo": "Ju lumtë, Allahu ju bekoftë",
   "end": "I përfunduat fjalët e kësaj seance. Do të kthehen për përsëritje në kohë.",
-  "note": "Kuptimi i shfaqur është i gjithë ajetit, nga një përkthim i njohur, jo i fjalës së vetme."
+  "note": "Kuptimi i shfaqur është i gjithë ajetit, nga një përkthim i njohur, jo i fjalës së vetme.",
+  "s1": "Lexoni fjalën dhe kuptimin në ajetin e saj",
+  "s2": "Testoni veten me kuptimin të fshehur",
+  "s3": "Kthehet pas disa ditësh derisa të ngulitet",
+  "test": "Testoni veten"
  },
  "sr": {
   "app": "Речи Курана",
@@ -765,7 +889,11 @@
   "knew": "Знам је",
   "bravo": "Браво, Аллах вас благословио",
   "end": "Завршили сте речи ове вежбе. Вратиће се на понављање на време.",
-  "note": "Приказано је значење целог ајета из признатог превода, а не значење саме речи."
+  "note": "Приказано је значење целог ајета из признатог превода, а не значење саме речи.",
+  "s1": "Прочитајте реч и значење у њеном ајету",
+  "s2": "Проверите се док је значење скривено",
+  "s3": "Враћа се после неколико дана док се не утврди",
+  "test": "Проверите се"
  },
  "sv": {
   "app": "Koranens ord",
@@ -789,7 +917,11 @@
   "knew": "Jag kunde det",
   "bravo": "Bra gjort, må Allah välsigna dig",
   "end": "Du är klar med orden i den här omgången. De återkommer för repetition i rätt tid.",
-  "note": "Innebörden som visas är hela versens, från en erkänd översättning, inte det enskilda ordets."
+  "note": "Innebörden som visas är hela versens, från en erkänd översättning, inte det enskilda ordets.",
+  "s1": "Läs ordet och betydelsen i dess vers",
+  "s2": "Testa dig själv med betydelsen dold",
+  "s3": "Det återkommer efter några dagar tills det sitter",
+  "test": "Testa dig själv"
  },
  "sw": {
   "app": "Maneno ya Qur'ani",
@@ -813,7 +945,11 @@
   "knew": "Nililijua",
   "bravo": "Vizuri sana, Allah akubariki",
   "end": "Umemaliza maneno ya kipindi hiki. Yatarudi kwa marudio kwa wakati wake.",
-  "note": "Maana inayoonyeshwa ni ya aya nzima kutoka tafsiri inayotambulika, si ya neno peke yake."
+  "note": "Maana inayoonyeshwa ni ya aya nzima kutoka tafsiri inayotambulika, si ya neno peke yake.",
+  "s1": "Soma neno na maana katika aya yake",
+  "s2": "Jipime huku maana ikiwa imefichwa",
+  "s3": "Hurudi baada ya siku chache hadi likae akilini",
+  "test": "Jipime"
  },
  "ta": {
   "app": "குர்ஆனின் சொற்கள்",
@@ -837,7 +973,11 @@
   "knew": "எனக்குத் தெரியும்",
   "bravo": "அருமை, அல்லாஹ் உங்களுக்கு அருள்புரிவானாக",
   "end": "இந்த அமர்வின் சொற்களை முடித்துவிட்டீர்கள். அவை உரிய நேரத்தில் மீள்பார்வைக்கு வரும்.",
-  "note": "காட்டப்படுவது அங்கீகரிக்கப்பட்ட மொழிபெயர்ப்பிலிருந்து முழு வசனத்தின் பொருள், அந்தச் சொல்லின் தனிப் பொருள் அல்ல."
+  "note": "காட்டப்படுவது அங்கீகரிக்கப்பட்ட மொழிபெயர்ப்பிலிருந்து முழு வசனத்தின் பொருள், அந்தச் சொல்லின் தனிப் பொருள் அல்ல.",
+  "s1": "சொல்லையும் பொருளையும் அதன் வசனத்தில் படியுங்கள்",
+  "s2": "பொருளை மறைத்து உங்களைச் சோதியுங்கள்",
+  "s3": "மனத்தில் பதியும் வரை சில நாட்களுக்குப் பின் மீண்டும் வரும்",
+  "test": "உங்களைச் சோதியுங்கள்"
  },
  "te": {
   "app": "ఖుర్ఆన్ పదాలు",
@@ -861,7 +1001,11 @@
   "knew": "నాకు తెలుసు",
   "bravo": "బాగా చేశారు, అల్లాహ్ మీకు శుభం కలిగించుగాక",
   "end": "ఈ విడత పదాలు పూర్తి చేశారు. అవి సకాలంలో పునశ్చరణకు తిరిగి వస్తాయి.",
-  "note": "చూపిన అర్థం గుర్తింపు పొందిన అనువాదం నుండి మొత్తం ఆయతుది, ఆ ఒక్క పదానిది కాదు."
+  "note": "చూపిన అర్థం గుర్తింపు పొందిన అనువాదం నుండి మొత్తం ఆయతుది, ఆ ఒక్క పదానిది కాదు.",
+  "s1": "పదాన్ని, అర్థాన్ని దాని ఆయతులో చదవండి",
+  "s2": "అర్థం దాచి మిమ్మల్ని మీరు పరీక్షించుకోండి",
+  "s3": "బాగా గుర్తుండే వరకు కొన్ని రోజుల తర్వాత మళ్లీ వస్తుంది",
+  "test": "మిమ్మల్ని మీరు పరీక్షించుకోండి"
  },
  "th": {
   "app": "คำในอัลกุรอาน",
@@ -885,7 +1029,11 @@
   "knew": "รู้แล้ว",
   "bravo": "ดีมาก ขออัลลอฮ์ประทานความจำเริญแก่คุณ",
   "end": "คุณเรียนคำในรอบนี้ครบแล้ว คำจะกลับมาให้ทบทวนตามเวลา",
-  "note": "ความหมายที่แสดงเป็นของทั้งอายะฮ์จากคำแปลที่ได้รับการยอมรับ ไม่ใช่ของคำเดียว"
+  "note": "ความหมายที่แสดงเป็นของทั้งอายะฮ์จากคำแปลที่ได้รับการยอมรับ ไม่ใช่ของคำเดียว",
+  "s1": "อ่านคำและความหมายในอายะฮ์",
+  "s2": "ทดสอบตัวเองโดยซ่อนความหมาย",
+  "s3": "คำจะกลับมาในอีกไม่กี่วันจนกว่าจะจำได้แม่น",
+  "test": "ทดสอบตัวเอง"
  },
  "tl": {
   "app": "Mga Salita ng Quran",
@@ -909,7 +1057,11 @@
   "knew": "Alam ko ito",
   "bravo": "Magaling, pagpalain ka nawa ni Allah",
   "end": "Natapos mo na ang mga salita sa sesyong ito. Babalik ang mga ito sa tamang oras para sa pagrepaso.",
-  "note": "Ang ipinapakitang kahulugan ay sa buong talata, mula sa kinikilalang salin, at hindi sa mismong salita."
+  "note": "Ang ipinapakitang kahulugan ay sa buong talata, mula sa kinikilalang salin, at hindi sa mismong salita.",
+  "s1": "Basahin ang salita at ang kahulugan sa talata nito",
+  "s2": "Subukin ang sarili habang nakatago ang kahulugan",
+  "s3": "Bumabalik ito pagkaraan ng ilang araw hanggang matandaan",
+  "test": "Subukin ang sarili"
  },
  "tr": {
   "app": "Kur'an Kelimeleri",
@@ -933,7 +1085,11 @@
   "knew": "Biliyordum",
   "bravo": "Tebrikler, Allah sizi mübarek kılsın",
   "end": "Bu oturumun kelimelerini tamamladınız. Zamanı gelince tekrar için geri dönecekler.",
-  "note": "Gösterilen meal, muteber bir çeviriden ayetin tamamına aittir; tek başına kelimenin anlamı değildir."
+  "note": "Gösterilen meal, muteber bir çeviriden ayetin tamamına aittir; tek başına kelimenin anlamı değildir.",
+  "s1": "Kelimeyi ayetinde mealiyle okuyun",
+  "s2": "Meal gizliyken kendinizi sınayın",
+  "s3": "İyice yerleşene kadar birkaç gün sonra tekrar gelir",
+  "test": "Kendinizi sınayın"
  },
  "uk": {
   "app": "Слова Корану",
@@ -957,7 +1113,11 @@
   "knew": "Знаю",
   "bravo": "Чудово, нехай Аллаг вас благословить",
   "end": "Ви пройшли слова цього заняття. Вони повернуться на повторення вчасно.",
-  "note": "Показано зміст усього аяту з визнаного перекладу, а не окремого слова."
+  "note": "Показано зміст усього аяту з визнаного перекладу, а не окремого слова.",
+  "s1": "Прочитайте слово і зміст у його аяті",
+  "s2": "Перевірте себе, коли зміст приховано",
+  "s3": "Воно повертається через кілька днів, доки не закріпиться",
+  "test": "Перевірте себе"
  },
  "ur": {
   "app": "قرآن کے الفاظ",
@@ -981,7 +1141,11 @@
   "knew": "مجھے معلوم تھا",
   "bravo": "شاباش، اللہ آپ کو برکت دے",
   "end": "آپ نے اس نشست کے الفاظ مکمل کر لیے۔ یہ وقت پر دہرائی کے لیے لوٹیں گے۔",
-  "note": "دکھایا گیا معنی مستند ترجمے سے پوری آیت کا ہے، اکیلے اس لفظ کا نہیں۔"
+  "note": "دکھایا گیا معنی مستند ترجمے سے پوری آیت کا ہے، اکیلے اس لفظ کا نہیں۔",
+  "s1": "لفظ اور معنی اس کی آیت میں پڑھیں",
+  "s2": "معنی چھپا کر خود کو آزمائیں",
+  "s3": "پختہ ہونے تک چند دن بعد واپس آتا ہے",
+  "test": "خود کو آزمائیں"
  },
  "uz": {
   "app": "Qurʼon soʻzlari",
@@ -1005,7 +1169,11 @@
   "knew": "Bilardim",
   "bravo": "Barakalla, Alloh barakotini bersin",
   "end": "Bu mashgʻulot soʻzlarini tugatdingiz. Ular takrorlash uchun oʻz vaqtida qaytadi.",
-  "note": "Koʻrsatilgan maʼno eʼtirof etilgan tarjimadan butun oyatning maʼnosidir, alohida soʻzning maʼnosi emas."
+  "note": "Koʻrsatilgan maʼno eʼtirof etilgan tarjimadan butun oyatning maʼnosidir, alohida soʻzning maʼnosi emas.",
+  "s1": "Soʻz va maʼnoni oʻz oyatida oʻqing",
+  "s2": "Maʼno yashirilgan holda oʻzingizni sinang",
+  "s3": "Mustahkamlanguncha bir necha kundan keyin qaytadi",
+  "test": "Oʻzingizni sinang"
  },
  "vi": {
   "app": "Từ ngữ Qur'an",
@@ -1029,7 +1197,11 @@
   "knew": "Tôi đã biết",
   "bravo": "Tốt lắm, cầu Allah ban phúc cho bạn",
   "end": "Bạn đã học xong các từ của lượt này. Chúng sẽ trở lại để ôn đúng lúc.",
-  "note": "Ý nghĩa hiển thị là của cả câu Kinh, lấy từ bản dịch được công nhận, không phải của riêng từ đó."
+  "note": "Ý nghĩa hiển thị là của cả câu Kinh, lấy từ bản dịch được công nhận, không phải của riêng từ đó.",
+  "s1": "Đọc từ và ý nghĩa trong câu Kinh của nó",
+  "s2": "Tự kiểm tra khi ý nghĩa được ẩn",
+  "s3": "Từ sẽ trở lại sau vài ngày cho đến khi bạn nhớ kỹ",
+  "test": "Tự kiểm tra"
  },
  "zh": {
   "app": "古兰经词语",
@@ -1053,6 +1225,10 @@
   "knew": "我认识",
   "bravo": "很好，愿安拉赐福您",
   "end": "您已完成本次词语，它们会适时再现供您复习。",
-  "note": "显示的是整节经文的含义，取自公认的译本，并非该词单独的含义。"
+  "note": "显示的是整节经文的含义，取自公认的译本，并非该词单独的含义。",
+  "s1": "在经文中阅读词语和含义",
+  "s2": "隐藏含义，自我测试",
+  "s3": "几天后会再次出现，直到记牢",
+  "test": "自我测试"
  }
 }
