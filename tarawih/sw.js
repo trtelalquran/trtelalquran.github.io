@@ -1,7 +1,7 @@
 /* عامل خدمة «تراويح الحرمين» (2027-01-02)، نطاقه /tarawih/ وحده. الشبكة أولًا، والمحفوظ عند الانقطاع أو بعد 4 ثوانٍ. الصوت لا يمر من هنا.
    اسم المخزن بلا البادئة trtel- لأن عامل الموقع ينظّف ما يبدأ بها. */
-const RUN = 'tarawih-v1';
-const CORE = ["/tarawih/", "/fonts/fonts.css?v=20261220", "/kit/kit.css?v=1", "/tarawih/app.css?v=1", "/kit/kit.js?v=1", "/tarawih/app.js?v=1", "/tarawih/icon-192.png", "/tarawih/data.json", "/mushaf/meta.json"];
+const RUN = 'tarawih-v2';
+const CORE = ["/tarawih/", "/fonts/fonts.css?v=20261220", "/kit/kit.css?v=1", "/tarawih/app.css?v=1", "/kit/kit.js?v=2", "/tarawih/app.js?v=1", "/tarawih/icon-192.png", "/tarawih/data.json", "/mushaf/meta.json"];
 self.addEventListener('install', e => e.waitUntil(caches.open(RUN).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tarawih-v') && k !== RUN).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
