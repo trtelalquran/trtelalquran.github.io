@@ -46,6 +46,19 @@
     if (N) { if (N.wirdState) try { apply(JSON.parse(N.wirdState()).done); } catch (e) {} return; }
     if (G.caches && J('trtel:wr')) caches.open('trtel-keep-v1').then(c => c.match(DONE).then(r => r && r.json().then(v => { apply(v); return c.delete(DONE); }))).catch(() => {});
   }
+  /* «كلمات القرآن» (kalimat/app.js) في التطبيق (2027-01-02): ما بقي في يوم: r للمراجعة (حد الجلسة 20) وn الجديد من الخمس. null لمن لم يبدأ */
+  function words(day, l = J('kalimat.words')) {
+    const d = J('kalimat.day'); if (!Array.isArray(l) || !l.length) return null;
+    return { r: Math.min(20, l.filter(x => x.due <= day).length), n: Math.max(0, 5 - (d && d.d === day ? d.n : 0)) };
+  }
+  const wordsT = (o, x) => [o.n && fill(x.n, { n: o.n }), o.r && fill(x.r, { n: o.r })].filter(Boolean).join(' · ');
+  /* تذكيرها (trtel:kl) مستقل عن تذكير الورد بوقته، ولا يظهر في يوم أُنجز */
+  let sentK = '';
+  function saveWords() {
+    const x = J('trtel:kl'), N = G.TrtelNative; if (!x || !N || !N.words) return;
+    const day = today(), l = J('kalimat.words'), days = words(day, l) ? Array.from({ length: 60 }, (_, i) => wordsT(words(day + i, l), x)) : [''], s = JSON.stringify({ on: !!x.on, t: x.m, title: x.t, ch: x.t, url: x.u, from: day, days });
+    if (s === sentK) return; try { if (N.words(s)) sentK = s; } catch (e) {}
+  }
   const fill = (t, o) => t.replace(/\{(\w)\}/g, (m, x) => o[x] === undefined ? m : o[x]);
   /* أسطر التذكير بلغة المستخدم (x من نصوص الموقع). بلا أسطر = لا شيء عليه. w لوقت مضاف: 1 الختمة وحدها، 2 الحفظ وحده، 0 كلاهما */
   function lines(s, day, x, w) {
@@ -60,6 +73,7 @@
   /* تحفظ الصفحة ما يعرضه التذكير، عند تفعيله وعند كل خروج من الصفحة بعد تغيّر */
   let sent = '';
   function save() {
+    saveWords();
     const x = J('trtel:wr'); if (!x) return;
     if (G.TrtelNative) pull();
     const s = read(), day = today(), N = G.TrtelNative, key = JSON.stringify([s, x, day]);
@@ -70,12 +84,12 @@
         kh: s.kh && x.f ? { ...s.kh, k: x.k + x.c + x.kn } : null, rest: days(2), revs: Array.from({ length: 60 }, (_, i) => left({ kh: null, hz: s.hz }, day + i).r ? 1 : 0), fin: x.f, read: x.rd, rev: x.rv })); } catch (e) {}
     } else if (!N && G.caches) caches.open('trtel-keep-v1').then(c => c.put('/__wird.json', new Response(JSON.stringify({ ...s, x }), { headers: { 'Content-Type': 'application/json' } }))).catch(() => {});
   }
-  G.TrtelWird = { read, left, lines, acts, wird, save, today, DONE };
+  G.TrtelWird = { read, left, lines, acts, wird, words, wordsT, save, today, DONE };
   if (typeof document === 'undefined') return;
   document.addEventListener('visibilitychange', () => { document.hidden ? save() : pull(); });
   addEventListener('trtel:notify', pull);
   if (!G.TrtelNative && navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.k === 'wird') pull(); });
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', pull) : pull();
   addEventListener('pagehide', save);
-  addEventListener('storage', e => { if (!e.key || /^(khatma\.plan|hifz\.|trtel:wr$)/.test(e.key)) { clearTimeout(save.t); save.t = setTimeout(save, 400); } });   // تغيّر في إطار الصفحة أو في تبويب آخر
+  addEventListener('storage', e => { if (!e.key || /^(khatma\.plan|hifz\.|kalimat\.(words|day)$|trtel:(wr|kl)$)/.test(e.key)) { clearTimeout(save.t); save.t = setTimeout(save, 400); } });   // تغيّر في إطار الصفحة أو في تبويب آخر
 })(typeof window === 'object' ? window : self);
