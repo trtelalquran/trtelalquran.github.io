@@ -78,6 +78,12 @@
   });
   document.addEventListener('input', e => { if (e.target.id === 'q') { const q = plain(e.target.value.trim()); $$('.is a').forEach(a => { a.hidden = !a.dataset.n.includes(q); }); } if (e.target.id === 'sk') { dragging = true; } });
   document.addEventListener('change', e => { if (e.target.id === 'sk') { dragging = false; au.currentTime = +e.target.value; } });
+  // داخل التطبيق: المشغّل انتقل وحده لتلاوة أخرى (من الإشعار أو السيارة أو في الخلفية)، فالشريط يتبعه بلا إعادة تشغيل
+  addEventListener('trtel:native', e => {
+    const n = e.detail && e.detail.k; if (!n || !D || (Q && (Q.x.r[6] || Q.x.y.f) + '/' + Q.x.r[5] === n)) return;
+    for (const y of D.y) { const i = y.t.findIndex(r => (r[6] || y.f) + '/' + r[5] === n); if (i < 0) continue;
+      const k = y.i + '/' + i; clearTimeout(load.t); Q = { k, x: find(k), l: Q && Q.l.includes(k) ? Q.l : y.t.map((_, j) => y.i + '/' + j), b: 0, on: !au.paused, seek: 0 }; bar(); paint(); return; }
+  });
   addEventListener('hashchange', () => { mk = ''; view(); scrollTo(0, 0); });
   Kit.start('tarawih', async again => {
     if (!D) {
