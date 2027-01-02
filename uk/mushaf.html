@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link href="/fonts/fonts.css?v=20261220" rel="stylesheet">
 <link rel="preload" href="../mushaf/uthmanic_hafs_v22.ttf" as="font" type="font/ttf" crossorigin>
-<script src="../i18n/uk.js?v=4f94b65a"></script>
+<script src="../i18n/uk.js?v=1d23c2ac"></script>
 <script>
 /* نفس مفاتيح الموقع: الثيم واللغة المحفوظان يُطبَّقان قبل الرسم */
 (function(){try{var d=document.documentElement,t=localStorage.getItem('theme');if(!t&&!localStorage.getItem('prayer'))t='dark';t=t==='blue'||t==='black'?t:(t==='dark'||t==='gold')?'dark':'paper';
@@ -247,7 +247,7 @@ body.lb .dkE{font-size:12.5px;padding:4px}body.lb .dkE svg{display:none}
 .shtg input:checked{background:var(--gold)}.shtg input:checked::after{inset-inline-start:23px}
 .shnote{font-size:12.5px;color:var(--mut);margin-top:6px}
 .shbt{display:flex;gap:10px;padding:4px 18px 18px}.shbt button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 15px var(--body),system-ui,sans-serif;cursor:pointer}
-.shbt button.pri{background:var(--gold);border-color:var(--gold);color:#fff}.shbt button[hidden]{display:none}
+.shbt button.pri{background:var(--gold);border-color:var(--gold);color:#fff}.shbt button[hidden]{display:none}#shCd:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px}#shCd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 /* ترجمة المعاني (2026-11-27): من QuranEnc.com كما هي، مع اسم الترجمة ورقم الإصدار */
 .tfs{width:100%;max-width:100%;font:700 14px var(--body),system-ui,sans-serif;color:var(--gold);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:4px 6px;margin-bottom:6px}
 .trov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}.trov[hidden]{display:none}
@@ -368,6 +368,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   </div>
   <div class="sec" id="shByW"><label class="shtg"><span data-i="shBy">Додати «через сайт Тартіль»</span><input type="checkbox" id="shBy" checked></label><div class="shnote" data-i="shHelp2">Допоможіть розповісти про сайт.</div></div>
   <div class="shbt"><button type="button" class="pri" id="shGo" data-i="shr">Поділитися</button><button type="button" id="shCp" data-i="shCopy">Копіювати</button></div>
+  <div class="shbt"><button type="button" id="shCd"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="m4 16 4.5-4.5 4 4 2.5-2.5 5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg><span>بطاقات ترتيل</span></button></div>
 </div></div>
 
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true">
@@ -753,6 +754,12 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
   $('shB').onchange = shPrev;
   document.querySelectorAll('input[name="shK"]').forEach(r => r.onchange = shPrev);
   $('shBy').onchange = () => { store.set('mushaf:shBy', $('shBy').checked ? null : '0'); shPrev(); };
+  /* «بطاقات ترتيل» على الآيات المختارة (2027-01-02): صورة بأشكال أو فيديو بالتلاوة. من الصفحة الأم تفتح داخل التطبيق أو في المتصفح */
+  if (TRL && TRL.apps && TRL.apps.cards) $('shCd').lastChild.textContent = TRL.apps.cards;
+  if (window.TrtelNative && !TrtelNative.words && !(IN && parent.TrCards)) $('shCd').hidden = true;   // نسخة التطبيق السابقة لا تحفظ البطاقة ولا تشاركها
+  $('shCd').onclick = () => { const a = +$('shA').value, b = +$('shB').value; shClose();
+    if (IN && parent.TrCards) { parent.TrCards(SH.s, a, b); return; }
+    const l = document.createElement('a'); l.href = B + 'cards/?lang=' + (TRL ? TRL.code : 'ar') + '&s=' + SH.s + '&a=' + a + '&b=' + b; l.target = '_blank'; l.rel = 'opener'; l.click(); };
   $('shCp').onclick = async () => { const a = +$('shA').value, b = +$('shB').value;
     try { await copyTxt(await ayText(SH.s, a, b, shK() === 'cln', $('shBy').checked)); tip(a === b ? T('copied') : T('copiedN')); shClose(); } catch (e) { tip(T('errLoad')); } };
   async function ayCard(s, a, rows, by) {
@@ -933,7 +940,7 @@ html:not([lang="ar"]) .ttl b,html:not([lang="ar"]) .row .nm,html:not([lang="ar"]
     const hz = s.hz ? (o.r ? fill(x('wrHr', 'للمراجعة اليوم: {n}'), { n: o.r }) : o.n ? x('wrHn', 'الحفظ الجديد: مقطع اليوم') : ok()) : '';
     m.innerHTML = [['kh', 'khatma', x('wrK', 'الختمة'), kh], ['hz', 'hifz', x('wrH', 'الحفظ والمراجعة'), hz]].map(a => '<a href="../' + B + a[1] + '/' + (TRL ? '?lang=' + TRL.code : '') + '" data-v="' + a[0] + '"><b>' + esc(a[2]) + '</b>' + (a[3] ? '<small>' + esc(a[3]) + '</small>' : '') + '</a>').join('');
     m.hidden = false;
-    if (!W && !m.dataset.l) { m.dataset.l = 1; const sc = document.createElement('script'); sc.src = B + 'wird/wird.js?v=2'; sc.onload = drawWd; document.head.appendChild(sc); } }
+    if (!W && !m.dataset.l) { m.dataset.l = 1; const sc = document.createElement('script'); sc.src = B + 'wird/wird.js?v=3'; sc.onload = drawWd; document.head.appendChild(sc); } }
   $('dWd').onclick = e => { const a = e.target.closest('a'); if (a && IN) { e.preventDefault(); parent.TrNav(a.dataset.v); } };
   addEventListener('storage', e => { if (/^(khatma|hifz)\./.test(e.key || '') && !$('drawer').hidden) drawWd(); });
   $('dX').onclick = closeDrawer;

@@ -2,6 +2,6 @@
 <!-- يفتح موقعًا من مجلد «المواقع» في المتصفح (2026-12-26): النسخة المثبّتة تفتح أي رابط من trtel.vip داخلها، فيُطلب من www.trtel.vip/open.html?s=kids&lang=en ثم ينتقل من هنا إلى عنوانه الأصلي.
      الانتقال بسكربت لا بتحويل من السيرفر، لأن كروم يعيد التحويل إلى النسخة المثبّتة. -->
 <style>:root{color-scheme:light dark}</style>
-<script>(function(){var q=new URLSearchParams(location.search),s=q.get('s'),l=q.get('lang');
+<script>(function(){var q=new URLSearchParams(location.search),s=q.get('s'),l=q.get('lang'),c=q.get('c');
 var h=location.hostname==='www.trtel.vip'?'https://trtel.vip/':'./';
-location.replace(h+(/^(kids|maani|salah|basir|stations|makan|khatma|hifz|clips|sites|bot)$/.test(s)?s+'/'+(/^[a-z]{2}$/.test(l||'')?'?lang='+l:''):''));})()</script></head><body></body></html>
+location.replace(h+(/^(kids|maani|salah|basir|stations|makan|khatma|hifz|clips|cards|qiyam|kalimat|sites|bot)$/.test(s)?s+'/'+('?lang='+(/^[a-z]{2}$/.test(l||'')?l:'ar')+(s==='cards'&&/^\d+\.\d+\.\d+$/.test(c||'')?'&s='+c.split('.')[0]+'&a='+c.split('.')[1]+'&b='+c.split('.')[2]:''):''));})()</script></head><body></body></html>

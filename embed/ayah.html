@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آية اليوم | ترتيل</title><meta name="robots" content="noindex"><link rel="canonical" href="https://trtel.vip/embed.html">
+<!-- آية اليوم مع معناها للتضمين في مواقع الآخرين (2027-01-02). شرحها وكودها في embed.html. ?lang=&theme=
+     الآيات ومعانيها من ملفات «ترتيل لمكانك» (makan/): النص من Tanzil حرفيًا، والمعنى من المختصر أو QuranEnc. بلا كوكيز ولا تخزين. -->
+<link rel="stylesheet" href="../fonts/fonts.css?v=20261220">
+<style>:root{--bg:#f5efe2;--fg:#22303f;--mut:#7d6f52;--ac:#a8873a;--btn:#22303f;--on:#f5efe2;--line:#dccfae}
+:root.dark{--bg:#0f1a26;--fg:#e9e2d0;--mut:#8fa3b8;--ac:#c9a35a;--btn:#c9a35a;--on:#0f1a26;--line:#23344a}
+@media (prefers-color-scheme:dark){:root:not([class]){--bg:#0f1a26;--fg:#e9e2d0;--mut:#8fa3b8;--ac:#c9a35a;--btn:#c9a35a;--on:#0f1a26;--line:#23344a}}
+:root.blue{--bg:#eef3f8;--fg:#13243a;--mut:#56677c;--ac:#2f5f8f;--btn:#2f5f8f;--on:#fff;--line:#c5d6e8}
+:root.black{--bg:#000;--fg:#e2e2e2;--mut:#8f8f8f;--ac:#cfcfcf;--btn:#e2e2e2;--on:#000;--line:#262626}
+:root.clear{--bg:transparent;--fg:#1a1a1a;--mut:#555;--ac:#1a1a1a;--btn:#1a1a1a;--on:#fff;--line:rgba(0,0,0,.18)}
+:root.clearl{--bg:transparent;--fg:#fff;--mut:rgba(255,255,255,.78);--ac:#fff;--btn:#fff;--on:#111;--line:rgba(255,255,255,.3)}
+:root.clear .lg,:root.clearl .lg{display:none}:root.clear .dot,:root.clearl .dot{background:currentColor}
+html,body{margin:0;height:100%;background:transparent}
+body{font:15px/1.4 system-ui,'Segoe UI',Tahoma,sans-serif;color:var(--fg)}
+.p{box-sizing:border-box;height:100%;min-height:150px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:auto;display:flex;flex-direction:column;text-align:center;gap:6px;font-size:15px}
+.h{color:var(--ac);font-weight:600;font-size:14px}#a{font:400 1.6em/1.9 Amiri,'Traditional Arabic',serif;margin:auto 0 0;direction:rtl}#r{color:var(--ac);font-size:13px;font-weight:600}#m{margin:0 0 auto;line-height:1.6}.f{color:var(--mut);font-size:11.5px}a{color:var(--ac);text-decoration:none}p{margin:0}</style></head><body>
+<div class="p" id="p"><div class="h" id="h"></div><p id="a" lang="ar"></p><div id="r"></div><p id="m"></p><div class="f"><span id="s"></span> · <a id="o" href="https://trtel.vip/" target="_blank" rel="noopener"><bdi>trtel.vip</bdi></a></div></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), q = new URLSearchParams(location.search), H = document.documentElement;
+  const th = q.get('theme'); if (/^(paper|blue|dark|black|clear|clearl)$/.test(th)) H.classList.add(th);
+  const code = l => ({ iw: 'he', in: 'id', fil: 'tl' }[l] || l), L = code((q.get('lang') || 'ar').replace(/[^a-z]/g, '') || 'ar');
+  const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), lj = (d, l) => j(d + l + '.json').catch(() => j(d + 'en.json'));
+  Promise.all([j('../makan/data/ayat.json'), lj('../makan/i18n/', L), lj('../i18n/trust/', L), lj('../hifz/i18n/', L)]).then(([A, M, T, Z]) => {
+    H.lang = L; H.dir = /^(ar|fa|ur|ps|he)$/.test(L) ? 'rtl' : 'ltr'; document.title = $('h').textContent = T.yT;
+    const ok = A.a.map((x, i) => i).filter(i => M.m[i] && A.a[i][5].join('').length + M.m[i].length < 460), n = v => new Intl.NumberFormat(L === 'ar' ? 'ar-u-nu-latn' : [L === 'tl' ? 'fil' : L, 'en'], { useGrouping: false }).format(v);
+    const d = new Date(), i = ok[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) * 7 % ok.length], [slug, s, a, b, , v] = A.a[i];
+    $('a').textContent = v.length > 1 ? v.map((x, k) => x + ' (' + (a + k) + ')').join(' ') : v[0]; $('m').textContent = M.m[i]; if (M.md) $('m').dir = M.md; $('s').textContent = M.src; $('s').dir = L === 'ar' ? 'rtl' : 'auto';
+    $('r').textContent = '[' + (L === 'ar' ? 'سورة ' : '') + Z.s[s - 1] + ': ' + n(a) + (b > a ? '-' + n(b) : '') + ']'; $('o').href = 'https://trtel.vip/' + (L === 'ar' ? '' : L + '/') + 'ayat/' + slug + '.html';
+    const fit = () => { let z = 17; const p = $('p'); do p.style.fontSize = z + 'px'; while (p.scrollHeight > p.clientHeight && (z -= .5) > 11.5); }; fit(); document.fonts.ready.then(fit); addEventListener('resize', fit);
+  }).catch(() => {});
+})();
+</script>
+</body></html>

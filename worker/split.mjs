@@ -11,7 +11,13 @@ const all = [...PARTS.b, ...PARTS.c];
 const rm = p => fs.rmSync(p, { recursive: true, force: true });
 if (part === 'a' || part === 'pages') {
   all.forEach(rm);
-  if (part === 'pages') fs.writeFileSync('_routes.json', JSON.stringify({ version: 1, include: ['/status.json', '/quran-tr/*', ...all.flatMap(c => ['/' + c, '/' + c + '/*'])], exclude: [] }));
+  if (part === 'pages') {
+    fs.writeFileSync('_routes.json', JSON.stringify({ version: 1, include: ['/status.json', '/quran-tr/*', ...all.flatMap(c => ['/' + c, '/' + c + '/*'])], exclude: [] }));
+    // صفحات اللغات هنا تمر بالكود فتُحسب من حد Cloudflare اليومي، وأصلها في trtel.vip (canonical): لا حاجة لزواحف الذكاء الاصطناعي والتحليل (2027-01-02).
+    // محركات البحث ترى canonical، ومعاينات الروابط تعمل.
+    const ok = ['Googlebot', 'bingbot', 'Applebot', 'YandexBot', 'facebookexternalhit', 'Facebot', 'WhatsApp', 'Twitterbot', 'TelegramBot', 'LinkedInBot', 'Slackbot', 'Discordbot', 'Pinterestbot'];
+    fs.writeFileSync('robots.txt', ok.map(b => 'User-agent: ' + b + '\n').join('') + 'Allow: /\n\nUser-agent: *\nDisallow: /\n');
+  }
 } else if (PARTS[part]) {
   const keep = new Set([...PARTS[part], '404.html', 'worker', '.assetsignore', '.git', 'node_modules', 'package.json', 'wrangler.' + part + '.jsonc']);
   for (const f of fs.readdirSync('.')) if (!keep.has(f)) rm(f);
