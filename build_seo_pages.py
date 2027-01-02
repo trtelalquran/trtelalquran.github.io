@@ -1224,8 +1224,8 @@ def build_ramadan(C):
 # كل النصوص من ملفات التطبيقات المعتمدة نفسها (kids/i18n وsalah/content وmaani/i18n وi18n/apps.json)، وما زاد عليها في i18n/apps_pages.json.
 APPS_J = J('i18n/apps.json')
 APP_TX = J('i18n/apps_pages.json')
-APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'makan', 'khatma', 'hifz', 'clips', 'cards', 'tarawih', 'kalimat')
-APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'makan': 'makan/og.png', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png', 'clips': 'clips/og.png', 'cards': 'cards/og.png', 'tarawih': 'tarawih/og.png', 'kalimat': 'kalimat/og.png'}
+APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'makan', 'khatma', 'hifz', 'clips', 'cards', 'qiyam', 'kalimat')
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'makan': 'makan/og.png', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png', 'clips': 'clips/og.png', 'cards': 'cards/og.png', 'qiyam': 'qiyam/og.png', 'kalimat': 'kalimat/og.png'}
 SALAH_DH = J('salah/content/dhikr.json')
 LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
 APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
@@ -1286,8 +1286,8 @@ def build_app_sites(C):
         'cards': (KC['app'], KC['app'], KC['tag'], KC['intro'],
                   ''.join(f'<h2>{E(t)}</h2><div class="chips">' + ''.join(f'<a href="{SITE}cards/?lang={C.code}&amp;s={v[1]}&amp;a={v[2]}&amp;b={v[3]}">{E(v[0])}</a>' for v in vs) + '</div>' for t, vs in KT['f'])
                   + f'<h2>{E(KC["reciter"])}</h2>' + ul(KT['r']) + f'<p class="src">{E(KC["privacy"])}</p>'),
-        'tarawih': (TT['app'], TT['app'], TT['tag'], TT['intro'],
-                    f'<h2>{E(TT["nabawi"])}: {E(TT["years"])}</h2><div class="chips">' + ''.join(f'<a href="{SITE}tarawih/?lang={C.code}#y={y}">{y}</a>' for y in TARAWIH_Y) + f'</div><p class="src">{E(TT["note"])}</p>'),
+        'qiyam': (TT['app'], f"{TT['app']}: {TT['seo']}", TT['tag'], TT['sub'] + ('' if C.code in ('zh', 'ja') else ' · ') + TT['intro'],
+                    f'<h2>{E(TT["nabawi"])}: {E(TT["years"])}</h2><div class="chips">' + ''.join(f'<a href="{SITE}qiyam/?lang={C.code}#y={y}">{y}</a>' for y in TARAWIH_Y) + f'</div><p class="src">{E(TT["note"])}</p>'),
         'kalimat': (KL['app'], KL['app'], KL['tag'], KL['intro'],
                     '<div class="chips">' + ''.join(f'<a href="{SITE}kalimat/?lang={C.code}#s={n}">{E(C.surah(n))}</a>' for n in [1] + list(range(78, 115))) + f'</div><p class="src">{E(KL["note"])}</p>'),
     }
@@ -1300,6 +1300,10 @@ def build_app_sites(C):
                  f'<h2>{E(A["title"])}</h2><div class="chips">' + ''.join(f'<a href="../{o}/">{E(D[o][0])}</a>' for o in APP_SITES if o != k) + '</div>')
         img = APP_IMG.get(k) if os.path.exists(os.path.join(ROOT, APP_IMG.get(k, '-'))) else None
         out.append(page(C, f'{k}/index.html', f'{title} | {C.P["brand"]}', f'{lead}. {about}' if lead[-1] not in '.。।۔።' else f'{lead} {about}', name, [(name, f'{k}/')], html_, E(lead), extra_ld=ld, img=img))
+    # الرابط القديم /<لغة>/tarawih/ نُشر يوم 2027-01-02 ثم صار /qiyam/، فيبقى محوّلًا
+    old = os.path.join(ROOT, C.pre, 'tarawih/index.html')
+    if not C.ar and os.path.exists(old):
+        open(old, 'w', encoding='utf-8').write(f'<!doctype html>\n<html lang="{C.code}" dir="{C.dir}"><head><meta charset="utf-8"><title>{E(D["qiyam"][0])}</title><link rel="canonical" href="{SITE}{C.pre}qiyam/"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/{C.pre}qiyam/"></head><body><a href="/{C.pre}qiyam/">{E(D["qiyam"][0])}</a></body></html>\n')
     return out
 
 
@@ -1307,7 +1311,7 @@ def build_app_sites(C):
 # الأسماء والأوصاف من نصوص المواقع نفسها، وعنوان الصفحة وجملتها في i18n/sites.json. موقع جديد: سطر في links.json (sites) ووصفه في D ولونه في SITES_C.
 SITES_T = J('i18n/sites.json')
 # الترتيب هنا ترتيب البطاقات في الجوال (المالك 2026-12-30)؛ وفي الشاشات العريضة ترتيل والبوت متجاوران في أعلاها
-SITES_C = {'kids': '#8a63ea', 'bot': '#2f9fd8', 'salah': '#2c9a7f', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'stations': '#2b97a8', 'maani': '#c9a35a', 'basir': '#c0714a', 'makan': '#c9a35a', 'clips': '#b5566b', 'cards': '#c9a35a', 'tarawih': '#2c9a7f', 'kalimat': '#5a87bd'}
+SITES_C = {'kids': '#8a63ea', 'bot': '#2f9fd8', 'salah': '#2c9a7f', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'stations': '#2b97a8', 'maani': '#c9a35a', 'basir': '#c0714a', 'makan': '#c9a35a', 'clips': '#b5566b', 'cards': '#c9a35a', 'qiyam': '#2c9a7f', 'kalimat': '#5a87bd'}
 SITES_CSS = """<style>
 .wrap{max-width:1840px;padding-inline:clamp(16px,2.6vw,48px)}nav.crumb{display:none}h1{overflow-wrap:anywhere}
 header.top{flex-wrap:wrap}.hl{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
@@ -1599,7 +1603,7 @@ def app_names(C):
 STN_T = J('stations/strings.json')
 MAKAN_T = J('makan/strings.json')
 CLIPS_T = J('i18n/clips.json')
-NEW3 = {k: J(f'i18n/{k}.json') for k in ('cards', 'tarawih', 'kalimat')}   # بطاقات ترتيل وتراويح الحرمين وكلمات القرآن (2027-01-02)
+NEW3 = {k: J(f'i18n/{f}.json') for k, f in (('cards', 'cards'), ('qiyam', 'tarawih'), ('kalimat', 'kalimat'))}   # بطاقات ترتيل وليالي القيام (نصوصها وملفاتها في tarawih) وكلمات القرآن (2027-01-02)
 TARAWIH_Y = [x['y'] for x in J('tarawih/data.json')['y'] if x['m'] == 'nabawi']
 CLIPS = J('clips/list.json')
 CLIP_SURAHS = sorted({x['s'] for x in CLIPS})

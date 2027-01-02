@@ -1,6 +1,8 @@
 {
  "ar": {
-  "app": "تراويح الحرمين",
+  "app": "ليالي القيام",
+  "seo": "تراويح الحرمين",
+  "sub": "تلاوات ليالي القيام من المسجد الحرام والمسجد النبوي",
   "tag": "تلاوات صلاة التراويح سنة بعد سنة، بالسورة أو السنة أو الإمام",
   "intro": "اختر سنة أو سورة أو إمامًا، ثم استمع. مجاني وبلا حساب.",
   "years": "السنوات",
@@ -14,7 +16,9 @@
   "fail": "تعذّر تشغيل التلاوة"
  },
  "en": {
-  "app": "Tarawih of the Two Holy Mosques",
+  "app": "Nights of Qiyam",
+  "seo": "Tarawih of the Two Holy Mosques",
+  "sub": "Recitations from the nights of Qiyam at the Sacred Mosque in Makkah and the Prophet's Mosque",
   "tag": "Recordings of Tarawih prayers year after year, by surah, year or imam",
   "intro": "Choose a year, a surah or an imam, then listen. Free, with no account.",
   "years": "Years",
@@ -28,7 +32,9 @@
   "fail": "Could not play the recitation"
  },
  "am": {
-  "app": "የሁለቱ ቅዱሳን መስጂዶች ተራዊሕ",
+  "app": "የቂያሙ ለይል ሌሊቶች",
+  "seo": "የሁለቱ ቅዱሳን መስጂዶች ተራዊሕ",
+  "sub": "ከመካው መስጂደል ሐራም እና ከነቢዩ መስጂድ የቂያሙ ለይል ሌሊቶች ንባቦች",
   "tag": "የተራዊሕ ሰላት ንባቦች ከዓመት ዓመት፣ በሱራ፣ በዓመት ወይም በኢማም",
   "intro": "ዓመት፣ ሱራ ወይም ኢማም ይምረጡ፣ ከዚያ ያዳምጡ። ነፃ ነው፣ መለያ አያስፈልግም።",
   "years": "ዓመታት",
@@ -42,7 +48,9 @@
   "fail": "ንባቡን ማጫወት አልተቻለም"
  },
  "az": {
-  "app": "İki Müqəddəs Məscidin təravihi",
+  "app": "Qiyamul-leyl gecələri",
+  "seo": "İki Müqəddəs Məscidin təravihi",
+  "sub": "Məscidül-Həram və Məscidi-Nəbəvidən qiyamul-leyl gecələrinin tilavətləri",
   "tag": "Təravih namazının tilavətləri ilbəil: surə, il və ya imam üzrə",
   "intro": "İl, surə və ya imam seçin, sonra dinləyin. Pulsuz və hesabsız.",
   "years": "İllər",
@@ -56,7 +64,9 @@
   "fail": "Tilavəti oxutmaq mümkün olmadı"
  },
  "bg": {
-  "app": "Таравих от Двете свещени джамии",
+  "app": "Нощи на намаз",
+  "seo": "Таравих от Двете свещени джамии",
+  "sub": "Рецитации от нощните намази в Свещената джамия в Мека и Джамията на Пророка",
   "tag": "Рецитации от молитвата таравих година след година – по сура, година или имам",
   "intro": "Изберете година, сура или имам и слушайте. Безплатно и без регистрация.",
   "years": "Години",
@@ -70,7 +80,9 @@
   "fail": "Рецитацията не можа да се пусне"
  },
  "bn": {
-  "app": "দুই পবিত্র মসজিদের তারাবিহ",
+  "app": "কিয়ামুল লাইলের রাত",
+  "seo": "দুই পবিত্র মসজিদের তারাবিহ",
+  "sub": "মসজিদুল হারাম ও মসজিদে নববীর কিয়ামুল লাইলের রাতগুলোর তিলাওয়াত",
   "tag": "বছরের পর বছর তারাবিহ নামাজের তিলাওয়াত, সূরা, বছর বা ইমাম অনুযায়ী",
   "intro": "বছর, সূরা বা ইমাম বেছে নিন, তারপর শুনুন। বিনামূল্যে, কোনো অ্যাকাউন্ট লাগে না।",
   "years": "বছর",
@@ -84,7 +96,9 @@
   "fail": "তিলাওয়াত চালানো যায়নি"
  },
  "bs": {
-  "app": "Teravije iz dva časna harema",
+  "app": "Noći kijamul-lejla",
+  "seo": "Teravije iz dva časna harema",
+  "sub": "Učenja iz noći kijamul-lejla u Mesdžidul-haramu i Poslanikovoj džamiji",
   "tag": "Učenja s teravih-namaza iz godine u godinu, po suri, godini ili imamu",
   "intro": "Odaberite godinu, suru ili imama, pa slušajte. Besplatno i bez računa.",
   "years": "Godine",
@@ -98,7 +112,9 @@
   "fail": "Učenje se nije moglo pustiti"
  },
  "de": {
-  "app": "Tarawih der beiden Heiligen Moscheen",
+  "app": "Nächte des Qiyam",
+  "seo": "Tarawih der beiden Heiligen Moscheen",
+  "sub": "Rezitationen aus den Nächten des Qiyam in der Heiligen Moschee in Mekka und der Prophetenmoschee",
   "tag": "Rezitationen der Tarawih-Gebete Jahr für Jahr, nach Sure, Jahr oder Imam",
   "intro": "Wählen Sie ein Jahr, eine Sure oder einen Imam und hören Sie zu. Kostenlos und ohne Konto.",
   "years": "Jahre",
@@ -112,7 +128,9 @@
   "fail": "Die Rezitation konnte nicht abgespielt werden"
  },
  "el": {
-  "app": "Ταραουίχ των Δύο Ιερών Τεμενών",
+  "app": "Νύχτες Κιγιάμ",
+  "seo": "Ταραουίχ των Δύο Ιερών Τεμενών",
+  "sub": "Απαγγελίες από τις νύχτες του Κιγιάμ στο Ιερό Τέμενος της Μέκκας και στο Τέμενος του Προφήτη",
   "tag": "Απαγγελίες των προσευχών ταραουίχ χρόνο με τον χρόνο, ανά σούρα, έτος ή ιμάμη",
   "intro": "Επιλέξτε έτος, σούρα ή ιμάμη και ακούστε. Δωρεάν και χωρίς λογαριασμό.",
   "years": "Έτη",
@@ -126,7 +144,9 @@
   "fail": "Δεν ήταν δυνατή η αναπαραγωγή της απαγγελίας"
  },
  "es": {
-  "app": "Tarawih de las Dos Mezquitas Sagradas",
+  "app": "Noches de Qiyam",
+  "seo": "Tarawih de las Dos Mezquitas Sagradas",
+  "sub": "Recitaciones de las noches de Qiyam en la Mezquita Sagrada de La Meca y la Mezquita del Profeta",
   "tag": "Recitaciones de la oración de tarawih año tras año, por sura, año o imán",
   "intro": "Elige un año, una sura o un imán y escucha. Gratis y sin cuenta.",
   "years": "Años",
@@ -140,7 +160,9 @@
   "fail": "No se pudo reproducir la recitación"
  },
  "fa": {
-  "app": "تراویح حرمین",
+  "app": "شب‌های قیام‌اللیل",
+  "seo": "تراویح حرمین",
+  "sub": "تلاوت‌های شب‌های قیام‌اللیل از مسجدالحرام و مسجدالنبی",
   "tag": "تلاوت‌های نماز تراویح سال به سال، بر اساس سوره، سال یا امام",
   "intro": "سال، سوره یا امام را انتخاب کنید و گوش دهید. رایگان و بدون حساب کاربری.",
   "years": "سال‌ها",
@@ -154,7 +176,9 @@
   "fail": "پخش تلاوت ممکن نشد"
  },
  "fr": {
-  "app": "Tarawih des Deux Saintes Mosquées",
+  "app": "Nuits de Qiyam",
+  "seo": "Tarawih des Deux Saintes Mosquées",
+  "sub": "Récitations des nuits de Qiyam à la Mosquée sacrée de La Mecque et à la Mosquée du Prophète",
   "tag": "Récitations de la prière de tarawih année après année, par sourate, année ou imam",
   "intro": "Choisissez une année, une sourate ou un imam, puis écoutez. Gratuit et sans compte.",
   "years": "Années",
@@ -168,7 +192,9 @@
   "fail": "Impossible de lire la récitation"
  },
  "ha": {
-  "app": "Tarawihin Masallatai Biyu Masu Alfarma",
+  "app": "Dararen Ƙiyamul Laili",
+  "seo": "Tarawihin Masallatai Biyu Masu Alfarma",
+  "sub": "Karatun dararen Ƙiyamul Laili daga Masallacin Harami na Makka da Masallacin Annabi",
   "tag": "Karatuttukan sallar Tarawihi shekara bayan shekara, bisa sura, shekara ko limami",
   "intro": "Zaɓi shekara, sura ko limami, sannan ka saurara. Kyauta ne, ba tare da asusu ba.",
   "years": "Shekaru",
@@ -182,7 +208,9 @@
   "fail": "An kasa kunna karatun"
  },
  "he": {
-  "app": "תראוויח משני המסגדים הקדושים",
+  "app": "לילות הקיאם",
+  "seo": "תראוויח משני המסגדים הקדושים",
+  "sub": "קריאות מלילות הקיאם במסגד הקדוש במכה ובמסגד הנביא",
   "tag": "קריאות מתפילת התראוויח שנה אחר שנה, לפי סורה, שנה או אימאם",
   "intro": "בחרו שנה, סורה או אימאם והאזינו. חינם וללא חשבון.",
   "years": "שנים",
@@ -196,7 +224,9 @@
   "fail": "לא ניתן להשמיע את הקריאה"
  },
  "hi": {
-  "app": "हरमैन की तरावीह",
+  "app": "क़ियामुल्लैल की रातें",
+  "seo": "हरमैन की तरावीह",
+  "sub": "मस्जिद-ए-हराम और मस्जिद-ए-नबवी से क़ियामुल्लैल की रातों की तिलावतें",
   "tag": "साल-दर-साल तरावीह की नमाज़ की तिलावतें, सूरह, साल या इमाम के अनुसार",
   "intro": "साल, सूरह या इमाम चुनें, फिर सुनें। मुफ़्त, बिना किसी खाते के।",
   "years": "साल",
@@ -210,7 +240,9 @@
   "fail": "तिलावत नहीं चल सकी"
  },
  "hr": {
-  "app": "Teravije iz dviju svetih džamija",
+  "app": "Noći kijamul-lejla",
+  "seo": "Teravije iz dviju svetih džamija",
+  "sub": "Učenja iz noći kijamul-lejla u Svetoj džamiji u Meki i Poslanikovoj džamiji",
   "tag": "Učenja s teravih-namaza iz godine u godinu, po suri, godini ili imamu",
   "intro": "Odaberite godinu, suru ili imama, pa slušajte. Besplatno i bez računa.",
   "years": "Godine",
@@ -224,7 +256,9 @@
   "fail": "Učenje se nije moglo pokrenuti"
  },
  "id": {
-  "app": "Tarawih Dua Masjid Suci",
+  "app": "Malam Qiyamul Lail",
+  "seo": "Tarawih Dua Masjid Suci",
+  "sub": "Tilawah malam-malam qiyamul lail dari Masjidil Haram dan Masjid Nabawi",
   "tag": "Tilawah salat Tarawih dari tahun ke tahun, menurut surah, tahun, atau imam",
   "intro": "Pilih tahun, surah, atau imam, lalu dengarkan. Gratis dan tanpa akun.",
   "years": "Tahun",
@@ -238,7 +272,9 @@
   "fail": "Tilawah gagal diputar"
  },
  "it": {
-  "app": "Tarawih delle Due Sacre Moschee",
+  "app": "Notti di Qiyam",
+  "seo": "Tarawih delle Due Sacre Moschee",
+  "sub": "Recitazioni delle notti di Qiyam dalla Sacra Moschea della Mecca e dalla Moschea del Profeta",
   "tag": "Recitazioni della preghiera di tarawih anno dopo anno, per sura, anno o imam",
   "intro": "Scegli un anno, una sura o un imam, poi ascolta. Gratis e senza account.",
   "years": "Anni",
@@ -252,7 +288,9 @@
   "fail": "Impossibile riprodurre la recitazione"
  },
  "ja": {
-  "app": "二聖モスクのタラーウィーフ",
+  "app": "キヤームの夜",
+  "seo": "二聖モスクのタラーウィーフ",
+  "sub": "マッカの聖モスクと預言者モスクにおけるキヤームの夜の読誦",
   "tag": "タラーウィーフ礼拝の読誦を年ごとに、スーラ・年・イマームから",
   "intro": "年、スーラ、イマームのいずれかを選んで聴いてください。無料、アカウント不要。",
   "years": "年",
@@ -266,7 +304,9 @@
   "fail": "読誦を再生できませんでした"
  },
  "kk": {
-  "app": "Екі қасиетті мешіттің тарауихы",
+  "app": "Намаз түндері",
+  "seo": "Екі қасиетті мешіттің тарауихы",
+  "sub": "Мәсжид әл-Харам мен Пайғамбар мешітіндегі түнгі намаздардың қирағаттары",
   "tag": "Жылдар бойғы тарауих намазының қирағаттары: сүре, жыл немесе имам бойынша",
   "intro": "Жылды, сүрені немесе имамды таңдап, тыңдаңыз. Тегін әрі тіркелусіз.",
   "years": "Жылдар",
@@ -280,7 +320,9 @@
   "fail": "Қирағатты ойнату мүмкін болмады"
  },
  "ko": {
-  "app": "양대 성원의 타라위",
+  "app": "끼얌의 밤",
+  "seo": "양대 성원의 타라위",
+  "sub": "메카 성원과 예언자 성원의 끼얌의 밤 꾸란 낭송",
   "tag": "해마다의 타라위 예배 낭송을 수라, 연도, 이맘별로",
   "intro": "연도, 수라 또는 이맘을 고른 뒤 들으세요. 무료이며 계정이 필요 없습니다.",
   "years": "연도",
@@ -294,7 +336,9 @@
   "fail": "낭송을 재생하지 못했습니다"
  },
  "mk": {
-  "app": "Теравија од двете свети џамии",
+  "app": "Ноќи на намаз",
+  "seo": "Теравија од двете свети џамии",
+  "sub": "Учења од ноќните намази во Светата џамија во Мека и Пророковата џамија",
   "tag": "Учења од теравија-намазот од година во година, по сура, година или имам",
   "intro": "Изберете година, сура или имам, па слушајте. Бесплатно и без сметка.",
   "years": "Години",
@@ -308,7 +352,9 @@
   "fail": "Учењето не можеше да се пушти"
  },
  "ml": {
-  "app": "ഇരു ഹറമുകളിലെ തറാവീഹ്",
+  "app": "ഖിയാമുല്ലൈൽ രാവുകൾ",
+  "seo": "ഇരു ഹറമുകളിലെ തറാവീഹ്",
+  "sub": "മസ്ജിദുൽ ഹറാമിലെയും മസ്ജിദുന്നബവിയിലെയും ഖിയാമുല്ലൈൽ രാവുകളിലെ പാരായണങ്ങൾ",
   "tag": "വർഷംതോറുമുള്ള തറാവീഹ് നമസ്കാരത്തിലെ പാരായണങ്ങൾ, സൂറ, വർഷം, ഇമാം എന്നിവയനുസരിച്ച്",
   "intro": "വർഷമോ സൂറയോ ഇമാമിനെയോ തിരഞ്ഞെടുത്ത് കേൾക്കുക. സൗജന്യം, അക്കൗണ്ട് വേണ്ട.",
   "years": "വർഷങ്ങൾ",
@@ -322,7 +368,9 @@
   "fail": "പാരായണം പ്ലേ ചെയ്യാനായില്ല"
  },
  "ms": {
-  "app": "Tarawih Dua Masjid Suci",
+  "app": "Malam Qiamullail",
+  "seo": "Tarawih Dua Masjid Suci",
+  "sub": "Bacaan malam-malam qiamullail dari Masjidil Haram dan Masjid Nabawi",
   "tag": "Bacaan solat Tarawih dari tahun ke tahun, mengikut surah, tahun atau imam",
   "intro": "Pilih tahun, surah atau imam, kemudian dengar. Percuma dan tanpa akaun.",
   "years": "Tahun",
@@ -336,7 +384,9 @@
   "fail": "Bacaan tidak dapat dimainkan"
  },
  "nl": {
-  "app": "Tarawih van de Twee Heilige Moskeeën",
+  "app": "Nachten van Qiyam",
+  "seo": "Tarawih van de Twee Heilige Moskeeën",
+  "sub": "Recitaties uit de nachten van Qiyam in de Heilige Moskee in Mekka en de Moskee van de Profeet",
   "tag": "Recitaties van het tarawih-gebed, jaar na jaar, per soera, jaar of imam",
   "intro": "Kies een jaar, een soera of een imam en luister. Gratis en zonder account.",
   "years": "Jaren",
@@ -350,7 +400,9 @@
   "fail": "De recitatie kon niet worden afgespeeld"
  },
  "ps": {
-  "app": "د حرمینو تراویح",
+  "app": "د قیام اللیل شپې",
+  "seo": "د حرمینو تراویح",
+  "sub": "له مسجد الحرام او مسجد نبوي څخه د قیام اللیل د شپو تلاوتونه",
   "tag": "د تراویح د لمانځه تلاوتونه کال په کال، د سورت، کال یا امام له مخې",
   "intro": "کال، سورت یا امام وټاکئ، بیا یې واورئ. وړیا او پرته له حساب.",
   "years": "کلونه",
@@ -364,7 +416,9 @@
   "fail": "تلاوت ونه غږول شو"
  },
  "pt": {
-  "app": "Tarawih das Duas Mesquitas Sagradas",
+  "app": "Noites de Qiyam",
+  "seo": "Tarawih das Duas Mesquitas Sagradas",
+  "sub": "Recitações das noites de Qiyam na Mesquita Sagrada de Meca e na Mesquita do Profeta",
   "tag": "Recitações da oração de tarawih ano após ano, por surata, ano ou imame",
   "intro": "Escolha um ano, uma surata ou um imame e ouça. Grátis e sem conta.",
   "years": "Anos",
@@ -378,7 +432,9 @@
   "fail": "Não foi possível reproduzir a recitação"
  },
  "ro": {
-  "app": "Tarawih din cele Două Moschei Sfinte",
+  "app": "Nopțile de Qiyam",
+  "seo": "Tarawih din cele Două Moschei Sfinte",
+  "sub": "Recitări din nopțile de Qiyam de la Moscheea Sfântă din Mecca și Moscheea Profetului",
   "tag": "Recitări din rugăciunea tarawih an după an, după sură, an sau imam",
   "intro": "Alege un an, o sură sau un imam, apoi ascultă. Gratuit și fără cont.",
   "years": "Ani",
@@ -392,7 +448,9 @@
   "fail": "Recitarea nu a putut fi redată"
  },
  "ru": {
-  "app": "Таравих двух Священных мечетей",
+  "app": "Ночи намаза",
+  "seo": "Таравих двух Священных мечетей",
+  "sub": "Чтение Корана в ночных намазах в Заповедной мечети в Мекке и Мечети Пророка",
   "tag": "Записи чтения в намазе таравих год за годом: по суре, году или имаму",
   "intro": "Выберите год, суру или имама и слушайте. Бесплатно и без регистрации.",
   "years": "Годы",
@@ -406,7 +464,9 @@
   "fail": "Не удалось воспроизвести чтение"
  },
  "so": {
-  "app": "Taraawiixda Labada Xaram",
+  "app": "Habeennada Qiyaamul-leyl",
+  "seo": "Taraawiixda Labada Xaram",
+  "sub": "Akhrisyada habeennada qiyaamul-leyl ee Masjidka Xaramka iyo Masjidka Nabiga",
   "tag": "Tilaawooyinka salaadda taraawiixda sannadba sannad, suurad, sannad ama imaam ahaan",
   "intro": "Dooro sannad, suurad ama imaam, kadibna dhageyso. Waa bilaash, akoonna uma baahna.",
   "years": "Sannadaha",
@@ -420,7 +480,9 @@
   "fail": "Tilaawada lama daarin karin"
  },
  "sq": {
-  "app": "Teravitë e dy Xhamive të Shenjta",
+  "app": "Netët e kijamul-lejlit",
+  "seo": "Teravitë e dy Xhamive të Shenjta",
+  "sub": "Recitime nga netët e kijamul-lejlit në Xhaminë e Shenjtë në Mekë dhe në Xhaminë e Pejgamberit",
   "tag": "Recitime nga namazi i teravive vit pas viti, sipas sures, vitit ose imamit",
   "intro": "Zgjidhni një vit, një sure ose një imam, pastaj dëgjoni. Falas dhe pa llogari.",
   "years": "Vitet",
@@ -434,7 +496,9 @@
   "fail": "Recitimi nuk u luajt"
  },
  "sr": {
-  "app": "Теравија из две свете џамије",
+  "app": "Ноћи кијамул-лејла",
+  "seo": "Теравија из две свете џамије",
+  "sub": "Учења из ноћи кијамул-лејла у Светој џамији у Меки и Посланиковој џамији",
   "tag": "Учења са теравија-намаза из године у годину, по сури, години или имаму",
   "intro": "Изаберите годину, суру или имама, па слушајте. Бесплатно и без налога.",
   "years": "Године",
@@ -448,7 +512,9 @@
   "fail": "Учење није могло да се пусти"
  },
  "sv": {
-  "app": "Tarawih från de två heliga moskéerna",
+  "app": "Qiyam-nätter",
+  "seo": "Tarawih från de två heliga moskéerna",
+  "sub": "Recitationer från qiyam-nätterna i Den heliga moskén i Mecka och Profetens moské",
   "tag": "Recitationer från tarawih-bönen år efter år, per sura, år eller imam",
   "intro": "Välj ett år, en sura eller en imam och lyssna. Gratis och utan konto.",
   "years": "År",
@@ -462,7 +528,9 @@
   "fail": "Recitationen kunde inte spelas upp"
  },
  "sw": {
-  "app": "Tarawehe za Misikiti Miwili Mitakatifu",
+  "app": "Nyusiku za Qiyamul Layl",
+  "seo": "Tarawehe za Misikiti Miwili Mitakatifu",
+  "sub": "Visomo vya nyusiku za Qiyamul Layl kutoka Msikiti Mtakatifu wa Makka na Msikiti wa Mtume",
   "tag": "Visomo vya sala ya Tarawehe mwaka baada ya mwaka, kwa sura, mwaka au imamu",
   "intro": "Chagua mwaka, sura au imamu, kisha usikilize. Ni bure na bila akaunti.",
   "years": "Miaka",
@@ -476,7 +544,9 @@
   "fail": "Usomaji haukuweza kuchezwa"
  },
  "ta": {
-  "app": "இரு புனிதப் பள்ளிவாசல்களின் தராவீஹ்",
+  "app": "கியாமுல் லைல் இரவுகள்",
+  "seo": "இரு புனிதப் பள்ளிவாசல்களின் தராவீஹ்",
+  "sub": "மஸ்ஜிதுல் ஹராம், மஸ்ஜிதுந் நபவி ஆகியவற்றின் கியாமுல் லைல் இரவுகளின் ஓதல்கள்",
   "tag": "ஆண்டுதோறும் தராவீஹ் தொழுகையின் ஓதல்கள், சூரா, ஆண்டு அல்லது இமாம் வாரியாக",
   "intro": "ஆண்டு, சூரா அல்லது இமாமைத் தேர்ந்தெடுத்துக் கேளுங்கள். இலவசம், கணக்கு தேவையில்லை.",
   "years": "ஆண்டுகள்",
@@ -490,7 +560,9 @@
   "fail": "ஓதலை இயக்க முடியவில்லை"
  },
  "te": {
-  "app": "రెండు పవిత్ర మస్జిదుల తరావీహ్",
+  "app": "ఖియాముల్ లైల్ రాత్రులు",
+  "seo": "రెండు పవిత్ర మస్జిదుల తరావీహ్",
+  "sub": "మస్జిదుల్ హరామ్, మస్జిదె నబవీలలోని ఖియాముల్ లైల్ రాత్రుల పారాయణాలు",
   "tag": "ఏటేటా తరావీహ్ నమాజు పారాయణాలు, సూరా, సంవత్సరం లేదా ఇమామ్ వారీగా",
   "intro": "సంవత్సరం, సూరా లేదా ఇమామ్‌ను ఎంచుకొని వినండి. ఉచితం, ఖాతా అవసరం లేదు.",
   "years": "సంవత్సరాలు",
@@ -504,7 +576,9 @@
   "fail": "పారాయణం ప్లే కాలేదు"
  },
  "th": {
-  "app": "ตะรอวีห์สองมัสยิดอันศักดิ์สิทธิ์",
+  "app": "ค่ำคืนกิยามุลลัยล์",
+  "seo": "ตะรอวีห์สองมัสยิดอันศักดิ์สิทธิ์",
+  "sub": "การอ่านอัลกุรอานในค่ำคืนกิยามุลลัยล์จากมัสยิดอัลฮะรอมและมัสยิดนบี",
   "tag": "เสียงอ่านจากละหมาดตะรอวีห์ปีแล้วปีเล่า ตามซูเราะฮ์ ปี หรืออิหม่าม",
   "intro": "เลือกปี ซูเราะฮ์ หรืออิหม่าม แล้วฟัง ฟรี ไม่ต้องมีบัญชี",
   "years": "ปี",
@@ -518,7 +592,9 @@
   "fail": "เล่นเสียงอ่านไม่ได้"
  },
  "tl": {
-  "app": "Tarawih ng Dalawang Banal na Masjid",
+  "app": "Mga Gabi ng Qiyam",
+  "seo": "Tarawih ng Dalawang Banal na Masjid",
+  "sub": "Mga pagbigkas sa mga gabi ng qiyam mula sa Banal na Masjid sa Makkah at Masjid an-Nabawi",
   "tag": "Mga pagbigkas sa salah na Tarawih taon-taon, ayon sa surah, taon o imam",
   "intro": "Pumili ng taon, surah o imam, saka makinig. Libre at walang account.",
   "years": "Mga taon",
@@ -532,7 +608,9 @@
   "fail": "Hindi ma-play ang pagbigkas"
  },
  "tr": {
-  "app": "Haremeyn Teravihleri",
+  "app": "Kıyamü'l-Leyl Geceleri",
+  "seo": "Haremeyn Teravihleri",
+  "sub": "Mescid-i Haram ve Mescid-i Nebevî'den kıyamü'l-leyl gecelerinin tilavetleri",
   "tag": "Yıl yıl teravih namazı tilavetleri; sureye, yıla veya imama göre",
   "intro": "Yıl, sure veya imam seçin, ardından dinleyin. Ücretsiz, hesap gerekmez.",
   "years": "Yıllar",
@@ -546,7 +624,9 @@
   "fail": "Tilavet çalınamadı"
  },
  "uk": {
-  "app": "Таравіх двох Священних мечетей",
+  "app": "Ночі намазу",
+  "seo": "Таравіх двох Священних мечетей",
+  "sub": "Читання Корану в нічних намазах у Заповідній мечеті в Мецці та Мечеті Пророка",
   "tag": "Записи читання в намазі таравіх рік за роком: за сурою, роком або імамом",
   "intro": "Виберіть рік, суру або імама і слухайте. Безкоштовно і без реєстрації.",
   "years": "Роки",
@@ -560,7 +640,9 @@
   "fail": "Не вдалося відтворити читання"
  },
  "ur": {
-  "app": "حرمین کی تراویح",
+  "app": "قیام اللیل کی راتیں",
+  "seo": "حرمین کی تراویح",
+  "sub": "مسجدِ حرام اور مسجدِ نبوی سے قیام اللیل کی راتوں کی تلاوتیں",
   "tag": "سال بہ سال نمازِ تراویح کی تلاوتیں، سورت، سال یا امام کے لحاظ سے",
   "intro": "سال، سورت یا امام منتخب کریں، پھر سنیں۔ مفت، اکاؤنٹ کے بغیر۔",
   "years": "سال",
@@ -574,7 +656,9 @@
   "fail": "تلاوت نہیں چل سکی"
  },
  "uz": {
-  "app": "Ikki Haram tarovehlari",
+  "app": "Qiyomul-layl kechalari",
+  "seo": "Ikki Haram tarovehlari",
+  "sub": "Masjidul Harom va Masjidi Nabaviydan qiyomul-layl kechalari tilovatlari",
   "tag": "Yildan yilga taroveh namozi tilovatlari: sura, yil yoki imom boʻyicha",
   "intro": "Yil, sura yoki imomni tanlang, soʻng tinglang. Bepul, hisob ochish shart emas.",
   "years": "Yillar",
@@ -588,7 +672,9 @@
   "fail": "Tilovatni ijro etib boʻlmadi"
  },
  "vi": {
-  "app": "Tarawih tại Hai Thánh Đường Linh Thiêng",
+  "app": "Những đêm Qiyam",
+  "seo": "Tarawih tại Hai Thánh Đường Linh Thiêng",
+  "sub": "Các bài xướng đọc trong những đêm Qiyam tại Thánh đường Haram ở Makkah và Thánh đường Nabawi",
   "tag": "Các bài xướng đọc trong lễ nguyện Tarawih qua từng năm, theo chương, năm hoặc imam",
   "intro": "Chọn năm, chương hoặc imam rồi lắng nghe. Miễn phí và không cần tài khoản.",
   "years": "Năm",
@@ -602,7 +688,9 @@
   "fail": "Không phát được bài xướng đọc"
  },
  "zh": {
-  "app": "两圣寺台拉威哈拜",
+  "app": "拜功之夜",
+  "seo": "两圣寺台拉威哈拜",
+  "sub": "麦加禁寺与先知寺夜间礼拜的诵读",
   "tag": "历年台拉威哈拜诵读，可按章、年份或伊玛目查找",
   "intro": "选择年份、章或伊玛目，然后收听。免费，无需账号。",
   "years": "年份",

@@ -1,4 +1,4 @@
-/* «تراويح الحرمين» (2027-01-02): السنوات والسور والأئمة، ومشغّل واحد. البيانات من tarawih/data.json (يبنيه build.py من data/v1).
+/* «ليالي القيام» trtel.vip/qiyam، وكان اسمه «تراويح الحرمين» (2027-01-02): السنوات والسور والأئمة، ومشغّل واحد. البيانات من tarawih/data.json (يبنيه build.py من data/v1).
    الصوت بالطلب من مصادر الملفات بالترتيب (b)، ولا يُحمَّل شيء قبل الضغط. */
 (function () {
   'use strict';
@@ -37,7 +37,7 @@
       if (tab === 'years') { const g = {}; D.y.forEach(y => (g[y.m] = g[y.m] || []).push(y)); b = Object.keys(g).map(m => `<h2 class="yh">${esc(T(m))}</h2><div class="ys">${g[m].map(y => { const l = yimams(y); return `<a href="#y=${y.i}"><b>${esc(yr(y))}</b><small>${l.length ? esc(names(l)) : ''}</small></a>`; }).join('')}</div>`).join(''); }
       else if (tab === 'surahs') b = `<p class="mut">${esc(T('pickSurah'))}</p><div class="ss">${L().s.map((s, i) => `<a href="#s=${i + 1}"><small>${n(i + 1)}</small><span>${esc(s)}</span></a>`).join('')}</div>`;
       else b = `<input type="search" id="q" placeholder="${esc(T('search'))}" aria-label="${esc(T('search'))}" autocomplete="off"><div class="is">${byImam().map(x => { const y = [...x.y].sort(); return `<a href="#i=${encodeURIComponent(D.im[x.i])}" data-n="${esc(plain(im(x.i) + ' ' + D.im[x.i]))}"><b>${esc(im(x.i))}</b><small><bdi>${n(y[0])}${y.length > 1 ? '-' + n(y[y.length - 1]) : ''}</bdi></small></a>`; }).join('')}</div><p class="mut">${esc(T('note'))}</p>`;
-      h = Kit.head(esc(T('app'))) + `<main><p class="lead">${esc(T('intro'))}</p>${tabs}${b}</main>`;
+      h = Kit.head(esc(T('app'))) + `<main><p class="lead sub">${esc(T('sub'))}</p><p class="lead">${esc(T('intro'))}</p>${tabs}${b}</main>`;
     }
     $('#app').innerHTML = h + Kit.foot();
   }
@@ -49,7 +49,7 @@
   function play(k, list) {
     const x = find(k); if (!x) return; const l = list || (Q ? Q.l : [k]);
     Q = { k, x, l, b: 0, on: true, seek: 0 }; bar(); load(); marks();
-    if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: surah(x.r[0]), artist: names(x.r[4]), album: yrT(x.y), artwork: [{ src: '/tarawih/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+    if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: surah(x.r[0]), artist: names(x.r[4]), album: yrT(x.y), artwork: [{ src: '/qiyam/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
   }
   function load() { clearTimeout(load.t); au.src = src(Q.x, Q.b); if (Q.seek) au.currentTime = Q.seek; Q.on = true; const p = au.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError') { Q.on = false; paint(); } }); load.t = setTimeout(() => { if (Q && Q.on && au.readyState < 3) fail(); }, 12000); paint(); }
   function fail() { if (!Q) return; clearTimeout(load.t); Q.seek = au.currentTime || Q.seek; if (Q.b + 1 < D.b.length) { Q.b++; return load(); } Q.on = false; Q.bad = true; au.pause(); paint(); }
@@ -87,5 +87,5 @@
       if ('mediaSession' in navigator) try { const a = (k, f) => navigator.mediaSession.setActionHandler(k, f); a('play', toggle); a('pause', toggle); a('nexttrack', () => Q && step(1)); a('previoustrack', () => Q && step(-1)); a('seekto', x => { au.currentTime = x.seekTime; }); } catch (e) {}
     }
     view(); if (again && Q) { bar(); paint(); }
-  });
+  }, { at: 'qiyam' });
 })();
