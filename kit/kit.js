@@ -33,7 +33,7 @@
       K.id = id; K.opt = opt;
       const load = async l => { K.L = await json(`/${id}/i18n/${l}.json`); K.lang = l; K.num = new Intl.NumberFormat([l === 'ar' ? 'ar-u-nu-latn' : l === 'tl' ? 'fil' : l, 'en'], { useGrouping: false }); const h = document.documentElement; h.lang = l; h.dir = RTL.includes(l) ? 'rtl' : 'ltr'; if (!BOT) document.title = K.L.t.app; };
       document.addEventListener('change', async e => { if (e.target.id !== 'k-lang') return; const l = e.target.value; try { await load(l); } catch (x) { e.target.value = K.lang; return; } K.set('lang', l); if (K.q.has('lang')) { K.q.delete('lang'); history.replaceState(null, '', location.pathname + (K.q + '' ? '?' + K.q : '') + location.hash); } draw(true); });
-      document.addEventListener('click', e => { if (!e.target.closest('#k-theme')) return; const t = Object.keys(THEMES), h = document.documentElement, n = t[(t.indexOf(h.dataset.theme) + 1) % 4]; K.set('theme', n); h.dataset.theme = n; paint(); });
+      document.addEventListener('click', e => { if (!e.target.closest('#k-theme')) return; const t = Object.keys(THEMES), h = document.documentElement, n = t[(t.indexOf(h.dataset.theme) + 1) % 4]; h.dataset.theme = n; paint(); K.set('theme', n); });
       paint();
       try { await load(opt.ar ? 'ar' : pick()); await draw(); } catch (e) {
         console.error(e); const ar = pick() === 'ar';
@@ -42,7 +42,8 @@
       if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(`/${id}/sw.js`, { scope: `/${id}/` }).catch(() => {});
     } };
   const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);
-  const paint = () => { const m = $('meta[name=theme-color]'); if (m) m.content = THEMES[document.documentElement.dataset.theme] || THEMES.paper; };
+  /* عنصر جديد بدل تعديل القديم: لون شريط الجوال كان يتأخر ثواني عند تغيير المظهر في أندرويد (ملاحظة المالك 2027-01-02) */
+  const paint = () => { const m = $('meta[name=theme-color]'), n = document.createElement('meta'); n.name = 'theme-color'; n.content = THEMES[document.documentElement.dataset.theme] || THEMES.paper; if (m) m.replaceWith(n); else document.head.append(n); };
   const code = l => { l = String(l || '').toLowerCase().split('-')[0]; return { iw: 'he', in: 'id', fil: 'tl' }[l] || l; };
   function pick() {   // الرابط، ثم اختيار الزائر، ثم لغة الموقع الرئيسي، ثم لغة المتصفح. ومحركات البحث ترى العربية، ولكل لغة صفحتها التعريفية
     let site; try { site = localStorage.getItem('lang'); } catch (e) {}

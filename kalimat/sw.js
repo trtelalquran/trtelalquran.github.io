@@ -1,7 +1,7 @@
 /* عامل خدمة «كلمات القرآن» (2027-01-02)، نطاقه /kalimat/ وحده. الشبكة أولًا، والمحفوظ عند الانقطاع أو بعد 4 ثوانٍ. الصوت لا يمر من هنا.
    اسم المخزن بلا البادئة trtel- لأن عامل الموقع ينظّف ما يبدأ بها. */
-const RUN = 'kalimat-v1';
-const CORE = ["/kalimat/", "/fonts/fonts.css?v=20261220", "/kit/kit.css?v=1", "/kalimat/app.css?v=1", "/kit/kit.js?v=1", "/kalimat/app.js?v=1", "/kalimat/icon-192.png", "/mushaf/meta.json", "/app/audio-sources.json"];
+const RUN = 'kalimat-v2';
+const CORE = ["/kalimat/", "/fonts/fonts.css?v=20261220", "/kit/kit.css?v=1", "/kalimat/app.css?v=1", "/kit/kit.js?v=2", "/kalimat/app.js?v=1", "/kalimat/icon-192.png", "/mushaf/meta.json", "/app/audio-sources.json"];
 self.addEventListener('install', e => e.waitUntil(caches.open(RUN).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('kalimat-v') && k !== RUN).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

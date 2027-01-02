@@ -1,4 +1,4 @@
-/* رسم بطاقات ترتيل (2027-01-02): الخلفيات مرسومة بالكود كلها، فلا صور ولا حقوق. العرض 1080 دائمًا.
+/* رسم بطاقات ترتيل (2027-01-02): 12 خلفية مرسومة بالكود، و10 صور طبيعة من مواد المونتاج المعتمدة في img/ (تُحمَّل الصورة عند اختيارها فقط). العرض 1080 دائمًا.
    الآية بالرسم العثماني وخط مجمع الملك فهد كما في المصحف، ومعناها حرفيًا من مصدره. */
 (function () {
   'use strict';
@@ -29,6 +29,13 @@
     { id: 'white', ink: '#15202b', acc: '#8a6a1f', mut: '#5b6672', bg(x, H) { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); frame(x, H, 40, 'rgba(138,106,31,.45)', 2, 0); } },
     { id: 'black', ...LIGHT, acc: '#d8d8d8', bg(x, H) { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); } },
   ];
+  /* الصور: {الاسم: موضع القص الرأسي في المقاس المربع}. فوقها تعتيم يكفي لقراءة النص الأبيض */
+  const PICS = { hilal: .5, minaret: .35, ghurub: .5, suhub: .5, jabal: .75, wadi: .5, shallal: .3, dabab: .7, ghaba: .5, mawj: .4 }, pic = {}, FIRST = LOOKS.length;
+  Object.entries(PICS).forEach(([id, f]) => LOOKS.push({ id, ...LIGHT, pic: 1, mut: 'rgba(255,255,255,.92)', bg(x, H) { x.drawImage(pic[id], 0, -(1920 - H) * f); x.fillStyle = 'rgba(8,14,24,.4)'; x.fillRect(0, 0, W, H); shade(x, H, .34); } }));
+  const load = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `/cards/img/${n}.webp?v=1`; });
+  const ready = async n => { const k = LOOKS[n]; if (k.pic && !pic[k.id]) pic[k.id] = await load(k.id); };
+  /* مصغرات الأشكال: المرسومة تُرسم، والصور من ملف واحد صغير */
+  function thumbs(list) { list.slice(0, FIRST).forEach((c, i) => { const x = c.getContext('2d'); x.scale(c.width / W, c.width / W); LOOKS[i].bg(x, 1440); }); load('thumbs').then(t => list.slice(FIRST).forEach((c, i) => c.getContext('2d').drawImage(t, i * 108, 0, 108, 144, 0, 0, c.width, c.height))).catch(() => {}); }
   function rr2(x, m, H) { const r = 16, w = W - 2 * m, h = H - 2 * m; x.moveTo(m + r, m); x.arcTo(m + w, m, m + w, m + h, r); x.arcTo(m + w, m + h, m, m + h, r); x.arcTo(m, m + h, m, m, r); x.arcTo(m, m, m + w, m, r); x.closePath(); }
 
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -86,5 +93,5 @@
     x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText(t, X, cy); x.restore();
   }
   async function fonts(text, mean) { await Promise.all([document.fonts.load(hafs(60), text || 'بسم'), document.fonts.load(body(32), mean || 'معنى'), document.fonts.load(body(32, 600), 'سورة')]).catch(() => {}); }
-  window.Cards = { W, LOOKS, card, footer, fonts, canvas };
+  window.Cards = { W, LOOKS, card, footer, fonts, canvas, ready, thumbs };
 })();

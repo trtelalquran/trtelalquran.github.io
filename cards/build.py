@@ -7,7 +7,7 @@ from build_kit import J, LANGS, texts, save, mean, surahs, AR_REC, EN_REC
 HZ = 'i18n/hifz.json'
 REUSE = {'pick': ('i18n/src', 't.ayat', 'الآيات'), 'famous': ('ayat/i18n.json', 'nav'), 'surah': (HZ, 'surah'), 'from': (HZ, 'from_a'), 'to': (HZ, 'to_a'), 'reciter': (HZ, 'reciter'),
          'image': ('salah/content', 'ui.share_image'), 'share': ('i18n/clips.json', 'share'), 'save': (HZ, 'save'), 'cancel': (HZ, 'cancel'), 'close': (HZ, 'close'), 'err': (HZ, 'net'), 'retry': (HZ, 'retry'),
-         'home': (HZ, 'home'), 'lang': (HZ, 'language'), 'theme': (HZ, 'theme'), 'back': (HZ, 'back')}
+         'all': ('salah/content', 'ui.see_all'), 'home': (HZ, 'home'), 'lang': (HZ, 'language'), 'theme': (HZ, 'theme'), 'back': (HZ, 'back')}
 A, N, D = J('ayat/list.json')['items'], J('ayat/i18n.json'), J('i18n/dates.json')
 R = {i['slug']: i['r'][0] for i in A if len(i['r']) == 1}
 LONG = {'al-mulk', 'as-sajdah', 'ayat-al-dayn', 'ayatay-al-mawarith', 'khawatim-al-imran'}   # أطول من بطاقة واحدة
