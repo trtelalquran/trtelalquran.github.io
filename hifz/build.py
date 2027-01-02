@@ -7,6 +7,8 @@ J = lambda p: json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
 T = J('i18n/hifz.json')
 # معاني الآيات لغير العربية: ترجمة اللغة المعتمدة في quran-tr/select.json واسمها من فهرسه (والإصدار تقرؤه الصفحة وقت العرض)
 Q = os.path.join(os.path.dirname(ROOT), 'quran-tr')
+import sys; sys.path.insert(0, ROOT)
+import qtr_fresh; qtr_fresh.check(Q)
 SEL, IDX = (json.load(open(os.path.join(Q, f), encoding='utf-8')) for f in ('select.json', 'index.json'))
 def mean(l):
     k = SEL[l]['tr']; m = IDX[k]

@@ -10,6 +10,8 @@ import json, os, re
 
 W = os.path.dirname(os.path.abspath(__file__)); SITE = os.path.dirname(W)
 QTR = os.environ.get('QURAN_TR') or os.path.join(SITE, '..', 'quran-tr')
+import sys; sys.path.insert(0, SITE)
+import qtr_fresh; qtr_fresh.check(QTR)
 load = lambda *p: json.load(open(os.path.join(*p), encoding='utf8'))
 MAX = 300      # أطول نص يُقرأ من بعيد على شاشة واحدة
 

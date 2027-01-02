@@ -120,6 +120,8 @@ for p in pages:
 SRC = os.path.join(ROOT, 'i18n', 'src')
 NAMES = J('i18n/src/_names.json')            # أسماء السور والقرّاء بالحروف اللاتينية (للغات التي لا اسم لها في QuranEnc)
 # بيانات ترجمات المعاني من مستودع quran-tr: نسخة محلية بجانب هذا المستودع إن وُجدت، وإلا من الموقع المنشور
+import qtr_fresh
+qtr_fresh.check(next((d for d in (os.environ.get('QURAN_TR', ''), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'quran-tr')) if d and os.path.isdir(d)), ''))
 def TRJ(name):
     for d in (os.environ.get('QURAN_TR', ''), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'quran-tr')):
         if d and os.path.exists(os.path.join(d, name)): return json.load(open(os.path.join(d, name), encoding='utf-8'))
