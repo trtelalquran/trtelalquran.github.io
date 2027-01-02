@@ -1,5 +1,5 @@
 /* أساس مشترك للمواقع الجديدة (2027-01-02): اللغة والمظهر والترويسة والجلب. بلا مكتبات ولا تتبع.
-   Kit.start(id, draw, opt) يجلب /<id>/i18n/<لغة>.json ثم ينادي draw، وينادِيه مرة أخرى عند تغيير اللغة. opt.ar: الموقع بالعربية وحدها. */
+   Kit.start(id, draw, opt) يجلب /<id>/i18n/<لغة>.json ثم ينادي draw، وينادِيه مرة أخرى عند تغيير اللغة. opt.ar: الموقع بالعربية وحدها. opt.at: مجلد الصفحة والشعار إن خالف مجلد الملفات (ليالي القيام: /qiyam/ وملفاته في /tarawih/). */
 (function () {
   'use strict';
   const NAMES = {
@@ -24,7 +24,7 @@
     T: (k, o = {}) => K.L.t[k].replace(/\{(\w)\}/g, (m, x) => o[x] === undefined ? m : typeof o[x] === 'number' ? K.num.format(o[x]) : o[x]),
     n: v => K.num.format(v),
     head(title, back) {
-      return `<header>${back ? `<a class="ib" href="${back}" aria-label="${esc(K.T('back'))}">${K.icon('back', 'flip')}</a>` : `<img src="/${K.id}/icon-192.png" width="36" height="36" alt="">`}<h1>${title}</h1>`
+      return `<header>${back ? `<a class="ib" href="${back}" aria-label="${esc(K.T('back'))}">${K.icon('back', 'flip')}</a>` : `<img src="/${K.opt.at || K.id}/icon-192.png" width="36" height="36" alt="">`}<h1>${title}</h1>`
         + (K.opt.ar ? '' : `<select id="k-lang" aria-label="${esc(K.T('lang'))}">${LANGS.map(l => `<option value="${l}"${l === K.lang ? ' selected' : ''}>${NAMES[l]}</option>`).join('')}</select>`)
         + `<button class="ib" id="k-theme" aria-label="${esc(K.T('theme'))}">${K.icon('half')}</button></header>`;
     },
@@ -39,7 +39,7 @@
         console.error(e); const ar = pick() === 'ar';
         $('#app').innerHTML = `<main><section class="card c"><p>${ar ? 'تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.' : 'Could not connect. Check your internet connection and try again.'}</p><button class="btn main" onclick="location.reload()">${ar ? 'إعادة المحاولة' : 'Try again'}</button></section></main>`;
       }
-      if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(`/${id}/sw.js`, { scope: `/${id}/` }).catch(() => {});
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(`/${opt.at || id}/sw.js`, { scope: `/${opt.at || id}/` }).catch(() => {});
     } };
   const BOT = /bot|crawl|spider|slurp|google|bing|yandex|baidu|lighthouse|preview/i.test(navigator.userAgent);
   /* عنصر جديد بدل تعديل القديم: لون شريط الجوال كان يتأخر ثواني عند تغيير المظهر في أندرويد (ملاحظة المالك 2027-01-02) */
