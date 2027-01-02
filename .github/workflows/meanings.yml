@@ -23,6 +23,8 @@ jobs:
         run: |
           mv _quran-tr ../quran-tr
           python makan/build.py
+          python cards/build.py
+          python kalimat/build.py
           python hifz/build.py
           python build_seo_pages.py
       - name: Commit

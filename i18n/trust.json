@@ -94,7 +94,10 @@
   "dM1": "يتيح لمساعدك الذكي البحث في التلاوات وإعطاءك روابط الاستماع. هذا رابطه:",
   "dM2": "في Claude: افتح صفحة الموصلات (Connectors)، ثم أضف موصلًا مخصصًا (Add custom connector)، والصق الرابط. لا يحتاج تسجيل دخول.",
   "dM3": "ثم اسأله مثلًا: أعطني سورة الكهف من تراويح المسجد النبوي 1440هـ.",
-  "dM4": "الموصل للقراءة فقط، ولا يحفظ أسئلتك. ولا يعطي نص الآيات ولا تفسيرها، فخذهما من مصادرهما المعتمدة."
+  "dM4": "الموصل للقراءة فقط، ولا يحفظ أسئلتك. ولا يعطي نص الآيات ولا تفسيرها، فخذهما من مصادرهما المعتمدة.",
+  "hTitle2": "أضف ترتيل إلى موقعك",
+  "hLead2": "أضف إلى موقع مسجدك أو جمعيتك أو مدونتك إذاعة القرآن الكريم، أو أوقات الصلاة في مدينتك، أو آية اليوم مع معناها، بنسخ كود قصير. مجاني، بلا إعلانات ولا تتبع.",
+  "hPick": "ماذا تريد أن تضيف؟"
  },
  "en": {
   "tTitle": "Trust and status",
@@ -191,7 +194,10 @@
   "dM1": "It lets your AI assistant search the recitations and give you links to listen. Its address:",
   "dM2": "In Claude: open the Connectors page, choose Add custom connector, and paste the address. No sign-in is needed.",
   "dM3": "Then ask, for example: Give me Surah Al-Kahf from the Tarawih of the Prophet's Mosque in 1440 AH.",
-  "dM4": "The connector is read-only and does not keep your questions. It does not provide the text of the ayahs or their tafsir; take those from their trusted sources."
+  "dM4": "The connector is read-only and does not keep your questions. It does not provide the text of the ayahs or their tafsir; take those from their trusted sources.",
+  "hTitle2": "Add Trtel to your website",
+  "hLead2": "Add Quran radio, prayer times for your city, or the verse of the day with its meaning to your mosque, charity or blog website by copying a short code. Free, with no ads or tracking.",
+  "hPick": "What would you like to add?"
  },
  "am": {
   "tTitle": "ታማኝነትና የአገልግሎት ሁኔታ",
@@ -288,7 +294,10 @@
   "dM1": "የAI ረዳትዎ ቲላዋዎችን እንዲፈልግና የማዳመጫ ማስፈንጠሪያዎችን እንዲሰጥዎ ያስችለዋል። አድራሻው ይህ ነው፦",
   "dM2": "በClaude ውስጥ፦ የConnectors ገጽን ይክፈቱ፣ ከዚያ Add custom connector የሚለውን ይምረጡ፣ አድራሻውንም ይለጥፉ። መግባት አያስፈልግም።",
   "dM3": "ከዚያ ለምሳሌ እንዲህ ብለው ይጠይቁት፦ ሱረቱል ካህፍን ከ1440 ዓ.ሂ. የነቢዩ መስጂድ ተራዊሕ ስጠኝ።",
-  "dM4": "ማገናኛው ለማንበብ ብቻ ነው፤ ጥያቄዎችዎንም አያስቀምጥም። የአያዎቹን ጽሑፍም ሆነ ተፍሲራቸውን አይሰጥም፤ እነዚህን ከታመኑ ምንጮቻቸው ይውሰዱ።"
+  "dM4": "ማገናኛው ለማንበብ ብቻ ነው፤ ጥያቄዎችዎንም አያስቀምጥም። የአያዎቹን ጽሑፍም ሆነ ተፍሲራቸውን አይሰጥም፤ እነዚህን ከታመኑ ምንጮቻቸው ይውሰዱ።",
+  "hTitle2": "Trtelን ወደ ድረ-ገጽዎ ያክሉ",
+  "hLead2": "አጭር ኮድ በመቅዳት የቁርኣን ሬዲዮን፣ የከተማዎን የሰላት ሰዓቶች ወይም የዕለቱን አንቀጽ ከነትርጉሙ ወደ መስጂድዎ፣ ወደ በጎ አድራጎት ድርጅትዎ ወይም ወደ ብሎግዎ ድረ-ገጽ ያክሉ። ነፃ ነው፣ ያለ ማስታወቂያና ያለ ክትትል።",
+  "hPick": "ምን ማከል ይፈልጋሉ?"
  },
  "az": {
   "tTitle": "Etibar və xidmət vəziyyəti",
@@ -385,7 +394,10 @@
   "dM1": "O, süni intellekt köməkçinizə tilavətlərdə axtarış aparmağa və sizə dinləmə keçidləri verməyə imkan verir. Ünvanı:",
   "dM2": "Claude-da: Connectors səhifəsini açın, Add custom connector seçin və ünvanı yapışdırın. Hesaba giriş tələb olunmur.",
   "dM3": "Sonra ondan, məsələn, belə soruşun: Mənə 1440 h. ilində Məscidi-Nəbəvidə qılınan Təravihdən Kəhf surəsini ver.",
-  "dM4": "Konnektor yalnız oxumaq üçündür və suallarınızı saxlamır. Ayələrin mətnini və təfsirini vermir; onları etibarlı mənbələrindən götürün."
+  "dM4": "Konnektor yalnız oxumaq üçündür və suallarınızı saxlamır. Ayələrin mətnini və təfsirini vermir; onları etibarlı mənbələrindən götürün.",
+  "hTitle2": "Trtel-i saytınıza əlavə edin",
+  "hLead2": "Qısa kodu kopyalamaqla məscidinizin, xeyriyyə təşkilatınızın və ya bloqunuzun saytına Quran radiosunu, şəhərinizin namaz vaxtlarını və ya mənası ilə günün ayəsini əlavə edin. Pulsuz, reklamsız və izləməsiz.",
+  "hPick": "Nə əlavə etmək istəyirsiniz?"
  },
  "bg": {
   "tTitle": "Надеждност и състояние",
@@ -482,7 +494,10 @@
   "dM1": "Позволява на вашия ИИ асистент да търси в рецитациите и да ви дава връзки за слушане. Ето адреса му:",
   "dM2": "В Claude: отворете страницата Connectors, изберете Add custom connector и поставете адреса. Не е нужен вход.",
   "dM3": "След това го попитайте например: Дай ми сура Ал-Кахф от Таравих в Пророческата джамия през 1440 г. по Хиджра.",
-  "dM4": "Конекторът е само за четене и не запазва въпросите ви. Не предоставя текста на аятите, нито тафсира им; вземете ги от надеждните им източници."
+  "dM4": "Конекторът е само за четене и не запазва въпросите ви. Не предоставя текста на аятите, нито тафсира им; вземете ги от надеждните им източници.",
+  "hTitle2": "Добавете Trtel към своя сайт",
+  "hLead2": "Добавете радио с Корана, времената за молитва във вашия град или аята на деня със значението му към сайта на вашата джамия, благотворителна организация или блог, като копирате кратък код. Безплатно, без реклами и без проследяване.",
+  "hPick": "Какво искате да добавите?"
  },
  "bn": {
   "tTitle": "আস্থা ও সেবার অবস্থা",
@@ -579,7 +594,10 @@
   "dM1": "এটি আপনার এআই সহকারীকে তিলাওয়াত খুঁজতে এবং আপনাকে শোনার লিংক দিতে সক্ষম করে। এর লিংক:",
   "dM2": "Claude-এ: Connectors পৃষ্ঠা খুলুন, তারপর Add custom connector বেছে নিন এবং লিংকটি পেস্ট করুন। লগইনের প্রয়োজন নেই।",
   "dM3": "তারপর তাকে জিজ্ঞেস করুন, যেমন: মসজিদে নববীর 1440 হিজরির তারাবিহ থেকে সূরা আল-কাহফ দিন।",
-  "dM4": "সংযোগকারীটি কেবল পড়ার জন্য এবং আপনার প্রশ্ন সংরক্ষণ করে না। এটি আয়াতের পাঠ বা তাফসির দেয় না; সেগুলো নির্ভরযোগ্য উৎস থেকে নিন।"
+  "dM4": "সংযোগকারীটি কেবল পড়ার জন্য এবং আপনার প্রশ্ন সংরক্ষণ করে না। এটি আয়াতের পাঠ বা তাফসির দেয় না; সেগুলো নির্ভরযোগ্য উৎস থেকে নিন।",
+  "hTitle2": "আপনার ওয়েবসাইটে Trtel যোগ করুন",
+  "hLead2": "ছোট একটি কোড কপি করে আপনার মসজিদ, সংস্থা বা ব্লগের ওয়েবসাইটে কুরআন রেডিও, আপনার শহরের নামাজের সময়সূচি বা অর্থসহ আজকের আয়াত যোগ করুন। বিনামূল্যে, বিজ্ঞাপন ও ট্র্যাকিং ছাড়া।",
+  "hPick": "আপনি কী যোগ করতে চান?"
  },
  "bs": {
   "tTitle": "Povjerenje i stanje usluga",
@@ -676,7 +694,10 @@
   "dM1": "Omogućava vašem AI asistentu da pretražuje učenja i daje vam linkove za slušanje. Ovo je njegov link:",
   "dM2": "U Claudeu: otvorite stranicu Connectors, zatim dodajte prilagođeni konektor (Add custom connector) i zalijepite link. Prijava nije potrebna.",
   "dM3": "Zatim ga pitajte, npr.: Daj mi suru El-Kehf s teravih-namaza u Poslanikovoj džamiji 1440. h. g.",
-  "dM4": "Konektor služi samo za čitanje i ne čuva vaša pitanja. Ne daje tekst ajeta niti njihov tefsir; njih uzmite iz pouzdanih izvora."
+  "dM4": "Konektor služi samo za čitanje i ne čuva vaša pitanja. Ne daje tekst ajeta niti njihov tefsir; njih uzmite iz pouzdanih izvora.",
+  "hTitle2": "Dodajte Trtel na svoju stranicu",
+  "hLead2": "Kopiranjem kratkog koda dodajte na stranicu svoje džamije, udruženja ili bloga Kur'an radio, namaska vremena za svoj grad ili ajet dana sa značenjem. Besplatno, bez reklama i praćenja.",
+  "hPick": "Šta želite dodati?"
  },
  "de": {
   "tTitle": "Vertrauen & Status",
@@ -773,7 +794,10 @@
   "dM1": "Damit kann Ihr KI-Assistent die Rezitationen durchsuchen und Ihnen Links zum Anhören geben. Die Adresse:",
   "dM2": "In Claude: Öffnen Sie die Seite „Connectors“, wählen Sie „Add custom connector“ und fügen Sie die Adresse ein. Eine Anmeldung ist nicht nötig.",
   "dM3": "Fragen Sie dann zum Beispiel: Gib mir Sure Al-Kahf aus den Tarawih der Prophetenmoschee im Jahr 1440 n. H.",
-  "dM4": "Der Connector kann nur lesen und speichert Ihre Fragen nicht. Er liefert weder den Text der Verse noch ihren Tafsir; diese entnehmen Sie bitte ihren anerkannten Quellen."
+  "dM4": "Der Connector kann nur lesen und speichert Ihre Fragen nicht. Er liefert weder den Text der Verse noch ihren Tafsir; diese entnehmen Sie bitte ihren anerkannten Quellen.",
+  "hTitle2": "Trtel in Ihre Website einbinden",
+  "hLead2": "Binden Sie ein Koran-Radio, die Gebetszeiten Ihrer Stadt oder den Vers des Tages mit seiner Bedeutung in die Website Ihrer Moschee, Ihres Vereins oder Ihres Blogs ein, indem Sie einen kurzen Code kopieren. Kostenlos, ohne Werbung und ohne Tracking.",
+  "hPick": "Was möchten Sie einbinden?"
  },
  "el": {
   "tTitle": "Αξιοπιστία και κατάσταση",
@@ -870,7 +894,10 @@
   "dM1": "Επιτρέπει στον βοηθό τεχνητής νοημοσύνης σας να αναζητά απαγγελίες και να σας δίνει συνδέσμους ακρόασης. Η διεύθυνσή του:",
   "dM2": "Στο Claude: ανοίξτε τη σελίδα Connectors, επιλέξτε Add custom connector και επικολλήστε τη διεύθυνση. Δεν απαιτείται σύνδεση.",
   "dM3": "Έπειτα ρωτήστε τον, για παράδειγμα: Δώσε μου τη σούρα Αλ-Καχφ από τις Ταραουίχ του Τεμένους του Προφήτη του 1440 Εγίρας.",
-  "dM4": "Ο connector είναι μόνο για ανάγνωση και δεν αποθηκεύει τις ερωτήσεις σας. Δεν παρέχει το κείμενο των εδαφίων ούτε την ερμηνεία τους (τάφσιρ)· αναζητήστε τα στις αξιόπιστες πηγές τους."
+  "dM4": "Ο connector είναι μόνο για ανάγνωση και δεν αποθηκεύει τις ερωτήσεις σας. Δεν παρέχει το κείμενο των εδαφίων ούτε την ερμηνεία τους (τάφσιρ)· αναζητήστε τα στις αξιόπιστες πηγές τους.",
+  "hTitle2": "Προσθέστε το Trtel στον ιστότοπό σας",
+  "hLead2": "Προσθέστε το ραδιόφωνο του Κορανίου, τις ώρες προσευχής της πόλης σας ή το εδάφιο της ημέρας με το νόημά του στον ιστότοπο του τεμένους, του συλλόγου ή του ιστολογίου σας, αντιγράφοντας έναν σύντομο κώδικα. Δωρεάν, χωρίς διαφημίσεις και παρακολούθηση.",
+  "hPick": "Τι θέλετε να προσθέσετε;"
  },
  "es": {
   "tTitle": "Confianza y estado del servicio",
@@ -967,7 +994,10 @@
   "dM1": "Permite que tu asistente de IA busque en las recitaciones y te dé enlaces para escucharlas. Esta es su dirección:",
   "dM2": "En Claude: abre la página Conectores (Connectors), elige Añadir conector personalizado (Add custom connector) y pega la dirección. No hace falta iniciar sesión.",
   "dM3": "Después pregúntale, por ejemplo: Dame la sura Al-Kahf de las Tarawih de la Mezquita del Profeta del año 1440 H.",
-  "dM4": "El conector es de solo lectura y no guarda tus preguntas. No proporciona el texto de las aleyas ni su tafsir; consúltalos en sus fuentes fiables."
+  "dM4": "El conector es de solo lectura y no guarda tus preguntas. No proporciona el texto de las aleyas ni su tafsir; consúltalos en sus fuentes fiables.",
+  "hTitle2": "Añade Trtel a tu sitio web",
+  "hLead2": "Añade la radio del Corán, los horarios de oración de tu ciudad o la aleya del día con su significado al sitio de tu mezquita, asociación o blog copiando un código corto. Gratis, sin anuncios ni rastreo.",
+  "hPick": "¿Qué quieres añadir?"
  },
  "fa": {
   "tTitle": "اعتماد و وضعیت خدمات",
@@ -1064,7 +1094,10 @@
   "dM1": "به دستیار هوش مصنوعی شما امکان می‌دهد در تلاوت‌ها جست‌وجو کند و پیوندهای شنیدن را به شما بدهد. نشانی آن:",
   "dM2": "در Claude: صفحهٔ رابط‌ها (Connectors) را باز کنید، سپس یک رابط سفارشی اضافه کنید (Add custom connector) و نشانی را جای‌گذاری کنید. نیازی به ورود نیست.",
   "dM3": "سپس مثلاً از آن بپرسید: سورهٔ کهف را از تراویح مسجدالنبی سال 1440 ه‍.ق به من بده.",
-  "dM4": "رابط فقط خواندنی است و پرسش‌های شما را ذخیره نمی‌کند. متن آیات و تفسیر آن‌ها را ارائه نمی‌دهد؛ آن‌ها را از منابع معتبرشان بگیرید."
+  "dM4": "رابط فقط خواندنی است و پرسش‌های شما را ذخیره نمی‌کند. متن آیات و تفسیر آن‌ها را ارائه نمی‌دهد؛ آن‌ها را از منابع معتبرشان بگیرید.",
+  "hTitle2": "ترتیل را به وب‌سایت خود اضافه کنید",
+  "hLead2": "با کپی کردن کدی کوتاه، رادیو قرآن، اوقات نماز شهرتان یا آیهٔ روز با معنای آن را به وب‌سایت مسجد، مؤسسه یا وبلاگ خود اضافه کنید. رایگان، بدون تبلیغات و بدون ردیابی.",
+  "hPick": "چه چیزی می‌خواهید اضافه کنید؟"
  },
  "fr": {
   "tTitle": "Confiance et état des services",
@@ -1161,7 +1194,10 @@
   "dM1": "Il permet à votre assistant IA de rechercher dans les récitations et de vous donner des liens d’écoute. Voici son adresse :",
   "dM2": "Dans Claude : ouvrez la page des connecteurs (Connectors), puis ajoutez un connecteur personnalisé (Add custom connector) et collez l’adresse. Aucune connexion n’est nécessaire.",
   "dM3": "Demandez-lui ensuite, par exemple : Donne-moi la sourate Al-Kahf des Tarawih de la Mosquée du Prophète en 1440 H.",
-  "dM4": "Le connecteur fonctionne en lecture seule et ne conserve pas vos questions. Il ne fournit ni le texte des versets ni leur tafsir : consultez pour cela leurs sources reconnues."
+  "dM4": "Le connecteur fonctionne en lecture seule et ne conserve pas vos questions. Il ne fournit ni le texte des versets ni leur tafsir : consultez pour cela leurs sources reconnues.",
+  "hTitle2": "Ajoutez Trtel à votre site",
+  "hLead2": "Ajoutez la radio du Coran, les horaires de prière de votre ville ou le verset du jour avec son sens au site de votre mosquée, de votre association ou à votre blog en copiant un court code. Gratuit, sans publicité ni suivi.",
+  "hPick": "Que voulez-vous ajouter ?"
  },
  "ha": {
   "tTitle": "Amana da yanayin ayyuka",
@@ -1258,7 +1294,10 @@
   "dM1": "Yana ba mataimakinka na AI damar bincika karatuttuka ya ba ka mahaɗan saurare. Ga adireshinsa:",
   "dM2": "A Claude: buɗe shafin Connectors, sannan zaɓi Add custom connector, ka liƙa adireshin. Ba ya buƙatar shiga asusu.",
   "dM3": "Sannan ka tambaye shi, misali: Ba ni Suratul Kahf daga Tarawihin Masallacin Annabi na shekarar 1440 BH.",
-  "dM4": "Mai haɗawar na karantawa ne kawai, kuma ba ya ajiye tambayoyinka. Ba ya ba da rubutun ayoyi ko tafsirinsu; ka ɗauke su daga amintattun tushensu."
+  "dM4": "Mai haɗawar na karantawa ne kawai, kuma ba ya ajiye tambayoyinka. Ba ya ba da rubutun ayoyi ko tafsirinsu; ka ɗauke su daga amintattun tushensu.",
+  "hTitle2": "Ƙara Trtel a shafinka",
+  "hLead2": "Ƙara rediyon Alƙur'ani, lokutan sallah na garinka ko ayar yau tare da ma'anarta a shafin masallacinka, ƙungiyarka ko blog ɗinka ta hanyar kwafar gajeren code. Kyauta ne, babu talla ko bin diddigi.",
+  "hPick": "Me kake son ƙarawa?"
  },
  "he": {
   "tTitle": "אמינות ומצב השירות",
@@ -1355,7 +1394,10 @@
   "dM1": "הוא מאפשר לעוזר הבינה המלאכותית שלכם לחפש בקריאות ולתת לכם קישורי האזנה. זו הכתובת שלו:",
   "dM2": "ב־Claude: פתחו את דף המחברים (Connectors), בחרו להוסיף מחבר מותאם אישית (Add custom connector) והדביקו את הכתובת. אין צורך בהתחברות.",
   "dM3": "ואז שאלו אותו, למשל: תן לי את סורת אל־כהף מתפילות התראויח במסגד הנביא בשנת 1440 להיג'רה.",
-  "dM4": "המחבר הוא לקריאה בלבד ואינו שומר את השאלות שלכם. הוא אינו מספק את נוסח הפסוקים או את פירושם (תפסיר); קחו אותם ממקורותיהם המוסמכים."
+  "dM4": "המחבר הוא לקריאה בלבד ואינו שומר את השאלות שלכם. הוא אינו מספק את נוסח הפסוקים או את פירושם (תפסיר); קחו אותם ממקורותיהם המוסמכים.",
+  "hTitle2": "הוסיפו את Trtel לאתר שלכם",
+  "hLead2": "הוסיפו לאתר המסגד, העמותה או הבלוג שלכם רדיו קוראן, זמני תפילה בעיר שלכם או את הפסוק היומי עם משמעותו, בהעתקת קוד קצר. חינם, ללא פרסומות וללא מעקב.",
+  "hPick": "מה תרצו להוסיף?"
  },
  "hi": {
   "tTitle": "भरोसा और सेवाओं की स्थिति",
@@ -1452,7 +1494,10 @@
   "dM1": "इससे आपका AI सहायक तिलावतें खोज सकता है और आपको सुनने के लिंक दे सकता है। इसका पता:",
   "dM2": "Claude में: कनेक्टर्स (Connectors) पेज खोलें, फिर कस्टम कनेक्टर जोड़ें (Add custom connector), और पता पेस्ट करें। लॉग-इन की ज़रूरत नहीं है।",
   "dM3": "फिर उससे पूछें, जैसे: मुझे मस्जिद-ए-नबवी की 1440 हि. की तरावीह से सूरह अल-कहफ़ दो।",
-  "dM4": "कनेक्टर सिर्फ़ पढ़ने के लिए है और आपके सवाल सहेजता नहीं है। यह आयतों का पाठ या उनकी तफ़सीर नहीं देता; उन्हें उनके प्रामाणिक स्रोतों से लें।"
+  "dM4": "कनेक्टर सिर्फ़ पढ़ने के लिए है और आपके सवाल सहेजता नहीं है। यह आयतों का पाठ या उनकी तफ़सीर नहीं देता; उन्हें उनके प्रामाणिक स्रोतों से लें।",
+  "hTitle2": "Trtel को अपनी वेबसाइट में जोड़ें",
+  "hLead2": "एक छोटा कोड कॉपी करके अपनी मस्जिद, संस्था या ब्लॉग की वेबसाइट में क़ुरआन रेडियो, अपने शहर के नमाज़ के समय या अर्थ सहित आज की आयत जोड़ें। मुफ़्त, बिना विज्ञापन और बिना ट्रैकिंग।",
+  "hPick": "आप क्या जोड़ना चाहते हैं?"
  },
  "hr": {
   "tTitle": "Pouzdanost i stanje usluga",
@@ -1549,7 +1594,10 @@
   "dM1": "Omogućuje vašem AI asistentu pretraživanje učenja i davanje poveznica za slušanje. Njegova adresa:",
   "dM2": "U Claudeu: otvorite stranicu Connectors, odaberite Add custom connector i zalijepite adresu. Prijava nije potrebna.",
   "dM3": "Zatim ga pitajte, na primjer: Daj mi suru El-Kehf iz teravija u Poslanikovoj džamiji 1440. h. g.",
-  "dM4": "Konektor služi samo za čitanje i ne sprema vaša pitanja. Ne daje tekst ajeta ni njihov tefsir; njih preuzmite iz pouzdanih izvora."
+  "dM4": "Konektor služi samo za čitanje i ne sprema vaša pitanja. Ne daje tekst ajeta ni njihov tefsir; njih preuzmite iz pouzdanih izvora.",
+  "hTitle2": "Dodajte Trtel na svoju stranicu",
+  "hLead2": "Kopiranjem kratkog koda dodajte na stranicu svoje džamije, udruge ili bloga Kur'an radio, namaska vremena za svoj grad ili ajet dana sa značenjem. Besplatno, bez oglasa i praćenja.",
+  "hPick": "Što želite dodati?"
  },
  "id": {
   "tTitle": "Kepercayaan dan status layanan",
@@ -1646,7 +1694,10 @@
   "dM1": "Konektor ini memungkinkan asisten AI Anda mencari tilawah dan memberikan tautan untuk didengarkan. Alamatnya:",
   "dM2": "Di Claude: buka halaman Connectors, pilih Add custom connector, lalu tempel alamatnya. Tidak perlu masuk akun.",
   "dM3": "Lalu tanyakan, misalnya: Berikan saya Surah Al-Kahf dari Tarawih Masjid Nabawi tahun 1440 H.",
-  "dM4": "Konektor ini hanya untuk membaca dan tidak menyimpan pertanyaan Anda. Konektor ini tidak menyediakan teks ayat maupun tafsirnya; ambillah keduanya dari sumber tepercaya."
+  "dM4": "Konektor ini hanya untuk membaca dan tidak menyimpan pertanyaan Anda. Konektor ini tidak menyediakan teks ayat maupun tafsirnya; ambillah keduanya dari sumber tepercaya.",
+  "hTitle2": "Tambahkan Trtel ke situs Anda",
+  "hLead2": "Tambahkan radio Al-Qur'an, jadwal salat kota Anda, atau ayat hari ini beserta maknanya ke situs masjid, yayasan, atau blog Anda dengan menyalin kode pendek. Gratis, tanpa iklan dan pelacakan.",
+  "hPick": "Apa yang ingin Anda tambahkan?"
  },
  "it": {
   "tTitle": "Affidabilità e stato del servizio",
@@ -1743,7 +1794,10 @@
   "dM1": "Permette al tuo assistente IA di cercare tra le recitazioni e di darti i link per ascoltarle. Ecco il suo indirizzo:",
   "dM2": "In Claude: apri la pagina Connettori (Connectors), scegli Aggiungi connettore personalizzato (Add custom connector) e incolla l’indirizzo. Non serve effettuare l’accesso.",
   "dM3": "Poi chiedigli, ad esempio: Dammi la sura Al-Kahf dalle Tarawih della Moschea del Profeta del 1440 dell’Egira.",
-  "dM4": "Il connettore è di sola lettura e non conserva le tue domande. Non fornisce il testo dei versetti né il loro tafsir: consultali nelle fonti autorevoli."
+  "dM4": "Il connettore è di sola lettura e non conserva le tue domande. Non fornisce il testo dei versetti né il loro tafsir: consultali nelle fonti autorevoli.",
+  "hTitle2": "Aggiungi Trtel al tuo sito",
+  "hLead2": "Aggiungi la radio del Corano, gli orari di preghiera della tua città o il versetto del giorno con il suo significato al sito della tua moschea, associazione o blog copiando un breve codice. Gratis, senza pubblicità né tracciamento.",
+  "hPick": "Che cosa vuoi aggiungere?"
  },
  "ja": {
   "tTitle": "信頼性と稼働状況",
@@ -1840,7 +1894,10 @@
   "dM1": "AIアシスタントが読誦を検索し、聴くためのリンクを提示できるようになります。アドレスはこちら：",
   "dM2": "Claudeの場合：コネクタ（Connectors）ページを開き、カスタムコネクタを追加（Add custom connector）を選んで、アドレスを貼り付けます。ログインは不要です。",
   "dM3": "あとは、例えば「ヒジュラ暦1440年の預言者モスクのタラーウィーフから、スーラ・アル＝カフフをください」と尋ねてみてください。",
-  "dM4": "コネクタは読み取り専用で、質問内容は保存されません。また、アーヤの本文やタフスィールは提供しないため、それらは信頼できる典拠でご確認ください。"
+  "dM4": "コネクタは読み取り専用で、質問内容は保存されません。また、アーヤの本文やタフスィールは提供しないため、それらは信頼できる典拠でご確認ください。",
+  "hTitle2": "あなたのサイトにTrtelを追加",
+  "hLead2": "短いコードをコピーするだけで、モスクや団体、ブログのサイトに、クルアーンラジオ、お住まいの都市の礼拝時刻、または意味付きの今日のアーヤを追加できます。無料、広告なし、追跡なし。",
+  "hPick": "何を追加しますか？"
  },
  "kk": {
   "tTitle": "Сенімділік және қызмет күйі",
@@ -1937,7 +1994,10 @@
   "dM1": "Ол ЖИ көмекшіңізге қирағаттарды іздеп, сізге тыңдау сілтемелерін беруге мүмкіндік береді. Оның мекенжайы:",
   "dM2": "Claude-та: Connectors бетін ашыңыз, Add custom connector түймесін таңдаңыз да, мекенжайды кірістіріңіз. Жүйеге кіру қажет емес.",
   "dM3": "Содан кейін, мысалы, былай сұраңыз: Пайғамбар мешітіндегі һ. 1440 жылғы Таравихтан «Кәһф» сүресін бер.",
-  "dM4": "Қосқыш тек оқуға арналған және сұрақтарыңызды сақтамайды. Ол аяттардың мәтінін де, тәпсірін де бермейді; оларды сенімді дереккөздерінен алыңыз."
+  "dM4": "Қосқыш тек оқуға арналған және сұрақтарыңызды сақтамайды. Ол аяттардың мәтінін де, тәпсірін де бермейді; оларды сенімді дереккөздерінен алыңыз.",
+  "hTitle2": "Trtel-ді сайтыңызға қосыңыз",
+  "hLead2": "Қысқа кодты көшіру арқылы мешітіңіздің, қорыңыздың немесе блогыңыздың сайтына Құран радиосын, қалаңыздың намаз уақыттарын немесе мағынасымен бірге күннің аятын қосыңыз. Тегін, жарнамасыз және бақылаусыз.",
+  "hPick": "Не қосқыңыз келеді?"
  },
  "ko": {
   "tTitle": "신뢰성과 서비스 상태",
@@ -2034,7 +2094,10 @@
   "dM1": "AI 어시스턴트가 낭송을 검색하고 청취 링크를 알려 줄 수 있게 해 줍니다. 주소:",
   "dM2": "Claude에서: 커넥터(Connectors) 페이지를 열고 맞춤 커넥터 추가(Add custom connector)를 선택한 뒤 주소를 붙여 넣으세요. 로그인은 필요 없습니다.",
   "dM3": "그런 다음 이렇게 물어보세요: \"히즈라력 1440년 예언자 모스크 타라위흐의 알카흐프 수라를 들려줘.\"",
-  "dM4": "커넥터는 읽기 전용이며 질문을 저장하지 않습니다. 아야 본문이나 타프시르는 제공하지 않으니 신뢰할 수 있는 출처에서 확인하세요."
+  "dM4": "커넥터는 읽기 전용이며 질문을 저장하지 않습니다. 아야 본문이나 타프시르는 제공하지 않으니 신뢰할 수 있는 출처에서 확인하세요.",
+  "hTitle2": "웹사이트에 Trtel 추가하기",
+  "hLead2": "짧은 코드를 복사해 모스크, 단체 또는 블로그 웹사이트에 꾸란 라디오, 도시의 예배 시간 또는 의미가 담긴 오늘의 아야를 추가하세요. 무료이며 광고와 추적이 없습니다.",
+  "hPick": "무엇을 추가하시겠어요?"
  },
  "mk": {
   "tTitle": "Доверливост и состојба на услугите",
@@ -2131,7 +2194,10 @@
   "dM1": "Му овозможува на вашиот ВИ-асистент да пребарува низ учењата и да ви дава врски за слушање. Ова е неговата адреса:",
   "dM2": "Во Claude: отворете ја страницата Connectors (Конектори), потоа изберете Add custom connector (Додај сопствен конектор) и залепете ја адресата. Не е потребна најава.",
   "dM3": "Потоа прашајте го, на пример: Дај ми ја сурата Ал-Кахф од Таравих во Пејгамберовата џамија во 1440 г. по Хиџра.",
-  "dM4": "Конекторот е само за читање и не ги чува вашите прашања. Не го дава текстот на ајетите ниту нивниот тефсир; земете ги од нивните доверливи извори."
+  "dM4": "Конекторот е само за читање и не ги чува вашите прашања. Не го дава текстот на ајетите ниту нивниот тефсир; земете ги од нивните доверливи извори.",
+  "hTitle2": "Додајте го Trtel на вашата страница",
+  "hLead2": "Со копирање краток код додајте на страницата на вашата џамија, здружение или блог радио со Куран, времиња за намаз за вашиот град или ајет на денот со значењето. Бесплатно, без реклами и без следење.",
+  "hPick": "Што сакате да додадете?"
  },
  "ml": {
   "tTitle": "വിശ്വാസ്യതയും സേവന നിലയും",
@@ -2228,7 +2294,10 @@
   "dM1": "നിങ്ങളുടെ AI അസിസ്റ്റന്റിന് പാരായണങ്ങൾ തിരയാനും കേൾക്കാനുള്ള ലിങ്കുകൾ നൽകാനും ഇത് സഹായിക്കുന്നു. ഇതിന്റെ ലിങ്ക്:",
   "dM2": "Claude-ൽ: Connectors പേജ് തുറന്ന്, Add custom connector തിരഞ്ഞെടുത്ത്, ലിങ്ക് പേസ്റ്റ് ചെയ്യുക. ലോഗിൻ ആവശ്യമില്ല.",
   "dM3": "എന്നിട്ട് ഉദാഹരണത്തിന് ഇങ്ങനെ ചോദിക്കുക: മസ്ജിദുന്നബവിയിലെ ഹി. 1440-ലെ തറാവീഹിൽനിന്ന് സൂറത്തുൽ കഹ്ഫ് തരൂ.",
-  "dM4": "കണക്ടർ വായനയ്ക്ക് മാത്രമുള്ളതാണ്, നിങ്ങളുടെ ചോദ്യങ്ങൾ സൂക്ഷിക്കുന്നില്ല. ആയത്തുകളുടെ പാഠമോ തഫ്സീറോ ഇത് നൽകുന്നില്ല; അവ അംഗീകൃത ഉറവിടങ്ങളിൽനിന്ന് എടുക്കുക."
+  "dM4": "കണക്ടർ വായനയ്ക്ക് മാത്രമുള്ളതാണ്, നിങ്ങളുടെ ചോദ്യങ്ങൾ സൂക്ഷിക്കുന്നില്ല. ആയത്തുകളുടെ പാഠമോ തഫ്സീറോ ഇത് നൽകുന്നില്ല; അവ അംഗീകൃത ഉറവിടങ്ങളിൽനിന്ന് എടുക്കുക.",
+  "hTitle2": "Trtel നിങ്ങളുടെ വെബ്സൈറ്റിൽ ചേർക്കുക",
+  "hLead2": "ചെറിയൊരു കോഡ് പകർത്തി നിങ്ങളുടെ പള്ളിയുടെയോ സംഘടനയുടെയോ ബ്ലോഗിന്റെയോ വെബ്സൈറ്റിൽ ഖുർആൻ റേഡിയോ, നിങ്ങളുടെ നഗരത്തിലെ നമസ്കാര സമയങ്ങൾ, അല്ലെങ്കിൽ അർഥത്തോടെ ഇന്നത്തെ ആയത്ത് ചേർക്കുക. സൗജന്യം, പരസ്യങ്ങളും ട്രാക്കിംഗും ഇല്ല.",
+  "hPick": "എന്താണ് ചേർക്കേണ്ടത്?"
  },
  "ms": {
   "tTitle": "Kepercayaan dan status perkhidmatan",
@@ -2325,7 +2394,10 @@
   "dM1": "Ia membolehkan pembantu AI anda mencari tilawah dan memberikan pautan untuk didengar. Alamatnya:",
   "dM2": "Dalam Claude: buka halaman Connectors, pilih Add custom connector, dan tampal alamat tersebut. Tidak perlu log masuk.",
   "dM3": "Kemudian tanya, contohnya: Berikan saya Surah al-Kahfi daripada Tarawih Masjid Nabawi tahun 1440H.",
-  "dM4": "Penyambung ini hanya membaca data dan tidak menyimpan soalan anda. Ia tidak memberikan teks ayat atau tafsirnya; dapatkannya daripada sumber yang muktabar."
+  "dM4": "Penyambung ini hanya membaca data dan tidak menyimpan soalan anda. Ia tidak memberikan teks ayat atau tafsirnya; dapatkannya daripada sumber yang muktabar.",
+  "hTitle2": "Tambah Trtel ke laman web anda",
+  "hLead2": "Tambah radio Al-Quran, waktu solat bandar anda atau ayat hari ini beserta maknanya ke laman web masjid, pertubuhan atau blog anda dengan menyalin kod pendek. Percuma, tanpa iklan dan penjejakan.",
+  "hPick": "Apa yang anda mahu tambah?"
  },
  "nl": {
   "tTitle": "Betrouwbaarheid en status",
@@ -2422,7 +2494,10 @@
   "dM1": "Hiermee kan je AI-assistent in de recitaties zoeken en je links geven om te luisteren. Het adres:",
   "dM2": "In Claude: open de pagina Connectors, kies Add custom connector en plak het adres. Inloggen is niet nodig.",
   "dM3": "Vraag dan bijvoorbeeld: Geef me soera Al-Kahf uit de Tarawih van de Moskee van de Profeet in 1440 H.",
-  "dM4": "De connector kan alleen lezen en bewaart je vragen niet. Hij levert niet de tekst van de verzen of hun tafsir; haal die uit betrouwbare bronnen."
+  "dM4": "De connector kan alleen lezen en bewaart je vragen niet. Hij levert niet de tekst van de verzen of hun tafsir; haal die uit betrouwbare bronnen.",
+  "hTitle2": "Voeg Trtel toe aan je website",
+  "hLead2": "Voeg Koranradio, de gebedstijden van je stad of het vers van de dag met zijn betekenis toe aan de website van je moskee, stichting of blog door een korte code te kopiëren. Gratis, zonder advertenties of tracking.",
+  "hPick": "Wat wil je toevoegen?"
  },
  "ps": {
   "tTitle": "باور او حالت",
@@ -2519,7 +2594,10 @@
   "dM1": "ستاسو هوښیار مرستیال ته اجازه ورکوي چې په تلاوتونو کې لټون وکړي او تاسو ته د اورېدو لینکونه درکړي. دا یې لینک دی:",
   "dM2": "په Claude کې: د نښلوونکو (Connectors) پاڼه پرانیزئ، بیا ځانګړی نښلوونکی ورزیات کړئ (Add custom connector)، او لینک پکې پېسټ کړئ. ننوتلو ته اړتیا نشته.",
   "dM3": "بیا یې د بېلګې په توګه وپوښتئ: د 1440 هـ کال د مسجد نبوي له تراویحو څخه سورة الکهف راکړه.",
-  "dM4": "نښلوونکی یوازې د لوستلو لپاره دی او ستاسو پوښتنې نه ساتي. د آیتونو متن او تفسیر نه ورکوي؛ هغه له خپلو باوري سرچینو واخلئ."
+  "dM4": "نښلوونکی یوازې د لوستلو لپاره دی او ستاسو پوښتنې نه ساتي. د آیتونو متن او تفسیر نه ورکوي؛ هغه له خپلو باوري سرچینو واخلئ.",
+  "hTitle2": "ترتیل خپلې وېبپاڼې ته ورزیات کړئ",
+  "hLead2": "د یوه لنډ کوډ په کاپي کولو سره د خپل جومات، ټولنې یا بلاګ وېبپاڼې ته د قرآن راډیو، ستاسو د ښار د لمانځه وختونه یا د ورځې آیت له معنا سره ورزیات کړئ. وړیا، بې اعلانونو او بې څارنې.",
+  "hPick": "څه شی ورزیاتول غواړئ؟"
  },
  "pt": {
   "tTitle": "Confiabilidade e status",
@@ -2616,7 +2694,10 @@
   "dM1": "Permite que o seu assistente de IA pesquise as recitações e lhe dê links para ouvir. Este é o endereço:",
   "dM2": "No Claude: abra a página de conectores (Connectors), escolha adicionar um conector personalizado (Add custom connector) e cole o endereço. Não é preciso fazer login.",
   "dM3": "Depois pergunte, por exemplo: Me dê a Surata Al-Kahf das Tarawih da Mesquita do Profeta de 1440 H.",
-  "dM4": "O conector é somente leitura e não guarda as suas perguntas. Ele não fornece o texto dos versículos nem o seu tafsir; consulte-os em fontes confiáveis."
+  "dM4": "O conector é somente leitura e não guarda as suas perguntas. Ele não fornece o texto dos versículos nem o seu tafsir; consulte-os em fontes confiáveis.",
+  "hTitle2": "Adicione o Trtel ao seu site",
+  "hLead2": "Adicione a rádio do Alcorão, os horários de oração da sua cidade ou o versículo do dia com o seu significado ao site da sua mesquita, associação ou blog, copiando um código curto. Grátis, sem anúncios nem rastreamento.",
+  "hPick": "O que deseja adicionar?"
  },
  "ro": {
   "tTitle": "Încredere și starea serviciilor",
@@ -2713,7 +2794,10 @@
   "dM1": "Îi permite asistentului tău AI să caute în recitări și să-ți ofere linkuri de ascultare. Adresa lui:",
   "dM2": "În Claude: deschide pagina Connectors, alege Add custom connector și lipește adresa. Nu este nevoie de autentificare.",
   "dM3": "Apoi întreabă-l, de exemplu: Dă-mi Sura Al-Kahf din rugăciunile Tarawih de la Moscheea Profetului din anul 1440 d.H.",
-  "dM4": "Conectorul este doar pentru citire și nu îți păstrează întrebările. Nu oferă textul versetelor și nici tafsirul lor; ia-le din sursele lor de încredere."
+  "dM4": "Conectorul este doar pentru citire și nu îți păstrează întrebările. Nu oferă textul versetelor și nici tafsirul lor; ia-le din sursele lor de încredere.",
+  "hTitle2": "Adaugă Trtel pe site-ul tău",
+  "hLead2": "Adaugă radioul Coranului, orele de rugăciune din orașul tău sau versetul zilei cu sensul lui pe site-ul moscheii, al asociației sau pe blogul tău, copiind un cod scurt. Gratuit, fără reclame și fără urmărire.",
+  "hPick": "Ce vrei să adaugi?"
  },
  "ru": {
   "tTitle": "Надёжность и статус",
@@ -2810,7 +2894,10 @@
   "dM1": "Позволяет вашему ИИ-ассистенту искать чтения и давать вам ссылки для прослушивания. Его адрес:",
   "dM2": "В Claude: откройте страницу коннекторов (Connectors), выберите «Добавить свой коннектор» (Add custom connector) и вставьте адрес. Вход не требуется.",
   "dM3": "Затем спросите, например: «Дай суру аль-Кахф из таравиха в Мечети Пророка в 1440 г. х.»",
-  "dM4": "Коннектор работает только в режиме чтения и не сохраняет ваши вопросы. Он не выдаёт текст аятов и их тафсир — берите их из надёжных источников."
+  "dM4": "Коннектор работает только в режиме чтения и не сохраняет ваши вопросы. Он не выдаёт текст аятов и их тафсир — берите их из надёжных источников.",
+  "hTitle2": "Добавьте Trtel на свой сайт",
+  "hLead2": "Добавьте на сайт своей мечети, организации или в блог радио Корана, время намаза в вашем городе или аят дня со смыслом, скопировав короткий код. Бесплатно, без рекламы и отслеживания.",
+  "hPick": "Что вы хотите добавить?"
  },
  "so": {
   "tTitle": "Kalsoonida iyo xaaladda",
@@ -2907,7 +2994,10 @@
   "dM1": "Wuxuu u oggolaanayaa kaaliyahaaga AI inuu ka raadiyo tilaawadaha oo uu ku siiyo xiriirada dhageysiga. Waa kan ciwaankiisa:",
   "dM2": "Claude gudihiisa: fur bogga Connectors, dooro Add custom connector, kadibna ku dheji ciwaanka. Looma baahna in akoon la galo.",
   "dM3": "Kadib weydii, tusaale ahaan: I sii Suuradda Al-Kahf oo ka mid ah Taraawiixda Masjidka Nabiga sannadkii 1440 H.",
-  "dM4": "Isku-xiruhu waa akhris keliya, mana kaydiyo su'aalahaaga. Ma bixiyo qoraalka aayadaha iyo tafsiirkooda midna; ka qaado ilahooda la isku halleyn karo."
+  "dM4": "Isku-xiruhu waa akhris keliya, mana kaydiyo su'aalahaaga. Ma bixiyo qoraalka aayadaha iyo tafsiirkooda midna; ka qaado ilahooda la isku halleyn karo.",
+  "hTitle2": "Ku dar Trtel boggaaga",
+  "hLead2": "Ku dar bogga masaajidkaaga, ururkaaga ama blog-gaaga raadiyaha Qur'aanka, waqtiyada salaadda ee magaaladaada ama aayadda maanta iyo macnaheeda, adigoo koobiyeynaya kood gaaban. Waa bilaash, xayeysiis iyo dabagal la'aan.",
+  "hPick": "Maxaad rabtaa inaad ku darto?"
  },
  "sq": {
   "tTitle": "Besueshmëria dhe gjendja",
@@ -3004,7 +3094,10 @@
   "dM1": "I mundëson asistentit tuaj inteligjent të kërkojë në recitime dhe t'ju japë lidhje për dëgjim. Ja adresa e tij:",
   "dM2": "Në Claude: hapni faqen e konektorëve (Connectors), pastaj shtoni një konektor të personalizuar (Add custom connector) dhe ngjitni adresën. Nuk kërkon hyrje në llogari.",
   "dM3": "Pastaj pyeteni, për shembull: Më jep suren El-Kehf nga teravitë e Xhamisë së Profetit, viti 1440 h.",
-  "dM4": "Konektori është vetëm për lexim dhe nuk i ruan pyetjet tuaja. Ai nuk jep tekstin e ajeteve as tefsirin e tyre; merrini ato nga burimet e tyre të besueshme."
+  "dM4": "Konektori është vetëm për lexim dhe nuk i ruan pyetjet tuaja. Ai nuk jep tekstin e ajeteve as tefsirin e tyre; merrini ato nga burimet e tyre të besueshme.",
+  "hTitle2": "Shtoni Trtel në faqen tuaj",
+  "hLead2": "Duke kopjuar një kod të shkurtër, shtoni në faqen e xhamisë, shoqatës ose blogut tuaj radion e Kuranit, kohët e namazit për qytetin tuaj ose ajetin e ditës me kuptimin e tij. Falas, pa reklama dhe pa gjurmim.",
+  "hPick": "Çfarë dëshironi të shtoni?"
  },
  "sr": {
   "tTitle": "Поверење и стање",
@@ -3101,7 +3194,10 @@
   "dM1": "Омогућава вашем AI асистенту да претражује учења и даје вам линкове за слушање. Ово је његова адреса:",
   "dM2": "У Claude-у: отворите страницу конектора (Connectors), затим додајте прилагођени конектор (Add custom connector) и налепите адресу. Пријава није потребна.",
   "dM3": "Затим га питајте, на пример: Дај ми суру Ел-Кехф из теравија у Посланиковој џамији 1440. године по Хиџри.",
-  "dM4": "Конектор служи само за читање и не чува ваша питања. Не даје текст ајета ни њихов тефсир; њих узмите из поузданих извора."
+  "dM4": "Конектор служи само за читање и не чува ваша питања. Не даје текст ајета ни њихов тефсир; њих узмите из поузданих извора.",
+  "hTitle2": "Додајте Trtel на свој сајт",
+  "hLead2": "Копирањем кратког кода додајте на сајт своје џамије, удружења или блога радио Курана, времена намаза за свој град или ајет дана са значењем. Бесплатно, без реклама и праћења.",
+  "hPick": "Шта желите да додате?"
  },
  "sv": {
   "tTitle": "Förtroende och status",
@@ -3198,7 +3294,10 @@
   "dM1": "Den låter din AI-assistent söka bland recitationerna och ge dig länkar för lyssning. Adressen är:",
   "dM2": "I Claude: öppna sidan för anslutningar (Connectors), lägg till en anpassad anslutning (Add custom connector) och klistra in adressen. Ingen inloggning behövs.",
   "dM3": "Fråga den sedan till exempel: Ge mig sura al-Kahf från Tarawih i Profetens moské år 1440 e.H.",
-  "dM4": "Anslutningen är skrivskyddad och sparar inte dina frågor. Den ger inte versernas text eller deras tafsir; hämta dem från tillförlitliga källor."
+  "dM4": "Anslutningen är skrivskyddad och sparar inte dina frågor. Den ger inte versernas text eller deras tafsir; hämta dem från tillförlitliga källor.",
+  "hTitle2": "Lägg till Trtel på din webbplats",
+  "hLead2": "Lägg till Koranradio, bönetider för din stad eller dagens vers med dess innebörd på webbplatsen för din moské, förening eller blogg genom att kopiera en kort kod. Gratis, utan reklam och spårning.",
+  "hPick": "Vad vill du lägga till?"
  },
  "sw": {
   "tTitle": "Uaminifu na hali ya huduma",
@@ -3295,7 +3394,10 @@
   "dM1": "Kinamwezesha msaidizi wako wa akili bandia kutafuta visomo na kukupa viungo vya kusikiliza. Hiki ndicho kiungo chake:",
   "dM2": "Katika Claude: fungua ukurasa wa viunganishi (Connectors), kisha ongeza kiunganishi maalum (Add custom connector), na ubandike kiungo. Hakihitaji kuingia kwenye akaunti.",
   "dM3": "Kisha muulize, kwa mfano: Nipe Sura Al-Kahf kutoka Tarawehe ya Msikiti wa Mtume mwaka 1440 H.",
-  "dM4": "Kiunganishi ni cha kusoma tu, na hakihifadhi maswali yako. Hakitoi maandishi ya aya wala tafsiri yake; yachukue kutoka vyanzo vyake vinavyoaminika."
+  "dM4": "Kiunganishi ni cha kusoma tu, na hakihifadhi maswali yako. Hakitoi maandishi ya aya wala tafsiri yake; yachukue kutoka vyanzo vyake vinavyoaminika.",
+  "hTitle2": "Ongeza Trtel kwenye tovuti yako",
+  "hLead2": "Ongeza redio ya Qur'ani, nyakati za sala za mji wako au aya ya siku pamoja na maana yake kwenye tovuti ya msikiti, jumuiya au blogu yako kwa kunakili msimbo mfupi. Ni bure, bila matangazo wala ufuatiliaji.",
+  "hPick": "Ungependa kuongeza nini?"
  },
  "ta": {
   "tTitle": "நம்பகத்தன்மையும் நிலையும்",
@@ -3392,7 +3494,10 @@
   "dM1": "உங்கள் AI உதவியாளர் ஓதுதல்களில் தேடவும் கேட்பதற்கான இணைப்புகளை உங்களுக்குத் தரவும் இது உதவுகிறது. இதன் முகவரி:",
   "dM2": "Claude-இல்: Connectors பக்கத்தைத் திறந்து, Add custom connector என்பதைத் தேர்ந்தெடுத்து, முகவரியை ஒட்டுங்கள். உள்நுழைவு தேவையில்லை.",
   "dM3": "பிறகு, உதாரணமாக இப்படிக் கேளுங்கள்: ஹிஜ்ரி 1440 ஆம் ஆண்டு மஸ்ஜிதுந் நபவியின் தராவீஹிலிருந்து சூரா அல்-கஹ்ஃபைத் தாருங்கள்.",
-  "dM4": "இணைப்பி படிப்பதற்கு மட்டுமே; உங்கள் கேள்விகளைச் சேமிக்காது. ஆயத்துகளின் உரையையோ அவற்றின் தஃப்ஸீரையோ இது தராது; அவற்றை நம்பகமான மூலங்களிலிருந்து பெறுங்கள்."
+  "dM4": "இணைப்பி படிப்பதற்கு மட்டுமே; உங்கள் கேள்விகளைச் சேமிக்காது. ஆயத்துகளின் உரையையோ அவற்றின் தஃப்ஸீரையோ இது தராது; அவற்றை நம்பகமான மூலங்களிலிருந்து பெறுங்கள்.",
+  "hTitle2": "உங்கள் தளத்தில் Trtel-ஐச் சேர்க்கவும்",
+  "hLead2": "ஒரு சிறிய குறியீட்டை நகலெடுத்து, உங்கள் பள்ளிவாசல், அமைப்பு அல்லது வலைப்பதிவின் தளத்தில் குர்ஆன் வானொலி, உங்கள் நகரின் தொழுகை நேரங்கள் அல்லது பொருளுடன் இன்றைய வசனத்தைச் சேர்க்கவும். இலவசம், விளம்பரங்களும் கண்காணிப்பும் இல்லை.",
+  "hPick": "எதைச் சேர்க்க விரும்புகிறீர்கள்?"
  },
  "te": {
   "tTitle": "విశ్వసనీయత మరియు స్థితి",
@@ -3489,7 +3594,10 @@
   "dM1": "ఇది మీ AI అసిస్టెంట్ తిలావత్‌లలో వెతికి, మీకు వినే లింకులు ఇవ్వడానికి వీలు కల్పిస్తుంది. దీని లింక్:",
   "dM2": "Claude లో: కనెక్టర్ల పేజీ (Connectors) తెరిచి, కస్టమ్ కనెక్టర్ జోడించండి (Add custom connector), లింక్‌ను పేస్ట్ చేయండి. సైన్ ఇన్ అవసరం లేదు.",
   "dM3": "తర్వాత ఉదాహరణకు ఇలా అడగండి: మస్జిదె నబవీ 1440 హిజ్రీ తరావీహ్ నుండి సూరా అల్-కహ్ఫ్ ఇవ్వండి.",
-  "dM4": "కనెక్టర్ చదవడానికి మాత్రమే, మీ ప్రశ్నలను భద్రపరచదు. ఇది ఆయతుల పాఠాన్ని గానీ వాటి తఫ్సీర్‌ను గానీ ఇవ్వదు; వాటిని విశ్వసనీయ మూలాల నుండి తీసుకోండి."
+  "dM4": "కనెక్టర్ చదవడానికి మాత్రమే, మీ ప్రశ్నలను భద్రపరచదు. ఇది ఆయతుల పాఠాన్ని గానీ వాటి తఫ్సీర్‌ను గానీ ఇవ్వదు; వాటిని విశ్వసనీయ మూలాల నుండి తీసుకోండి.",
+  "hTitle2": "మీ వెబ్‌సైట్‌కు Trtel జోడించండి",
+  "hLead2": "చిన్న కోడ్‌ను కాపీ చేసి మీ మస్జిదు, సంస్థ లేదా బ్లాగు వెబ్‌సైట్‌కు ఖుర్ఆన్ రేడియో, మీ నగర నమాజు వేళలు లేదా అర్థంతో నేటి ఆయతు జోడించండి. ఉచితం, ప్రకటనలు, ట్రాకింగ్ లేవు.",
+  "hPick": "మీరు ఏమి జోడించాలనుకుంటున్నారు?"
  },
  "th": {
   "tTitle": "ความน่าเชื่อถือและสถานะ",
@@ -3586,7 +3694,10 @@
   "dM1": "ช่วยให้ผู้ช่วย AI ของคุณค้นหาการอ่านและให้ลิงก์สำหรับฟังได้ ลิงก์ของตัวเชื่อมต่อ:",
   "dM2": "ใน Claude: เปิดหน้า Connectors แล้วเลือก Add custom connector และวางลิงก์ ไม่ต้องเข้าสู่ระบบ",
   "dM3": "จากนั้นลองถาม เช่น: ขอซูเราะฮ์อัลกะฮ์ฟี จากการละหมาดตะรอเวียฮ์ที่มัสยิดอันนะบะวี ปี 1440 ฮ.ศ.",
-  "dM4": "ตัวเชื่อมต่อนี้ใช้สำหรับอ่านข้อมูลเท่านั้น และไม่บันทึกคำถามของคุณ อีกทั้งไม่ได้ให้ตัวบทอายะฮ์หรือตัฟซีร โปรดศึกษาจากแหล่งที่เชื่อถือได้"
+  "dM4": "ตัวเชื่อมต่อนี้ใช้สำหรับอ่านข้อมูลเท่านั้น และไม่บันทึกคำถามของคุณ อีกทั้งไม่ได้ให้ตัวบทอายะฮ์หรือตัฟซีร โปรดศึกษาจากแหล่งที่เชื่อถือได้",
+  "hTitle2": "เพิ่ม Trtel ในเว็บไซต์ของคุณ",
+  "hLead2": "เพิ่มวิทยุอัลกุรอาน เวลาละหมาดของเมืองคุณ หรืออายะฮ์ประจำวันพร้อมความหมาย ในเว็บไซต์ของมัสยิด องค์กร หรือบล็อกของคุณ ด้วยการคัดลอกโค้ดสั้น ๆ ฟรี ไม่มีโฆษณาและไม่มีการติดตาม",
+  "hPick": "คุณต้องการเพิ่มอะไร"
  },
  "tl": {
   "tTitle": "Tiwala at katayuan",
@@ -3683,7 +3794,10 @@
   "dM1": "Pinapayagan nito ang iyong AI assistant na maghanap sa mga pagbigkas at bigyan ka ng mga link para makinig. Ito ang address nito:",
   "dM2": "Sa Claude: buksan ang pahina ng Connectors, piliin ang Add custom connector, at i-paste ang address. Hindi kailangang mag-sign in.",
   "dM3": "Pagkatapos, itanong halimbawa: Ibigay mo sa akin ang Surah Al-Kahf mula sa Tarawih ng Masjid an-Nabawi noong 1440 AH.",
-  "dM4": "Read-only ang connector at hindi nito iniimbak ang iyong mga tanong. Hindi rin ito nagbibigay ng teksto ng mga ayah o ng tafsir ng mga ito; kunin ang mga ito sa kanilang mapagkakatiwalaang pinagmulan."
+  "dM4": "Read-only ang connector at hindi nito iniimbak ang iyong mga tanong. Hindi rin ito nagbibigay ng teksto ng mga ayah o ng tafsir ng mga ito; kunin ang mga ito sa kanilang mapagkakatiwalaang pinagmulan.",
+  "hTitle2": "Idagdag ang Trtel sa iyong website",
+  "hLead2": "Idagdag ang radyo ng Quran, mga oras ng salah sa iyong lungsod o ang talata ng araw kasama ang kahulugan nito sa website ng iyong masjid, samahan o blog sa pagkopya ng maikling code. Libre, walang patalastas at walang pagsubaybay.",
+  "hPick": "Ano ang gusto mong idagdag?"
  },
  "tr": {
   "tTitle": "Güven ve durum",
@@ -3780,7 +3894,10 @@
   "dM1": "Yapay zekâ asistanınızın tilavetlerde arama yapıp size dinleme bağlantıları vermesini sağlar. Adresi:",
   "dM2": "Claude’da: Connectors sayfasını açın, Add custom connector’ı seçin ve adresi yapıştırın. Giriş yapmak gerekmez.",
   "dM3": "Sonra örneğin şunu sorun: Mescid-i Nebevî’nin hicri 1440 yılı Teravih tilavetlerinden Kehf Suresi’ni ver.",
-  "dM4": "Bağlayıcı yalnızca okuma amaçlıdır ve sorularınızı saklamaz. Ayetlerin metnini ve tefsirini vermez; bunları güvenilir kaynaklarından edinin."
+  "dM4": "Bağlayıcı yalnızca okuma amaçlıdır ve sorularınızı saklamaz. Ayetlerin metnini ve tefsirini vermez; bunları güvenilir kaynaklarından edinin.",
+  "hTitle2": "Trtel'i sitenize ekleyin",
+  "hLead2": "Kısa bir kodu kopyalayarak caminizin, derneğinizin veya blogunuzun sitesine Kur'an radyosunu, şehrinizin namaz vakitlerini veya mealiyle günün ayetini ekleyin. Ücretsiz, reklamsız ve takipsiz.",
+  "hPick": "Ne eklemek istersiniz?"
  },
  "uk": {
   "tTitle": "Довіра та стан сервісів",
@@ -3877,7 +3994,10 @@
   "dM1": "Дає змогу вашому ШІ-асистенту шукати читання й надавати вам посилання для прослуховування. Його адреса:",
   "dM2": "У Claude: відкрийте сторінку конекторів (Connectors), виберіть «Додати власний конектор» (Add custom connector) і вставте адресу. Вхід не потрібен.",
   "dM3": "Потім запитайте, наприклад: «Дай мені суру Аль-Кахф із таравіх у Мечеті Пророка 1440 р. х.»",
-  "dM4": "Конектор працює лише в режимі читання й не зберігає ваших запитань. Він не надає тексту аятів чи їхнього тафсиру — беріть їх із надійних джерел."
+  "dM4": "Конектор працює лише в режимі читання й не зберігає ваших запитань. Він не надає тексту аятів чи їхнього тафсиру — беріть їх із надійних джерел.",
+  "hTitle2": "Додайте Trtel на свій сайт",
+  "hLead2": "Додайте на сайт своєї мечеті, організації або в блог радіо Корану, час намазу у вашому місті або аят дня зі змістом, скопіювавши короткий код. Безкоштовно, без реклами і відстеження.",
+  "hPick": "Що ви хочете додати?"
  },
  "ur": {
   "tTitle": "اعتماد اور خدمات کی حالت",
@@ -3974,7 +4094,10 @@
   "dM1": "یہ آپ کے AI اسسٹنٹ کو تلاوتوں میں تلاش کرنے اور آپ کو سننے کے لنکس دینے کی سہولت دیتا ہے۔ اس کا لنک یہ ہے:",
   "dM2": "Claude میں: Connectors کا صفحہ کھولیں، پھر Add custom connector منتخب کریں، اور لنک پیسٹ کریں۔ لاگ اِن کی ضرورت نہیں۔",
   "dM3": "پھر اس سے مثلاً پوچھیں: مجھے مسجدِ نبوی کی 1440ھ کی تراویح سے سورۃ الکہف دیں۔",
-  "dM4": "کنیکٹر صرف پڑھنے کے لیے ہے، اور آپ کے سوالات محفوظ نہیں کرتا۔ یہ آیات کا متن یا ان کی تفسیر فراہم نہیں کرتا؛ وہ ان کے معتبر مصادر سے لیں۔"
+  "dM4": "کنیکٹر صرف پڑھنے کے لیے ہے، اور آپ کے سوالات محفوظ نہیں کرتا۔ یہ آیات کا متن یا ان کی تفسیر فراہم نہیں کرتا؛ وہ ان کے معتبر مصادر سے لیں۔",
+  "hTitle2": "ترتیل کو اپنی ویب سائٹ میں شامل کریں",
+  "hLead2": "ایک مختصر کوڈ کاپی کر کے اپنی مسجد، ادارے یا بلاگ کی ویب سائٹ میں قرآن ریڈیو، اپنے شہر کے اوقاتِ نماز یا معنی کے ساتھ آج کی آیت شامل کریں۔ مفت، بغیر اشتہارات اور بغیر ٹریکنگ۔",
+  "hPick": "آپ کیا شامل کرنا چاہتے ہیں؟"
  },
  "uz": {
   "tTitle": "Ishonch va holat",
@@ -4071,7 +4194,10 @@
   "dM1": "U sunʼiy intellekt yordamchingizga tilovatlarni qidirish va sizga tinglash havolalarini berish imkonini beradi. Uning manzili:",
   "dM2": "Claudeʼda: Connectors sahifasini oching, soʻng Add custom connector ni tanlang va manzilni joylashtiring. Tizimga kirish shart emas.",
   "dM3": "Soʻng undan, masalan, shunday soʻrang: Menga hijriy 1440-yildagi Masjidi Nabaviy tarovehidan Kahf surasini ber.",
-  "dM4": "Konnektor faqat oʻqish uchun va savollaringizni saqlamaydi. U oyatlar matnini ham, tafsirini ham bermaydi; ularni ishonchli manbalaridan oling."
+  "dM4": "Konnektor faqat oʻqish uchun va savollaringizni saqlamaydi. U oyatlar matnini ham, tafsirini ham bermaydi; ularni ishonchli manbalaridan oling.",
+  "hTitle2": "Trtel’ni saytingizga qoʻshing",
+  "hLead2": "Qisqa kodni nusxalab, masjidingiz, jamgʻarmangiz yoki blogingiz saytiga Qurʼon radiosi, shahringizning namoz vaqtlari yoki maʼnosi bilan kun oyatini qoʻshing. Bepul, reklamasiz va kuzatuvsiz.",
+  "hPick": "Nima qoʻshmoqchisiz?"
  },
  "vi": {
   "tTitle": "Độ tin cậy và trạng thái",
@@ -4168,7 +4294,10 @@
   "dM1": "Cho phép trợ lý AI của bạn tìm kiếm các bài xướng đọc và đưa cho bạn liên kết để nghe. Địa chỉ của nó:",
   "dM2": "Trong Claude: mở trang Connectors, chọn Add custom connector và dán địa chỉ vào. Không cần đăng nhập.",
   "dM3": "Sau đó hỏi, ví dụ: Cho tôi Surah Al-Kahf trong Tarawih tại Thánh đường của Nhà Tiên tri năm 1440 H.",
-  "dM4": "Trình kết nối chỉ có quyền đọc và không lưu câu hỏi của bạn. Nó không cung cấp văn bản các ayah hay tafsir; hãy tham khảo những điều đó từ các nguồn đáng tin cậy."
+  "dM4": "Trình kết nối chỉ có quyền đọc và không lưu câu hỏi của bạn. Nó không cung cấp văn bản các ayah hay tafsir; hãy tham khảo những điều đó từ các nguồn đáng tin cậy.",
+  "hTitle2": "Thêm Trtel vào trang web của bạn",
+  "hLead2": "Thêm radio Qur'an, giờ lễ nguyện của thành phố bạn hoặc câu Kinh trong ngày kèm ý nghĩa vào trang web của thánh đường, hội đoàn hoặc blog của bạn bằng cách sao chép một đoạn mã ngắn. Miễn phí, không quảng cáo, không theo dõi.",
+  "hPick": "Bạn muốn thêm gì?"
  },
  "zh": {
   "tTitle": "可信度与服务状态",
@@ -4265,6 +4394,9 @@
   "dM1": "它让你的 AI 助手能够搜索诵读并给出收听链接。地址如下：",
   "dM2": "在 Claude 中：打开“连接器”（Connectors）页面，选择“添加自定义连接器”（Add custom connector），然后粘贴该地址。无需登录。",
   "dM3": "然后可以这样问它：给我希吉来历 1440 年先知寺塔拉威哈拜中的山洞章。",
-  "dM4": "该连接器为只读，不会保存你的问题。它不提供经文原文及经注，请从权威可靠的来源获取。"
+  "dM4": "该连接器为只读，不会保存你的问题。它不提供经文原文及经注，请从权威可靠的来源获取。",
+  "hTitle2": "将 Trtel 添加到您的网站",
+  "hLead2": "复制一段简短代码，即可在您的清真寺、机构或博客网站上添加古兰经广播、您所在城市的礼拜时间，或附含义的每日经文。免费，无广告，无跟踪。",
+  "hPick": "您想添加什么？"
  }
 }

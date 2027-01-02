@@ -8,10 +8,10 @@ name: AI translate
 # والنص المترجم سابقًا في أي صفحة أو فرع يُؤخذ من الذاكرة المشتركة بلا صرف (ai_store.py).
 on:
   pull_request:
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'i18n/bot_page.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json', 'i18n/sites.json', 'i18n/clips.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'i18n/bot_page.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json', 'i18n/sites.json', 'i18n/clips.json', 'i18n/cards.json', 'i18n/tarawih.json', 'i18n/kalimat.json']
   push:
     branches: [main]
-    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'i18n/bot_page.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json', 'i18n/sites.json', 'i18n/clips.json']
+    paths: ['i18n/src/**', 'i18n/clip_meta.json', 'i18n/trust.json', 'i18n/bot.json', 'i18n/bot_page.json', 'prayer/i18n_*.json', 'adhkar/i18n_sm.json', 'ayat/i18n.json', 'stations/strings.json', 'i18n/hifz.json', 'makan/strings.json', 'i18n/sites.json', 'i18n/clips.json', 'i18n/cards.json', 'i18n/tarawih.json', 'i18n/kalimat.json']
   workflow_dispatch:
     inputs:
       retry_held: { description: 'إعادة ترجمة ما تركه المراجع سابقًا', type: boolean, default: false }
@@ -58,6 +58,9 @@ jobs:
           python build_trust.py
           python stations/build.py
           python makan/build.py
+          python cards/build.py
+          python tarawih/build.py
+          python kalimat/build.py
           python bot/build.py
           python hifz/build.py
           python clips/build_i18n.py

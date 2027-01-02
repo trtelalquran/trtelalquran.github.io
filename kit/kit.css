@@ -1,0 +1,31 @@
+/* أساس مشترك للمواقع الجديدة: بطاقات ترتيل وتراويح الحرمين وكلمات القرآن (2027-01-02). الألوان هي ألوان مظاهر موقع ترتيل الأربعة. */
+@font-face{font-family:Hafs;src:url(/mushaf/uthmanic_hafs_v22.ttf);font-display:swap}
+:root{--bg:#f5efe2;--card:#fffaf0;--ink:#22303f;--mut:#66717d;--line:#dfd3b8;--gold:#8a6a1f;--fill:#8a6a1f;--on:#fff;--soft:#efe4c9;--red:#a63d2f;color-scheme:light;--sys:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-theme=blue]{--bg:#e4edf6;--card:#f8fbfe;--ink:#13243a;--mut:#536479;--line:#c5d6e8;--gold:#2f5f8f;--fill:#2f5f8f;--on:#fff;--soft:#d6e4f2}
+[data-theme=dark]{--bg:#0f1a26;--card:#17283b;--ink:#e9e2d0;--mut:#9fb0c2;--line:#2c4059;--gold:#d4b26a;--fill:#c9a35a;--on:#0f1a26;--soft:#22374f;--red:#f0988a;color-scheme:dark}
+[data-theme=black]{--bg:#000;--card:#0f0f0f;--ink:#e2e2e2;--mut:#9a9a9a;--line:#2b2b2b;--gold:#d8d8d8;--fill:#d8d8d8;--on:#000;--soft:#1d1d1d;--red:#f0988a;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",var(--sys);-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}button:active,.btn:active{opacity:.75}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:600}h2{font-size:18px;font-weight:600;line-height:1.4}h3{font-size:16px;font-weight:600}b{font-weight:600}a{color:var(--gold)}
+small{font-size:13px;color:var(--mut)}.mut{color:var(--mut);font-size:14px}.c{text-align:center}[dir=rtl] .flip{transform:scaleX(-1)}
+svg{width:22px;height:22px;fill:currentColor;flex:none;display:block}
+header{display:flex;align-items:center;gap:8px;max-width:1120px;margin:auto;padding:10px 16px}header h1{flex:1;min-width:0;overflow-wrap:anywhere}header img{border-radius:10px;display:block}
+header select{min-height:44px;max-width:110px;width:auto;border-color:transparent;background:none;font-size:15px;padding:4px 8px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+main{max-width:1120px;margin:auto;padding:4px 16px 24px}
+.wait{width:44px;height:44px;margin:60px auto;border:4px solid var(--soft);border-top-color:var(--fill);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;text-align:center;text-decoration:none;line-height:1.35;width:100%}
+.btn svg{color:var(--gold)}.btn.main{background:var(--fill);border-color:var(--fill);color:var(--on)}.btn.main svg{color:inherit}.btn:disabled{opacity:.45;cursor:default}
+.lb{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.chips a{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;font-size:15px;padding:6px 14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+[aria-pressed=true],[aria-selected=true]{background:var(--soft)!important;border-color:var(--gold)!important;box-shadow:inset 0 0 0 1px var(--gold)}
+input,select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:16px}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;border-radius:22px 22px 0 0;max-height:92dvh;overflow-y:auto}dialog::backdrop{background:#0008}
+.sh{padding:16px 18px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px}.sht{display:flex;align-items:center;gap:8px}.sht h2{flex:1;min-width:0}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+footer{text-align:center;padding:6px 14px 22px}footer a{color:var(--mut);font-size:14px;display:inline-block;padding:8px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:2s!important;transition:none!important}}
+@media(max-width:480px){header h1{font-size:17px;line-height:1.3}#k-lang{max-width:88px;padding-inline:8px}}

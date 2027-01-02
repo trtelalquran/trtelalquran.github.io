@@ -1224,8 +1224,8 @@ def build_ramadan(C):
 # كل النصوص من ملفات التطبيقات المعتمدة نفسها (kids/i18n وsalah/content وmaani/i18n وi18n/apps.json)، وما زاد عليها في i18n/apps_pages.json.
 APPS_J = J('i18n/apps.json')
 APP_TX = J('i18n/apps_pages.json')
-APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'makan', 'khatma', 'hifz', 'clips')
-APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'makan': 'makan/og.png', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png', 'clips': 'clips/og.png'}
+APP_SITES = ('kids', 'maani', 'salah', 'basir', 'stations', 'makan', 'khatma', 'hifz', 'clips', 'cards', 'tarawih', 'kalimat')
+APP_IMG = {'kids': 'kids/og.png', 'maani': 'maani/icons/share.jpg', 'salah': 'salah/og.png', 'basir': 'basir/og.png', 'stations': 'stations/icons/share.jpg', 'makan': 'makan/og.png', 'khatma': 'khatma/og.png', 'hifz': 'hifz/og.png', 'clips': 'clips/og.png', 'cards': 'cards/og.png', 'tarawih': 'tarawih/og.png', 'kalimat': 'kalimat/og.png'}
 SALAH_DH = J('salah/content/dhikr.json')
 LEARN = {'wudu': 'learn-wudu.html', 'salah': 'learn-salah.html'}
 APP_CSS = ('<style>.ap{display:flex;gap:14px;align-items:center;margin:14px 0}.ap img{border-radius:16px;flex:none}'
@@ -1256,6 +1256,7 @@ def build_app_sites(C):
     HZ = J(f'hifz/i18n/{C.code}.json'); H = HZ['t']   # حفظ ومراجعة (2026-12-28)
     CL = CLIPS_T[C.code]   # مكتبة المقاطع (2026-12-31)
     MK = MAKAN_T[C.code]   # ترتيل لمكانك (2026-12-29)
+    KT = J(f'cards/i18n/{C.code}.json'); TW = J(f'tarawih/i18n/{C.code}.json'); KL = J(f'kalimat/i18n/{C.code}.json')['t']; KC, TT = KT['t'], TW['t']   # المواقع الثلاثة (2027-01-02)
     langs = ' · '.join(E(t['native']) for t in J('maani/data/app.json')['translations'])
     D = {
         'kids': (K['app'], K['app'], A['kids'], K['about_text'],
@@ -1282,6 +1283,13 @@ def build_app_sites(C):
                  ul([H['rep'], H['lv'], H['rev'], H['keep'], H['move'], H['privacy']]) + f'<h2>{E(H["reciter"])}</h2>' + ul(HZ['r'])),
         'clips': (CL['title'], CL['title'], CL['tag'], CL['about'],
                   '<div class="chips">' + ''.join(f'<a href="{SITE}clips/?lang={C.code}&amp;s={n}">{E(C.surah(n))}</a>' for n in CLIP_SURAHS) + f'</div><p class="src">{E(CL["privacy"])}</p>'),
+        'cards': (KC['app'], KC['app'], KC['tag'], KC['intro'],
+                  ''.join(f'<h2>{E(t)}</h2><div class="chips">' + ''.join(f'<a href="{SITE}cards/?lang={C.code}&amp;s={v[1]}&amp;a={v[2]}&amp;b={v[3]}">{E(v[0])}</a>' for v in vs) + '</div>' for t, vs in KT['f'])
+                  + f'<h2>{E(KC["reciter"])}</h2>' + ul(KT['r']) + f'<p class="src">{E(KC["privacy"])}</p>'),
+        'tarawih': (TT['app'], TT['app'], TT['tag'], TT['intro'],
+                    f'<h2>{E(TT["nabawi"])}: {E(TT["years"])}</h2><div class="chips">' + ''.join(f'<a href="{SITE}tarawih/?lang={C.code}#y={y}">{y}</a>' for y in TARAWIH_Y) + f'</div><p class="src">{E(TT["note"])}</p>'),
+        'kalimat': (KL['app'], KL['app'], KL['tag'], KL['intro'],
+                    '<div class="chips">' + ''.join(f'<a href="{SITE}kalimat/?lang={C.code}#s={n}">{E(C.surah(n))}</a>' for n in [1] + list(range(78, 115))) + f'</div><p class="src">{E(KL["note"])}</p>'),
     }
     for k in APP_SITES:
         name, title, lead, about, body = D[k]
@@ -1299,7 +1307,7 @@ def build_app_sites(C):
 # الأسماء والأوصاف من نصوص المواقع نفسها، وعنوان الصفحة وجملتها في i18n/sites.json. موقع جديد: سطر في links.json (sites) ووصفه في D ولونه في SITES_C.
 SITES_T = J('i18n/sites.json')
 # الترتيب هنا ترتيب البطاقات في الجوال (المالك 2026-12-30)؛ وفي الشاشات العريضة ترتيل والبوت متجاوران في أعلاها
-SITES_C = {'kids': '#8a63ea', 'bot': '#2f9fd8', 'salah': '#2c9a7f', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'stations': '#2b97a8', 'maani': '#c9a35a', 'basir': '#c0714a', 'makan': '#c9a35a', 'clips': '#b5566b'}
+SITES_C = {'kids': '#8a63ea', 'bot': '#2f9fd8', 'salah': '#2c9a7f', 'khatma': '#5a87bd', 'hifz': '#c9a35a', 'stations': '#2b97a8', 'maani': '#c9a35a', 'basir': '#c0714a', 'makan': '#c9a35a', 'clips': '#b5566b', 'cards': '#c9a35a', 'tarawih': '#2c9a7f', 'kalimat': '#5a87bd'}
 SITES_CSS = """<style>
 .wrap{max-width:1840px;padding-inline:clamp(16px,2.6vw,48px)}nav.crumb{display:none}h1{overflow-wrap:anywhere}
 header.top{flex-wrap:wrap}.hl{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
@@ -1401,7 +1409,7 @@ def build_sites(C):
     T, A = SITES_T[C.code], APPS_J['t'][C.code]
     jl = lambda k: J(f'{k}/i18n/{C.code}.json')['t']['tagline']
     B_ = J('i18n/bot_page.json')[C.code]
-    D = {**{k: A[k] for k in ('kids', 'maani', 'salah', 'basir')}, 'stations': STN_T[C.code]['tag'], 'makan': MAKAN_T[C.code]['tag'], 'khatma': jl('khatma'), 'hifz': jl('hifz'), 'clips': CLIPS_T[C.code]['tag'], 'bot': B_['lead']}
+    D = {**{k: A[k] for k in ('kids', 'maani', 'salah', 'basir')}, 'stations': STN_T[C.code]['tag'], 'makan': MAKAN_T[C.code]['tag'], 'khatma': jl('khatma'), 'hifz': jl('hifz'), 'clips': CLIPS_T[C.code]['tag'], **{k: NEW3[k][C.code]['tag'] for k in NEW3}, 'bot': B_['lead']}
     S_ = J('links.json')['sites']
     N = {**({x['id']: x['name'] for x in S_} if C.ar else app_names(C)), 'bot': B_['title']}
     ids = sorted([x['id'] for x in S_] + ['bot'], key=list(SITES_C).index)
@@ -1499,7 +1507,7 @@ def seo_block(C, home_desc):
     AP = json.load(open(os.path.join(ROOT, 'i18n', 'apps.json'), encoding='utf-8'))
     more += (f'<p><span class="k"><a href="{SITE}apps.html">{E(AP["t"].get(C.code, AP["t"]["en"])["title"])}</a>:</span> '
              + ' · '.join(f'<a href="{E(a["site"] if C.ar else pre + a["id"] + "/")}">{E(a["ar" if C.ar else "en"])}</a>' for a in AP['apps'] if a['site'] and a['id'] != 'trtel')
-             + f' · <a href="{pre}sites/">{E(SITES_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}makan/">{E(MAKAN_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}clips/">{E(CLIPS_T[C.code]["title"])}</a></p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
+             + f' · <a href="{pre}sites/">{E(SITES_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}stations/">{E((STN_T.get(C.code) or STN_T["en"])["title"])}</a> · <a href="{SITE if C.ar else pre}makan/">{E(MAKAN_T[C.code]["title"])}</a> · <a href="{SITE if C.ar else pre}khatma/">{E(J(f"khatma/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}hifz/">{E(J(f"hifz/i18n/{C.code}.json")["t"]["app"])}</a> · <a href="{SITE if C.ar else pre}clips/">{E(CLIPS_T[C.code]["title"])}</a>' + ''.join(f' · <a href="{SITE if C.ar else pre}{k}/">{E(v[C.code]["app"])}</a>' for k, v in NEW3.items()) + '</p><p>' + learn_links(C, pre).replace('</a><a', '</a> · <a') + '</p>')
     # مطوية بالضغط (2026-12-12): الروابط تبقى داخل الصفحة نفسها فيقرؤها قوقل كاملة
     return (SEO_CSS + f'<details class="seol"><summary>{E(P["navSur"])} · {E(P["langs"])}</summary><p>{E(intro)}</p>{about}{more}<p><span class="k">{E(P["navSur"])}:</span> {sur} · <a href="{pre}surahs.html">{E(P["sursH1"])}</a></p>'
             f'<p><span class="k">{E(P["langs"])}:</span> {lg}</p></details>')
@@ -1587,10 +1595,12 @@ def localize(s, C, fname, title, desc, og_title=None, og_desc=None, keywords=Non
 def app_names(C):
     """أسماء المواقع بلغة الصفحة من نصوصها نفسها (مجلد «المواقع» في القنوات)."""
     return {'kids': J(f'kids/i18n/{C.code}.json')['app'], 'maani': J(f'maani/i18n/{C.code}.json')['s']['app_name'], 'salah': salah_c(C)['ui']['app'],
-            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'makan': MAKAN_T[C.code]['title'], 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app'], 'clips': CLIPS_T[C.code]['title'], 'sites': SITES_T[C.code]['title']}
+            'basir': next(a['en'] for a in APPS_J['apps'] if a['id'] == 'basir'), 'stations': (STN_T.get(C.code) or STN_T['en']).get('title', STN_T['en']['title']), 'makan': MAKAN_T[C.code]['title'], 'khatma': J(f'khatma/i18n/{C.code}.json')['t']['app'], 'hifz': J(f'hifz/i18n/{C.code}.json')['t']['app'], 'clips': CLIPS_T[C.code]['title'], **{k: v[C.code]['app'] for k, v in NEW3.items()}, 'sites': SITES_T[C.code]['title']}
 STN_T = J('stations/strings.json')
 MAKAN_T = J('makan/strings.json')
 CLIPS_T = J('i18n/clips.json')
+NEW3 = {k: J(f'i18n/{k}.json') for k in ('cards', 'tarawih', 'kalimat')}   # بطاقات ترتيل وتراويح الحرمين وكلمات القرآن (2027-01-02)
+TARAWIH_Y = [x['y'] for x in J('tarawih/data.json')['y'] if x['m'] == 'nabawi']
 CLIPS = J('clips/list.json')
 CLIP_SURAHS = sorted({x['s'] for x in CLIPS})
 CLIPS_S = J('i18n/surah_clips.json')
