@@ -96,19 +96,21 @@
   }
   function keep(f) { const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
   const send = files => navigator.share({ files }).then(() => { ready = null; say(T('done')); }, e => { if (e.name === 'NotAllowedError') { ready = files; say(T('tapsave', { s: T('save') })); } else ready = null; });
+  // نسخ التطبيق التي تحفظ الفيديو بنفسها (TrtelApp.saveFile)، وما قبلها يفتح التنزيل في المتصفح
+  const native = () => [window, IN].map(w => w?.TrtelApp).find(a => a?.saveFile);
   async function save(xs) {
     if (busy) return;
     const key = xs.map(x => x.i).join();
     if (ready?.key === key) { await send(ready); return label(); }
     const get = xs.filter(direct), left = xs.length - get.length;
     if (!get.length) return say(T('tg'));
-    if (APP) { say(T('br')); return outside(get.length > 1 ? `/clips/?lang=${L.l}&get=` + get.map(x => x.i).join() : `/clips/v/${get[0].i}.mp4?dl=1`); }
+    if (APP && !native()) { say(T('br')); return outside(get.length > 1 ? `/clips/?lang=${L.l}&get=` + get.map(x => x.i).join() : `/clips/v/${get[0].i}.mp4?dl=1`); }
     if (INNER) { if (get.length > 1) return say(T('br')); say(T('br')); hit('dl', get[0].i); location.href = `/clips/v/${get[0].i}.mp4?dl=1`; return; }
     busy = true; label(); const files = []; let bad = 0;
     for (const [k, x] of get.entries()) {
       const tell = p => say(T('prog', { k: k + 1, n: get.length, p }), true);
       tell(0);
-      try { const f = await grab(x, tell); if (IOS && navigator.canShare?.({ files: [f] })) files.push(f); else keep(f); hit('dl', x.i); } catch (e) { bad++; }
+      try { const f = await grab(x, tell); if (APP) await native().saveFile(f, { name: f.name, type: f.type }); else if (IOS && navigator.canShare?.({ files: [f] })) files.push(f); else keep(f); hit('dl', x.i); } catch (e) { bad++; }
     }
     busy = false;
     const note = [bad && T('fail'), left && `${T('tgd')}: ${num.format(left)}`].filter(Boolean).join(' · ');
