@@ -48,8 +48,10 @@
   const src = (x, b) => D.b[b] + (x.r[6] || x.y.f) + '/' + encodeURIComponent(x.r[5]).replace(/%2F/g, '/');
   function play(k, list) {
     const x = find(k); if (!x) return; const l = list || (Q ? Q.l : [k]);
-    Q = { k, x, l, b: 0, on: true, seek: 0 }; bar(); load(); marks();
+    Q = { k, x, l, b: 0, on: true, seek: 0 };
+    // الاسم قبل بدء التشغيل: مشغّل التطبيق يقرؤه لحظة البدء
     if ('mediaSession' in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: surah(x.r[0]), artist: names(x.r[4]), album: yrT(x.y), artwork: [{ src: '/qiyam/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+    bar(); load(); marks();
   }
   function load() { clearTimeout(load.t); au.src = src(Q.x, Q.b); if (Q.seek) au.currentTime = Q.seek; Q.on = true; const p = au.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError') { Q.on = false; paint(); } }); load.t = setTimeout(() => { if (Q && Q.on && au.readyState < 3) fail(); }, 12000); paint(); }
   function fail() { if (!Q) return; clearTimeout(load.t); Q.seek = au.currentTime || Q.seek; if (Q.b + 1 < D.b.length) { Q.b++; return load(); } Q.on = false; Q.bad = true; au.pause(); paint(); }
