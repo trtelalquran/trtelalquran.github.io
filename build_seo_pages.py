@@ -644,7 +644,8 @@ def build_pages(C):
         ps = [p for p in pages if p['kind'] == k]
         a = ''.join(f'<a href="reciter/{p["slug"]}.html">{E(C.who(p["who"]) if p["who"] else (p["name"].replace("تراويح المسجد النبوي ", "") if C.ar else C.title(p["name"].replace("تراويح المسجد النبوي ", ""))))}'
                     f'<small>{E(C.t("nRec", n=len(p["items"])))}{(" · " + E(C.kindw(p["tag"]))) if p.get("tag") else ""}</small></a>' for p in ps)
-        secs.append(f'<h2>{E(KIND[k])} ({len(ps)})</h2><div class="grid">{a}</div>')
+        q3 = f'<div class="chips"><a href="{"" if C.ar else "../"}qiyam/?lang={C.code}">{E(app_names(C)["qiyam"] if not C.ar else NEW3["qiyam"]["ar"]["app"])}</a></div>' if k == 'tarawih' else ''   # بالسنة والسورة والإمام (2027-01-02)
+        secs.append(f'<h2>{E(KIND[k])} ({len(ps)})</h2>{q3}<div class="grid">{a}</div>')
     written.append(page(C, 'reciters.html', P['recsTitle'], P['recsDesc'], P['recsH1'], [(P['navRec'], 'reciters.html')], ''.join(secs), E(P['recsLead'])))
     cols = ''.join(f'<a href="surah/{n}.html">{n}. {E(C.surah(n))} <small>· {E(C.t("nTil", n=len(by_surah[n])))}</small></a>' for n in range(1, 115))
     written.append(page(C, 'surahs.html', P['sursTitle'], P['sursDesc'], P['sursH1'], [(P['navSur'], 'surahs.html')], f'<div class="cols">{cols}</div>', E(P['sursLead'])))
@@ -1612,7 +1613,7 @@ DATES = J('i18n/dates.json')   # أسماء الأيام والأشهر وقوا
 def write_lang_js(C):
     L = C.L
     obj = {'code': C.code, 'dir': L['dir'], 'loc': L['loc'], 'name': L['name'], 'brand': L['p']['brand'], 'qe': L.get('qe', 'en'), 'tr': L.get('tr'), 'tf': L.get('tf'),
-           't': L['t'], 'm': L['m'], 'x': L['x'], 's': L['s'], 'rec': L['rec'], 'o': L.get('o', {}), 'dt': DATES[C.code], 'apps': app_names(C)}
+           't': L['t'], 'm': L['m'], 'x': L['x'], 's': L['s'], 'rec': L['rec'], 'o': L.get('o', {}), 'dt': DATES[C.code], 'apps': app_names(C), 'kl': [NEW3['kalimat'][C.code][k] for k in ('left', 'rev', 'tag')]}
     os.makedirs(os.path.join(ROOT, 'i18n'), exist_ok=True)
     open(os.path.join(ROOT, 'i18n', C.code + '.js'), 'w', encoding='utf-8').write(
         '/* يولّده build_seo_pages.py من i18n/src/' + C.code + '.json — لا تعدّله يدويًا */\nwindow.TRL=' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';\n')

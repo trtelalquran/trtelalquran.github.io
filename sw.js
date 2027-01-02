@@ -6,7 +6,7 @@
      وما لم يُحفظ يذهب للشبكة كما كان تمامًا (files.trtel.vip ثم cdn.trtel.vip ثم الأرشيف).
    - البث المباشر (radio.trtel.vip وlive.trtel.vip) لا يمر على التخزين أبدًا. */
 const V = 'v14';
-try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=2', 'wird/wird.js?v=2'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
+try { importScripts('prayer/core.js?v=1', 'prayer/events.js?v=2', 'wird/wird.js?v=3'); } catch (e) {}   // لحساب الصلاة ومواعيد الإشعارات عند وصول إشعار الخادم
 // RUN ثابت الاسم: لا تضيع الصفحات التي زارها المستخدم عند كل تحديث لعامل الخدمة، وحجمه محدود بـ trim
 const SHELL = 'trtel-shell-' + V, RUN = 'trtel-run-v3', AUDIO = 'trtel-audio-v1', KEEP = 'trtel-keep-v1';   // KEEP: المصحف المحفوظ بطلب المستخدم
 const ARCH = 'https://archive.org/download/', SRV = 'https://files.trtel.vip/a/', CDN = 'https://cdn.trtel.vip/a/';
