@@ -12,11 +12,14 @@
   // عدّاد مجهول (2026-12-31): الحدث ورقم المقطع فقط، مرة لكل مقطع ما دامت الصفحة مفتوحة. لا في التطبيق ولا خارج trtel.vip ونسخته على Netlify (worker/count)
   const sent = new Set(), COUNT = !APP && !navigator.webdriver && !/bot|crawl|spider|preview|headless/i.test(UA) && /^((www\.)?trtel\.vip|trtelalquran\.netlify\.app)$/.test(location.hostname) && !!navigator.sendBeacon;
   const hit = (e, i = 0) => { const k = `clips:${e}:${i}`; if (COUNT && !sent.has(k)) { sent.add(k); navigator.sendBeacon('https://trtel-count.trtelalquran.workers.dev/', k); } };
-  const outside = p => { location.href = `intent://www.trtel.vip${p}#Intent;scheme=https;action=android.intent.action.VIEW;end`; };
+  // داخل تطبيق ترتيل صفحة من الموقع (2027-01-02): بلا ترويستها، وبلغته وثيمه، وتشغيل المقطع يوقف التلاوة
+  let IN = null; try { if (parent !== window && parent.TrNav) IN = parent; } catch (e) { /* صفحة أجنبية */ }
+  const outside = p => { (IN || window).location.href = `intent://www.trtel.vip${p}#Intent;scheme=https;action=android.intent.action.VIEW;end`; };
   const THEMES = { paper: '#f5efe2', blue: '#e4edf6', dark: '#0f1a26', black: '#000000' };
   let th; try { th = localStorage.getItem('theme'); } catch (e) { /* التخزين مغلق */ }
   th = th === 'gold' ? 'dark' : THEMES[th] ? th : 'paper';
-  document.documentElement.dataset.theme = th; $('meta[name=theme-color]').content = THEMES[th];
+  const paintTh = t => { document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = THEMES[t]; };
+  paintTh(th); document.documentElement.classList.toggle('in', !!IN); window.ClTh = t => { if (THEMES[t]) paintTh(t); };
 
   const ref = x => `${L.s[x.s - 1]} ${num.format(x.a)}${x.b > x.a ? '-' + num.format(x.b) : ''}`;
   const time = d => `${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}`;
@@ -127,7 +130,7 @@
     const i = list.indexOf(x); $('[data-a=prev]').disabled = i < 1; $('[data-a=next]').disabled = i < 0 || i >= list.length - 1;
     if (!$('#p').open) $('#p').showModal();
     $('.info').scrollTop = $('#p').scrollTop = 0;
-    if (direct(x)) { link(true); v.controls = true; v.src = `/clips/v/${x.i}.mp4`; v.play().catch(() => { /* ينتظر ضغطة */ }); }
+    if (direct(x)) { link(true); v.controls = true; IN?.TrClip?.(); v.src = `/clips/v/${x.i}.mp4`; v.play().catch(() => { /* ينتظر ضغطة */ }); }
     else inTelegram();
   }
   function verses() {
@@ -149,10 +152,12 @@
     hit('share', xs.length === 1 ? xs[0].i : 0);
     const one = xs.length === 1, title = one ? ref(xs[0]) : T('title'), link = url(xs);   // لأكثر من مقطع رابط واحد يفتحها وحدها، ومعاينته شعار ترتيل
     const text = one ? link : xs.map(ref).join('\n') + '\n\n' + link;
-    if (navigator.share) return navigator.share(one ? { title, url: link } : { title, text }).catch(() => { /* أُلغيت */ });
+    const sh = navigator.share ? navigator : IN?.navigator.share && IN.navigator;   // أجهزة قديمة: جسر التطبيق في الصفحة الأم وحدها
+    if (sh) return sh.share(one ? { title, url: link } : { title, text }).catch(() => { /* أُلغيت */ });
     try { await navigator.clipboard.writeText(text); say(T('copied')); } catch (e) { prompt(T('share'), text); }
   }
 
+  $('#v').addEventListener('play', () => IN?.TrClip?.());
   $('#v').addEventListener('playing', () => { if (cur) hit('play', cur.i); });
   $('#tg a').addEventListener('click', () => { if (cur) hit('tg', cur.i); });
   $('#v').addEventListener('error', () => { if (cur && direct(cur) && $('#v').getAttribute('src')) inTelegram(); });

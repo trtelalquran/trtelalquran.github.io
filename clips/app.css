@@ -49,3 +49,4 @@ dialog::backdrop{background:#000a}
 dialog{margin:auto;width:min(860px,94vw);height:min(760px,92dvh);border-radius:20px;overflow:hidden}
 dialog[open]{display:grid;grid-template-columns:auto 1fr}.stage{height:min(760px,92dvh);aspect-ratio:9/16}.info{overflow-y:auto;min-width:0}.x{inset-inline:8px auto}}
 @media(max-height:500px) and (orientation:landscape){dialog{width:100%;height:100dvh;border-radius:0}dialog[open]{display:grid;grid-template-columns:auto 1fr}.stage{height:100dvh;aspect-ratio:9/16}.info{overflow-y:auto}}
+.in header{display:none}.in main{padding-top:12px}
